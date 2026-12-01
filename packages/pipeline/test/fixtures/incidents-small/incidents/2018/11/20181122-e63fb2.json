@@ -1,0 +1,40 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": 3000,
+  "date": "2018-11-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4280539,
+    "lat": 39.04833,
+    "lon": -95.67804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20181122-e63fb2",
+  "notes": "Test fixture, not a real outage.",
+  "origin": "manual",
+  "place": {
+    "city": "Topeka",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "published": "2018-11-22",
+      "publisher": "Example News",
+      "title": "Squirrel \"hits\" a substation, 3,000 lose power on Thanksgiving",
+      "url": "https://example.com/fixture/thanksgiving-squirrel"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Squirrel \"hits\" a substation, 3,000 lose power on Thanksgiving"
+}

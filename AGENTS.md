@@ -16,11 +16,12 @@ An open, public map of power outages and what caused them: squirrels, birds, sto
 
 | Command | Does |
 | --- | --- |
-| `npm install` | Installs zod, TypeScript and Node types; links the workspaces |
+| `npm install` | Installs the dependencies (zod, date-holidays, TypeScript and Node types) and links the workspaces |
 | `npm run check` | `tsc` typecheck, then every `packages/*/test/**/*.test.ts` |
 | `npm run validate` | Checks every incident file against the schema and reference data |
 | `npm run geo:download` | Downloads the GeoNames gazetteer into `data/reference/geonames/` (git-ignored). `-- --from <dir>` copies already-downloaded files instead |
 | `npm run migrate:cs1` | Rebuilds `data/incidents/` and `docs/migration-report.md` from the archive. Byte-identical on every run |
+| `npm run build:data` | Builds the site's data files (index, year GeoJSON, stats, CSV and GeoJSON downloads) from the published incidents into `packages/site/public/data/` (git-ignored). `-- --data-dir <dir>` reads another data folder |
 
 ## TypeScript runs directly on Node
 

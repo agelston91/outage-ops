@@ -3,6 +3,8 @@ dist/
 data/reference/geonames/
 data/cache/
 data/raw/cs1/original-map.json
+# Built by npm run build:data from data/incidents/
+packages/site/public/data/
 .superpowers/
 *.log
 .DS_Store
