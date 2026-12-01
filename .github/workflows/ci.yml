@@ -12,7 +12,6 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: lts/*
-      # No lockfile yet (the first one has to be made on a machine with network access); switch to `npm ci` once it is committed.
-      - run: npm install
+      - run: npm ci
       - run: npm run check
       - run: npm run validate
