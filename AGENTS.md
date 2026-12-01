@@ -16,7 +16,7 @@ An open, public map of power outages and what caused them: squirrels, birds, sto
 
 | Command | Does |
 | --- | --- |
-| `npm install` | Installs the dependencies (zod, date-holidays, Astro, Playwright, TypeScript and Node types) and links the workspaces. For the browser tests, also `npx playwright install chromium` once |
+| `npm install` | Installs the dependencies (zod, date-holidays, Astro, MapLibre GL JS, Playwright, TypeScript and Node types) and links the workspaces. For the browser tests, also `npx playwright install chromium` once |
 | `npm run check` | `tsc` typecheck (the pipeline, then the site with its own `packages/site/tsconfig.json`), then every `packages/*/test/**/*.test.ts` |
 | `npm run validate` | Checks every incident file against the schema and reference data |
 | `npm run geo:download` | Downloads the GeoNames gazetteer into `data/reference/geonames/` (git-ignored). `-- --from <dir>` copies already-downloaded files instead |

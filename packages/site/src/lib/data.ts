@@ -19,3 +19,22 @@ function readBuilt<T>(name: string): T {
 
 export const siteIndex = () => readBuilt<SiteIndex>("index.json");
 export const siteStats = () => readBuilt<SiteStats>("stats.json");
+
+export type ReferenceLabels = {
+  agents: Record<string, string>;
+  targets: Record<string, string>;
+  countries: Record<string, string>;
+};
+let labels: ReferenceLabels | undefined;
+
+/** Display names from data/reference: agents.squirrel = "Squirrel", countries.US = "United States". */
+export function referenceLabels(): ReferenceLabels {
+  if (!labels) {
+    const read = (name: string) =>
+      JSON.parse(readFileSync(join(paths.referenceDir, `${name}.json`), "utf8")) as Record<string, { label?: string; name?: string }>;
+    const pick = (defs: Record<string, { label?: string; name?: string }>) =>
+      Object.fromEntries(Object.entries(defs).map(([key, def]) => [key, def.label ?? def.name ?? key]));
+    labels = { agents: pick(read("agents")), targets: pick(read("targets")), countries: pick(read("countries")) };
+  }
+  return labels;
+}

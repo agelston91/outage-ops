@@ -13,7 +13,8 @@
   "dependencies": {
     "@oo/pipeline": "*",
     "@oo/schema": "*",
-    "astro": "^7.4.14"
+    "astro": "^7.4.14",
+    "maplibre-gl": "^6.20.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.65.2"

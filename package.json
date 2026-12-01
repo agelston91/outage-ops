@@ -14,7 +14,7 @@
   "scripts": {
     "check": "npm run typecheck && npm test",
     "typecheck": "tsc -p tsconfig.json && tsc -p packages/site/tsconfig.json",
-    "test": "node --test \"packages/*/test/**/*.test.ts\"",
+    "test": "node --test \"packages/*/test/**/*.test.ts\" \"packages/site/src/**/*.test.ts\"",
     "validate": "node packages/pipeline/src/validate.ts",
     "geo:download": "node packages/pipeline/src/geo/download.ts",
     "migrate:cs1": "node packages/pipeline/src/cs1/migrate.ts",
