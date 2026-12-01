@@ -1,7 +1,9 @@
 // Build time only (page frontmatter): the files from npm run build:data, read once per build.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
+import { readIncidents } from "@oo/pipeline/build/site-data";
 import type { IncidentProps, PointCollection, SiteIndex, SiteStats } from "@oo/pipeline/build/types";
+import type { Incident } from "@oo/schema";
 import type { Cause } from "./causes.ts";
 
 /** Absolute folders from site.config.mjs, put in by astro.config.mjs (vite.define). */
@@ -48,6 +50,14 @@ export function referenceLabels(): ReferenceLabels {
     };
   }
   return labels;
+}
+
+let incidents: Incident[] | undefined;
+
+/** Every incident file (published, merged and retracted), checked like npm run validate, read once per build. */
+export function allIncidents(): Incident[] {
+  if (!incidents || import.meta.env.DEV) incidents = readIncidents(paths.dataDir, paths.referenceDir).map((f) => f.incident);
+  return incidents;
 }
 
 let props: IncidentProps[] | undefined;

@@ -2,18 +2,14 @@
 // /incident/<id>/: one page per incident file. A merged id sends the reader on to the incident it was merged
 // into; a retracted id says why it was taken down. Every piece of text from a source is escaped by Astro.
 import type { GetStaticPaths } from "astro";
-import { readIncidents } from "@oo/pipeline/build/site-data";
 import type { Incident } from "@oo/schema";
 import Base from "../../layouts/Base.astro";
-import { paths, referenceLabels } from "../../lib/data.ts";
+import { allIncidents, referenceLabels } from "../../lib/data.ts";
 import { incidentView } from "../../lib/incident.ts";
 import { href } from "../../lib/url.ts";
 
 export const getStaticPaths = (() =>
-  readIncidents(paths.dataDir, paths.referenceDir).map(({ incident }) => ({
-    params: { id: incident.id },
-    props: { incident },
-  }))) satisfies GetStaticPaths;
+  allIncidents().map((incident) => ({ params: { id: incident.id }, props: { incident } }))) satisfies GetStaticPaths;
 
 const { incident } = Astro.props as { incident: Incident };
 const labels = referenceLabels();

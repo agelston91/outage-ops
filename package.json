@@ -19,6 +19,7 @@
     "geo:download": "node packages/pipeline/src/geo/download.ts",
     "migrate:cs1": "node packages/pipeline/src/cs1/migrate.ts",
     "build:data": "node packages/pipeline/src/build/site-data.ts",
+    "docs:schema": "node packages/schema/scripts/data-dictionary.ts",
     "save:cs1-map": "node scripts/save-cs1-map.mjs",
     "dev": "npm run build:data && npm run dev -w @oo/site",
     "build": "npm run build:data && npm run build -w @oo/site",

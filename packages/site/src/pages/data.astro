@@ -1,15 +1,67 @@
 ---
+import { statSync } from "node:fs";
+import { join } from "node:path";
+import { Content as Dictionary } from "../content/generated/data-dictionary.md";
+import { Content as DataText } from "../content/pages/data.md";
 import Base from "../layouts/Base.astro";
+import { allIncidents, paths, siteIndex } from "../lib/data.ts";
+import { formatCount, formatDate } from "../lib/format.ts";
+import { href } from "../lib/url.ts";
+
+const { total, asOf } = siteIndex();
+const size = (file: string) => {
+  const bytes = statSync(join(paths.publicDir, "data", file)).size;
+  return bytes >= 1_000_000 ? `${(bytes / 1_000_000).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1000))} KB`;
+};
+const downloads = [
+  { file: "outages.csv", what: "one row per outage, for spreadsheets" },
+  { file: "outages.geojson", what: "every field of every outage, for maps and code" },
+].map((d) => ({ ...d, size: size(d.file) }));
+const retracted = allIncidents()
+  .filter((i) => i.status === "retracted")
+  .sort((a, b) => (a.id < b.id ? -1 : 1));
 ---
 
-<Base title="Data" current="data">
-  <div class="page prose">
+<Base title="Data" current="data" description="Every outage on the map as CSV and GeoJSON, under CC BY-NC-SA 4.0, with a data dictionary.">
+  <div class="page prose data-page">
     <h1>Data</h1>
-    <p class="lede">Every outage on the map, as files you can download and reuse.</p>
-    <h2 id="licence">Licence</h2>
-    <p>
-      The data is licensed under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>
-      and is built on the CyberSquirrel1 archive by Space Rogue.
+    <p class="lede">
+      Every outage on the map, as files to download and reuse: {formatCount(total)} outages, updated
+      {formatDate(asOf)}.
     </p>
+
+    <h2 id="downloads">Downloads</h2>
+    <ul class="downloads">
+      {
+        downloads.map((d) => (
+          <li>
+            <a href={href(`data/${d.file}`)} download data-download>{d.file}</a> ({d.size}): {d.what}.
+          </li>
+        ))
+      }
+    </ul>
+
+    <DataText />
+
+    <h2 id="dictionary">What each field holds</h2>
+    <p>Every outage is one JSON file in the project's <code>data/incidents/</code>, with these fields:</p>
+    <div class="table-scroll dictionary">
+      <Dictionary />
+    </div>
+
+    <h2 id="retracted">Retracted outages</h2>
+    {
+      retracted.length === 0 ? (
+        <p>None so far.</p>
+      ) : (
+        <ul class="retracted" data-testid="retracted">
+          {retracted.map((i) => (
+            <li>
+              <a href={href(`incident/${i.id}/`)}><code>{i.id}</code></a>: {i.title}. {i.retraction_reason}
+            </li>
+          ))}
+        </ul>
+      )
+    }
   </div>
 </Base>

@@ -22,6 +22,7 @@ An open, public map of power outages and what caused them: squirrels, birds, sto
 | `npm run geo:download` | Downloads the GeoNames gazetteer into `data/reference/geonames/` (git-ignored). `-- --from <dir>` copies already-downloaded files instead |
 | `npm run migrate:cs1` | Rebuilds `data/incidents/` and `docs/migration-report.md` from the archive. Byte-identical on every run |
 | `npm run build:data` | Builds the site's data files (index, year GeoJSON, stats, CSV and GeoJSON downloads) from the published incidents into `packages/site/public/data/` (git-ignored). `-- --data-dir <dir>` reads another data folder |
+| `npm run docs:schema` | Rewrites the Data page's data dictionary (`packages/site/src/content/generated/data-dictionary.md`) from the `.describe()` texts in `packages/schema/src/incident.ts`. Run it after changing a field; a test fails while it is stale |
 | `npm run build` | `build:data`, then the static site into `packages/site/dist/`. `SITE_URL=https://user.github.io/repo/` sets the site's base path |
 | `npm run dev` / `npm run preview` | `build:data`, then the Astro dev server / serves `packages/site/dist/` |
 | `npm run test:e2e` | Playwright browser tests. By default they build a test site from `packages/site/tests/fixtures/data` into `packages/site/.e2e/` (under `/oo-test/`, with test hooks). `OO_E2E=archive` tests `dist/` instead (run `npm run build` first); `OO_E2E=deployed OO_E2E_BASE_URL=<url>` runs the `@smoke` tests against a live site |
