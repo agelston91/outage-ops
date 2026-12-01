@@ -93,6 +93,8 @@ const IncidentObject = z
     targets: z.array(z.string().min(1)).optional(),
     fire: z.boolean().optional(),
     deaths: z.number().int().nonnegative().optional(),
+    /** CS1's Holiday column: the outage fell on a holiday. */
+    holiday: z.boolean().optional(),
     notes: z.string().min(1).optional(),
     sources: z.array(SourceSchema).min(1, "an incident needs at least one source"),
     origin: z.enum(["cs1", "intake", "tip", "lead", "manual"]),
