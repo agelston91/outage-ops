@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1630,
+  "customers": 8,
+  "date": "2015-03-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4876523,
+    "lat": 42.49999,
+    "lon": -96.40031,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1630",
+  "notes": "pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Sioux City",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "siouxlandnews.com",
+      "url": "http://siouxlandnews.com/archive/squirrel-blamed-for-morningside-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed for Morningside Power Outage"
+}

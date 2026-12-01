@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 554,
+  "customers": null,
+  "date": "2017-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4889426,
+    "lat": 40.12448,
+    "lon": -87.63002,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0554",
+  "origin": "cs1",
+  "place": {
+    "city": "Danville",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AmerenIllinois/status/877554984417718273"
+    }
+  ],
+  "status": "published",
+  "title": "Outage yesterday was from animal contact."
+}

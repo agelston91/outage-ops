@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1594,
+  "customers": 200,
+  "date": "2015-04-21",
+  "date_precision": "day",
+  "duration_min": 4320,
+  "geo": {
+    "geonames_id": 4781708,
+    "lat": 37.55376,
+    "lon": -77.46026,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1594",
+  "origin": "cs1",
+  "place": {
+    "city": "Richmond",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbc12.com",
+      "url": "http://www.nbc12.com/story/28861088/faye-tower-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels cause 3-day power outage at RRHA apartment building"
+}

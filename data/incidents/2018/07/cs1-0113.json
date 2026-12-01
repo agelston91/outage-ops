@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 113,
+  "customers": 15,
+  "date": "2018-07-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6089426,
+    "lat": 46.3168,
+    "lon": -79.46633,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0113",
+  "origin": "cs1",
+  "place": {
+    "city": "North Bay",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NBHydro/status/1014841194638200832"
+    }
+  ],
+  "status": "published",
+  "title": "There was a power outage on Plumtree Place.  The cause was animal contact with a transformer.  Approximately 15 customers were affected.  Power restored at 8 am"
+}

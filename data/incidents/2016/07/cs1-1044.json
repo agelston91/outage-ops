@@ -1,0 +1,34 @@
+{
+  "agent": "bear",
+  "cause": "animal",
+  "cs1_row": 1044,
+  "customers": null,
+  "date": "2016-07-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5416329,
+    "lat": 39.37221,
+    "lon": -104.85609,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1044",
+  "origin": "cs1",
+  "place": {
+    "city": "Castle Rock",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "9news.com",
+      "url": "http://www.9news.com/news/local/bear-causes-power-outage-in-castle-rock/262441872"
+    }
+  ],
+  "status": "published",
+  "title": "Bear causes power outage in Castle Rock"
+}

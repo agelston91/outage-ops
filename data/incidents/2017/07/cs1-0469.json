@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 469,
+  "customers": 1200,
+  "date": "2017-07-26",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 5248933,
+    "lat": 43.91499,
+    "lon": -87.74731,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0469",
+  "origin": "cs1",
+  "place": {
+    "city": "Cleveland",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "wsaw.com",
+      "url": "http://www.wsaw.com/content/news/1000-residents-in-Marathon-County-currently-without-power-cause-unknown-436870363.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Raccoon caused Wednesday night power outage in Marathon Co."
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2107,
+  "customers": 4200,
+  "date": "2013-10-10",
+  "date_precision": "day",
+  "duration_min": 7,
+  "geo": {
+    "geonames_id": 5392323,
+    "lat": 35.28275,
+    "lon": -120.65962,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2107",
+  "origin": "cs1",
+  "place": {
+    "city": "San Luis Obispo",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sanluisobispo.com",
+      "url": "http://www.sanluisobispo.com/2013/10/07/2722052/power-outage-in-slo-this-morning.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in SLO after bird flies into power line"
+}

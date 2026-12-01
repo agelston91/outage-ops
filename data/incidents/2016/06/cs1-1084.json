@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1084,
+  "customers": 2700,
+  "date": "2016-06-08",
+  "date_precision": "day",
+  "duration_min": 5,
+  "geo": {
+    "geonames_id": 4780577,
+    "lat": 37.0479,
+    "lon": -80.77979,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1084",
+  "origin": "cs1",
+  "place": {
+    "city": "Pulaski",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nrvnews.com",
+      "url": "http://nrvnews.com/pulaski-county/snake-blamed-for-one-of-two-power-outages/"
+    }
+  ],
+  "status": "published",
+  "title": "Snake blamed for one of two power outages"
+}

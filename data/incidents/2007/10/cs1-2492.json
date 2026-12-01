@@ -1,0 +1,35 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 2492,
+  "customers": 33340,
+  "date": "2007-10-22",
+  "date_precision": "day",
+  "duration_min": 54,
+  "geo": {
+    "geonames_id": 3454512,
+    "lat": -20.2475,
+    "lon": -50.11028,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2492",
+  "notes": "7 cities affected",
+  "origin": "cs1",
+  "place": {
+    "city": "Pedranópolis",
+    "country": "BR",
+    "region": "São Paulo"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "regiaonoroeste.com",
+      "url": "http://www.regiaonoroeste.com/portal/materias.php?id=10964"
+    }
+  ],
+  "status": "published",
+  "title": "Animal causes power outage in 7 cities"
+}

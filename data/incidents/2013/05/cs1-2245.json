@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2245,
+  "date": "2013-05-07",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4094212,
+    "lat": 33.61983,
+    "lon": -86.60888,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2245",
+  "origin": "cs1",
+  "place": {
+    "city": "Trussville",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/alabamapower/status/332124138909102081"
+    }
+  ],
+  "status": "published",
+  "title": "It looks like a squirrel knocked your power out last night.  Have a good day!"
+}

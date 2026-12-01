@@ -1,0 +1,34 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 838,
+  "customers": 70,
+  "date": "2016-11-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6217081,
+    "lat": -43.89834,
+    "lon": 171.73011,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-0838",
+  "origin": "cs1",
+  "place": {
+    "city": "Ashburton",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/the-press/news/mid-canterbury-selwyn/86813004/Cat-causes-power-outage-in-Ashburton"
+    }
+  ],
+  "status": "published",
+  "title": "Cat causes power outage in Ashburton"
+}

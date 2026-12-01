@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2170,
+  "date": "2013-08-03",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5143396,
+    "lat": 43.97478,
+    "lon": -75.91076,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2170",
+  "origin": "cs1",
+  "place": {
+    "city": "Watertown",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "myabc50.com",
+      "url": "http://www.myabc50.com/mostpopular/story/Squirrel-causes-power-outage-in-Jefferson-County/UN0Pl1LCv0eB19cn-yroeA.cspx"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Jefferson County"
+}

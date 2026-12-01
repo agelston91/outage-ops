@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 808,
+  "customers": null,
+  "date": "2016-12-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4930956,
+    "lat": 42.35843,
+    "lon": -71.05977,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0808",
+  "origin": "cs1",
+  "place": {
+    "city": "Boston",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bostonglobe.com",
+      "url": "http://www.bostonglobe.com/metro/2016/12/12/boston-common-squirrels-nuts-wires-for-holiday-lights/rhgOlIfgTQbUqjyLTCY07N/story.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Squirrels are ruining the lights on the Common Christmas tree"
+}

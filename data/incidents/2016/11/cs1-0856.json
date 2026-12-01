@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 856,
+  "customers": null,
+  "date": "2016-11-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5949568,
+    "lat": 49.13337,
+    "lon": -102.98422,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0856",
+  "origin": "cs1",
+  "place": {
+    "city": "Estevan",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/saskpower/status/794653619467341824"
+    }
+  ],
+  "status": "published",
+  "title": "Outage:  City of Estevan.  Cause:  Bird in Sub Station.  All power restored. #skoutage"
+}

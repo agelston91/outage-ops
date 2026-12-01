@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2558,
+  "customers": 1400,
+  "date": "1995-09-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5785965,
+    "lat": 47.30732,
+    "lon": -122.22845,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2558",
+  "origin": "cs1",
+  "place": {
+    "city": "Auburn",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "spokesman.com",
+      "url": "http://www.spokesman.com/stories/1995/sep/18/squirrel-blacks-out-miss-america-party/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blacks Out Miss America Party"
+}

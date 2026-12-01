@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1738,
+  "customers": 200,
+  "date": "2014-10-30",
+  "date_precision": "day",
+  "duration_min": 130,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5234141,
+    "lat": 42.85092,
+    "lon": -72.55787,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1738",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Brattleboro",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "reformer.com",
+      "url": "http://www.reformer.com/localnews/ci_26830298/squirrel-causes-main-street-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Main Street power outage"
+}

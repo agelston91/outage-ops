@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 779,
+  "customers": null,
+  "date": "2017-01-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4407308,
+    "lat": 37.6456,
+    "lon": -91.53598,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0779",
+  "origin": "cs1",
+  "place": {
+    "city": "Salem",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kspr.com",
+      "url": "http://www.kspr.com/content/news/Hundreds-still-without-power-410751025.html"
+    }
+  ],
+  "status": "published",
+  "title": "Hundreds still without power"
+}

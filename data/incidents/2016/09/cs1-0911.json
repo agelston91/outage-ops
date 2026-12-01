@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 911,
+  "customers": null,
+  "date": "2016-09-27",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 5793639,
+    "lat": 46.99651,
+    "lon": -120.54785,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0911",
+  "origin": "cs1",
+  "place": {
+    "city": "Ellensburg",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailyrecordnews.com",
+      "url": "http://www.dailyrecordnews.com/news/rat-cuts-power-to-ellensburg/article_39b042b1-b6fa-5a0c-9cbb-23db538361dd.html"
+    }
+  ],
+  "status": "published",
+  "title": "Rat cuts power to Ellensburg"
+}

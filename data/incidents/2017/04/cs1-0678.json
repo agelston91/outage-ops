@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 678,
+  "customers": null,
+  "date": "2017-04-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2654675,
+    "lat": 51.45523,
+    "lon": -2.59665,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0678",
+  "origin": "cs1",
+  "place": {
+    "city": "Bristol",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thesun.co.uk",
+      "url": "https://www.thesun.co.uk/news/3334733/bristol-residents-suffered-three-week-internet-blackout-after-sewer-rats-gnawed-through-broadband-cables/"
+    }
+  ],
+  "status": "published",
+  "title": "Bristol residents suffered three week internet blackout after sewer RATS gnawed through broadband cables"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2522,
+  "customers": 14000,
+  "date": "2005-03-03",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 1850147,
+    "lat": 35.6895,
+    "lon": 139.69171,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2522",
+  "notes": "caused a power failure to a bullet train",
+  "origin": "cs1",
+  "place": {
+    "city": "Tokyo",
+    "country": "JP"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2005/05/03/Snake-short-circuits-bullet-trains/UPI-45871115153061/?st_rec=61021186514961"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Snake short circuits bullet trains"
+}

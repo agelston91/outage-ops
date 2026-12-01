@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1248,
+  "customers": null,
+  "date": "2015-12-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4880889,
+    "lat": 42.49276,
+    "lon": -92.34296,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1248",
+  "notes": "city's storm water pumps causing flood",
+  "origin": "cs1",
+  "place": {
+    "city": "Waterloo",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wcfcourier.com",
+      "url": "http://wcfcourier.com/news/local/video-power-failure-floods-highway-underpass/article_e793a79d-e5db-521b-abab-d9968d9789fc.html"
+    }
+  ],
+  "status": "published",
+  "title": "Flooded underpass was caused by bird"
+}

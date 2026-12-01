@@ -1,0 +1,38 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 604,
+  "customers": null,
+  "date": "2017-05-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4722241,
+    "lat": 33.66316,
+    "lon": -95.46245,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0604",
+  "origin": "cs1",
+  "place": {
+    "city": "Reno",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "eparisextra.com",
+      "url": "https://eparisextra.com/blog/2017/05/31/snake-causes-electricty-disruption-lamar-county-residents/"
+    },
+    {
+      "publisher": "ketr.org",
+      "url": "http://ketr.org/post/snakes-cause-power-outage-lamar-county"
+    }
+  ],
+  "status": "published",
+  "title": "Snake Causes Electricity Disruption for Lamar County Residents"
+}

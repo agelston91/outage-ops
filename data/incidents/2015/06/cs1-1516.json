@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1516,
+  "customers": 3000,
+  "date": "2015-06-16",
+  "date_precision": "day",
+  "duration_min": 56,
+  "geo": {
+    "geonames_id": 5225809,
+    "lat": 42.00288,
+    "lon": -71.51478,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1516",
+  "origin": "cs1",
+  "place": {
+    "city": "Woonsocket",
+    "country": "US",
+    "region": "RI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.valleybreeze.com",
+      "url": "http://m.valleybreeze.com/2015-06-16/woonsocket-north-smithfield/clumsy-bird-woonsocket-shuts-down-power-3000#.VYDJplL3bCQ"
+    }
+  ],
+  "status": "published",
+  "title": "Clumsy bird in Woonsocket shuts down power to 3,000"
+}

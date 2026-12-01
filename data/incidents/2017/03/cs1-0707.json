@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 707,
+  "customers": null,
+  "date": "2017-03-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1614295,
+    "lat": 12.93333,
+    "lon": 100.88333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0707",
+  "origin": "cs1",
+  "place": {
+    "city": "Pattaya",
+    "country": "TH",
+    "region": "Chon Buri"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pattayaone.news",
+      "url": "http://pattayaone.news/en/dead-squirrel-blamed/"
+    }
+  ],
+  "status": "published",
+  "title": "Dead squirrel blamed for messing up the beach in Pattaya!"
+}

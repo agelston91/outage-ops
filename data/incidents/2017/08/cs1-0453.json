@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 453,
+  "customers": 7300,
+  "date": "2017-08-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.85293,
+    "lon": -75.97799,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0453",
+  "origin": "cs1",
+  "place": {
+    "city": "Virgina Beach",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pilotonline.com",
+      "url": "https://pilotonline.com/news/local/goose-caused-a-power-outage-for-about-in-virginia-beach/article_4a50c298-9886-5e2b-af66-46110d0e8b22.html"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "A goose flew into a power line in Virginia Beach, leaving more than 7,000 without power"
+}

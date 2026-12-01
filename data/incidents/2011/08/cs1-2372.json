@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2372,
+  "customers": 3323,
+  "date": "2011-08-12",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 4994358,
+    "lat": 42.96336,
+    "lon": -85.66809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2372",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Rapids",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/grand-rapids/index.ssf/2011/08/errant_squirrel_disrupts_power.html"
+    }
+  ],
+  "status": "published",
+  "title": "Errant squirrel disrupts power to 3,300 customers on Grand Rapids' east side"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 600,
+  "customers": 823,
+  "date": "2017-06-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2179103,
+    "lat": -36.83333,
+    "lon": 175.7,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0600",
+  "origin": "cs1",
+  "place": {
+    "city": "Whitianga",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/national/93332893/power-cut-to-823-properties-in-whitianga"
+    }
+  ],
+  "status": "published",
+  "title": "Power cut to 823 properties in Whitianga caused by 'bird strike'"
+}

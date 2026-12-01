@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 449,
+  "customers": null,
+  "date": "2017-08-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3016667,
+    "lat": 43.45491,
+    "lon": 5.46913,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0449",
+  "origin": "cs1",
+  "place": {
+    "city": "Gardanne",
+    "country": "FR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "laprovence.com",
+      "url": "http://www.laprovence.com/article/edition-aix-pays-daix/4564408/un-rat-a-lorigine-dune-serie-de-coupures-de-courant.html"
+    }
+  ],
+  "status": "published",
+  "title": "A rat at the origin of a series of power cuts in Gardanne"
+}

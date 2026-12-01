@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 507,
+  "customers": null,
+  "date": "2017-07-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5076020,
+    "lat": 41.02612,
+    "lon": -98.91258,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0507",
+  "origin": "cs1",
+  "place": {
+    "city": "Ravenna",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "theindependent.com",
+      "url": "http://www.theindependent.com/news/local/ravenna-loses-power-tuesday-afternoon/article_0070b10e-6680-11e7-bf56-3bbdd21c63de.html"
+    },
+    {
+      "publisher": "kearneyhub.com",
+      "url": "http://www.kearneyhub.com/news/local/bird-cause-for-power-outage-in-ravenna/article_49fdcc74-d947-5300-82e2-d61bcd6ceb98.html"
+    }
+  ],
+  "status": "published",
+  "title": "Ravenna loses power Tuesday afternoon"
+}

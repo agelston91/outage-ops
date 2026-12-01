@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 533,
+  "customers": null,
+  "date": "2017-07-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 46.87386,
+    "lon": -96.76951,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0533",
+  "origin": "cs1",
+  "place": {
+    "city": "Moorehead",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/mpsutility/status/881522697913729024"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage caused by squirrel on riser at 24th Ave S and 14 St. Power restored to most customers affected and others will be on shortly."
+}

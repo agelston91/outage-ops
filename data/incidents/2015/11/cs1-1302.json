@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1302,
+  "customers": null,
+  "date": "2015-11-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 34.71454,
+    "lon": -86.60305,
+    "precision": "city",
+    "source": "override"
+  },
+  "holiday": true,
+  "id": "cs1-1302",
+  "origin": "cs1",
+  "place": {
+    "city": "West Huntsville",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/hsvutilities/status/664662083749978112"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in West HSV. Outage was caused by a raccoon getting into the substation."
+}

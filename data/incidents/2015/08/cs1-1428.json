@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1428,
+  "customers": null,
+  "date": "2015-08-19",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 4550374,
+    "lat": 35.46037,
+    "lon": -94.78745,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1428",
+  "origin": "cs1",
+  "place": {
+    "city": "Sallisaw",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sequoyahcountytimes.com",
+      "url": "http://www.sequoyahcountytimes.com/news/article_8fc4d012-467d-11e5-9b28-ef9d49da514d.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird blamed for power outage"
+}

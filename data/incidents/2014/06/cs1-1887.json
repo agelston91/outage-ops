@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1887,
+  "customers": null,
+  "date": "2014-06-23",
+  "date_precision": "day",
+  "duration_min": 150,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2825297,
+    "lat": 48.78232,
+    "lon": 9.17702,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1887",
+  "notes": "grass fire, pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Illerkirchberg",
+    "country": "DE",
+    "region": "Baden-Württemberg"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "swp.de",
+      "url": "http://www.swp.de/ulm/lokales/alb_donau/Kraehe-verursacht-Stromausfall-in-Illerkirchberg;art4299,2668415"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Krähe verursacht Stromausfall in Illerkirchberg"
+}

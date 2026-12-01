@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 148,
+  "customers": 1300,
+  "date": "2018-06-14",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4834157,
+    "lat": 41.14121,
+    "lon": -73.26373,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0148",
+  "origin": "cs1",
+  "place": {
+    "city": "Fairfield",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kicks1055.com",
+      "url": "http://kicks1055.com/squirrel-causes-power-outage-to-1300-customers/"
+    }
+  ],
+  "status": "published",
+  "title": "CONNECTICUT SQUIRREL CAUSES POWER OUTAGE TO 1,300 CUSTOMERS"
+}

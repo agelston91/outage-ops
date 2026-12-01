@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1460,
+  "customers": 900,
+  "date": "2015-07-28",
+  "date_precision": "day",
+  "duration_min": 300,
+  "geo": {
+    "geonames_id": 4839568,
+    "lat": 41.32788,
+    "lon": -71.99063,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1460",
+  "origin": "cs1",
+  "place": {
+    "city": "Noank",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theday.com",
+      "url": "http://www.theday.com/article/20150727/NWS01/150729340"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Large, empty bird's nest causes power outage in Noank"
+}

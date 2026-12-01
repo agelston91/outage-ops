@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 967,
+  "customers": 140,
+  "date": "2016-08-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5846901,
+    "lat": 59.23595,
+    "lon": -135.44533,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0967",
+  "origin": "cs1",
+  "place": {
+    "city": "Haines",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "khns.org",
+      "url": "http://khns.org/apt-birds-to-blame-for-two-recent-power-outages"
+    }
+  ],
+  "species": "Eagle",
+  "status": "published",
+  "title": "AP&T: Birds to blame for two recent power outages"
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2077,
+  "customers": null,
+  "date": "2013-11-06",
+  "date_precision": "day",
+  "duration_min": 143,
+  "geo": {
+    "geonames_id": 4878703,
+    "lat": 41.99555,
+    "lon": -92.57686,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2077",
+  "notes": "interupted voting",
+  "origin": "cs1",
+  "place": {
+    "city": "Toledo",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "tamatoledonews.com",
+      "url": "http://www.tamatoledonews.com/page/content.detail/id/516222/Power-restored-to-Toledo-voting--west-side.html?nav=5006"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "government"
+  ],
+  "title": "Power restored to Toledo voting, west side"
+}

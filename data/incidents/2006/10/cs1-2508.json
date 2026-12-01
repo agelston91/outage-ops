@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2508,
+  "customers": null,
+  "date": "2006-10-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 16.87392,
+    "lon": -99.82259,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2508",
+  "origin": "cs1",
+  "place": {
+    "city": "La Sabana",
+    "country": "MX",
+    "region": "Guerrero"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wvw.aldia.cr",
+      "url": "http://wvw.aldia.cr/ad_ee/2006/octubre/26/nacionales873379.html"
+    }
+  ],
+  "status": "published",
+  "title": "44 animals found between cables"
+}

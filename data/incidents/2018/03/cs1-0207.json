@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 207,
+  "customers": 1,
+  "date": "2018-03-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4480219,
+    "lat": 35.74541,
+    "lon": -81.68482,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0207",
+  "origin": "cs1",
+  "place": {
+    "city": "Morganton",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "morganton.com",
+      "url": "http://www.morganton.com/news/squirrel-causes-fire-that-destroys-home/article_4827faca-3132-11e8-afed-1f52b4d8382f.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes fire that destroys home"
+}

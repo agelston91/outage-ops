@@ -1,0 +1,32 @@
+{
+  "agent": "bat",
+  "cause": "animal",
+  "cs1_row": 2265,
+  "date": "2013-01-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2146268,
+    "lat": -27.56056,
+    "lon": 151.95386,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2265",
+  "origin": "cs1",
+  "place": {
+    "city": "Toowoomba",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thechronicle.com.au",
+      "url": "http://www.thechronicle.com.au/news/north-toowoomba-residents-lose-power-overnight/1710818/"
+    }
+  ],
+  "status": "published",
+  "title": "Bats on the lines cause North Toowoomba power outage"
+}

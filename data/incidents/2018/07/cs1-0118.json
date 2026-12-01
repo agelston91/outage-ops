@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 118,
+  "customers": 17000,
+  "date": "2018-07-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5382232,
+    "lat": 38.23242,
+    "lon": -122.63665,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0118",
+  "origin": "cs1",
+  "place": {
+    "city": "Petaluma",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pressdemocrat.com",
+      "url": "http://www.pressdemocrat.com/news/8491633-181/widespread-power-outage-affects-nearly"
+    }
+  ],
+  "status": "published",
+  "title": "PG&E: Bird strike responsible for widespread power outage in Petaluma"
+}

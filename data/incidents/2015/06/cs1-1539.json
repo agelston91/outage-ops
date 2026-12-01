@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1539,
+  "customers": null,
+  "date": "2015-06-03",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 4985180,
+    "lat": 43.59447,
+    "lon": -83.88886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1539",
+  "origin": "cs1",
+  "place": {
+    "city": "Bay City",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/bay-city/index.ssf/2015/06/squirrel_causes_power_outage_i.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Bay City's South End"
+}

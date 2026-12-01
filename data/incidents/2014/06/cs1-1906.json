@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1906,
+  "customers": 5100,
+  "date": "2014-06-11",
+  "date_precision": "day",
+  "duration_min": 95,
+  "geo": {
+    "geonames_id": 5713587,
+    "lat": 44.05817,
+    "lon": -121.31531,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1906",
+  "origin": "cs1",
+  "place": {
+    "city": "Bend",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktvz.com",
+      "url": "http://www.ktvz.com/news/wayward-squirrel-sparks-large-bend-power-outage/26438360"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "broadcast",
+    "courthouse"
+  ],
+  "title": "Bend power back after squirrel sparks major outage"
+}

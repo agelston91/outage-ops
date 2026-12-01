@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 767,
+  "customers": null,
+  "date": "2017-01-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5263045,
+    "lat": 43.0389,
+    "lon": -87.90647,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0767",
+  "origin": "cs1",
+  "place": {
+    "city": "Liberty Grove",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/WIPublicService/status/824670884027834369"
+    }
+  ],
+  "status": "published",
+  "title": "Outage caused by a squirrel contacting a piece of equipment."
+}

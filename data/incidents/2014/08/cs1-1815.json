@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1815,
+  "customers": 2900,
+  "date": "2014-08-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5375480,
+    "lat": 37.38605,
+    "lon": -122.08385,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1815",
+  "origin": "cs1",
+  "place": {
+    "city": "Mountain View",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mv-voice.com",
+      "url": "http://www.mv-voice.com/news/2014/08/22/power-outage-hits-mountain-view-again"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Power outage hits Mountain View, again"
+}

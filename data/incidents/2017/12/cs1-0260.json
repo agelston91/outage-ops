@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 260,
+  "customers": 543,
+  "date": "2017-12-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4254797,
+    "lat": 38.04921,
+    "lon": -87.27417,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0260",
+  "origin": "cs1",
+  "place": {
+    "city": "Boonville",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/VectrenStorm/status/942415787884720128"
+    }
+  ],
+  "status": "published",
+  "title": "543 total estimated electric customers without power in Boonville near Maple Grove Rd & Rockport Rd."
+}

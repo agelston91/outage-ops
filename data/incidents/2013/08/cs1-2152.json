@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2152,
+  "date": "2013-08-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5404476,
+    "lat": 39.15017,
+    "lon": -123.20778,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2152",
+  "origin": "cs1",
+  "place": {
+    "city": "Ukiah",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ukiahdailyjournal.com",
+      "url": "http://www.ukiahdailyjournal.com/news/ci_23924433/park-fenced-off-at-grace-hudson-museum-ukiah"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Friday morning outage in Ukiah CA"
+}

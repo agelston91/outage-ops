@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1641,
+  "customers": 2800,
+  "date": "2015-03-09",
+  "date_precision": "day",
+  "duration_min": 370,
+  "geo": {
+    "geonames_id": 6028050,
+    "lat": 54.7669,
+    "lon": -111.96861,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1641",
+  "origin": "cs1",
+  "place": {
+    "city": "Lac La Biche County",
+    "country": "CA",
+    "region": "AB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "laclabichepost.com",
+      "url": "http://www.laclabichepost.com/article/20150309/LLB08/150309980/0/"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "title": "Region-wide power outage caused by unlucky raven"
+}

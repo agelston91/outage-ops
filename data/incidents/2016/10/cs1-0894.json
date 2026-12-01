@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 894,
+  "customers": 3776,
+  "date": "2016-10-15",
+  "date_precision": "day",
+  "duration_min": 126,
+  "geo": {
+    "geonames_id": 5259169,
+    "lat": 42.59168,
+    "lon": -88.43343,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0894",
+  "origin": "cs1",
+  "place": {
+    "city": "Lake Geneva",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gazettextra.com",
+      "url": "http://www.gazettextra.com/20161015/squirrel_causes_lake_geneva_power_outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Lake Geneva power outage"
+}

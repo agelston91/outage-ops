@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2215,
+  "date": "2013-06-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5201027,
+    "lat": 40.19981,
+    "lon": -76.73108,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2215",
+  "origin": "cs1",
+  "place": {
+    "city": "Middletown",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox43.com",
+      "url": "http://fox43.com/2013/06/17/squirrel-causes-power-outage-in-middletown/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Middletown"
+}

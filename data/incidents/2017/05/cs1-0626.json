@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 626,
+  "customers": null,
+  "date": "2017-05-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 34.93525,
+    "lon": -119.61513,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0626",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Cuyama",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "noozhawk.com",
+      "url": "https://www.noozhawk.com/article/cuyama_fire_started_by_bird_striking_power_line"
+    }
+  ],
+  "status": "published",
+  "title": "Fire Officials Say Cuyama Fire Started by Bird Striking Power Line"
+}

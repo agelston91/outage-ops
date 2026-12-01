@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1418,
+  "customers": null,
+  "date": "2015-08-27",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 3903987,
+    "lat": -19.03332,
+    "lon": -65.26274,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-1418",
+  "origin": "cs1",
+  "place": {
+    "city": "Sucre Province",
+    "country": "BO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "correodelsur.com",
+      "url": "http://correodelsur.com/local/20150827_ratas-se-comen-los-cables-y-provocan-un-corte-de-luz.html"
+    }
+  ],
+  "status": "published",
+  "title": "Rats eat cables and cause a power outage"
+}

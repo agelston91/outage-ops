@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1873,
+  "customers": 3200,
+  "date": "2014-07-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4516989,
+    "lat": 39.54007,
+    "lon": -82.4071,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1873",
+  "origin": "cs1",
+  "place": {
+    "city": "Logan",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "logandaily.com",
+      "url": "http://www.logandaily.com/news/squirrel-takes-out-substation-leaving-over-power-outages-in-hocking/article_070a31e9-f185-5f6b-a50d-d0cfea736905.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "bank"
+  ],
+  "title": "Squirrel takes out substation leaving over 3,200 power outages in Hocking County http://t.co/t3eiHLDaNh - Logan OH"
+}

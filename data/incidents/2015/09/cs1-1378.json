@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1378,
+  "customers": 5000,
+  "date": "2015-09-29",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 29.98307,
+    "lon": -81.85789,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1378",
+  "origin": "cs1",
+  "place": {
+    "city": "Clay County",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "actionnewsjax.com",
+      "url": "http://www.actionnewsjax.com/news/news/local/snake-causes-power-outage-clay-county-again/nnq8x"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage in Clay County, again"
+}

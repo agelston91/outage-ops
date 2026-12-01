@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1601,
+  "customers": null,
+  "date": "2015-04-14",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4074267,
+    "lat": 34.69926,
+    "lon": -86.74833,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1601",
+  "origin": "cs1",
+  "place": {
+    "city": "Madison",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "waff.com",
+      "url": "http://www.waff.com/story/28796097/huntsville-utilities-blames-squirrel-for-power-failure"
+    }
+  ],
+  "status": "published",
+  "title": "Huntsville Utilities blames squirrel for power failure"
+}

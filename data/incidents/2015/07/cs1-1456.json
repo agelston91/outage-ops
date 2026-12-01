@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1456,
+  "customers": 302,
+  "date": "2015-07-29",
+  "date_precision": "day",
+  "duration_min": 60,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5749352,
+    "lat": 43.2165,
+    "lon": -123.34174,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1456",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Roseburg",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nrtoday.com",
+      "url": "http://www.nrtoday.com/news/17465894-113/bird-hits-transformer-causes-grass-fire-and-power"
+    }
+  ],
+  "status": "published",
+  "title": "Bird hits transformer, causes grass fire and power outage"
+}

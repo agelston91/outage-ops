@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 564,
+  "customers": 1400,
+  "date": "2017-06-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5139568,
+    "lat": 40.56233,
+    "lon": -74.13986,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0564",
+  "origin": "cs1",
+  "place": {
+    "city": "Staten Island",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "silive.com",
+      "url": "http://www.silive.com/news/2017/06/more_than_1400_con_ed_customer.html"
+    }
+  ],
+  "status": "published",
+  "title": "Reason for large power outage: A squirrel"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2099,
+  "customers": 1800,
+  "date": "2013-10-15",
+  "date_precision": "day",
+  "duration_min": 69,
+  "geo": {
+    "geonames_id": 5261457,
+    "lat": 43.07305,
+    "lon": -89.40123,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2099",
+  "origin": "cs1",
+  "place": {
+    "city": "Madison",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "host.madison.com",
+      "url": "http://host.madison.com/news/local/hour-long-power-outage-on-far-west-side-caused-by/article_1d2b8641-c854-5ef8-9fdd-f8349b92279c.html"
+    }
+  ],
+  "status": "published",
+  "title": "Hour-long power outage on Far West Side caused by squirrel"
+}

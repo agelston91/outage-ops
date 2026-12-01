@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1504,
+  "customers": null,
+  "date": "2015-06-22",
+  "date_precision": "day",
+  "duration_min": 210,
+  "geo": {
+    "geonames_id": 4407308,
+    "lat": 37.6456,
+    "lon": -91.53598,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1504",
+  "origin": "cs1",
+  "place": {
+    "city": "Salem",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thesalemnewsonline.com",
+      "url": "http://www.thesalemnewsonline.com/news/article_59cc60ae-18ee-11e5-bab6-371a96622a87.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage plunges Salem into darkness"
+}

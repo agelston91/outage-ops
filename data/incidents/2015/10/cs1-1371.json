@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1371,
+  "customers": 1900,
+  "date": "2015-10-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 39.41427,
+    "lon": -77.41054,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1371",
+  "origin": "cs1",
+  "place": {
+    "city": "Fredrick",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "baltimoresun.com",
+      "url": "http://www.baltimoresun.com/news/maryland/bs-md-frederick-squirrel-power-outage-20151003-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes 1,900 power outages in Frederick"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 657,
+  "customers": null,
+  "date": "2017-04-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4228147,
+    "lat": 30.83334,
+    "lon": -83.28032,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0657",
+  "origin": "cs1",
+  "place": {
+    "city": "Valdosta",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "valdostadailytimes.com",
+      "url": "http://www.valdostadailytimes.com/news/update-raccoon-causes-major-power-outage-bemiss-and-perimeter-area/article_94755854-2c84-11e7-b184-db880cb13043.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "UPDATE: Power restored after raccoon causes major power outage Bemiss and Perimeter area"
+}

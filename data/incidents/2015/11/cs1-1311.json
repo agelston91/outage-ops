@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1311,
+  "customers": 2700,
+  "date": "2015-11-04",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4776024,
+    "lat": 36.98038,
+    "lon": -76.42975,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1311",
+  "origin": "cs1",
+  "place": {
+    "city": "Newport News",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailypress.com",
+      "url": "http://www.dailypress.com/news/newport-news/dp-more-than-2-700-without-power-in-newport-news-20151103-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake caused electricity outage in Newport News; 300 still without power, official says"
+}

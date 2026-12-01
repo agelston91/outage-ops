@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 1821,
+  "customers": null,
+  "date": "2014-08-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2947421,
+    "lat": 51.83879,
+    "lon": 6.61531,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1821",
+  "origin": "cs1",
+  "place": {
+    "city": "Bocholt",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbv-net.de",
+      "url": "http://www.bbv-net.de/lokales/bocholt_artikel,-Katze-loest-Stromausfall-in-Bocholt-aus-_arid,390679.html"
+    }
+  ],
+  "status": "published",
+  "title": "Katze löst Stromausfall in Bocholt aus"
+}

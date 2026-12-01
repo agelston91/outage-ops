@@ -1,0 +1,31 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2232,
+  "date": "2013-06-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2650225,
+    "lat": 55.95206,
+    "lon": -3.19648,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2232",
+  "origin": "cs1",
+  "place": {
+    "city": "Edinburgh",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "express.co.uk",
+      "url": "http://www.express.co.uk/news/uk/405090/Bowlers-go-nuts-at-squirrel-invaders"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels cause roof cave in at Northern Bowling Club in Edinburgh"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 24,
+  "customers": 1600,
+  "date": "2018-12-18",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4603284,
+    "lat": 35.44285,
+    "lon": -84.59299,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0024",
+  "origin": "cs1",
+  "place": {
+    "city": "Athens",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wrcbtv.com",
+      "url": "http://www.wrcbtv.com/story/39661748/squirrel-to-blame-for-athens-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for Athens power outage"
+}

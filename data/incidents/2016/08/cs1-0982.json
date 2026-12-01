@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 982,
+  "customers": 5200,
+  "date": "2016-08-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.85293,
+    "lon": -75.97799,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0982",
+  "origin": "cs1",
+  "place": {
+    "city": "Virgina Beach",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wavy.com",
+      "url": "http://wavy.com/2016/08/10/animal-gets-into-power-equipment-causes-outage-for-5200-in-va-beach/"
+    }
+  ],
+  "status": "published",
+  "title": "Animal gets into power equipment, causes outage for 5,200 in Va. Beach"
+}

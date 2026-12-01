@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2445,
+  "customers": null,
+  "date": "2009-09-21",
+  "date_precision": "day",
+  "duration_min": 210,
+  "geo": {
+    "geonames_id": 4984247,
+    "lat": 42.27756,
+    "lon": -83.74088,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2445",
+  "origin": "cs1",
+  "place": {
+    "city": "Ann Arbor",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "michigandaily.com",
+      "url": "https://www.michigandaily.com/content/squirrel-causes-major-campus-power-outage"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Squirrel causes major campus power outage"
+}

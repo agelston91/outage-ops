@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1836,
+  "customers": null,
+  "date": "2014-07-28",
+  "date_precision": "day",
+  "duration_min": 29,
+  "geo": {
+    "geonames_id": 4389418,
+    "lat": 39.70838,
+    "lon": -91.35848,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1836",
+  "origin": "cs1",
+  "place": {
+    "city": "Hannibal",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hannibal.net",
+      "url": "http://www.hannibal.net/article/20140730/NEWS/140739883/-1/news"
+    }
+  ],
+  "status": "published",
+  "title": "Two power outages reported"
+}

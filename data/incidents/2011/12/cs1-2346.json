@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2346,
+  "date": "2011-12-22",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4726206,
+    "lat": 29.42412,
+    "lon": -98.49363,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2346",
+  "origin": "cs1",
+  "place": {
+    "city": "San Antonio",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "blog.mysanantonio.com",
+      "url": "http://blog.mysanantonio.com/downtown/2011/12/squirrels-chewing-through-new-led-christmas-lights/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Squirrels chewing through River Walk’s LED Christmas lights"
+}

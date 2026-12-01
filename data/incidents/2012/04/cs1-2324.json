@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2324,
+  "date": "2012-04-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5640350,
+    "lat": 45.78329,
+    "lon": -108.50069,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2324",
+  "origin": "cs1",
+  "place": {
+    "city": "Billings",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kulr8.com",
+      "url": "http://www.kulr8.com/news/local/Critter-Causes-Power-Outage-147362705.html"
+    }
+  ],
+  "status": "published",
+  "title": "CRITTER CAUSES POWER OUTAGE"
+}

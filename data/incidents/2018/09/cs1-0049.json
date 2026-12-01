@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 49,
+  "customers": 1000,
+  "date": "2018-09-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 32.35126,
+    "lon": -95.30106,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0049",
+  "origin": "cs1",
+  "place": {
+    "city": "South Tyler",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbs19.tv",
+      "url": "https://www.cbs19.tv/article/news/local/squirrel-causes-power-outage-in-south-tyler-more-than-1000-affected/501-593537474"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in South Tyler, more than 1,000 affected"
+}

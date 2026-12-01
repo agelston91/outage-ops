@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1889,
+  "customers": 4535,
+  "date": "2014-06-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4994358,
+    "lat": 42.96336,
+    "lon": -85.66809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1889",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Rapids",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.woodradio.com",
+      "url": "http://m.woodradio.com/articles/wood-news-125494/updatedconsumers-energy-isolated-outages-gr-belmont-12490750"
+    }
+  ],
+  "status": "published",
+  "title": "Consumers Energy says the cause of this morning's power outage was a squirrel"
+}

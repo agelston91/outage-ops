@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 686,
+  "customers": 3100,
+  "date": "2017-04-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 12070755,
+    "lat": 50.0088,
+    "lon": -119.39672,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0686",
+  "origin": "cs1",
+  "place": {
+    "city": "Lake Country",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "https://www.castanet.net/news/Kelowna/194244/Power-is-back-on"
+    }
+  ],
+  "status": "published",
+  "title": "Power is back on"
+}

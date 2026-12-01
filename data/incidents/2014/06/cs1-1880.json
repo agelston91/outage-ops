@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1880,
+  "customers": null,
+  "date": "2014-06-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3531732,
+    "lat": 19.84073,
+    "lon": -90.51676,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1880",
+  "origin": "cs1",
+  "place": {
+    "city": "Campeche",
+    "country": "MX",
+    "region": "Campeche"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "expresocampeche.com",
+      "url": "http://expresocampeche.com/notas/estado/2014/06/27/paloma-provoca-corto-circuito/"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Paloma provoca corto circuito"
+}

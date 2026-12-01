@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1236,
+  "customers": 1000,
+  "date": "2016-01-10",
+  "date_precision": "day",
+  "duration_min": 52,
+  "geo": {
+    "geonames_id": 4160983,
+    "lat": 28.30468,
+    "lon": -81.41667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1236",
+  "origin": "cs1",
+  "place": {
+    "city": "Kissimmee",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "clickorlando.com",
+      "url": "http://www.clickorlando.com/news/vulture-causes-power-outage-in-kissimmee"
+    }
+  ],
+  "species": "Vulture",
+  "status": "published",
+  "title": "Vulture causes power outage in Kissimmee"
+}

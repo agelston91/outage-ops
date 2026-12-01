@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 205,
+  "customers": 1170,
+  "date": "2018-04-06",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "lat": 40.82982,
+    "lon": -74.24015,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0205",
+  "origin": "cs1",
+  "place": {
+    "city": "Vernon",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "parkbench.com",
+      "url": "https://parkbench.com/news/squirrel-in-substation-sparks-vernon-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel in substation sparks Vernon power outage"
+}

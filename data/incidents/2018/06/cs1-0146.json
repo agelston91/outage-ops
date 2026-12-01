@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 146,
+  "customers": 1207,
+  "date": "2018-06-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 37.97476,
+    "lon": -87.55585,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0146",
+  "origin": "cs1",
+  "place": {
+    "city": "Evensville",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/VectrenStorm/status/1007479490405195777"
+    }
+  ],
+  "status": "published",
+  "title": "All have been restored.  Outage caused by raccoon that got into the substation"
+}

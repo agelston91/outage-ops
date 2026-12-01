@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 906,
+  "customers": 3500,
+  "date": "2016-10-02",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5666639,
+    "lat": 46.87215,
+    "lon": -113.994,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0906",
+  "origin": "cs1",
+  "place": {
+    "city": "Missoula",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kbzk.com",
+      "url": "http://www.kbzk.com/story/33298897/squirrels-knock-out-power-to-thousands-in-missoula"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels knock out power to thousands in Missoula"
+}

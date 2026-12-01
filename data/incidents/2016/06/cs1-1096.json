@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1096,
+  "customers": 1800,
+  "date": "2016-06-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5238609,
+    "lat": 44.63977,
+    "lon": -73.11041,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1096",
+  "origin": "cs1",
+  "place": {
+    "city": "Milton",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mychamplainvalley.com",
+      "url": "http://www.mychamplainvalley.com/news/osprey-nests-to-cause-power-outage"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Osprey Nests to Cause Power Outage"
+}

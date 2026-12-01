@@ -1,0 +1,35 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 2327,
+  "date": "2012-04-07",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5325371,
+    "lat": 35.17998,
+    "lon": -120.73184,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2327",
+  "origin": "cs1",
+  "place": {
+    "city": "Avila Beach",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "usnews.nbcnews.com",
+      "url": "http://usnews.nbcnews.com/_news/2012/04/27/11432974-diablo-canyon-nuclear-plant-in-california-knocked-offline-by-jellyfish-like-creature-called-salp"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "nuclear_plant"
+  ],
+  "title": "Diablo Canyon nuclear plant in California knocked offline by jellyfish-like creature called salp"
+}

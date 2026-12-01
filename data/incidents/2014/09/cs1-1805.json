@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1805,
+  "customers": 11000,
+  "date": "2014-09-08",
+  "date_precision": "day",
+  "duration_min": 195,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5084868,
+    "lat": 43.20814,
+    "lon": -71.53757,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1805",
+  "notes": "pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Concord",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.wmur.com",
+      "url": "http://m.wmur.com/news/power-out-for-10000-in-concord-area/27941972"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes large power outage in Concord"
+}

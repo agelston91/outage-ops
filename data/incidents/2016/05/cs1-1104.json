@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1104,
+  "customers": 174,
+  "date": "2016-05-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 41.43509,
+    "lon": -74.26015,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1104",
+  "origin": "cs1",
+  "place": {
+    "city": "Hamptonburgh",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "recordonline.com",
+      "url": "http://www.recordonline.com/article/20160524/NEWS/160529731"
+    }
+  ],
+  "status": "published",
+  "title": "Power update: Hamptonburgh outage repaired; Cornwall power should be restored by 11"
+}

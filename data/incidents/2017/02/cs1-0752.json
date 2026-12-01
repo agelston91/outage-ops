@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 752,
+  "customers": 4400,
+  "date": "2017-02-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2961107,
+    "lat": 53.555,
+    "lon": -6.79167,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0752",
+  "origin": "cs1",
+  "place": {
+    "city": "Trim",
+    "country": "IE",
+    "region": "County Meath"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "meathchronicle.ie",
+      "url": "http://www.meathchronicle.ie/news/roundup/articles/2017/02/14/4134856-major-power-outage-in-trim/"
+    }
+  ],
+  "status": "published",
+  "title": "Update - Power restored to 3,200 customers in Trim"
+}

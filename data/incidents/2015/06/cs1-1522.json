@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1522,
+  "customers": null,
+  "date": "2015-06-12",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 6173331,
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1522",
+  "origin": "cs1",
+  "place": {
+    "city": "Chief Lake",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ckpg.com",
+      "url": "http://www.ckpg.com/2015/06/11/bird-causes-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird Causes Power Outage"
+}

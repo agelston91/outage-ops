@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1560,
+  "customers": null,
+  "date": "2015-05-23",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 2890199,
+    "lat": 47.78894,
+    "lon": 9.88383,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1560",
+  "origin": "cs1",
+  "place": {
+    "city": "Kißlegg",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "schwaebische.de",
+      "url": "http://www.schwaebische.de/region_artikel,-Kraehe-sorgt-fuer-Stromausfall-_arid,10256259_toid,719.html"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Crow ensures power..."
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 971,
+  "customers": null,
+  "date": "2016-08-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2159045,
+    "lat": -32.73308,
+    "lon": 151.5574,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0971",
+  "origin": "cs1",
+  "place": {
+    "city": "Maitland",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "maitlandmercury.com.au",
+      "url": "http://www.maitlandmercury.com.au/story/4099566/wildlife-may-be-to-blame-for-outages/"
+    }
+  ],
+  "status": "published",
+  "title": "Ausgrid blames wildlife for some electricity interruptions in the Maitland area"
+}

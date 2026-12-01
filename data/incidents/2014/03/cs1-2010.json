@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2010,
+  "customers": 1,
+  "date": "2014-03-01",
+  "date_precision": "day",
+  "duration_min": 270,
+  "geo": {
+    "geonames_id": 4677008,
+    "lat": 30.67436,
+    "lon": -96.36996,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2010",
+  "origin": "cs1",
+  "place": {
+    "city": "Bryan",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtaw.com",
+      "url": "http://wtaw.com/2014/02/25/business-usual-power-outage-bisd-elementary/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Business As Usual During Power Outage At BISD Elementary"
+}

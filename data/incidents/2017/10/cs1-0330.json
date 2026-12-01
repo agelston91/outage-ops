@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 330,
+  "customers": 800,
+  "date": "2017-10-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5069297,
+    "lat": 40.92501,
+    "lon": -98.34201,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0330",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Island",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krvn.com",
+      "url": "http://krvn.com/regional-news/grand-island-blames-squirrel-for-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "GRAND ISLAND BLAMES SQUIRREL FOR POWER OUTAGE"
+}

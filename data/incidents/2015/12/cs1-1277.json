@@ -1,0 +1,34 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1277,
+  "customers": null,
+  "date": "2015-12-01",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "geonames_id": 2909335,
+    "lat": 50.03521,
+    "lon": 10.5156,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1277",
+  "origin": "cs1",
+  "place": {
+    "city": "Haßfurt",
+    "country": "DE",
+    "region": "Bavaria"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mainpost.de",
+      "url": "https://www.mainpost.de/regional/hassberge/Marder-loest-Stromausfall-aus;art1726,9028601"
+    }
+  ],
+  "status": "published",
+  "title": "Marder löst Stromausfall aus"
+}

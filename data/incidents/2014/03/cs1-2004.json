@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2004,
+  "customers": 48,
+  "date": "2014-03-11",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 5176937,
+    "lat": 41.63977,
+    "lon": -81.4065,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2004",
+  "origin": "cs1",
+  "place": {
+    "city": "Willoughby",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news-herald.com",
+      "url": "http://www.news-herald.com/general-news/20140312/firstenergy-squirrel-causes-willoughby-area-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "FirstEnergy: Squirrel causes Willoughby-area power outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1743,
+  "customers": null,
+  "date": "2014-10-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1743",
+  "origin": "cs1",
+  "place": {
+    "city": "Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/MidTnElectric/status/526363567973761024"
+    }
+  ],
+  "status": "published",
+  "title": "Power has been restored in Williamson county. A squirrel on the lines caused the outage."
+}

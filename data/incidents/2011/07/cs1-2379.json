@@ -1,0 +1,32 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2379,
+  "date": "2011-07-20",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 7874631,
+    "lat": 13.48754,
+    "lon": 144.78143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2379",
+  "origin": "cs1",
+  "place": {
+    "city": "Tamuning",
+    "country": "GU"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kuam.com",
+      "url": "http://www.kuam.com/story/15111974/2011/07/20/early-morning-power-outage-blamed-on-snake"
+    }
+  ],
+  "species": "Brown Tree Snake",
+  "status": "published",
+  "title": "Early morning power outage blamed on snake"
+}

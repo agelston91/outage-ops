@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1609,
+  "customers": null,
+  "date": "2015-04-07",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 1843491,
+    "lat": 35.94389,
+    "lon": 126.95444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1609",
+  "origin": "cs1",
+  "place": {
+    "city": "Iksan",
+    "country": "KR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "chinapost.com.tw",
+      "url": "http://www.chinapost.com.tw/commentary/the-china-post/special-to-the-china-post/2015/04/08/433073/South-Korea.htm"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "KORAIL said a bird's nest on the electric wire caused the power outage"
+}

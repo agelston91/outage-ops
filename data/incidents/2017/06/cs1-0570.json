@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 570,
+  "customers": null,
+  "date": "2017-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5100748,
+    "lat": 40.75982,
+    "lon": -74.4171,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0570",
+  "origin": "cs1",
+  "place": {
+    "city": "Madison",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nj.com",
+      "url": "http://www.nj.com/morris/index.ssf/2017/06/hundreds_without_power_in_madison_washington_towns.html"
+    }
+  ],
+  "status": "published",
+  "title": "Hundreds without power in Madison, Washington Twp. on Monday"
+}

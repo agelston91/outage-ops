@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2237,
+  "date": "2013-05-31",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4588165,
+    "lat": 32.79407,
+    "lon": -79.86259,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2237",
+  "origin": "cs1",
+  "place": {
+    "city": "Mt Pleasant",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "live5news.com",
+      "url": "http://www.live5news.com/story/22467103/squirrel-knocks-out-transformer-causing-power-outage-in-mt-pleasant"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out transformer, causing power outage in Mt. Pleasant"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2207,
+  "date": "2013-06-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4281730,
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2207",
+  "origin": "cs1",
+  "place": {
+    "city": "Wichita",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "kake.com",
+      "url": "http://www.kake.com/home/headlines/10000-Without-Power-In-Wichita-Lights-Out-At-Many-Intersections-212804371.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Cause of Outage In South Wichita"
+}

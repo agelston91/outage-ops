@@ -1,0 +1,36 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 1749,
+  "customers": 12000,
+  "date": "2014-10-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.2,
+    "lon": -3.08333,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1749",
+  "origin": "cs1",
+  "place": {
+    "city": "Errekalde",
+    "country": "ES",
+    "region": "Bilbao"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "elcorreo.com",
+      "url": "http://www.elcorreo.com/vizcaya/20081230/vizcaya/caida-tension-deja-bilbainos-20081230.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "A voltage drop left without electricity and 12,000 locals for half an hour meter"
+}

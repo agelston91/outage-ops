@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2121,
+  "date": "2013-09-26",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4294494,
+    "lat": 37.83615,
+    "lon": -87.59001,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2121",
+  "origin": "cs1",
+  "place": {
+    "city": "Henderson",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "tristatehomepage.com",
+      "url": "http://www.tristatehomepage.com/story/squirrel-to-blame-for-gas-leak-in-henderson/d/story/rN0STRyS80aoAYDf6kQjCw"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to Blame for Gas Leak in Henderson"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2147,
+  "date": "2013-09-04",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5015456,
+    "lat": 42.13893,
+    "lon": -83.2416,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2147",
+  "origin": "cs1",
+  "place": {
+    "city": "Woodhaven",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "thenewsherald.com",
+      "url": "http://www.thenewsherald.com/articles/2013/09/03/news/doc522610370ac9b819087020.txt"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage doesn't blow school day at Bates"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1490,
+  "customers": 3173,
+  "date": "2015-07-03",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "geonames_id": 5989045,
+    "lat": 50.66648,
+    "lon": -120.3192,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1490",
+  "origin": "cs1",
+  "place": {
+    "city": "Kamloops",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "infotel.ca",
+      "url": "http://infotel.ca/newsitem/thousands-without-power-in-north-kamloops/it20903"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: North Kamloops power restored"
+}

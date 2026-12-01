@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1445,
+  "customers": 5000,
+  "date": "2015-08-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 50.40005,
+    "lon": -105.53445,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1445",
+  "origin": "cs1",
+  "place": {
+    "city": "Moosejaw",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "mjtimes.sk.ca",
+      "url": "http://www.mjtimes.sk.ca/News/Local/2015-08-06/article-4238233/Squirrel-puts-5,000-without-power/1"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel puts 5,000 without power"
+}

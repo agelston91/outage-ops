@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 349,
+  "customers": 2717,
+  "date": "2017-10-05",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4994358,
+    "lat": 42.96336,
+    "lon": -85.66809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0349",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Rapids",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "woodtv.com",
+      "url": "http://woodtv.com/2017/10/05/consumers-animal-to-blame-for-outage-in-ne-grand-rapids/"
+    },
+    {
+      "publisher": "fox17online.com",
+      "url": "http://fox17online.com/2017/10/05/power-outage-in-ne-grand-rapids-plainfield-twp/"
+    }
+  ],
+  "status": "published",
+  "title": "Consumers: Bird to blame for outage in NE Grand Rapids"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2488,
+  "customers": 1400,
+  "date": "2007-12-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5587698,
+    "lat": 43.66294,
+    "lon": -116.68736,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2488",
+  "origin": "cs1",
+  "place": {
+    "city": "Caldwell",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "idahopress.com",
+      "url": "http://www.idahopress.com/news/squirrel-robs-power-from-caldwell-customers/article_65f6c37c-d925-5f9a-ae82-7ef74350a76d.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel robs power from 1,400 Caldwell customers"
+}

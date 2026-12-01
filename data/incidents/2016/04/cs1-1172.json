@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1172,
+  "customers": 8265,
+  "date": "2016-04-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1172",
+  "origin": "cs1",
+  "place": {
+    "city": "South Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wkrn.com",
+      "url": "http://wkrn.com/2016/04/04/power-outage-affects-8000-in-south-nashville/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon caused power outage that affected 8,000 in South Nashville"
+}

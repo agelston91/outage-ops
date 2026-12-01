@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 119,
+  "customers": 2000,
+  "date": "2018-07-01",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5746545,
+    "lat": 45.52345,
+    "lon": -122.67621,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0119",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kptv.com",
+      "url": "http://www.kptv.com/story/38551955/pge-says-squirrel-to-blame-for-power-outage-in-nw-portland"
+    }
+  ],
+  "status": "published",
+  "title": "PGE says squirrel to blame for power outage in NW Portland"
+}

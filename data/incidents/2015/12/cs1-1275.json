@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1275,
+  "customers": 4200,
+  "date": "2015-12-03",
+  "date_precision": "day",
+  "duration_min": 255,
+  "geo": {
+    "lat": 43.07447,
+    "lon": -82.76548,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1275",
+  "origin": "cs1",
+  "place": {
+    "city": "Brockway",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/saginaw/index.ssf/2015/12/squirrel_causes_power_outage_i.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage that hits 4,200 in Saginaw County"
+}

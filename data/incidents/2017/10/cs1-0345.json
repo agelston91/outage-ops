@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 345,
+  "customers": null,
+  "date": "2017-10-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4942767,
+    "lat": 42.59453,
+    "lon": -71.72452,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0345",
+  "origin": "cs1",
+  "place": {
+    "city": "Lunenburg",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/916592136484769792"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel was the reason that folks were out for onset an hour in Lunenburg"
+}

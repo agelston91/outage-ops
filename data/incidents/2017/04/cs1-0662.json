@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 662,
+  "customers": null,
+  "date": "2017-04-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5232741,
+    "lat": 44.89941,
+    "lon": -97.11507,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0662",
+  "origin": "cs1",
+  "place": {
+    "city": "Watertown",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thepublicopinion.com",
+      "url": "http://www.thepublicopinion.com/news/local_news/bird-blamed-for-power-outage-electricity-back-on-throughout-city/article_c574359c-2919-11e7-b1ba-13db359c503a.html?utm_content=bufferfe1b1&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "hospital"
+  ],
+  "title": "Bird blamed for power outage; electricity back on throughout city"
+}

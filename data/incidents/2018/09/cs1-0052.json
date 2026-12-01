@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 52,
+  "customers": 11000,
+  "date": "2018-09-10",
+  "date_precision": "day",
+  "duration_min": 420,
+  "geo": {
+    "geonames_id": 6087701,
+    "lat": 44.05011,
+    "lon": -79.46631,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0052",
+  "origin": "cs1",
+  "place": {
+    "city": "Newmarket",
+    "country": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "yorkregion.com",
+      "url": "https://www.yorkregion.com/news-story/8891648-squirrel-in-newmarket-knocks-out-power-for-11-000-homes-in-stouffville/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel in Newmarket knocks out power for 11,000 homes in Stouffville"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 217,
+  "customers": 1100,
+  "date": "2018-03-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4918962,
+    "lat": 41.61059,
+    "lon": -87.0642,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0217",
+  "origin": "cs1",
+  "place": {
+    "city": "Chesterton",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nwitimes.com",
+      "url": "http://www.nwitimes.com/news/local/porter/update-animal-causes-brief-power-outage-cars-collide-at-darkened/article_bf9beb0c-0511-56ed-85c3-1439440e8262.html"
+    }
+  ],
+  "status": "published",
+  "title": "power outage, cars collide at darkened Chesterton intersection"
+}

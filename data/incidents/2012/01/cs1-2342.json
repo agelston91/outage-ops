@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2342,
+  "date": "2012-01-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5586437,
+    "lat": 43.6135,
+    "lon": -116.20345,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2342",
+  "origin": "cs1",
+  "place": {
+    "city": "Boise",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "apps.itd.idaho.gov",
+      "url": "http://apps.itd.idaho.gov/Apps/MediaManagerMVC/NewsClipping.aspx/Preview/61377"
+    }
+  ],
+  "status": "published",
+  "title": "Gnawing squirrel disrupts service on Transportation Department’s busy day"
+}

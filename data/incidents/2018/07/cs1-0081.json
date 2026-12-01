@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 81,
+  "customers": 850,
+  "date": "2018-07-30",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5789683,
+    "lat": 46.71621,
+    "lon": -122.9543,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0081",
+  "origin": "cs1",
+  "place": {
+    "city": "Centralia",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "chronline.com",
+      "url": "http://www.chronline.com/crime/centralia-power-outage-sunday-caused-by-squirrel/article_0d6182ee-9429-11e8-880c-cbd7ff614aa4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Centralia Power Outage Sunday Caused by Squirrel"
+}

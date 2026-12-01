@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 87,
+  "customers": 500,
+  "date": "2018-07-25",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 5126180,
+    "lat": 40.72316,
+    "lon": -73.91264,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0087",
+  "origin": "cs1",
+  "place": {
+    "city": "Maspeth",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "qns.com",
+      "url": "https://qns.com/story/2018/07/25/squirrel-apparently-blame-sparking-power-outage-middle-village-affecting-500-con-ed-customers/"
+    }
+  ],
+  "status": "published",
+  "title": "Con Edison quickly restoring service to Maspeth and Middle Village after morning power outages"
+}

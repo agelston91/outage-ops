@@ -1,0 +1,39 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 479,
+  "customers": 22000,
+  "date": "2017-07-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4160021,
+    "lat": 30.33218,
+    "lon": -81.65565,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0479",
+  "origin": "cs1",
+  "place": {
+    "city": "Jacksonville",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "actionnewsjax.com",
+      "url": "http://www.actionnewsjax.com/news/local/snake-knocks-out-power-for-22000-customers-in-jacksonville/565379150"
+    },
+    {
+      "publisher": "ajc.com",
+      "url": "http://www.ajc.com/news/weird-news/snake-knocks-out-power-for-000-customers-florida/8JCp02fnsgDZ77IB0zaNQM/"
+    }
+  ],
+  "species": "Red rat snake",
+  "status": "published",
+  "title": "Snake knocks out power for 22,000 customers in Jacksonville"
+}

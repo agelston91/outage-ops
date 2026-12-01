@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 514,
+  "customers": 5600,
+  "date": "2017-07-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6062069,
+    "lat": 44.37847,
+    "lon": -64.31658,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0514",
+  "origin": "cs1",
+  "place": {
+    "city": "Lunenburg",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/nova-scotia/ospray-nest-transmission-lunenburg-mahone-bay-riverport-1.4192219"
+    }
+  ],
+  "species": "Osprey Nest",
+  "status": "published",
+  "title": "Power outage planned to protect osprey nest and transmission line"
+}

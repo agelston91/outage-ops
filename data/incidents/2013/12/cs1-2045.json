@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2045,
+  "customers": 1400,
+  "date": "2013-12-26",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5789817,
+    "lat": 46.66205,
+    "lon": -122.96402,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2045",
+  "origin": "cs1",
+  "place": {
+    "city": "Chehalis",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "blogs.seattletimes.com",
+      "url": "http://blogs.seattletimes.com/today/2013/12/lewis-county-power-outage-caused-by-rat/"
+    }
+  ],
+  "status": "published",
+  "title": "Lewis County power outage caused by rat"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1934,
+  "customers": 4700,
+  "date": "2014-05-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 32.45901,
+    "lon": -83.66624,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1934",
+  "origin": "cs1",
+  "place": {
+    "city": "Houston County",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "macon.com",
+      "url": "http://www.macon.com/2014/05/23/3112188/more-than-4700-without-power-in.html"
+    }
+  ],
+  "status": "published",
+  "title": "Electricity restored to 4,700 Flint Energies members in Houston County"
+}

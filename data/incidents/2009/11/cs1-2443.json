@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2443,
+  "customers": null,
+  "date": "2009-11-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2660646,
+    "lat": 46.20222,
+    "lon": 6.14569,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2443",
+  "notes": "bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Geneva",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "content.time.com",
+      "url": "http://content.time.com/time/health/article/0,8599,1937370,00.html"
+    }
+  ],
+  "status": "published",
+  "title": "Did a Time-Traveling Bird Sabotage the Collider?"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2513,
+  "customers": 3612,
+  "date": "2006-06-14",
+  "date_precision": "day",
+  "duration_min": 168,
+  "geo": {
+    "geonames_id": 4559516,
+    "lat": 39.93259,
+    "lon": -77.99889,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2513",
+  "origin": "cs1",
+  "place": {
+    "city": "McConnellsburg",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.herald-mail.com",
+      "url": "http://articles.herald-mail.com/2006-06-14/news/25040437_1_outage-squirrel-substation"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Pa."
+}

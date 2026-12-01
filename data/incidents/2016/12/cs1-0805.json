@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 805,
+  "customers": null,
+  "date": "2016-12-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6167865,
+    "lat": 43.65333,
+    "lon": -79.38389,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0805",
+  "origin": "cs1",
+  "place": {
+    "city": "Toronto",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/beta/news/canada/toronto/a-pack-of-savage-squirrels-has-taken-out-the-holiday-lights-at-mel-lastman-square-1.3893710"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "A pack of 'savage squirrels' has taken out the holiday lights at Mel Lastman Square"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2315,
+  "customers": null,
+  "date": "2012-05-08",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 41.37121,
+    "lon": -73.41401,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2315",
+  "origin": "cs1",
+  "place": {
+    "city": "Bethel",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/news/article/Smoke-forces-evacuation-of-Bethel-High-3539823.php"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Smoke forces evacuation of Bethel High"
+}

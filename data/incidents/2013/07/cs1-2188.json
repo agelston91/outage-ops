@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2188,
+  "date": "2013-07-14",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4156404,
+    "lat": 29.65163,
+    "lon": -82.32483,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2188",
+  "origin": "cs1",
+  "place": {
+    "city": "Gainesville",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/ClayElectric/timeline/story?ut=43&wstart=1357027200&wend=1388563199&hash=-6069434813716765936&pagefilter=3"
+    }
+  ],
+  "status": "published",
+  "title": "It may seem unusual, but squirrels chewing on wires and lines are a common cause of power outages."
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1126,
+  "customers": 3800,
+  "date": "2016-05-11",
+  "date_precision": "day",
+  "duration_min": 135,
+  "geo": {
+    "geonames_id": 5809844,
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1126",
+  "origin": "cs1",
+  "place": {
+    "city": "Seattle",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kiro7.com",
+      "url": "http://www.kiro7.com/news/local/raccoon-knocks-out-power-to-38000-in-seattle/275837050"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon knocks out power to 38,000 in Seattle"
+}

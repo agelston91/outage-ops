@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 421,
+  "customers": 1000,
+  "date": "2017-08-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5815342,
+    "lat": 47.42346,
+    "lon": -120.31035,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0421",
+  "origin": "cs1",
+  "place": {
+    "city": "Wenatchee",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/chelanpud/status/899318375175815168"
+    }
+  ],
+  "status": "published",
+  "title": "Power has been restored to all but 30 Wenatchee customers. The outage, which was caused by a squirrel, initially affected 1000 customers."
+}

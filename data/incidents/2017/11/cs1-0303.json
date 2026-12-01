@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 303,
+  "customers": null,
+  "date": "2017-11-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0303",
+  "origin": "cs1",
+  "place": {
+    "city": "Los Angeles",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mynewsla.com",
+      "url": "https://mynewsla.com/life/2017/11/05/squirrels-blamed-in-hacienda-heights-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels blamed in Hacienda Heights power outage"
+}

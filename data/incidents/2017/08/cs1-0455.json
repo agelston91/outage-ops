@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 455,
+  "customers": 2000,
+  "date": "2017-08-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4116834,
+    "lat": 35.8423,
+    "lon": -90.70428,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0455",
+  "origin": "cs1",
+  "place": {
+    "city": "Jonesboro",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kait8.com",
+      "url": "http://www.kait8.com/story/36027683/2000-customers-of-craighead-electric-without-power-officials-say"
+    }
+  ],
+  "status": "published",
+  "title": "2,000 customers of Craighead Electric without power, officials say"
+}

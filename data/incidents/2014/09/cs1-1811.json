@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1811,
+  "customers": 2370,
+  "date": "2014-09-03",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5604045,
+    "lat": 42.8713,
+    "lon": -112.44553,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1811",
+  "notes": "person stuck in elevator",
+  "origin": "cs1",
+  "place": {
+    "city": "Pocatello",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "eastidahonews.com",
+      "url": "http://www.eastidahonews.com/2014/09/bird-causes-power-outage-thousands-pocatello/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird Causes Power Outage for Thousands in Pocatello"
+}

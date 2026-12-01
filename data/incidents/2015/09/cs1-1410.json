@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1410,
+  "customers": null,
+  "date": "2015-09-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4654953,
+    "lat": 36.12757,
+    "lon": -88.9859,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1410",
+  "origin": "cs1",
+  "place": {
+    "city": "Rutherford County",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/MidTnElectric/status/639900159544008704"
+    }
+  ],
+  "status": "published",
+  "title": "All should be back on in NE Rutherford County. A bird caused the outage."
+}

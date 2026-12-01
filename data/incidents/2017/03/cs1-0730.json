@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 730,
+  "customers": 15523,
+  "date": "2017-03-06",
+  "date_precision": "day",
+  "duration_min": 17,
+  "geo": {
+    "geonames_id": 6173864,
+    "lat": 50.26729,
+    "lon": -119.27337,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0730",
+  "origin": "cs1",
+  "place": {
+    "city": "Vernon",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vernonmorningstar.com",
+      "url": "http://www.vernonmorningstar.com/news/power-outage-strikes-greater-vernon/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird knocks out power"
+}

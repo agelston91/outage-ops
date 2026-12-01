@@ -1,0 +1,36 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 715,
+  "customers": null,
+  "date": "2017-03-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4683416,
+    "lat": 27.80058,
+    "lon": -97.39638,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0715",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Corpus Christi",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kztv10.com",
+      "url": "http://www.kztv10.com/story/34933697/officials-rat-to-blame-for-aep-substation-fire"
+    }
+  ],
+  "status": "published",
+  "title": "Officials: Rat to blame for AEP substation fire"
+}

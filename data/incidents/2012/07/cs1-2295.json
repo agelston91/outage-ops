@@ -1,0 +1,35 @@
+{
+  "agent": "possum",
+  "cause": "animal",
+  "cs1_row": 2295,
+  "customers": null,
+  "date": "2012-07-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2185964,
+    "lat": -36.8,
+    "lon": 174.75,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2295",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "North Shore",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/auckland/local-news/7377521/Transformer-fire-cuts-power"
+    }
+  ],
+  "status": "published",
+  "title": "Transformer fire cuts power"
+}

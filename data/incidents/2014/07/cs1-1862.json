@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1862,
+  "customers": null,
+  "date": "2014-07-07",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5809844,
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1862",
+  "origin": "cs1",
+  "place": {
+    "city": "Seattle",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westseattleblog.com",
+      "url": "http://westseattleblog.com/2014/07/reader-report-another-bird-caused-west-seattle-power-outage/"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Another bird-caused West Seattle power outage"
+}

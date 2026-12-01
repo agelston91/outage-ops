@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1442,
+  "customers": 100000,
+  "date": "2015-08-09",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 2926271,
+    "lat": 54.78805,
+    "lon": 9.43722,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1442",
+  "origin": "cs1",
+  "place": {
+    "city": "Flensburg",
+    "country": "DE",
+    "region": "Schleswig-Holstein"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "shz.de",
+      "url": "http://www.shz.de/lokales/flensburger-tageblatt/stromausfall-in-flensburg-kurzschluss-durch-moewe-id10414741.html"
+    }
+  ],
+  "species": "Seagull",
+  "status": "published",
+  "title": "power outage in Flensburg: Short by Seagull"
+}

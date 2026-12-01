@@ -1,0 +1,34 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1637,
+  "customers": null,
+  "date": "2015-03-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2843355,
+    "lat": 50.72043,
+    "lon": 11.34046,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1637",
+  "origin": "cs1",
+  "place": {
+    "city": "Rudolstadt",
+    "country": "DE",
+    "region": "Thuringia"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "otz.de",
+      "url": "http://www.otz.de/startseite/detail/-/specific/Rudolstadt-im-Dunkeln-Marder-sorgt-fuer-Abschaltung-des-Transformators-1268822716"
+    }
+  ],
+  "status": "published",
+  "title": "Rudolstadt in the dark: Marder ensures disconnecting the transformer"
+}

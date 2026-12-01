@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 309,
+  "customers": null,
+  "date": "2017-10-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4830684,
+    "lat": 31.18296,
+    "lon": -85.23632,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0309",
+  "origin": "cs1",
+  "place": {
+    "city": "Ashford",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtvy.com",
+      "url": "http://www.wtvy.com/content/news/Ashford-Schools-to-dismiss-early-due-to-power-outage-454276943.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Ashford Schools to dismiss early due to power outage"
+}

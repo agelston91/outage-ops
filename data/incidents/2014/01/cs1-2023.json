@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 2023,
+  "customers": null,
+  "date": "2014-01-27",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 2902533,
+    "lat": 50.09019,
+    "lon": 8.4493,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2023",
+  "origin": "cs1",
+  "place": {
+    "city": "Hofheim",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "br.de",
+      "url": "http://www.br.de/nachrichten/unterfranken/stromausfall-hofheim-specht-100.html"
+    }
+  ],
+  "status": "published",
+  "title": "Specht verursacht Stromausfall"
+}

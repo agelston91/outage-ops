@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1563,
+  "customers": null,
+  "date": "2015-05-22",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4005143,
+    "lat": 27.91989,
+    "lon": -110.89888,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1563",
+  "origin": "cs1",
+  "place": {
+    "city": "Guaymas",
+    "country": "MX",
+    "region": "Sonoro"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "elimparcial.com",
+      "url": "http://www.elimparcial.com/EdicionEnLinea/Notas/Sonora/22052015/973030-Ardilla-causa-corto-circuito-en-Guarderia-Nemo-de-Guaymas.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel cause short circuit Nemo Nursery Guaymas"
+}

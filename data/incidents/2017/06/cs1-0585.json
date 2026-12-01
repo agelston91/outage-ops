@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 585,
+  "customers": null,
+  "date": "2017-06-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5043439,
+    "lat": 45.03219,
+    "lon": -93.33856,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0585",
+  "origin": "cs1",
+  "place": {
+    "city": "Robbinsdale",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/XcelEnergyMN/status/872830612788445184"
+    }
+  ],
+  "status": "published",
+  "title": "we do show an outage in that area this morning that was caused by animal contact."
+}

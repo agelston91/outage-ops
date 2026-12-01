@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2241,
+  "date": "2013-05-19",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5203164,
+    "lat": 40.23231,
+    "lon": -76.8847,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2241",
+  "origin": "cs1",
+  "place": {
+    "city": "New Cumberland",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pennlive.com",
+      "url": "http://www.pennlive.com/midstate/index.ssf/2013/05/squirrel_caused_power_outage_f.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel caused power outage for about 1,000 customers in New Cumberland, says PPL spokesman"
+}

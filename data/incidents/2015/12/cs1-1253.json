@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1253,
+  "customers": 800,
+  "date": "2015-12-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4904809,
+    "lat": 40.71504,
+    "lon": -88.00615,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1253",
+  "origin": "cs1",
+  "place": {
+    "city": "Onarga",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newsbug.info",
+      "url": "http://www.newsbug.info/iroquois_countys_times-republic/squirrel-wreaks-havoc-in-onarga-area/article_4a47e632-a938-11e5-918e-83736b7fd661.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel wreaks havoc in Onarga area"
+}

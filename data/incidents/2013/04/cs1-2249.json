@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2249,
+  "date": "2013-04-15",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4174757,
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2249",
+  "origin": "cs1",
+  "place": {
+    "city": "Tampa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "wtsp.com",
+      "url": "http://www.wtsp.com/news/topstories/article/311196/250/Squirrel-knocks-out-power-to-3-Tampa-schools"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 3 Tampa schools on first day of FCAT"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1655,
+  "customers": null,
+  "date": "2015-02-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4726491,
+    "lat": 29.88327,
+    "lon": -97.94139,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1655",
+  "origin": "cs1",
+  "place": {
+    "city": "San Marcos",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kxan.com",
+      "url": "http://kxan.com/2015/02/10/power-outage-leaves-texas-state-downtown-san-marcos-in-the-dark/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "An outage was apparently caused by a bird"
+}

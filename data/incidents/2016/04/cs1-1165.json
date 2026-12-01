@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1165,
+  "customers": null,
+  "date": "2016-04-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4994358,
+    "lat": 42.96336,
+    "lon": -85.66809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1165",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Rapids",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "woodtv.com",
+      "url": "http://woodtv.com/2016/04/08/raccoon-causes-outage-of-gr-street-lights-traffic-signals/"
+    }
+  ],
+  "status": "published",
+  "title": "Lights in Grand Rapids restored after power outage"
+}

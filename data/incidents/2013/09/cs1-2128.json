@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2128,
+  "date": "2013-09-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4839366,
+    "lat": 41.30815,
+    "lon": -72.92816,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2128",
+  "origin": "cs1",
+  "place": {
+    "city": "New Haven",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newhavenindependent.org",
+      "url": "http://www.newhavenindependent.org/index.php/archives/entry/not_armageddon_but_a_determined_squirrel/id_61299"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Trips Transformer"
+}

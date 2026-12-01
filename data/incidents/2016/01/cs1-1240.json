@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1240,
+  "customers": 890,
+  "date": "2016-01-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5640350,
+    "lat": 45.78329,
+    "lon": -108.50069,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1240",
+  "origin": "cs1",
+  "place": {
+    "city": "Billings",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "billingsgazette.com",
+      "url": "http://billingsgazette.com/news/local/power-restored-after-a-brief-outage-for-about-in-billings/article_5ac116c4-e92b-5e15-9edc-a1b5d4b78fcc.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after a brief outage for about 900 in Billings Wednesday"
+}

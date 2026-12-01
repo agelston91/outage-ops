@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 833,
+  "customers": 3000,
+  "date": "2016-11-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2179537,
+    "lat": -41.28664,
+    "lon": 174.77557,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0833",
+  "origin": "cs1",
+  "place": {
+    "city": "Manawatu",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstalkzb.co.nz",
+      "url": "http://www.newstalkzb.co.nz/news/national/magpie-kills-power-to-thousands-of-homes/"
+    }
+  ],
+  "species": "Magpie",
+  "status": "published",
+  "title": "Magpie kills power to thousands of homes"
+}

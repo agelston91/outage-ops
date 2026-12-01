@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 400,
+  "customers": null,
+  "date": "2017-09-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4325150,
+    "lat": 29.79604,
+    "lon": -91.5015,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0400",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Franklin",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stmarynow.com",
+      "url": "https://www.stmarynow.com/news/squirrel-shorts-transformer-car-hits-pole-another-sunken"
+    }
+  ],
+  "status": "published",
+  "title": "SQUIRREL SHORTS TRANSFORMER; CAR HITS POLE, ANOTHER SUNKEN"
+}

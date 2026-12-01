@@ -1,0 +1,33 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 2148,
+  "customers": null,
+  "date": "2013-09-02",
+  "date_precision": "day",
+  "duration_min": 126,
+  "geo": {
+    "geonames_id": 3448439,
+    "lat": -23.5475,
+    "lon": -46.63611,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2148",
+  "origin": "cs1",
+  "place": {
+    "city": "São Paulo",
+    "country": "BR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "g1.globo.com",
+      "url": "http://g1.globo.com/sao-paulo/vc-no-g1-sp/noticia/2013/09/macaco-interrompe-fornecimento-de-energia-em-rua-de-parelheiros.html"
+    }
+  ],
+  "status": "published",
+  "title": "Macaco interrompe fornecimento de energia em rua de Parelheiros"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1845,
+  "customers": 51,
+  "date": "2014-07-22",
+  "date_precision": "day",
+  "duration_min": 66,
+  "geo": {
+    "lat": 39.85677,
+    "lon": -76.4508,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1845",
+  "origin": "cs1",
+  "place": {
+    "city": "Collinsville",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "triblive.com",
+      "url": "http://triblive.com/news/fayette/6481771-74/outage-power-squirrel"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage on South Side Connellsville"
+}

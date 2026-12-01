@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1016,
+  "customers": null,
+  "date": "2016-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5015978,
+    "lat": 46.53301,
+    "lon": -93.71025,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1016",
+  "origin": "cs1",
+  "place": {
+    "city": "Aitkin",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.messagemedia.co",
+      "url": "http://m.messagemedia.co/aitkin/news/local/critter-causes-rather-expensive-power-outage-for-mille-lacs-energy/article_fe7ef314-4872-11e6-98bd-57a8f9b0bbcd.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Critter causes ‘rather expensive’ power outage for Mille Lacs Energy"
+}

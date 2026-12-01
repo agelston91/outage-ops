@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2516,
+  "customers": 3200,
+  "date": "2005-08-03",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5397664,
+    "lat": 38.93324,
+    "lon": -119.98435,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2516",
+  "origin": "cs1",
+  "place": {
+    "city": "South Lake Tahoe",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "firehouse.com",
+      "url": "http://www.firehouse.com/news/10506598/electrocuted-squirrel-blamed-for-fire-power-outage-in-california"
+    }
+  ],
+  "status": "published",
+  "title": "Electrocuted Squirrel Blamed for Fire, Power Outage in California"
+}

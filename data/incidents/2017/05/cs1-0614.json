@@ -1,0 +1,38 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 614,
+  "customers": 2500,
+  "date": "2017-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6065592,
+    "lat": 49.90628,
+    "lon": -109.48094,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0614",
+  "origin": "cs1",
+  "place": {
+    "city": "Maple Creek",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "swiftcurrentonline.com",
+      "url": "https://www.swiftcurrentonline.com/local/oh-canada-beaver-causes-power-outage-near-maple-creek"
+    },
+    {
+      "publisher": "ctvnews.ca",
+      "url": "http://www.ctvnews.ca/canada/dam-beaver-nibbling-leaves-saskatchewan-wedding-in-the-dark-1.3449241#_gus&_gucid=&_gup=twitter&_gsc=csHncsJ"
+    }
+  ],
+  "status": "published",
+  "title": "Beaver causes power outage near Maple Creek"
+}

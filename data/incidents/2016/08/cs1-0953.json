@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 953,
+  "customers": null,
+  "date": "2016-08-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5791896,
+    "lat": 46.32375,
+    "lon": -117.97244,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0953",
+  "origin": "cs1",
+  "place": {
+    "city": "Touchet",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "union-bulletin.com",
+      "url": "http://www.union-bulletin.com/local/fleeing-mice-a-factor-in-stubborn-stubble-fire-at-frog/article_b4b1e5de-6e15-11e6-8c79-7fc926d9f41b.html"
+    }
+  ],
+  "species": "Hawk",
+  "status": "published",
+  "title": "Fleeing mice a factor in stubborn stubble fire at Frog Hollow"
+}

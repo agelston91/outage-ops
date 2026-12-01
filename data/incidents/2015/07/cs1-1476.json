@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1476,
+  "customers": null,
+  "date": "2015-07-14",
+  "date_precision": "day",
+  "duration_min": 152,
+  "geo": {
+    "geonames_id": 5554428,
+    "lat": 55.3418,
+    "lon": -131.64757,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1476",
+  "origin": "cs1",
+  "place": {
+    "city": "Ketchikan",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krbd.org",
+      "url": "http://www.krbd.org/2015/07/13/power-outages-caused-by-vehicle-eagle/"
+    }
+  ],
+  "species": "Eagle",
+  "status": "published",
+  "title": "Power outages caused by vehicle, eagle"
+}

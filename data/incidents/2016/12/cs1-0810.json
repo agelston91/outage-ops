@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 810,
+  "customers": null,
+  "date": "2016-12-10",
+  "date_precision": "day",
+  "deaths": 1,
+  "duration_min": null,
+  "geo": {
+    "lat": 18.96667,
+    "lon": 72.83333,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0810",
+  "notes": "death",
+  "origin": "cs1",
+  "place": {
+    "city": "Byculla",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mumbaimirror.indiatimes.com",
+      "url": "http://mumbaimirror.indiatimes.com/mumbai/other/fireman-who-died-rescuing-bird-gets-guard-of-honour/articleshow/56285565.cms"
+    }
+  ],
+  "status": "published",
+  "title": "FIREMAN, WHO DIED RESCUING BIRD, GETS GUARD OF HONOUR"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2567,
+  "customers": 8764,
+  "date": "1989-10-23",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4943629,
+    "lat": 42.41843,
+    "lon": -71.10616,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2567",
+  "origin": "cs1",
+  "place": {
+    "city": "Medford",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tuftsdaily.com",
+      "url": "http://tuftsdaily.com/features/2015/12/10/flashback-friday-squirrel-wreaks-havoc-tufts-power-lines-1989/"
+    }
+  ],
+  "status": "published",
+  "title": "Flashback Friday: Squirrel wreaks havoc with Tufts power lines, 1989"
+}

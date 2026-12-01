@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 425,
+  "customers": null,
+  "date": "2017-08-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5927690,
+    "lat": 49.2846,
+    "lon": -122.78217,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0425",
+  "origin": "cs1",
+  "place": {
+    "city": "Coquitlam",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/bchydro/status/898219937822633985"
+    }
+  ],
+  "status": "published",
+  "title": "an animal contacted our line in your area. Our crew is aware and will responding shortly."
+}

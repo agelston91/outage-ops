@@ -1,0 +1,34 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 1755,
+  "customers": 12,
+  "date": "2014-10-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5878102,
+    "lat": 61.74722,
+    "lon": -150.0375,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1755",
+  "origin": "cs1",
+  "place": {
+    "city": "Willow",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktuu.com",
+      "url": "http://www.ktuu.com/news/news/ravens-beavers-cause-power-outages-in-willow/29243686"
+    }
+  ],
+  "status": "published",
+  "title": "Ravens, beaver cause power outages in Willow"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1391,
+  "customers": 2500,
+  "date": "2015-09-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4167536,
+    "lat": 27.16783,
+    "lon": -80.26616,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1391",
+  "origin": "cs1",
+  "place": {
+    "city": "Palm City",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tcpalm.com",
+      "url": "http://www.tcpalm.com/news/local-news/martin-county/news-briefs/animal-caused-power-outage_15662010"
+    }
+  ],
+  "status": "published",
+  "title": "Animal caused power outage on Martin Highway, officials say"
+}

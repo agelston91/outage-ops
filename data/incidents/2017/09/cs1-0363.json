@@ -1,0 +1,36 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 363,
+  "customers": null,
+  "date": "2017-09-27",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 43.11618,
+    "lon": -75.40378,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0363",
+  "origin": "cs1",
+  "place": {
+    "city": "Westmoreland",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "romesentinel.com",
+      "url": "http://romesentinel.com/county/national-grid-outage-includes-oriskany-westmoreland-schools/QBqqiA!ThQ0zumhmaP0iqa7WYJXnw/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "National Grid outage includes Oriskany, Westmoreland schools"
+}

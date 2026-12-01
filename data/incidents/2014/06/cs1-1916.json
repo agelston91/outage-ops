@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1916,
+  "customers": 3442,
+  "date": "2014-06-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5520993,
+    "lat": 31.75872,
+    "lon": -106.48693,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1916",
+  "origin": "cs1",
+  "place": {
+    "city": "El Paso",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "kfoxtv.com",
+      "url": "http://www.kfoxtv.com/news/features/top-stories/stories/power-outage-affects-thousands-far-east-el-paso-5129.shtml"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "title": "A bird building a nest on an electric pole cut power"
+}

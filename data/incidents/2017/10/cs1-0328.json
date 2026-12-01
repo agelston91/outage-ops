@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 328,
+  "customers": null,
+  "date": "2017-10-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 47.57068,
+    "lon": -120.60397,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0328",
+  "origin": "cs1",
+  "place": {
+    "city": "Peshastin",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kpq.com",
+      "url": "http://www.kpq.com/nest-may-sparked-outage-peshastin/"
+    }
+  ],
+  "species": "Bird nest",
+  "status": "published",
+  "title": "Nest may have sparked outage in Peshastin"
+}

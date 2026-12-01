@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2365,
+  "customers": 1400,
+  "date": "2011-09-20",
+  "date_precision": "day",
+  "duration_min": 542,
+  "geo": {
+    "geonames_id": 4984247,
+    "lat": 42.27756,
+    "lon": -83.74088,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2365",
+  "origin": "cs1",
+  "place": {
+    "city": "Ann Arbor",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "annarbor.com",
+      "url": "http://www.annarbor.com/news/power-out-for-nearly-1500-dte-energy-customers-in-ann-arbor/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to about 1,400 DTE Energy customers in Ann Arbor"
+}

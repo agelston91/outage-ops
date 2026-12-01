@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2220,
+  "date": "2013-06-14",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5084868,
+    "lat": 43.20814,
+    "lon": -71.53757,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2220",
+  "origin": "cs1",
+  "place": {
+    "city": "Concord",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "concord-nh.patch.com",
+      "url": "http://concord-nh.patch.com/articles/squirrel-knocks-out-power-for-thousands-in-concord"
+    }
+  ],
+  "status": "published",
+  "title": "More than 2,400 homes were without power this morning in Concord, after a squirrel tripped equipment."
+}

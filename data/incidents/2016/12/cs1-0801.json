@@ -1,0 +1,33 @@
+{
+  "agent": "elephant",
+  "cause": "animal",
+  "cs1_row": 801,
+  "customers": null,
+  "date": "2016-12-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1277333,
+    "lat": 12.97194,
+    "lon": 77.59369,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0801",
+  "origin": "cs1",
+  "place": {
+    "city": "Bengaluru",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thehindu.com",
+      "url": "http://www.thehindu.com/news/national/karnataka/Tusker-electrocuted-near-Bengaluru/article16869868.ece"
+    }
+  ],
+  "status": "published",
+  "title": "Tusker electrocuted near Bengaluru"
+}

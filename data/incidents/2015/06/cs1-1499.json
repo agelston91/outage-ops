@@ -1,0 +1,33 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 1499,
+  "customers": null,
+  "date": "2015-06-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 295620,
+    "lat": 31.66926,
+    "lon": 34.57149,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1499",
+  "origin": "cs1",
+  "place": {
+    "city": "Ashkelon",
+    "country": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "haaretz.com",
+      "url": "http://www.haaretz.com/israel-news/.premium-1.662930"
+    }
+  ],
+  "status": "published",
+  "title": "Israeli Power Plant Fights Off Giant Jellyfish Swarm"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 716,
+  "customers": null,
+  "date": "2017-03-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1717512,
+    "lat": 10.31672,
+    "lon": 123.89071,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0716",
+  "origin": "cs1",
+  "place": {
+    "city": "Cebu",
+    "country": "PH",
+    "region": "Minglanilla"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sunstar.com.ph",
+      "url": "http://www.sunstar.com.ph/cebu/local-news/2017/03/14/look-snake-power-line-530961"
+    }
+  ],
+  "status": "published",
+  "title": "LOOK: Snake on power line"
+}

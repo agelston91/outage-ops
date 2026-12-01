@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1600,
+  "customers": 2000,
+  "date": "2015-04-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4683416,
+    "lat": 27.80058,
+    "lon": -97.39638,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1600",
+  "origin": "cs1",
+  "place": {
+    "city": "Corpus Christi",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kztv10.com",
+      "url": "http://www.kztv10.com/story/28820153/squirrel-causes-power-outage-on-south-side-power-restored"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage on South side, power restored"
+}

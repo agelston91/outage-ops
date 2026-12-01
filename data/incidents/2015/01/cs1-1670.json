@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1670,
+  "customers": 2000,
+  "date": "2015-01-14",
+  "date_precision": "day",
+  "duration_min": 900,
+  "geo": {
+    "lat": -28.77897,
+    "lon": 114.61459,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1670",
+  "notes": "bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Getaldton",
+    "country": "AU",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "au.news.yahoo.com",
+      "url": "https://au.news.yahoo.com/thewest/regional/gascoyne/a/25996725/sheeps-head-dropped-by-eagle-blamed-for-power-outage/"
+    }
+  ],
+  "species": "Eagle",
+  "status": "published",
+  "title": "Sheep's head dropped by eagle blamed for power outage"
+}

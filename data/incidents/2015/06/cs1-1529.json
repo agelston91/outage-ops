@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1529,
+  "customers": null,
+  "date": "2015-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4423888,
+    "lat": 30.39464,
+    "lon": -89.36394,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1529",
+  "origin": "cs1",
+  "place": {
+    "city": "Diamondhead",
+    "country": "US",
+    "region": "MS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "sunherald.com",
+      "url": "http://www.sunherald.com/2015/06/09/6268660/snake-shuts-down-power-for-thousands.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake shuts down power for thousands in Diamondhead"
+}

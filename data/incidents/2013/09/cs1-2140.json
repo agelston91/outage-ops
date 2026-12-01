@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2140,
+  "customers": null,
+  "date": "2013-09-10",
+  "date_precision": "day",
+  "duration_min": 62,
+  "geo": {
+    "geonames_id": 2877439,
+    "lat": 52.36449,
+    "lon": 9.71157,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2140",
+  "origin": "cs1",
+  "place": {
+    "city": "Linden",
+    "country": "DE",
+    "region": "Westerwaldkreis"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "haz.de",
+      "url": "http://www.haz.de/Hannover/Aus-den-Stadtteilen/West/Ratte-loest-Stromausfall-in-Linden-aus"
+    }
+  ],
+  "status": "published",
+  "title": "A rat is to blame"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1754,
+  "customers": 2350,
+  "date": "2014-10-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4915497,
+    "lat": 42.4964,
+    "lon": -89.98957,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1754",
+  "origin": "cs1",
+  "place": {
+    "city": "Warren County",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wgil.com",
+      "url": "http://wgil.com/v3/2014/10/20/power-outages-in-warren-county/"
+    }
+  ],
+  "status": "published",
+  "title": "A blown fuse at a substation is to blame for an outage"
+}

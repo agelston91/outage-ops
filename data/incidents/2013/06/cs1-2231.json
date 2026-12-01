@@ -1,0 +1,31 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2231,
+  "date": "2013-06-06",
+  "date_precision": "day",
+  "geo": {
+    "lat": 36.88345,
+    "lon": -88.32938,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-2231",
+  "origin": "cs1",
+  "place": {
+    "city": "Marshall County",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tribunecourier.com",
+      "url": "http://www.tribunecourier.com/view/full_story/22643662/article-Snake-causes-major-outage-in-Marshall-County-Sunday"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes major outage in Marshall County Sunday"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2097,
+  "customers": 4909,
+  "date": "2013-10-15",
+  "date_precision": "day",
+  "duration_min": 22,
+  "geo": {
+    "geonames_id": 6141439,
+    "lat": 46.51677,
+    "lon": -84.33325,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2097",
+  "origin": "cs1",
+  "place": {
+    "city": "Sault Ste. Marie",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sootoday.com",
+      "url": "http://www.sootoday.com/content/news/details.asp?c=62782"
+    }
+  ],
+  "status": "published",
+  "title": "Brief east end power outage caused by bird"
+}

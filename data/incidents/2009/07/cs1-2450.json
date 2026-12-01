@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2450,
+  "customers": 5200,
+  "date": "2009-07-27",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5013924,
+    "lat": 43.00141,
+    "lon": -85.76809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2450",
+  "origin": "cs1",
+  "place": {
+    "city": "Walker",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/grand-rapids/index.ssf/2009/07/power_outage_darkens_walker_ar.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage darkens Walker area"
+}

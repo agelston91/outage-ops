@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 584,
+  "customers": null,
+  "date": "2017-06-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5793271,
+    "lat": 47.41568,
+    "lon": -120.29313,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0584",
+  "origin": "cs1",
+  "place": {
+    "city": "East Wenatchee",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/DouglasPUD/status/872884247538937857"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel caused outage along Highline Dr. Power expected to be restored around noon."
+}

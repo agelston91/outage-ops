@@ -1,0 +1,33 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 2521,
+  "customers": null,
+  "date": "2005-05-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3364208,
+    "lat": -33.72614,
+    "lon": 18.44286,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2521",
+  "origin": "cs1",
+  "place": {
+    "city": "Melkbosstrand",
+    "country": "ZA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "iol.co.za",
+      "url": "http://www.iol.co.za/news/south-africa/jellyfish-plague-hobbles-koeberg-240851"
+    }
+  ],
+  "status": "published",
+  "title": "Jellyfish plague hobbles Koeberg"
+}

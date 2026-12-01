@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1604,
+  "customers": null,
+  "date": "2015-04-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4887398,
+    "lat": 41.85003,
+    "lon": -87.65005,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1604",
+  "notes": "house fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Chicago",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "chicago.suntimes.com",
+      "url": "http://chicago.suntimes.com/news/7/71/515002/batavia-house-fire-traced-smoldering-squirrel-nest"
+    }
+  ],
+  "status": "published",
+  "title": "Batavia house fire traced to smoldering squirrel nest"
+}

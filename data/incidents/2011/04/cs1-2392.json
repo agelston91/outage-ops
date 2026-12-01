@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2392,
+  "customers": 6800,
+  "date": "2011-04-24",
+  "date_precision": "day",
+  "duration_min": 135,
+  "geo": {
+    "geonames_id": 4372183,
+    "lat": 38.81595,
+    "lon": -76.74969,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2392",
+  "origin": "cs1",
+  "place": {
+    "city": "Upper Marlboro",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "washingtonpost.com",
+      "url": "https://www.washingtonpost.com/local/snake-causes-easter-sunday-power-outage-for-thousands-of-pepco-customers/2011/04/24/AFEuDPdE_story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes Easter Sunday power outage for thousands of Pepco customers"
+}

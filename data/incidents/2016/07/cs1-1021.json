@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1021,
+  "customers": 40,
+  "date": "2016-07-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5234372,
+    "lat": 44.47588,
+    "lon": -73.21207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1021",
+  "origin": "cs1",
+  "place": {
+    "city": "Burlington",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BurlingtonElec/status/752470208355459073"
+    }
+  ],
+  "status": "published",
+  "title": "Outage this morning due to animal contact. Walnut Street area, 40 customers affected. Power has been restored."
+}

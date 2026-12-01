@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1431,
+  "customers": 4000,
+  "date": "2015-08-16",
+  "date_precision": "day",
+  "duration_min": 300,
+  "geo": {
+    "geonames_id": 3430863,
+    "lat": -38.00042,
+    "lon": -57.5562,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1431",
+  "origin": "cs1",
+  "place": {
+    "city": "Santa Rosa",
+    "country": "AR",
+    "region": "Buenos Aires"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "covisar.com.ar",
+      "url": "http://www.covisar.com.ar/?q=node/132"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "SHORT LEFT WITHOUT A SANTA ROSA AND LIGHT AFTER 5 HOURS EPEC Reconnected ELECTRIC SYSTEM"
+}

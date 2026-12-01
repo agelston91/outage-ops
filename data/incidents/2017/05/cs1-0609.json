@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 609,
+  "customers": 2377,
+  "date": "2017-05-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 33.03699,
+    "lon": -117.29198,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0609",
+  "origin": "cs1",
+  "place": {
+    "city": "Encitas",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbs8.com",
+      "url": "http://www.cbs8.com/story/35535651/bird-causes-power-outage-in-encinitas"
+    },
+    {
+      "publisher": "delmartimes.net",
+      "url": "http://www.delmartimes.net/encinitas-advocate/news/sd-cm-enc-0602-power-outage-20170530-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage in Encinitas"
+}

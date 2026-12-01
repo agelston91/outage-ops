@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 323,
+  "customers": 9533,
+  "date": "2017-10-23",
+  "date_precision": "day",
+  "duration_min": 358,
+  "geo": {
+    "geonames_id": 4843564,
+    "lat": 41.05343,
+    "lon": -73.53873,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0323",
+  "origin": "cs1",
+  "place": {
+    "city": "Stamford",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.stamfordadvocate.com",
+      "url": "http://m.stamfordadvocate.com/local/article/Squirrel-causes-power-outage-for-thousands-in-12299195.php"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage for thousands in Stamford"
+}

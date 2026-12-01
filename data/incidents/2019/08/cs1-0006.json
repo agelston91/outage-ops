@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 6,
+  "customers": 4400,
+  "date": "2019-08-11",
+  "date_precision": "day",
+  "duration_min": 450,
+  "geo": {
+    "geonames_id": 4928096,
+    "lat": 40.42587,
+    "lon": -86.90807,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0006",
+  "origin": "cs1",
+  "place": {
+    "city": "West Lafayette",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wthr.com",
+      "url": "https://www.wthr.com/article/news/local/indiana/large-power-outage-affects-purdue-campus-ahead-move-day/531-47e1212c-3b74-4354-a33a-479460d3186c"
+    }
+  ],
+  "status": "published",
+  "title": "Large power outage affects Purdue campus ahead of move-in day"
+}

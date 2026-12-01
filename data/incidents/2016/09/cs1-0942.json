@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 942,
+  "customers": 1500,
+  "date": "2016-09-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5745380,
+    "lat": 45.67207,
+    "lon": -118.7886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0942",
+  "origin": "cs1",
+  "place": {
+    "city": "Pendleton",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "eastoregonian.com",
+      "url": "http://www.eastoregonian.com/eo/local-news/20160906/bird-nest-knocks-out-power-in-pendleton"
+    }
+  ],
+  "species": "Bird nest",
+  "status": "published",
+  "title": "UPDATE: Power restored in Pendleton"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 750,
+  "customers": 700,
+  "date": "2017-02-16",
+  "date_precision": "day",
+  "duration_min": 10,
+  "geo": {
+    "geonames_id": 6089426,
+    "lat": 46.3168,
+    "lon": -79.46633,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0750",
+  "origin": "cs1",
+  "place": {
+    "city": "North Bay",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NBHydro/status/832272510255300613"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage to 700 cust. on HWY 11 N, & part of Thibeault Hill caused by squirrel contact on Hearst St.  Outage restored within 10 mins."
+}

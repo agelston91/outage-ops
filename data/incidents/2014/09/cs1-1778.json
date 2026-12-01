@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1778,
+  "customers": 5200,
+  "date": "2014-09-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4511064,
+    "lat": 39.87756,
+    "lon": -84.30217,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1778",
+  "origin": "cs1",
+  "place": {
+    "city": "Englewood",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whio.com",
+      "url": "http://www.whio.com/news/news/local/5200-without-power-montgomery-county/nhSWn/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals",
+    "hospital",
+    "school"
+  ],
+  "title": "Most power restored in Montgomery, Champaign counties"
+}

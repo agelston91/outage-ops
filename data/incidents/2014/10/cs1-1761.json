@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1761,
+  "date": "2014-10-11",
+  "date_precision": "day",
+  "geo": {
+    "lat": 47.55437,
+    "lon": 7.79403,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1761",
+  "origin": "cs1",
+  "place": {
+    "city": "Gemeinden Arisdorf, Magden, Olsberg und Rheinfelde",
+    "country": "CH",
+    "region": "DECH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "newswalk.info",
+      "url": "http://www.newswalk.info/kraehe-sorgt-fuer-stromausfall-in-vier-fricktaler-gemeinden-403634.html"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Krähe sorgt für Stromausfall"
+}

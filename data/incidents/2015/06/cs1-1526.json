@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1526,
+  "customers": 1600,
+  "date": "2015-06-10",
+  "date_precision": "day",
+  "duration_min": 420,
+  "geo": {
+    "geonames_id": 3014661,
+    "lat": 44.41967,
+    "lon": 4.90785,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1526",
+  "origin": "cs1",
+  "place": {
+    "city": "Grignan",
+    "country": "FR",
+    "region": "Drôme"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ledauphine.com",
+      "url": "http://www.ledauphine.com/drome/2015/06/10/grignan-prive-de-courant-pendant-plus-de-7-heures-a-cause-d-un-oiseau"
+    }
+  ],
+  "status": "published",
+  "title": "private Grignan current for more than seven hours because of a bird"
+}

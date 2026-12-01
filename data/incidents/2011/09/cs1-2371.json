@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2371,
+  "date": "2011-09-02",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5105262,
+    "lat": 40.8976,
+    "lon": -74.01597,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2371",
+  "origin": "cs1",
+  "place": {
+    "city": "Teaneck",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "teaneck.patch.com",
+      "url": "http://teaneck.patch.com/articles/squirrel-causes-morning-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Morning Power Outage"
+}

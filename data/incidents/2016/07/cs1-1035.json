@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1035,
+  "customers": 1600,
+  "date": "2016-07-06",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "lat": 47.47021,
+    "lon": -115.80183,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1035",
+  "origin": "cs1",
+  "place": {
+    "city": "Pullman",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dnews.com",
+      "url": "http://dnews.com/local/bird-knocks-out-power-in-pullman/article_149cd8af-e9ba-5d7a-9aa7-8016a05cc022.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird knocks out power in Pullman"
+}

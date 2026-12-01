@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 430,
+  "customers": null,
+  "date": "2017-08-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 37.13054,
+    "lon": -113.50829,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0430",
+  "origin": "cs1",
+  "place": {
+    "city": "Washington City",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/Washingtonutahpower/posts/1815201131827739"
+    }
+  ],
+  "status": "published",
+  "title": "We had a very unlucky squirrel get in the power lines and blew a fuse."
+}

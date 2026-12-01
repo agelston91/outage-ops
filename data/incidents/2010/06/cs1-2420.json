@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2420,
+  "customers": null,
+  "date": "2010-06-06",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5278120,
+    "lat": 44.95914,
+    "lon": -89.63012,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2420",
+  "origin": "cs1",
+  "place": {
+    "city": "Wausau",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "wsaw.com",
+      "url": "http://www.wsaw.com/home/headlines/95719774.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Early Morning Power Outage in Wausau"
+}

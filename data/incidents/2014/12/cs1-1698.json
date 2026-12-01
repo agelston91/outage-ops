@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1698,
+  "customers": null,
+  "date": "2014-12-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4552215,
+    "lat": 36.11561,
+    "lon": -97.05837,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1698",
+  "origin": "cs1",
+  "place": {
+    "city": "Stillwater",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stwnewspress.com",
+      "url": "http://www.stwnewspress.com/news/oh-nuts-kamikaze-squirrels-target-payne-county-jail/article_2d3c026c-797d-11e4-b81a-df3e2670888f.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "prison",
+    "courthouse"
+  ],
+  "title": "Oh, Nuts! Kamikaze squirrels target Payne County Jail"
+}

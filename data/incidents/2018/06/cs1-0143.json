@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 143,
+  "customers": 1500,
+  "date": "2018-06-18",
+  "date_precision": "day",
+  "duration_min": 21,
+  "geo": {
+    "geonames_id": 5336269,
+    "lat": 39.72849,
+    "lon": -121.83748,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0143",
+  "origin": "cs1",
+  "place": {
+    "city": "Chico",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krcrtv.com",
+      "url": "http://krcrtv.com/news/butte-county/bird-causes-almost-1500-to-lose-power-in-chico"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes almost 1,500 to lose power in Chico"
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 45,
+  "customers": 1500,
+  "date": "2018-09-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 524901,
+    "lat": 55.75204,
+    "lon": 37.61781,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0045",
+  "origin": "cs1",
+  "place": {
+    "city": "Altai",
+    "country": "RU",
+    "region": "Soltonsky"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "themoscowtimes.com",
+      "url": "https://themoscowtimes.com/news/hungry-siberian-beaver-leaves-hundreds-locals-without-electricity-63008"
+    },
+    {
+      "publisher": "interfax-russia.ru",
+      "url": "http://www.interfax-russia.ru/Siberia/news.asp?id=969615&sec=1672"
+    }
+  ],
+  "status": "published",
+  "title": "Hungry Siberian Beaver Leaves Hundreds of Locals Without Electricity"
+}

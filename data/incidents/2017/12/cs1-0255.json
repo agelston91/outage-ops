@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 255,
+  "customers": 200,
+  "date": "2017-12-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5815184,
+    "lat": 47.64708,
+    "lon": -120.07118,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0255",
+  "origin": "cs1",
+  "place": {
+    "city": "Waterville",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "fresnobee.com",
+      "url": "http://www.fresnobee.com/263/story/487983.html"
+    }
+  ],
+  "status": "published",
+  "title": "A bird was blamed for a power outage"
+}

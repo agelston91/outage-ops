@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2205,
+  "date": "2013-06-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5719308,
+    "lat": 45.40762,
+    "lon": -122.57037,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2205",
+  "origin": "cs1",
+  "place": {
+    "city": "Clackamas",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oregonlive.com",
+      "url": "http://www.oregonlive.com/clackamascounty/index.ssf/2013/06/squirrel_knocks_out_power_for.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power for nearly 5,000 in Clackamas County"
+}

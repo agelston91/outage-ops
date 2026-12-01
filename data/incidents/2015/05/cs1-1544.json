@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1544,
+  "customers": 6600,
+  "date": "2015-05-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4634946,
+    "lat": 35.96064,
+    "lon": -83.92074,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1544",
+  "origin": "cs1",
+  "place": {
+    "city": "Knoxville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "wbir.com",
+      "url": "http://www.wbir.com/story/news/local/2015/05/29/kub-squirrel-knocks-out-power-to-6000-customers/28140911/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 6,000 customers"
+}

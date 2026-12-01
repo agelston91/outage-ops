@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 327,
+  "customers": 3650,
+  "date": "2017-10-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5325223,
+    "lat": 38.89657,
+    "lon": -121.07689,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0327",
+  "origin": "cs1",
+  "place": {
+    "city": "Auburn",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "auburnjournal.com",
+      "url": "http://www.auburnjournal.com/article/10/20/17/late-work-blame-it-squirrel"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Late for work? Blame it on the squirrel"
+}

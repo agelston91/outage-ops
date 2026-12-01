@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 483,
+  "customers": 1152,
+  "date": "2017-07-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5740099,
+    "lat": 42.32652,
+    "lon": -122.87559,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0483",
+  "origin": "cs1",
+  "place": {
+    "city": "Medford",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mailtribune.com",
+      "url": "http://www.mailtribune.com/news/20170719/updated-power-restored-to-1100-medford-customers-following-brief-outage"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATED: Power restored to 1,100 Medford customers following brief outage"
+}

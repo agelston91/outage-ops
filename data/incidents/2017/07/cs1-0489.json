@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 489,
+  "customers": 1774,
+  "date": "2017-07-17",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "lat": -36.14057,
+    "lon": 144.75185,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0489",
+  "origin": "cs1",
+  "place": {
+    "city": "Eucha",
+    "country": "AU",
+    "region": "VIC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "riverineherald.com.au",
+      "url": "http://www.riverineherald.com.au/2017/07/17/8868/bird-causes-widespread-blackout"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Bird causes widespread blackout"
+}

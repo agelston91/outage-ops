@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 19,
+  "customers": null,
+  "date": "2019-01-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0019",
+  "origin": "cs1",
+  "place": {
+    "city": "Trinity",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "trinityjournal.com",
+      "url": "http://www.trinityjournal.com/news/local/article_f9575942-1928-11e9-84df-4f66d31886b6.html"
+    }
+  ],
+  "status": "published",
+  "title": "Fire, power outage caused by squirrel nes"
+}

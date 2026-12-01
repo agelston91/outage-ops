@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 903,
+  "customers": 1700,
+  "date": "2016-10-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4508885,
+    "lat": 39.86311,
+    "lon": -84.3605,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0903",
+  "origin": "cs1",
+  "place": {
+    "city": "Clayton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whio.com",
+      "url": "http://www.whio.com/news/animal-causes-outage-clayton-power-restored-soon/YY8KfFptPuXtN1WLbMjaaN/"
+    }
+  ],
+  "status": "published",
+  "title": "Animal causes outage in Clayton, power to be restored soon"
+}

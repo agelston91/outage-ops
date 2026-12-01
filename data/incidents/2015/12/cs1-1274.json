@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1274,
+  "customers": 500,
+  "date": "2015-12-05",
+  "date_precision": "day",
+  "duration_min": 915,
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1274",
+  "origin": "cs1",
+  "place": {
+    "city": "Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newschannel5.com",
+      "url": "http://www.newschannel5.com/news/local-news/500-homes-experience-15-hour-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "500 Homes Experience 15 Hour Power Outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2266,
+  "customers": 12000,
+  "date": "2012-12-17",
+  "date_precision": "day",
+  "duration_min": 2,
+  "geo": {
+    "geonames_id": 2753638,
+    "lat": 52.6425,
+    "lon": 5.05972,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2266",
+  "origin": "cs1",
+  "place": {
+    "city": "Hoorn",
+    "country": "NL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nu.nl",
+      "url": "http://www.nu.nl/opmerkelijk/2984621/merel-veroorzaakt-stroomstoring.html"
+    }
+  ],
+  "species": "Blackbird",
+  "status": "published",
+  "title": "Blackbird causes power outage"
+}

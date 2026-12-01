@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2131,
+  "date": "2013-09-16",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4254679,
+    "lat": 39.16533,
+    "lon": -86.52639,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2131",
+  "origin": "cs1",
+  "place": {
+    "city": "Bloomington",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "heraldtimesonline.com",
+      "url": "http://www.heraldtimesonline.com/squirrel-causes-power-outage-on-city-s-east-side/article_cc157564-1d92-11e3-b822-0019bb30f31a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage on city's east side"
+}

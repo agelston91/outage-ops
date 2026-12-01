@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1564,
+  "customers": null,
+  "date": "2015-05-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4975802,
+    "lat": 43.65737,
+    "lon": -70.2589,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1564",
+  "notes": "caused middle school fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wmtw.com",
+      "url": "http://www.wmtw.com/news/squirrel-gives-students-early-start-to-weekend/33170242"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel gives students early start to weekend"
+}

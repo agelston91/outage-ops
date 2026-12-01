@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 495,
+  "customers": 76,
+  "date": "2017-07-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4771075,
+    "lat": 37.41375,
+    "lon": -79.14225,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0495",
+  "origin": "cs1",
+  "place": {
+    "city": "Lynchburg",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wset.com",
+      "url": "http://wset.com/news/local/animal-to-blame-for-downtown-power-outage-saturday-night"
+    }
+  ],
+  "status": "published",
+  "title": "Animal to blame for downtown power outage Saturday night"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 132,
+  "customers": 1000,
+  "date": "2018-06-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5274867,
+    "lat": 44.83416,
+    "lon": -87.37704,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0132",
+  "origin": "cs1",
+  "place": {
+    "city": "Sturgeon Bay",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "doorcountydailynews.com",
+      "url": "http://www.doorcountydailynews.com/2018/06/23/79087/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Sturgeon Bay"
+}

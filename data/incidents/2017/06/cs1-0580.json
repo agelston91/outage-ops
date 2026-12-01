@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 580,
+  "customers": null,
+  "date": "2017-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5350937,
+    "lat": 36.74773,
+    "lon": -119.77237,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0580",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Fresno",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "yourcentralvalley.com",
+      "url": "http://www.yourcentralvalley.com/news/squirrels-spark-fire-on-highway-180/736924618"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels spark fire on Highway 180"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1945,
+  "customers": 1,
+  "date": "2014-05-11",
+  "date_precision": "day",
+  "duration_min": 1,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4270356,
+    "lat": 37.54557,
+    "lon": -97.26893,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1945",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Derby",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksn.com",
+      "url": "http://ksn.com/2014/05/10/squirrel-on-fire/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel on fire"
+}

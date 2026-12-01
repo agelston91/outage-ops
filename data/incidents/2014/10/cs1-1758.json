@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1758,
+  "customers": null,
+  "date": "2014-10-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4073985,
+    "lat": 31.71655,
+    "lon": -86.26385,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1758",
+  "origin": "cs1",
+  "place": {
+    "city": "Luverne",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.wsfa.com",
+      "url": "http://m.wsfa.com/wsfa/site?targetUrl=http%3a%2f%2fwww.wsfa.com%2fstory%2f26766113%2fofficials-power-out-in-the-city-of-luverne"
+    }
+  ],
+  "status": "published",
+  "title": "Officials: Power out in the city of Luverne"
+}

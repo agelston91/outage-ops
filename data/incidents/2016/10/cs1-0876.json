@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 876,
+  "customers": 3650,
+  "date": "2016-10-24",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4994325,
+    "lat": 43.06307,
+    "lon": -86.22839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0876",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Haven",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "grandhaventribune.com",
+      "url": "http://www.grandhaventribune.com/Local/2016/10/24/Downtown-power-outage-blamed-on-squirrel.html"
+    }
+  ],
+  "status": "published",
+  "title": "Downtown power outage blamed on squirrel"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2460,
+  "customers": 2200,
+  "date": "2009-01-11",
+  "date_precision": "day",
+  "duration_min": 485,
+  "geo": {
+    "geonames_id": 4871647,
+    "lat": 41.38583,
+    "lon": -93.26937,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2460",
+  "origin": "cs1",
+  "place": {
+    "city": "Pleasantville",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kniakrls.com",
+      "url": "http://kniakrls.com/2011/01/owl-causes-power-outage/"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Owl Causes Power Outage"
+}

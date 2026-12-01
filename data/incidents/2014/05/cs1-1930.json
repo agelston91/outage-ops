@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1930,
+  "customers": 4000,
+  "date": "2014-05-26",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 5225857,
+    "lat": 45.4647,
+    "lon": -98.48648,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1930",
+  "notes": "Nest",
+  "origin": "cs1",
+  "place": {
+    "city": "Aberdeen",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "aberdeennews.com",
+      "url": "http://www.aberdeennews.com/news/local/bird-nests-cause-morning-power-outage/article_106140ce-e4dd-11e3-9526-0017a43b2370.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird nests cause morning power outage"
+}

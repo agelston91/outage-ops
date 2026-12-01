@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1591,
+  "customers": 5000,
+  "date": "2015-04-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5150529,
+    "lat": 41.4995,
+    "lon": -81.69541,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1591",
+  "origin": "cs1",
+  "place": {
+    "city": "Cleveland",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newsnet5.com",
+      "url": "http://www.newsnet5.com/news/local-news/raccoon-causes-power-outage-on-clevelands-west-side"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage on Cleveland's west side"
+}

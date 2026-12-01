@@ -1,0 +1,37 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1195,
+  "customers": null,
+  "date": "2016-03-08",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5780993,
+    "lat": 40.76078,
+    "lon": -111.89105,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1195",
+  "origin": "cs1",
+  "place": {
+    "city": "Salt Lake City",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kutv.com",
+      "url": "http://kutv.com/news/local/power-outage-at-salt-lake-international-airport-being-investigated-by-rocky-mountain-power"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "airport"
+  ],
+  "title": "Power outage at Salt Lake International Airport caused by raccoon"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1115,
+  "customers": null,
+  "date": "2016-05-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5879400,
+    "lat": 61.21806,
+    "lon": -149.90028,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1115",
+  "origin": "cs1",
+  "place": {
+    "city": "Julep",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/AELPJuneau/posts/1363953526951871?comment_id=1363988493615041&comment_tracking=%7B%22tn%22%3A%22R%22%7D"
+    }
+  ],
+  "status": "published",
+  "title": "Outage in the valley in the Julep"
+}

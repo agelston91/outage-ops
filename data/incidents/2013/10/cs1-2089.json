@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2089,
+  "date": "2013-10-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4574989,
+    "lat": 34.68344,
+    "lon": -82.83737,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2089",
+  "origin": "cs1",
+  "place": {
+    "city": "Clemson",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "menafn.com",
+      "url": "http://www.menafn.com/4a9cf020-b522-4929-956a-17fb0cf90ad7/Squirrel-power-causes-outage?src=main"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel power causes outage"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2357,
+  "date": "2011-10-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4691553,
+    "lat": 29.13358,
+    "lon": -98.15612,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2357",
+  "origin": "cs1",
+  "place": {
+    "city": "Floresville",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wilsoncountynews.com",
+      "url": "http://www.wilsoncountynews.com/news/2011-10-05/Local/FELPS_eyes_squirrel_as_cause_for_outage.html"
+    }
+  ],
+  "status": "published",
+  "title": "FELPS eyes squirrel as cause for outage"
+}

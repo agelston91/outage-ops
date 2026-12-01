@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1557,
+  "customers": 3900,
+  "date": "2015-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5005703,
+    "lat": 42.457,
+    "lon": -83.94791,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1557",
+  "origin": "cs1",
+  "place": {
+    "city": "Pinckney",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "myinforms.com",
+      "url": "http://myinforms.com/en/a/13339590-power-outage-affects-village-of-pinckney/"
+    }
+  ],
+  "status": "published",
+  "title": "Power Restored in Village of Pinckney After Outage"
+}

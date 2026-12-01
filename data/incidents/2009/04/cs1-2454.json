@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2454,
+  "customers": null,
+  "date": "2009-04-16",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 6180550,
+    "lat": 60.71611,
+    "lon": -135.05375,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2454",
+  "origin": "cs1",
+  "place": {
+    "city": "Whitehorse",
+    "country": "CA",
+    "region": "YT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/north/squirrel-culprit-in-power-outage-across-southern-yukon-1.782074"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel culprit in power outage across southern Yukon"
+}

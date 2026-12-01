@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1570,
+  "customers": null,
+  "date": "2015-05-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4951359,
+    "lat": 41.68956,
+    "lon": -70.15641,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1570",
+  "notes": "small brush fire",
+  "origin": "cs1",
+  "place": {
+    "city": "South Dennis",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "capecod.com",
+      "url": "http://www.capecod.com/cape-wide-news/bird-strike-possible-cause-dennis-brush-fire-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird strike possible cause of Dennis brush fire and power outage"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2118,
+  "date": "2013-09-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5164706,
+    "lat": 40.87589,
+    "lon": -81.40234,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2118",
+  "origin": "cs1",
+  "place": {
+    "city": "North Canton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "m.cantonrep.com",
+      "url": "http://m.cantonrep.com/repository/pm_30237/contentdetail.htm?contentguid=pSOazjn9"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes outage in North Canton"
+}

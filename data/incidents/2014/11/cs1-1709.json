@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1709,
+  "customers": null,
+  "date": "2014-11-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4706068,
+    "lat": 30.4191,
+    "lon": -97.01165,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1709",
+  "origin": "cs1",
+  "place": {
+    "city": "Lexington",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.lexingtonleader.com",
+      "url": "http://m.lexingtonleader.com/node/66077"
+    }
+  ],
+  "status": "published",
+  "title": "A hungry squirrel got a little too close to the power line and"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1729,
+  "customers": 500,
+  "date": "2014-11-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4392768,
+    "lat": 37.08423,
+    "lon": -94.51328,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1729",
+  "origin": "cs1",
+  "place": {
+    "city": "Joplin",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "joplinglobe.com",
+      "url": "http://www.joplinglobe.com/news/outage-strikes-joplin-neighborhood/article_2567a982-660a-11e4-a523-eb7f76441bab.html"
+    }
+  ],
+  "status": "published",
+  "title": "Outage strikes Joplin neighborhood"
+}

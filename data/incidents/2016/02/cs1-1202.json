@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1202,
+  "customers": null,
+  "date": "2016-02-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 41.02894,
+    "lon": -82.30461,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1202",
+  "origin": "cs1",
+  "place": {
+    "city": "Nova",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/703998307283161088"
+    }
+  ],
+  "status": "published",
+  "title": "Outage in Nova, OH area caused by animal contact."
+}

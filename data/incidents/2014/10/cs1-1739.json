@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1739,
+  "customers": 3400,
+  "date": "2014-10-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5003132,
+    "lat": 43.23418,
+    "lon": -86.24839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1739",
+  "origin": "cs1",
+  "place": {
+    "city": "Muskegon",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "wzzm13.com",
+      "url": "http://www.wzzm13.com/story/news/local/muskegon/2014/10/29/power-outage-muskegon/18111751/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "university"
+  ],
+  "title": "Power restored to 3,400 after squirrel causes outage"
+}

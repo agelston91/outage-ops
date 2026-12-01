@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 950,
+  "customers": 1300,
+  "date": "2016-08-31",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6151264,
+    "lat": 48.37463,
+    "lon": -123.72762,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0950",
+  "origin": "cs1",
+  "place": {
+    "city": "Sooke",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timescolonist.com",
+      "url": "http://www.timescolonist.com/update-power-back-for-1-300-plus-hydro-customers-in-sooke-metchosin-1.2334255"
+    }
+  ],
+  "status": "published",
+  "title": "Update: Power back for 1,300-plus Hydro customers in Sooke, Metchosin"
+}

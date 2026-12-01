@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 713,
+  "customers": null,
+  "date": "2017-03-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5907990,
+    "lat": 43.1334,
+    "lon": -80.26636,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0713",
+  "origin": "cs1",
+  "place": {
+    "city": "Brantford",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "brantfordexpositor.ca",
+      "url": "http://www.brantfordexpositor.ca/2017/03/18/dramatic-rescue-on-mary-street"
+    }
+  ],
+  "status": "published",
+  "title": "Dramatic rescue on Mary Street!"
+}

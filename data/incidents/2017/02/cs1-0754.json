@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 754,
+  "customers": 700,
+  "date": "2017-02-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6089426,
+    "lat": 46.3168,
+    "lon": -79.46633,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0754",
+  "origin": "cs1",
+  "place": {
+    "city": "North Bay",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NBHydro/status/830855305223368704"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage to approximately 700 customers in the Pinewood area restored at 1:40pm. Cause was squirrel contact at a pole on Nipissing St."
+}

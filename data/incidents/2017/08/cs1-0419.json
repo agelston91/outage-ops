@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 419,
+  "customers": 4000,
+  "date": "2017-08-22",
+  "date_precision": "day",
+  "duration_min": 31,
+  "geo": {
+    "geonames_id": 5367565,
+    "lat": 38.1302,
+    "lon": -121.27245,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0419",
+  "origin": "cs1",
+  "place": {
+    "city": "Lodi",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lodinews.com",
+      "url": "http://www.lodinews.com/news/article_ed4226da-8763-11e7-bc1b-2f2357147311.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird leaves thousands without power in Lodi"
+}

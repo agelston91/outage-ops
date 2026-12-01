@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1114,
+  "customers": 7682,
+  "date": "2016-05-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 48.40196,
+    "lon": -89.61611,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1114",
+  "origin": "cs1",
+  "place": {
+    "city": "Kakabeka Falls",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "chroniclejournal.com",
+      "url": "http://www.chroniclejournal.com/news/update-ontario-hydro-power-outages/article_1cabf210-1f51-11e6-9f0f-4fbf91237dc5.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Ontario Hydro power outages"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 391,
+  "customers": 6,
+  "date": "2017-09-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5794276,
+    "lat": 48.8465,
+    "lon": -122.59101,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0391",
+  "origin": "cs1",
+  "place": {
+    "city": "Ferndale",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "discoverferndale.com",
+      "url": "https://www.discoverferndale.com/downtown-power-outage-knocks-traffic-signal_69167/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Downtown power outage knocks out traffic signal"
+}

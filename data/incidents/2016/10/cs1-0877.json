@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 877,
+  "customers": 1400,
+  "date": "2016-10-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4128894,
+    "lat": 36.33202,
+    "lon": -94.11854,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0877",
+  "origin": "cs1",
+  "place": {
+    "city": "Rogers",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "4029tv.com",
+      "url": "http://www.4029tv.com/article/power-outages-reported-in-benton-county/7146566"
+    }
+  ],
+  "status": "published",
+  "title": "Animals blamed for power outages in Benton, Crawford Counties"
+}

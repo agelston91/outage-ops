@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1175,
+  "customers": 2600,
+  "date": "2016-04-01",
+  "date_precision": "day",
+  "duration_min": 42,
+  "geo": {
+    "geonames_id": 4647963,
+    "lat": 36.302,
+    "lon": -88.32671,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1175",
+  "origin": "cs1",
+  "place": {
+    "city": "Paris",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "parispi.net",
+      "url": "http://www.parispi.net/news/local_news/article_3bc52e0c-f830-11e5-8685-3b299487a699.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake blamed for power outage"
+}

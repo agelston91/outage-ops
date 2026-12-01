@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 117,
+  "customers": 2300,
+  "date": "2018-07-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 45.30418,
+    "lon": -83.47692,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0117",
+  "origin": "cs1",
+  "place": {
+    "city": "PRESQUE ISLE,",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wagmtv.com",
+      "url": "http://www.wagmtv.com/content/news/Squirrel-knocks-out-power-to-over-2300-County-residents-487140621.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to over 2,300 County resident"
+}

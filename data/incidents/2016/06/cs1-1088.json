@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1088,
+  "customers": null,
+  "date": "2016-06-06",
+  "date_precision": "day",
+  "duration_min": 22,
+  "geo": {
+    "geonames_id": 4048023,
+    "lat": 33.40178,
+    "lon": -86.95444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1088",
+  "origin": "cs1",
+  "place": {
+    "city": "Bessemer",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "alabamanewscenter.com",
+      "url": "http://alabamanewscenter.com/2016/06/21/51679/"
+    }
+  ],
+  "species": "Hawk",
+  "status": "published",
+  "title": "Critters often to blame for power outages"
+}

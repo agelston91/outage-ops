@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 10,
+  "customers": null,
+  "date": "2019-06-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4171563,
+    "lat": 27.77086,
+    "lon": -82.67927,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0010",
+  "origin": "cs1",
+  "place": {
+    "city": "St Petersburg",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox13news.com",
+      "url": "https://www.fox13news.com/news/fallen-birds-nest-cause-of-power-outage-at-tropicana-field"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "title": "Fallen bird's nest cause of power outage at Tropicana Field"
+}

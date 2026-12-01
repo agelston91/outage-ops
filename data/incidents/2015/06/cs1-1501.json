@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1501,
+  "customers": 4500,
+  "date": "2015-06-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4251185,
+    "lat": 39.1331,
+    "lon": -88.47199,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1501",
+  "origin": "cs1",
+  "place": {
+    "city": "Teutopolis",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "teutopolispress.com",
+      "url": "http://www.teutopolispress.com/article/20150624/NEWS/150629807"
+    }
+  ],
+  "status": "published",
+  "title": "The Snake Did It"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1355,
+  "customers": null,
+  "date": "2015-10-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5393015,
+    "lat": 37.35411,
+    "lon": -121.95524,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1355",
+  "origin": "cs1",
+  "place": {
+    "city": "Santa Clara",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "siliconvalleypower.com",
+      "url": "http://www.siliconvalleypower.com/svp-and-community/outages-and-alerts/outages/outage-history"
+    }
+  ],
+  "status": "published",
+  "title": "Outage history"
+}

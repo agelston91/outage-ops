@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1669,
+  "customers": 2600,
+  "date": "2015-01-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 34.59503,
+    "lon": -118.66189,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1669",
+  "origin": "cs1",
+  "place": {
+    "city": "Newhall",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "signalscv.com",
+      "url": "http://www.signalscv.com/m/section/36/article/131742/"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Hungry squirrel leaves 2,600 Newhall residents in the dark"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1706,
+  "customers": null,
+  "date": "2014-11-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4508722,
+    "lat": 39.12711,
+    "lon": -84.51439,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1706",
+  "origin": "cs1",
+  "place": {
+    "city": "Cincinnati",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.wlwt.com",
+      "url": "http://m.wlwt.com/news/cincinnati-zoos-festival-of-lights-faces-unusual-squirrel-problem/29869252"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Cincinnati Zoo's Festival of Lights faces unusual squirrel problem"
+}

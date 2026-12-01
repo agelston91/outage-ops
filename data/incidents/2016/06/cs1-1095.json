@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1095,
+  "customers": 1200,
+  "date": "2016-06-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4557109,
+    "lat": 39.93759,
+    "lon": -77.6611,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1095",
+  "origin": "cs1",
+  "place": {
+    "city": "Chambersburg",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "your4state.com",
+      "url": "http://www.your4state.com/news/pennsylvania/power-restored-in-chambersburg-after-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Chambersburg after outage"
+}

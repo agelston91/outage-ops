@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 929,
+  "customers": 5000,
+  "date": "2016-09-15",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5334928,
+    "lat": 37.6941,
+    "lon": -122.08635,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0929",
+  "origin": "cs1",
+  "place": {
+    "city": "Castro Valley",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sanfrancisco.cbslocal.com",
+      "url": "http://sanfrancisco.cbslocal.com/2016/09/15/squirrel-power-outage-castro-valley/"
+    }
+  ],
+  "status": "published",
+  "title": "Electrocuted Squirrel Knocks Out Power To 5,000 In Castro Valley"
+}

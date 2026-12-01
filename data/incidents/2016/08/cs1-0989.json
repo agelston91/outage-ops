@@ -1,0 +1,35 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 989,
+  "customers": null,
+  "date": "2016-08-03",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 5323810,
+    "lat": 33.83529,
+    "lon": -117.9145,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0989",
+  "notes": "DisneyLand",
+  "origin": "cs1",
+  "place": {
+    "city": "Anaheim",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc7.com",
+      "url": "http://abc7.com/news/disneyland-parts-of-anaheim-experience-brief-power-outage/1456471/"
+    }
+  ],
+  "status": "published",
+  "title": "DisneyLand, Parts of Anaheim Experience Brief Power Outage"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 1726,
+  "customers": 3500,
+  "date": "2014-11-08",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 2882588,
+    "lat": 50.10068,
+    "lon": 11.45032,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1726",
+  "origin": "cs1",
+  "place": {
+    "city": "Kulmbach",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nordbayerischer-kurier.de",
+      "url": "http://www.nordbayerischer-kurier.de/nachrichten/biber-knabbert-baum-und-loest-stromausfall-im-landkreis"
+    }
+  ],
+  "status": "published",
+  "title": "Biber knabbert Baum an und löst Stromausfall aus"
+}

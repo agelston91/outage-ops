@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1823,
+  "customers": 2000,
+  "date": "2014-08-07",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 6324733,
+    "lat": 47.56494,
+    "lon": -52.70931,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1823",
+  "origin": "cs1",
+  "place": {
+    "city": "St. Johns",
+    "country": "CA",
+    "region": "NL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theweathernetwork.com",
+      "url": "http://www.theweathernetwork.com/news/articles/bird-nest-debris-causes-power-outage-in-st-johns-newfoundland/33531/"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Bird nest debris causes power outage in St. John's, Newfoundland"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1581,
+  "customers": 4000,
+  "date": "2015-05-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5059163,
+    "lat": 46.87719,
+    "lon": -96.7898,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1581",
+  "notes": "pole on fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Fargo",
+    "country": "US",
+    "region": "ND"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "valleynewslive.com",
+      "url": "http://www.valleynewslive.com/home/headlines/Power-Pole-Fire-Causes-Outages-in-Fargo-302800501.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power Pole Fire Causes Outages in Fargo"
+}

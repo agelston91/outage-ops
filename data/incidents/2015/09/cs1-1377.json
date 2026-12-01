@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1377,
+  "customers": 54500,
+  "date": "2015-09-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4692559,
+    "lat": 33.15067,
+    "lon": -96.82361,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1377",
+  "origin": "cs1",
+  "place": {
+    "city": "Frisco",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcdfw.com",
+      "url": "http://www.nbcdfw.com/news/local/Birds-to-Blame-for-Power-Outages-in-Frisco-and-Little-Elm-330195391.html"
+    }
+  ],
+  "status": "published",
+  "title": "Birds were blamed for power outages"
+}

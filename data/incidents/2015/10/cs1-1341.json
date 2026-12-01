@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1341,
+  "customers": 0,
+  "date": "2015-10-17",
+  "date_precision": "day",
+  "duration_min": 360,
+  "geo": {
+    "geonames_id": 4922673,
+    "lat": 40.04837,
+    "lon": -86.46917,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1341",
+  "origin": "cs1",
+  "place": {
+    "city": "Lebanon",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "reporter.net",
+      "url": "http://www.reporter.net/news/local_news/squirrel-causes-massive-blackout-in-lebanon-saturday/article_5bd04b72-a44f-54fb-b9c1-fab983211d3e.html"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel sparked a power outage"
+}

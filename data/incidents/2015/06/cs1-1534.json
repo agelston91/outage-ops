@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1534,
+  "customers": 45000,
+  "date": "2015-06-08",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 5345623,
+    "lat": 37.91576,
+    "lon": -122.31164,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1534",
+  "origin": "cs1",
+  "place": {
+    "city": "El Cerrito",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "berkeleyside.com",
+      "url": "http://www.berkeleyside.com/2015/06/08/berkeley-experiences-power-outages-across-town/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage for 45,000 in East Bay"
+}

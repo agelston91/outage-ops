@@ -1,0 +1,36 @@
+{
+  "agent": "shark",
+  "cause": "animal",
+  "cs1_row": 1675,
+  "customers": null,
+  "date": "2015-01-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1584807,
+    "lat": 8.68641,
+    "lon": 106.60824,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1675",
+  "origin": "cs1",
+  "place": {
+    "city": "Con Son",
+    "country": "VN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailydot.com",
+      "url": "http://www.dailydot.com/technology/sharks-vietnam-internet-cable/?tw=dd"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "internet"
+  ],
+  "title": "Curious and confused sharks may be biting through Vietnam's Internet cables"
+}

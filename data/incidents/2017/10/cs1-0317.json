@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 317,
+  "customers": 0,
+  "date": "2017-10-27",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 2988507,
+    "lat": 48.85341,
+    "lon": 2.3488,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0317",
+  "origin": "cs1",
+  "place": {
+    "city": "CHABLAIS",
+    "country": "FR",
+    "region": "FRS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "lenouvelliste.ch",
+      "url": "http://www.lenouvelliste.ch/articles/valais/chablais/chablais-un-rongeur-cause-une-panne-de-courant-711557"
+    }
+  ],
+  "status": "published",
+  "title": "Chablais: a rodent causes a power failure"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 684,
+  "customers": 955,
+  "date": "2017-04-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5129626,
+    "lat": 44.69423,
+    "lon": -75.48634,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0684",
+  "origin": "cs1",
+  "place": {
+    "city": "Ogdensburg",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "northcountrynow.com",
+      "url": "http://northcountrynow.com/news/nearly-1000-lose-power-ogdensburg-0196045"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Animal causes more than 900 people to lose power in Ogdensburg"
+}

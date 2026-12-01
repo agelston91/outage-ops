@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 724,
+  "customers": 35,
+  "date": "2017-03-12",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 5807212,
+    "lat": 48.11815,
+    "lon": -123.43074,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0724",
+  "origin": "cs1",
+  "place": {
+    "city": "Port Angeles",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "peninsuladailynews.com",
+      "url": "http://www.peninsuladailynews.com/news/eagle-being-monitored-after-electrocution-from-power-line/"
+    }
+  ],
+  "species": "Eagle",
+  "status": "published",
+  "title": "Eagle being monitored after electrocution from power line"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2194,
+  "date": "2013-07-03",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4668336,
+    "lat": 35.18592,
+    "lon": -86.11221,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2194",
+  "origin": "cs1",
+  "place": {
+    "city": "Winchester",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "heraldchronicle.com",
+      "url": "http://www.heraldchronicle.com/?p=9428"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage in Winchester Wednesday"
+}

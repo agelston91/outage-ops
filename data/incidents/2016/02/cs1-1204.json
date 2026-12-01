@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1204,
+  "customers": 3500,
+  "date": "2016-02-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2648319,
+    "lat": 53.70324,
+    "lon": -0.87732,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1204",
+  "origin": "cs1",
+  "place": {
+    "city": "Goole",
+    "country": "GB",
+    "region": "Yorkshire"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hulldailymail.co.uk",
+      "url": "http://www.hulldailymail.co.uk/Thousands-power-Goole-line-explodes/story-28815902-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Thousands without power in Goole after line 'explodes'"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1724,
+  "customers": 700,
+  "date": "2014-11-10",
+  "date_precision": "day",
+  "duration_min": 165,
+  "geo": {
+    "geonames_id": 4714131,
+    "lat": 29.703,
+    "lon": -98.12445,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1724",
+  "origin": "cs1",
+  "place": {
+    "city": "New Braunfels",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "radionb.com",
+      "url": "http://radionb.com/news/local-news/article19649/nbu-buzzard-blame-power-outage-saturday"
+    }
+  ],
+  "species": "Buzzard",
+  "status": "published",
+  "title": "NBU: Buzzard to Blame for Power Outage Saturday"
+}

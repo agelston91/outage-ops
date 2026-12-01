@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1310,
+  "customers": null,
+  "date": "2015-11-05",
+  "date_precision": "day",
+  "deaths": 3,
+  "duration_min": null,
+  "geo": {
+    "lat": 6.0733,
+    "lon": 80.1577,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1310",
+  "notes": "3 dead",
+  "origin": "cs1",
+  "place": {
+    "city": "Boossa",
+    "country": "LK",
+    "region": "Galle"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "hirunews.lk",
+      "url": "http://www.hirunews.lk/119673/deadly-squirrel-claims-three-army-soldiers-lives#cuspopup"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "military"
+  ],
+  "title": "Deadly Squirrel Claims Three Army Soldiers Lives"
+}

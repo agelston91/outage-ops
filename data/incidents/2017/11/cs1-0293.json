@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 293,
+  "customers": 1100,
+  "date": "2017-11-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5755474,
+    "lat": 43.39012,
+    "lon": -123.31258,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0293",
+  "origin": "cs1",
+  "place": {
+    "city": "Sutherlin",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kpic.com",
+      "url": "http://kpic.com/news/local/over-a-thousand-douglas-county-households-suffer-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Douglas County, utility says animal was cause of Sutherlin outage"
+}

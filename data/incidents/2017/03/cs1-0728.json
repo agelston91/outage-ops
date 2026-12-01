@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 728,
+  "customers": 1200,
+  "date": "2017-03-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5012194,
+    "lat": 41.94394,
+    "lon": -85.63249,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0728",
+  "origin": "cs1",
+  "place": {
+    "city": "Three Rivers",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "threeriversnews.com",
+      "url": "http://www.threeriversnews.com/local-news/raccoon-causes-power-outage-tr"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon Causes Power Outage In TR"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1232,
+  "customers": 800,
+  "date": "2016-01-15",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5363859,
+    "lat": 34.19917,
+    "lon": -118.18785,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1232",
+  "origin": "cs1",
+  "place": {
+    "city": "La Cañada",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "latimes.com",
+      "url": "http://www.latimes.com/socal/la-canada-valley-sun/news/tsn-vsl-la-canada-frustrated-by-edison-response-to-outages-20160120-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "La Cañada officials give Edison static over outages"
+}

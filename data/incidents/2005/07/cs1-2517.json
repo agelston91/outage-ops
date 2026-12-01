@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2517,
+  "customers": 2139,
+  "date": "2005-07-29",
+  "date_precision": "day",
+  "duration_min": 61,
+  "geo": {
+    "geonames_id": 5811696,
+    "lat": 47.65966,
+    "lon": -117.42908,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2517",
+  "origin": "cs1",
+  "place": {
+    "city": "Spokane",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "spokesman.com",
+      "url": "http://www.spokesman.com/stories/2005/jul/29/squirrel-cuts-power-to-south-hill-homes/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cuts power to South Hill homes"
+}

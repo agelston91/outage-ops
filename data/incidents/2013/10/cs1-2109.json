@@ -1,0 +1,31 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2109,
+  "date": "2013-10-09",
+  "date_precision": "day",
+  "geo": {
+    "lat": 37.15652,
+    "lon": -80.31894,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2109",
+  "origin": "cs1",
+  "place": {
+    "city": "Montgomery",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "roanoke.com",
+      "url": "http://www.roanoke.com/news/nrv/2284768-12/squirrel-to-blame-in-power-outage-affecting-2200.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage, disrupts 2,200 customers in Montgomery County"
+}

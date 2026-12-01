@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 443,
+  "customers": 700,
+  "date": "2017-08-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5183161,
+    "lat": 40.26257,
+    "lon": -80.18728,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0443",
+  "origin": "cs1",
+  "place": {
+    "city": "Canonsburg",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "usnews.com",
+      "url": "https://www.usnews.com/news/best-states/pennsylvania/articles/2017-08-07/raccoon-chews-through-power-line-causes-pennsylvania-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon Chews Through Power Line, Causes Pennsylvania Outage"
+}

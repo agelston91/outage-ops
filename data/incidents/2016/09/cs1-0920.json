@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 920,
+  "customers": 4000,
+  "date": "2016-09-22",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4954380,
+    "lat": 42.37649,
+    "lon": -71.23561,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0920",
+  "origin": "cs1",
+  "place": {
+    "city": "Waltham",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/massachusetts/waltham/squirrel-causes-mass-outages-waltham-watertown"
+    }
+  ],
+  "status": "published",
+  "title": "Kinda nuts: Squirrel shorts out power in parts of Waltham, Watertown"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1868,
+  "customers": 1345,
+  "date": "2014-07-06",
+  "date_precision": "day",
+  "duration_min": 83,
+  "geo": {
+    "geonames_id": 5512862,
+    "lat": 39.53491,
+    "lon": -119.75269,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1868",
+  "origin": "cs1",
+  "place": {
+    "city": "Sparks",
+    "country": "US",
+    "region": "NV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "rgj.com",
+      "url": "http://www.rgj.com/story/news/2014/07/06/power-out-in-sparks-industrial-area/12266055/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Sparks and culprit identified"
+}

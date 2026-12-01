@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1481,
+  "customers": 1000,
+  "date": "2015-07-10",
+  "date_precision": "day",
+  "duration_min": 145,
+  "geo": {
+    "geonames_id": 6180550,
+    "lat": 60.71611,
+    "lon": -135.05375,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1481",
+  "origin": "cs1",
+  "place": {
+    "city": "Whitehorse",
+    "country": "CA",
+    "region": "YT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/m/news/canada/north/whitehorse-power-outage-caused-by-raven-says-yukon-energy-1.3147077"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "title": "Whitehorse power outage caused by raven, says Yukon Energy"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1121,
+  "customers": 1000,
+  "date": "2016-05-14",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 43.10008,
+    "lon": -73.58178,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1121",
+  "origin": "cs1",
+  "place": {
+    "city": "Saratoga",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wnyt.com",
+      "url": "http://wnyt.com/news/power-outage-in-saratoga-/4137675/?cat=10114"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after outage in Saratoga"
+}

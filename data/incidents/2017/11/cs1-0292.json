@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 292,
+  "customers": 1900,
+  "date": "2017-11-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 8556295,
+    "lat": 45.45732,
+    "lon": -75.50433,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0292",
+  "origin": "cs1",
+  "place": {
+    "city": "Orleans",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/hydroottawa/status/930484138225922048"
+    }
+  ],
+  "status": "published",
+  "title": "Crews continue to work to restore power to 103 customers still affected by #outage. Cause of outage: suspected animal interference. #Ottnews"
+}

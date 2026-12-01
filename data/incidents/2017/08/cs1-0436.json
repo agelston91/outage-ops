@@ -1,0 +1,37 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 436,
+  "customers": null,
+  "date": "2017-08-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2643743,
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0436",
+  "origin": "cs1",
+  "place": {
+    "city": "London",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mirror.co.uk",
+      "url": "http://www.mirror.co.uk/tech/sky-broadband-network-down-south-10968681"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "internet"
+  ],
+  "title": "Sky and TalkTalk broadband down in South London after RATS chew through fibre cables"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2060,
+  "customers": 1385,
+  "date": "2013-11-29",
+  "date_precision": "day",
+  "duration_min": 93,
+  "geo": {
+    "geonames_id": 4983811,
+    "lat": 41.89755,
+    "lon": -84.03717,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2060",
+  "origin": "cs1",
+  "place": {
+    "city": "Adrian",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.lenconnect.com",
+      "url": "http://m.lenconnect.com/article/20131129/NEWS/131129156#sthash.1652hfZy.dpuf"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power for 1,385 Adrian customers"
+}

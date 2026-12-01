@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2261,
+  "customers": 1000,
+  "date": "2013-02-22",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4174757,
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2261",
+  "notes": "560,000 people had to boil water; water system",
+  "origin": "cs1",
+  "place": {
+    "city": "Tampa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tbo.com",
+      "url": "http://www.tbo.com/Animal-chewing-power-line-knocked-out-Tampa-water-system-B82456204Z.1"
+    }
+  ],
+  "status": "published",
+  "title": "Animal chewing power line knocked out Tampa water system"
+}

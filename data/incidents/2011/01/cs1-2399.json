@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2399,
+  "customers": 200,
+  "date": "2011-01-29",
+  "date_precision": "day",
+  "duration_min": 300,
+  "geo": {
+    "geonames_id": 4942508,
+    "lat": 42.0501,
+    "lon": -72.58287,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2399",
+  "origin": "cs1",
+  "place": {
+    "city": "Longmeadow",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "masslive.com",
+      "url": "http://www.masslive.com/news/index.ssf/2011/01/179_residents_are_without_powe.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "A squirrel left nearly 180 homes in Longmeadow temporarily without power"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1367,
+  "customers": null,
+  "date": "2015-10-05",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 2910831,
+    "lat": 52.37052,
+    "lon": 9.73322,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1367",
+  "origin": "cs1",
+  "place": {
+    "city": "Hannover",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "haz.de",
+      "url": "http://www.haz.de/Hannover/Aus-den-Stadtteilen/Sued/Ratte-legt-Teile-Bemerodes-lahm"
+    }
+  ],
+  "status": "published",
+  "title": "rat puts parts Bemerodes lame"
+}

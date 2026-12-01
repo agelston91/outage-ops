@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 611,
+  "customers": 162,
+  "date": "2017-05-28",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4509884,
+    "lat": 39.75895,
+    "lon": -84.19161,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0611",
+  "origin": "cs1",
+  "place": {
+    "city": "Dayton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "daytondailynews.com",
+      "url": "http://www.daytondailynews.com/news/local/bird-and-two-cars-caused-thousands-lose-power-this-weekend/wqbB43nKYr3kBBdadmc10M/"
+    },
+    {
+      "publisher": "mydaytondailynews.com",
+      "url": "https://www.mydaytondailynews.com/news/breaking-news/bird-causes-outage-power-restored-elizabeth-place-dayton/8CKudJnm5NAt0513HX7vBJ/"
+    }
+  ],
+  "status": "published",
+  "title": "A bird and two cars caused thousands to lose power this weekend"
+}

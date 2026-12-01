@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 674,
+  "customers": 2500,
+  "date": "2017-04-19",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5655959,
+    "lat": 46.24687,
+    "lon": -114.16037,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0674",
+  "origin": "cs1",
+  "place": {
+    "city": "Hamilton",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ravallirepublic.com",
+      "url": "http://ravallirepublic.com/news/local/article_60fb6c1c-1040-5ae3-8cea-4aac6b196b2d.html?utm_medium=social&utm_source=facebook&utm_campaign=user-share"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Squirrel causes power outage in Hamilton"
+}

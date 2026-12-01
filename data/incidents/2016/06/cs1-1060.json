@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1060,
+  "customers": 2200,
+  "date": "2016-06-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4120792,
+    "lat": 34.86676,
+    "lon": -92.40432,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1060",
+  "origin": "cs1",
+  "place": {
+    "city": "Maumelle",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "katv.com",
+      "url": "http://katv.com/news/local/thousands-without-power-in-maumelle"
+    }
+  ],
+  "status": "published",
+  "title": "Thousands lose power Wednesday in Maumelle"
+}

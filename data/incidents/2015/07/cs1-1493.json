@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1493,
+  "customers": 7800,
+  "date": "2015-07-02",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 39.08497,
+    "lon": -74.83348,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1493",
+  "origin": "cs1",
+  "place": {
+    "city": "Middle Township",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.pressofatlanticcity.com",
+      "url": "http://m.pressofatlanticcity.com/news/snake-causes-power-outage-in-cape/article_75a03172-20df-11e5-9b4b-87b6563fe5d3.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage in Cape"
+}

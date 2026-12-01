@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1094,
+  "customers": 6400,
+  "date": "2016-06-03",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4593142,
+    "lat": 34.92487,
+    "lon": -81.02508,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1094",
+  "origin": "cs1",
+  "place": {
+    "city": "Rock Hill",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wsoctv.com",
+      "url": "http://www.wsoctv.com/news/local/snake-causes-rock-hill-power-outage-again/319252864"
+    }
+  ],
+  "species": "Black Rat Snake",
+  "status": "published",
+  "title": "Snake again causes power outage for thousands in Rock Hill"
+}

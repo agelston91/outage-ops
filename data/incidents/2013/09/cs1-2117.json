@@ -1,0 +1,32 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2117,
+  "date": "2013-09-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4615145,
+    "lat": 36.16284,
+    "lon": -85.50164,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2117",
+  "origin": "cs1",
+  "place": {
+    "city": "Cookville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "herald-citizen.com",
+      "url": "http://www.herald-citizen.com/view/full_story/23694976/article-Raccoon-causes-power-outage?instance=most_popular"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage"
+}

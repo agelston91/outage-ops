@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1769,
+  "customers": 1200,
+  "date": "2014-10-01",
+  "date_precision": "day",
+  "duration_min": 411,
+  "geo": {
+    "geonames_id": 5162260,
+    "lat": 41.10755,
+    "lon": -83.79271,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1769",
+  "origin": "cs1",
+  "place": {
+    "city": "McComb",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "toledoblade.com",
+      "url": "http://www.toledoblade.com/local/2014/10/01/Squirrel-causes-power-outage-for-more-than-1-200.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage for more than 1,200"
+}

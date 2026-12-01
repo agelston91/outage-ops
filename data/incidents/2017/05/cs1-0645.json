@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 645,
+  "customers": null,
+  "date": "2017-05-10",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5793639,
+    "lat": 46.99651,
+    "lon": -120.54785,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0645",
+  "origin": "cs1",
+  "place": {
+    "city": "Ellensburg",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailyrecordnews.com",
+      "url": "http://www.dailyrecordnews.com/news/bird-causes-cwu-power-outage/article_5056cef2-d798-528c-8f35-1e7d185c07c9.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes CWU power outage"
+}

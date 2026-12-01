@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2062,
+  "customers": 3000,
+  "date": "2013-11-28",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "lat": 39.31111,
+    "lon": -94.92246,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2062",
+  "origin": "cs1",
+  "place": {
+    "city": "Levenworth",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kansascity.com",
+      "url": "http://www.kansascity.com/2013/11/28/4656232/squirrel-to-blame-for-cooking.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage to 3000 Levenworth County houses"
+}

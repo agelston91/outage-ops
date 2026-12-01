@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2190,
+  "date": "2013-07-11",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5111484,
+    "lat": 44.59562,
+    "lon": -75.16909,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2190",
+  "origin": "cs1",
+  "place": {
+    "city": "Canton",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwnytv.com",
+      "url": "http://www.wwnytv.com/news/local/Sqiurrel-Blamed-For-Canton-Outage-215074181.html?m=y&smobile=y"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed For Canton Outage"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1896,
+  "customers": 1700,
+  "date": "2014-06-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6071618,
+    "lat": 50.03928,
+    "lon": -110.67661,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1896",
+  "origin": "cs1",
+  "place": {
+    "city": "Medicine Hat",
+    "country": "CA",
+    "region": "AB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "web.archive.org",
+      "url": "http://web.archive.org/web/20151211165524/http://www.cjcyfm.com/news-and-info/medicine-hat-news/owl-caused-power-outage-in-city-tuesday-night/"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Wildlife is to blame for a power outage that left nearly 1,700 customers in the dark Tuesday night."
+}

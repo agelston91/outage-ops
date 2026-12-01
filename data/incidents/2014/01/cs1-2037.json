@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2037,
+  "customers": 1,
+  "date": "2014-01-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5392952,
+    "lat": 34.42083,
+    "lon": -119.69819,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-2037",
+  "origin": "cs1",
+  "place": {
+    "city": "Santa Barbara",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "keyt.com",
+      "url": "http://www.keyt.com/news/owl-causes-power-outage/23733124"
+    }
+  ],
+  "species": "Great Horned Owl",
+  "status": "published",
+  "title": "Owl Causes Power Outage in Santa Barbara"
+}

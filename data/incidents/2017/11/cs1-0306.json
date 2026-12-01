@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 306,
+  "customers": null,
+  "date": "2017-11-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4174715,
+    "lat": 30.43826,
+    "lon": -84.28073,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0306",
+  "origin": "cs1",
+  "place": {
+    "city": "Tallahassee",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/COTNews/status/926525194914672640"
+    }
+  ],
+  "status": "published",
+  "title": "Power has been restored to the Cap Cir SW, Springhill and Crawfordville areas.  The cause was a squirrel. Poor squirrel. :("
+}

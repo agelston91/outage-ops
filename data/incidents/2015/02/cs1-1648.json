@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1648,
+  "customers": null,
+  "date": "2015-02-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2893022,
+    "lat": 48.59182,
+    "lon": 8.11692,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1648",
+  "origin": "cs1",
+  "place": {
+    "city": "Kappelrodeck",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bo.de",
+      "url": "http://www.bo.de/lokales/achern-oberkirch/ente-sorgt-fuer-stromausfall"
+    }
+  ],
+  "species": "Duck",
+  "status": "published",
+  "title": "Duck ensures power outage"
+}

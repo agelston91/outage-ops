@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1645,
+  "customers": null,
+  "date": "2015-02-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 29.56884,
+    "lon": -97.96473,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1645",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Sequin",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.seguingazette.com",
+      "url": "http://m.seguingazette.com/mobile/news/article_5671fbbc-b89a-11e4-a461-1f9826b18d86.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel sparks blaze in county"
+}

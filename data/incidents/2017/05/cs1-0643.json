@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 643,
+  "customers": 1500,
+  "date": "2017-05-11",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4466720,
+    "lat": 35.33401,
+    "lon": -81.8651,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0643",
+  "origin": "cs1",
+  "place": {
+    "city": "Forest City",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "thedigitalcourier.com",
+      "url": "http://www.thedigitalcourier.com/news/squirrel-responsible-for-power-outage/article_3600836a-35c7-11e7-8fcf-9795ea7bfff0.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel responsible for power outage"
+}

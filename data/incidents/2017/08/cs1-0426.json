@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 426,
+  "customers": 1551,
+  "date": "2017-08-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5802049,
+    "lat": 47.82093,
+    "lon": -122.31513,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0426",
+  "origin": "cs1",
+  "place": {
+    "city": "Lynnwood",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lynnwoodtoday.com",
+      "url": "http://lynnwoodtoday.com/wednesday-morning-power-outage-caused-bird-power-equipment/"
+    }
+  ],
+  "status": "published",
+  "title": "Wednesday morning power outage caused by bird in power equipment"
+}

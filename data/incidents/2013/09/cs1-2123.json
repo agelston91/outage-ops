@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2123,
+  "date": "2013-09-24",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5610810,
+    "lat": 42.56297,
+    "lon": -114.46087,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2123",
+  "origin": "cs1",
+  "place": {
+    "city": "Twin Falls",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "magicvalley.com",
+      "url": "http://magicvalley.com/news/local/squirrel-causes-weekend-power-outage-csi-scrambles-to-recover-data/article_3c47df16-247d-11e3-8455-001a4bcf887a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Weekend Power Outage; CSI Scrambles to Recover Data"
+}

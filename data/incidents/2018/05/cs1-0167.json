@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 167,
+  "customers": null,
+  "date": "2018-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4941935,
+    "lat": 42.44732,
+    "lon": -71.2245,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0167",
+  "origin": "cs1",
+  "place": {
+    "city": "Lexington",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "title": "All Capital region elec customers have been restored from earlier this morning. A squirrel was the cause of the outage"
+    }
+  ],
+  "status": "published",
+  "title": "All Capital region elec customers have been restored from earlier this morning. A squirrel was the cause of the outage"
+}

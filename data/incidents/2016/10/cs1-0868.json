@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 868,
+  "customers": null,
+  "date": "2016-10-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4734523,
+    "lat": 29.23691,
+    "lon": -97.96,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0868",
+  "origin": "cs1",
+  "place": {
+    "city": "Stockdale",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "title": "Meeting Watch: Floresville Electric Light & Power System (FELPS)"
+    }
+  ],
+  "status": "published",
+  "title": "Meeting Watch: Floresville Electric Light & Power System (FELPS)"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2520,
+  "customers": null,
+  "date": "2005-06-21",
+  "date_precision": "day",
+  "duration_min": 300,
+  "geo": {
+    "geonames_id": 2193733,
+    "lat": -36.84853,
+    "lon": 174.76349,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2520",
+  "notes": "100k affected, but human part of it; stock exchange; ATMs",
+  "origin": "cs1",
+  "place": {
+    "city": "Auckland",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "nzherald.co.nz",
+      "url": "http://www.nzherald.co.nz/nz/news/article.cfm?c_id=1&objectid=10331826"
+    }
+  ],
+  "status": "published",
+  "title": "Rat blamed for latest Telecom blackout"
+}

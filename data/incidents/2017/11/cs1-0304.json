@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 304,
+  "customers": 5000,
+  "date": "2017-11-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5965932,
+    "lat": 45.26139,
+    "lon": -75.56111,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0304",
+  "origin": "cs1",
+  "place": {
+    "city": "Greely",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ottawacitizen.com",
+      "url": "http://ottawacitizen.com/news/local-news/thousands-lose-power-in-greely-due-to-animal-contact"
+    }
+  ],
+  "status": "published",
+  "title": "Thousands lose power in Greely due to 'animal contact'"
+}

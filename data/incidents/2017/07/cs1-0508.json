@@ -1,0 +1,34 @@
+{
+  "agent": "bobcat",
+  "cause": "animal",
+  "cs1_row": 508,
+  "customers": null,
+  "date": "2017-07-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5445780,
+    "lat": 37.94058,
+    "lon": -101.25489,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0508",
+  "origin": "cs1",
+  "place": {
+    "city": "Lakin",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gctelegram.com",
+      "url": "http://www.gctelegram.com/news/20170711/bobcat-causes-rural-power-outage-near-lakin"
+    }
+  ],
+  "status": "published",
+  "title": "Bobcat causes rural power outage near Lakin"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1877,
+  "customers": null,
+  "date": "2014-06-28",
+  "date_precision": "day",
+  "duration_min": 10,
+  "geo": {
+    "geonames_id": 2660279,
+    "lat": 47.01105,
+    "lon": 8.64538,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1877",
+  "origin": "cs1",
+  "place": {
+    "city": "Ibach",
+    "country": "CH",
+    "region": "Schwyz"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "suedostschweiz.ch",
+      "url": "http://www.suedostschweiz.ch/boulevard/kein-strom-wieder-kraehe-ebs-leitung"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Kein Strom: Wieder Krähe in EBS-Leitung"
+}

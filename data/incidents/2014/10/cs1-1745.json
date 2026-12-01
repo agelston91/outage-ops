@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1745,
+  "customers": 4000,
+  "date": "2014-10-26",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5435464,
+    "lat": 38.25445,
+    "lon": -104.60914,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1745",
+  "origin": "cs1",
+  "place": {
+    "city": "Pueblo",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kktv.com",
+      "url": "http://www.kktv.com/home/headlines/Squirrel-Knocks-Out-Power-to-4000-Utility-Customers-280456182.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Knocks Out Power to 4,000 Utility Customers"
+}

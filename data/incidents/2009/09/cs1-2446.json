@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2446,
+  "customers": 14700,
+  "date": "2009-09-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 42.32652,
+    "lon": -122.87559,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2446",
+  "notes": "South Medford High School",
+  "origin": "cs1",
+  "place": {
+    "city": "Medford",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mailtribune.com",
+      "url": "http://www.mailtribune.com/apps/pbcs.dll/article?AID=/20090918/NEWS07/909189996/-1/NEWSMAP"
+    }
+  ],
+  "species": "Starling",
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power outage may stretch until late evening for some"
+}

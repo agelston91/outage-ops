@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1212,
+  "customers": 1500,
+  "date": "2016-02-19",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 7281936,
+    "lat": 49.8625,
+    "lon": -119.58333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1212",
+  "origin": "cs1",
+  "place": {
+    "city": "West Kelowna",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "http://www.castanet.net/news/West-Kelowna/158934/bird-causes-outage-again"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes outage, again"
+}

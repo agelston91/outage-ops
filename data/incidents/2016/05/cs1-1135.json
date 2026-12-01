@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1135,
+  "customers": null,
+  "date": "2016-05-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4575352,
+    "lat": 34.00071,
+    "lon": -81.03481,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1135",
+  "origin": "cs1",
+  "place": {
+    "city": "Lebanon",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/MidTnElectric/status/727532900565004288"
+    }
+  ],
+  "status": "published",
+  "title": "Power has been restored to those out in Wilson County. Cause of the outage was a bird."
+}

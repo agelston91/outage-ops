@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1617,
+  "customers": null,
+  "date": "2015-04-02",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4937829,
+    "lat": 42.61405,
+    "lon": -70.66313,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1617",
+  "origin": "cs1",
+  "place": {
+    "city": "Gloucester",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.gloucestertimes.com",
+      "url": "http://m.gloucestertimes.com/news/local_news/gloucester-police-fire-wayward-squirrel-blamed-for-power-outage/article_2fd739d1-5340-51f7-965e-b77db8168d71.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Gloucester police/fire: Wayward squirrel blamed for power outage"
+}

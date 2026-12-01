@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 123,
+  "date": "2018-06-27",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4948462,
+    "lat": 42.52565,
+    "lon": -71.09533,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0123",
+  "origin": "cs1",
+  "place": {
+    "city": "Reading",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/readinglight/status/1011983753185505281"
+    }
+  ],
+  "status": "published",
+  "title": "Damage caused by squirrel this morning resulting in unscheduled momentary outage affecting North St. Marblehead St. Central St. area North Reading."
+}

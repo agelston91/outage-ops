@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 268,
+  "customers": null,
+  "date": "2017-12-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 33.80983,
+    "lon": -84.50993,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0268",
+  "origin": "cs1",
+  "place": {
+    "city": "Johnston's Crossing",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cobbcountycourier.com",
+      "url": "http://cobbcountycourier.com/2017/12/ill-fated-squirrel-causes-power-outage-in-johnstons-crossing/"
+    }
+  ],
+  "status": "published",
+  "title": "Ill-Fated Squirrel Causes Power Outage In Johnston’s Crossing"
+}

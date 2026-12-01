@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1987,
+  "customers": null,
+  "date": "2014-04-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 39.12711,
+    "lon": -84.51439,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1987",
+  "notes": "house fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Mount Auburn",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.wlwt.com",
+      "url": "http://m.wlwt.com/news/fire-crews-respond-to-mt-auburn-fire/25271020"
+    }
+  ],
+  "status": "published",
+  "title": "CFD: Squirrel chewing on wires sparks house fire"
+}

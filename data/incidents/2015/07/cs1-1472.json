@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1472,
+  "customers": 2743,
+  "date": "2015-07-16",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5036420,
+    "lat": 44.15906,
+    "lon": -94.00915,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1472",
+  "origin": "cs1",
+  "place": {
+    "city": "Mankato",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "mankatofreepress.com",
+      "url": "http://www.mankatofreepress.com/news/local_news/goose-causes-power-outage/article_8ff24ed4-2bc5-11e5-b9b5-ffef579e8b54.html"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "A goose flew into a power line"
+}

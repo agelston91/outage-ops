@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1050,
+  "customers": null,
+  "date": "2016-06-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4414200,
+    "lat": 36.72812,
+    "lon": -91.85237,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1050",
+  "origin": "cs1",
+  "place": {
+    "city": "West Plains",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ozarkradionews.com",
+      "url": "http://www.ozarkradionews.com/local-news/city-loses-power-after-black-snake-causes-shortage"
+    }
+  ],
+  "species": "Black Snake",
+  "status": "published",
+  "title": "City loses power after black snake causes outage"
+}

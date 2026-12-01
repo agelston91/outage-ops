@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1513,
+  "customers": null,
+  "date": "2015-06-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4013708,
+    "lat": 31.72024,
+    "lon": -106.46084,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1513",
+  "notes": "explosion, fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Ciudad Juarez",
+    "country": "MX",
+    "region": "Juárez"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "laopcion.com.mx",
+      "url": "http://laopcion.com.mx/noticia/96986"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Pigeon causes an explosion, short circuit on gas leak in Tlaxcala and International"
+}

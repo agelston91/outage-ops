@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 196,
+  "customers": 8000,
+  "date": "2018-04-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6157977,
+    "lat": 43.36679,
+    "lon": -80.94972,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0196",
+  "origin": "cs1",
+  "place": {
+    "city": "Stratford",
+    "country": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mystratfordnow.com",
+      "url": "https://www.mystratfordnow.com/50774/stratford-left-in-the-dark-during-massive-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "nimal made contact at the Devon Street Transformer Station"
+}

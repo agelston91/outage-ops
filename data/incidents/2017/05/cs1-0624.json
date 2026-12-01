@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 624,
+  "customers": 900,
+  "date": "2017-05-22",
+  "date_precision": "day",
+  "duration_min": 1,
+  "geo": {
+    "geonames_id": 4353962,
+    "lat": 38.77428,
+    "lon": -76.07633,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0624",
+  "origin": "cs1",
+  "place": {
+    "city": "Easton",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/EastonUtil/status/866834660126593025"
+    }
+  ],
+  "status": "published",
+  "title": "At 7:40 pm this evening, approx 900 customers experienced a brief power outage due to a squirrel. Outage less than 60 secs."
+}

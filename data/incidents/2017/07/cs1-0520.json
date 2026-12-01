@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 520,
+  "customers": 1930,
+  "date": "2017-07-07",
+  "date_precision": "day",
+  "duration_min": 110,
+  "geo": {
+    "geonames_id": 4990729,
+    "lat": 42.33143,
+    "lon": -83.04575,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0520",
+  "origin": "cs1",
+  "place": {
+    "city": "Upland",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "chronicle-tribune.com",
+      "url": "http://www.chronicle-tribune.com/news/power-outage-affects/article_45d14228-ba07-5f1c-a0ad-a0257e8f1c11.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage affects 1,930"
+}

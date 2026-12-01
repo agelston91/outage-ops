@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 555,
+  "customers": null,
+  "date": "2017-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5554072,
+    "lat": 58.30194,
+    "lon": -134.41972,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0555",
+  "origin": "cs1",
+  "place": {
+    "city": "Juneau",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AELPJUNEAU/status/877250908505096192"
+    }
+  ],
+  "status": "published",
+  "title": "Small outage affecting homes on Mountain Ave in Lemon Creek. A squirrel got a bit too friendly with a transformer."
+}

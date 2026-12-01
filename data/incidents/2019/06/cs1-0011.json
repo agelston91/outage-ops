@@ -1,0 +1,40 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 11,
+  "customers": null,
+  "date": "2019-06-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5392323,
+    "lat": 35.28275,
+    "lon": -120.65962,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0011",
+  "notes": "1200 acre fire; fire solar",
+  "origin": "cs1",
+  "place": {
+    "city": "San Luis Obispo",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sfgate.com",
+      "url": "https://www.sfgate.com/news/us/article/Avian-incident-causes-fire-at-California-solar-14025718.php"
+    },
+    {
+      "publisher": "latimes.com",
+      "url": "https://www.latimes.com/local/lanow/la-me-ln-avian-solar-fire-20190620-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Avian incident' causes fire at California solar farm"
+}

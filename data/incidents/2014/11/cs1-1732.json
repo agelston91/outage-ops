@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1732,
+  "customers": 1700,
+  "date": "2014-11-05",
+  "date_precision": "day",
+  "duration_min": 310,
+  "geo": {
+    "geonames_id": 4264688,
+    "lat": 39.52144,
+    "lon": -85.77692,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1732",
+  "origin": "cs1",
+  "place": {
+    "city": "Shelbyville",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "shelbynews.com",
+      "url": "http://www.shelbynews.com/news/article_148917d2-6528-11e4-af1f-7b10ecda45e0.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power outages caused by bird, scheduling conflict"
+}

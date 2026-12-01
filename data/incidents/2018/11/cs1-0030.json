@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 30,
+  "customers": null,
+  "date": "2018-11-26",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4782167,
+    "lat": 37.27097,
+    "lon": -79.94143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0030",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "https://www.upi.com/Odd_News/2018/11/26/Squirrel-causes-power-outage-traps-people-in-elevators/5301543257067/#ixzz5dFpFBGsu"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage, traps people in elevators"
+}

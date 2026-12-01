@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1707,
+  "customers": 1890,
+  "date": "2014-11-22",
+  "date_precision": "day",
+  "duration_min": 80,
+  "geo": {
+    "geonames_id": 5341145,
+    "lat": 37.323,
+    "lon": -122.03218,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1707",
+  "origin": "cs1",
+  "place": {
+    "city": "Cupertino",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.kron4.com",
+      "url": "http://news.kron4.com/news/nearly-2000-customers-without-power-in-2-separate-outages/"
+    }
+  ],
+  "status": "published",
+  "title": "Power Restored After Squirrel Leaves 2,000 Cupertino Customers In The Dark"
+}

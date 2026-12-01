@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1120,
+  "customers": null,
+  "date": "2016-05-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5004792,
+    "lat": 42.9978,
+    "lon": -84.17664,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1120",
+  "notes": "2 people trapped in elevator",
+  "origin": "cs1",
+  "place": {
+    "city": "Owosso",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.argus-press.com",
+      "url": "http://m.argus-press.com/mobile/news/community/owosso/article_3e10e14c-1978-11e6-9038-cf11534eaf05.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage caused by squirrel"
+}

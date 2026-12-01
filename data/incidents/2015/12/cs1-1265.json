@@ -1,0 +1,39 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1265,
+  "customers": null,
+  "date": "2015-12-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2869894,
+    "lat": 51.18539,
+    "lon": 6.44172,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1265",
+  "notes": "92 trains",
+  "origin": "cs1",
+  "place": {
+    "city": "Mönchengladbach",
+    "country": "DE",
+    "region": "Rhine-Westphalia"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "rp-online.de",
+      "url": "http://www.rp-online.de/nrw/staedte/moenchengladbach/taube-explodiert-auf-oberleitung-92-zuege-betroffen-aid-1.4228819"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Pigeon explodes on catenary - affected 92 trains"
+}

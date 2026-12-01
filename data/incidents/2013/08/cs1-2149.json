@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2149,
+  "date": "2013-08-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5720639,
+    "lat": 45.51984,
+    "lon": -123.05983,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2149",
+  "origin": "cs1",
+  "place": {
+    "city": "Cornelius",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oregonlive.com",
+      "url": "http://www.oregonlive.com/forest-grove/index.ssf/2013/08/cornelius_residents_still_affe.html"
+    }
+  ],
+  "status": "published",
+  "title": "Cornelius residents still affected by power outage caused by squirrel"
+}

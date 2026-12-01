@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 478,
+  "customers": 830,
+  "date": "2017-07-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4954763,
+    "lat": 41.93761,
+    "lon": -70.0328,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0478",
+  "origin": "cs1",
+  "place": {
+    "city": "Wellfleet",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "capecod.com",
+      "url": "http://www.capecod.com/cape-wide-news/large-power-outage-in-wellfleeet/"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATED: Power restored in Wellfleet after 12 hours; new outage in Orleans"
+}

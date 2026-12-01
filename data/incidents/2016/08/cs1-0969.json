@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 969,
+  "customers": null,
+  "date": "2016-08-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5821593,
+    "lat": 44.52634,
+    "lon": -109.05653,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0969",
+  "origin": "cs1",
+  "place": {
+    "city": "Cody",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "codyenterprise.com",
+      "url": "http://www.codyenterprise.com/news/local/article_257ebd6a-64bf-11e6-b803-cfe23c1f0f0e.html"
+    }
+  ],
+  "species": "Starling",
+  "status": "published",
+  "title": "Starlings cause power outages"
+}

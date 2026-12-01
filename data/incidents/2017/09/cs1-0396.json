@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 396,
+  "customers": 3659,
+  "date": "2017-09-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5989045,
+    "lat": 50.66648,
+    "lon": -120.3192,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0396",
+  "origin": "cs1",
+  "place": {
+    "city": "Kamloops",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/bchydro/status/905446334374793216"
+    }
+  ],
+  "status": "published",
+  "title": "Hi there, it was caused by a bird contacting our wires."
+}

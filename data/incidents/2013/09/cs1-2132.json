@@ -1,0 +1,31 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2132,
+  "date": "2013-09-16",
+  "date_precision": "day",
+  "geo": {
+    "lat": 47.50024,
+    "lon": -111.30081,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2132",
+  "origin": "cs1",
+  "place": {
+    "city": "Great Falls",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "kaj18.com",
+      "url": "http://www.kaj18.com/news/squirrel-causes-power-outage-in-great-falls/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Great Falls"
+}

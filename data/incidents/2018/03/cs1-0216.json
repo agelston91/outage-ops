@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 216,
+  "customers": 800,
+  "date": "2018-03-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4308122,
+    "lat": 38.21201,
+    "lon": -85.22357,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0216",
+  "origin": "cs1",
+  "place": {
+    "city": "Shelbyville",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/shelbyenergycooperative/posts/10156238593178537"
+    }
+  ],
+  "status": "published",
+  "title": "Unfortunately, a squirrel caused the outage at one of the substations"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2090,
+  "customers": 1600,
+  "date": "2013-10-24",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2090",
+  "origin": "cs1",
+  "place": {
+    "city": "Witchita",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kansas.com",
+      "url": "http://www.kansas.com/news/article1126035.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power restored to about 1,600 Wichita customers and East High"
+}

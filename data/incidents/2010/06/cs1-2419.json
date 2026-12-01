@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2419,
+  "customers": null,
+  "date": "2010-06-22",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 2647425,
+    "lat": 51.57835,
+    "lon": -0.33208,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2419",
+  "origin": "cs1",
+  "place": {
+    "city": "Harrow",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "harrowtimes.co.uk",
+      "url": "http://www.harrowtimes.co.uk/news/8232955.Squirrel_may_have_caused_Harrow_power_cut/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel may have caused Harrow power cut"
+}

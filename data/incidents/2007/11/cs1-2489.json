@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2489,
+  "customers": 177,
+  "date": "2007-11-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5244247,
+    "lat": 46.59244,
+    "lon": -90.8838,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2489",
+  "origin": "cs1",
+  "place": {
+    "city": "Ashland",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "foxnews.com",
+      "url": "http://www.foxnews.com/story/2007/11/20/squirrels-cause-power-outage-leave-hundreds-in-dark-in-two-midwest-cities.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels Cause Power Outage, Leave Hundreds in the Dark in Two Midwest Cities"
+}

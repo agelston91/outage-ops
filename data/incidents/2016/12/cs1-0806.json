@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 806,
+  "customers": 172,
+  "date": "2016-12-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5809844,
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0806",
+  "notes": "bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Seattle",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "komonews.com",
+      "url": "http://komonews.com/news/local/fish-not-bird-on-wire-causes-s-seattle-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Fish, not bird, on wire causes S. Seattle power outage"
+}

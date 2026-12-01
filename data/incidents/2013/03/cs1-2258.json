@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2258,
+  "date": "2013-03-19",
+  "date_precision": "day",
+  "fire": true,
+  "geo": {
+    "geonames_id": 2643743,
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2258",
+  "notes": "house fire",
+  "origin": "cs1",
+  "place": {
+    "city": "London",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "theenquirer.co.uk",
+      "url": "http://www.theenquirer.co.uk/read.aspx?id=9711"
+    }
+  ],
+  "status": "published",
+  "title": "A house fire caused by a squirrel has been labelled _nuts_ by the London Fire Brigade."
+}

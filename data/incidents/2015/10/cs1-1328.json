@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1328,
+  "customers": 4400,
+  "date": "2015-10-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4643336,
+    "lat": 36.20005,
+    "lon": -86.51861,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1328",
+  "origin": "cs1",
+  "place": {
+    "city": "Mt. Juliet",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "tennessean.com",
+      "url": "http://www.tennessean.com/story/news/local/wilson/2015/10/12/squirrel-causes-wilson-county-power-outage/73806902/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Wilson County power outage"
+}

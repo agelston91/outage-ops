@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 656,
+  "customers": null,
+  "date": "2017-04-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5715905,
+    "lat": 42.05261,
+    "lon": -124.28398,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0656",
+  "notes": "bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Brookings",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "currypilot.com",
+      "url": "http://www.currypilot.com/news/5267821-151/fish-on-the-line-causes-brookings-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Fish on the line causes Brookings power outage"
+}

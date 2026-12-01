@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1395,
+  "customers": null,
+  "date": "2015-09-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4840035,
+    "lat": 41.29177,
+    "lon": -72.3762,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1395",
+  "origin": "cs1",
+  "place": {
+    "city": "Old Saybrook",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wfsb.com",
+      "url": "http://www.wfsb.com/story/30036896/power-outages-cause-traffic-delays-in-old-saybrook"
+    }
+  ],
+  "status": "published",
+  "title": "A snake caused an outage"
+}

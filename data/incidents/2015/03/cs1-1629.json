@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1629,
+  "customers": 1600,
+  "date": "2015-03-16",
+  "date_precision": "day",
+  "duration_min": 500,
+  "geo": {
+    "lat": 41.85003,
+    "lon": -87.65005,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1629",
+  "origin": "cs1",
+  "place": {
+    "city": "Lakeview",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "chicagotribune.com",
+      "url": "http://www.chicagotribune.com/news/local/breaking/chi-power-outages-affect-hundreds-of-people-in-lakeview-20150316-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "A rat damaged a piece of electrical equipment"
+}

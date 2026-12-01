@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 305,
+  "customers": 1500,
+  "date": "2017-11-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2964436,
+    "lat": 53.33948,
+    "lon": -7.04752,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0305",
+  "origin": "cs1",
+  "place": {
+    "city": "Edenderry",
+    "country": "IE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "offalyexpress.ie",
+      "url": "http://www.offalyexpress.ie/news/home/280031/swan-plunges-edenderry-into-darkness-as-1-500-without-power.html"
+    }
+  ],
+  "species": "Swan",
+  "status": "published",
+  "title": "Swan plunges Edenderry into darkness as 1,500 without power"
+}

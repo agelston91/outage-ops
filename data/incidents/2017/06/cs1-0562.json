@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 562,
+  "customers": null,
+  "date": "2017-06-14",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5141002,
+    "lat": 43.84867,
+    "lon": -73.42345,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0562",
+  "origin": "cs1",
+  "place": {
+    "city": "Ticonderoga",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "suncommunitynews.com",
+      "url": "http://www.suncommunitynews.com/articles/the-sun/osprey-nest-causes-power-outage/"
+    }
+  ],
+  "species": "Osprey nest",
+  "status": "published",
+  "title": "Osprey nest causes power outage"
+}

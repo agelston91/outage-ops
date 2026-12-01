@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2519,
+  "customers": 7000,
+  "date": "2005-07-18",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "lat": 39.4667,
+    "lon": -87.41391,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2519",
+  "origin": "cs1",
+  "place": {
+    "city": "Terra Haute",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.google.com",
+      "url": "https://news.google.com/newspapers?nid=1350&dat=20050718&id=LWFPAAAAIBAJ&sjid=UgQEAAAAIBAJ&pg=2316,919971&hl=en"
+    }
+  ],
+  "status": "published",
+  "title": "Indiana power outage is triggered by snake"
+}

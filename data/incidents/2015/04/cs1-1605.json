@@ -1,0 +1,34 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 1605,
+  "customers": null,
+  "date": "2015-04-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5729080,
+    "lat": 42.43933,
+    "lon": -123.33067,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1605",
+  "origin": "cs1",
+  "place": {
+    "city": "Grants Pass",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.yahoo.com",
+      "url": "http://news.yahoo.com/cat-survives-shock-25-foot-fall-power-pole-232907108.html"
+    }
+  ],
+  "status": "published",
+  "title": "Cat survives shock, 25-foot fall from power pole"
+}

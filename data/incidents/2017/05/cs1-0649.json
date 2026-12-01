@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 649,
+  "customers": 2618,
+  "date": "2017-05-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.87338,
+    "lon": -86.35305,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0649",
+  "origin": "cs1",
+  "place": {
+    "city": "Alvaton",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/WarrenRECC/status/861938963182911488"
+    },
+    {
+      "publisher": "14news.com",
+      "url": "http://www.14news.com/story/35392964/raccoon-causes-posey-co-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Thom, your guess was correct. It was a squirrel in the substation."
+}

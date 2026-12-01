@@ -1,0 +1,42 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1685,
+  "customers": null,
+  "date": "2014-12-22",
+  "date_precision": "day",
+  "duration_min": 540,
+  "geo": {
+    "geonames_id": 5308305,
+    "lat": 34.23087,
+    "lon": -111.32514,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1685",
+  "origin": "cs1",
+  "place": {
+    "city": "Payson",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "paysonroundup.com",
+      "url": "http://www.paysonroundup.com/news/2014/dec/19/squirrel-suspected-service-outage/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "internet",
+    "phones",
+    "broadcast",
+    "bank",
+    "hospital",
+    "post_office"
+  ],
+  "title": "Squirrel Suspected In Service Outage"
+}

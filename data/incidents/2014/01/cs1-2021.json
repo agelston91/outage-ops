@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 2021,
+  "customers": 0,
+  "date": "2014-01-29",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 4292188,
+    "lat": 38.20091,
+    "lon": -84.87328,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2021",
+  "origin": "cs1",
+  "place": {
+    "city": "Frankfort",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "lex18.com",
+      "url": "http://www.lex18.com/news/animal-causes-power-outage-at-ksu-campus/"
+    }
+  ],
+  "status": "published",
+  "title": "An animal got into the power line, causing an outage"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 714,
+  "customers": null,
+  "date": "2017-03-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 1614295,
+    "lat": 12.93333,
+    "lon": 100.88333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0714",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Pattaya",
+    "country": "TH",
+    "region": "Chon Buri"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nationmultimedia.com",
+      "url": "http://www.nationmultimedia.com/news/breakingnews/30309215"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for fire guts Pattaya club"
+}

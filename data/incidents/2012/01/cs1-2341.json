@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2341,
+  "customers": 2700,
+  "date": "2012-01-24",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4271086,
+    "lat": 38.4039,
+    "lon": -96.18166,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2341",
+  "origin": "cs1",
+  "place": {
+    "city": "Emporia",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wibw.com",
+      "url": "http://www.wibw.com/home/headlines/Squirrel_Causes_Emporia_Power_Outage_137989178.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel Causes Emporia Power Outage"
+}

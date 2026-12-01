@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 418,
+  "customers": null,
+  "date": "2017-08-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5789683,
+    "lat": 46.71621,
+    "lon": -122.9543,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0418",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Centralia",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "chronline.com",
+      "url": "http://www.chronline.com/news/squirrel-not-eclipse-causes-power-outage-in-centralia/article_fac4db20-8760-11e7-8057-b3b71ed3e75c.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Squirrel, Not Eclipse, Causes Power Outage in Centralia"
+}

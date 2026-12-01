@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2287,
+  "customers": 5000,
+  "date": "2012-09-17",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 40.28885,
+    "lon": -76.93945,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2287",
+  "origin": "cs1",
+  "place": {
+    "city": "East Pennsboro",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pennlive.com",
+      "url": "http://www.pennlive.com/midstate/index.ssf/2012/09/ppl_spokesman_bird_is_culprit.html"
+    },
+    {
+      "publisher": "cumberlink.com",
+      "url": "http://cumberlink.com/news/local/sneaky-squirrel-sabotages-summerdale-substation/article_12ce7e9c-0106-11e2-8b6c-0019bb2963f4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel is the culprit after all in Cumberland County power outage"
+}

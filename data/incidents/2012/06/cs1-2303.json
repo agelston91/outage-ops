@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2303,
+  "customers": 4274,
+  "date": "2012-06-24",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4996736,
+    "lat": 42.87086,
+    "lon": -85.86504,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2303",
+  "origin": "cs1",
+  "place": {
+    "city": "Hudsonville",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/index.ssf/2012/06/squirrel_runs_amok_in_substati.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel runs amok in substation; 4,274 lose power"
+}

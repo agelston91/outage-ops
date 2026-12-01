@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 402,
+  "customers": null,
+  "date": "2017-09-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 23.21918,
+    "lon": 68.71487,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0402",
+  "origin": "cs1",
+  "place": {
+    "city": "Jakhau",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ahmedabadmirror.indiatimes.com",
+      "url": "http://ahmedabadmirror.indiatimes.com/ahmedabad/others/forest-depts-notice-to-power-firm-after-one-more-bird-electrocuted/articleshow/60368442.cms"
+    }
+  ],
+  "species": "Great Indian Bustard",
+  "status": "published",
+  "title": "FOREST DEPT’S NOTICE TO POWER FIRM AFTER ONE MORE BIRD ELECTROCUTED"
+}

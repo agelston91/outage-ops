@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2151,
+  "date": "2013-08-26",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6324729,
+    "lat": 44.64269,
+    "lon": -63.57688,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2151",
+  "origin": "cs1",
+  "place": {
+    "city": "Halifax",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/nova-scotia/story/2013/08/26/ns-south-end-power-outage.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird knocks out power to 3800 in Halifax"
+}

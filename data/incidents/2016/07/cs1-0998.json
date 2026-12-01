@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 998,
+  "customers": null,
+  "date": "2016-07-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5234372,
+    "lat": 44.47588,
+    "lon": -73.21207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0998",
+  "origin": "cs1",
+  "place": {
+    "city": "Burlington",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BurlingtonElec/status/758633154404122629"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to Rose, Grant, and Clark Street area. 47 customers affected. Outage due to animal contact."
+}

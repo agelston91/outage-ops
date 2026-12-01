@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1345,
+  "customers": 0,
+  "date": "2015-10-14",
+  "date_precision": "day",
+  "duration_min": 480,
+  "geo": {
+    "geonames_id": 5597711,
+    "lat": 43.68074,
+    "lon": -114.36366,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1345",
+  "origin": "cs1",
+  "place": {
+    "city": "Ketchum",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kmvt.com",
+      "url": "http://www.kmvt.com/content/news/Ketchum-police-and-fire-departments-kept-busy-overnight-with-power-outage-related-calls-332971731.html"
+    }
+  ],
+  "species": "Woodpecker",
+  "status": "published",
+  "title": "An outage was necessitated by damage by woodpeckers"
+}

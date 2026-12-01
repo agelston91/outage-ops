@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1073,
+  "customers": 3000,
+  "date": "2016-06-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4989432,
+    "lat": 43.03864,
+    "lon": -85.67003,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1073",
+  "origin": "cs1",
+  "place": {
+    "city": "Comstock Park",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "wzzm13.com",
+      "url": "http://www.wzzm13.com/mb/news/at-least-3k-people-without-power-in-comstock-park-area/247386484"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel invades substation, knocks power out to 3K people"
+}

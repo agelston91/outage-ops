@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 221,
+  "customers": 360,
+  "date": "2018-02-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4942767,
+    "lat": 42.59453,
+    "lon": -71.72452,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0221",
+  "origin": "cs1",
+  "place": {
+    "city": "Lunenburg",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/968491096937566210"
+    }
+  ],
+  "status": "published",
+  "title": "The outage was caused by a squirrel that damaged some equipment on the lines."
+}

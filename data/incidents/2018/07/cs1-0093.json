@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 93,
+  "customers": 439,
+  "date": "2018-07-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4936812,
+    "lat": 42.58342,
+    "lon": -71.8023,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0093",
+  "origin": "cs1",
+  "place": {
+    "city": "Fitchburg",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/1020689076461211653"
+    }
+  ],
+  "status": "published",
+  "title": "Our #FitchburgMA system is experiencing an outage affecting ~439 customers. Crews are on scene working quickly and safely to restore power. The outage was a result of a squirrel."
+}

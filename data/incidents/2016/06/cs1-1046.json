@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1046,
+  "customers": null,
+  "date": "2016-06-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5579368,
+    "lat": 40.39776,
+    "lon": -105.07498,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1046",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Loveland",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "coloradoan.com",
+      "url": "http://www.coloradoan.com/story/news/2016/06/29/crews-responding-grass-fire-loveland/86520722/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel sparks 5.6-acre grass fire in Loveland"
+}

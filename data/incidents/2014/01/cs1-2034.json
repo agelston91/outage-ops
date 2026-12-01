@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2034,
+  "customers": null,
+  "date": "2014-01-04",
+  "date_precision": "day",
+  "deaths": 1,
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4569298,
+    "lat": 34.50344,
+    "lon": -82.65013,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2034",
+  "notes": "1 teenager dead",
+  "origin": "cs1",
+  "place": {
+    "city": "Anderson County",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wistv.com",
+      "url": "http://www.wistv.com/story/24354548/upstate-teen-electrocuted-after-squirrel-causes-fire-on-power-line"
+    }
+  ],
+  "status": "published",
+  "title": "Officials: Squirrel downed power lines that killed SC teen girl - Anderson County SC"
+}

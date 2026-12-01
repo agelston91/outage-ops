@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2459,
+  "customers": null,
+  "date": "2009-02-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5398318,
+    "lat": 36.13023,
+    "lon": -118.81815,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2459",
+  "notes": "Microwave Antenae filled with Acorns",
+  "origin": "cs1",
+  "place": {
+    "city": "Springville",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "youtube.com",
+      "url": "https://www.youtube.com/watch?v=cZkAP-CQlhA&feature=youtu.be"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel fills Antenna with Acorns"
+}

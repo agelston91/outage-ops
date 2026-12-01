@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1985,
+  "customers": 4700,
+  "date": "2014-04-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5655240,
+    "lat": 47.50024,
+    "lon": -111.30081,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1985",
+  "origin": "cs1",
+  "place": {
+    "city": "Great Falls",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krtv.com",
+      "url": "http://www.krtv.com/news/power-outages-reported-in-great-falls-60151/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "traffic_signals"
+  ],
+  "title": "Power outages reported in Great Falls"
+}

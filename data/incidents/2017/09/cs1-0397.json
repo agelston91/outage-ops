@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 397,
+  "customers": 476,
+  "date": "2017-09-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4257227,
+    "lat": 37.97476,
+    "lon": -87.55585,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0397",
+  "origin": "cs1",
+  "place": {
+    "city": "Evansville",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/VectrenStorm/status/905370862668394501"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon on a regulator in substation caused outage."
+}

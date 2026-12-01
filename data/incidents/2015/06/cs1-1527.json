@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1527,
+  "customers": 1200,
+  "date": "2015-06-10",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4452808,
+    "lat": 35.73265,
+    "lon": -78.85029,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1527",
+  "origin": "cs1",
+  "place": {
+    "city": "Apex",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newsobserver.com",
+      "url": "http://www.newsobserver.com/news/local/community/southwest-wake-news/article23762266.html"
+    }
+  ],
+  "species": "Black Snake",
+  "status": "published",
+  "title": "Snake on a circuit? Hungry snake sparks Apex power outage"
+}

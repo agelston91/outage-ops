@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 347,
+  "customers": null,
+  "date": "2017-10-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4641239,
+    "lat": 35.14953,
+    "lon": -90.04898,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0347",
+  "origin": "cs1",
+  "place": {
+    "city": "Memphis",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/mlgw/status/916337116182929410"
+    },
+    {
+      "publisher": "wmcactionnews5.com",
+      "url": "http://www.wmcactionnews5.com/story/36537317/classes-canceled-at-uofm-for-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "FYI: Substation 42 is down. Nearly 11K customers affected. Crews investigating cause. Call 544-6500 to report your outage."
+}

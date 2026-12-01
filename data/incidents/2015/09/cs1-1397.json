@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1397,
+  "customers": 5000,
+  "date": "2015-09-15",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 29.98307,
+    "lon": -81.85789,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1397",
+  "origin": "cs1",
+  "place": {
+    "city": "Clay County",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "actionnewsjax.com",
+      "url": "http://www.actionnewsjax.com/news/news/national/see-what-happens-when-snake-causes-power-outage/nngMD/"
+    }
+  ],
+  "species": "Rat Snake",
+  "status": "published",
+  "title": "See what happens when a snake causes a power outage"
+}

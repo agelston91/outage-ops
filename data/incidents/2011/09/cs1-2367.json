@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2367,
+  "customers": null,
+  "date": "2011-09-14",
+  "date_precision": "day",
+  "duration_min": 25,
+  "geo": {
+    "geonames_id": 4295251,
+    "lat": 36.86561,
+    "lon": -87.49117,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2367",
+  "origin": "cs1",
+  "place": {
+    "city": "Hopkinsville",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kentuckynewera.com",
+      "url": "http://www.kentuckynewera.com/web/news/article_87fc713c-def8-11e0-b24f-001cc4c002e0.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Hopkinsville power outage"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2267,
+  "customers": 26,
+  "date": "2012-12-16",
+  "date_precision": "day",
+  "duration_min": 56,
+  "geo": {
+    "lat": 44.87699,
+    "lon": -73.33874,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2267",
+  "origin": "cs1",
+  "place": {
+    "city": "Isle La Motte",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket  28-1-4D5A1"
+}

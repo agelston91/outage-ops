@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1331,
+  "customers": 2300,
+  "date": "2015-10-20",
+  "date_precision": "day",
+  "duration_min": 15,
+  "geo": {
+    "geonames_id": 4817641,
+    "lat": 39.26674,
+    "lon": -81.56151,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1331",
+  "origin": "cs1",
+  "place": {
+    "city": "Parkersburg",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thenewscenter.tv",
+      "url": "http://www.thenewscenter.tv/home/headlines/Officials-Significant-Power-Outage-in-Parkersburg-334771471.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Power restored in Parkersburg"
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1705,
+  "customers": null,
+  "date": "2014-11-26",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4115181,
+    "lat": 33.66706,
+    "lon": -93.59157,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1705",
+  "origin": "cs1",
+  "place": {
+    "city": "Hope",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.hopestar.com",
+      "url": "http://m.hopestar.com/article/20141125/NEWS/141129756/-1/opinion"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Critter cause of outage"
+}

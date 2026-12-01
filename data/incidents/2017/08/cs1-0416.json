@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 416,
+  "customers": 3000,
+  "date": "2017-08-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4372201,
+    "lat": 39.32594,
+    "lon": -77.35137,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0416",
+  "origin": "cs1",
+  "place": {
+    "city": "Urbana",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fredericknewspost.com",
+      "url": "https://www.fredericknewspost.com/news/disasters_and_accidents/squirrel-causes-power-outage-in-urbana/article_19271f66-2d8b-5503-b653-7c0d802470e2.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Urbana"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1954,
+  "customers": null,
+  "date": "2014-05-04",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5445439,
+    "lat": 37.97169,
+    "lon": -100.87266,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1954",
+  "origin": "cs1",
+  "place": {
+    "city": "Garden City",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "gctelegram.com",
+      "url": "http://www.gctelegram.com/news/power-outage-5-5-14/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage early Sunday"
+}

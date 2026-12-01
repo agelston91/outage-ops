@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 952,
+  "customers": 2400,
+  "date": "2016-08-30",
+  "date_precision": "day",
+  "duration_min": 10,
+  "geo": {
+    "geonames_id": 6215161,
+    "lat": -45.47837,
+    "lon": 170.7201,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0952",
+  "origin": "cs1",
+  "place": {
+    "city": "Palmerston",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/manawatu-standard/news/83699728/palmerston-north-central-city-power-cut"
+    }
+  ],
+  "species": "Magpie",
+  "status": "published",
+  "title": "Palmerston North central city power cut caused by magpie"
+}

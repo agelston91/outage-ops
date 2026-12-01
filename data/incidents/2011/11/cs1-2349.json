@@ -1,0 +1,31 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2349,
+  "date": "2011-11-18",
+  "date_precision": "day",
+  "geo": {
+    "lat": 34.63813,
+    "lon": -99.33398,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2349",
+  "origin": "cs1",
+  "place": {
+    "city": "Atlus",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kswo.com",
+      "url": "http://www.kswo.com/story/16076093/power-surge-st"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Altus power outage caused by squirrel"
+}

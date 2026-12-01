@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2468,
+  "customers": 0,
+  "date": "2008-10-15",
+  "date_precision": "day",
+  "duration_min": 0,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5570160,
+    "lat": 40.58654,
+    "lon": -122.39168,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2468",
+  "notes": "6 fire engine blaze",
+  "origin": "cs1",
+  "place": {
+    "city": "Redding",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "community.livejournal.com",
+      "url": "http://community.livejournal.com/weirdnews/87765.html"
+    }
+  ],
+  "status": "published",
+  "title": "Flaming Squirrel Blamed For Redding Wildfire"
+}

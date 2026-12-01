@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 390,
+  "customers": 39,
+  "date": "2017-09-10",
+  "date_precision": "day",
+  "duration_min": 87,
+  "geo": {
+    "lat": 46.87386,
+    "lon": -96.76951,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0390",
+  "origin": "cs1",
+  "place": {
+    "city": "Moorehead",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/mpsutility/status/906876690697203712"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage at 7:31 AM for 39 min, caused by squirrel"
+}

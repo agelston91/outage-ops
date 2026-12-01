@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2179,
+  "date": "2013-07-22",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4066449,
+    "lat": 34.44343,
+    "lon": -86.93528,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2179",
+  "origin": "cs1",
+  "place": {
+    "city": "Hartselle",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hartselleenquirer.com",
+      "url": "http://www.hartselleenquirer.com/2013/07/22/squirrel-causes-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

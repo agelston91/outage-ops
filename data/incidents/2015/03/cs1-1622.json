@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1622,
+  "customers": 1200,
+  "date": "2015-03-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 49.88643,
+    "lon": 4.38757,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1622",
+  "origin": "cs1",
+  "place": {
+    "city": "Eteignieres",
+    "country": "FR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lardennais.fr",
+      "url": "http://www.lardennais.fr/430020/article/2015-03-29/les-cigognes-provoquentune-coupure-d-electricite-a-eteignieres"
+    }
+  ],
+  "species": "Stork",
+  "status": "published",
+  "title": "The storks provoquentune power cut to Eteignières"
+}

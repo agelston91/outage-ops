@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 858,
+  "customers": null,
+  "date": "2016-11-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4998703,
+    "lat": 42.29838,
+    "lon": -85.2111,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0858",
+  "origin": "cs1",
+  "place": {
+    "city": "Lakeview",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbckfm.com",
+      "url": "http://wbckfm.com/power-outage-in-lakeview/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Power Outage In Lakeview"
+}

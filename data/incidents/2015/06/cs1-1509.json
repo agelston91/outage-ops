@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1509,
+  "customers": null,
+  "date": "2015-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6119109,
+    "lat": 50.45008,
+    "lon": -104.6178,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1509",
+  "notes": "8 recent outages",
+  "origin": "cs1",
+  "place": {
+    "city": "Regina",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/player/News/Canada/Saskatchewan/ID/2669418810/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels behind power outages"
+}

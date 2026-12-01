@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1180,
+  "customers": null,
+  "date": "2016-03-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.0945,
+    "lon": -79.05671,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1180",
+  "origin": "cs1",
+  "place": {
+    "city": "Niagra",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "niagara-gazette.com",
+      "url": "http://www.niagara-gazette.com/news/local_news/power-outage-reported-in-city-s-south-end/article_12ca56e1-7585-5c73-a756-3455fc604b11.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage reported in city's South End"
+}

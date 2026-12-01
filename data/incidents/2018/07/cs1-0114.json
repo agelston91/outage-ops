@@ -1,0 +1,31 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 114,
+  "customers": 5000,
+  "date": "2018-07-04",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2950159,
+    "lat": 52.52437,
+    "lon": 13.41053,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0114",
+  "origin": "cs1",
+  "place": {
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newsinfo.inquirer.net",
+      "url": "http://newsinfo.inquirer.net/1007197/burning-bird-falls-from-railway-power-line-then-torches-field-in-germany"
+    }
+  ],
+  "status": "published",
+  "title": "Burning bird falls from railway power line then torches field in Germany"
+}

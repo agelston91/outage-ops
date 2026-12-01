@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1909,
+  "customers": 3000,
+  "date": "2014-06-09",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4671654,
+    "lat": 30.26715,
+    "lon": -97.74306,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1909",
+  "origin": "cs1",
+  "place": {
+    "city": "Austin",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "legacy.kvue.com",
+      "url": "http://legacy.kvue.com/story/news/local/2014/06/09/officials-power-outage-in-north-austin-affecting-1000-customers/10237643/"
+    }
+  ],
+  "species": "Parrot",
+  "status": "published",
+  "targets": [
+    "airport"
+  ],
+  "title": "Tree limbs, parrot nest cause power outages"
+}

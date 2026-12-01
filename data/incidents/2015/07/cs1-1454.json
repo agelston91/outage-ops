@@ -1,0 +1,37 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1454,
+  "customers": null,
+  "date": "2015-07-29",
+  "date_precision": "day",
+  "duration_min": 1800,
+  "geo": {
+    "geonames_id": 2635703,
+    "lat": 51.19532,
+    "lon": 0.27363,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1454",
+  "origin": "cs1",
+  "place": {
+    "city": "Tonbridge",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "courier.co.uk",
+      "url": "http://www.courier.co.uk/Hungry-rat-blamed-Sky-problems-Tonbridge-Hadlow/story-27506757-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "phones",
+    "internet"
+  ],
+  "title": "Hungry rat blamed for Sky problems in Tonbridge and Hadlow which caused 48 hours of hell"
+}

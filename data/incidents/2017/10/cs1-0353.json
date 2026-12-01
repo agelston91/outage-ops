@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 353,
+  "customers": null,
+  "date": "2017-10-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4460243,
+    "lat": 35.22709,
+    "lon": -80.84313,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0353",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Buncombe",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "foxcarolina.com",
+      "url": "http://www.foxcarolina.com/story/36504972/officials"
+    }
+  ],
+  "status": "published",
+  "title": "Electric officials: Power restored after squirrel causes substation fire in Buncombe Co."
+}

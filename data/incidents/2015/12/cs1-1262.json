@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1262,
+  "customers": 1983,
+  "date": "2015-12-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5007477,
+    "lat": 45.4214,
+    "lon": -83.81833,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1262",
+  "origin": "cs1",
+  "place": {
+    "city": "Rogers City",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thealpenanews.com",
+      "url": "http://www.thealpenanews.com/page/content.detail/id/549380/Squirrel-causes-power-outage-in-RC.html?nav=5004"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel causes power outage in RC"
+}

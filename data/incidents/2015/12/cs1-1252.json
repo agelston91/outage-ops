@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1252,
+  "customers": null,
+  "date": "2015-12-23",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5423573,
+    "lat": 39.06387,
+    "lon": -108.55065,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1252",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Junction",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbc11news.com",
+      "url": "http://www.nbc11news.com/home/headlines/Raccoons-cause-weekend-power-outage-363387341.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoons cause weekend power outage"
+}

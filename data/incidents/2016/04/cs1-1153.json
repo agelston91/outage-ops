@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1153,
+  "customers": 3000,
+  "date": "2016-04-20",
+  "date_precision": "day",
+  "duration_min": 35,
+  "geo": {
+    "geonames_id": 4739526,
+    "lat": 31.54933,
+    "lon": -97.14667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1153",
+  "origin": "cs1",
+  "place": {
+    "city": "Waco",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kxxv.com",
+      "url": "http://www.kxxv.com/story/31778409/snake-causes-power-outage-in-waco"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage in Waco"
+}

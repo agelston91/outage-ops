@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2042,
+  "customers": 11562,
+  "date": "2013-12-29",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-2042",
+  "origin": "cs1",
+  "place": {
+    "city": "Contra Costa",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcbayarea.com",
+      "url": "http://www.nbcbayarea.com/news/local/Squirrel-Blamed-in-Walnut-Creek-Lafayette-Power-Outage-237545591.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed in Contra Costa County Power Outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 194,
+  "customers": null,
+  "date": "2018-04-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4299276,
+    "lat": 38.25424,
+    "lon": -85.75941,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0194",
+  "origin": "cs1",
+  "place": {
+    "city": "Louisville",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/990977830627495936"
+    }
+  ],
+  "status": "published",
+  "title": "animal made contact with the equipment"
+}

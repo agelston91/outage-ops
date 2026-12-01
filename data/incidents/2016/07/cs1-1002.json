@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1002,
+  "customers": 2277,
+  "date": "2016-07-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 50.21649,
+    "lon": -119.20235,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1002",
+  "origin": "cs1",
+  "place": {
+    "city": "Colstream",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "http://www.castanet.net/news/Vernon/171688/Coldstream-power-on"
+    }
+  ],
+  "status": "published",
+  "title": "Coldstream power on"
+}

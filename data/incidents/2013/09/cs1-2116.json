@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2116,
+  "date": "2013-09-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4782167,
+    "lat": 37.27097,
+    "lon": -79.94143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2116",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "roanoke.com",
+      "url": "http://www.roanoke.com/news/2241109-12/bird-not-weather-caused-power-outage-in-roanoke.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird, not weather, caused power outage in Roanoke County, official says"
+}

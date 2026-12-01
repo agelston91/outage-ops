@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 596,
+  "customers": 12000,
+  "date": "2017-06-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4461574,
+    "lat": 35.40888,
+    "lon": -80.58158,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0596",
+  "origin": "cs1",
+  "place": {
+    "city": "Concord",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wcnc.com",
+      "url": "http://www.wcnc.com/news/local/snake-caused-widespread-power-outages-in-concord_/445837726"
+    }
+  ],
+  "species": "Black snake",
+  "status": "published",
+  "title": "Duke Energy: Snake caused widespread power outages in Concord"
+}

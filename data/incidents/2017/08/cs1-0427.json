@@ -1,0 +1,32 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 427,
+  "customers": 500,
+  "date": "2017-08-17",
+  "date_precision": "day",
+  "duration_min": 53,
+  "geo": {
+    "lat": 24.64257,
+    "lon": 120.8671,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0427",
+  "origin": "cs1",
+  "place": {
+    "city": "Zaoqiao Township",
+    "country": "TW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "focustaiwan.tw",
+      "url": "http://focustaiwan.tw/news/asoc/201708170009.aspx"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage hits 500 households in Miaoli County"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1185,
+  "customers": null,
+  "date": "2016-03-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4589387,
+    "lat": 32.85462,
+    "lon": -79.97481,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1185",
+  "origin": "cs1",
+  "place": {
+    "city": "North Charleston",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/scegnews/status/710921422487552000"
+    }
+  ],
+  "status": "published",
+  "title": "crews found that an animal came in contact with some equipment and caused the outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1892,
+  "customers": 2800,
+  "date": "2014-06-21",
+  "date_precision": "day",
+  "duration_min": 330,
+  "geo": {
+    "geonames_id": 4363436,
+    "lat": 39.5051,
+    "lon": -77.56638,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1892",
+  "origin": "cs1",
+  "place": {
+    "city": "Myersville",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.fredericknewspost.com",
+      "url": "http://m.fredericknewspost.com/locations/local/frederick_county/myersville/snake-causes-power-outage-in-myersville-area/article_4ee73064-f8a7-11e3-b0eb-001a4bcf6878.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage in Myersville area"
+}

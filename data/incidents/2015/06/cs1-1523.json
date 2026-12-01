@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1523,
+  "customers": 1900,
+  "date": "2015-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5586437,
+    "lat": 43.6135,
+    "lon": -116.20345,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1523",
+  "origin": "cs1",
+  "place": {
+    "city": "Boise",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "idahostatesman.com",
+      "url": "http://www.idahostatesman.com/2015/06/12/3848294/about-2000-boise-residents-hit.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power back on for the nearly 2,000 Boise customers hit with outage"
+}

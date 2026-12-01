@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 325,
+  "customers": 2000,
+  "date": "2017-10-22",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 5831176,
+    "lat": 44.83745,
+    "lon": -108.38956,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0325",
+  "origin": "cs1",
+  "place": {
+    "city": "Lovell",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "mybighornbasin.com",
+      "url": "http://www.mybighornbasin.com/2017/10/27/raven-causes-lovell-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "\"Bird mortality\" was blamed for a power outage"
+}

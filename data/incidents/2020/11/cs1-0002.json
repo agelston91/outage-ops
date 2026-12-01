@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2,
+  "customers": null,
+  "date": "2020-11-03",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5074472,
+    "lat": 41.25626,
+    "lon": -95.94043,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0002",
+  "origin": "cs1",
+  "place": {
+    "city": "Omaha",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wowt.com",
+      "url": "https://www.wowt.com/2020/11/03/omaha-squirrel-behind-election-office-blackout-has-died/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "elections"
+  ],
+  "title": "Omaha squirrel behind election office blackout has died"
+}

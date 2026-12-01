@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1221,
+  "customers": 44,
+  "date": "2016-02-04",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "geonames_id": 5807212,
+    "lat": 48.11815,
+    "lon": -123.43074,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1221",
+  "origin": "cs1",
+  "place": {
+    "city": "Port Angeles",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "peninsuladailynews.com",
+      "url": "http://www.peninsuladailynews.com/article/20160205/news/302059980/brief-outage-in-west-port-angeles-caused-by-gull-droppings"
+    }
+  ],
+  "species": "Bird Droppings (Gull)",
+  "status": "published",
+  "title": "Brief outage in west Port Angeles caused by gull droppings"
+}

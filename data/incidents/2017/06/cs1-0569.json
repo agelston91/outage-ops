@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 569,
+  "customers": null,
+  "date": "2017-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5554072,
+    "lat": 58.30194,
+    "lon": -134.41972,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0569",
+  "origin": "cs1",
+  "place": {
+    "city": "Juneau",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "juneauempire.com",
+      "url": "http://juneauempire.com/local/2017-06-13/birds-shocked-twice-knock-out-power-juneau-neighborhoods"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Birds, shocked, twice knock out power to Juneau neighborhoods"
+}

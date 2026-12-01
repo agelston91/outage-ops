@@ -1,0 +1,33 @@
+{
+  "agent": "elephant",
+  "cause": "animal",
+  "cs1_row": 964,
+  "customers": null,
+  "date": "2016-08-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 9.919,
+    "lon": 78.11953,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0964",
+  "origin": "cs1",
+  "place": {
+    "city": "Maduri",
+    "country": "IN",
+    "region": "Tamil Nadu"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesofindia.indiatimes.com",
+      "url": "http://timesofindia.indiatimes.com/home/environment/Elephant-electrocuted-in-Megamalai-Wildlife-Sanctuary-in-Tamil-Nadu/articleshow/53797795.cms?from=mdr"
+    }
+  ],
+  "status": "published",
+  "title": "Elephant electrocuted in Megamalai Wildlife Sanctuary in Tamil Nadu"
+}

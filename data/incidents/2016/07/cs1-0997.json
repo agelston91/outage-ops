@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 997,
+  "customers": null,
+  "date": "2016-07-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4271086,
+    "lat": 38.4039,
+    "lon": -96.18166,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0997",
+  "origin": "cs1",
+  "place": {
+    "city": "Emporia",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kvoe.com",
+      "url": "http://www.kvoe.com/newsedit/14667-lengthy-power-outage-resolved"
+    }
+  ],
+  "status": "published",
+  "title": "Lengthy power outage resolved"
+}

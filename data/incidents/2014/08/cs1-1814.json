@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1814,
+  "customers": 330,
+  "date": "2014-08-24",
+  "date_precision": "day",
+  "duration_min": 67,
+  "geo": {
+    "geonames_id": 4212684,
+    "lat": 33.38067,
+    "lon": -84.79966,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1814",
+  "origin": "cs1",
+  "place": {
+    "city": "Newnan",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "times-herald.com",
+      "url": "http://www.times-herald.com/local/20140827-Newnan-power-outage-Sun-morning"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Creates Power Outage"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1851,
+  "date": "2014-07-15",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4488762,
+    "lat": 35.93821,
+    "lon": -77.79053,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1851",
+  "origin": "cs1",
+  "place": {
+    "city": "Rocky Mount",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "rockymounttelegram.com",
+      "url": "https://www.rockymounttelegram.com/node/2535767"
+    }
+  ],
+  "status": "published",
+  "title": "Brief power outage caused by squirrel"
+}

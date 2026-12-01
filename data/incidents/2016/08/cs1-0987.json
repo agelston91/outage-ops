@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 987,
+  "customers": 1800,
+  "date": "2016-08-05",
+  "date_precision": "day",
+  "duration_min": 155,
+  "geo": {
+    "geonames_id": 5799571,
+    "lat": 46.14678,
+    "lon": -122.90844,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0987",
+  "origin": "cs1",
+  "place": {
+    "city": "Kelso",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "klog.com",
+      "url": "http://klog.com/friday-morning-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Friday Morning Outage"
+}

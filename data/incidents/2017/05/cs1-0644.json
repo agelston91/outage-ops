@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 644,
+  "customers": null,
+  "date": "2017-05-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6078112,
+    "lat": 50.40005,
+    "lon": -105.53445,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0644",
+  "origin": "cs1",
+  "place": {
+    "city": "Moose Jaw",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "discovermoosejaw.com",
+      "url": "https://www.discovermoosejaw.com/local/53497-major-power-outage-hits-moose-jaw"
+    }
+  ],
+  "status": "published",
+  "title": "Moose Jaw Power Back on After Wildlife Causes Massive Outage"
+}

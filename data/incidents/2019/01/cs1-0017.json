@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 17,
+  "customers": null,
+  "date": "2019-01-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4776222,
+    "lat": 36.84681,
+    "lon": -76.28522,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0017",
+  "origin": "cs1",
+  "place": {
+    "city": "Norfolk",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtkr.com",
+      "url": "https://wtkr.com/2019/01/17/norfolk-high-school-dismisses-early-after-transformer-issue-causes-major-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Norfolk high school dismisses early after squirrel chews through cable, causes major power outage"
+}

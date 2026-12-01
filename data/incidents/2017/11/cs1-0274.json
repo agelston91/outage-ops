@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 274,
+  "customers": 550,
+  "date": "2017-11-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2184361,
+    "lat": -41.13333,
+    "lon": 173.01667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0274",
+  "origin": "cs1",
+  "place": {
+    "city": "Motueka",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "https://www.stuff.co.nz/nelson-mail/news/99395402/power-outage-in-motueka-valley"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage in Motueka Valley"
+}

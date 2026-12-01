@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1214,
+  "customers": null,
+  "date": "2016-02-17",
+  "date_precision": "day",
+  "duration_min": 160,
+  "geo": {
+    "geonames_id": 2809346,
+    "lat": 50.08601,
+    "lon": 8.24435,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1214",
+  "origin": "cs1",
+  "place": {
+    "city": "Wiesbaden",
+    "country": "DE",
+    "region": "Hesse"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hessenschau.de",
+      "url": "http://hessenschau.de/panorama/bahnstrecke-zwischen-mainz-und-wiesbaden-wieder-frei,bahnstrecke-frei-100.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Bahnstrecke zwischen Mainz und Wiesbaden wieder frei"
+}

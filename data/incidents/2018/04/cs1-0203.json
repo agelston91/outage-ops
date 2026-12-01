@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 203,
+  "customers": 3400,
+  "date": "2018-04-10",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4924104,
+    "lat": 41.0706,
+    "lon": -85.01441,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0203",
+  "origin": "cs1",
+  "place": {
+    "city": "New Haven",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wane.com",
+      "url": "http://www.wane.com/news/local-news/3400-without-power-in-new-haven/1115647657"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after squirrel causes New Haven outage"
+}

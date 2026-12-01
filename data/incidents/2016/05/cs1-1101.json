@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1101,
+  "customers": null,
+  "date": "2016-05-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 41.7362,
+    "lon": -74.00542,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1101",
+  "notes": "Highway 9W",
+  "origin": "cs1",
+  "place": {
+    "city": "Lloyd",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailyfreeman.com",
+      "url": "http://www.dailyfreeman.com/general-news/20160525/route-9w-in-lloyd-reopens-after-power-outage-causes-closure"
+    }
+  ],
+  "status": "published",
+  "title": "Route 9W in Lloyd reopens after power outage causes closure"
+}

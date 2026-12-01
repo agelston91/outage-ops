@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2136,
+  "date": "2013-09-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5393049,
+    "lat": 34.39166,
+    "lon": -118.54259,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2136",
+  "origin": "cs1",
+  "place": {
+    "city": "Santa Clarita",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "scvnews.com",
+      "url": "http://scvnews.com/2013/09/11/squrrel-knocks-out-rosedell-power-school-in-session-thurs/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Knocks Out Rosedell Power; School in Session Thurs"
+}

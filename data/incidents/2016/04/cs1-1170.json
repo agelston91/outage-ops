@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1170,
+  "customers": 1437,
+  "date": "2016-04-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5278052,
+    "lat": 43.01168,
+    "lon": -88.23148,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1170",
+  "origin": "cs1",
+  "place": {
+    "city": "Waukesha",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox6now.com",
+      "url": "http://fox6now.com/2016/04/06/power-outages-impacting-more-than-1000-customers-in-waukesha/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird flew into power line, knocking out power to more than 1,000 in Waukesha"
+}

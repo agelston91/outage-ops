@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2536,
+  "customers": 7000,
+  "date": "2002-07-27",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5231851,
+    "lat": 43.54369,
+    "lon": -96.72796,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2536",
+  "origin": "cs1",
+  "place": {
+    "city": "Sioux Falls",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "keloland.com",
+      "url": "http://www.keloland.com/NewsDetail6162.cfm?Id=18986"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage"
+}

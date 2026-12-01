@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1668,
+  "customers": null,
+  "date": "2015-01-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5148533,
+    "lat": 41.47477,
+    "lon": -84.55245,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1668",
+  "origin": "cs1",
+  "place": {
+    "city": "Bryan",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.bryantimes.com",
+      "url": "http://m.bryantimes.com/mobile/bryan_times/article_2803814e-2488-5656-bcee-58474825ee59.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "phones"
+  ],
+  "title": "Flying squirrels cited as cause of phone issues at Hillside"
+}

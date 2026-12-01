@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1615,
+  "customers": null,
+  "date": "2015-04-04",
+  "date_precision": "day",
+  "duration_min": 70,
+  "geo": {
+    "geonames_id": 4068590,
+    "lat": 34.7304,
+    "lon": -86.58594,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1615",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntsville",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "al.com",
+      "url": "http://www.al.com/news/huntsville/index.ssf/2015/04/power_outage_reported_in_north_1.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage reported in Northwest Huntsville"
+}

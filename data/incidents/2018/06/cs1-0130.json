@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 130,
+  "customers": null,
+  "date": "2018-06-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6173331,
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0130",
+  "origin": "cs1",
+  "place": {
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NBHydro/status/1010500797438808064"
+    }
+  ],
+  "status": "published",
+  "title": "Power has been restored in the North Hwy/Thibeault Terrace area.  The cause was likely animal contact. Power was restored at 8:30 am.."
+}

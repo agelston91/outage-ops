@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1995,
+  "customers": null,
+  "date": "2014-03-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4278890,
+    "lat": 38.84028,
+    "lon": -97.61142,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1995",
+  "notes": "house fire, grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Salina",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "kake.com",
+      "url": "http://www.kake.com/home/headlines/Squirrel-responsible-for-house-fire-in-northern-Kansas-250639071.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel responsible for house fire in northern Kansas"
+}

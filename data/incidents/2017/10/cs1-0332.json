@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 332,
+  "customers": 0,
+  "date": "2017-10-17",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 5074472,
+    "lat": 41.25626,
+    "lon": -95.94043,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0332",
+  "origin": "cs1",
+  "place": {
+    "city": "Omaha",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "omaha.com",
+      "url": "http://www.omaha.com/news/education/no-school-at-elkhorn-high-today-after-opossum-causes-power/article_3db983ac-b35a-11e7-a282-d7378f09a903.html"
+    }
+  ],
+  "status": "published",
+  "title": "An opossum was blamed for causing an outage"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 761,
+  "customers": null,
+  "date": "2017-02-02",
+  "date_precision": "day",
+  "duration_min": 71,
+  "geo": {
+    "geonames_id": 2878270,
+    "lat": 47.82672,
+    "lon": 10.0205,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0761",
+  "origin": "cs1",
+  "place": {
+    "city": "Leutkirch im Allgäu",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "schwaebische.de",
+      "url": "http://www.schwaebische.de/region_artikel,-Ein-grosser-Vogel-sorgt-fuer-Stromausfall-_arid,10608181_toid,407.html"
+    }
+  ],
+  "status": "published",
+  "title": "A large bird provides power failure"
+}

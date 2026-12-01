@@ -1,0 +1,33 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 702,
+  "customers": null,
+  "date": "2017-03-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 13.2634,
+    "lon": 100.96072,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0702",
+  "origin": "cs1",
+  "place": {
+    "city": "Mueang",
+    "country": "TH",
+    "region": "Chon Buri"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nationmultimedia.com",
+      "url": "http://www.nationmultimedia.com/news/breakingnews/30310330"
+    }
+  ],
+  "status": "published",
+  "title": "Monkey burned on high-voltage power line"
+}

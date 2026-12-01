@@ -1,0 +1,37 @@
+{
+  "agent": "baboon",
+  "cause": "animal",
+  "cs1_row": 490,
+  "customers": null,
+  "date": "2017-07-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 909137,
+    "lat": -15.40669,
+    "lon": 28.28713,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0490",
+  "origin": "cs1",
+  "place": {
+    "city": "Lusaka",
+    "country": "ZM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "apnews.com",
+      "url": "https://apnews.com/d3a56ad8ab4f452592af7c073424ba5c/'Curious'-baboon-knocks-out-power-to-Zambian-tourist-town"
+    },
+    {
+      "publisher": "news.xinhuanet.com",
+      "url": "http://news.xinhuanet.com/english/2017-07/17/c_136449997.htm"
+    }
+  ],
+  "status": "published",
+  "title": "‘Curious’ baboon knocks out power to Zambian tourist town"
+}

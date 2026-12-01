@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1891,
+  "customers": null,
+  "date": "2014-06-22",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "geonames_id": 5554428,
+    "lat": 55.3418,
+    "lon": -131.64757,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1891",
+  "origin": "cs1",
+  "place": {
+    "city": "Ketchikan",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krbd.org",
+      "url": "http://www.krbd.org/2014/06/23/crow-tripped-sunday-evening-power-outage/"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Crow tripped Sunday evening power outage"
+}

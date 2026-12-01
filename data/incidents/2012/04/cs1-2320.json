@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2320,
+  "date": "2012-04-30",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5308049,
+    "lat": 33.53115,
+    "lon": -111.94265,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2320",
+  "origin": "cs1",
+  "place": {
+    "city": "Paradise Valley",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc15.com",
+      "url": "http://www.abc15.com/dpp/news/region_northeast_valley/paradise_valley/squirrel-causes-power-outage-in-paradise-valley"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Paradise Valley"
+}

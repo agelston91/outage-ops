@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 710,
+  "customers": null,
+  "date": "2017-03-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4161438,
+    "lat": 28.03947,
+    "lon": -81.9498,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0710",
+  "origin": "cs1",
+  "place": {
+    "city": "Lakeland",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theledger.com",
+      "url": "http://www.theledger.com/news/20170319/aversion-to-steamed-fowl-delays-lakeland-electric-unit-5-restart"
+    }
+  ],
+  "species": "Osprey",
+  "status": "published",
+  "title": "Aversion to steamed fowl delays Lakeland Electric Unit 5 restart"
+}

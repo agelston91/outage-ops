@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2225,
+  "date": "2013-06-11",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5443206,
+    "lat": 37.62418,
+    "lon": -104.78026,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2225",
+  "origin": "cs1",
+  "place": {
+    "city": "Walsenburg",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kktv.com",
+      "url": "http://www.kktv.com/news/headlines/Widespread-Power-Outage-In-Southern-Colo-Caused-By-Squirrel-211026961.html"
+    }
+  ],
+  "status": "published",
+  "title": "Widespread Power Outage In Southern Colo. Caused By Squirrel"
+}

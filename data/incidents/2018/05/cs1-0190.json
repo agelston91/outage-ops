@@ -1,0 +1,33 @@
+{
+  "agent": "possum",
+  "cause": "animal",
+  "cs1_row": 190,
+  "customers": 3000,
+  "date": "2018-05-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0190",
+  "origin": "cs1",
+  "place": {
+    "city": "Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newschannel5.com",
+      "url": "https://www.newschannel5.com/news/possum-causes-power-outage-in-nashville"
+    }
+  ],
+  "status": "published",
+  "title": "Possum Causes Power Outage In Nashville"
+}

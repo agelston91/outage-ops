@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2236,
+  "customers": 1300,
+  "date": "2013-05-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 29.50033,
+    "lon": -90.40259,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-2236",
+  "origin": "cs1",
+  "place": {
+    "city": "Lafourche Parish",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailycomet.com",
+      "url": "http://www.dailycomet.com/article/20130531/HURBLOG/130539923"
+    }
+  ],
+  "species": "Buzzard",
+  "status": "published",
+  "title": "Buzzard causes power outage"
+}

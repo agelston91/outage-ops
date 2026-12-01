@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1054,
+  "customers": 5000,
+  "date": "2016-06-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4945819,
+    "lat": 42.32509,
+    "lon": -72.6412,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1054",
+  "origin": "cs1",
+  "place": {
+    "city": "Northampton",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://wwlp.com/2016/06/25/birds-nest-caused-power-outage-for-5000-northampton-customers/"
+    }
+  ],
+  "species": "Bird nest",
+  "status": "published",
+  "title": "Bird’s nest caused power outage for 5,000 Northampton customers"
+}

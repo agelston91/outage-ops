@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1549,
+  "customers": 4114,
+  "date": "2015-05-28",
+  "date_precision": "day",
+  "duration_min": 380,
+  "geo": {
+    "geonames_id": 6185217,
+    "lat": 43.83345,
+    "lon": -66.11557,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1549",
+  "origin": "cs1",
+  "place": {
+    "city": "Yarmouth",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "thevanguard.ca",
+      "url": "http://www.thevanguard.ca/News/Local/2015-05-28/article-4161524/Masked-bandit-knocks-out-power-to-thousands-in-Yarmouth/1"
+    }
+  ],
+  "status": "published",
+  "title": "Masked bandit knocks out power to thousands in Yarmouth"
+}

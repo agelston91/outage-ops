@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1451,
+  "customers": 11240,
+  "date": "2015-07-30",
+  "date_precision": "day",
+  "duration_min": 232,
+  "geo": {
+    "geonames_id": 4285268,
+    "lat": 36.99032,
+    "lon": -86.4436,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1451",
+  "origin": "cs1",
+  "place": {
+    "city": "Bowling Green",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bgdailynews.com",
+      "url": "http://www.bgdailynews.com/news/power-outage-to-nearly-k-wrecc-customers/article_56dd5d88-36b4-11e5-8ce4-d75219d930bc.html"
+    }
+  ],
+  "species": "Chicken Snake",
+  "status": "published",
+  "title": "Power outage to nearly 12K WRECC customers"
+}

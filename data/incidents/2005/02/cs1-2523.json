@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2523,
+  "date": "2005-02-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4274277,
+    "lat": 38.97167,
+    "lon": -95.23525,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2523",
+  "origin": "cs1",
+  "place": {
+    "city": "Lawrence",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tv.ku.edu",
+      "url": "https://tv.ku.edu/news/2005/02/23/power-outage-hits-campus/"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage hits campus"
+}

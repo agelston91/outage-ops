@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1541,
+  "customers": 647,
+  "date": "2015-06-03",
+  "date_precision": "day",
+  "duration_min": 65,
+  "geo": {
+    "geonames_id": 4840035,
+    "lat": 41.29177,
+    "lon": -72.3762,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1541",
+  "origin": "cs1",
+  "place": {
+    "city": "Old Saybrook",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ctnow.com",
+      "url": "http://www.ctnow.com/news/hc-old-saybrook-power-outage-0604-20150603,0,7483638.story"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Bird Nest Leads To Power Outage In Center Of Old Saybrook"
+}

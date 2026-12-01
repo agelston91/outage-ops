@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2449,
+  "customers": 7000,
+  "date": "2009-08-12",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 658225,
+    "lat": 60.16952,
+    "lon": 24.93545,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2449",
+  "origin": "cs1",
+  "place": {
+    "city": "Helsinki",
+    "country": "FI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "yle.fi",
+      "url": "http://yle.fi/uutiset/squirrel_causes_power_cut/5976590"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Cut"
+}

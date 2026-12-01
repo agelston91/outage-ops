@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1965,
+  "customers": 13000,
+  "date": "2014-04-25",
+  "date_precision": "day",
+  "duration_min": 31,
+  "geo": {
+    "geonames_id": 2144528,
+    "lat": -38.38176,
+    "lon": 142.48799,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1965",
+  "origin": "cs1",
+  "place": {
+    "city": "Warrnambool",
+    "country": "AU",
+    "region": "VIC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "standard.net.au",
+      "url": "http://www.standard.net.au/story/2239884/hapless-crow-cuts-power-to-thousands/?cs=72"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Hapless crow cuts power to thousands"
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 466,
+  "customers": null,
+  "date": "2017-07-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4544349,
+    "lat": 35.46756,
+    "lon": -97.51643,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0466",
+  "origin": "cs1",
+  "place": {
+    "city": "Oklahoma City",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/ogande/status/890560144538468352"
+    },
+    {
+      "publisher": "newsok.com",
+      "url": "http://newsok.com/article/5557853"
+    }
+  ],
+  "status": "published",
+  "title": "Outage restored in NE OKC. Caused by a squirrel in the substation."
+}

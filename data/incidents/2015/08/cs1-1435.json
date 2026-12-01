@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1435,
+  "customers": 7,
+  "date": "2015-08-15",
+  "date_precision": "day",
+  "duration_min": 135,
+  "geo": {
+    "geonames_id": 5237056,
+    "lat": 44.32922,
+    "lon": -73.11068,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1435",
+  "origin": "cs1",
+  "place": {
+    "city": "Hinesburg",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket 19-3-1A2"
+}

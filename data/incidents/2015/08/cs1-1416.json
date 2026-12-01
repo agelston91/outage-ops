@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1416,
+  "customers": 4500,
+  "date": "2015-08-28",
+  "date_precision": "day",
+  "duration_min": 55,
+  "geo": {
+    "geonames_id": 2165478,
+    "lat": -23.84852,
+    "lon": 151.25775,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1416",
+  "origin": "cs1",
+  "place": {
+    "city": "Gladstone",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gladstoneobserver.com.au",
+      "url": "http://www.gladstoneobserver.com.au/news/carpet-snake-causes-power-outage-gladstone/2755997/"
+    }
+  ],
+  "species": "Carpet Snake",
+  "status": "published",
+  "title": "Carpet snake causes power outage in Gladstone"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2485,
+  "customers": null,
+  "date": "2008-03-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5345860,
+    "lat": 33.91918,
+    "lon": -118.41647,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2485",
+  "origin": "cs1",
+  "place": {
+    "city": "El Segundo",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "reuters.com",
+      "url": "http://www.reuters.com/article/chevron-elsegundo-refinery-crow-idUSN1928912420080319"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "UPDATE 2-Chevron L.A. refinery hit by power outage-state"
+}

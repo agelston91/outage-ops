@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2069,
+  "date": "2013-11-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4853828,
+    "lat": 41.60054,
+    "lon": -93.60911,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2069",
+  "origin": "cs1",
+  "place": {
+    "city": "Des Moines",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "m.siouxcityjournal.com",
+      "url": "http://m.siouxcityjournal.com/ap/state/squirrel-cuts-power-tor-thousands-in-des-moines-urbandale/article_5f239d15-844c-5d77-89ce-fb6005dd8400.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cuts power for Thousands in Des Moines"
+}

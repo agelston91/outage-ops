@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2550,
+  "customers": 250,
+  "date": "1998-11-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4832353,
+    "lat": 41.39482,
+    "lon": -73.45401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2550",
+  "origin": "cs1",
+  "place": {
+    "city": "Danbury",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/news/article/Squirrel-strikes-again-in-Danbury-218472.php"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel on Shelter Rock Road..."
+}

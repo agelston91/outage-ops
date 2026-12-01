@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1072,
+  "customers": null,
+  "date": "2016-06-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 45.12191,
+    "lon": -95.04334,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1072",
+  "origin": "cs1",
+  "place": {
+    "city": "Wilmar",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wctrib.com",
+      "url": "http://www.wctrib.com/news/local/4056791-power-restored-willmar-after-outages"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Willmar after outages"
+}

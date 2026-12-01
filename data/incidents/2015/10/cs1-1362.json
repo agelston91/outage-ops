@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1362,
+  "customers": 380,
+  "date": "2015-10-07",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4375087,
+    "lat": 38.43283,
+    "lon": -90.37762,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1362",
+  "origin": "cs1",
+  "place": {
+    "city": "Arnold",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "myleaderpaper.com",
+      "url": "http://www.myleaderpaper.com/news/bird-causes-power-outage-in-arnold-leaving-fox-school-board/article_cdd0e52c-6d14-11e5-bf20-5f5342147878.html"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Bird causes power outage in Arnold, leaving Fox school board in the dark"
+}

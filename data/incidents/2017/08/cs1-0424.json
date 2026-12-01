@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 424,
+  "customers": null,
+  "date": "2017-08-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5123831,
+    "lat": 44.27962,
+    "lon": -73.98198,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0424",
+  "origin": "cs1",
+  "place": {
+    "city": "Lake Placid",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "adirondackdailyenterprise.com",
+      "url": "http://www.adirondackdailyenterprise.com/news/local-news/2017/08/national-grid-plans-placid-outage-friday/"
+    }
+  ],
+  "species": "Osprey nest",
+  "status": "published",
+  "title": "National Grid plans Placid outage Friday"
+}

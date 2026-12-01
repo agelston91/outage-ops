@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2501,
+  "customers": 5500,
+  "date": "2007-02-21",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5106057,
+    "lat": 40.75843,
+    "lon": -74.97934,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2501",
+  "origin": "cs1",
+  "place": {
+    "city": "Washington TWP",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nj.com",
+      "url": "http://www.nj.com/south/index.ssf/2007/02/squirrel_blacks_out_portion_of.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blacks out portion of Washington Township"
+}

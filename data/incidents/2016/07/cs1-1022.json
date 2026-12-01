@@ -1,0 +1,33 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 1022,
+  "customers": null,
+  "date": "2016-07-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 51.37611,
+    "lon": -96.91594,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1022",
+  "origin": "cs1",
+  "place": {
+    "city": "Beaver Creek",
+    "country": "CA",
+    "region": "MB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "globalnews.ca",
+      "url": "http://globalnews.ca/news/2815640/beavers-chop-down-tree-cause-power-outage-in-central-manitoba/"
+    }
+  ],
+  "status": "published",
+  "title": "Beavers chop down tree, cause power outage in central Manitoba"
+}

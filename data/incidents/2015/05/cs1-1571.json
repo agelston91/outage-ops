@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1571,
+  "customers": 3000,
+  "date": "2015-05-18",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4826660,
+    "lat": 37.43289,
+    "lon": -81.58455,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1571",
+  "origin": "cs1",
+  "place": {
+    "city": "Welch",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wvnstv.com",
+      "url": "http://www.wvnstv.com/story/29090111/power-outage-closes-schools-in-welch-wv"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "LATEST: Welch power outage caused by squirrel"
+}

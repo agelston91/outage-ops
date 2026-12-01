@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1491,
+  "customers": 2682,
+  "date": "2015-07-03",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5909278,
+    "lat": 50.70825,
+    "lon": -120.41337,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1491",
+  "origin": "cs1",
+  "place": {
+    "city": "Brocklehurst",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "infotel.ca",
+      "url": "http://infotel.ca/newsitem/another-power-outage-in-brocklehurst/it20911"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Another power outage in Brocklehurst blamed on birds"
+}

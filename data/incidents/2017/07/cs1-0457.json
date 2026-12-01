@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 457,
+  "customers": null,
+  "date": "2017-07-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.8501,
+    "lon": -80.24968,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0457",
+  "origin": "cs1",
+  "place": {
+    "city": "East Garafraxa",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "orangeville.com",
+      "url": "https://www.orangeville.com/news-story/7479741-wildlife-blamed-for-power-outage-affecting-1-500-in-dufferin-county-caledon/"
+    }
+  ],
+  "status": "published",
+  "title": "Wildlife blamed for power outage affecting 1,500 in Dufferin County, Caledon"
+}

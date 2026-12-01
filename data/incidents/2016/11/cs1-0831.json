@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 831,
+  "customers": null,
+  "date": "2016-11-25",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 6176823,
+    "lat": 43.4668,
+    "lon": -80.51639,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0831",
+  "origin": "cs1",
+  "place": {
+    "city": "Waterloo",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "therecord.com",
+      "url": "http://www.therecord.com/news-story/6987650-goose-caused-power-outage/"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Goose caused power outage"
+}

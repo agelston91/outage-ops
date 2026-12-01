@@ -1,0 +1,37 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1612,
+  "customers": null,
+  "date": "2015-04-06",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4974313,
+    "lat": 44.88312,
+    "lon": -68.67198,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1612",
+  "origin": "cs1",
+  "place": {
+    "city": "Orono",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wabi.tv",
+      "url": "http://wabi.tv/2015/04/06/update-raccoon-blamed-for-partial-power-outage-at-umaine-campus/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "UPDATE: Raccoon Blamed for Partial Power Outage at UMaine Campus"
+}

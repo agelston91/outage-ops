@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1905,
+  "customers": 10000,
+  "date": "2014-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4499379,
+    "lat": 34.23556,
+    "lon": -77.94604,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1905",
+  "origin": "cs1",
+  "place": {
+    "city": "Wilmington",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wwaytv3.com",
+      "url": "http://www.wwaytv3.com/2014/06/12/power-traffic-lights-back-after-wilmington-outage/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Power, traffic lights back on after Wilmington outage"
+}

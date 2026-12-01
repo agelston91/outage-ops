@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1424,
+  "customers": null,
+  "date": "2015-08-21",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 6180550,
+    "lat": 60.71611,
+    "lon": -135.05375,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1424",
+  "origin": "cs1",
+  "place": {
+    "city": "Whitehorse",
+    "country": "CA",
+    "region": "YT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/north/power-restored-in-whitehorse-after-2nd-outage-in-2-days-1.3199157"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "title": "A raven came in contact with power equipment"
+}

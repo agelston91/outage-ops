@@ -1,0 +1,39 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1783,
+  "customers": 5150,
+  "date": "2014-09-24",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5713587,
+    "lat": 44.05817,
+    "lon": -121.31531,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1783",
+  "notes": "people trapped in elevators",
+  "origin": "cs1",
+  "place": {
+    "city": "Bend",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bendbulletin.com",
+      "url": "http://www.bendbulletin.com/localstate/2446531-151/hawk-likely-caused-bend-power-outage"
+    }
+  ],
+  "species": "Hawk (Red-tailed)",
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Bend power outage apparent cause: Young hawk"
+}

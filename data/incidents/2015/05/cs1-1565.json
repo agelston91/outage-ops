@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1565,
+  "customers": null,
+  "date": "2015-05-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1565",
+  "origin": "cs1",
+  "place": {
+    "city": "Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/MidTnElectric/status/600713283851681794"
+    }
+  ],
+  "status": "published",
+  "title": "snake made its way into one of the underground transformers causing the outage."
+}

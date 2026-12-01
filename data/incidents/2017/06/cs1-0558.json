@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 558,
+  "customers": null,
+  "date": "2017-06-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4628735,
+    "lat": 36.30477,
+    "lon": -86.62,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0558",
+  "origin": "cs1",
+  "place": {
+    "city": "Hendersonville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NESpower/status/876359268475305985"
+    }
+  ],
+  "status": "published",
+  "title": "The outage was caused by a snake. Looks like power was restored within 45 minutes."
+}

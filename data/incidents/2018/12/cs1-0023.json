@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 23,
+  "customers": 4000,
+  "date": "2018-12-18",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 34.50344,
+    "lon": -82.65013,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0023",
+  "origin": "cs1",
+  "place": {
+    "city": "Andersen",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "heraldsun.com",
+      "url": "https://www.heraldsun.com/news/state/south-carolina/article223279590.html"
+    }
+  ],
+  "status": "published",
+  "title": "A week before Christmas, squirrel shuts down power to mall, thousands more, Duke says"
+}

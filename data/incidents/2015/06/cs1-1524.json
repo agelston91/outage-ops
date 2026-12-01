@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1524,
+  "customers": null,
+  "date": "2015-06-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4782167,
+    "lat": 37.27097,
+    "lon": -79.94143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1524",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wdbj7.com",
+      "url": "http://www.wdbj7.com/news/local/roanoke/green-ridge-recreation-center-temporarily-closes-for-power-outage/33522374"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Green Ridge Recreation Center reopens after squirrel causes power outage"
+}

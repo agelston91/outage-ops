@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1382,
+  "customers": 3360,
+  "date": "2015-09-26",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5391959,
+    "lat": 37.77493,
+    "lon": -122.41942,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1382",
+  "origin": "cs1",
+  "place": {
+    "city": "San Francisco",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kron4.com",
+      "url": "http://kron4.com/2015/09/26/golden-gate-park-sunset-neighborhoods-going-through-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage in Sunset District"
+}

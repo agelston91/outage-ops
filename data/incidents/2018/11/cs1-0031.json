@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 31,
+  "customers": 600,
+  "date": "2018-11-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4782167,
+    "lat": 37.27097,
+    "lon": -79.94143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0031",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "roanoke.com",
+      "url": "https://www.roanoke.com/news/local/roanoke/electricity-restored-to-downtown-roanoke-after-squirrel-causes-power-outage/article_0a347eac-f188-11e8-8c73-07031dd3d0ce.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "courthouse",
+    "library",
+    "government"
+  ],
+  "title": "Squirrel shenanigans bring downtown Roanoke commerce to a halt"
+}

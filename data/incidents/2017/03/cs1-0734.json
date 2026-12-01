@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 734,
+  "customers": null,
+  "date": "2017-03-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5593814,
+    "lat": 43.62211,
+    "lon": -116.23817,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0734",
+  "origin": "cs1",
+  "place": {
+    "city": "Garden City",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/joelankow/status/836670582892568577"
+    }
+  ],
+  "status": "published",
+  "title": "It was a Squirrel"
+}

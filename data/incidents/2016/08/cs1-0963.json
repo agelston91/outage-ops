@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 963,
+  "customers": null,
+  "date": "2016-08-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4509177,
+    "lat": 39.96118,
+    "lon": -82.99879,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0963",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbus",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/767889467176849410"
+    }
+  ],
+  "status": "published",
+  "title": "There was a bird in the line that caused the outage."
+}

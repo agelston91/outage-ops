@@ -1,0 +1,33 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 2546,
+  "customers": null,
+  "date": "1999-12-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1704845,
+    "lat": 6.51904,
+    "lon": 126.09408,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2546",
+  "origin": "cs1",
+  "place": {
+    "city": "Luzon",
+    "country": "PH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.bbc.co.uk",
+      "url": "http://news.bbc.co.uk/2/hi/asia-pacific/560070.stm"
+    }
+  ],
+  "status": "published",
+  "title": "Jellyfish blamed for Philippines blackout"
+}

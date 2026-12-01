@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 591,
+  "customers": 1500,
+  "date": "2017-06-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5888716,
+    "lat": 42.76679,
+    "lon": -80.98302,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0591",
+  "origin": "cs1",
+  "place": {
+    "city": "Aylmer",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/RBCCCharlton/status/872537557380288512"
+    }
+  ],
+  "status": "published",
+  "title": "Live Wire, Dead Squirrel - 1500 powerless for hours"
+}

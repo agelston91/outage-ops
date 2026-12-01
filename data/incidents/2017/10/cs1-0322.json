@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 322,
+  "customers": 364,
+  "date": "2017-10-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5138113,
+    "lat": 42.3148,
+    "lon": -75.39157,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0322",
+  "origin": "cs1",
+  "place": {
+    "city": "Sidney",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thedailystar.com",
+      "url": "http://www.thedailystar.com/news/local_news/squirrel-causes-electricity-outage-in-sidney-officials-say/article_16ea37e8-b900-11e7-b6b8-5f375096291f.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes electricity outage in Sidney, officials say"
+}

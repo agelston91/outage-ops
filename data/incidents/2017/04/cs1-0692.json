@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 692,
+  "customers": null,
+  "date": "2017-04-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4292188,
+    "lat": 38.20091,
+    "lon": -84.87328,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0692",
+  "origin": "cs1",
+  "place": {
+    "city": "Frankfort",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/fewpb/status/849599102644101120"
+    }
+  ],
+  "status": "published",
+  "title": "Full power has been restored downtown. Condolences to the squirrel who had very bad morning."
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2385,
+  "customers": null,
+  "date": "2011-06-17",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 46.87215,
+    "lon": -113.994,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2385",
+  "notes": "bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Missoula",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "missoulian.com",
+      "url": "http://missoulian.com/news/state-and-regional/deer-with-wings-causes-east-missoula-power-outage/article_0f216c00-987a-11e0-bb1a-001cc4c002e0.html"
+    }
+  ],
+  "species": "Eagle",
+  "status": "published",
+  "title": "Deer with wings' causes East Missoula power outage"
+}

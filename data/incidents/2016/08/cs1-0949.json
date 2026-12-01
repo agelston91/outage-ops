@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 949,
+  "customers": 3600,
+  "date": "2016-08-31",
+  "date_precision": "day",
+  "duration_min": 210,
+  "geo": {
+    "geonames_id": 4254884,
+    "lat": 39.52365,
+    "lon": -87.12502,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0949",
+  "origin": "cs1",
+  "place": {
+    "city": "Brazil",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thebraziltimes.com",
+      "url": "http://www.thebraziltimes.com/story/2335108.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel responsible for outage"
+}

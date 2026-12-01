@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2292,
+  "customers": null,
+  "date": "2012-08-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4574324,
+    "lat": 32.77632,
+    "lon": -79.93275,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2292",
+  "origin": "cs1",
+  "place": {
+    "city": "Charleston",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thesquirrelboard.com",
+      "url": "http://thesquirrelboard.com/forums/showthread.php?35630-Squirrel-vs-Power-Transformer"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel vs Power Transformer"
+}

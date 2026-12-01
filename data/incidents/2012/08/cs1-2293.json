@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2293,
+  "date": "2012-08-10",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4557851,
+    "lat": 39.8248,
+    "lon": -79.75449,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2293",
+  "origin": "cs1",
+  "place": {
+    "city": "Fairchance",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "noc.nwave.noaa.gov",
+      "url": "http://noc.nwave.noaa.gov/uploads/3f/df/3fdfbc8d093b143753d047358aa63d9d/20120808.htm"
+    }
+  ],
+  "status": "published",
+  "title": "N-Wave Participant NOAA-Fairmont Emergency Maintenance Window 2 of 2"
+}

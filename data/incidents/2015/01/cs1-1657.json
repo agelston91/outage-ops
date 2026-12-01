@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1657,
+  "customers": null,
+  "date": "2015-01-30",
+  "date_precision": "day",
+  "duration_min": 20,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5962442,
+    "lat": 43.74171,
+    "lon": -81.71339,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1657",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Goderich",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bayshorebroadcasting.ca",
+      "url": "http://www.bayshorebroadcasting.ca/news_item.php?NewsID=72397"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Brief Outage"
+}

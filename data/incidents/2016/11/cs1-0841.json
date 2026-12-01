@@ -1,0 +1,34 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 841,
+  "customers": 250,
+  "date": "2016-11-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5350937,
+    "lat": 36.74773,
+    "lon": -119.77237,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0841",
+  "origin": "cs1",
+  "place": {
+    "city": "Fresno",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc30.com",
+      "url": "http://abc30.com/pets/fresno-cat-rescued-after-days-on-top-of-a-power-pole/1621167/"
+    }
+  ],
+  "status": "published",
+  "title": "FRESNO CAT RESCUED AFTER DAYS ON TOP OF A POWER POLE"
+}

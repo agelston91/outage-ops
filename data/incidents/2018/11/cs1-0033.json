@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 33,
+  "customers": null,
+  "date": "2018-11-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5128581,
+    "lat": 40.71427,
+    "lon": -74.00597,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0033",
+  "origin": "cs1",
+  "place": {
+    "city": "New York",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newyork.cbslocal.com",
+      "url": "https://newyork.cbslocal.com/2018/11/19/squirrel-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed For Upstate NY Power Outage"
+}

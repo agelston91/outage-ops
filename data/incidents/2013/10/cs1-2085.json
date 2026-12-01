@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2085,
+  "customers": null,
+  "date": "2013-10-29",
+  "date_precision": "day",
+  "duration_min": 450,
+  "geo": {
+    "geonames_id": 4983811,
+    "lat": 41.89755,
+    "lon": -84.03717,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2085",
+  "origin": "cs1",
+  "place": {
+    "city": "Adrian",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lenconnect.com",
+      "url": "http://www.lenconnect.com/article/20131029/NEWS/131029421"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage"
+}

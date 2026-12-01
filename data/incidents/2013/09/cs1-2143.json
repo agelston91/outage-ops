@@ -1,0 +1,32 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 2143,
+  "date": "2013-09-09",
+  "date_precision": "day",
+  "duration_min": 33,
+  "geo": {
+    "geonames_id": 3469058,
+    "lat": -15.77972,
+    "lon": -47.92972,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2143",
+  "origin": "cs1",
+  "place": {
+    "city": "Macaúba",
+    "country": "BR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "capitalteresina.com.br",
+      "url": "http://www.capitalteresina.com.br/noticias/teresina/lixao-proximo-a-subestacao-atraiu-animais-provocando-curto-circuito-diz-eletrobras-2880.html"
+    }
+  ],
+  "status": "published",
+  "title": "Dump near the substation attracted animals causing short circuit, says Eletrobras"
+}

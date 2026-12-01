@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1625,
+  "customers": null,
+  "date": "2015-03-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4863705,
+    "lat": 41.32083,
+    "lon": -93.10937,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1625",
+  "origin": "cs1",
+  "place": {
+    "city": "Knoxville",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "journalexpress.net",
+      "url": "http://www.journalexpress.net/news/squirrel-blamed-for-power-outage/article_86664d9c-d1a3-11e4-a46a-eb6d597fe4be.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1092,
+  "customers": null,
+  "date": "2016-06-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5969782,
+    "lat": 43.25011,
+    "lon": -79.84963,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1092",
+  "origin": "cs1",
+  "place": {
+    "city": "Hamilton",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/HorizonLink/status/739091589746692096"
+    }
+  ],
+  "status": "published",
+  "title": "the outage in #HamOnt was caused by an unfortunate & mischievous squirrel"
+}

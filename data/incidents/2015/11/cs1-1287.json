@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1287,
+  "customers": 155,
+  "date": "2015-11-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5116546,
+    "lat": 40.54538,
+    "lon": -74.1657,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1287",
+  "origin": "cs1",
+  "place": {
+    "city": "Eltingville",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "silive.com",
+      "url": "http://www.silive.com/southshore/index.ssf/2015/11/birds_caused_south_shore_power.html"
+    }
+  ],
+  "status": "published",
+  "title": "Birds caused South Shore power outage; restoration expected soon"
+}

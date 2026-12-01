@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 669,
+  "customers": null,
+  "date": "2017-04-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5815342,
+    "lat": 47.42346,
+    "lon": -120.31035,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0669",
+  "origin": "cs1",
+  "place": {
+    "city": "Wenatchee",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/chelanpud/status/855573774040801281"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Wenatchee. Squirrel the culprit. Call 877-783-8123 if your lights aren't on."
+}

@@ -1,0 +1,30 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 1087,
+  "date": "2016-06-07",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 184745,
+    "lat": -1.28333,
+    "lon": 36.81667,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-1087",
+  "origin": "cs1",
+  "place": {
+    "country": "KE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbc.com",
+      "url": "http://www.bbc.com/news/world-africa-36475667"
+    }
+  ],
+  "status": "published",
+  "title": "Kenya nationwide blackout caused by rogue monkey"
+}

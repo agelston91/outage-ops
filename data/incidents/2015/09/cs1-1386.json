@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1386,
+  "customers": null,
+  "date": "2015-09-24",
+  "date_precision": "day",
+  "duration_min": 43,
+  "geo": {
+    "geonames_id": 4548560,
+    "lat": 35.01368,
+    "lon": -97.36114,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1386",
+  "origin": "cs1",
+  "place": {
+    "city": "Purcell",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "purcellregister.com",
+      "url": "http://www.purcellregister.com/news/article_b0b8fe9c-6207-11e5-8718-bb527abf1ecb.html"
+    }
+  ],
+  "status": "published",
+  "title": "Lights out!"
+}

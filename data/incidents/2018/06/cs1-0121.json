@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 121,
+  "customers": 8000,
+  "date": "2018-06-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 54.35,
+    "lon": -6.66667,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0121",
+  "origin": "cs1",
+  "place": {
+    "city": "Armagh",
+    "country": "IE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "inews.co.uk",
+      "url": "https://inews.co.uk/news/northern-ireland/tiny-squirrel-leaves-8000-homes-without-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Tiny squirrel causes massive outage that leaves nearly 8,000 homes without power"
+}

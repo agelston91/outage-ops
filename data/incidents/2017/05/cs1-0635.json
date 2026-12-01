@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 635,
+  "customers": 1600,
+  "date": "2017-05-16",
+  "date_precision": "day",
+  "duration_min": 120,
+  "fire": true,
+  "geo": {
+    "lat": 46.09023,
+    "lon": -88.07763,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0635",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Sagola",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ironmountaindailynews.com",
+      "url": "http://www.ironmountaindailynews.com/news/local-news/2017/05/downed-line-leads-to-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Downed line leads to power outage"
+}

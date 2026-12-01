@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 873,
+  "customers": 7400,
+  "date": "2016-10-25",
+  "date_precision": "day",
+  "duration_min": 61,
+  "geo": {
+    "geonames_id": 4580543,
+    "lat": 34.85262,
+    "lon": -82.39401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0873",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenville",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "greenvilleonline.com",
+      "url": "http://www.greenvilleonline.com/story/news/2016/10/25/thousands-lose-power-greenville-and-pickens/92716408/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power restored to thousands in Greenville and Pickens"
+}

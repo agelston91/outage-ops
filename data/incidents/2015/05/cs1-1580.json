@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1580,
+  "customers": null,
+  "date": "2015-05-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5589173,
+    "lat": 47.67768,
+    "lon": -116.78047,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1580",
+  "origin": "cs1",
+  "place": {
+    "city": "Coeur d'Alene",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "keprtv.com",
+      "url": "http://www.keprtv.com/news/local/Orphaned-baby-raccon-rescued-from-Kennewick-nursed-at-WSU-302839231.html"
+    }
+  ],
+  "status": "published",
+  "title": "Orphaned baby raccoon rescued"
+}

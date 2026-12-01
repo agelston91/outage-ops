@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1081,
+  "customers": 600,
+  "date": "2016-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4835395,
+    "lat": 41.02649,
+    "lon": -73.62846,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1081",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenwich",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "greenwichtime.com",
+      "url": "http://www.greenwichtime.com/news/article/Wreck-leaves-hundreds-without-power-in-Greenwich-8076964.php"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after outage in Greenwich"
+}

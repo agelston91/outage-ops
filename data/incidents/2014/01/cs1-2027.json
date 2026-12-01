@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2027,
+  "customers": 1500,
+  "date": "2014-01-22",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4713866,
+    "lat": 30.38798,
+    "lon": -96.08773,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2027",
+  "origin": "cs1",
+  "place": {
+    "city": "Navasota",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "navasotaexaminer.com",
+      "url": "http://www.navasotaexaminer.com/news/article_6d6f084e-8a94-11e3-9f24-001a4bcf887a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Vulture creates power outage"
+}

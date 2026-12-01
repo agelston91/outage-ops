@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 32,
+  "customers": null,
+  "date": "2018-11-19",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 2905457,
+    "lat": 49.56798,
+    "lon": 10.88565,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0032",
+  "origin": "cs1",
+  "place": {
+    "city": "Herzogenaurach",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "infranken.de",
+      "url": "https://www.infranken.de/regional/erlangenhoechstadt/stromausfall-ploetzlich-war-alles-dunkel;art215,3861850"
+    }
+  ],
+  "status": "published",
+  "title": "Power failure: Suddenly everything was dark"
+}

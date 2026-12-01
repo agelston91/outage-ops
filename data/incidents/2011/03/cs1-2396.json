@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 2396,
+  "customers": 12000,
+  "date": "2011-03-18",
+  "date_precision": "day",
+  "duration_min": 3,
+  "geo": {
+    "geonames_id": 2939623,
+    "lat": 48.26,
+    "lon": 11.43402,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2396",
+  "origin": "cs1",
+  "place": {
+    "city": "Dachau",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "sueddeutsche.de",
+      "url": "http://www.sueddeutsche.de/muenchen/dachau/stromausfall-in-dachau-marder-blockiert-das-stromnetz-1.1074169"
+    }
+  ],
+  "status": "published",
+  "title": "Marder blocked the mains"
+}

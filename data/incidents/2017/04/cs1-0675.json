@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 675,
+  "customers": null,
+  "date": "2017-04-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4440076,
+    "lat": 34.3665,
+    "lon": -89.51925,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0675",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Oxford",
+    "country": "US",
+    "region": "MS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thedmonline.com",
+      "url": "http://thedmonline.com/squirrel-causes-explosion-power-outage-campus/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Squirrel causes explosion, power outage on campus"
+}

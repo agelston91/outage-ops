@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1764,
+  "customers": 1831,
+  "date": "2014-10-08",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5026291,
+    "lat": 44.29496,
+    "lon": -93.26883,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1764",
+  "origin": "cs1",
+  "place": {
+    "city": "Faribault",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "southernminn.com",
+      "url": "http://www.southernminn.com/faribault_daily_news/news/local/article_1e7017e1-6de8-50f5-a951-20fd61d5cc0c.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes almost 2,000 Faribault customers to lose power"
+}

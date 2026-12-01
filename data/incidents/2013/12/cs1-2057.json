@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2057,
+  "customers": null,
+  "date": "2013-12-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5814616,
+    "lat": 45.63873,
+    "lon": -122.66149,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2057",
+  "origin": "cs1",
+  "place": {
+    "city": "Vancouver",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "columbian.com",
+      "url": "http://www.columbian.com/news/2013/dec/06/top-part-community-christmas-tree-finally-aglow/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Top part of Community Christmas tree finally aglow"
+}

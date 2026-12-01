@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1150,
+  "customers": null,
+  "date": "2016-04-22",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5059163,
+    "lat": 46.87719,
+    "lon": -96.7898,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1150",
+  "origin": "cs1",
+  "place": {
+    "city": "Fargo",
+    "country": "US",
+    "region": "ND"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "inforum.com",
+      "url": "http://www.inforum.com/news/4025978-after-five-outages-two-weeks-xcel-assures-state-efforts-improve-fargo-reliability"
+    }
+  ],
+  "status": "published",
+  "title": "After five outages in two weeks, Xcel assures state of efforts to improve Fargo reliability"
+}

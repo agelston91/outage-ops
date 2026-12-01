@@ -1,0 +1,37 @@
+{
+  "agent": "gopher",
+  "cause": "animal",
+  "cs1_row": 2544,
+  "customers": null,
+  "date": "2000-02-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5454711,
+    "lat": 35.08449,
+    "lon": -106.65114,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-2544",
+  "notes": "separate incident",
+  "origin": "cs1",
+  "place": {
+    "country": "US",
+    "region": "NM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "greenspun.com",
+      "url": "http://greenspun.com/bboard/q-and-a-fetch-msg.tcl?msg_id=002e61"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "phones"
+  ],
+  "title": "US West phone customers report outages"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2031,
+  "customers": 1500,
+  "date": "2014-01-14",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4233662,
+    "lat": 38.90921,
+    "lon": -90.04066,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2031",
+  "origin": "cs1",
+  "place": {
+    "city": "Bethalto",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "altondailynews.com",
+      "url": "http://altondailynews.com/news/details.cfm?clientid=17&id=109086"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Knocks Out Power"
+}

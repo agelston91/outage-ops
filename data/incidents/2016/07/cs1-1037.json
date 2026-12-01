@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1037,
+  "customers": 4323,
+  "date": "2016-07-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5031601,
+    "lat": 46.13801,
+    "lon": -93.47079,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1037",
+  "origin": "cs1",
+  "place": {
+    "city": "Isle",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "messagemedia.co",
+      "url": "http://www.messagemedia.co/aitkin/news/local/critter-causes-rather-expensive-power-outage-for-mille-lacs-energy/article_fe7ef314-4872-11e6-98bd-57a8f9b0bbcd.html"
+    }
+  ],
+  "status": "published",
+  "title": "Critter causes ‘rather expensive’ power outage for Mille Lacs Energy"
+}

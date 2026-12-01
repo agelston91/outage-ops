@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 286,
+  "customers": 8000,
+  "date": "2017-11-17",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 2147714,
+    "lat": -33.86785,
+    "lon": 151.20732,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0286",
+  "origin": "cs1",
+  "place": {
+    "city": "Sydney",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "9news.com.au",
+      "url": "https://www.9news.com.au/national/2017/11/17/10/27/naughty-possum-blamed-for-sydney-power-outages"
+    }
+  ],
+  "status": "published",
+  "title": "An outage was triggered by a lone possum"
+}

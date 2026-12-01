@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2568,
+  "customers": null,
+  "date": "1989-09-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4987990,
+    "lat": 42.30865,
+    "lon": -83.48216,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2568",
+  "origin": "cs1",
+  "place": {
+    "city": "Canton",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "archive.cantonpl.org",
+      "url": "http://archive.cantonpl.org/observer/1989/09_Sep%201989/09-18-1989.pdf"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Plymouth-Canton Schools, Squirrel Power!"
+}

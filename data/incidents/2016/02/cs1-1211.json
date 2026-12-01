@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1211,
+  "customers": 4000,
+  "date": "2016-02-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.54369,
+    "lon": -96.72796,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1211",
+  "origin": "cs1",
+  "place": {
+    "city": "Siuox Falls",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "argusleader.com",
+      "url": "http://www.argusleader.com/story/news/crime/2016/02/20/4000-without-power-near-41st-street/80659574/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to 41st Street and Minnesota Avenue"
+}

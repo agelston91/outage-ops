@@ -1,0 +1,30 @@
+{
+  "agent": "badger",
+  "cause": "animal",
+  "cs1_row": 2197,
+  "date": "2013-07-02",
+  "date_precision": "day",
+  "geo": {
+    "lat": 54.07369,
+    "lon": -0.95032,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2197",
+  "origin": "cs1",
+  "place": {
+    "city": "North Yorkshire",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "recombu.com",
+      "url": "http://recombu.com/digital/news/badgers-cull-bt-superfast-broadband-north-yorkshire_M11637.html"
+    }
+  ],
+  "status": "published",
+  "title": "Badgers threaten to cull BT superfast broadband rollout in North Yorkshire"
+}

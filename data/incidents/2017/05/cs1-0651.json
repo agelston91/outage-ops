@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 651,
+  "customers": 700,
+  "date": "2017-05-06",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 39.86804,
+    "lon": -104.97192,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0651",
+  "origin": "cs1",
+  "place": {
+    "city": "Thorton",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "unitedpower.com",
+      "url": "http://www.unitedpower.com/snake-causes-saturday-morning-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Snake Causes Saturday Morning Outage"
+}

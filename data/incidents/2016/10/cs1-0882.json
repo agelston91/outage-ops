@@ -1,0 +1,39 @@
+{
+  "agent": "slug",
+  "cause": "animal",
+  "cs1_row": 882,
+  "customers": null,
+  "date": "2016-10-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 6697375,
+    "lat": 51.95135,
+    "lon": -1.72142,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0882",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Donnington",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theregister.co.uk",
+      "url": "https://www.theregister.co.uk/2016/10/21/snail_sabotage_virgin_cabinet/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "internet"
+  ],
+  "title": "Meet the slimeballs who are openly sabotaging Virgin Media"
+}

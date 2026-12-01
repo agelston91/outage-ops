@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1806,
+  "customers": 230,
+  "date": "2014-09-08",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4838174,
+    "lat": 41.77593,
+    "lon": -72.52148,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1806",
+  "origin": "cs1",
+  "place": {
+    "city": "Manchester",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "journalinquirer.com",
+      "url": "http://www.journalinquirer.com/towns/manchester/overly-curious-squirrel-cuts-electricity/article_aa612110-3773-11e4-975d-001a4bcf887a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Overly curious squirrel cuts electricity"
+}

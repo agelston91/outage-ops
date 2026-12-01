@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 1011,
+  "customers": 2689,
+  "date": "2016-07-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 27.80058,
+    "lon": -97.39638,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1011",
+  "origin": "cs1",
+  "place": {
+    "city": "Corpus Christie",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kiiitv.com",
+      "url": "http://www.kiiitv.com/home/aep-cat-caused-temporary-power-outage-for-customers_20160726020558962/281017871"
+    }
+  ],
+  "status": "published",
+  "title": "AEP: Cat caused temporary power outage for customers"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2325,
+  "customers": null,
+  "date": "2012-04-12",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "lat": 48.09427,
+    "lon": 7.74244,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2325",
+  "origin": "cs1",
+  "place": {
+    "city": "Eichstetten am Kaiserstuhl",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "badische-zeitung.de",
+      "url": "http://www.badische-zeitung.de/emmendingen/das-nest-ist-weg-der-strom-war-weg--58077552.html"
+    }
+  ],
+  "species": "Stork nest",
+  "status": "published",
+  "title": "Power failure in Emmendingen after deployment at Storchennest"
+}

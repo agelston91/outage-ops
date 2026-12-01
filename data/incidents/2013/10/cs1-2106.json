@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2106,
+  "customers": 5000,
+  "date": "2013-10-11",
+  "date_precision": "day",
+  "duration_min": 30,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5957776,
+    "lat": 45.94541,
+    "lon": -66.66558,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2106",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Fredericton",
+    "country": "CA",
+    "region": "NB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "o.canada.com",
+      "url": "http://o.canada.com/news/national/adventurous-squirrel-triggers-power-outage-for-fredericton-downtown/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Adventurous squirrel triggers power outage for Fredericton downtown"
+}

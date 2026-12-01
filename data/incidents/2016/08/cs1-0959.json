@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 959,
+  "customers": null,
+  "date": "2016-08-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4955376,
+    "lat": 42.43981,
+    "lon": -72.63481,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0959",
+  "notes": "police station",
+  "origin": "cs1",
+  "place": {
+    "city": "Whately",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "masslive.com",
+      "url": "http://www.masslive.com/news/index.ssf/2016/08/errant_bird_likely_cause_of_tr.html"
+    }
+  ],
+  "status": "published",
+  "title": "Errant bird likely cause of transformer explosion and power outage in Whately, officials say"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1036,
+  "customers": null,
+  "date": "2016-07-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4839822,
+    "lat": 41.1176,
+    "lon": -73.4079,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1036",
+  "origin": "cs1",
+  "place": {
+    "city": "Norwalk",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thehour.com",
+      "url": "http://www.thehour.com/news/article/Norwalk-woman-is-mother-of-the-osprey-9001182.php"
+    }
+  ],
+  "species": "Osprey Nest",
+  "status": "published",
+  "title": "‘Mother of the osprey’helps find birds a new home"
+}

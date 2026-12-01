@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2531,
+  "customers": null,
+  "date": "2004-06-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 33.44838,
+    "lon": -112.07404,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2531",
+  "origin": "cs1",
+  "place": {
+    "city": "Pheonix",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "azdailysun.com",
+      "url": "http://azdailysun.com/equipment-failure-miscommunication-led-to-station-fire-report-concludes/article_c20212bd-147c-5979-9926-24b6199b24dd.html"
+    }
+  ],
+  "species": "Bird Droppings",
+  "status": "published",
+  "title": "Equipment failure, miscommunication led to station fire, report concludes"
+}

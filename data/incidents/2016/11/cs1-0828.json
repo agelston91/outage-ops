@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 828,
+  "customers": null,
+  "date": "2016-11-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 6173600,
+    "lat": 50.06678,
+    "lon": -112.11853,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0828",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Vauxhall",
+    "country": "CA",
+    "region": "AB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "emergencyalert.alberta.ca",
+      "url": "http://emergencyalert.alberta.ca/alerts/2016/11/4125.html"
+    }
+  ],
+  "status": "published",
+  "title": "A bird has hit a power line on 1st avenue south causing a small fire."
+}

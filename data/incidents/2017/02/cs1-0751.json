@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 751,
+  "customers": null,
+  "date": "2017-02-15",
+  "date_precision": "day",
+  "duration_min": 67,
+  "geo": {
+    "geonames_id": 5197398,
+    "lat": 40.38815,
+    "lon": -75.91798,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0751",
+  "origin": "cs1",
+  "place": {
+    "city": "Laureldale",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wfmz.com",
+      "url": "http://www.wfmz.com/news/berks/hundreds-lose-electricity-in-laureldale-muhlenberg/334734252"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Squirrel knocks out power to hundreds in Laureldale, Muhlenberg"
+}

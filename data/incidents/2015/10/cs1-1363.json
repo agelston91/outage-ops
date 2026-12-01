@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1363,
+  "customers": null,
+  "date": "2015-10-06",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "lat": 45.37334,
+    "lon": -84.95533,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1363",
+  "origin": "cs1",
+  "place": {
+    "city": "Petosky",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "petoskeynews.com",
+      "url": "http://www.petoskeynews.com/featured-pnr/city-power-back-on-in-petoskey-following-outage/article_d3cc1f10-6c2d-11e5-b92a-e3307ad5bd05.html"
+    }
+  ],
+  "status": "published",
+  "title": "City: Power back on in Petoskey following outage"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2189,
+  "customers": 4323,
+  "date": "2013-07-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4974313,
+    "lat": 44.88312,
+    "lon": -68.67198,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2189",
+  "origin": "cs1",
+  "place": {
+    "city": "Orono",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "bangordailynews.com",
+      "url": "http://bangordailynews.com/2013/07/13/news/bangor/power-outage-in-orono-old-town-blamed-on-squirrel/"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage in Orono, Old Town blamed on squirrel"
+}

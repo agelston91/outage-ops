@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 765,
+  "customers": null,
+  "date": "2017-01-27",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 2929631,
+    "lat": 48.29921,
+    "lon": 13.15029,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0765",
+  "origin": "cs1",
+  "place": {
+    "city": "Ering",
+    "country": "DE",
+    "region": "Bavaria"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pnp.de",
+      "url": "http://www.pnp.de/region_und_lokal/landkreis_rottal_inn/simbach/2380810_15-Wildgaense-fliegen-in-Hochspannungsleitung-Stromausfall.html"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "15 Wild geese fly in high voltage line: power failure"
+}

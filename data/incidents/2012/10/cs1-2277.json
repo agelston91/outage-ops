@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2277,
+  "customers": 1,
+  "date": "2012-10-30",
+  "date_precision": "day",
+  "duration_min": 249,
+  "geo": {
+    "lat": 44.98199,
+    "lon": -72.91624,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2277",
+  "origin": "cs1",
+  "place": {
+    "city": "Franklin",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket 16255"
+}

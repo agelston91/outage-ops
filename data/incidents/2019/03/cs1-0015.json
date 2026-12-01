@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 15,
+  "customers": 3400,
+  "date": "2019-03-08",
+  "date_precision": "day",
+  "duration_min": 43,
+  "geo": {
+    "geonames_id": 4955336,
+    "lat": 42.22093,
+    "lon": -70.93977,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0015",
+  "origin": "cs1",
+  "place": {
+    "city": "Weymouth",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "https://patch.com/massachusetts/weymouth/weymouth-power-outage-over-3-000-homes-dark"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Cuts Power To 3,000 Weymouth Homes"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1537,
+  "customers": 896,
+  "date": "2015-06-08",
+  "date_precision": "day",
+  "duration_min": 116,
+  "geo": {
+    "geonames_id": 5287565,
+    "lat": 35.14778,
+    "lon": -114.5683,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1537",
+  "origin": "cs1",
+  "place": {
+    "city": "Bullhead City",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.mohavedailynews.com",
+      "url": "http://m.mohavedailynews.com/news/pigeon-to-blame-for-power-outage/article_4162de82-0f3c-11e5-a98a-e3831f3234a6.html?mode=jqm"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Pigeon to blame for power outage"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 541,
+  "customers": null,
+  "date": "2017-06-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5268955,
+    "lat": 43.8422,
+    "lon": -88.83594,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0541",
+  "origin": "cs1",
+  "place": {
+    "city": "Ripon",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "riponpress.com",
+      "url": "http://www.riponpress.com/Content/News/News/Article/Sizzled-squirrel-saps-Ripon-s-power/2/20/11385"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Sizzled squirrel saps Ripon’s power"
+}

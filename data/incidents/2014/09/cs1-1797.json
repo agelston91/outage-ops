@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1797,
+  "customers": null,
+  "date": "2014-09-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2347283,
+    "lat": 6.33815,
+    "lon": 5.62575,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1797",
+  "origin": "cs1",
+  "place": {
+    "city": "Benin City",
+    "country": "NG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailypost.ng",
+      "url": "http://dailypost.ng/2014/09/14/tcn-says-snake-caused-power-outage-benin-city-environs/"
+    }
+  ],
+  "status": "published",
+  "title": "TCN says snake caused power outage in Benin city, environs"
+}

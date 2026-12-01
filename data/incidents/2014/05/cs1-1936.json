@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1936,
+  "customers": null,
+  "date": "2014-05-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5212582,
+    "lat": 41.81117,
+    "lon": -78.44474,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1936",
+  "notes": "A small fire resulted",
+  "origin": "cs1",
+  "place": {
+    "city": "Smethport",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "bradfordera.com",
+      "url": "http://www.bradfordera.com/news/article_0c9821c0-dfcd-11e3-8074-0019bb2963f4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for Smethport power outage"
+}

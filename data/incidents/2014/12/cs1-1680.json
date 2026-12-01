@@ -1,0 +1,37 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1680,
+  "customers": null,
+  "date": "2014-12-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4677008,
+    "lat": 30.67436,
+    "lon": -96.36996,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1680",
+  "origin": "cs1",
+  "place": {
+    "city": "Bryan",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtaw.com",
+      "url": "http://wtaw.com/2014/12/29/raccoon-causes-courthouse-power-outage/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "courthouse"
+  ],
+  "title": "Raccoon Causes Courthouse Power Outage"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 513,
+  "customers": 700,
+  "date": "2017-07-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 46.87386,
+    "lon": -96.76951,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0513",
+  "origin": "cs1",
+  "place": {
+    "city": "Moorehead",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/mpsutility/status/884418647502053376"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage at 7:15 AM affected ~700 customers west of Concordia. Power restored at 7:41 AM. Caused by interference of a squirrel."
+}

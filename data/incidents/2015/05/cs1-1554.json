@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1554,
+  "customers": 1000,
+  "date": "2015-05-27",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4855967,
+    "lat": 41.00863,
+    "lon": -91.96267,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1554",
+  "origin": "cs1",
+  "place": {
+    "city": "Fairfield",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fairfield-ia.villagesoup.com",
+      "url": "http://fairfield-ia.villagesoup.com/p/parts-of-fairfield-experience-power-outage-today/1352445"
+    }
+  ],
+  "status": "published",
+  "title": "Parts of Fairfield experience power outage today"
+}

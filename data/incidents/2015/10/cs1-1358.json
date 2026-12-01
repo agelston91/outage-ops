@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1358,
+  "customers": 2500,
+  "date": "2015-10-10",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4255466,
+    "lat": 39.97837,
+    "lon": -86.11804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1358",
+  "origin": "cs1",
+  "place": {
+    "city": "Carmel",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theindychannel.com",
+      "url": "http://www.theindychannel.com/news/local-news/squirrel-causes-power-outage-at-clay-terrace-mall"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Carmel"
+}

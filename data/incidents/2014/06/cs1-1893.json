@@ -1,0 +1,35 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1893,
+  "customers": null,
+  "date": "2014-06-19",
+  "date_precision": "day",
+  "duration_min": 60,
+  "fire": true,
+  "geo": {
+    "lat": 32.52515,
+    "lon": -93.75018,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1893",
+  "notes": "pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Shrevesport",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksla.com",
+      "url": "http://www.ksla.com/story/25827006/swepco-transformer-blows-out-causes-blue-glow-in-sky-and-massive-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "SWEPCO transformer blows out, causes blue glow in sky and massive power outage"
+}

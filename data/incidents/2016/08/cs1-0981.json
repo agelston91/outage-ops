@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 981,
+  "customers": null,
+  "date": "2016-08-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4160983,
+    "lat": 28.30468,
+    "lon": -81.41667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0981",
+  "origin": "cs1",
+  "place": {
+    "city": "Kissimmee",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/KUAdirect/status/763718571348418560"
+    }
+  ],
+  "status": "published",
+  "title": "All power in #Kissimmee was restored at 8:36 a.m. Outage cause: squirrel."
+}

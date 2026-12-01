@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1071,
+  "date": "2016-06-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6119109,
+    "lat": 50.45008,
+    "lon": -104.6178,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1071",
+  "origin": "cs1",
+  "place": {
+    "city": "Regina",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/SaskPower/status/744275905833426945"
+    }
+  ],
+  "status": "published",
+  "title": "Cause: Squirrel. Status: All power restored."
+}

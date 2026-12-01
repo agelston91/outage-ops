@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1695,
+  "customers": 6000,
+  "date": "2014-12-08",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4553433,
+    "lat": 36.15398,
+    "lon": -95.99277,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1695",
+  "origin": "cs1",
+  "place": {
+    "city": "Tulsa",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox23.com",
+      "url": "http://www.fox23.com/news/news/local/pso-reports-more-6000-without-power-tulsa-county/njNKP/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Officials said squirrel caused Tulsa power outage for thousands"
+}

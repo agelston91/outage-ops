@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2126,
+  "date": "2013-09-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4131116,
+    "lat": 36.18814,
+    "lon": -94.5405,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2126",
+  "origin": "cs1",
+  "place": {
+    "city": "Siloam Springs",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hl.nwaonline.com",
+      "url": "http://hl.nwaonline.com/news/2013/sep/17/squirrel-causes-power-outage-20130917/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

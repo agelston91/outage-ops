@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 1455,
+  "customers": 10000,
+  "date": "2015-07-29",
+  "date_precision": "day",
+  "duration_min": 65,
+  "geo": {
+    "geonames_id": 2208032,
+    "lat": -37.68611,
+    "lon": 176.16667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1455",
+  "origin": "cs1",
+  "place": {
+    "city": "Tauranga",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/waikato-times/70684413/moggys-highrisk-walk-cuts-power-to-thousands"
+    }
+  ],
+  "status": "published",
+  "title": "Moggy's high-risk walk cuts power to thousands"
+}

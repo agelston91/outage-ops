@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1886,
+  "customers": 141,
+  "date": "2014-06-24",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 42.21032,
+    "lon": -83.72411,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1886",
+  "origin": "cs1",
+  "place": {
+    "city": "Pittsfield",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thesalinepost.com",
+      "url": "http://www.thesalinepost.com/article/squirrel-knocks-out-power-pittsfield-township"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Knocks Out Power in Pittsfield Township"
+}

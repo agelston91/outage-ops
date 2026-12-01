@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2502,
+  "customers": 23000,
+  "date": "2007-02-07",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5820705,
+    "lat": 42.86663,
+    "lon": -106.31308,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2502",
+  "origin": "cs1",
+  "place": {
+    "city": "Casper",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "foxnews.com",
+      "url": "http://www.foxnews.com/printer_friendly_wires/2007Feb06/0,4675,OwlOutage,00.html"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Electrocuted Owl Cuts Power to 23,000"
+}

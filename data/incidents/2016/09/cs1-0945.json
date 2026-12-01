@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 945,
+  "customers": 10,
+  "date": "2016-09-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6101141,
+    "lat": 49.48062,
+    "lon": -119.58584,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-0945",
+  "merged_into": "cs1-0944",
+  "origin": "cs1",
+  "place": {
+    "city": "Penticton",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "http://www.castanet.net/news/Penticton/175115/Birds-knock-power-out"
+    }
+  ],
+  "species": "Starling",
+  "status": "merged",
+  "title": "Birds knock power out"
+}

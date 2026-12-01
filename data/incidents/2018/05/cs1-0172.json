@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 172,
+  "customers": 3000,
+  "date": "2018-05-23",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4297983,
+    "lat": 37.98869,
+    "lon": -84.47772,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0172",
+  "origin": "cs1",
+  "place": {
+    "city": "Lexington",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wkyt.com",
+      "url": "http://www.wkyt.com/content/news/Large-power-outage--483435591.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power during Lexington rush hour"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2003,
+  "customers": 270,
+  "date": "2014-03-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5814419,
+    "lat": 46.55735,
+    "lon": -120.47506,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2003",
+  "origin": "cs1",
+  "place": {
+    "city": "Union Gap",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "yakimaherald.com",
+      "url": "http://www.yakimaherald.com/news/latestlocalnews/2011481-8/goose-causes-power-failure-in-union-gap-yakima"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "A goose was the culprit behind an outage"
+}

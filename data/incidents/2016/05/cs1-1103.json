@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1103,
+  "customers": 1500,
+  "date": "2016-05-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5577147,
+    "lat": 40.58526,
+    "lon": -105.08442,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1103",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Collins",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "coloradoan.com",
+      "url": "http://www.coloradoan.com/story/news/local/fort-collins/2016/05/25/power-outage-southwest-fort-collins/84893838/"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Hourslong power outage affects 1,500 in southwest Fort Collins"
+}

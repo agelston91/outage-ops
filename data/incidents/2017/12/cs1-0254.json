@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 254,
+  "customers": 95,
+  "date": "2017-12-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 44.2683,
+    "lon": -94.34025,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0254",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/944195943834050560"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel contact at a pole was the cause of the outage."
+}

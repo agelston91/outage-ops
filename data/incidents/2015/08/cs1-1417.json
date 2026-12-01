@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1417,
+  "customers": 158,
+  "date": "2015-08-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6182962,
+    "lat": 42.30008,
+    "lon": -83.01654,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1417",
+  "origin": "cs1",
+  "place": {
+    "city": "Windsor",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/windsor/power-restored-after-squirrel-caused-outage-on-east-side-1.3207234"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after squirrel caused outage on east side"
+}

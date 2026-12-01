@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1704,
+  "customers": 241,
+  "date": "2014-11-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4738214,
+    "lat": 32.35126,
+    "lon": -95.30106,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1704",
+  "origin": "cs1",
+  "place": {
+    "city": "Tyler",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbs19.tv",
+      "url": "http://www.cbs19.tv/story/27500491/power-outages-reported-in-tyler-some-hospitals-on-backup-power"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Update: Power back on following outage in Tyler hospital district"
+}

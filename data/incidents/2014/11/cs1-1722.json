@@ -1,0 +1,36 @@
+{
+  "agent": "deer",
+  "cause": "animal",
+  "cs1_row": 1722,
+  "customers": 400,
+  "date": "2014-11-11",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4939085,
+    "lat": 42.7762,
+    "lon": -71.07728,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1722",
+  "notes": "teen hit pole to avoid deer",
+  "origin": "cs1",
+  "place": {
+    "city": "Haverhill",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "eagletribune.com",
+      "url": "http://www.eagletribune.com/news/haverhill/trying-to-avoid-deer-man-hits-utility-pole-causing-power/article_6cee67d6-8a8d-5de7-8b51-7c37d932054d.html"
+    }
+  ],
+  "status": "published",
+  "title": "Trying to avoid deer, man hits utility pole, causing power outage"
+}

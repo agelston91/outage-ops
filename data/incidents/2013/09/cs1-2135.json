@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2135,
+  "date": "2013-09-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5215215,
+    "lat": 40.60146,
+    "lon": -79.75977,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2135",
+  "origin": "cs1",
+  "place": {
+    "city": "Tarentum",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "triblive.com",
+      "url": "http://triblive.com/neighborhoods/yourallekiskivalley/yourallekiskivalleymore/4520292-74/fire-board-district#axzz2enazIu8Z"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for outage near Mills mall"
+}

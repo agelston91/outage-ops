@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 916,
+  "customers": null,
+  "date": "2016-09-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 49.88307,
+    "lon": -119.48568,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0916",
+  "origin": "cs1",
+  "place": {
+    "city": "Kelwona",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "http://www.castanet.net/news/Kelowna/176719/Bird-blows-a-fuse"
+    }
+  ],
+  "status": "published",
+  "title": "Bird blows a fuse"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 420,
+  "customers": 800,
+  "date": "2017-08-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2063056,
+    "lat": -32.49597,
+    "lon": 137.77281,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0420",
+  "origin": "cs1",
+  "place": {
+    "city": "Port Augusta",
+    "country": "AU",
+    "region": "SA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "transcontinental.com.au",
+      "url": "http://www.transcontinental.com.au/story/4875687/port-loses-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Intermittent power outages puzzle locals"
+}

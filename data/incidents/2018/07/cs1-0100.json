@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 100,
+  "customers": 10000,
+  "date": "2018-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5713587,
+    "lat": 44.05817,
+    "lon": -121.31531,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0100",
+  "origin": "cs1",
+  "place": {
+    "city": "Bend",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktvz.com",
+      "url": "https://www.ktvz.com/news/bird-knocks-out-power-to-10-000-cec-members/768103908"
+    }
+  ],
+  "status": "published",
+  "title": "Power has been restored to over 5,000 accounts in the Bend-Alfalfa area. @CentralElectric and Pacific Power crews report a bird flew between two phases of power lines which caused a breaker to flip along main transmission lines feeding the area. #cecserviceinfro #cecoutage"
+}

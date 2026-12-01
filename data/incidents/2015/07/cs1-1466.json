@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1466,
+  "customers": 14000,
+  "date": "2015-07-21",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 6167865,
+    "lat": 43.65333,
+    "lon": -79.38389,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1466",
+  "origin": "cs1",
+  "place": {
+    "city": "Toronto",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "toronto.ctvnews.ca",
+      "url": "http://toronto.ctvnews.ca/as-many-as-14-000-affected-by-brief-power-outage-in-scarborough-1.2480006"
+    }
+  ],
+  "status": "published",
+  "title": "As many as 14,000 affected by brief power outage in Scarborough"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1298,
+  "customers": null,
+  "date": "2015-11-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4920423,
+    "lat": 41.1306,
+    "lon": -85.12886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1298",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Wayne",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wane.com",
+      "url": "http://wane.com/2015/11/14/im-power-out-at-glenbrook-square/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored at Glenbrook Square Mall"
+}

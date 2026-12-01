@@ -1,0 +1,32 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2177,
+  "date": "2013-07-26",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 3118228,
+    "lat": 43.14322,
+    "lon": -2.96204,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2177",
+  "origin": "cs1",
+  "place": {
+    "city": "Llodio",
+    "country": "ES",
+    "region": "Alava"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bankrate.com",
+      "url": "http://www.bankrate.com/financing/banking/snake-slithers-out-of-atm/?ec_id=m1078093"
+    }
+  ],
+  "status": "published",
+  "title": "Snake slithers out of ATM"
+}

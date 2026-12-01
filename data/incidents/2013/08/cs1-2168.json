@@ -1,0 +1,32 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2168,
+  "date": "2013-08-06",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4641239,
+    "lat": 35.14953,
+    "lon": -90.04898,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2168",
+  "origin": "cs1",
+  "place": {
+    "city": "Memphis",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "commercialappeal.com",
+      "url": "http://www.commercialappeal.com/news/2013/aug/06/more-13000-mlgw-customers-without-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Sometimes we outsource Raccoon causes power outage for 13,000 MLGW customers"
+}

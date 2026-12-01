@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2487,
+  "customers": 10000,
+  "date": "2008-02-29",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 4691930,
+    "lat": 32.72541,
+    "lon": -97.32085,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2487",
+  "notes": "boil water advisory",
+  "origin": "cs1",
+  "place": {
+    "city": "Ft Worth",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "democraticunderground.com",
+      "url": "http://www.democraticunderground.com/discuss/duboard.php?az=view_all&address=389x2943906"
+    }
+  ],
+  "status": "published",
+  "title": "300 restaurants in Ft Worth closed...due to a squirrel"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 197,
+  "customers": 110,
+  "date": "2018-04-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 28.78137,
+    "lon": -82.6151,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0197",
+  "origin": "cs1",
+  "place": {
+    "city": "Homossa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "chronicleonline.com",
+      "url": "http://www.chronicleonline.com/news/local/snake-gets-into-transformer-knocks-out-power-to-about/article_8442187c-44b7-11e8-8102-336e4506e01c.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake gets into transformer"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1731,
+  "customers": null,
+  "date": "2014-11-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 29.98307,
+    "lon": -81.85789,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1731",
+  "origin": "cs1",
+  "place": {
+    "city": "Clay County",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/ClayElectric/photos/a.166788083361763.32128.162291443811427/878168405557057/?type=3"
+    }
+  ],
+  "species": "Hawk and/or Squirrel",
+  "status": "published",
+  "title": "Here’s another example of an outage that was not caused by weather conditions."
+}

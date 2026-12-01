@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 195,
+  "customers": 4000,
+  "date": "2018-04-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5666639,
+    "lat": 46.87215,
+    "lon": -113.994,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0195",
+  "origin": "cs1",
+  "place": {
+    "city": "Missoula",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kpax.com",
+      "url": "http://www.kpax.com/story/38079326/north-reserve-power-outage-blamed-on-animal-interference"
+    }
+  ],
+  "status": "published",
+  "title": "North Reserve power outage blamed on animal interference"
+}

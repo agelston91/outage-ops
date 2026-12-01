@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 912,
+  "customers": 3000,
+  "date": "2016-09-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4297983,
+    "lat": 37.98869,
+    "lon": -84.47772,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0912",
+  "origin": "cs1",
+  "place": {
+    "city": "Lexington",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lex18.com",
+      "url": "http://www.lex18.com/story/33256312/overnight-outage-affects-thousands"
+    }
+  ],
+  "status": "published",
+  "title": "Overnight Outage Affects Thousands"
+}

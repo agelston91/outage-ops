@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1994,
+  "customers": 1180,
+  "date": "2014-03-19",
+  "date_precision": "day",
+  "duration_min": 160,
+  "geo": {
+    "geonames_id": 5392171,
+    "lat": 37.33939,
+    "lon": -121.89496,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1994",
+  "notes": "trains delayed; train dispatch",
+  "origin": "cs1",
+  "place": {
+    "city": "San Jose",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcbayarea.com",
+      "url": "http://www.nbcbayarea.com/news/local/Squirrel-Blamed-for-San-Jose-Power-Outage-250996581.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel Blamed for San Jose Power Outage"
+}

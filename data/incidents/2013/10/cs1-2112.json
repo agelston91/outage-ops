@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2112,
+  "customers": 1954,
+  "date": "2013-10-02",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4963692,
+    "lat": 44.54341,
+    "lon": -68.41946,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2112",
+  "origin": "cs1",
+  "place": {
+    "city": "Ellsworth",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "bangordailynews.com",
+      "url": "http://bangordailynews.com/2013/10/01/news/hancock/1954-temporarily-without-power-in-bucksport-area-squirrel-blamed/"
+    }
+  ],
+  "status": "published",
+  "title": "1,954 temporarily without power in Bucksport area - squirrel blamed"
+}

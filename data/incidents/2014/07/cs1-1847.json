@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1847,
+  "customers": 80,
+  "date": "2014-07-18",
+  "date_precision": "day",
+  "duration_min": 270,
+  "geo": {
+    "geonames_id": 6220356,
+    "lat": -43.50833,
+    "lon": 172.61013,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1847",
+  "origin": "cs1",
+  "place": {
+    "city": "Merivale",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sunlive.co.nz",
+      "url": "http://www.sunlive.co.nz/news/77342-swan-causes-power-outage.html"
+    }
+  ],
+  "species": "Swan (Black)",
+  "status": "published",
+  "title": "Swan causes power outage"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "marmot",
+  "cause": "animal",
+  "cs1_row": 2386,
+  "customers": null,
+  "date": "2011-06-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5582371,
+    "lat": 40.48498,
+    "lon": -106.83172,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2386",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Steamboat Springs",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "steamboattoday.com",
+      "url": "http://www.steamboattoday.com/news/2011/jun/15/power-outage-shuts-down-mining-operations-twentymi/"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage shuts down mining operations at Twentymile Coal Co."
+}

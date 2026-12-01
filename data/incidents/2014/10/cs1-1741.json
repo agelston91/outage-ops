@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1741,
+  "customers": 1600,
+  "date": "2014-10-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2156404,
+    "lat": -32.59426,
+    "lon": 149.5871,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1741",
+  "origin": "cs1",
+  "place": {
+    "city": "Mudgee",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mudgeeguardian.com.au",
+      "url": "http://www.mudgeeguardian.com.au/story/2661878/magpie-blamed-for-widespread-blackout-in-mudgee/?cs=1485"
+    }
+  ],
+  "species": "Magpie",
+  "status": "published",
+  "title": "A meandering magpie took the blame for an outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 214,
+  "customers": 3500,
+  "date": "2018-03-12",
+  "date_precision": "day",
+  "duration_min": 18,
+  "geo": {
+    "geonames_id": 4994325,
+    "lat": 43.06307,
+    "lon": -86.22839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0214",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Haven",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/WGHNFM/status/974377368197398529"
+    }
+  ],
+  "status": "published",
+  "title": "It was a wayward squirrel that wandered into a sub-station South of the city that knocked out power"
+}

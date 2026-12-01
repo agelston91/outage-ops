@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 552,
+  "customers": null,
+  "date": "2017-06-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 40.58654,
+    "lon": -122.39168,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0552",
+  "origin": "cs1",
+  "place": {
+    "city": "North Redding",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "redding.com",
+      "url": "http://www.redding.com/story/news/2017/06/21/rat-sparks-power-outage-north-redding-overnight/416803001/"
+    }
+  ],
+  "status": "published",
+  "title": "Rat sparks power outage in North Redding overnight"
+}

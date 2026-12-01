@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2334,
+  "date": "2012-02-20",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5801617,
+    "lat": 46.13817,
+    "lon": -122.93817,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2334",
+  "origin": "cs1",
+  "place": {
+    "city": "Longview",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "katu.com",
+      "url": "http://www.katu.com/living/outdoors/Squirrels-gone-wild-139772193.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels gone wild"
+}

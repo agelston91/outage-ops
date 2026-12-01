@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1186,
+  "customers": 3100,
+  "date": "2016-03-17",
+  "date_precision": "day",
+  "duration_min": 315,
+  "geo": {
+    "geonames_id": 4992982,
+    "lat": 43.01253,
+    "lon": -83.68746,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1186",
+  "origin": "cs1",
+  "place": {
+    "city": "Flint",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/flint/index.ssf/2016/03/schools_closed_after_animal_ca.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Schools closed after animal causes large power outage in Flint"
+}

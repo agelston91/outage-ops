@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2505,
+  "customers": null,
+  "date": "2006-11-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4349159,
+    "lat": 38.94278,
+    "lon": -76.73028,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2505",
+  "origin": "cs1",
+  "place": {
+    "city": "Bowie",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articlesbase.com",
+      "url": "http://www.articlesbase.com/environment-articles/protecting-wires-cables-and-pipes-from-animals-without-harming-them-639651.html"
+    }
+  ],
+  "status": "published",
+  "title": "Protecting Wires, Cables and Pipes From Animals Without Harming Them"
+}

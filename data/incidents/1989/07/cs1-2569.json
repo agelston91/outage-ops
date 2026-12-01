@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2569,
+  "customers": 730,
+  "date": "1989-07-14",
+  "date_precision": "day",
+  "duration_min": 220,
+  "geo": {
+    "geonames_id": 5352423,
+    "lat": 34.14251,
+    "lon": -118.25508,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2569",
+  "origin": "cs1",
+  "place": {
+    "city": "Glendale",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.latimes.com",
+      "url": "http://articles.latimes.com/1989-07-14/local/me-3758_1_power-outage"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Owl Causes Power Outages for 730"
+}

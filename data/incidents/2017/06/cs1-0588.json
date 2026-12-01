@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 588,
+  "customers": 3000,
+  "date": "2017-06-08",
+  "date_precision": "day",
+  "duration_min": 35,
+  "geo": {
+    "geonames_id": 4472370,
+    "lat": 35.41069,
+    "lon": -80.84285,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0588",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntersville",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wsoctv.com",
+      "url": "http://www.wsoctv.com/news/local/widespread-power-loss-after-huntersville-neighbors-report-hearing-explosion/531156351"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Bird on a wire blamed for widespread power loss in Huntersville"
+}

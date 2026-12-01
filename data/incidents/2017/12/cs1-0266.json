@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 266,
+  "customers": 2000,
+  "date": "2017-12-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4956184,
+    "lat": 42.26259,
+    "lon": -71.80229,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0266",
+  "origin": "cs1",
+  "place": {
+    "city": "Worcester",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "telegram.com",
+      "url": "http://www.telegram.com/news/20171206/power-restored-for-2000-in-worcester"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored for 2,000 in Worcester"
+}

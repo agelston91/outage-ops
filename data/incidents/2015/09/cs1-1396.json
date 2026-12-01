@@ -1,0 +1,34 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 1396,
+  "customers": null,
+  "date": "2015-09-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5666639,
+    "lat": 46.87215,
+    "lon": -113.994,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1396",
+  "origin": "cs1",
+  "place": {
+    "city": "Missoula",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krtv.com",
+      "url": "http://www.krtv.com/story/30054150/beaver-causes-power-outage-in-western-montana"
+    }
+  ],
+  "status": "published",
+  "title": "A beaver was blamed for a power cut"
+}

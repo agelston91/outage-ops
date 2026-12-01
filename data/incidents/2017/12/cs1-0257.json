@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 257,
+  "customers": null,
+  "date": "2017-12-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4529292,
+    "lat": 34.63813,
+    "lon": -99.33398,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0257",
+  "origin": "cs1",
+  "place": {
+    "city": "Altus",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "altustimes.com",
+      "url": "http://www.altustimes.com/news/15059/squirrel-wreaks-havoc-on-electricity"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel wreaks havoc on electricity"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1512,
+  "customers": 50,
+  "date": "2015-06-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4644312,
+    "lat": 35.84562,
+    "lon": -86.39027,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1512",
+  "origin": "cs1",
+  "place": {
+    "city": "Murfreesboro",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wgnsradio.com",
+      "url": "http://wgnsradio.com/med-power-outage-saturday-morning-cms-27108"
+    }
+  ],
+  "status": "published",
+  "title": "another squirrel made the supreme sacrifice Friday"
+}

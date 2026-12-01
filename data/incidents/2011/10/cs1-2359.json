@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2359,
+  "customers": 9,
+  "date": "2011-10-04",
+  "date_precision": "day",
+  "duration_min": 55,
+  "geo": {
+    "lat": 44.72254,
+    "lon": -73.29235,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2359",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand isle",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket 29788"
+}

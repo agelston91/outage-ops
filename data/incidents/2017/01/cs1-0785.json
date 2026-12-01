@@ -1,0 +1,31 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 785,
+  "date": "2017-01-06",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2636071,
+    "lat": 51.99244,
+    "lon": -2.1601,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0785",
+  "origin": "cs1",
+  "place": {
+    "city": "Tewkesbury",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gloucestershirelive.co.uk",
+      "url": "http://www.gloucestershirelive.co.uk/after-leaves-on-the-line-stopping-trains-now-it-8217-s-birds-on-a-wire-causing-power-cuts/story-30034051-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "title": "After leaves on the line stopping trains, now it’s birds on a wire causing power cuts"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1187,
+  "customers": 1500,
+  "date": "2016-03-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5215664,
+    "lat": 40.44844,
+    "lon": -75.10767,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1187",
+  "notes": "causing several small fires",
+  "origin": "cs1",
+  "place": {
+    "city": "Tinicum Township",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "6abc.com",
+      "url": "http://6abc.com/news/animal-believed-to-be-cause-of-tinicum-twp-power-outage/1248563/"
+    }
+  ],
+  "status": "published",
+  "title": "ANIMAL BELIEVED TO BE CAUSE OF TINICUM TWP. POWER OUTAGE"
+}

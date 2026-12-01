@@ -1,0 +1,37 @@
+{
+  "agent": "rodent",
+  "cause": "animal",
+  "cs1_row": 1828,
+  "customers": null,
+  "date": "2014-08-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5808189,
+    "lat": 47.48288,
+    "lon": -122.21707,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1828",
+  "origin": "cs1",
+  "place": {
+    "city": "Renton",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "rentonreporter.com",
+      "url": "http://www.rentonreporter.com/news/270350221.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Rodent in transformer caused RTC outage that canceled classes"
+}

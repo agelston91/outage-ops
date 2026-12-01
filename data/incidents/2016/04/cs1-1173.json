@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1173,
+  "customers": 50,
+  "date": "2016-04-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": -37.6973,
+    "lon": 176.2846,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1173",
+  "origin": "cs1",
+  "place": {
+    "city": "Papamoa Beach",
+    "country": "NZ",
+    "region": "Bay of Plenty"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sunlive.co.nz",
+      "url": "http://www.sunlive.co.nz/news/123077-power-cuts-update.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power cuts update"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2129,
+  "date": "2013-09-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4509177,
+    "lat": 39.96118,
+    "lon": -82.99879,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2129",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbus",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "nbc4i.com",
+      "url": "http://www.nbc4i.com/story/23447526/squirrel-causes-nw-columbus-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes NW Columbus Power Outage"
+}

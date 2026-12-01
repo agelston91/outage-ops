@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2353,
+  "customers": 10000,
+  "date": "2011-11-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4994358,
+    "lat": 42.96336,
+    "lon": -85.66809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2353",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Rapids",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "michiganradio.org",
+      "url": "http://michiganradio.org/post/squirrel-blamed-grand-rapids-power-outage#stream/0"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed in Grand Rapids for power outage"
+}

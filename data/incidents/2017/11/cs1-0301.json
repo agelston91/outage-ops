@@ -1,0 +1,33 @@
+{
+  "agent": "tiger",
+  "cause": "animal",
+  "cs1_row": 301,
+  "customers": null,
+  "date": "2017-11-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 19.95076,
+    "lon": 79.29523,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0301",
+  "origin": "cs1",
+  "place": {
+    "city": "Chandrapur",
+    "country": "IN",
+    "region": "Maharashtra"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thehindu.com",
+      "url": "http://www.thehindu.com/news/national/other-states/electric-fences-killing-tigers-in-maharashtra/article20551676.ece"
+    }
+  ],
+  "status": "published",
+  "title": "Electric fences killing tigers in Maharashtra"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1590,
+  "customers": 1572,
+  "date": "2015-04-27",
+  "date_precision": "day",
+  "duration_min": 234,
+  "geo": {
+    "geonames_id": 5173171,
+    "lat": 41.1595,
+    "lon": -81.44039,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1590",
+  "origin": "cs1",
+  "place": {
+    "city": "Stow",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stowsentry.com",
+      "url": "http://www.stowsentry.com/news%20local/2015/04/27/goose-flying-into-power-line-causes-power-outage-along-route-59-in-stow-saturday-night"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Goose flying into power line causes power outage along Route 59 in Stow Saturday night"
+}

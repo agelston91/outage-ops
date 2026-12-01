@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 147,
+  "customers": 2039,
+  "date": "2018-06-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5193309,
+    "lat": 41.23339,
+    "lon": -80.44868,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0147",
+  "origin": "cs1",
+  "place": {
+    "city": "Hermitage",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sharonherald.com",
+      "url": "http://www.sharonherald.com/news/squirrel-blamed-for-power-outage-that-affected-hermitage-sharon/article_c66cbe55-33be-53cf-b2bf-bdb34b0634f8.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage that affected Hermitage, Sharon"
+}

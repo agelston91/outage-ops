@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2335,
+  "date": "2012-02-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4707814,
+    "lat": 32.5007,
+    "lon": -94.74049,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2335",
+  "origin": "cs1",
+  "place": {
+    "city": "Longview",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tdn.com",
+      "url": "http://tdn.com/news/local/old-west-side-homeowner-trying-to-put-the-brakes-on/article_7bece3a0-59b8-11e1-8ba1-001871e3ce6c.html"
+    }
+  ],
+  "status": "published",
+  "title": "Old West Side homeowner trying to put the brakes on destructive squirrels"
+}

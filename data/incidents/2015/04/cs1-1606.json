@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1606,
+  "customers": null,
+  "date": "2015-04-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 31.06378,
+    "lon": -98.1817,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1606",
+  "origin": "cs1",
+  "place": {
+    "city": "Lampass",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kdhnews.com",
+      "url": "http://kdhnews.com/news/bird-causes-power-outage-in-lampasas/article_1b3ba082-dec6-11e4-98c8-ebdfd96f7a1e.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage in Lampasas"
+}

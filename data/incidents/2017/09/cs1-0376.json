@@ -1,0 +1,32 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 376,
+  "customers": null,
+  "date": "2017-09-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 51.47581,
+    "lon": 14.37151,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0376",
+  "origin": "cs1",
+  "place": {
+    "city": "Burghammer",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lausitznews.de",
+      "url": "http://www.lausitznews.de/pressebericht_19113.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon provides power failure"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 879,
+  "customers": 840,
+  "date": "2016-10-23",
+  "date_precision": "day",
+  "duration_min": 70,
+  "geo": {
+    "geonames_id": 5816605,
+    "lat": 46.60207,
+    "lon": -120.5059,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0879",
+  "origin": "cs1",
+  "place": {
+    "city": "Yakima",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "yakimaherald.com",
+      "url": "http://www.yakimaherald.com/news/local/yakima-neighborhood-s-power-restored/article_7fc1a61e-99af-11e6-ae00-b7085f8b88d9.html"
+    }
+  ],
+  "status": "published",
+  "title": "Yakima neighborhood's power restored"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1788,
+  "customers": 626,
+  "date": "2014-09-22",
+  "date_precision": "day",
+  "duration_min": 100,
+  "geo": {
+    "lat": 37.39722,
+    "lon": -108.06313,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1788",
+  "origin": "cs1",
+  "place": {
+    "city": "La Plata",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "durangoherald.com",
+      "url": "http://www.durangoherald.com/article/20140922/NEWS01/140929858/Power-outage-hits-airport-others-"
+    }
+  ],
+  "status": "published",
+  "title": "A bird flew into a substation and cut power"
+}

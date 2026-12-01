@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2064,
+  "customers": null,
+  "date": "2013-11-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4233662,
+    "lat": 38.90921,
+    "lon": -90.04066,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2064",
+  "notes": "schools evacuated",
+  "origin": "cs1",
+  "place": {
+    "city": "Bethalto",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "ksdk.com",
+      "url": "http://www.ksdk.com/story/news/2013/11/22/bethalto-schools-evacuation-squirrel/3675285/"
+    }
+  ],
+  "status": "published",
+  "title": "Curious squirrel leads to evacuation of two schools"
+}

@@ -1,0 +1,40 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 486,
+  "customers": 6500,
+  "date": "2017-07-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5579368,
+    "lat": 40.39776,
+    "lon": -105.07498,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0486",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Loveland",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "1310kfka.com",
+      "url": "http://1310kfka.com/2017/07/area-power-outage/"
+    },
+    {
+      "publisher": "gephardtdaily.com",
+      "url": "http://gephardtdaily.com/what-the/snake-causes-power-outage-for-6500-people-in-colorado/"
+    }
+  ],
+  "status": "published",
+  "title": "Area Power Outage"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2543,
+  "customers": null,
+  "date": "2000-02-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5178127,
+    "lat": 40.60843,
+    "lon": -75.49018,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2543",
+  "notes": "a small explosion and fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Allentown",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.mcall.com",
+      "url": "http://articles.mcall.com/2000-02-14/news/3294549_1_squirrel-transformer-substation"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Sparks Transformer Fire Allentown"
+}

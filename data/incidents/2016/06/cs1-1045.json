@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1045,
+  "customers": null,
+  "date": "2016-06-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4066686,
+    "lat": 34.93231,
+    "lon": -86.57194,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1045",
+  "origin": "cs1",
+  "place": {
+    "city": "Hazel Green",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtvm.com",
+      "url": "http://www.wtvm.com/story/32334043/power-restored-for-madison-county-customers-after-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored for Madison County customers after outage"
+}

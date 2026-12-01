@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 85,
+  "customers": 1700,
+  "date": "2018-07-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4985180,
+    "lat": 43.59447,
+    "lon": -83.88886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0085",
+  "origin": "cs1",
+  "place": {
+    "city": "Bay City",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbc25news.com",
+      "url": "https://nbc25news.com/news/local/animal-causes-power-outage-in-saginaw-county"
+    }
+  ],
+  "status": "published",
+  "title": "Animal causes power outage in Bay County"
+}

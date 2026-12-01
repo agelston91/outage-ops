@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 229,
+  "customers": 1000,
+  "date": "2018-02-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 42.16702,
+    "lon": -76.82051,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0229",
+  "origin": "cs1",
+  "place": {
+    "city": "Horsehead",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mytwintiers.com",
+      "url": "http://www.mytwintiers.com/news/local-news/squirrel-causes-power-outage-in-horseheads/951839558"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Horseheads"
+}

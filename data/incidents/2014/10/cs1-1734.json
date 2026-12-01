@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1734,
+  "customers": 6200,
+  "date": "2014-10-30",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4969398,
+    "lat": 44.10035,
+    "lon": -70.21478,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1734",
+  "origin": "cs1",
+  "place": {
+    "city": "Lewiston",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "centralmaine.com",
+      "url": "http://www.centralmaine.com/2014/10/30/errant-squirrel-causes-lewiston-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Errant squirrel causes Lewiston power outage"
+}

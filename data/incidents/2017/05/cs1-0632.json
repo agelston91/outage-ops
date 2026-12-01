@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 632,
+  "customers": null,
+  "date": "2017-05-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5213447,
+    "lat": 40.5409,
+    "lon": -79.78394,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0632",
+  "origin": "cs1",
+  "place": {
+    "city": "Springdale",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "triblive.com",
+      "url": "http://triblive.com/local/valleynewsdispatch/12309295-74/west-penn-power-tracking-down-cause-of-power-faults-in-springdale-area"
+    }
+  ],
+  "status": "published",
+  "title": "Springdale-area power problems likely caused by loose wire, dead squirrel"
+}

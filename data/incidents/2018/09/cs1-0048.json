@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 48,
+  "customers": 1700,
+  "date": "2018-09-12",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5263667,
+    "lat": 43.00861,
+    "lon": -89.73846,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0048",
+  "origin": "cs1",
+  "place": {
+    "city": "Mt. Horeb",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "channel3000.com",
+      "url": "https://www.channel3000.com/news/1-700-people-lose-power-in-mt-horeb-after-squirrel-causes-transformer-failure/794222339"
+    }
+  ],
+  "status": "published",
+  "title": "1,700 people lose power in Mt. Horeb"
+}

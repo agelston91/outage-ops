@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2452,
+  "customers": 55000,
+  "date": "2009-04-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5920288,
+    "lat": 46.23459,
+    "lon": -63.1256,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2452",
+  "notes": "$200000 damages",
+  "origin": "cs1",
+  "place": {
+    "city": "Charlottetown",
+    "country": "CA",
+    "region": "PE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/prince-edward-island/squirrel-blamed-for-massive-p-e-i-blackout-1.830478"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for massive P.E.I. blackout"
+}

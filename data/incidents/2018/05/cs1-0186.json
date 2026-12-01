@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 186,
+  "customers": 3000,
+  "date": "2018-05-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 37.22957,
+    "lon": -80.41394,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0186",
+  "origin": "cs1",
+  "place": {
+    "city": "BLACKSBURG",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "goblueridge.net",
+      "url": "https://www.goblueridge.net/news/38717-power-issues-sunday-night-caused-by-squirrel"
+    }
+  ],
+  "status": "published",
+  "title": "Power outages Sunday night were caused by a squirrel."
+}

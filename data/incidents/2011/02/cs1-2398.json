@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2398,
+  "customers": 2700,
+  "date": "2011-02-17",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "geonames_id": 4791160,
+    "lat": 38.90122,
+    "lon": -77.26526,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2398",
+  "origin": "cs1",
+  "place": {
+    "city": "Vienna",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/virginia/vienna/power-outage-puts-out-most-traffic-signals"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage Puts Out Most Traffic Signals"
+}

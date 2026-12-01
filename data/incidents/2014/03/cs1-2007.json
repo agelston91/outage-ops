@@ -1,0 +1,34 @@
+{
+  "agent": "bat",
+  "cause": "animal",
+  "cs1_row": 2007,
+  "customers": 1700,
+  "date": "2014-03-03",
+  "date_precision": "day",
+  "duration_min": 33,
+  "geo": {
+    "geonames_id": 2161376,
+    "lat": -26.53994,
+    "lon": 151.8373,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2007",
+  "origin": "cs1",
+  "place": {
+    "city": "Kingaroy",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "qt.com.au",
+      "url": "http://www.qt.com.au/news/bat-causes-black-out/2188190/"
+    }
+  ],
+  "status": "published",
+  "title": "Bat causes black out in Kingaroy"
+}

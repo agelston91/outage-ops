@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 140,
+  "customers": 4800,
+  "date": "2018-06-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4589446,
+    "lat": 33.81601,
+    "lon": -78.68002,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0140",
+  "origin": "cs1",
+  "place": {
+    "city": "North Myrtle Beach",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wpde.com",
+      "url": "http://wpde.com/news/local/over-4000-without-power-in-barefoot-landing-area"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes thousands in South Carolina to lose power"
+}

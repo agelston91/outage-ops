@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 287,
+  "customers": null,
+  "date": "2017-11-16",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5008224,
+    "lat": 45.86614,
+    "lon": -84.72751,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0287",
+  "origin": "cs1",
+  "place": {
+    "city": "St. Ignace",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.stignacenews.com",
+      "url": "http://m.stignacenews.com/news/2017-11-16/News/Squirrel_Causes_Power_Outage_In_St_Ignace_Mackinac.html#.WguCUB1OmEe"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Ower Outage In St. Ignacio, Macinak Island"
+}

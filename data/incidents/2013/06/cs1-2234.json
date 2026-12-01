@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2234,
+  "date": "2013-06-03",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5655240,
+    "lat": 47.50024,
+    "lon": -111.30081,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2234",
+  "origin": "cs1",
+  "place": {
+    "city": "Great Falls",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "greatfallstribune.com",
+      "url": "http://www.greatfallstribune.com/article/20130602/NEWS01/306020021/Squirrel-takes-out-power-Sunday-night?nclick_check=1"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel takes out power on Sunday night"
+}

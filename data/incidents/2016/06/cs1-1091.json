@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1091,
+  "customers": null,
+  "date": "2016-06-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4953221,
+    "lat": 42.66676,
+    "lon": -71.70507,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1091",
+  "origin": "cs1",
+  "place": {
+    "city": "Townsend",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/739435865076813824"
+    }
+  ],
+  "status": "published",
+  "title": "the outage has been restored and the outage was caused by a squirrel on the lines."
+}

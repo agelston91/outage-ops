@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1691,
+  "customers": 6218,
+  "date": "2014-12-12",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4602181,
+    "lat": 35.78953,
+    "lon": -83.97379,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1691",
+  "origin": "cs1",
+  "place": {
+    "city": "Alcoa",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.thedailytimes.com",
+      "url": "http://m.thedailytimes.com/news/squirrel-knocks-out-power-to-from-blockhouse-substation/article_72ab656d-095a-5f3c-adce-bded8d7656a0.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 6,218 from Blockhouse Substation"
+}

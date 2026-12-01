@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 726,
+  "customers": 5000,
+  "date": "2017-03-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5321098,
+    "lat": 35.24946,
+    "lon": -112.191,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0726",
+  "origin": "cs1",
+  "place": {
+    "city": "Williams",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "williamsnews.com",
+      "url": "https://www.williamsnews.com/news/2017/mar/14/squirrel-takes-out-power-williams-grand-canyon/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel takes out power from Williams to the Grand Canyon"
+}

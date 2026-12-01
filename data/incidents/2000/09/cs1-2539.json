@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2539,
+  "customers": 7700,
+  "date": "2000-09-21",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 43.54369,
+    "lon": -96.72796,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2539",
+  "origin": "cs1",
+  "place": {
+    "city": "Sioux Falls",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whotv.com",
+      "url": "http://whotv.com/2013/11/16/lights-out-squirrel-causes-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed In Large Power Outage"
+}

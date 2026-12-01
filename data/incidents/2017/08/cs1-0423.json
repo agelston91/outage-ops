@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 423,
+  "customers": null,
+  "date": "2017-08-19",
+  "date_precision": "day",
+  "duration_min": 1,
+  "geo": {
+    "geonames_id": 2751361,
+    "lat": 52.74333,
+    "lon": 5.85278,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0423",
+  "origin": "cs1",
+  "place": {
+    "city": "Luttelgeest",
+    "country": "NL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tennet.eu",
+      "url": "https://www.tennet.eu/nl/nieuws/nieuws/uitval-station-luttelgeest-4-mw/"
+    }
+  ],
+  "species": "Stork",
+  "status": "published",
+  "title": "there was a drop of 4MW station Luttelgeest. Cause was a stork flown in the connection."
+}

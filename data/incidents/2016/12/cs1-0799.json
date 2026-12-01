@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 799,
+  "customers": 48,
+  "date": "2016-12-21",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4381982,
+    "lat": 38.95171,
+    "lon": -92.33407,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0799",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbia",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "columbiatribune.com",
+      "url": "http://www.columbiatribune.com/news/local/power-outage-tuesday-caused-by-tractor-trailer-accident/article_3bb24c16-0a0e-5f2f-8890-6909e5e528ea.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage Tuesday caused by tractor-trailer accident"
+}

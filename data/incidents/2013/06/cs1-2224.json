@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2224,
+  "date": "2013-06-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5920457,
+    "lat": 42.41224,
+    "lon": -82.18494,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2224",
+  "origin": "cs1",
+  "place": {
+    "city": "Chatham",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "chathamdailynews.ca",
+      "url": "http://www.chathamdailynews.ca/2012/10/01/squirrel-puts-bite-on-cogeco-service"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel puts bite on Cogeco service"
+}

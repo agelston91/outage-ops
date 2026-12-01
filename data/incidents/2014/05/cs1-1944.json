@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1944,
+  "customers": 225,
+  "date": "2014-05-13",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5317058,
+    "lat": 33.41477,
+    "lon": -111.90931,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1944",
+  "origin": "cs1",
+  "place": {
+    "city": "Tempe",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "azcentral.com",
+      "url": "http://www.azcentral.com/story/news/local/tempe/2014/05/13/power-outage-affecting-traffic-north-tempe/2138560/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Tempe power outage caused by squirrel"
+}

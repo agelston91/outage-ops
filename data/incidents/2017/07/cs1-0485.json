@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 485,
+  "customers": 9341,
+  "date": "2017-07-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 34.20732,
+    "lon": -84.14019,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0485",
+  "origin": "cs1",
+  "place": {
+    "city": "Ciumming",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "forsythnews.com",
+      "url": "https://www.forsythnews.com/local/snake-slithers-west-forsyth-substation-blows-electricity-thousands/"
+    }
+  ],
+  "status": "published",
+  "title": "Snake slithers into west Forsyth substation, blows electricity to thousands"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 717,
+  "customers": null,
+  "date": "2017-03-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": -25.86243,
+    "lon": 29.11875,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0717",
+  "origin": "cs1",
+  "place": {
+    "city": "KwaGuqa",
+    "country": "ZA",
+    "region": "Mpumalanga"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timeslive.co.za",
+      "url": "http://www.timeslive.co.za/local/2017/03/14/Eskom-debt%E2%80%9A-worn-out-infrastructure-and-big-rats-result-in-Witbank-blackouts"
+    }
+  ],
+  "status": "published",
+  "title": "Eskom debt‚ worn-out infrastructure and big rats result in Witbank blackouts"
+}

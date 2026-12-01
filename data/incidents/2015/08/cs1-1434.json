@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1434,
+  "customers": 1800,
+  "date": "2015-08-15",
+  "date_precision": "day",
+  "duration_min": 329,
+  "geo": {
+    "geonames_id": 5809844,
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1434",
+  "origin": "cs1",
+  "place": {
+    "city": "Seattle",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ballardnewstribune.com",
+      "url": "http://www.ballardnewstribune.com/2015/08/14/news/encampment-work-shut-down-after-accident-power-ou"
+    }
+  ],
+  "status": "published",
+  "title": "Encampment work shut down after accident power outage"
+}

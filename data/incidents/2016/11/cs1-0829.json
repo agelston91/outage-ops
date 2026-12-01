@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 829,
+  "customers": null,
+  "date": "2016-11-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4671654,
+    "lat": 30.26715,
+    "lon": -97.74306,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0829",
+  "origin": "cs1",
+  "place": {
+    "city": "Austin",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/austinenergy/status/802532891670564864"
+    }
+  ],
+  "status": "published",
+  "title": "Power has been restored to Brodie Ln/Deer Ln/MOPAC/Convict Hill area. Outage was caused by a squirrel."
+}

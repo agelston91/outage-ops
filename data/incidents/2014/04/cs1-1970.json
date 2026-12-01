@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1970,
+  "customers": null,
+  "date": "2014-04-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6167865,
+    "lat": 43.65333,
+    "lon": -79.38389,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1970",
+  "origin": "cs1",
+  "place": {
+    "city": "Toronto",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lowendtalk.com",
+      "url": "http://www.lowendtalk.com/discussion/49953/raccoon-dc"
+    }
+  ],
+  "status": "published",
+  "title": "Late report from our raccoon operatives of successful cyber op in April against Cogent."
+}

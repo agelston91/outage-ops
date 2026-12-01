@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 738,
+  "customers": 4000,
+  "date": "2017-02-23",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 5024719,
+    "lat": 46.78327,
+    "lon": -92.10658,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0738",
+  "origin": "cs1",
+  "place": {
+    "city": "Duluth",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "duluthnewstribune.com",
+      "url": "http://www.duluthnewstribune.com/news/4223403-evening-morning-power-outages-blamed-ice-equipment-and-squirrel"
+    }
+  ],
+  "status": "published",
+  "title": "Evening, morning power outages blamed on ice, equipment and squirrel"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1130,
+  "customers": 2800,
+  "date": "2016-05-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4787440,
+    "lat": 38.14991,
+    "lon": -79.0732,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1130",
+  "origin": "cs1",
+  "place": {
+    "city": "Staunton",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "newsleader.com",
+      "url": "http://www.newsleader.com/story/news/local/2016/05/09/staunton-residents-without-power/84164684/"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage in Staunton"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 615,
+  "customers": null,
+  "date": "2017-05-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5550366,
+    "lat": 36.43884,
+    "lon": -118.90454,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0615",
+  "notes": "Fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Three Rivers",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "visaliatimesdelta.com",
+      "url": "http://www.visaliatimesdelta.com/story/news/2017/05/27/bird-causes-three-rivers-wildfire/349736001/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes Three Rivers wildfire"
+}

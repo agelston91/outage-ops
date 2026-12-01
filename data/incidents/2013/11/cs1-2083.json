@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2083,
+  "customers": 4700,
+  "date": "2013-11-02",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4684888,
+    "lat": 32.78306,
+    "lon": -96.80667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2083",
+  "origin": "cs1",
+  "place": {
+    "city": "Dallas",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thescoopblog.dallasnews.com",
+      "url": "http://thescoopblog.dallasnews.com/2013/11/squirrel-causes-4700-to-lose-power-in-dallas.html/?nclick_check=1"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes 4,700 to lose power in Dallas"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1702,
+  "customers": null,
+  "date": "2014-11-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6121621,
+    "lat": 50.99712,
+    "lon": -118.1953,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1702",
+  "origin": "cs1",
+  "place": {
+    "city": "Revelstoke",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/m/news/canada/british-columbia/osprey-nest-moved-by-bc-hydro-crews-weighs-300-pounds-1.2853873"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Osprey nest moved by BC Hydro crews weighs 300 pounds"
+}

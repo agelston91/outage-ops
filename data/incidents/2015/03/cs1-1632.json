@@ -1,0 +1,35 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1632,
+  "customers": null,
+  "date": "2015-03-15",
+  "date_precision": "day",
+  "duration_min": 8,
+  "geo": {
+    "geonames_id": 2661879,
+    "lat": 47.32067,
+    "lon": 7.89986,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1632",
+  "notes": "the quarter-final match at the Aargauer Cup",
+  "origin": "cs1",
+  "place": {
+    "city": "Aarburg",
+    "country": "CH",
+    "region": "Aargau"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "aargauerzeitung.ch",
+      "url": "http://www.aargauerzeitung.ch/aargau/kanton-aargau/kurzschluss-in-der-region-marder-sorgte-fuer-stromausfall-128972715"
+    }
+  ],
+  "status": "published",
+  "title": "Short circuit in the region: Marder caused power outage"
+}

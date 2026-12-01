@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2336,
+  "date": "2012-02-07",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4205392,
+    "lat": 31.73212,
+    "lon": -84.17074,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2336",
+  "origin": "cs1",
+  "place": {
+    "city": "Leesburg",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "walb.com",
+      "url": "http://www.walb.com/story/16700884/squirrel"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel behind Lee County power failure"
+}

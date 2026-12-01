@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 924,
+  "customers": null,
+  "date": "2016-09-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4933002,
+    "lat": 42.1487,
+    "lon": -72.60787,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0924",
+  "origin": "cs1",
+  "place": {
+    "city": "Chicopee",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://wwlp.com/2016/09/19/squirrel-caused-power-outage-in-chicopee/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel caused power outage in Chicopee"
+}

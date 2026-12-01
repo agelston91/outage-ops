@@ -1,0 +1,35 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1303,
+  "customers": 5000,
+  "date": "2015-11-11",
+  "date_precision": "day",
+  "duration_min": 39,
+  "geo": {
+    "geonames_id": 4853828,
+    "lat": 41.60054,
+    "lon": -93.60911,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1303",
+  "origin": "cs1",
+  "place": {
+    "city": "Des Moines",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kcci.com",
+      "url": "http://www.kcci.com/news/raccoon-blamed-on-metro-power-outage-right-now/36384176"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon blamed for metro power outage"
+}

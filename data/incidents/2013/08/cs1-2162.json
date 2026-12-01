@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2162,
+  "date": "2013-08-12",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4389418,
+    "lat": 39.70838,
+    "lon": -91.35848,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2162",
+  "origin": "cs1",
+  "place": {
+    "city": "Hannibal",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hannibal.net",
+      "url": "http://www.hannibal.net/article/20130812/NEWS/130819901/-1/news"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

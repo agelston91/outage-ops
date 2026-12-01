@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 636,
+  "customers": 215,
+  "date": "2017-05-16",
+  "date_precision": "day",
+  "duration_min": 360,
+  "geo": {
+    "geonames_id": 2648579,
+    "lat": 55.86515,
+    "lon": -4.25763,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0636",
+  "origin": "cs1",
+  "place": {
+    "country": "GB",
+    "region": "SCT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "orcadian.co.uk",
+      "url": "http://www.orcadian.co.uk/geese-cause-power-cut-rousay/"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Geese cause power cut in Rousay"
+}

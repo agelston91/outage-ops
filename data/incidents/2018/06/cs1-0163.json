@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 163,
+  "customers": 171,
+  "date": "2018-06-06",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4684888,
+    "lat": 32.78306,
+    "lon": -96.80667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0163",
+  "origin": "cs1",
+  "place": {
+    "city": "Dallas",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cfjctoday.com",
+      "url": "https://cfjctoday.com/article/623665/power-outages-hit-aberdeen-and-shuswap-road"
+    }
+  ],
+  "status": "published",
+  "title": "171 customers affected by an outage on Shuswap Road across the river from Dallas"
+}

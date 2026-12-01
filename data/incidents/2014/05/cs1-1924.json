@@ -1,0 +1,35 @@
+{
+  "agent": "possum",
+  "cause": "animal",
+  "cs1_row": 1924,
+  "customers": 823,
+  "date": "2014-05-29",
+  "date_precision": "day",
+  "duration_min": 270,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2158177,
+    "lat": -37.814,
+    "lon": 144.96332,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1924",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Melbourne",
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "heraldsun.com.au",
+      "url": "http://www.heraldsun.com.au/news/victoria/pesky-possum-behind-blackout-in-port-melbourne/story-fni0fit3-1226935334252"
+    }
+  ],
+  "status": "published",
+  "title": "Pesky possum behind blackout in Port Melbourne"
+}

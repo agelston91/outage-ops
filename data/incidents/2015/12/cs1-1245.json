@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1245,
+  "customers": 930,
+  "date": "2015-12-30",
+  "date_precision": "day",
+  "duration_min": 190,
+  "geo": {
+    "geonames_id": 5816605,
+    "lat": 46.60207,
+    "lon": -120.5059,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1245",
+  "origin": "cs1",
+  "place": {
+    "city": "Yakima",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "yakimaherald.com",
+      "url": "http://www.yakimaherald.com/news/local/bird-blamed-for-west-valley-power-failure/article_a0fcc116-af44-11e5-81e6-b372d39a6d19.html"
+    }
+  ],
+  "status": "published",
+  "title": "Service restored after bird takes out power to 900 in West Valley"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1324,
+  "customers": null,
+  "date": "2015-10-24",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 6141256,
+    "lat": 52.13238,
+    "lon": -106.66892,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1324",
+  "origin": "cs1",
+  "place": {
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/SaskPower/status/658007179685859328"
+    }
+  ],
+  "status": "published",
+  "title": "Crews Dispatched dead squirrel."
+}

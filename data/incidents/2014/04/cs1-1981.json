@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1981,
+  "customers": null,
+  "date": "2014-04-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 33.42097,
+    "lon": -82.16206,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1981",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Gordon",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "wrdw.com",
+      "url": "http://www.wrdw.com/home/headlines/Post-wide-power-outage-at-Fort-Gordon-lights-back-on-254054691.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Squirrel causes post-wide power outage at Fort Gordon, home of the Cyber Center of Excellence"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1638,
+  "customers": null,
+  "date": "2015-03-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4259418,
+    "lat": 39.76838,
+    "lon": -86.15804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1638",
+  "origin": "cs1",
+  "place": {
+    "city": "Indianapolis",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theindychannel.com",
+      "url": "http://www.theindychannel.com/news/local-news/parts-of-indianapolis-without-power-tuesday-morning"
+    }
+  ],
+  "status": "published",
+  "title": "Parts of Indianapolis without power Tuesday morning"
+}

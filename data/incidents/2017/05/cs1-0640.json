@@ -1,0 +1,32 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 640,
+  "date": "2017-05-15",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5576064,
+    "lat": 40.51525,
+    "lon": -107.54645,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0640",
+  "origin": "cs1",
+  "place": {
+    "city": "Craig",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krai.com",
+      "url": "http://krai.com/power-outage-sunday-caused-raccoon-nwcoloradonews-krairadio/"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage Sunday Caused By Raccoon"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1023,
+  "customers": null,
+  "date": "2016-07-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.17126,
+    "lon": -79.24267,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1023",
+  "origin": "cs1",
+  "place": {
+    "city": "St. Catherines",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/HorizonLink/status/752137339070275584"
+    }
+  ],
+  "status": "published",
+  "title": "the cause was animal contact. All power is now restored"
+}

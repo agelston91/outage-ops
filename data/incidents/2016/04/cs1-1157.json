@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1157,
+  "customers": 3250,
+  "date": "2016-04-18",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4905687,
+    "lat": 40.69365,
+    "lon": -89.58899,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1157",
+  "origin": "cs1",
+  "place": {
+    "city": "Peoria",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pjstar.com",
+      "url": "http://www.pjstar.com/article/20160418/NEWS/160419438"
+    }
+  ],
+  "status": "published",
+  "title": "Ameren: Power restored to more than 3,000 customers in Peoria after bird causes outage"
+}

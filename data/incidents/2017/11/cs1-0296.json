@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 296,
+  "customers": null,
+  "date": "2017-11-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4955840,
+    "lat": 42.54648,
+    "lon": -71.17367,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0296",
+  "origin": "cs1",
+  "place": {
+    "city": "Wilmington",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/readinglight/status/928649123531763713"
+    }
+  ],
+  "status": "published",
+  "title": "Area outage in Wilmington ETR 1 hour, caused by tree branches on Primary and a squirrel."
+}

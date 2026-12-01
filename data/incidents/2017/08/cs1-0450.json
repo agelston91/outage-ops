@@ -1,0 +1,40 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 450,
+  "customers": null,
+  "date": "2017-08-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5793832,
+    "lat": 47.31764,
+    "lon": -119.55365,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0450",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Ephrata",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "spokesman.com",
+      "url": "http://www.spokesman.com/stories/2017/aug/02/cat-climbing-power-pole-starts-fire-north-of-ephra/#/0"
+    },
+    {
+      "publisher": "kiro7.com",
+      "url": "http://www.kiro7.com/news/local/cats-and-squirrels-are-causing-washington-fires/580928078"
+    }
+  ],
+  "status": "published",
+  "title": "Cat climbing power pole starts fire north of Ephrata"
+}

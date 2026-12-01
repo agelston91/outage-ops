@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1261,
+  "customers": 940,
+  "date": "2015-12-16",
+  "date_precision": "day",
+  "duration_min": 134,
+  "geo": {
+    "geonames_id": 5990579,
+    "lat": 49.88307,
+    "lon": -119.48568,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1261",
+  "origin": "cs1",
+  "place": {
+    "city": "Kelowna",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "http://www.castanet.net/news/Kelowna/154136/Bird-caused-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Bird caused power outage"
+}

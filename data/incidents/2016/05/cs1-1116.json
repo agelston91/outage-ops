@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1116,
+  "customers": null,
+  "date": "2016-05-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5686121,
+    "lat": 48.41108,
+    "lon": -114.33763,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1116",
+  "origin": "cs1",
+  "place": {
+    "city": "Whitefish",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kpax.com",
+      "url": "http://www.kpax.com/story/32016066/power-outage-hit-the-flathead"
+    }
+  ],
+  "species": "Bird nest (Osprey)",
+  "status": "published",
+  "title": "Power outage hit the Flathead"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1283,
+  "customers": 601,
+  "date": "2015-11-26",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4935434,
+    "lat": 42.06454,
+    "lon": -72.51259,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1283",
+  "origin": "cs1",
+  "place": {
+    "city": "East Longmeadow",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://wwlp.com/2015/11/26/hundreds-without-power-across-western-massachusetts/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels to blame for Thanksgiving morning power outages"
+}

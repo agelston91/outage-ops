@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1528,
+  "customers": 0,
+  "date": "2015-06-10",
+  "date_precision": "day",
+  "duration_min": 165,
+  "geo": {
+    "lat": 51.71588,
+    "lon": 7.09667,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1528",
+  "origin": "cs1",
+  "place": {
+    "city": "Lippramsdorf",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "halternerzeitung.de",
+      "url": "http://www.halternerzeitung.de/staedte/haltern/Seit-12-Uhr-Stromausfall-in-Teile-von-Lippramsdorf;art900,2734051"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Crow caused power outage in Lippramsdorf"
+}

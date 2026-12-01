@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 2036,
+  "customers": 2300,
+  "date": "2014-01-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 8555643,
+    "lat": 49.03894,
+    "lon": 2.07805,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2036",
+  "origin": "cs1",
+  "place": {
+    "city": "Cergy-Pontoise",
+    "country": "FR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gazettevaldoise.fr",
+      "url": "http://www.gazettevaldoise.fr/2014/01/02/2-300-foyers-de-cergy-pontoise-prives-delectricite-a-cause-dune-fouine/"
+    }
+  ],
+  "status": "published",
+  "title": "2300 Cergy-Pontoise homes without electricity because of a weasel"
+}

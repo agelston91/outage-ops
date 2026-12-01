@@ -1,0 +1,37 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 1074,
+  "customers": 9600,
+  "date": "2016-06-16",
+  "date_precision": "day",
+  "duration_min": 7,
+  "geo": {
+    "geonames_id": 1674504,
+    "lat": 23.97694,
+    "lon": 121.60444,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1074",
+  "notes": "Chiashan Air Force Base",
+  "origin": "cs1",
+  "place": {
+    "country": "TW",
+    "region": "Hualien County"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "international.thenewslens.com",
+      "url": "http://international.thenewslens.com/article/42119"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "military"
+  ],
+  "title": "Monkey Intrusion Causes Outage at Air Force Base in Taiwan"
+}

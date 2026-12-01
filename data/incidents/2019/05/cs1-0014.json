@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 14,
+  "customers": 2400,
+  "date": "2019-05-16",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 44.79674,
+    "lon": -68.76142,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0014",
+  "origin": "cs1",
+  "place": {
+    "city": "Bewer",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bangordailynews.com",
+      "url": "https://bangordailynews.com/2019/05/16/news/bangor/squirrel-disrupts-power-to-more-than-2000-in-brewer-area/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel disrupts power to more than 2,000 in Brewer area"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1068,
+  "customers": 1,
+  "date": "2016-06-20",
+  "date_precision": "day",
+  "deaths": 2,
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4669635,
+    "lat": 32.44874,
+    "lon": -99.73314,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1068",
+  "notes": "2 deaths, fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Abilene",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bigcountryhomepage.com",
+      "url": "http://www.bigcountryhomepage.com/news/main-news/squirrels-probable-cause-of-fatal-cross-plains-fire"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels Probable Cause of Fatal Cross Plains Fire"
+}

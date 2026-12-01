@@ -1,0 +1,37 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 2512,
+  "customers": null,
+  "date": "2006-07-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4361365,
+    "lat": 38.355,
+    "lon": -76.437,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2512",
+  "origin": "cs1",
+  "place": {
+    "city": "Lusby",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "allthingsnuclear.org",
+      "url": "http://allthingsnuclear.org/dlochbaum/fission-stories-27-jellyfish-put-nuclear-plant-in-a"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "nuclear_plant"
+  ],
+  "title": "Jellyfish Put Nuclear Plant in a Jam"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1762,
+  "customers": 300,
+  "date": "2014-10-10",
+  "date_precision": "day",
+  "duration_min": 60,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5807540,
+    "lat": 46.73127,
+    "lon": -117.17962,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1762",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Pullman",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "klewtv.com",
+      "url": "http://www.klewtv.com/news/local/squirrel-fire-278800781.html"
+    }
+  ],
+  "status": "published",
+  "title": "We had a squirrel get in between the two phases of the three phase"
+}

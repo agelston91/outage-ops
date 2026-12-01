@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2139,
+  "date": "2013-09-11",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5393049,
+    "lat": 34.39166,
+    "lon": -118.54259,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2139",
+  "origin": "cs1",
+  "place": {
+    "city": "Santa Clarita",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hometownstation.com",
+      "url": "http://hometownstation.com/santa-clarita-news/squirrel-apparent-cause-power-outage-rosedell-elementary-school-37701"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Is Apparent Cause Of Power Outage At Rosedell Elementary School"
+}

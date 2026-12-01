@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 110,
+  "customers": 2100,
+  "date": "2018-07-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4280539,
+    "lat": 39.04833,
+    "lon": -95.67804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0110",
+  "origin": "cs1",
+  "place": {
+    "city": "Topeka",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cjonline.com",
+      "url": "http://www.cjonline.com/news/20180709/bird-causes-power-outage-affecting-nearly-2100-east-topeka-homes-businesses"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage affecting nearly 2,100 East Topeka homes, businesses"
+}

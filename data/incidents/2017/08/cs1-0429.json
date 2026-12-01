@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 429,
+  "customers": 323,
+  "date": "2017-08-16",
+  "date_precision": "day",
+  "duration_min": 6,
+  "geo": {
+    "geonames_id": 5820705,
+    "lat": 42.86663,
+    "lon": -106.31308,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0429",
+  "origin": "cs1",
+  "place": {
+    "city": "Casper",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wdbj7.com",
+      "url": "http://www.wdbj7.com/content/news/Casper-Squirrel-Causes-Brief-Downtown-Power-Outage-440839423.html"
+    }
+  ],
+  "status": "published",
+  "title": "Casper Squirrel Causes Brief Downtown Power Outage"
+}

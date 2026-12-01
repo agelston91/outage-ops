@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1027,
+  "customers": null,
+  "date": "2016-07-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4935434,
+    "lat": 42.06454,
+    "lon": -72.51259,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1027",
+  "notes": "heater fire",
+  "origin": "cs1",
+  "place": {
+    "city": "East Longmeadow",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "masslive.com",
+      "url": "http://www.masslive.com/news/index.ssf/2016/07/squirrel_sparks_heater_fire_at.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel sparks heater fire at East Longmeadow High School"
+}

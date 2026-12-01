@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 170,
+  "customers": 4700,
+  "date": "2018-05-24",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5640350,
+    "lat": 45.78329,
+    "lon": -108.50069,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0170",
+  "origin": "cs1",
+  "place": {
+    "city": "Billings",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "billingsgazette.com",
+      "url": "http://billingsgazette.com/news/local/raccoon-causes-brief-overnight-power-outage-in-billings/article_251ce397-8acc-5650-a1dd-7574499bab29.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes brief overnight power outage in Billings"
+}

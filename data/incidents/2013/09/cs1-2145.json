@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2145,
+  "date": "2013-09-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4140963,
+    "lat": 38.89511,
+    "lon": -77.03637,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2145",
+  "origin": "cs1",
+  "place": {
+    "city": "Washington",
+    "country": "US",
+    "region": "DC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "washingtonpost.com",
+      "url": "http://www.washingtonpost.com/local/power-outage-caused-by-bird-affects-2400-customers-in-northeast-washington/2013/09/08/a6ec1f72-18b0-11e3-80ac-96205cacb45a_story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage caused by bird affects 2,400 customers in northeast Washington"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1771,
+  "customers": 8000,
+  "date": "2014-09-29",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5164916,
+    "lat": 41.31366,
+    "lon": -81.72457,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1771",
+  "origin": "cs1",
+  "place": {
+    "city": "North Royalton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cleveland.com",
+      "url": "http://www.cleveland.com/north-royalton/index.ssf/2014/09/squirrel_causes_power_outages.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outages in North Royalton and Broadview Heights"
+}

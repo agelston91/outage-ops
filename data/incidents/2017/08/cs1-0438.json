@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 438,
+  "customers": null,
+  "date": "2017-08-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5911606,
+    "lat": 49.26636,
+    "lon": -122.95263,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0438",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Burnaby",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vancouversun.com",
+      "url": "http://vancouversun.com/news/local-news/squirrel-starts-fire-spoiling-82000-litres-of-milk-in-burnaby"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel starts fire, spoiling 82,000 litres of milk in Burnaby"
+}

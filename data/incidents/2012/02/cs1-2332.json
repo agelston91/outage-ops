@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2332,
+  "date": "2012-02-27",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4830198,
+    "lat": 33.65983,
+    "lon": -85.83163,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2332",
+  "origin": "cs1",
+  "place": {
+    "city": "Anniston",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "myfoxal.com",
+      "url": "http://www.myfoxal.com/story/17028220/squirrel-causes-power-outage-in-anniston"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Anniston"
+}

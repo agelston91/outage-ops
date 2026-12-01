@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1144,
+  "customers": 3500,
+  "date": "2016-04-27",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "lat": 32.77632,
+    "lon": -79.93275,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1144",
+  "origin": "cs1",
+  "place": {
+    "city": "Daniel Island",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtoc.com",
+      "url": "http://www.wtoc.com/story/31835056/sceg-reporting-electricity-restored-to-customers-on-daniel-island"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes big power outage on Daniel Island"
+}

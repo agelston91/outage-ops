@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 262,
+  "customers": 1000,
+  "date": "2017-12-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6090785,
+    "lat": 49.31636,
+    "lon": -123.06934,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0262",
+  "origin": "cs1",
+  "place": {
+    "city": "North Vancouver",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/bchydro/status/940748618486689792"
+    }
+  ],
+  "status": "published",
+  "title": "Outage was caused by a bird contacting our power lines."
+}

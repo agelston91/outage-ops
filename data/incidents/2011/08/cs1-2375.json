@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2375,
+  "customers": 544,
+  "date": "2011-08-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2648024,
+    "lat": 51.4747,
+    "lon": -1.44959,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2375",
+  "origin": "cs1",
+  "place": {
+    "city": "Great Shefford",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newburytoday.co.uk",
+      "url": "http://www.newburytoday.co.uk/news/news/1917/Geese-cause-Great-Shefford-power-failure.html"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Geese cause Great Shefford power failure"
+}

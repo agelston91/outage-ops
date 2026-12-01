@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1701,
+  "customers": 3300,
+  "date": "2014-11-30",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4525353,
+    "lat": 39.92423,
+    "lon": -83.80882,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1701",
+  "origin": "cs1",
+  "place": {
+    "city": "Springfield",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whio.com",
+      "url": "http://www.whio.com/news/news/breaking-news/over-1500-without-power-in-clark-co/njH6y/"
+    }
+  ],
+  "status": "published",
+  "title": "A raccoon was blamed for an outage"
+}

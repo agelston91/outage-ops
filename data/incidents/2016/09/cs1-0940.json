@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 940,
+  "customers": null,
+  "date": "2016-09-07",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 6182212,
+    "lat": 52.14153,
+    "lon": -122.14451,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0940",
+  "origin": "cs1",
+  "place": {
+    "city": "Williams Lake",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mycariboonow.com",
+      "url": "http://www.mycariboonow.com/14070/bird-cause-williams-lake-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "BIRD CAUSES WILLIAMS LAKE POWER OUTAGE"
+}

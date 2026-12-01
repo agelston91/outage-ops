@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 537,
+  "customers": 800,
+  "date": "2017-06-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4957280,
+    "lat": 44.79884,
+    "lon": -68.77265,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0537",
+  "origin": "cs1",
+  "place": {
+    "city": "Bangor",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2017/06/30/Squirrel-leaves-more-than-800-people-in-Maine-without-power/2501498842779/"
+    },
+    {
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/emerame/status/880781616037199874"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel wreaks havoc at a substation, knocking out power to 800+"
+}

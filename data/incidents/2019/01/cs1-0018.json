@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 18,
+  "customers": 1400,
+  "date": "2019-01-16",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4957280,
+    "lat": 44.79884,
+    "lon": -68.77265,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0018",
+  "notes": "transformer explosion",
+  "origin": "cs1",
+  "place": {
+    "city": "Bangor",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bangordailynews.com",
+      "url": "https://bangordailynews.com/2019/01/16/news/bangor/more-than-1100-customers-in-downtown-bangor-lose-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cuts power to 1,400 in downtown Bangor"
+}

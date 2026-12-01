@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1871,
+  "customers": 7000,
+  "date": "2014-07-03",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 5475352,
+    "lat": 32.31232,
+    "lon": -106.77834,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1871",
+  "origin": "cs1",
+  "place": {
+    "city": "Las Cruces",
+    "country": "US",
+    "region": "NM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lcsun-news.com",
+      "url": "http://www.lcsun-news.com/las_cruces-news/ci_26076571/bird-causes-power-las-cruces-power-outage-wednesday"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes Las Cruces power outage Wednesday"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1370,
+  "customers": null,
+  "date": "2015-10-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 29.98307,
+    "lon": -81.85789,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1370",
+  "origin": "cs1",
+  "place": {
+    "city": "Clay County",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/ClayElectric/photos/a.166788083361763.32128.162291443811427/1062958427078053/?type=3&comment_id=1081824081858154&reply_comment_id=1081945121846050&offset=0&total_comments=17&notif_t=photo_reply"
+    }
+  ],
+  "species": "Buzzard, after a snake already there",
+  "status": "published",
+  "title": "We were able to capture a photo of the buzzard..."
+}

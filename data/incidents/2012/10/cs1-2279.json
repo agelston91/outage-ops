@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2279,
+  "customers": 3,
+  "date": "2012-10-29",
+  "date_precision": "day",
+  "duration_min": 84,
+  "geo": {
+    "lat": 44.32533,
+    "lon": -72.98734,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2279",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntington",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket 19330"
+}

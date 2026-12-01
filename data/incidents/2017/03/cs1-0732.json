@@ -1,0 +1,37 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 732,
+  "customers": null,
+  "date": "2017-03-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 8349191,
+    "lat": -35.39783,
+    "lon": 149.09086,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0732",
+  "origin": "cs1",
+  "place": {
+    "city": "Wanniassa",
+    "country": "AU",
+    "region": "ACT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "canberratimes.com.au",
+      "url": "http://www.canberratimes.com.au/act-news/trapped-rat-causes-evacuation-of-wanniassa-school-20170302-guprca.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Trapped rat causes evacuation of Wanniassa"
+}

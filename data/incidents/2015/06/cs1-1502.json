@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1502,
+  "customers": null,
+  "date": "2015-06-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3936456,
+    "lat": -12.04318,
+    "lon": -77.02824,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-1502",
+  "origin": "cs1",
+  "place": {
+    "city": "Campeche",
+    "country": "PE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/permalink.php?id=422513281231920&story_fbid=480070722142842"
+    }
+  ],
+  "status": "published",
+  "title": "Piura: Incendio de una palmera causa alarma en céntrica urbanización"
+}

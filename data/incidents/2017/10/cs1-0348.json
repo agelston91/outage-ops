@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 348,
+  "customers": null,
+  "date": "2017-10-06",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 2878350,
+    "lat": 51.31783,
+    "lon": 12.01589,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0348",
+  "origin": "cs1",
+  "place": {
+    "city": "Leuna",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mz-web.de",
+      "url": "http://www.mz-web.de/saalekreis/stromausfall-marder-laesst-im-chemiepark-leuna-lichter-ausgehen-28540722"
+    }
+  ],
+  "status": "published",
+  "title": "Stromausfall Marder lässt im Chemiepark Leuna Lichter ausgehen"
+}

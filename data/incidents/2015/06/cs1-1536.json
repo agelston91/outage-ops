@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1536,
+  "customers": 1000,
+  "date": "2015-06-08",
+  "date_precision": "day",
+  "duration_min": 160,
+  "geo": {
+    "geonames_id": 4119403,
+    "lat": 34.74648,
+    "lon": -92.28959,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1536",
+  "origin": "cs1",
+  "place": {
+    "city": "Little Rock",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "arkansasonline.com",
+      "url": "http://www.arkansasonline.com/news/2015/jun/08/hundreds-lose-power-west-little-rock/?f=news-arkansas"
+    }
+  ],
+  "status": "published",
+  "title": "Rat blamed for west Little Rock outage; power restored"
+}

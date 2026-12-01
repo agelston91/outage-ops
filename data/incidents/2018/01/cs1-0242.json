@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 242,
+  "customers": 2700,
+  "date": "2018-01-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5570160,
+    "lat": 40.58654,
+    "lon": -122.39168,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0242",
+  "origin": "cs1",
+  "place": {
+    "city": "Redding",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "actionnewsnow.com",
+      "url": "http://www.actionnewsnow.com/content/news/A-squirrel-causes-more-than-2700-people-to-lose-power-in-Shasta-County--467728713.html"
+    }
+  ],
+  "status": "published",
+  "title": "A SQUIRREL CAUSES MORE THAN 2,700 PEOPLE TO LOSE POWER IN SHASTA COUNTY"
+}

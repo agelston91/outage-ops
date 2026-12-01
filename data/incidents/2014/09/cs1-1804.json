@@ -1,0 +1,32 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 1804,
+  "date": "2014-09-10",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 910111,
+    "lat": -17.84194,
+    "lon": 25.85425,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1804",
+  "origin": "cs1",
+  "place": {
+    "city": "Livingstone",
+    "country": "ZM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "openzambia.com",
+      "url": "http://www.openzambia.com/2014/09/monkey-causes-2-hour-blackout-in-lstone/"
+    }
+  ],
+  "status": "published",
+  "title": "Monkey causes 2-hour blackout in L/stone"
+}

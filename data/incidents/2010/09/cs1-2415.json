@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2415,
+  "customers": 1300,
+  "date": "2010-09-07",
+  "date_precision": "day",
+  "duration_min": 121,
+  "geo": {
+    "geonames_id": 5100886,
+    "lat": 40.31539,
+    "lon": -74.24626,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-2415",
+  "origin": "cs1",
+  "place": {
+    "city": "Marlboro",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nj.com",
+      "url": "http://www.nj.com/news/index.ssf/2010/09/squirrel_turns_out_the_lights.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel turns out the lights for more than 1,300 Marlboro JCP&L customers"
+}

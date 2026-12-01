@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1334,
+  "customers": 8842,
+  "date": "2015-10-19",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4402245,
+    "lat": 37.02089,
+    "lon": -93.20602,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1334",
+  "origin": "cs1",
+  "place": {
+    "city": "Ozark",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news-leader.com",
+      "url": "http://www.news-leader.com/story/news/local/christian-county/2015/10/19/thousands-without-power-southwest-missouri/74226278/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Update: Power restored in Ozark, birds caused outage"
+}

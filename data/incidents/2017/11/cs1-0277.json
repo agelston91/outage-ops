@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 277,
+  "customers": 1100,
+  "date": "2017-11-27",
+  "date_precision": "day",
+  "duration_min": 135,
+  "geo": {
+    "geonames_id": 5056172,
+    "lat": 40.3461,
+    "lon": -94.87247,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0277",
+  "origin": "cs1",
+  "place": {
+    "city": "Maryville",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theintelligencer.com",
+      "url": "http://www.theintelligencer.com/news/article/Maryville-loses-power-12386087.php"
+    }
+  ],
+  "status": "published",
+  "title": "Maryville loses power"
+}

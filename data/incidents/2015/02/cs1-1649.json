@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1649,
+  "customers": 2000,
+  "date": "2015-02-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4176318,
+    "lat": 27.93789,
+    "lon": -82.23644,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1649",
+  "origin": "cs1",
+  "place": {
+    "city": "Valrico",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "wtsp.com",
+      "url": "http://www.wtsp.com/story/news/local/2015/02/17/tampa-electric-outage-over-2000-powerless/23571963/"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "title": "TECO works on power outages in Hillsborough"
+}

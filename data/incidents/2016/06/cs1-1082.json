@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1082,
+  "customers": 4011,
+  "date": "2016-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 32.67899,
+    "lon": -93.605,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1082",
+  "origin": "cs1",
+  "place": {
+    "city": "Bossier Parish",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "shreveporttimes.com",
+      "url": "http://www.shreveporttimes.com/story/news/2016/06/09/breaking-major-power-outage-bossier-parish/85640142/"
+    }
+  ],
+  "status": "published",
+  "title": "Update: Bird caused temporary power outage Thursday morning"
+}

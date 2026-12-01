@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1112,
+  "customers": null,
+  "date": "2016-05-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4615145,
+    "lat": 36.16284,
+    "lon": -85.50164,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1112",
+  "origin": "cs1",
+  "place": {
+    "city": "Cookeville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "herald-citizen.com",
+      "url": "http://herald-citizen.com/stories/squirrel-causes-saturday-power-outage,15391"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Saturday power outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2397,
+  "customers": 5145,
+  "date": "2011-03-06",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 4968729,
+    "lat": 43.38397,
+    "lon": -70.54478,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2397",
+  "origin": "cs1",
+  "place": {
+    "city": "Kennebunk",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pressherald.com",
+      "url": "http://www.pressherald.com/news/squirrel-causes-kennbunk-area-power-outage_2011-03-06.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Kennebunk-area power outage"
+}

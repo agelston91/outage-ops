@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 745,
+  "customers": 5800,
+  "date": "2017-02-22",
+  "date_precision": "day",
+  "duration_min": 187,
+  "geo": {
+    "lat": 47.18538,
+    "lon": -122.2929,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0745",
+  "origin": "cs1",
+  "place": {
+    "city": "Payallup",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thenewstribune.com",
+      "url": "http://www.thenewstribune.com/news/local/article134389489.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for Puyallup power outage, PSE says"
+}

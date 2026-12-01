@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1711,
+  "customers": null,
+  "date": "2014-11-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1711",
+  "origin": "cs1",
+  "place": {
+    "city": "Imperial Valley",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "ivpressonline.com",
+      "url": "http://www.ivpressonline.com/news/local/birds-cause-city-of-imperial-power-outage/article_7b7416f2-7614-11e4-a77f-ffb050017f6b.html"
+    }
+  ],
+  "status": "published",
+  "title": "An outage was for the birds -- and by the birds"
+}

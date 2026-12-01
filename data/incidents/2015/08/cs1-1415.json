@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1415,
+  "customers": 3700,
+  "date": "2015-08-31",
+  "date_precision": "day",
+  "duration_min": 52,
+  "geo": {
+    "geonames_id": 4535740,
+    "lat": 35.65283,
+    "lon": -97.4781,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1415",
+  "origin": "cs1",
+  "place": {
+    "city": "Edmond",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "edmondsun.com",
+      "url": "http://www.edmondsun.com/news/squirrel-knocks-out-power/article_505b0538-500d-11e5-b3fa-6f78dbe263e2.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel knocks out power"
+}

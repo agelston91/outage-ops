@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1929,
+  "customers": null,
+  "date": "2014-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 30.43826,
+    "lon": -84.28073,
+    "precision": "city",
+    "source": "override"
+  },
+  "holiday": true,
+  "id": "cs1-1929",
+  "origin": "cs1",
+  "place": {
+    "city": "Tallahassee",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tallahassee.com",
+      "url": "http://www.tallahassee.com/story/opinion/columnists/ensley/2014/05/30/gerald-ensley-blame-squirrels/9769061/"
+    }
+  ],
+  "status": "published",
+  "title": "Blame it on the squirrels"
+}

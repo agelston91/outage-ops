@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2076,
+  "customers": 500,
+  "date": "2013-11-08",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 40.65589,
+    "lon": -81.63207,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2076",
+  "origin": "cs1",
+  "place": {
+    "city": "Wilmot",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.cantonrep.com",
+      "url": "http://m.cantonrep.com/article/20131107/NEWS/131109470"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Wilmot area"
+}

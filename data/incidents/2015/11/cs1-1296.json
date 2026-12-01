@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1296,
+  "customers": 109,
+  "date": "2015-11-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5037649,
+    "lat": 44.97997,
+    "lon": -93.26384,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1296",
+  "origin": "cs1",
+  "place": {
+    "city": "Minneapolis",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/mjharmon/status/666737969064087552"
+    }
+  ],
+  "status": "published",
+  "title": "Sparky the Squirrel: RIP"
+}

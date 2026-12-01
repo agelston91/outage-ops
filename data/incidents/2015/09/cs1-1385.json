@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1385,
+  "customers": 4834,
+  "date": "2015-09-25",
+  "date_precision": "day",
+  "duration_min": 35,
+  "geo": {
+    "geonames_id": 5000947,
+    "lat": 46.54354,
+    "lon": -87.39542,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1385",
+  "origin": "cs1",
+  "place": {
+    "city": "Marquette",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc10up.com",
+      "url": "http://abc10up.com/power-outage-in-marquette/"
+    }
+  ],
+  "status": "published",
+  "title": "Rogue squirrel causes power outage in city"
+}

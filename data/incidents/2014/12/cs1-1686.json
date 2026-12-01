@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1686,
+  "customers": 8000,
+  "date": "2014-12-22",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4794457,
+    "lat": 38.65817,
+    "lon": -77.2497,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1686",
+  "origin": "cs1",
+  "place": {
+    "city": "Woodbridge",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "insidenova.com",
+      "url": "http://www.insidenova.com/headlines/wayward-raccoon-to-blame-for-woodbridge-power-outage/article_9eecfdd4-89fa-11e4-9ece-1711440643ca.html"
+    }
+  ],
+  "status": "published",
+  "title": "Wayward raccoon to blame for Woodbridge power outage"
+}

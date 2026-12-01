@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1517,
+  "customers": null,
+  "date": "2015-06-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 44.01553,
+    "lon": -73.16937,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1517",
+  "origin": "cs1",
+  "place": {
+    "city": "Middlebury",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.addison-eagle.com",
+      "url": "http://m.addison-eagle.com/news/2015/jun/15/bird-wire-triggers-restaurant-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird on a wire triggers restaurant power outage"
+}

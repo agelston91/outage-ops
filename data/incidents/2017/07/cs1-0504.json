@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 504,
+  "customers": null,
+  "date": "2017-07-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2961911,
+    "lat": 53.30056,
+    "lon": -6.28278,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0504",
+  "origin": "cs1",
+  "place": {
+    "city": "Rathfarnham",
+    "country": "IE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/ESBNetworks/status/885445476102934528"
+    }
+  ],
+  "status": "published",
+  "title": "there was a bird strike on our Ballyboden substation which cause the outages, repairs done now. Again apologies"
+}

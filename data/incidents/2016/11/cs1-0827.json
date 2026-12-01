@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 827,
+  "customers": 18000,
+  "date": "2016-11-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2633858,
+    "lat": 51.06513,
+    "lon": -1.3187,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0827",
+  "origin": "cs1",
+  "place": {
+    "city": "Winchester",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "title": "What was to blame for powercut to 18,000 properties in Winchester?"
+    }
+  ],
+  "species": "Pheasent",
+  "status": "published",
+  "title": "What was to blame for powercut to 18,000 properties in Winchester?"
+}

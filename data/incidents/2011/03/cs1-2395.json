@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2395,
+  "customers": null,
+  "date": "2011-03-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2179313,
+    "lat": -36.63333,
+    "lon": 174.76667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2395",
+  "notes": "diff article says Mollyhawk",
+  "origin": "cs1",
+  "place": {
+    "city": "Whangaparaoa",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/national/4787729/Seagull-cuts-power-north-of-Auckland"
+    }
+  ],
+  "species": "Seagull",
+  "status": "published",
+  "title": "Seagull cuts power north of Auckland"
+}

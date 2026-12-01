@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2047,
+  "customers": 1200,
+  "date": "2013-12-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5192444,
+    "lat": 40.55565,
+    "lon": -75.98188,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2047",
+  "origin": "cs1",
+  "place": {
+    "city": "Hamburg",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wfmz.com",
+      "url": "http://www.wfmz.com/news/news-regional-berks/Local/squirrel-to-blame-for-power-outage-in-hamburg/23285258"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to Blame For Power Outage In Hamburg"
+}

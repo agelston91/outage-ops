@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2401,
+  "customers": null,
+  "date": "2011-01-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4068590,
+    "lat": 34.7304,
+    "lon": -86.58594,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2401",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntsville",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "waff.com",
+      "url": "http://www.waff.com/story/13820611/huntsville-utilities-reports-wide-spread-outage"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Owl causes wide-spread power outage in Madison County"
+}

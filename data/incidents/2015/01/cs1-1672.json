@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1672,
+  "customers": 4500,
+  "date": "2015-01-12",
+  "date_precision": "day",
+  "duration_min": 195,
+  "geo": {
+    "geonames_id": 4508722,
+    "lat": 39.12711,
+    "lon": -84.51439,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1672",
+  "origin": "cs1",
+  "place": {
+    "city": "Cincinnati",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kcci.com",
+      "url": "http://www.kcci.com/entertainment/family/squirrel-causes-large-power-outage/30677918"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "5,000 Duke Energy customers in Hamilton County without power"
+}

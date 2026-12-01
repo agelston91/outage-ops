@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1471,
+  "customers": 2300,
+  "date": "2015-07-17",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 5261457,
+    "lat": 43.07305,
+    "lon": -89.40123,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1471",
+  "origin": "cs1",
+  "place": {
+    "city": "Madison",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wkow.com",
+      "url": "http://www.wkow.com/story/29559833/2015/07/15/curious-raccoon-causes-power-outage-on-madisons-west-side"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after curious raccoon caused outage on Madison's west side"
+}

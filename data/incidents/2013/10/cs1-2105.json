@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2105,
+  "date": "2013-10-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4410669,
+    "lat": 38.2081,
+    "lon": -91.16042,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2105",
+  "origin": "cs1",
+  "place": {
+    "city": "Sullivan",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "sullivanjournal.com",
+      "url": "http://www.sullivanjournal.com/news/emergency_call/article_8d3c9d2e-30f5-11e3-936c-001a4bcf6878.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Citywide Power Outage"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2350,
+  "customers": null,
+  "date": "2011-11-16",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4839822,
+    "lat": 41.1176,
+    "lon": -73.4079,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2350",
+  "origin": "cs1",
+  "place": {
+    "city": "Norwalk",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thehour.com",
+      "url": "http://www.thehour.com/news/norwalk/brien-mcmahon-high-school-evacuated-after-power-outage/article_ae1e22cc-2947-54c7-87e6-3e76dbb3527d.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Brien McMahon High School evacuated after power outage"
+}

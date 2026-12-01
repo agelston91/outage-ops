@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 550,
+  "customers": 2179,
+  "date": "2017-06-22",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 6113365,
+    "lat": 53.9166,
+    "lon": -122.75301,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0550",
+  "origin": "cs1",
+  "place": {
+    "city": "Prince George",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "princegeorgecitizen.com",
+      "url": "http://www.princegeorgecitizen.com/news/local-news/bird-on-wire-sparked-power-outage-1.20723683"
+    }
+  ],
+  "status": "published",
+  "title": "Bird on wire sparked power outage"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1621,
+  "customers": 900,
+  "date": "2015-03-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5957776,
+    "lat": 45.94541,
+    "lon": -66.66558,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1621",
+  "origin": "cs1",
+  "place": {
+    "city": "Fredericton",
+    "country": "CA",
+    "region": "NB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/new-brunswick/crows-to-blame-for-power-outage-on-fredericton-s-north-side-1.3015162"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Crows were to blame for a power outage"
+}

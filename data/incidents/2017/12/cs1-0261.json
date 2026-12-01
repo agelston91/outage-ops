@@ -1,0 +1,36 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 261,
+  "customers": 9600,
+  "date": "2017-12-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5454711,
+    "lat": 35.08449,
+    "lon": -106.65114,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0261",
+  "notes": "Large Fire ball",
+  "origin": "cs1",
+  "place": {
+    "city": "Albuquerque",
+    "country": "US",
+    "region": "NM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abqjournal.com",
+      "url": "https://www.abqjournal.com/1106479/blown-transformer-leaves-part-of-northern-rio-rancho-powerless.html"
+    }
+  ],
+  "status": "published",
+  "title": "Large possum pinned to power outage in northern Rio Rancho"
+}

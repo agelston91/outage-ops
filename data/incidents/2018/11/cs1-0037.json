@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 37,
+  "customers": null,
+  "date": "2018-11-06",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4747845,
+    "lat": 37.22957,
+    "lon": -80.41394,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0037",
+  "origin": "cs1",
+  "place": {
+    "city": "Blacksburg",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "roanoke.com",
+      "url": "https://www.roanoke.com/news/politics/poll-workers-voters-undaunted-by-squirrel-induced-election-day-power/article_20f519cd-15de-530a-8fe9-4c8fdc2d7e5f.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "elections"
+  ],
+  "title": "Poll workers, voters undaunted by squirrel-induced Election Day power outage in Blacksburg"
+}

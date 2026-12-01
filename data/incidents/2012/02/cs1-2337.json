@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2337,
+  "customers": 2800,
+  "date": "2012-02-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2654264,
+    "lat": 53.8,
+    "lon": -2.23333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2337",
+  "origin": "cs1",
+  "place": {
+    "city": "Burnley",
+    "country": "GB",
+    "region": "Lancashire"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "burnleyexpress.net",
+      "url": "http://www.burnleyexpress.net/news/weird/did-swan-rescued-from-m65-cause-blackout-to-3-000-burnley-homes-1-4222172"
+    }
+  ],
+  "species": "Swan",
+  "status": "published",
+  "title": "Did swan rescued from M65 cause blackout to 3,000 Burnley homes?"
+}

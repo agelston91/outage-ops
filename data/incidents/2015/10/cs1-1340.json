@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1340,
+  "customers": null,
+  "date": "2015-10-17",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 41.89781,
+    "lon": -87.81395,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1340",
+  "origin": "cs1",
+  "place": {
+    "city": "River Forrest",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "chicagotribune.com",
+      "url": "http://www.chicagotribune.com/suburbs/river-forest/news/ct-rfl-dist-90-squirrel-tl-1022-20151016-story.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "phones"
+  ],
+  "title": "Squirrels cause disruption to District 90 phone systems"
+}

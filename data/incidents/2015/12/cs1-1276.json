@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1276,
+  "customers": 400,
+  "date": "2015-12-02",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 46.97537,
+    "lon": -123.81572,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1276",
+  "origin": "cs1",
+  "place": {
+    "city": "Aberdeen",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kxro.com",
+      "url": "http://www.kxro.com/sorry-goose-but-its-not-time-to-buzz-the-tower/"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Sorry, Goose, but it’s NOT time to buzz the tower."
+}

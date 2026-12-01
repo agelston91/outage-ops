@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2260,
+  "customers": 6500,
+  "date": "2013-03-04",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4535740,
+    "lat": 35.65283,
+    "lon": -97.4781,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2260",
+  "origin": "cs1",
+  "place": {
+    "city": "Edmond",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "edmondsun.com",
+      "url": "http://www.edmondsun.com/news/local_news/update-squirrel-causes-widespread-power-outage/article_47886ecf-c5bc-5bff-80cc-a84e29d6244f.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "UPDATE: Squirrel causes widespread power outage"
+}

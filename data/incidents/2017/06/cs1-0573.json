@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 573,
+  "customers": null,
+  "date": "2017-06-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5554072,
+    "lat": 58.30194,
+    "lon": -134.41972,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0573",
+  "origin": "cs1",
+  "place": {
+    "city": "Juneau",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AELPJUNEAU/status/873994663455211520"
+    },
+    {
+      "publisher": "kinyradio.com",
+      "url": "http://www.kinyradio.com/news/news-of-the-north/power-outage-sunday-possibly-due-to-bird/"
+    }
+  ],
+  "status": "published",
+  "title": "Power is currently being restored. We suspect the fault was caused by a bird. All power should be restored to all areas shortly."
+}

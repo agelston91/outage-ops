@@ -1,0 +1,35 @@
+{
+  "agent": "bat",
+  "cause": "animal",
+  "cs1_row": 1156,
+  "customers": null,
+  "date": "2016-04-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2147714,
+    "lat": -33.86785,
+    "lon": 151.20732,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1156",
+  "notes": "numerous outages",
+  "origin": "cs1",
+  "place": {
+    "city": "Eurobodalla Shire",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "batemansbaypost.com.au",
+      "url": "http://www.batemansbaypost.com.au/story/3851225/bats-cause-power-outages/"
+    }
+  ],
+  "status": "published",
+  "title": "Bats were blamed for power outage"
+}

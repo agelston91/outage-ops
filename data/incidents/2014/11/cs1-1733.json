@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 1733,
+  "customers": 300,
+  "date": "2014-11-05",
+  "date_precision": "day",
+  "duration_min": 257,
+  "geo": {
+    "geonames_id": 3698350,
+    "lat": -6.77008,
+    "lon": -79.85495,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1733",
+  "origin": "cs1",
+  "place": {
+    "city": "Chiclayo",
+    "country": "PE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "trome.pe",
+      "url": "http://trome.pe/actualidad/chiclayo-gato-provoca-apagon-y-danos-300-mil-soles-electronorte-2028941"
+    }
+  ],
+  "status": "published",
+  "title": "Chiclayo: Cat and blackout caused damage of 300 thousand suns in Electronorte"
+}

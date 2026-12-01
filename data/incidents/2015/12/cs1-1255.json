@@ -1,0 +1,34 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1255,
+  "customers": 2000,
+  "date": "2015-12-21",
+  "date_precision": "day",
+  "duration_min": 3,
+  "geo": {
+    "geonames_id": 2882588,
+    "lat": 50.10068,
+    "lon": 11.45032,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1255",
+  "origin": "cs1",
+  "place": {
+    "city": "Kulmbach",
+    "country": "DE",
+    "region": "Bavaria"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "infranken.de",
+      "url": "http://www.infranken.de/regional/kulmbach/Marder-sorgte-fuer-Stromausfall-in-Kulmbach;art312,1471226"
+    }
+  ],
+  "status": "published",
+  "title": "Marder sorgte für Stromausfall in Kulmbach"
+}

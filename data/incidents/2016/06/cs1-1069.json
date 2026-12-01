@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1069,
+  "customers": null,
+  "date": "2016-06-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4277752,
+    "lat": 37.64391,
+    "lon": -98.73759,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1069",
+  "origin": "cs1",
+  "place": {
+    "city": "Pratt",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pratttribune.com",
+      "url": "http://www.pratttribune.com/news/20160624/this-weeks-power-outage-related-to-last-weeks-event"
+    }
+  ],
+  "status": "published",
+  "title": "This week's power outage related to last week's event"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 250,
+  "customers": null,
+  "date": "2017-12-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5381396,
+    "lat": 34.14778,
+    "lon": -118.14452,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0250",
+  "origin": "cs1",
+  "place": {
+    "city": "Pasadena",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lawestmedia.com",
+      "url": "https://lawestmedia.com/lawest/squirrel-causes-power-outage-pasadena/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage in Pasadena Area"
+}

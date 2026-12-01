@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1407,
+  "customers": 821,
+  "date": "2015-09-09",
+  "date_precision": "day",
+  "duration_min": 41,
+  "geo": {
+    "geonames_id": 4273299,
+    "lat": 38.06084,
+    "lon": -97.92977,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1407",
+  "origin": "cs1",
+  "place": {
+    "city": "Hutchinson",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hutchnews.com",
+      "url": "http://www.hutchnews.com/news/local_state_news/squirrel-damage-causes-power-outages-to-over-hutch-residents-power/article_59d0521d-5cf4-5eba-b208-be8489c5900b.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel damage causes power outages to more than 800 Hutch residents; power restored"
+}

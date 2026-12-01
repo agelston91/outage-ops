@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 2092,
+  "customers": null,
+  "date": "2013-10-21",
+  "date_precision": "day",
+  "duration_min": 35,
+  "geo": {
+    "lat": 48.21644,
+    "lon": 9.02596,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2092",
+  "origin": "cs1",
+  "place": {
+    "city": "Tailfingen",
+    "country": "DE",
+    "region": "Albstadt"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "schwarzwaelder-bote.de",
+      "url": "http://www.schwarzwaelder-bote.de/inhalt.lokales-marder-verursacht-stromausfall.4a134256-8a0f-4c8a-94e0-eb9cf44b6d48.html"
+    }
+  ],
+  "status": "published",
+  "title": "Marder caused power outage"
+}

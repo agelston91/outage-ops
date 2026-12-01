@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 621,
+  "customers": null,
+  "date": "2017-05-22",
+  "date_precision": "day",
+  "duration_min": 315,
+  "geo": {
+    "geonames_id": 5392323,
+    "lat": 35.28275,
+    "lon": -120.65962,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0621",
+  "origin": "cs1",
+  "place": {
+    "city": "San Luis Obispo",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksby.com",
+      "url": "http://www.ksby.com/story/35486627/bird-flies-into-electrical-equipment-at-cal-poly-causing-campus-wide-outage"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Bird flies into electrical equipment at Cal Poly causing campus-wide outage"
+}

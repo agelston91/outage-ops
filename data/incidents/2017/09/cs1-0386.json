@@ -1,0 +1,34 @@
+{
+  "agent": "slug",
+  "cause": "animal",
+  "cs1_row": 386,
+  "customers": null,
+  "date": "2017-09-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 47.5822,
+    "lon": 10.54962,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0386",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Pfronten-Weißbach",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kreisbote.de",
+      "url": "https://www.kreisbote.de/lokales/fuessen/tiere-krechen-verteilerkasten-loesen-kurzschluss-8676111.html"
+    }
+  ],
+  "status": "published",
+  "title": "Worms cause a power failure"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1559,
+  "customers": null,
+  "date": "2015-05-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 29.79604,
+    "lon": -91.5015,
+    "precision": "city",
+    "source": "override"
+  },
+  "holiday": true,
+  "id": "cs1-1559",
+  "notes": "house fire completely destroyed",
+  "origin": "cs1",
+  "place": {
+    "city": "Franlin",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "katc.com",
+      "url": "http://www.katc.com/story/29149369/squirrel-believed-to-be-cause-of-franklin-house-fire"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel believed to be cause of Franklin house fire"
+}

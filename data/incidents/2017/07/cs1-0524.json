@@ -1,0 +1,38 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 524,
+  "customers": 4795,
+  "date": "2017-07-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4580543,
+    "lat": 34.85262,
+    "lon": -82.39401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0524",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenville",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wspa.com",
+      "url": "http://wspa.com/2017/07/05/thousands-without-power-in-greenville-police-urge-caution/"
+    },
+    {
+      "publisher": "wmbfnews.com",
+      "url": "http://www.wmbfnews.com/story/35812918/duke-energy-snake-caused-outage-affecting-nearly-5k-in-greenville-co"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage at Greenville substation"
+}

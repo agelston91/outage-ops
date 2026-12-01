@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1982,
+  "customers": 4000,
+  "date": "2014-04-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4846834,
+    "lat": 42.03471,
+    "lon": -93.61994,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1982",
+  "origin": "cs1",
+  "place": {
+    "city": "Ames",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "amestrib.com",
+      "url": "http://amestrib.com/news/1000-affected-tuesday-outage"
+    }
+  ],
+  "status": "published",
+  "title": "1,000 affected by Tuesday outage"
+}

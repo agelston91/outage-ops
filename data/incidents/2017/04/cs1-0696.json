@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 696,
+  "customers": 2000,
+  "date": "2017-04-02",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 4771401,
+    "lat": 38.75095,
+    "lon": -77.47527,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0696",
+  "origin": "cs1",
+  "place": {
+    "city": "Manassas",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "potomaclocal.com",
+      "url": "http://potomaclocal.com/2017/04/02/96479squirrel-knocks-out-power-in-manassas/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power in Manassas"
+}

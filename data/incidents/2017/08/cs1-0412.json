@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 412,
+  "customers": null,
+  "date": "2017-08-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4058027,
+    "lat": 32.83124,
+    "lon": -85.76357,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0412",
+  "origin": "cs1",
+  "place": {
+    "city": "Dadeville",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "alexcityoutlook.com",
+      "url": "http://www.alexcityoutlook.com/2017/08/25/squirrel-not-aliens-cause-power-outage-and-crop-circles-in-dadeville/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel, not aliens, cause power outage and ‘crop circles’ in Dadeville"
+}

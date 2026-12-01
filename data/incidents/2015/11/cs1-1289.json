@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1289,
+  "customers": 1300,
+  "date": "2015-11-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4271086,
+    "lat": 38.4039,
+    "lon": -96.18166,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1289",
+  "origin": "cs1",
+  "place": {
+    "city": "Emporia",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kvoe.com",
+      "url": "http://www.kvoe.com/newsedit/11411-brief-power-outage-affects-portions-of-emporia"
+    }
+  ],
+  "status": "published",
+  "title": "Brief power outage affects portions of Emporia"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 509,
+  "customers": 5210,
+  "date": "2017-07-11",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 5690532,
+    "lat": 48.23251,
+    "lon": -101.29627,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0509",
+  "origin": "cs1",
+  "place": {
+    "city": "Minot",
+    "country": "US",
+    "region": "ND"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "minotdailynews.com",
+      "url": "http://www.minotdailynews.com/news/local-news/2017/07/lights-out-in-minot-on-monday-afternoon/"
+    }
+  ],
+  "status": "published",
+  "title": "Lights out in Minot on Monday afternoon"
+}

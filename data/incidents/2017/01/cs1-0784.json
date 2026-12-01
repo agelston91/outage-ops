@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 784,
+  "customers": 9000,
+  "date": "2017-01-06",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2649984,
+    "lat": 54.34615,
+    "lon": -7.64133,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0784",
+  "origin": "cs1",
+  "place": {
+    "city": "Enniskillen",
+    "country": "GB",
+    "region": "NIR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbc.com",
+      "url": "http://www.bbc.com/news/uk-northern-ireland-38534122"
+    }
+  ],
+  "species": "Swan",
+  "status": "published",
+  "title": "Swan causes power cut in 9,000 Fermanagh homes"
+}

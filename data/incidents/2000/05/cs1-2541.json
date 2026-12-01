@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2541,
+  "customers": null,
+  "date": "2000-05-01",
+  "date_precision": "day",
+  "duration_min": 720,
+  "geo": {
+    "geonames_id": 5087559,
+    "lat": 42.74314,
+    "lon": -71.59174,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2541",
+  "origin": "cs1",
+  "place": {
+    "city": "Hollis",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "greenspun.com",
+      "url": "http://www.greenspun.com/bboard/q-and-a-fetch-msg.tcl?msg_id=00357q"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "phones"
+  ],
+  "title": "Phone Failure Pinned on Furry Critters"
+}

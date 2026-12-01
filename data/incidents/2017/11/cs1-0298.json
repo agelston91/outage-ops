@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 298,
+  "customers": null,
+  "date": "2017-11-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 40.42587,
+    "lon": -86.90807,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0298",
+  "origin": "cs1",
+  "place": {
+    "city": "West Laffayette",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/tipmontremc/status/928319238976221191"
+    }
+  ],
+  "status": "published",
+  "title": "An outage is affecting members north of West Lafayette"
+}

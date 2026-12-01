@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1323,
+  "customers": 476,
+  "date": "2015-10-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4581116,
+    "lat": 33.21461,
+    "lon": -80.44787,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1323",
+  "origin": "cs1",
+  "place": {
+    "city": "Harleyville",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "live5news.com",
+      "url": "http://www.live5news.com/story/30373194/power-outage-forced-early-dismissal-at-2-dd4-schools"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power outage forced early dismissal at 2 DD4 schools"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 439,
+  "customers": null,
+  "date": "2017-08-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 30.70546,
+    "lon": -84.84574,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0439",
+  "origin": "cs1",
+  "place": {
+    "city": "Chatahoochee",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wctv.tv",
+      "url": "http://www.wctv.tv/content/news/Chattahoochee-electrical-grid-experiencing-total-system-failure-439466763.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Chattahoochee power outage due to electrocuted animal"
+}

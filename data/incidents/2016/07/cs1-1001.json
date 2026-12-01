@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1001,
+  "customers": 3800,
+  "date": "2016-07-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5042773,
+    "lat": 44.56247,
+    "lon": -92.5338,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1001",
+  "origin": "cs1",
+  "place": {
+    "city": "Red Wing",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "republican-eagle.com",
+      "url": "http://www.republican-eagle.com/news/4083599-red-wing-hit-power-outages"
+    }
+  ],
+  "status": "published",
+  "title": "Red Wing hit by power outages"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 545,
+  "customers": 3300,
+  "date": "2017-06-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4671654,
+    "lat": 30.26715,
+    "lon": -97.74306,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0545",
+  "origin": "cs1",
+  "place": {
+    "city": "Austin",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "https://patch.com/texas/north-austin/birds-nest-pointed-culprit-major-north-austin-power-outage"
+    }
+  ],
+  "species": "Monk Parakeet Nest",
+  "status": "published",
+  "title": "Bird's Nest Pointed To As Culprit In Major North Austin Power Outage"
+}

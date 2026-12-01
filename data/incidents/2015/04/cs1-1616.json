@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1616,
+  "customers": 850,
+  "date": "2015-04-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2641519,
+    "lat": 54.59236,
+    "lon": -5.69092,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1616",
+  "origin": "cs1",
+  "place": {
+    "city": "Newtownards",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newsletter.co.uk",
+      "url": "http://www.newsletter.co.uk/news/bird-may-have-been-to-blame-for-powercut-1-6673323"
+    }
+  ],
+  "status": "published",
+  "title": "A bird was the suspected source of a power cut"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2563,
+  "customers": 12800,
+  "date": "1992-05-05",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2563",
+  "origin": "cs1",
+  "place": {
+    "city": "Los Angeles",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.latimes.com",
+      "url": "http://articles.latimes.com/1992-05-05/local/me-1562_1_power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage May Be Fault of Squirrel"
+}

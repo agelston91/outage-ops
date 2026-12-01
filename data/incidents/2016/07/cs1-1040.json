@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1040,
+  "customers": 2000,
+  "date": "2016-07-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 35.31873,
+    "lon": -82.46095,
+    "precision": "city",
+    "source": "override"
+  },
+  "holiday": true,
+  "id": "cs1-1040",
+  "origin": "cs1",
+  "place": {
+    "city": "Hendersonvile",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wyff4.com",
+      "url": "http://www.wyff4.com/news/thousands-without-power-in-upstate/40347726"
+    }
+  ],
+  "status": "published",
+  "title": "Snake in substation causes thousands to lose power, officials say"
+}

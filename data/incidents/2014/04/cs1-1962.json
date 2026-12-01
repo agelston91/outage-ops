@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1962,
+  "customers": 3700,
+  "date": "2014-04-28",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4948247,
+    "lat": 42.25288,
+    "lon": -71.00227,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1962",
+  "origin": "cs1",
+  "place": {
+    "city": "Quincy",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "m.quincy.wickedlocal.com",
+      "url": "http://m.quincy.wickedlocal.com/article/20140427/NEWS/140427010"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Squirrel leaves 3700 in Quincy without power"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2011,
+  "customers": 1700,
+  "date": "2014-02-28",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 2186239,
+    "lat": -39.06667,
+    "lon": 174.08333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2011",
+  "origin": "cs1",
+  "place": {
+    "city": "New Plymouth",
+    "country": "NZ",
+    "region": "Taranaki"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/taranaki-daily-news/news/9775437/Power-cut"
+    }
+  ],
+  "status": "published",
+  "title": "Power cut"
+}

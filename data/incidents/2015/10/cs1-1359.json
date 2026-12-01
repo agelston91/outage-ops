@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1359,
+  "customers": null,
+  "date": "2015-10-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3995465,
+    "lat": 25.68435,
+    "lon": -100.31721,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1359",
+  "origin": "cs1",
+  "place": {
+    "city": "Monterrey",
+    "country": "MX",
+    "region": "Nuevo León"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "elnorte.com",
+      "url": "http://www.elnorte.com/aplicacioneslibre/preacceso/articulo/default.aspx?id=663760&urlredirect=http://www.elnorte.com/aplicaciones/articulo/default.aspx?id=663760"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "bank"
+  ],
+  "title": "Causa una ardilla apagón y muere"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1043,
+  "customers": 6483,
+  "date": "2016-07-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4577083,
+    "lat": 34.9379,
+    "lon": -82.14511,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1043",
+  "origin": "cs1",
+  "place": {
+    "city": "Duncan",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "goupstate.com",
+      "url": "http://www.goupstate.com/article/20160703/articles/160709926"
+    }
+  ],
+  "status": "published",
+  "title": "Duke Energy: Snake gets in substation, causes power outage"
+}

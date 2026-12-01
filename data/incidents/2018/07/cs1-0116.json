@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 116,
+  "customers": 75,
+  "date": "2018-07-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4381982,
+    "lat": 38.95171,
+    "lon": -92.33407,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0116",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbia",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc17news.com",
+      "url": "http://www.abc17news.com/news/power-outage-affecting-residents-traffic-lights-in-central-columbia/762967926"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in central Columbia"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "rodent",
+  "cause": "animal",
+  "cs1_row": 1998,
+  "customers": null,
+  "date": "2014-03-14",
+  "date_precision": "day",
+  "duration_min": 180,
+  "fire": true,
+  "geo": {
+    "geonames_id": 6087844,
+    "lat": 49.20678,
+    "lon": -122.91092,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1998",
+  "notes": "pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "New Westminster",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newwestrecord.ca",
+      "url": "http://www.newwestrecord.ca/news/new-west-neighbourhood-can-blame-rodent-for-power-outage-1.897690"
+    }
+  ],
+  "status": "published",
+  "title": "New West neighbourhood can blame rodent for power outage"
+}

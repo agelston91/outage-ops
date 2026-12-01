@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1154,
+  "customers": null,
+  "date": "2016-04-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4982753,
+    "lat": 43.67703,
+    "lon": -70.37116,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1154",
+  "notes": "\"electrical explosion\"",
+  "origin": "cs1",
+  "place": {
+    "city": "Westbrook",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wgme.com",
+      "url": "http://wgme.com/news/local/squirrel-causes-power-outages-in-wesbrook"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outages in Westbrook"
+}

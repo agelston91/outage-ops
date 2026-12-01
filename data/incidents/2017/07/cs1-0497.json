@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 497,
+  "customers": null,
+  "date": "2017-07-14",
+  "date_precision": "day",
+  "duration_min": 132,
+  "geo": {
+    "geonames_id": 5257754,
+    "lat": 42.68279,
+    "lon": -89.01872,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0497",
+  "origin": "cs1",
+  "place": {
+    "city": "Janesville",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gazettextra.com",
+      "url": "http://www.gazettextra.com/20170714/update_power_restored_along_milton_avenue_in_janesville"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "UPDATE: Power restored along Milton Avenue in Janesville"
+}

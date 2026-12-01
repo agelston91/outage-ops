@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 511,
+  "customers": 700,
+  "date": "2017-07-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 633679,
+    "lat": 60.45148,
+    "lon": 22.26869,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0511",
+  "origin": "cs1",
+  "place": {
+    "city": "Turku",
+    "country": "FI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ts.fi",
+      "url": "http://www.ts.fi/uutiset/paikalliset/3579436/Orava+vei+sahkot+noin+700+taloudelta+Turussa"
+    }
+  ],
+  "status": "published",
+  "title": "The squirrel took an economy electricity to about 700 in Turku"
+}

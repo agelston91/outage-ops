@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 422,
+  "customers": 252,
+  "date": "2017-08-20",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 44.37734,
+    "lon": -121.65366,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0422",
+  "origin": "cs1",
+  "place": {
+    "city": "Black Butte Ranch",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/CentralElectric/status/899320316031258624"
+    }
+  ],
+  "status": "published",
+  "title": "Service Back @ Black Butte Ranch 252 accts in service @ 9:15, 2 hours after start. Squirrel caused outage."
+}

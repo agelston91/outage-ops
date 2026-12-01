@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1174,
+  "customers": 360,
+  "date": "2016-04-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4957280,
+    "lat": 44.79884,
+    "lon": -68.77265,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1174",
+  "origin": "cs1",
+  "place": {
+    "city": "Bangor",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/emerame/status/716300609725546497"
+    }
+  ],
+  "status": "published",
+  "title": "Street lights go dark during downtown Bangor power outage"
+}

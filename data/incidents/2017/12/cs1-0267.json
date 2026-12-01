@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 267,
+  "customers": null,
+  "date": "2017-12-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5151174,
+    "lat": 41.33033,
+    "lon": -80.72536,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0267",
+  "origin": "cs1",
+  "place": {
+    "city": "Cortland",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wfmj.com",
+      "url": "http://www.wfmj.com/story/36988668/power-restored-to-thousands-in-trumbull-county"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to thousands in Trumbull County"
+}

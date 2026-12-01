@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1990,
+  "customers": 4900,
+  "date": "2014-03-28",
+  "date_precision": "day",
+  "duration_min": 25,
+  "geo": {
+    "geonames_id": 4917592,
+    "lat": 40.10532,
+    "lon": -85.68025,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1990",
+  "origin": "cs1",
+  "place": {
+    "city": "Anderson",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "heraldbulletin.com",
+      "url": "http://www.heraldbulletin.com/archives/squirrel-knocks-out-power-in-edgewood-anderson/article_580fbc8e-7b87-5d68-a3cd-e5956d0f4528.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Squirrel knocks out power in Edgewood, Anderson"
+}

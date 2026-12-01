@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2549,
+  "customers": null,
+  "date": "1999-05-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2950159,
+    "lat": 52.52437,
+    "lon": 13.41053,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2549",
+  "origin": "cs1",
+  "place": {
+    "city": "Wesertal",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "connection.ebscohost.com",
+      "url": "http://connection.ebscohost.com/c/articles/1897482/squirrel-cuts-power-supply"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cuts power supply"
+}

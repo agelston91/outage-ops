@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 561,
+  "customers": 11000,
+  "date": "2017-06-15",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 1269743,
+    "lat": 22.71792,
+    "lon": 75.8333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0561",
+  "origin": "cs1",
+  "place": {
+    "city": "Indore",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesofindia.indiatimes.com",
+      "url": "http://timesofindia.indiatimes.com/city/indore/snake-disrupts-power-supply/articleshow/59185090.cms"
+    }
+  ],
+  "status": "published",
+  "title": "Snake disrupts power supply"
+}

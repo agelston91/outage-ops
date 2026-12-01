@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1553,
+  "customers": 5000,
+  "date": "2015-05-27",
+  "date_precision": "day",
+  "duration_min": 335,
+  "geo": {
+    "geonames_id": 4280539,
+    "lat": 39.04833,
+    "lon": -95.67804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1553",
+  "origin": "cs1",
+  "place": {
+    "city": "Topeka",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wibw.com",
+      "url": "http://www.wibw.com/home/headlines/Nearly-5000-Affected-By-Westar-Outages-305149091.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird, Squirrel Blamed For Outage Affecting 5,000; Power Restored"
+}

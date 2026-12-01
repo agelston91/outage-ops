@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1148,
+  "customers": null,
+  "date": "2016-04-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6119109,
+    "lat": 50.45008,
+    "lon": -104.6178,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1148",
+  "origin": "cs1",
+  "place": {
+    "city": "Regina",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/SaskPower/status/723591908711243777"
+    }
+  ],
+  "status": "published",
+  "title": "Cause:Animal interference. Status:All power restored"
+}

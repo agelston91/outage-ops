@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1461,
+  "customers": null,
+  "date": "2015-07-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4143861,
+    "lat": 39.68372,
+    "lon": -75.74966,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1461",
+  "notes": "police surveillance camera outage",
+  "origin": "cs1",
+  "place": {
+    "city": "Newark",
+    "country": "US",
+    "region": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newarkpostonline.com",
+      "url": "http://www.newarkpostonline.com/news/article_a0b8bdfe-6f41-55d7-945f-4a4a561ee4ea.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "government"
+  ],
+  "title": "Squirrel temporarily takes out city's surveillance cameras"
+}

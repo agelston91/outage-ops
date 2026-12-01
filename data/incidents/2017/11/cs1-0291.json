@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 291,
+  "customers": 110,
+  "date": "2017-11-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5088377,
+    "lat": 42.93648,
+    "lon": -71.05339,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0291",
+  "origin": "cs1",
+  "place": {
+    "city": "Kingston",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/930819053685563393"
+    }
+  ],
+  "status": "published",
+  "title": "All #KingstonNH customers have been restored. The outage was caused by a squirrel."
+}

@@ -1,0 +1,41 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 46,
+  "customers": 7500,
+  "date": "2018-09-17",
+  "date_precision": "day",
+  "duration_min": 165,
+  "geo": {
+    "geonames_id": 4335045,
+    "lat": 29.95465,
+    "lon": -90.07507,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0046",
+  "origin": "cs1",
+  "place": {
+    "city": "New Orleans",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theadvocate.com",
+      "url": "https://www.theadvocate.com/new_orleans/news/article_7a06c302-ba88-11e8-90d8-8b5b8dd6d059.html"
+    },
+    {
+      "publisher": "nola.com",
+      "url": "https://www.nola.com/business/index.ssf/2018/09/power_outage_midcity_uptown.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Power restored to 7,500 New Orleans customers after 'unusual' cat intrusion, Entergy says"
+}

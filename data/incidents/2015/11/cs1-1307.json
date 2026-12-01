@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1307,
+  "customers": 1700,
+  "date": "2015-11-06",
+  "date_precision": "day",
+  "duration_min": 480,
+  "geo": {
+    "geonames_id": 5264241,
+    "lat": 44.55996,
+    "lon": -90.59625,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1307",
+  "origin": "cs1",
+  "place": {
+    "city": "Neillsville",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "weau.com",
+      "url": "http://www.weau.com/home/headlines/Xcel-outages-leaves-Neillsville-residents-without-power-341794442.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "courthouse"
+  ],
+  "title": "Power outage in Neillsville;  Courthouse closed Friday"
+}

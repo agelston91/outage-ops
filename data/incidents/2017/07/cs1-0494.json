@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 494,
+  "customers": null,
+  "date": "2017-07-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4646571,
+    "lat": 36.01036,
+    "lon": -84.26964,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0494",
+  "origin": "cs1",
+  "place": {
+    "city": "Oak Ridge",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oakridger.com",
+      "url": "http://www.oakridger.com/news/20170715/power-restored-in-oak-ridge"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "A power outage occurred on Saturday, July 15, at approximately 12:40 p.m."
+}

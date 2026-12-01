@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 44,
+  "customers": 2900,
+  "date": "2018-10-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5098745,
+    "lat": 40.85399,
+    "lon": -74.82906,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0044",
+  "origin": "cs1",
+  "place": {
+    "city": "Hackettstown",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "https://www.upi.com/Odd_News/2018/10/15/Squirrel-knocks-out-power-to-2296-in-New-Jersey/4351539628341/#ixzz5dFoqxguV"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 2,296 in New Jersey"
+}

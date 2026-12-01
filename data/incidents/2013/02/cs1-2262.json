@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 2262,
+  "customers": 8000,
+  "date": "2013-02-06",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "geonames_id": 3471395,
+    "lat": -22.57306,
+    "lon": -47.1725,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2262",
+  "origin": "cs1",
+  "place": {
+    "city": "Artur Nogueira",
+    "country": "BR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nogueirense.com.br",
+      "url": "http://nogueirense.com.br/curto-circuito-causado-por-animal-interrompe-energia-em-artur-nogueira/"
+    }
+  ],
+  "status": "published",
+  "title": "Short circuit caused by animals interrupts power in Artur Nogueira"
+}

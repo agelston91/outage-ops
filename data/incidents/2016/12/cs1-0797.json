@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 797,
+  "customers": null,
+  "date": "2016-12-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4669635,
+    "lat": 32.44874,
+    "lon": -99.73314,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-0797",
+  "origin": "cs1",
+  "place": {
+    "city": "Abilene",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bigcountryhomepage.com",
+      "url": "http://www.bigcountryhomepage.com/news/breaking-news/power-out-at-taylor-county-sherifs-office-911-still-working/631678123"
+    }
+  ],
+  "status": "published",
+  "title": "Power Restored at Taylor County Sheriff's Office, Squirrel to Blame"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1555,
+  "customers": null,
+  "date": "2015-05-26",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "lat": 8.9936,
+    "lon": -79.51973,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1555",
+  "origin": "cs1",
+  "place": {
+    "city": "Panama City",
+    "country": "PA",
+    "region": "Chiriquí"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "elcomercio.pe",
+      "url": "http://elcomercio.pe/mundo/actualidad/serpiente-dejo-sin-energia-electrica-provincia-panama-noticia-1814118"
+    }
+  ],
+  "status": "published",
+  "title": "Serpiente dejó sin energía eléctrica a una provincia de Panamá"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1666,
+  "customers": null,
+  "date": "2015-01-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 49.34783,
+    "lon": -124.44231,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1666",
+  "notes": "4 swans and 3 power outages in less than a week",
+  "origin": "cs1",
+  "place": {
+    "city": "Meadowood",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pqbnews.com",
+      "url": "http://www.pqbnews.com/news/289465301.html"
+    }
+  ],
+  "species": "Swan (Trumpeter)",
+  "status": "published",
+  "title": "A trumpeter swan met its demise and cut power"
+}

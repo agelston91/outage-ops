@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1973,
+  "customers": 600,
+  "date": "2014-04-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4907959,
+    "lat": 42.27113,
+    "lon": -89.094,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1973",
+  "origin": "cs1",
+  "place": {
+    "city": "Rockford",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mystateline.com",
+      "url": "http://www.mystateline.com/news/update-squirrel-causes-morning-power-outage"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals",
+    "school"
+  ],
+  "title": "UPDATE: Squirrel Causes Morning Power Outage"
+}

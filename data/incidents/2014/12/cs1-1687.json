@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1687,
+  "customers": 3200,
+  "date": "2014-12-22",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5570160,
+    "lat": 40.58654,
+    "lon": -122.39168,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1687",
+  "origin": "cs1",
+  "place": {
+    "city": "Redding",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krcrtv.com",
+      "url": "http://www.krcrtv.com/news/local/3200-reu-customers-experiencing-power-outage/30354488"
+    }
+  ],
+  "status": "published",
+  "title": "3,200 REU customers experiencing power outage"
+}

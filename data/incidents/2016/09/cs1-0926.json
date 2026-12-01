@@ -1,0 +1,39 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 926,
+  "customers": 2000,
+  "date": "2016-09-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4776222,
+    "lat": 36.84681,
+    "lon": -76.28522,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0926",
+  "notes": "Norfolk International Airport",
+  "origin": "cs1",
+  "place": {
+    "city": "Norfolk",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pilotonline.com",
+      "url": "http://pilotonline.com/news/local/crows-cause-power-outage-at-norfolk-international-airport/article_b32692c1-8300-5d05-a364-3b487299992c.html"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "targets": [
+    "airport"
+  ],
+  "title": "Crows cause power outage at Norfolk International Airport"
+}

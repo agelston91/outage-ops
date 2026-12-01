@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2566,
+  "customers": 250,
+  "date": "1990-02-06",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4509177,
+    "lat": 39.96118,
+    "lon": -82.99879,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-2566",
+  "origin": "cs1",
+  "place": {
+    "city": "Center Township",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.google.com",
+      "url": "https://news.google.com/newspapers?nid=799&dat=19900206&id=JntPAAAAIBAJ&sjid=vlEDAAAAIBAJ&pg=4201,3890568&hl=en"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Owl Causes power outage"
+}

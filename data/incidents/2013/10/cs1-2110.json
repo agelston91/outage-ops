@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2110,
+  "customers": 3900,
+  "date": "2013-10-04",
+  "date_precision": "day",
+  "duration_min": 190,
+  "geo": {
+    "lat": 32.09227,
+    "lon": -92.11661,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-2110",
+  "origin": "cs1",
+  "place": {
+    "city": "Caldwell Parish",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thenewsstar.com",
+      "url": "http://www.thenewsstar.com/article/20131004/NEWS01/310040036/Power-outage-strikes-most-Caldwell-Parish?nclick_check=1"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to Caldwell Parish"
+}

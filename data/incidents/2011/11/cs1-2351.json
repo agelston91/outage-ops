@@ -1,0 +1,31 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2351,
+  "date": "2011-11-16",
+  "date_precision": "day",
+  "geo": {
+    "lat": 39.01003,
+    "lon": -88.15381,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-2351",
+  "origin": "cs1",
+  "place": {
+    "city": "Jasper County",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "pressmentor.com",
+      "url": "http://www.pressmentor.com/news/x1944400633/Power-Outage"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage"
+}

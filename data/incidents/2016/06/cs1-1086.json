@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1086,
+  "customers": 6426,
+  "date": "2016-06-07",
+  "date_precision": "day",
+  "duration_min": 111,
+  "geo": {
+    "geonames_id": 2174003,
+    "lat": -27.46794,
+    "lon": 153.02809,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1086",
+  "origin": "cs1",
+  "place": {
+    "city": "South Burnett",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "southburnetttimes.com.au",
+      "url": "http://www.southburnetttimes.com.au/news/properties-without-power-across-south-burnett/3040473/"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Cause of South Burnett power outage identified"
+}

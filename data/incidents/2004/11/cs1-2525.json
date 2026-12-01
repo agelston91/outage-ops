@@ -1,0 +1,33 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 2525,
+  "date": "2004-11-11",
+  "date_precision": "day",
+  "duration_min": 100,
+  "geo": {
+    "geonames_id": 2690960,
+    "lat": 58.53706,
+    "lon": 15.03649,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-2525",
+  "origin": "cs1",
+  "place": {
+    "city": "Motala",
+    "country": "SE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thelocal.se",
+      "url": "http://www.thelocal.se/20041111/616"
+    }
+  ],
+  "status": "published",
+  "title": "Munching Swedish beaver causes blackout"
+}

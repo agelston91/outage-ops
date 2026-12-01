@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 80,
+  "date": "2018-08-08",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5000947,
+    "lat": 46.54354,
+    "lon": -87.39542,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0080",
+  "origin": "cs1",
+  "place": {
+    "city": "Marquette",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "uppermichiganssource.com",
+      "url": "https://www.uppermichiganssource.com/content/news/Squirrel-causes-power-surge-in-Marquette-early-this-morning-490367201.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power surge in Marquette early this morning"
+}

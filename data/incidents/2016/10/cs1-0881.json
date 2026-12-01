@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 881,
+  "customers": null,
+  "date": "2016-10-22",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 2068655,
+    "lat": -14.46517,
+    "lon": 132.26347,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0881",
+  "origin": "cs1",
+  "place": {
+    "city": "Katherine",
+    "country": "AU",
+    "region": "NT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "katherinetimes.com.au",
+      "url": "http://www.katherinetimes.com.au/story/4244419/hungry-snake-takes-down-town/?cs=1459"
+    }
+  ],
+  "species": "Olive Python",
+  "status": "published",
+  "title": "Hungry python triggers power blackout"
+}

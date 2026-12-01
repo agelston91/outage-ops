@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1163,
+  "date": "2016-04-10",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5746545,
+    "lat": 45.52345,
+    "lon": -122.67621,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1163",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/portlandgeneral/status/719578509329448962"
+    }
+  ],
+  "status": "published",
+  "title": "Looks like a squirrel caused the outage."
+}

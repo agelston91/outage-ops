@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1496,
+  "customers": null,
+  "date": "2015-06-29",
+  "date_precision": "day",
+  "duration_min": 15,
+  "geo": {
+    "lat": 42.68279,
+    "lon": -89.01872,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1496",
+  "origin": "cs1",
+  "place": {
+    "city": "Jainsville",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gazettextra.com",
+      "url": "http://www.gazettextra.com/article/20150629/ARTICLES/150629737"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel apparently had shorted out the transformer"
+}

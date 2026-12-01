@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1926,
+  "customers": 2000,
+  "date": "2014-05-28",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4330145,
+    "lat": 30.22409,
+    "lon": -92.01984,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1926",
+  "origin": "cs1",
+  "place": {
+    "city": "Lafayette",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "katc.com",
+      "url": "http://www.katc.com/news/lus-snake-to-blame-for-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "LUS: Snake to blame for power outage"
+}

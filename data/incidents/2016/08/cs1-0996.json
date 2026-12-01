@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 996,
+  "customers": 1000,
+  "date": "2016-08-01",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5225857,
+    "lat": 45.4647,
+    "lon": -98.48648,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0996",
+  "notes": "A hawk carrying its food",
+  "origin": "cs1",
+  "place": {
+    "city": "Aberdeen",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.aberdeennews.com",
+      "url": "http://m.aberdeennews.com/entertainment/videos/raw-video-aberdeen-police-direct-traffic-after-power-outage/video_5d8bbcc2-5825-11e6-ac30-239846f24aa7.html"
+    }
+  ],
+  "species": "Hawk",
+  "status": "published",
+  "title": "RAW VIDEO: Aberdeen police direct traffic after power outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 252,
+  "customers": null,
+  "date": "2017-12-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4535740,
+    "lat": 35.65283,
+    "lon": -97.4781,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0252",
+  "origin": "cs1",
+  "place": {
+    "city": "Edmond",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/OGandE/status/943899110947590144"
+    }
+  ],
+  "status": "published",
+  "title": "Outage in north Oklahoma City/Edmond area has been restored"
+}

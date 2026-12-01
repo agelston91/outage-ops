@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2416,
+  "customers": null,
+  "date": "2010-08-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4581023,
+    "lat": 32.91851,
+    "lon": -80.02203,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2416",
+  "origin": "cs1",
+  "place": {
+    "city": "Hanahan",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abcnews4.com",
+      "url": "http://www.abcnews4.com/story/13073631/squirrel-chews-through-power-line-shutting-down-school"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel Chews Through Power Line Shutting Down School"
+}

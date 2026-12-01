@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1572,
+  "customers": 29000,
+  "date": "2015-05-17",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 2179537,
+    "lat": -41.28664,
+    "lon": 174.77557,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-1572",
+  "origin": "cs1",
+  "place": {
+    "city": "Waikato",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/waikato-times/68620433/power-cut-hits-waikato"
+    }
+  ],
+  "status": "published",
+  "title": "Bird takes out power to 29,000 Waikato homes"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1949,
+  "customers": 900,
+  "date": "2014-05-08",
+  "date_precision": "day",
+  "duration_min": 570,
+  "geo": {
+    "geonames_id": 4259418,
+    "lat": 39.76838,
+    "lon": -86.15804,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1949",
+  "origin": "cs1",
+  "place": {
+    "city": "White Township",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "indianagazette.com",
+      "url": "http://www.indianagazette.com/mobile/news/indiana-news/raccoon-blamed-for-outage,19827680/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon blamed for outage"
+}

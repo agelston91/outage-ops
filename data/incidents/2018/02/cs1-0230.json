@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 230,
+  "customers": 60,
+  "date": "2018-02-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2964574,
+    "lat": 53.33306,
+    "lon": -6.24889,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0230",
+  "origin": "cs1",
+  "place": {
+    "city": "Fermanagh",
+    "country": "IE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fermanaghherald.com",
+      "url": "http://fermanaghherald.com/2018/02/power-cuts-confused-swans-fly-deaths/"
+    }
+  ],
+  "status": "published",
+  "title": "Power cur as confused swans fly to their death"
+}

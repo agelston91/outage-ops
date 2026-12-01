@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1835,
+  "date": "2014-07-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5809844,
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1835",
+  "origin": "cs1",
+  "place": {
+    "city": "Seattle",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "therepublic.com",
+      "url": "http://www.therepublic.com/view/story/e3d79662126b4fa19d6b8e5dd4068132/AK--Eagle-Ketchikan-Outage"
+    }
+  ],
+  "species": "Bald Eagle",
+  "status": "published",
+  "title": "Bald eagle strikes power line causing power outage"
+}

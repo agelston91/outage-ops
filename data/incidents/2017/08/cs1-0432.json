@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 432,
+  "customers": null,
+  "date": "2017-08-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 42.70087,
+    "lon": -82.95909,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0432",
+  "origin": "cs1",
+  "place": {
+    "city": "Macomb",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "macombdaily.com",
+      "url": "http://www.macombdaily.com/general-news/20170815/power-outage-in-macomb-township-caused-by-animal-damaging-equipment"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage in Macomb Township caused by animal damaging equipment"
+}

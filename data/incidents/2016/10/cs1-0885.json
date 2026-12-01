@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 885,
+  "customers": 27000,
+  "date": "2016-10-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5419384,
+    "lat": 39.73915,
+    "lon": -104.9847,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0885",
+  "origin": "cs1",
+  "place": {
+    "city": "Denver",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "denverpost.com",
+      "url": "http://www.denverpost.com/2016/10/21/aurora-power-outage-raccoon-electrocuted/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to nearly 27,000 Denver and Aurora residents after raccoon trips transformer"
+}

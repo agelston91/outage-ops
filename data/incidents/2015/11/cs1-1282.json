@@ -1,0 +1,35 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1282,
+  "customers": 1913,
+  "date": "2015-11-26",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 5454711,
+    "lat": 35.08449,
+    "lon": -106.65114,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1282",
+  "origin": "cs1",
+  "place": {
+    "city": "Albuquerque",
+    "country": "US",
+    "region": "NM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kob.com",
+      "url": "http://www.kob.com/article/stories/s3975193.shtml#.VljPlHarSJB"
+    }
+  ],
+  "status": "published",
+  "title": "PNM: Power restored to ABQ customers"
+}

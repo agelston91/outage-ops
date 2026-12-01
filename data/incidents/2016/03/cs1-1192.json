@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1192,
+  "customers": 4500,
+  "date": "2016-03-11",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5258393,
+    "lat": 42.58474,
+    "lon": -87.82119,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1192",
+  "origin": "cs1",
+  "place": {
+    "city": "Kenosha",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kenoshanews.com",
+      "url": "http://www.kenoshanews.com/news/wildlife_interference_leads_to_large_power_outage_486994530.php"
+    }
+  ],
+  "status": "published",
+  "title": "‘Wildlife interference’ leads to large power outage"
+}

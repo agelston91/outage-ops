@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 263,
+  "customers": 1100,
+  "date": "2017-12-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2063523,
+    "lat": -31.95224,
+    "lon": 115.8614,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0263",
+  "origin": "cs1",
+  "place": {
+    "city": "Perth",
+    "country": "AU",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "watoday.com.au",
+      "url": "http://www.watoday.com.au/wa-news/thousands-of-perth-homes-lose-power-after-bird-flies-into-transformer-20171208-h019gm.html"
+    }
+  ],
+  "status": "published",
+  "title": "Thousands of Perth homes lose power after 'bird flies into transformer'"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 34,
+  "customers": 12500,
+  "date": "2018-11-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5128581,
+    "lat": 40.71427,
+    "lon": -74.00597,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0034",
+  "origin": "cs1",
+  "place": {
+    "city": "Erie",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "buffalonews.com",
+      "url": "https://buffalonews.com/2018/11/18/more-than-12500-without-power-in-erie-county/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power for more than 12,500 in Erie County"
+}

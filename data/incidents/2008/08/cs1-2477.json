@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2477,
+  "customers": null,
+  "date": "2008-08-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4805033,
+    "lat": 38.92594,
+    "lon": -79.84673,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2477",
+  "origin": "cs1",
+  "place": {
+    "city": "Elkins",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theintermountain.com",
+      "url": "http://www.theintermountain.com/page/content.detail/id/509296.html?nav=5014"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed for Cable Outage"
+}

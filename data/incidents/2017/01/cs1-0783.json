@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 783,
+  "customers": 1300,
+  "date": "2017-01-11",
+  "date_precision": "day",
+  "duration_min": 130,
+  "geo": {
+    "geonames_id": 4274994,
+    "lat": 39.18361,
+    "lon": -96.57167,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0783",
+  "origin": "cs1",
+  "place": {
+    "city": "Manhattan",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "themercury.com",
+      "url": "http://themercury.com/articles/squirrel-blamed-for-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage"
+}

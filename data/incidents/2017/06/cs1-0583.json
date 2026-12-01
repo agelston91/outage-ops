@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 583,
+  "customers": 1,
+  "date": "2017-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 47.57093,
+    "lon": -122.38652,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0583",
+  "origin": "cs1",
+  "place": {
+    "city": "West Seattle",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westseattleblog.com",
+      "url": "http://westseattleblog.com/2017/06/about-last-nights-mystery-flashboom/"
+    }
+  ],
+  "status": "published",
+  "title": "About last night’s mystery flash/boom"
+}

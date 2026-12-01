@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 103,
+  "customers": 1300,
+  "date": "2018-07-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 633679,
+    "lat": 60.45148,
+    "lon": 22.26869,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0103",
+  "origin": "cs1",
+  "place": {
+    "city": "Turku",
+    "country": "FI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ts.fi",
+      "url": "http://www.ts.fi/uutiset/paikalliset/4017341/Perjantai+13+paiva+alkoi+Turussa+orava+karistyi+muuntamoon+sahkot+poikki+1+600+taloudelta"
+    }
+  ],
+  "status": "published",
+  "title": "Friday, 13th, began in Turku: the squirrel dropped to the transformer, electricity fell out of 1,600 economics"
+}

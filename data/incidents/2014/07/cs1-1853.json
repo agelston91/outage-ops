@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1853,
+  "customers": null,
+  "date": "2014-07-13",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5506956,
+    "lat": 36.17497,
+    "lon": -115.13722,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1853",
+  "origin": "cs1",
+  "place": {
+    "city": "Lahanton",
+    "country": "US",
+    "region": "NV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "nevadaappeal.com",
+      "url": "http://www.nevadaappeal.com/news/local/12215028-113/power-hawk-outage-area"
+    }
+  ],
+  "species": "Hawk",
+  "status": "published",
+  "title": "Hawk is the cause of power outage"
+}

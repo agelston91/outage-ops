@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1897,
+  "customers": 1350,
+  "date": "2014-06-16",
+  "date_precision": "day",
+  "duration_min": 140,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5399020,
+    "lat": 37.9577,
+    "lon": -121.29078,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1897",
+  "notes": "fire, bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Stockton",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "recordnet.com",
+      "url": "http://www.recordnet.com/apps/pbcs.dll/article?AID=/20140616/A_NEWS/406160308"
+    }
+  ],
+  "species": "Eagle",
+  "status": "published",
+  "title": "Fiery blowout downs power for hours near downtown Stockton"
+}

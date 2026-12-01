@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1676,
+  "customers": 1049,
+  "date": "2015-01-07",
+  "date_precision": "day",
+  "duration_min": 93,
+  "geo": {
+    "geonames_id": 5604045,
+    "lat": 42.8713,
+    "lon": -112.44553,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1676",
+  "origin": "cs1",
+  "place": {
+    "city": "Pocatello",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "idahostatejournal.com",
+      "url": "http://www.idahostatejournal.com/news/local/goose-cooks-power-line-in-pocatello/article_5071c95a-95cb-11e4-b93e-63183d200219.html"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Goose cooks power line in Pocatello"
+}

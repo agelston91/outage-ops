@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2503,
+  "customers": 10000,
+  "date": "2007-01-30",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "lat": 58.30194,
+    "lon": -134.41972,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2503",
+  "notes": "a deer's head in its talons.",
+  "origin": "cs1",
+  "place": {
+    "city": "Juneau",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2007/01/30/Over-confident-eagle-blacks-out-Juneau/53771170186710/"
+    }
+  ],
+  "species": "Bald Eagle",
+  "status": "published",
+  "title": "Over-confident eagle blacks out Juneau"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1665,
+  "customers": 2341,
+  "date": "2015-01-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6324729,
+    "lat": 44.64269,
+    "lon": -63.57688,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1665",
+  "origin": "cs1",
+  "place": {
+    "city": "Halifax",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/m/news/canada/nova-scotia/halifax-power-outage-caused-by-seagull-hitting-2-lines-1.2906848"
+    }
+  ],
+  "species": "Seagull",
+  "status": "published",
+  "title": "Halifax power outage caused by seagull hitting 2 lines"
+}

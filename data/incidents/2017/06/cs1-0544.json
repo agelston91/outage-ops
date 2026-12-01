@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 544,
+  "customers": null,
+  "date": "2017-06-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6173331,
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0544",
+  "origin": "cs1",
+  "place": {
+    "city": "Vancouver",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/bchydro/status/879051224062074880"
+    }
+  ],
+  "status": "published",
+  "title": "Update #Vancouver: crews are making repairs after a bird contacted our lines and caused significant damage."
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 867,
+  "customers": 1450,
+  "date": "2016-10-30",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4994325,
+    "lat": 43.06307,
+    "lon": -86.22839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0867",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Haven",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "grandhaventribune.com",
+      "url": "http://www.grandhaventribune.com/Law-Enforcement/2016/10/30/Squirrel-tree-limbs-to-blame-for-outages-in-Grand-Haven-and-Ferrysburg.html?ci=stream&lp=3&p=1"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "library"
+  ],
+  "title": "Squirrel, tree limbs to blame for outages in Grand Haven and Ferrysburg"
+}

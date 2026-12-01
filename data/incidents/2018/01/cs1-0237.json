@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 237,
+  "customers": null,
+  "date": "2018-01-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 658225,
+    "lat": 60.16952,
+    "lon": 24.93545,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0237",
+  "origin": "cs1",
+  "place": {
+    "city": "Pernon",
+    "country": "FI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "ts.fi",
+      "url": "http://www.ts.fi/uutiset/paikalliset/3794015/Rotta+vei+sahkot+sadoilta+Turussa"
+    }
+  ],
+  "status": "published",
+  "title": "Railways took electricity from hundreds in Turku"
+}

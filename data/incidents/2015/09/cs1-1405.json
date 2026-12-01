@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1405,
+  "customers": null,
+  "date": "2015-09-09",
+  "date_precision": "day",
+  "duration_min": 210,
+  "geo": {
+    "geonames_id": 6141256,
+    "lat": 52.13238,
+    "lon": -106.66892,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1405",
+  "origin": "cs1",
+  "place": {
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/SaskPower/status/641644476532822016"
+    }
+  ],
+  "status": "published",
+  "title": "Cause: Birds/Substation."
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1793,
+  "customers": 1500,
+  "date": "2014-09-16",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 6111529,
+    "lat": 49.97282,
+    "lon": -98.29263,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1793",
+  "origin": "cs1",
+  "place": {
+    "city": "Portage la Prairie",
+    "country": "CA",
+    "region": "MB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "portagedailygraphic.com",
+      "url": "http://www.portagedailygraphic.com/2014/09/16/squirrel-takes-out-west-end"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel takes out west end"
+}

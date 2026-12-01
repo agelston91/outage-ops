@@ -1,0 +1,33 @@
+{
+  "agent": "octopus",
+  "cause": "animal",
+  "cs1_row": 2467,
+  "customers": null,
+  "date": "2008-10-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2939951,
+    "lat": 50.25937,
+    "lon": 10.96384,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2467",
+  "origin": "cs1",
+  "place": {
+    "city": "Coburg",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "telegraph.co.uk",
+      "url": "http://www.telegraph.co.uk/news/newstopics/howaboutthat/3328480/Otto-the-octopus-wrecks-havoc.html"
+    }
+  ],
+  "status": "published",
+  "title": "Otto the octopus wreaks havoc"
+}

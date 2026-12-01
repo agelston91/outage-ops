@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1888,
+  "customers": null,
+  "date": "2014-06-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5130672,
+    "lat": 40.76565,
+    "lon": -73.01511,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1888",
+  "origin": "cs1",
+  "place": {
+    "city": "Patchogue",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/new-york/patchogue/squirrel-causes-electrical-outage-in-patchogue"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Electrical Outage in Patchogue"
+}

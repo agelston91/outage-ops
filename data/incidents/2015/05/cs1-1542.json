@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1542,
+  "customers": 2197,
+  "date": "2015-05-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5008936,
+    "lat": 43.67281,
+    "lon": -84.38055,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1542",
+  "origin": "cs1",
+  "place": {
+    "city": "Sanford",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/saginaw/index.ssf/2015/05/squirrel_in_causes_sanford_pow.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage for 2,197 in Sanford"
+}

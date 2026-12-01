@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1614,
+  "customers": 850,
+  "date": "2015-04-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 54.59682,
+    "lon": -5.92541,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1614",
+  "origin": "cs1",
+  "place": {
+    "city": "Belfast",
+    "country": "IE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.newsletter.co.uk",
+      "url": "http://m.newsletter.co.uk/news/bird-may-have-been-to-blame-for-powercut-1-6673323"
+    }
+  ],
+  "status": "published",
+  "title": "Bird may have been to blame for powercut"
+}

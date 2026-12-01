@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2422,
+  "customers": 5100,
+  "date": "2010-05-09",
+  "date_precision": "day",
+  "duration_min": 15,
+  "geo": {
+    "lat": 47.50024,
+    "lon": -111.30081,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2422",
+  "origin": "cs1",
+  "place": {
+    "city": "Great Falls",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "spokesman.com",
+      "url": "http://www.spokesman.com/stories/2010/may/09/in-brief-boy-lands-on-car-after-3-story-fall/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2400,
+  "customers": null,
+  "date": "2011-01-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4691553,
+    "lat": 29.13358,
+    "lon": -98.15612,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2400",
+  "origin": "cs1",
+  "place": {
+    "city": "Floresville",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wilsoncountynews.com",
+      "url": "http://www.wilsoncountynews.com/news/2011-01-26/Local/FELPS_blames_outage_on_squirrel.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "FELPS blames outage on squirrel"
+}

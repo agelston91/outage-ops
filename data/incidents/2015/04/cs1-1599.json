@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1599,
+  "customers": 7800,
+  "date": "2015-04-16",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 5546220,
+    "lat": 37.10415,
+    "lon": -113.58412,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1599",
+  "origin": "cs1",
+  "place": {
+    "city": "St George",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stgeorgeutah.com",
+      "url": "http://www.stgeorgeutah.com/news/archive/2015/04/16/kss-city-suspects-critter-culprit-in-power-outage-affecting-7800-area-residents/#.VTFeKIr3bCQ"
+    }
+  ],
+  "status": "published",
+  "title": "City suspects critter culprit in power outage affecting 7,800 area residents"
+}

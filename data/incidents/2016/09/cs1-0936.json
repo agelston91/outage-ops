@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 936,
+  "customers": 158,
+  "date": "2016-09-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2654858,
+    "lat": 51.10847,
+    "lon": -4.16131,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0936",
+  "origin": "cs1",
+  "place": {
+    "city": "Braunton",
+    "country": "GB",
+    "region": "North Devon"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "northdevonjournal.co.uk",
+      "url": "http://www.northdevonjournal.co.uk/fallen-power-cables-on-velator-road-braunton-causing-power-cuts-and-affecting-traffic/story-29704996-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Fallen power cables on Velator Road, Braunton, causing power cuts and affecting traffic"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 316,
+  "customers": null,
+  "date": "2017-10-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4497290,
+    "lat": 35.97987,
+    "lon": -78.50972,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0316",
+  "origin": "cs1",
+  "place": {
+    "city": "Wake Forest",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc11.com",
+      "url": "http://abc11.com/over-1000-wake-forest-customers-without-power-squirrel-damages-transformer/2578762/"
+    }
+  ],
+  "status": "published",
+  "title": "Over 1,000 Wake Forest customers without power, squirrel damages transformer"
+}

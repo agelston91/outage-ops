@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2364,
+  "customers": 15000,
+  "date": "2011-09-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1856057,
+    "lat": 35.18147,
+    "lon": 136.90641,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2364",
+  "origin": "cs1",
+  "place": {
+    "city": "Nagoya",
+    "country": "JP",
+    "region": "Aichi"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "telegraph.co.uk",
+      "url": "http://www.telegraph.co.uk/news/worldnews/asia/japan/8789060/Bird-droppings-cause-power-cut-in-thousands-of-homes.html"
+    }
+  ],
+  "species": "Bird droppings",
+  "status": "published",
+  "title": "Bird droppings cause power cut in thousands of homes"
+}

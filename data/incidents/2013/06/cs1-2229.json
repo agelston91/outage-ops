@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2229,
+  "date": "2013-06-07",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4771075,
+    "lat": 37.41375,
+    "lon": -79.14225,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2229",
+  "origin": "cs1",
+  "place": {
+    "city": "Lynchburg",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "mobi.newsadvance.com",
+      "url": "http://mobi.newsadvance.com/advance/pm_119526/contentdetail.htm?contentguid=4zjaPN1G"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes more than 2300 in Lynchburg to lose power"
+}

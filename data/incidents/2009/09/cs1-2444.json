@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2444,
+  "customers": null,
+  "date": "2009-09-29",
+  "date_precision": "day",
+  "duration_min": 360,
+  "geo": {
+    "geonames_id": 4992982,
+    "lat": 43.01253,
+    "lon": -83.68746,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2444",
+  "origin": "cs1",
+  "place": {
+    "city": "Flint",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/flint/index.ssf/2009/09/power_outage_forces_flint_hosp.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Power outage forces Flint hospital to outsource surgery Monday night"
+}

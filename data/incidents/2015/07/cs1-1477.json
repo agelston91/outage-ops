@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1477,
+  "customers": 900,
+  "date": "2015-07-14",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 54.44709,
+    "lon": -6.387,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1477",
+  "origin": "cs1",
+  "place": {
+    "city": "Lurgan",
+    "country": "IE",
+    "region": "County Armagh"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lurganmail.co.uk",
+      "url": "http://www.lurganmail.co.uk/news/local-news/squirrel-causes-power-outage-1-6848971"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

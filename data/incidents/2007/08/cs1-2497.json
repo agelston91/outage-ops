@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2497,
+  "customers": 1588,
+  "date": "2007-08-07",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 5525577,
+    "lat": 33.57786,
+    "lon": -101.85517,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2497",
+  "origin": "cs1",
+  "place": {
+    "city": "Lubbock",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2007/08/07/Snake-blamed-for-Texas-power-woes/61021186514961/"
+    }
+  ],
+  "species": "Bull Snake",
+  "status": "published",
+  "title": "Snake blamed for Texas power woes"
+}

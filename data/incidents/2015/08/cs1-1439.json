@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1439,
+  "customers": 874,
+  "date": "2015-08-12",
+  "date_precision": "day",
+  "duration_min": 145,
+  "geo": {
+    "geonames_id": 4996306,
+    "lat": 42.64059,
+    "lon": -84.51525,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1439",
+  "origin": "cs1",
+  "place": {
+    "city": "Holt",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "lansingstatejournal.com",
+      "url": "http://www.lansingstatejournal.com/story/news/local/2015/08/12/holt-area-power-outages/31523417/"
+    }
+  ],
+  "species": "Crane (Sandhill)",
+  "status": "published",
+  "title": "Power restored in Holt area after lines struck by crane"
+}

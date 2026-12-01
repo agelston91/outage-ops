@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 860,
+  "customers": 12,
+  "date": "2016-11-03",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4931429,
+    "lat": 42.08343,
+    "lon": -71.01838,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0860",
+  "origin": "cs1",
+  "place": {
+    "city": "Brockton",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/massachusetts/brockton/bird-leads-power-outage-brockton"
+    }
+  ],
+  "status": "published",
+  "title": "Bird Leads to Power Outage in Brockton"
+}

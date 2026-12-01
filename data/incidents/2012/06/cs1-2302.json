@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2302,
+  "date": "2012-06-27",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4381982,
+    "lat": 38.95171,
+    "lon": -92.33407,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2302",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbia",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "columbiatribune.com",
+      "url": "http://www.columbiatribune.com/news/2012/jun/27/hopping-squirrel-leads-to-electrical-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Hopping squirrel leads to electrical outage"
+}

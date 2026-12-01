@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 124,
+  "customers": 2000,
+  "date": "2018-06-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4843811,
+    "lat": 41.18454,
+    "lon": -73.13317,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0124",
+  "origin": "cs1",
+  "place": {
+    "city": "Stratford",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stratfordstar.com",
+      "url": "https://www.stratfordstar.com/82387/bird-causes-power-outage-in-stratford-on-tuesday/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage in Stratford on Tuesday"
+}

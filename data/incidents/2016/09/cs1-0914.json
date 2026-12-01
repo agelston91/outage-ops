@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 914,
+  "customers": 800,
+  "date": "2016-09-26",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4048662,
+    "lat": 37.08339,
+    "lon": -88.60005,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0914",
+  "notes": "trapped in elevator",
+  "origin": "cs1",
+  "place": {
+    "city": "Paducah",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westkentuckystar.com",
+      "url": "http://www.westkentuckystar.com/News/Local-Regional/McCracken-County/Squirrel-Apprently-Causes-Power-Outage-in-Paducah.aspx"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Apparently Causes Power Outage in Paducah"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1618,
+  "customers": 30000,
+  "date": "2015-04-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5591778,
+    "lat": 43.69544,
+    "lon": -116.35401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1618",
+  "origin": "cs1",
+  "place": {
+    "city": "Eagle",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kboi2.com",
+      "url": "http://www.kboi2.com/news/local/Bird-or-some-kind-of-furry-creature-likely-cause-of-huge-power-outage-298323051.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird likely caused huge power outage, Idaho Power says"
+}

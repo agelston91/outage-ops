@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2347,
+  "date": "2011-12-01",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4685907,
+    "lat": 33.21484,
+    "lon": -97.13307,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2347",
+  "origin": "cs1",
+  "place": {
+    "city": "Denton",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dentonrc.com",
+      "url": "http://www.dentonrc.com/local-news/local-news-headlines/20111201-power-outage-affects-unt-downtown-denton.ece"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage affects UNT, downtown Denton"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1899,
+  "customers": 10020,
+  "date": "2014-06-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5879400,
+    "lat": 61.21806,
+    "lon": -149.90028,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1899",
+  "notes": "Bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Anchorage",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.seattlepi.com",
+      "url": "http://m.seattlepi.com/business/energy/article/Birds-squirrels-take-toll-on-Juneau-power-lines-5550619.php"
+    }
+  ],
+  "status": "published",
+  "title": "Birds, squirrels take toll on Juneau power lines"
+}

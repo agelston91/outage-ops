@@ -1,0 +1,33 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 2482,
+  "customers": null,
+  "date": "2008-04-14",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 1261481,
+    "lat": 28.62137,
+    "lon": 77.2148,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2482",
+  "origin": "cs1",
+  "place": {
+    "city": "New Delhi",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thaindian.com",
+      "url": "http://www.thaindian.com/newsportal/india-news/monkey-menace-leads-to-power-outage-in-central-delhi_10038174.html"
+    }
+  ],
+  "status": "published",
+  "title": "Monkeys Cause Power Outage In Central Delhi"
+}

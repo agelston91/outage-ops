@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1941,
+  "customers": 3900,
+  "date": "2014-05-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4782167,
+    "lat": 37.27097,
+    "lon": -79.94143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1941",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke County",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "roanoke.com",
+      "url": "http://www.roanoke.com/news/local/snake-transformer-to-blame-for-roanoke-co-power-outages/article_23ff21c6-dc9c-11e3-84a7-0017a43b2370.html"
+    }
+  ],
+  "species": "Black Snake",
+  "status": "published",
+  "title": "Snake, transformer to blame for Roanoke Co. power outages"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1288,
+  "customers": null,
+  "date": "2015-11-23",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5159537,
+    "lat": 41.15367,
+    "lon": -81.35789,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1288",
+  "origin": "cs1",
+  "place": {
+    "city": "Kent",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "recordpub.com",
+      "url": "http://www.recordpub.com/news%20local/2015/12/02/power-out-in-kent-for-about-90-minutes"
+    }
+  ],
+  "status": "published",
+  "title": "Power Out In Kent for About 90 Minutes"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1807,
+  "customers": null,
+  "date": "2014-09-07",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 2953552,
+    "lat": 52.30066,
+    "lon": 7.15763,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1807",
+  "origin": "cs1",
+  "place": {
+    "city": "Bad Bentheim",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gn-online.de",
+      "url": "http://www.gn-online.de/Nachrichten/Ratte-loest-Stromausfall-in-Bad-Bentheim-aus-81224.html"
+    }
+  ],
+  "status": "published",
+  "title": "Ratte löst Stromausfall aus"
+}

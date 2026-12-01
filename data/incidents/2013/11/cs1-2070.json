@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2070,
+  "customers": null,
+  "date": "2013-11-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5342992,
+    "lat": 34.02862,
+    "lon": -117.81034,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2070",
+  "notes": "quarter acre brush fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Diamond Bar",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sgvtribune.com",
+      "url": "http://www.sgvtribune.com/general-news/20131114/squirrel-crossing-power-line-sparks-brush-fire-in-diamond-bar"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel crossing power line sparks brush fire in Diamond Bar"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1825,
+  "customers": 38000,
+  "date": "2014-08-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2206890,
+    "lat": -40.95972,
+    "lon": 175.6575,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1825",
+  "origin": "cs1",
+  "place": {
+    "city": "Masterton",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "nzherald.co.nz",
+      "url": "http://www.nzherald.co.nz/nz/news/article.cfm?c_id=1&objectid=11304339"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Bird's nest cuts power to thousands"
+}

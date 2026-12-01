@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1865,
+  "customers": 40,
+  "date": "2014-07-07",
+  "date_precision": "day",
+  "duration_min": 43,
+  "geo": {
+    "geonames_id": 4250542,
+    "lat": 39.80172,
+    "lon": -89.64371,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1865",
+  "origin": "cs1",
+  "place": {
+    "city": "Springfield",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sj-r.com",
+      "url": "http://www.sj-r.com/article/20140706/NEWS/140709644"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for brief outage on Adams St."
+}

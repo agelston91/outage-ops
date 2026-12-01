@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1401,
+  "customers": 1400,
+  "date": "2015-09-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2642549,
+    "lat": 50.96605,
+    "lon": -2.46248,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1401",
+  "origin": "cs1",
+  "place": {
+    "city": "Milborne Port",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westerngazette.co.uk",
+      "url": "http://www.westerngazette.co.uk/Squirrel-jumping-death-caused-Milborne-Port/story-27801383-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel knocked out electric service"
+}

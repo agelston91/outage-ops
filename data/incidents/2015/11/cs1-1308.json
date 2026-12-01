@@ -1,0 +1,41 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1308,
+  "customers": null,
+  "date": "2015-11-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5142056,
+    "lat": 43.1009,
+    "lon": -75.23266,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1308",
+  "origin": "cs1",
+  "place": {
+    "city": "Utica",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wktv.com",
+      "url": "http://www.wktv.com/news/Power_outage_cancels_afternoon_classes_at_Utica_College.html#sthash.pG5G7lIv.dpuf"
+    },
+    {
+      "publisher": "uctangerine.com",
+      "url": "https://uctangerine.com/2019/09/20/uc-celebrates-another-successful-squirrel-day/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "UPDATE: Power restored at Utica College following squirrel-caused outage wktv.com/news/Power_out… - Utica NY"
+}

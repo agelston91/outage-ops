@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2154,
+  "date": "2013-08-23",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5004016,
+    "lat": 45.7869,
+    "lon": -87.90374,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2154",
+  "origin": "cs1",
+  "place": {
+    "city": "Norway",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "ironmountaindailynews.com",
+      "url": "http://www.ironmountaindailynews.com/page/content.detail/id/541819/Squirrel-causes-power-outage.html?nav=5002"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

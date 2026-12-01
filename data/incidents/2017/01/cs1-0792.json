@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 792,
+  "customers": null,
+  "date": "2017-01-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4955840,
+    "lat": 42.54648,
+    "lon": -71.17367,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-0792",
+  "origin": "cs1",
+  "place": {
+    "city": "Wilmington",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/readinglight/status/815539155916701697"
+    }
+  ],
+  "status": "published",
+  "title": "Update-Area outage-Wilmington-North St-Squirrel into transformer blew a fuse, Fuse replaced and power restored."
+}

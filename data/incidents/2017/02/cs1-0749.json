@@ -1,0 +1,36 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 749,
+  "customers": 27000,
+  "date": "2017-02-17",
+  "date_precision": "day",
+  "duration_min": 6,
+  "geo": {
+    "geonames_id": 2755251,
+    "lat": 53.21917,
+    "lon": 6.56667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0749",
+  "origin": "cs1",
+  "place": {
+    "city": "Groningen",
+    "country": "NL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "rtvnoord.nl",
+      "url": "http://www.rtvnoord.nl/nieuws/174304/Steenmarter-legt-deel-van-stroomnet-plat"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Steenmarter legt deel van stroomnet plat"
+}

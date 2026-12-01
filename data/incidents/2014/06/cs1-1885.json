@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1885,
+  "customers": 698,
+  "date": "2014-06-24",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5571109,
+    "lat": 40.68043,
+    "lon": -122.37084,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1885",
+  "origin": "cs1",
+  "place": {
+    "city": "Shasta Lake",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.krcrtv.com",
+      "url": "http://m.krcrtv.com/squirrel-causes-power-outage-for-hundreds-of-customers/26637730"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage for hundreds of customers"
+}

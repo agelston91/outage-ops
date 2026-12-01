@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1128,
+  "customers": 9,
+  "date": "2016-05-10",
+  "date_precision": "day",
+  "duration_min": 59,
+  "geo": {
+    "lat": 44.97504,
+    "lon": -73.30013,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1128",
+  "origin": "cs1",
+  "place": {
+    "city": "Alburgh",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket # E72805203078607"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 980,
+  "customers": 2500,
+  "date": "2016-08-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4579418,
+    "lat": 35.07179,
+    "lon": -81.64982,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0980",
+  "origin": "cs1",
+  "place": {
+    "city": "Gaffney",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gaffneyledger.com",
+      "url": "http://www.gaffneyledger.com/news/2016-08-12/Local_News/Birds_nest_to_blame_for_power_outage.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird’s nest to blame for power outage"
+}

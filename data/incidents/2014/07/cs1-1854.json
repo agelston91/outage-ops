@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1854,
+  "customers": null,
+  "date": "2014-07-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5913490,
+    "lat": 51.05011,
+    "lon": -114.08529,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1854",
+  "origin": "cs1",
+  "place": {
+    "city": "Calgary",
+    "country": "CA",
+    "region": "AB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/calgary/sikome-lake-closed-due-to-power-outage-1.2705283"
+    }
+  ],
+  "status": "published",
+  "title": "Sikome Lake closed due to power outage"
+}

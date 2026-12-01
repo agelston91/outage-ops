@@ -1,0 +1,33 @@
+{
+  "agent": "leopard",
+  "cause": "animal",
+  "cs1_row": 9,
+  "customers": null,
+  "date": "2019-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 28.24737,
+    "lon": 77.06544,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0009",
+  "origin": "cs1",
+  "place": {
+    "city": "Lala Kherli",
+    "country": "IN",
+    "region": "Sohna"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hindustantimes.com",
+      "url": "https://www.hindustantimes.com/cities/two-year-old-leopard-electrocuted-in-sohna/story-iIcXN4DyN4KFjdvCwPKm9M.html"
+    }
+  ],
+  "status": "published",
+  "title": "Two-year-old leopard electrocuted in Sohna"
+}

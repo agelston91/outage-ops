@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1055,
+  "customers": null,
+  "date": "2016-06-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4936812,
+    "lat": 42.58342,
+    "lon": -71.8023,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1055",
+  "origin": "cs1",
+  "place": {
+    "city": "Fitchburg",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/746297922275450880"
+    }
+  ],
+  "status": "published",
+  "title": "Our crews made repairs early this morning to a Fitchburg, MA outage caused by squirrel contact."
+}

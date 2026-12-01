@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 697,
+  "customers": null,
+  "date": "2017-04-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5036062,
+    "lat": 43.65414,
+    "lon": -96.21281,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0697",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Luverne",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksfy.com",
+      "url": "http://www.ksfy.com/content/news/Squirrel-to-blame-for-fire-and-power-outage-in-Luverne-417883483.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for fire and power outage in Luverne"
+}

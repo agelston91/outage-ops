@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2373,
+  "customers": 10000,
+  "date": "2011-08-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2176639,
+    "lat": -35.70658,
+    "lon": 150.17541,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2373",
+  "origin": "cs1",
+  "place": {
+    "city": "Batemans Bay",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc.net.au",
+      "url": "http://www.abc.net.au/news/2011-08-11/bird-blamed-for-blackout/2835256"
+    }
+  ],
+  "status": "published",
+  "title": "Bird blamed for blackout"
+}

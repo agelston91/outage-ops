@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 654,
+  "customers": null,
+  "date": "2017-05-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5336269,
+    "lat": 39.72849,
+    "lon": -121.83748,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0654",
+  "origin": "cs1",
+  "place": {
+    "city": "Chico",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krcrtv.com",
+      "url": "http://www.krcrtv.com/news/local/butte/chico-high-without-power-after-squirrel-causes-transformer-to-blow/478811144"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Chico High without power after squirrel causes transformer to blow"
+}

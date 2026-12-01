@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2141,
+  "date": "2013-09-10",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4142290,
+    "lat": 39.15817,
+    "lon": -75.52437,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2141",
+  "origin": "cs1",
+  "place": {
+    "city": "Dover",
+    "country": "US",
+    "region": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.doverpost.com",
+      "url": "http://m.doverpost.com/article/20130909/NEWS/130909851/1001/NEWS"
+    }
+  ],
+  "status": "published",
+  "title": "Wayward squirrel causes power outage in downtown Dover"
+}

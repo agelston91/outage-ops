@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 597,
+  "customers": 6131,
+  "date": "2017-06-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4160021,
+    "lat": 30.33218,
+    "lon": -81.65565,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0597",
+  "origin": "cs1",
+  "place": {
+    "city": "Enterprise",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news-journalonline.com",
+      "url": "http://www.news-journalonline.com/news/20170605/invasive-snake-causes-power-outage-in-debary-during-nba-finals"
+    }
+  ],
+  "status": "published",
+  "title": "Invasive snake causes power outage in DeBary during NBA Finals"
+}

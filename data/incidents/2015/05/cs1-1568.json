@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1568,
+  "customers": 2471,
+  "date": "2015-05-19",
+  "date_precision": "day",
+  "duration_min": 210,
+  "geo": {
+    "lat": 40.0564,
+    "lon": -76.46319,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1568",
+  "origin": "cs1",
+  "place": {
+    "city": "West Hempfield",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.lancasteronline.com",
+      "url": "http://m.lancasteronline.com/news/local/squirrel-on-wire-cuts-power-to-in-columbia-area/article_714f74d0-fe1a-11e4-9052-df29665501d5.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel on wire cuts power to 2,471 in Columbia area"
+}

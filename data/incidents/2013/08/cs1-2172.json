@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2172,
+  "date": "2013-08-01",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4628735,
+    "lat": 36.30477,
+    "lon": -86.62,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2172",
+  "origin": "cs1",
+  "place": {
+    "city": "Hendersonville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "tennessean.com",
+      "url": "http://www.tennessean.com/viewart/20130731/HENDERSONVILLE01/307310146/Squirrel-causes-power-outage-13K-Hendersonville"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage for 13K in Hendersonville"
+}

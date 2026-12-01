@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 760,
+  "customers": null,
+  "date": "2017-02-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5164706,
+    "lat": 40.87589,
+    "lon": -81.40234,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0760",
+  "origin": "cs1",
+  "place": {
+    "city": "North Canton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPnews/status/828606515418431489"
+    }
+  ],
+  "status": "published",
+  "title": "power out in that area from animal contact. Power due back on by 10 am. Thanks"
+}

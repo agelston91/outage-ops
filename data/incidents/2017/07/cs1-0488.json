@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 488,
+  "customers": 6442,
+  "date": "2017-07-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6159905,
+    "lat": 49.10635,
+    "lon": -122.82509,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0488",
+  "origin": "cs1",
+  "place": {
+    "city": "Surrey",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/bchydro/status/887355057389408256"
+    }
+  ],
+  "status": "published",
+  "title": "The power outage in #SurreyBC was caused by a bird contacting our wires."
+}

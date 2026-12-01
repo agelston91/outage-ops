@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1436,
+  "customers": 61,
+  "date": "2015-08-14",
+  "date_precision": "day",
+  "duration_min": 480,
+  "geo": {
+    "geonames_id": 5395754,
+    "lat": 33.80446,
+    "lon": -118.16785,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1436",
+  "origin": "cs1",
+  "place": {
+    "city": "Signal Hill",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc7.com",
+      "url": "http://abc7.com/news/squirrel-causes-power-outage-in-signal-hill/930269/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel causes power outage in Signal Hill"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1508,
+  "customers": null,
+  "date": "2015-06-20",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 4083004,
+    "lat": 33.92455,
+    "lon": -85.61135,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1508",
+  "notes": "$20,000 in damage",
+  "origin": "cs1",
+  "place": {
+    "city": "Piedmont",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nydailynews.com",
+      "url": "http://www.nydailynews.com/news/national/alabama-mayor-blames-electrocuted-squirrel-power-outage-article-1.2266218"
+    }
+  ],
+  "status": "published",
+  "title": "Alabama mayor blames squirrel for power outage, poses with charred corpse"
+}

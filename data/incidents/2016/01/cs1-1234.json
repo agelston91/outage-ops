@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1234,
+  "customers": null,
+  "date": "2016-01-11",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5258957,
+    "lat": 43.80136,
+    "lon": -91.23958,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1234",
+  "notes": "Governor's Speech",
+  "origin": "cs1",
+  "place": {
+    "city": "La Crosse",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lacrossetribune.com",
+      "url": "http://lacrossetribune.com/news/local/update-power-restored-on-uw-l-campus/article_d825bb25-1b06-5fbb-8d8a-fab5513b44a2.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Update: Power restored on UW-L campus"
+}

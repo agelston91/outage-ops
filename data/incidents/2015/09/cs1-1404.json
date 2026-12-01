@@ -1,0 +1,34 @@
+{
+  "agent": "rodent",
+  "cause": "animal",
+  "cs1_row": 1404,
+  "customers": 2500,
+  "date": "2015-09-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4779999,
+    "lat": 36.83543,
+    "lon": -76.29827,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1404",
+  "origin": "cs1",
+  "place": {
+    "city": "Portsmouth",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wavy.com",
+      "url": "http://wavy.com/2015/09/10/rodent-may-be-to-blame-for-power-outage-in-portsmouth/"
+    }
+  ],
+  "status": "published",
+  "title": "A rodent was blamed for a blackout"
+}

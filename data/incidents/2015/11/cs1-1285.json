@@ -1,0 +1,35 @@
+{
+  "agent": "lizard",
+  "cause": "animal",
+  "cs1_row": 1285,
+  "customers": 1037,
+  "date": "2015-11-25",
+  "date_precision": "day",
+  "duration_min": 29,
+  "geo": {
+    "geonames_id": 2156404,
+    "lat": -32.59426,
+    "lon": 149.5871,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1285",
+  "origin": "cs1",
+  "place": {
+    "city": "Mudgee",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mudgeeguardian.com.au",
+      "url": "http://www.mudgeeguardian.com.au/story/3515369/goanna-blacks-out-1037-premises-at-ulan-cooks-gap-kains-flat-linburn/"
+    }
+  ],
+  "species": "Goanna",
+  "status": "published",
+  "title": "Goanna blacks out 1037 premises at Ulan, Cooks Gap, Kains Flat, Linburn"
+}

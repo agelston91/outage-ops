@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2284,
+  "customers": 1847,
+  "date": "2012-09-27",
+  "date_precision": "day",
+  "duration_min": 70,
+  "geo": {
+    "geonames_id": 5003132,
+    "lat": 43.23418,
+    "lon": -86.24839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2284",
+  "origin": "cs1",
+  "place": {
+    "city": "Muskegon",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/muskegon/index.ssf/2012/09/possibly_squirrel-related_outa.html"
+    }
+  ],
+  "status": "published",
+  "title": "Possibly squirrel-related power outage leaves 1,800 Muskegon-area homes and businesses in the dark"
+}

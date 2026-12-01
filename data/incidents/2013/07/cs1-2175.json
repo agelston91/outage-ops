@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2175,
+  "date": "2013-07-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5641727,
+    "lat": 45.67965,
+    "lon": -111.03856,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2175",
+  "origin": "cs1",
+  "place": {
+    "city": "Bozeman",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bozemandailychronicle.com",
+      "url": "http://www.bozemandailychronicle.com/news/article_67f3d53c-f86a-11e2-944d-0019bb2963f4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for morning power outage"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 374,
+  "customers": 2200,
+  "date": "2017-09-20",
+  "date_precision": "day",
+  "geo": {
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0374",
+  "origin": "cs1",
+  "place": {
+    "city": "Witchita",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kansas.com",
+      "url": "http://www.kansas.com/news/local/article174485936.html"
+    }
+  ],
+  "status": "published",
+  "title": "Blame a squirrel for west Wichita power outages"
+}

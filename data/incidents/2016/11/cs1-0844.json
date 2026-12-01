@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 844,
+  "customers": null,
+  "date": "2016-11-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2643743,
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0844",
+  "origin": "cs1",
+  "place": {
+    "city": "London",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "itv.com",
+      "url": "http://www.itv.com/news/london/2016-11-16/trains-in-south-east-london-delayed-by-a-trapped-squirrel/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Trains in south east London delayed by a 'trapped squirrel'"
+}

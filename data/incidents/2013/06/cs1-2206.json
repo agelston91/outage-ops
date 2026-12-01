@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2206,
+  "date": "2013-06-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4782167,
+    "lat": 37.27097,
+    "lon": -79.94143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2206",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "roanoke.com",
+      "url": "http://www.roanoke.com/news/1977943-10/power-restored-after-squirrel-causes-outage-at-airport.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored Sunday after squirrel causes outage at Roanoke airport, elsewhere"
+}

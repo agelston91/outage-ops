@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1314,
+  "customers": 1800,
+  "date": "2015-11-02",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 44.37734,
+    "lon": -121.65366,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1314",
+  "origin": "cs1",
+  "place": {
+    "city": "Black Butte Ranch",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktvz.com",
+      "url": "http://www.ktvz.com/news/central-electric-coop-repair-crews-restore-power/36203470"
+    }
+  ],
+  "status": "published",
+  "title": "CEC repair crews restore power to Black Butte Ranch area"
+}

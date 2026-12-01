@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1338,
+  "customers": 4600,
+  "date": "2015-10-18",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "lat": 44.06888,
+    "lon": -88.64466,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1338",
+  "origin": "cs1",
+  "place": {
+    "city": "Winnebago County",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox11online.com",
+      "url": "http://fox11online.com/news/local/fox-cities/power-outages-in-northeast-wisconsin-10-18-2015"
+    }
+  ],
+  "status": "published",
+  "title": "Animal contact was cited in a power outage"
+}

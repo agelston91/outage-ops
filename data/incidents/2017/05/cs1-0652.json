@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 652,
+  "customers": null,
+  "date": "2017-05-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2974162,
+    "lat": 43.87792,
+    "lon": 7.44788,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0652",
+  "origin": "cs1",
+  "place": {
+    "city": "Sospel",
+    "country": "FR",
+    "region": "Alpes-Maritimes"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "20minutes.fr",
+      "url": "http://www.20minutes.fr/nice/2061651-20170504-alpes-maritimes-courant-coupe-hibou-percute-ligne-electrique"
+    }
+  ],
+  "species": "Eurasian eagle-owl",
+  "status": "published",
+  "title": "The current is cut, it is an owl that struck the power line"
+}

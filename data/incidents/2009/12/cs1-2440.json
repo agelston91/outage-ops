@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2440,
+  "customers": 7000,
+  "date": "2009-12-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 658225,
+    "lat": 60.16952,
+    "lon": 24.93545,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2440",
+  "origin": "cs1",
+  "place": {
+    "city": "Helsinki",
+    "country": "FI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "finlandsite.nl",
+      "url": "http://finlandsite.nl/finlandsite/finland/cms/news.php?extend.6223"
+    }
+  ],
+  "status": "published",
+  "title": "Power failure Helsinki caused by squirrel"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1791,
+  "customers": 2600,
+  "date": "2014-09-19",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5793427,
+    "lat": 47.81065,
+    "lon": -122.37736,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1791",
+  "origin": "cs1",
+  "place": {
+    "city": "Edmonds",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "myedmondsnews.com",
+      "url": "http://myedmondsnews.com/2014/09/updated-power-restored-to-most-edmonds-customers-cause-was-squirrel-in-equipment/"
+    }
+  ],
+  "status": "published",
+  "title": "Friday morning power outage triggered by squirrel affects 2,600 PUD customers in Edmonds"
+}

@@ -1,0 +1,41 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 687,
+  "customers": 2000,
+  "date": "2017-04-11",
+  "date_precision": "day",
+  "duration_min": 80,
+  "geo": {
+    "geonames_id": 4739157,
+    "lat": 28.80527,
+    "lon": -97.0036,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0687",
+  "origin": "cs1",
+  "place": {
+    "city": "Victoria",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "victoriaadvocate.com",
+      "url": "https://www.victoriaadvocate.com/news/2017/apr/11/squirrel-causes-power-outage/"
+    },
+    {
+      "publisher": "victoriaadvocate.com",
+      "url": "https://www.victoriaadvocate.com/news/2017/apr/11/outage-victoria-widespread/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "courthouse"
+  ],
+  "title": "Squirrel causes power outage"
+}

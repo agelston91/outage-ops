@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 233,
+  "customers": 50000,
+  "date": "2018-01-24",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0233",
+  "origin": "cs1",
+  "place": {
+    "city": "Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "tennessean.com",
+      "url": "https://www.tennessean.com/story/news/2018/01/22/nashville-power-outage-squirrel/1056216001/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel takes out power in downtown Nashville"
+}

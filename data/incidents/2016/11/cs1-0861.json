@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 861,
+  "customers": 5100,
+  "date": "2016-11-02",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5149222,
+    "lat": 40.79895,
+    "lon": -81.37845,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0861",
+  "notes": "Glenwood Intermediate Schoo",
+  "origin": "cs1",
+  "place": {
+    "city": "Canton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cantonrep.com",
+      "url": "http://www.cantonrep.com/news/20161102/power-loss-in-n-canton-area-blamed-on-squirrel"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power loss in N. Canton area blamed on squirrel"
+}

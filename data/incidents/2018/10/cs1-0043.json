@@ -1,0 +1,37 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 43,
+  "customers": null,
+  "date": "2018-10-16",
+  "date_precision": "day",
+  "duration_min": 88,
+  "geo": {
+    "geonames_id": 2661513,
+    "lat": 47.13713,
+    "lon": 7.24608,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0043",
+  "origin": "cs1",
+  "place": {
+    "city": "Biel",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "20min.ch",
+      "url": "https://www.20min.ch/schweiz/bern/story/Biel-ist-in-Schwarz-gehuellt-19015100"
+    },
+    {
+      "publisher": "rjb.ch",
+      "url": "https://www.rjb.ch/rjb/Actualite/Region/20181016-Des-rats-provoquent-une-panne-de-courant.html"
+    }
+  ],
+  "status": "published",
+  "title": "Rats paralyze Biel city center"
+}

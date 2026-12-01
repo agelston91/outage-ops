@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 42,
+  "customers": 4400,
+  "date": "2018-10-18",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 36.11561,
+    "lon": -97.05837,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0042",
+  "origin": "cs1",
+  "place": {
+    "city": "Sillwater",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stwnewspress.com",
+      "url": "https://www.stwnewspress.com/news/city-of-stillwater-says-animal-caused-wednesday-s-power-outage/article_414750e6-d2fb-11e8-8717-27b5f4f33d78.html"
+    }
+  ],
+  "status": "published",
+  "title": "City of Stillwater says animal caused Wednesday's power outage"
+}

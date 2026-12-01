@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1920,
+  "customers": null,
+  "date": "2014-05-31",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 3514783,
+    "lat": 19.18095,
+    "lon": -96.1429,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1920",
+  "origin": "cs1",
+  "place": {
+    "city": "Cascajal",
+    "country": "MX",
+    "region": "Veracruz"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "zocalo.com.mx",
+      "url": "http://www.zocalo.com.mx/seccion/articulo/ardilla-deja-sin-luz-a-colonias-de-tampico-1401570211"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel left without electricity colonies Tampico"
+}

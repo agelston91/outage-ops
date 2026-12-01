@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2033,
+  "customers": 1400,
+  "date": "2014-01-10",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4691585,
+    "lat": 33.01457,
+    "lon": -97.09696,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2033",
+  "origin": "cs1",
+  "place": {
+    "city": "Flower Mound",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kcentv.com",
+      "url": "http://www.kcentv.com/story/24407527/squirrel-blamed-for-cutting-power-to-1400-in-flower-mound"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed for Cutting Power to 1,400 in North Texas Town"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2252,
+  "date": "2013-04-03",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5807337,
+    "lat": 47.73593,
+    "lon": -122.64654,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2252",
+  "origin": "cs1",
+  "place": {
+    "city": "Poulsbo",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "northkitsapherald.com",
+      "url": "http://www.northkitsapherald.com/news/201120701.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel gets into transformer, causing outage"
+}

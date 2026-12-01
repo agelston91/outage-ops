@@ -1,0 +1,40 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 366,
+  "customers": 30,
+  "date": "2017-09-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5596475,
+    "lat": 43.46658,
+    "lon": -112.03414,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0366",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Idaho Falls",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "eastidahonews.com",
+      "url": "https://www.eastidahonews.com/2017/09/squirrel-causes-brush-fire-power-outage-in-idaho-falls/"
+    },
+    {
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/IdahoFallsPower/posts/10155021370754157"
+    }
+  ],
+  "status": "published",
+  "title": "we have found a dead squirrel that started canal bank on fire over on john adams ."
+}

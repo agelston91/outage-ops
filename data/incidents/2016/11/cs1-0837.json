@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 837,
+  "customers": null,
+  "date": "2016-11-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4943490,
+    "lat": 42.43343,
+    "lon": -71.44951,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-0837",
+  "origin": "cs1",
+  "place": {
+    "city": "Maynard",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/EversourceMA/status/801796362757111810"
+    }
+  ],
+  "status": "published",
+  "title": "Current outage in Maynard was caused by a squirrel in contact with our equipment. ETR is 10:45 AM."
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 1592,
+  "customers": 2500,
+  "date": "2015-04-21",
+  "date_precision": "day",
+  "duration_min": 780,
+  "geo": {
+    "lat": 46.14061,
+    "lon": -68.04002,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1592",
+  "origin": "cs1",
+  "place": {
+    "city": "Ludlow",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bangordailynews.com",
+      "url": "https://bangordailynews.com/2015/04/21/news/aroostook/emera-says-beaver-knocked-out-power-to-thousands-in-county/"
+    }
+  ],
+  "status": "published",
+  "title": "Emera says beaver knocked out power to thousands in County"
+}

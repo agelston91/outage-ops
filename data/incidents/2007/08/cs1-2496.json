@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2496,
+  "date": "2007-08-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4885164,
+    "lat": 40.4842,
+    "lon": -88.99369,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2496",
+  "origin": "cs1",
+  "place": {
+    "city": "Bloomington",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pantagraph.com",
+      "url": "http://www.pantagraph.com/articles/2007/08/29/news/doc46d4c851deed9931118950.txt"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel triggers power outage on Bloomington's east side"
+}

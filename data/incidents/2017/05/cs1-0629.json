@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 629,
+  "customers": 3000,
+  "date": "2017-05-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4717560,
+    "lat": 33.66094,
+    "lon": -95.55551,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0629",
+  "origin": "cs1",
+  "place": {
+    "city": "Paris",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.theparisnews.com",
+      "url": "http://m.theparisnews.com/free/article_4794f2ac-3ccd-11e7-85c6-b7577046733b.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage due to snake"
+}

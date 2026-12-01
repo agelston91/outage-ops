@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1465,
+  "date": "2015-07-23",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4575352,
+    "lat": 34.00071,
+    "lon": -81.03481,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1465",
+  "origin": "cs1",
+  "place": {
+    "city": "South Strand",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "carolinalive.com",
+      "url": "http://www.carolinalive.com/m/news/story?id=1234436"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel, lightning cause outages in South Strand"
+}

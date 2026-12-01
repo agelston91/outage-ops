@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1164,
+  "customers": 1100,
+  "date": "2016-04-09",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4734523,
+    "lat": 29.23691,
+    "lon": -97.96,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1164",
+  "origin": "cs1",
+  "place": {
+    "city": "Stockdale",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wilsoncountynews.com",
+      "url": "http://www.wilsoncountynews.com/article.php?id=72296&n=section-general-news-felps-tornado-repair-continues-fema-help-stalls"
+    }
+  ],
+  "status": "published",
+  "title": "FELPS tornado repair continues as FEMA help stalls"
+}

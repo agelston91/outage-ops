@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1790,
+  "customers": 1300,
+  "date": "2014-09-20",
+  "date_precision": "day",
+  "duration_min": 125,
+  "geo": {
+    "geonames_id": 5750041,
+    "lat": 45.864,
+    "lon": -122.80649,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1790",
+  "origin": "cs1",
+  "place": {
+    "city": "St. Helens",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.thechronicleonline.com",
+      "url": "http://m.thechronicleonline.com/news/article_62247036-429b-11e4-b173-9bbae6701ff1.html"
+    }
+  ],
+  "species": "Starling",
+  "status": "published",
+  "title": "Bird caused Sept. 20 power outage"
+}

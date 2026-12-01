@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 972,
+  "customers": 2200,
+  "date": "2016-08-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 42.91868,
+    "lon": -77.11442,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0972",
+  "origin": "cs1",
+  "place": {
+    "city": "Orleans",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "informnny.com",
+      "url": "http://www.informnny.com/news/local-news/osprey-nest-causes-power-outage"
+    }
+  ],
+  "species": "Osprey Nest",
+  "status": "published",
+  "title": "Osprey nest causes power outage"
+}

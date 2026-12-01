@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1510,
+  "customers": 1700,
+  "date": "2015-06-20",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5088377,
+    "lat": 42.93648,
+    "lon": -71.05339,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1510",
+  "origin": "cs1",
+  "place": {
+    "city": "Kingston",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.wmur.com",
+      "url": "http://m.wmur.com/news/squirrel-blamed-for-power-outage-in-kingston-area/33675400"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage in Kingston area"
+}

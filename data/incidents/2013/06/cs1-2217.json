@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2217,
+  "date": "2013-06-16",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5992996,
+    "lat": 43.42537,
+    "lon": -80.5112,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2217",
+  "origin": "cs1",
+  "place": {
+    "city": "Kitchener",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "therecord.com",
+      "url": "http://www.therecord.com/news-story/3841970-power-outage-puts-ctv-kitchener-neighbouring-homes-in-the-dark/"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage puts CTV Kitchener, neighbouring homes in the dark"
+}

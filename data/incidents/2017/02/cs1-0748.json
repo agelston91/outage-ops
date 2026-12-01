@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 748,
+  "customers": 262,
+  "date": "2017-02-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 45.41117,
+    "lon": -75.69812,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0748",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Ottowa",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ottawacitizen.com",
+      "url": "http://ottawacitizen.com/news/local-news/squirrels-amateur-electrical-efforts-leaves-262-without-power"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel's amateur electrical efforts leaves 262 without power"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1776,
+  "customers": 6000,
+  "date": "2014-09-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4155995,
+    "lat": 26.62168,
+    "lon": -81.84059,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1776",
+  "origin": "cs1",
+  "place": {
+    "city": "Ft. Myers",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc-7.com",
+      "url": "http://www.abc-7.com/story/26642943/bird-nest-causes-power-outage-to-thousands-in-fort-myers"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "title": "Bird nest causes power outage to thousands in Fort Myers"
+}

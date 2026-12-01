@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2548,
+  "customers": 38000,
+  "date": "1999-07-04",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 5345623,
+    "lat": 37.91576,
+    "lon": -122.31164,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-2548",
+  "origin": "cs1",
+  "place": {
+    "city": "El Cerrito",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/bayarea/article/Power-outage-3076911.php"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage"
+}

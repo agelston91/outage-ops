@@ -1,0 +1,35 @@
+{
+  "agent": "bobcat",
+  "cause": "animal",
+  "cs1_row": 506,
+  "date": "2017-07-12",
+  "date_precision": "day",
+  "geo": {
+    "lat": 37.94058,
+    "lon": -101.25489,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0506",
+  "origin": "cs1",
+  "place": {
+    "city": "Laklin",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "realtree.com",
+      "url": "https://www.realtree.com/the-realblog-with-stephanie-mallory/check-out-crazy-photos-of-bobcat-hanging-from-power-line"
+    },
+    {
+      "publisher": "kwch.com",
+      "url": "https://www.kwch.com/content/news/Bobcat--433901693.html"
+    }
+  ],
+  "status": "published",
+  "title": "Check Out Crazy Photos of Bobcat Hanging From Power Line"
+}

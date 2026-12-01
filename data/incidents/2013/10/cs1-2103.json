@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2103,
+  "customers": 3000,
+  "date": "2013-10-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4672989,
+    "lat": 30.08605,
+    "lon": -94.10185,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2103",
+  "origin": "cs1",
+  "place": {
+    "city": "Beaumont",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "beaumontenterprise.com",
+      "url": "http://www.beaumontenterprise.com/news/article/Squirrel-cases-Entergy-outage-more-than-2-000-4894337.php"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cases Entergy outage, more than 2000 affected"
+}

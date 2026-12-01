@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2067,
+  "customers": null,
+  "date": "2013-11-20",
+  "date_precision": "day",
+  "duration_min": 107,
+  "geo": {
+    "geonames_id": 4780577,
+    "lat": 37.0479,
+    "lon": -80.77979,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2067",
+  "notes": "shopping center",
+  "origin": "cs1",
+  "place": {
+    "city": "Pulaski",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "southwesttimes.com",
+      "url": "http://www.southwesttimes.com/2013/11/squirrel-damages-power-transformer/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel damages power transformer"
+}

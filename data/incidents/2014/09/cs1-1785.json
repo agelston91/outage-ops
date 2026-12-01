@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1785,
+  "customers": 270,
+  "date": "2014-09-24",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 39.41535,
+    "lon": -81.45484,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1785",
+  "origin": "cs1",
+  "place": {
+    "city": "Marietta",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thenewscenter.tv",
+      "url": "http://www.thenewscenter.tv/home/headlines/Power-Out-in-Portion-of-Marietta-276455131.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals",
+    "university"
+  ],
+  "title": "UPDATE: Squirrel Causes Marietta Power Outage"
+}

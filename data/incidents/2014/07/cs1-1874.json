@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1874,
+  "customers": 35,
+  "date": "2014-07-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5127353,
+    "lat": 41.52759,
+    "lon": -74.23682,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1874",
+  "origin": "cs1",
+  "place": {
+    "city": "Montgomery",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "recordonline.com",
+      "url": "http://www.recordonline.com/apps/pbcs.dll/article?AID=/20140702/NEWS/140709953"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Major power outage restored in Kingston"
+}

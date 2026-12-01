@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1393,
+  "customers": 660,
+  "date": "2015-09-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5339614,
+    "lat": 39.92766,
+    "lon": -122.17916,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1393",
+  "origin": "cs1",
+  "place": {
+    "city": "Corning",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krcrtv.com",
+      "url": "http://www.krcrtv.com/news/local/bird-nest-knocks-out-power-to-hundreds/35318002"
+    }
+  ],
+  "status": "published",
+  "title": "Bird nest knocks out power to hundreds"
+}

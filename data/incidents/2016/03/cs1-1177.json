@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1177,
+  "customers": null,
+  "date": "2016-03-29",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5441199,
+    "lat": 37.93749,
+    "lon": -107.81229,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1177",
+  "origin": "cs1",
+  "place": {
+    "city": "Telluride",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "telluridenews.com",
+      "url": "http://www.telluridenews.com/news/article_fbe418ea-f602-11e5-9122-535ba2bdc83d.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird responsible for brief power outage"
+}

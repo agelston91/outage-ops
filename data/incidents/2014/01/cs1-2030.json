@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2030,
+  "date": "2014-01-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4955544,
+    "lat": 42.08066,
+    "lon": -70.9356,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2030",
+  "origin": "cs1",
+  "place": {
+    "city": "Whitman",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "m.enterprisenews.com",
+      "url": "http://m.enterprisenews.com/wkdenterprise/pm_29505/contentdetail.htm?contentguid=rLPym05o"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for power outage in Whitman said police"
+}

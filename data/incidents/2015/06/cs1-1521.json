@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1521,
+  "customers": 45000,
+  "date": "2015-06-14",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5327684,
+    "lat": 37.87159,
+    "lon": -122.27275,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1521",
+  "origin": "cs1",
+  "place": {
+    "city": "Berkeley",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "nytimes.com",
+      "url": "http://www.nytimes.com/2015/06/16/us/after-blackout-in-california-a-squirrel-seems-too-convenient-a-scapegoat.html?_r=0"
+    }
+  ],
+  "status": "published",
+  "title": "After Blackout in California, a Squirrel Seems Too Convenient a Scapegoat"
+}

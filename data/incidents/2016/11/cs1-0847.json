@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 847,
+  "customers": 42,
+  "date": "2016-11-14",
+  "date_precision": "day",
+  "duration_min": 37,
+  "geo": {
+    "geonames_id": 5125011,
+    "lat": 43.17061,
+    "lon": -78.69031,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0847",
+  "origin": "cs1",
+  "place": {
+    "city": "Lockport",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "lockportjournal.com",
+      "url": "http://www.lockportjournal.com/news/local_news/squirrel-causes-power-outage/article_ddf289a7-2c55-511e-b69c-8e7ade93221a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

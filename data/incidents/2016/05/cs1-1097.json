@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1097,
+  "customers": null,
+  "date": "2016-05-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5039537,
+    "lat": 44.1733,
+    "lon": -94.03385,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1097",
+  "origin": "cs1",
+  "place": {
+    "city": "North Mankato",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "keyc.com",
+      "url": "http://www.keyc.com/story/32107397/benco-blames-squirrel-for-north-mankato-outage"
+    }
+  ],
+  "status": "published",
+  "title": "BENCO Blames Squirrel for North Mankato Outage"
+}

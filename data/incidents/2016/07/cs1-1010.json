@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1010,
+  "customers": 3500,
+  "date": "2016-07-19",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 30.22922,
+    "lon": -93.35795,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1010",
+  "origin": "cs1",
+  "place": {
+    "city": "Calcasieu Parish",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kplctv.com",
+      "url": "http://www.kplctv.com/story/32484296/more-than-3500-beauregard-electric-customers-without-power"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Beauregard Electric outage caused by a bird"
+}

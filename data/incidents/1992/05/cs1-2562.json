@@ -1,0 +1,37 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 2562,
+  "customers": null,
+  "date": "1992-05-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2758587,
+    "lat": 51.42333,
+    "lon": 3.73472,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2562",
+  "origin": "cs1",
+  "place": {
+    "city": "Borssele",
+    "country": "NL",
+    "region": "Zeeland"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nrc.nl",
+      "url": "https://www.nrc.nl/nieuws/1992/05/30/kwallen-leggen-kerncentrale-van-borssele-stil-7144977-a1283756"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "nuclear_plant"
+  ],
+  "title": "Jellyfishes lay Borssele nuclear plant shut"
+}

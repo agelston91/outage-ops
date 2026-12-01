@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 360,
+  "customers": null,
+  "date": "2017-09-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4393217,
+    "lat": 39.09973,
+    "lon": -94.57857,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0360",
+  "origin": "cs1",
+  "place": {
+    "city": "Pequea Township",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wgal.com",
+      "url": "http://www.wgal.com/article/teen-excels-on-3-high-school-teams-despite-being-legally-blind/12477662"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels nest may be to blame for car fire near 'Corn Wagon,' police say"
+}

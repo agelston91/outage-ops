@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1935,
+  "customers": 3000,
+  "date": "2014-05-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4496570,
+    "lat": 35.3085,
+    "lon": -77.15412,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1935",
+  "origin": "cs1",
+  "place": {
+    "city": "Vanceboro",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wnct.com",
+      "url": "http://wnct.com/story/25597414/power-outages-in-vanceboro-friday-morning"
+    }
+  ],
+  "status": "published",
+  "title": "An  animal came in contact with a power line"
+}

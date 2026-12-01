@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1158,
+  "customers": 1,
+  "date": "2016-04-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5261457,
+    "lat": 43.07305,
+    "lon": -89.40123,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1158",
+  "origin": "cs1",
+  "place": {
+    "city": "Madison",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "host.madison.com",
+      "url": "http://host.madison.com/wsj/news/local/crime-and-courts/squirrel-furry-vandal-chews-way-through-outdoor-wiring-madison-police/article_85aa1296-fd13-5795-9794-913d6f935eb3.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel! Furry vandal chews way through outdoor wiring, Madison police say"
+}

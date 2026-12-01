@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2412,
+  "customers": null,
+  "date": "2010-09-14",
+  "date_precision": "day",
+  "duration_min": 130,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5586437,
+    "lat": 43.6135,
+    "lon": -116.20345,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2412",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Boise",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktvb.com",
+      "url": "http://www.ktvb.com/news/Squirrel-causes-fire-power-outage-in-Boise--102880039.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes fire, power outage in Boise"
+}

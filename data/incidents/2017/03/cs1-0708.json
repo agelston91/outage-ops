@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 708,
+  "customers": 1300,
+  "date": "2017-03-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4613501,
+    "lat": 35.71007,
+    "lon": -86.39944,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0708",
+  "origin": "cs1",
+  "place": {
+    "city": "Christiana",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/MidTnElectric/status/844186599369981952"
+    }
+  ],
+  "status": "published",
+  "title": "Crews are working to restore power to the Christiana area after a squirrel caused an outage to more than 1,300 mbrs. Pwr should be on soon!"
+}

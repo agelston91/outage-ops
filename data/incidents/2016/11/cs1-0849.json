@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 849,
+  "customers": null,
+  "date": "2016-11-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4281386,
+    "lat": 37.2653,
+    "lon": -97.37171,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0849",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Wellington",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kwch.com",
+      "url": "http://www.kwch.com/content/news/Squirrel-blamed-for-causing-fire-Wellington-power-outage-400782101.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for causing fire, power outage in Wellington"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 579,
+  "customers": null,
+  "date": "2017-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4984075,
+    "lat": 45.06168,
+    "lon": -83.43275,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0579",
+  "origin": "cs1",
+  "place": {
+    "city": "Alpena",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbkb11.com",
+      "url": "http://www.wbkb11.com/major-power-outage-sends-one-to-the-hospital-and-shuts-down-alpena"
+    }
+  ],
+  "status": "published",
+  "title": "Major Power Outage Sends One to the Hospital and Shuts Down Alpena"
+}

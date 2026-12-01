@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1947,
+  "customers": 1559,
+  "date": "2014-05-09",
+  "date_precision": "day",
+  "duration_min": 230,
+  "geo": {
+    "geonames_id": 2174003,
+    "lat": -27.46794,
+    "lon": 153.02809,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1947",
+  "origin": "cs1",
+  "place": {
+    "city": "Gemfields",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whitsundaytimes.com.au",
+      "url": "http://www.whitsundaytimes.com.au/news/gemfields-power-outage/2253647/"
+    }
+  ],
+  "status": "published",
+  "title": "Gemfields power outage"
+}

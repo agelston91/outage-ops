@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2195,
+  "date": "2013-07-03",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4161771,
+    "lat": 28.81082,
+    "lon": -81.87786,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2195",
+  "origin": "cs1",
+  "place": {
+    "city": "Leesburg",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.orlandosentinel.com",
+      "url": "http://articles.orlandosentinel.com/2013-07-02/news/os-lk-leesburg-power-outage-20130702_1_power-outage-out-power-squirrel"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes outage that knocks out power to 3,000 Leesburg customers"
+}

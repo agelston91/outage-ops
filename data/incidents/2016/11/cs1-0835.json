@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 835,
+  "customers": null,
+  "date": "2016-11-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 38.38485,
+    "lon": -78.89725,
+    "precision": "city",
+    "source": "override"
+  },
+  "holiday": true,
+  "id": "cs1-0835",
+  "origin": "cs1",
+  "place": {
+    "city": "Rockingham",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "whsv.com",
+      "url": "http://www.whsv.com/content/news/Hundreds-without-power-on-Thanksgiving-402856446.html"
+    }
+  ],
+  "status": "published",
+  "title": "Hundreds without power on Thanksgiving"
+}

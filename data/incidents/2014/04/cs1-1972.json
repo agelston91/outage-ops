@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1972,
+  "customers": null,
+  "date": "2014-04-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4920423,
+    "lat": 41.1306,
+    "lon": -85.12886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1972",
+  "notes": "$300K damages",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Wayne",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "journalgazette.net",
+      "url": "http://www.journalgazette.net/article/20140411/LOCAL/304119963"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes $300,000 damage at McMillen Park"
+}

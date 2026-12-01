@@ -1,0 +1,33 @@
+{
+  "agent": "elephant",
+  "cause": "animal",
+  "cs1_row": 373,
+  "customers": null,
+  "date": "2017-09-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 933773,
+    "lat": -24.65451,
+    "lon": 25.90859,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0373",
+  "origin": "cs1",
+  "place": {
+    "city": "Dukwi",
+    "country": "BW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nytimes.com",
+      "url": "https://www.nytimes.com/2017/09/21/world/africa/elephants-botswana-electrocuted.html"
+    }
+  ],
+  "status": "published",
+  "title": "Nine Elephants in Botswana Are Electrocuted by Power Line"
+}

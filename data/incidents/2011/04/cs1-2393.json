@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2393,
+  "customers": 300,
+  "date": "2011-04-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5113348,
+    "lat": 42.71786,
+    "lon": -73.83346,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2393",
+  "origin": "cs1",
+  "place": {
+    "city": "Colonie",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/local/article/Power-outage-in-Colonie-1343058.php"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage in Colonie"
+}

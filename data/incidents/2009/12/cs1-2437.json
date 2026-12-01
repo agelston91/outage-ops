@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2437,
+  "customers": 2300,
+  "date": "2009-12-21",
+  "date_precision": "day",
+  "duration_min": 23,
+  "geo": {
+    "geonames_id": 4535740,
+    "lat": 35.65283,
+    "lon": -97.4781,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2437",
+  "origin": "cs1",
+  "place": {
+    "city": "Edmond",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "edmondsun.com",
+      "url": "http://www.edmondsun.com/news/local_news/power-outage-affects/article_09420edc-72a0-534f-8b86-c7af643df24d.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage affects 2,300"
+}

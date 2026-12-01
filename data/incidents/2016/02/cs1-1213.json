@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1213,
+  "customers": 2367,
+  "date": "2016-02-18",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 7281936,
+    "lat": 49.8625,
+    "lon": -119.58333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1213",
+  "origin": "cs1",
+  "place": {
+    "city": "West Kelowna",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "http://www.castanet.net/news/West-Kelowna/158874/Bird-knocks-power-out"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Bird knocks power out"
+}

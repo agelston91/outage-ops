@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1348,
+  "customers": 2300,
+  "date": "2015-10-13",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4305504,
+    "lat": 37.84035,
+    "lon": -85.94913,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1348",
+  "origin": "cs1",
+  "place": {
+    "city": "Radcliff",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.thenewsenterprise.com",
+      "url": "http://m.thenewsenterprise.com/newsenterprise/db_321794/contentdetail.htm?contentguid=v0DFvcon"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage"
+}

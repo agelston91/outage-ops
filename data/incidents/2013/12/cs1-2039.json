@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2039,
+  "customers": null,
+  "date": "2013-12-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4955219,
+    "lat": 42.57926,
+    "lon": -71.43784,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2039",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Westford",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thevalleydispatch.com",
+      "url": "http://www.thevalleydispatch.com/ci_24817157/curious-squirrel-blamed-westford-fire"
+    }
+  ],
+  "status": "published",
+  "title": "Curious squirrel blamed for Westford fire"
+}

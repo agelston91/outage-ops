@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1682,
+  "customers": 3500,
+  "date": "2014-12-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4174757,
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1682",
+  "origin": "cs1",
+  "place": {
+    "city": "Tampa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tbo.com",
+      "url": "http://tbo.com/news/crime/another-power-outage-caused-by-squirrel-teco-says-20141225/"
+    }
+  ],
+  "status": "published",
+  "title": "Another power outage caused by squirrel, TECO says"
+}

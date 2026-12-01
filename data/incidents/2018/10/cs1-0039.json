@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 39,
+  "customers": 3500,
+  "date": "2018-10-26",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "geonames_id": 5265838,
+    "lat": 44.02471,
+    "lon": -88.54261,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0039",
+  "origin": "cs1",
+  "place": {
+    "city": "Oshkosh",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thenorthwestern.com",
+      "url": "https://www.thenorthwestern.com/story/news/local/oshkosh/2018/10/26/power-outage-affects-downtown-oshkosh/1779709002/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes brief power outage to about 3,500 customers in Oshkosh"
+}

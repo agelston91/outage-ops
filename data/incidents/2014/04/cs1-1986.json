@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1986,
+  "customers": 2000,
+  "date": "2014-04-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": -28.80102,
+    "lon": 153.30048,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1986",
+  "origin": "cs1",
+  "place": {
+    "city": "Lismore Hieghts",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "byronnews.com.au",
+      "url": "http://www.byronnews.com.au/news/2000-homes-blacked-out-after-lismore-powerline-bre/2214802/"
+    }
+  ],
+  "status": "published",
+  "title": "Power back for most after Lismore Heights blackout"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2571,
+  "customers": null,
+  "date": "1987-12-10",
+  "date_precision": "day",
+  "duration_min": 82,
+  "geo": {
+    "geonames_id": 5128581,
+    "lat": 40.71427,
+    "lon": -74.00597,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2571",
+  "notes": "kept more than 20 million shares from being traded",
+  "origin": "cs1",
+  "place": {
+    "city": "New York",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nytimes.com",
+      "url": "http://www.nytimes.com/1987/12/10/business/stray-squirrel-shuts-down-nasdaq-system.html"
+    }
+  ],
+  "status": "published",
+  "title": "Stray Squirrel Shuts Down Nasdaq System"
+}

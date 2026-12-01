@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 531,
+  "customers": null,
+  "date": "2017-07-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5781551,
+    "lat": 41.83826,
+    "lon": -111.83272,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0531",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Smithfield",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksl.com",
+      "url": "https://www.ksl.com/index.php?sid=44880189&nid=148&title=bird-pecking-on-power-line-likely-caused-small-field-fire-officials-say"
+    }
+  ],
+  "status": "published",
+  "title": "Bird pecking on power line likely caused small field fire, officials say"
+}

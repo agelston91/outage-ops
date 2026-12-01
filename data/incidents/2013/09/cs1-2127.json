@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2127,
+  "date": "2013-09-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4526993,
+    "lat": 39.99451,
+    "lon": -83.06241,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2127",
+  "origin": "cs1",
+  "place": {
+    "city": "Upper Arlington",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thisweeknews.com",
+      "url": "http://www.thisweeknews.com/content/stories/upperarlington/news/2013/09/17/electrical-circuit-squirrels-to-blame-for-outages.html"
+    }
+  ],
+  "status": "published",
+  "title": "Electrical circuit, squirrels to blame for outages"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1141,
+  "customers": null,
+  "date": "2016-04-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2660646,
+    "lat": 46.20222,
+    "lon": 6.14569,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1141",
+  "notes": "Large Hadron Collider shut down",
+  "origin": "cs1",
+  "place": {
+    "city": "Geneva",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newscientist.com",
+      "url": "https://www.newscientist.com/article/2086451-weasel-halts-lhc-experiments-after-chewing-on-a-power-cable"
+    }
+  ],
+  "species": "Beech marten",
+  "status": "published",
+  "title": "Weasel halts LHC experiments after chewing on a power cable"
+}

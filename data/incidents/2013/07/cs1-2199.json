@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2199,
+  "date": "2013-07-01",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5746545,
+    "lat": 45.52345,
+    "lon": -122.67621,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2199",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "kgw.com",
+      "url": "http://www.kgw.com/news/Squirrel-knocks-out-power-to-9000-in-Portland-213853711.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 9,000 in Portland"
+}

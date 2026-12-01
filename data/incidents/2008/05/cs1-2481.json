@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 2481,
+  "customers": null,
+  "date": "2008-05-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3183875,
+    "lat": 41.32744,
+    "lon": 19.81866,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2481",
+  "origin": "cs1",
+  "place": {
+    "city": "Tirana",
+    "country": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "reuters.com",
+      "url": "http://www.reuters.com/article/us-albania-blackout-idUSL1630343620080516"
+    }
+  ],
+  "status": "published",
+  "title": "Game of cat and mouse blacks out city"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1993,
+  "customers": null,
+  "date": "2014-03-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6104841,
+    "lat": 49.48328,
+    "lon": -113.95195,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1993",
+  "origin": "cs1",
+  "place": {
+    "city": "Pincher Creek",
+    "country": "CA",
+    "region": "AB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "globalnews.ca",
+      "url": "http://globalnews.ca/news/1070566/alberta-reviews-duck-deaths-near-power-line/"
+    }
+  ],
+  "species": "Duck (flock)",
+  "status": "published",
+  "title": "Alberta reviews duck deaths near power line"
+}

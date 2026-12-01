@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2239,
+  "date": "2013-05-28",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4574324,
+    "lat": 32.77632,
+    "lon": -79.93275,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2239",
+  "origin": "cs1",
+  "place": {
+    "city": "Charleston",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "postandcourier.com",
+      "url": "http://www.postandcourier.com/article/20130527/PC16/130529317/1268/squirrel-causes-more-than-1000-homes-to-lose-power-on-charleston-peninsula-this-morning&source=RSS"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes more than 1,000 homes to lose power on Charleston peninsula this morning http://t.co/M8z5TWuriZ"
+}

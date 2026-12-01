@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1379,
+  "customers": 8,
+  "date": "2015-09-28",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 4747930,
+    "lat": 37.10206,
+    "lon": -81.1162,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1379",
+  "origin": "cs1",
+  "place": {
+    "city": "Bland",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "swvatoday.com",
+      "url": "http://www.swvatoday.com/news/bland_county/article_f697e506-66d8-11e5-9eae-776e527377e4.html"
+    }
+  ],
+  "status": "published",
+  "title": "An animal caused a power outage"
+}

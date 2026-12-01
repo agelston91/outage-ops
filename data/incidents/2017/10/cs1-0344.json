@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 344,
+  "customers": 0,
+  "date": "2017-10-08",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 4281897,
+    "lat": 37.23975,
+    "lon": -96.99559,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0344",
+  "origin": "cs1",
+  "place": {
+    "city": "Winfield",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "ctnewsonline.com",
+      "url": "http://www.ctnewsonline.com/news/article_c5df1e86-ad56-11e7-99f6-8b7aba191f16.html"
+    }
+  ],
+  "status": "published",
+  "title": "Starlings perching in between two relays cut power"
+}

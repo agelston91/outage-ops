@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1780,
+  "customers": null,
+  "date": "2014-09-24",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 35.14648,
+    "lon": -90.18454,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1780",
+  "origin": "cs1",
+  "place": {
+    "city": "West Memphis",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wmcactionnews5.com",
+      "url": "http://www.wmcactionnews5.com/story/26621033/squirrel-to-blame-for-power-outage-in-west-memphis"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for power outage in West Memphis"
+}

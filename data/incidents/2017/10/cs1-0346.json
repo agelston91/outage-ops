@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 346,
+  "customers": null,
+  "date": "2017-10-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 13.08784,
+    "lon": 80.27847,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0346",
+  "origin": "cs1",
+  "place": {
+    "city": "Arumbakkam",
+    "country": "IN",
+    "region": "Chennai"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesofindia.indiatimes.com",
+      "url": "https://timesofindia.indiatimes.com/city/chennai/chennai-metro-rail-halts-for-four-hours-due-to-bird-hit-outage/articleshow/60979898.cms?from=mdr"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Chennai metro rail halts for four hours due to bird-hit outage"
+}

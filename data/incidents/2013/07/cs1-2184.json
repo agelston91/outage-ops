@@ -1,0 +1,31 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2184,
+  "date": "2013-07-15",
+  "date_precision": "day",
+  "geo": {
+    "lat": 42.72613,
+    "lon": -87.78285,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2184",
+  "origin": "cs1",
+  "place": {
+    "city": "Saint Racine",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "journaltimes.com",
+      "url": "http://journaltimes.com/news/local/raccoon-causes-early-morning-power-outage/article_b1dfb1b6-ea32-11e2-99d9-001a4bcf887a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes early morning power outage"
+}

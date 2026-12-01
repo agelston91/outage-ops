@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 646,
+  "customers": 1500,
+  "date": "2017-05-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4923914,
+    "lat": 40.66949,
+    "lon": -85.82415,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0646",
+  "origin": "cs1",
+  "place": {
+    "city": "Mt Vernon",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wiky.com",
+      "url": "http://wiky.com/news/articles/2017/may/10/raccoon-caused-mt-vernon-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon caused Mt. Vernon power outage"
+}

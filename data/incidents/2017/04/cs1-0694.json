@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 694,
+  "customers": 24,
+  "date": "2017-04-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4174757,
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0694",
+  "origin": "cs1",
+  "place": {
+    "city": "Tampa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/TampaElectric/status/849620752030683140"
+    }
+  ],
+  "status": "published",
+  "title": "We have restored all but 24 customers in the University Area of Tampa.  The outage was caused by a squirrel in our equipment."
+}

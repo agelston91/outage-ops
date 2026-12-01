@@ -1,0 +1,38 @@
+{
+  "agent": "marmot",
+  "cause": "animal",
+  "cs1_row": 2514,
+  "customers": 2381,
+  "date": "2006-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5582371,
+    "lat": 40.48498,
+    "lon": -106.83172,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2514",
+  "notes": "Cable TV",
+  "origin": "cs1",
+  "place": {
+    "city": "Steamboat Springs",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "steamboattoday.com",
+      "url": "http://www.steamboattoday.com/news/2006/may/26/marmot_causes_power/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Marmot causes power outage"
+}

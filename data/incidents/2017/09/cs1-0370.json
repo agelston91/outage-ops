@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 370,
+  "date": "2017-09-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4782864,
+    "lat": 38.78872,
+    "lon": -77.11276,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0370",
+  "origin": "cs1",
+  "place": {
+    "city": "Rose Hill",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "coveringthecorridor.com",
+      "url": "http://coveringthecorridor.com/2017/09/dominion-friday-night-power-outage-caused-squirrel/"
+    }
+  ],
+  "status": "published",
+  "title": "Dominion: Friday night power outage caused by squirrel"
+}

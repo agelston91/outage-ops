@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1832,
+  "customers": 1400,
+  "date": "2014-07-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4553433,
+    "lat": 36.15398,
+    "lon": -95.99277,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1832",
+  "origin": "cs1",
+  "place": {
+    "city": "Tulsa",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.tulsaworld.com",
+      "url": "http://m.tulsaworld.com/homepagelatest/morning-power-outage-causes-service-interruptions-in-wagoner-county-tulsa/article_e6a307f4-921c-524d-a9dc-7c4bec5a8dc7.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Morning power outage causes service interruptions in Wagoner County Tulsa"
+}

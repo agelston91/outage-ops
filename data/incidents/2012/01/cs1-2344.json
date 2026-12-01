@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2344,
+  "date": "2012-01-16",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5280835,
+    "lat": 40.27201,
+    "lon": -80.60952,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2344",
+  "origin": "cs1",
+  "place": {
+    "city": "Wellsburg",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtrf.com",
+      "url": "http://www.wtrf.com/story/16527686/hundreds-of-frontier-customers-without-service"
+    }
+  ],
+  "status": "published",
+  "title": "Service is Restored to Hundreds of Frontier Customers"
+}

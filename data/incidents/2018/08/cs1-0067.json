@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 67,
+  "customers": null,
+  "date": "2018-08-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2950159,
+    "lat": 52.52437,
+    "lon": 13.41053,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0067",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Zollernalbkreis",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "schwarzwaelder-bote.de",
+      "url": "https://www.schwarzwaelder-bote.de/inhalt.hechingen-greifvogel-sorgt-in-stein-fuer-stromausfall.6fcc22b3-6160-4455-8590-55cf0aa98215.html"
+    }
+  ],
+  "status": "published",
+  "title": "bird of prey provides in stone for power failure"
+}

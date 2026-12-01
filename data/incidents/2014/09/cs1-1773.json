@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1773,
+  "customers": 3787,
+  "date": "2014-09-28",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5121509,
+    "lat": 42.25286,
+    "lon": -73.79096,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1773",
+  "origin": "cs1",
+  "place": {
+    "city": "Hudson",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "registerstar.com",
+      "url": "http://www.registerstar.com/news/article_cfca001e-4774-11e4-90d0-9f937733d064.html?TNNoMobile"
+    }
+  ],
+  "status": "published",
+  "title": "National Grid: outage caused by squirrel"
+}

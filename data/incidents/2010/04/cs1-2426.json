@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2426,
+  "customers": 3200,
+  "date": "2010-04-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4161771,
+    "lat": 28.81082,
+    "lon": -81.87786,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2426",
+  "origin": "cs1",
+  "place": {
+    "city": "Leesburg",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2010/05/20/Outage-causing-bird-gets-new-home/80791274379674/"
+    }
+  ],
+  "species": "Bird Nest (Osprey), due to a similar situation on a different pole",
+  "status": "published",
+  "title": "Outage-causing bird gets new home"
+}

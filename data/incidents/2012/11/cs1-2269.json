@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 2269,
+  "customers": null,
+  "date": "2012-11-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3042030,
+    "lat": 47.14151,
+    "lon": 9.52154,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2269",
+  "origin": "cs1",
+  "place": {
+    "city": "Vaduz",
+    "country": "LI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "volksblatt.li",
+      "url": "http://www.volksblatt.li/nachricht.aspx?id=48898&src=vb"
+    }
+  ],
+  "status": "published",
+  "title": "Short power failure in four municipalities"
+}

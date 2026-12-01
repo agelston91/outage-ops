@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2561,
+  "customers": null,
+  "date": "1994-08-01",
+  "date_precision": "day",
+  "duration_min": 34,
+  "geo": {
+    "geonames_id": 4844459,
+    "lat": 41.24287,
+    "lon": -73.20067,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2561",
+  "origin": "cs1",
+  "place": {
+    "city": "Trumbull",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nytimes.com",
+      "url": "http://www.nytimes.com/1994/08/03/business/bugs-and-squirrels-gnaw-away-nasdaq-s-image.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bugs and Squirrels Gnaw Away Nasdaq's Image"
+}

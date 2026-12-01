@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 459,
+  "customers": null,
+  "date": "2017-07-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5330567,
+    "lat": 32.97866,
+    "lon": -115.53027,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0459",
+  "origin": "cs1",
+  "place": {
+    "city": "Brawley",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kyma.com",
+      "url": "http://www.kyma.com/news/local-power-outage-caused-by-birds/596392464"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Local power outage caused by birds"
+}

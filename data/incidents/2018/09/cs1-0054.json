@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 54,
+  "customers": null,
+  "date": "2018-09-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 39.80832,
+    "lon": -104.93387,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0054",
+  "origin": "cs1",
+  "place": {
+    "city": "Commerace City",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kdvr.com",
+      "url": "https://kdvr.com/2018/09/03/widespread-power-outage-reported-in-northeast-metro-denver/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after widespread outage in northeast metro Denver"
+}

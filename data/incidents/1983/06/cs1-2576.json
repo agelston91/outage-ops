@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 2576,
+  "customers": 500000,
+  "date": "1983-06-10",
+  "date_precision": "day",
+  "duration_min": 154,
+  "geo": {
+    "geonames_id": 4671654,
+    "lat": 30.26715,
+    "lon": -97.74306,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2576",
+  "origin": "cs1",
+  "place": {
+    "city": "Austin",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Archives/1983/06/10/Small-animal-may-have-set-off-power-failure/6957424065600/"
+    }
+  ],
+  "status": "published",
+  "title": "Small animal may have set off power failure"
+}

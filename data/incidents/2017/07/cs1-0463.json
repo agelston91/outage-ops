@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 463,
+  "customers": 1900,
+  "date": "2017-07-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4535961,
+    "lat": 36.39559,
+    "lon": -97.87839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0463",
+  "origin": "cs1",
+  "place": {
+    "city": "Enid",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "enidnews.com",
+      "url": "http://www.enidnews.com/news/local_news/hundreds-without-power-for-an-hour-in-enid-friday-morning/article_545c57aa-73a5-11e7-adf5-d359b4cc85da.html"
+    }
+  ],
+  "status": "published",
+  "title": "Hundreds without power for an hour in Enid Friday morning"
+}

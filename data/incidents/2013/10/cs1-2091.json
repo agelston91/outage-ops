@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2091,
+  "customers": null,
+  "date": "2013-10-23",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5211212,
+    "lat": 40.63065,
+    "lon": -76.17105,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2091",
+  "notes": "$20000 in damages",
+  "origin": "cs1",
+  "place": {
+    "city": "Schuylkill Haven",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "republicanherald.com",
+      "url": "http://republicanherald.com/squirrel-cause-of-power-outage-in-schuylkill-haven-1.1573264"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cause of power outage in Schuylkill Haven"
+}

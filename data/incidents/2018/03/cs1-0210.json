@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 210,
+  "customers": 3000,
+  "date": "2018-03-21",
+  "date_precision": "day",
+  "duration_min": 300,
+  "geo": {
+    "geonames_id": 4835797,
+    "lat": 41.76371,
+    "lon": -72.68509,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0210",
+  "origin": "cs1",
+  "place": {
+    "city": "Hartford",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oleantimesherald.com",
+      "url": "http://www.oleantimesherald.com/news/state/national-grid-animal-blamed-for-power-outage-in-washington-county/article_70ddca9c-5bf3-5a52-a64b-7fd29e2a6822.html"
+    }
+  ],
+  "status": "published",
+  "title": "Animal blamed for power outage in Washington County"
+}

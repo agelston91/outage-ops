@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2193,
+  "date": "2013-07-03",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4282757,
+    "lat": 38.47841,
+    "lon": -82.63794,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2193",
+  "origin": "cs1",
+  "place": {
+    "city": "Ashland",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "dailyindependent.com",
+      "url": "http://dailyindependent.com/local/x1952113656/Local-in-brief-7-3-13"
+    }
+  ],
+  "status": "published",
+  "title": "Nearly 5,000 lose electricity"
+}

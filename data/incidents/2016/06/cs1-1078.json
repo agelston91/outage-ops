@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1078,
+  "customers": 544,
+  "date": "2016-06-14",
+  "date_precision": "day",
+  "duration_min": 42,
+  "geo": {
+    "geonames_id": 4850751,
+    "lat": 42.00833,
+    "lon": -91.64407,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1078",
+  "origin": "cs1",
+  "place": {
+    "city": "Cedar Rapids",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thegazette.com",
+      "url": "http://www.thegazette.com/subject/news/power-knocked-out-in-cedar-rapids-by-bird-tampering-with-substation-20160614"
+    }
+  ],
+  "status": "published",
+  "title": "Power knocked out in Cedar Rapids by bird tampering with substation"
+}

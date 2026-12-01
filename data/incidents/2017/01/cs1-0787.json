@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 787,
+  "customers": null,
+  "date": "2017-01-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": -35.06667,
+    "lon": 149.65,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0787",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Tarago",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "theaustralian.com.au",
+      "url": "http://www.theaustralian.com.au/news/nation/flaming-crows-bird-on-wire-sparks-bushfire/news-story/22148adfcc118eae0ca015ab426392ce"
+    }
+  ],
+  "status": "published",
+  "title": "Flaming crows: bird on wire sparks bushfire"
+}

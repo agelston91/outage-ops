@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2354,
+  "date": "2011-10-23",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5221637,
+    "lat": 41.7001,
+    "lon": -71.68284,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2354",
+  "origin": "cs1",
+  "place": {
+    "city": "Coventry",
+    "country": "US",
+    "region": "RI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "coventry.patch.com",
+      "url": "http://coventry.patch.com/articles/scattered-power-outages-to-be-restored-within-two-hours"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Power Restored; Squirrel to Blame"
+}

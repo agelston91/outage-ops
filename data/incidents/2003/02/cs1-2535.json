@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2535,
+  "customers": null,
+  "date": "2003-02-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4843378,
+    "lat": 41.59649,
+    "lon": -72.8776,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2535",
+  "origin": "cs1",
+  "place": {
+    "city": "Southington",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wsj.com",
+      "url": "http://www.wsj.com/articles/SB1044309659373124584"
+    }
+  ],
+  "status": "published",
+  "title": "Fried Squirrel Fails to Find Favor With Public Utilities"
+}

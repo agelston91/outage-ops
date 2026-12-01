@@ -1,0 +1,34 @@
+{
+  "agent": "rodent",
+  "cause": "animal",
+  "cs1_row": 1432,
+  "customers": null,
+  "date": "2015-08-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 52.97852,
+    "lon": 13.33165,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1432",
+  "notes": "CCC Camp",
+  "origin": "cs1",
+  "place": {
+    "city": "Ziegeleipark Mildenberg",
+    "country": "DE",
+    "region": "Zehdenick"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "media.ccc.de",
+      "url": "https://media.ccc.de/v/camp2015-6983-infrastructure_review#video&t=2"
+    }
+  ],
+  "status": "published",
+  "title": "Infrastructure Review (06:43)"
+}

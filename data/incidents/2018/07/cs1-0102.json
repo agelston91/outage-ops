@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 102,
+  "customers": 1400,
+  "date": "2018-07-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 39.62953,
+    "lon": -79.9559,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0102",
+  "origin": "cs1",
+  "place": {
+    "city": "Morganton",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "morganton.com",
+      "url": "https://www.morganton.com/news/another-squirrel-causes-power-outage/article_6efcb3ce-86d3-11e8-9788-2b501c0e2b77.html"
+    }
+  ],
+  "status": "published",
+  "title": "Another squirrel causes power outage"
+}

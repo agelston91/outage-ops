@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 133,
+  "customers": 900,
+  "date": "2018-06-23",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 2186313,
+    "lat": -39.4926,
+    "lon": 176.91233,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0133",
+  "origin": "cs1",
+  "place": {
+    "city": "Napier",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nzherald.co.nz",
+      "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/article.cfm?c_id=1503462&objectid=12077029"
+    }
+  ],
+  "status": "published",
+  "title": "Napier homes lose power after bird hits overhead lines"
+}

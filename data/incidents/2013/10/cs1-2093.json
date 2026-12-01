@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2093,
+  "customers": 2889,
+  "date": "2013-10-21",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5088262,
+    "lat": 42.93369,
+    "lon": -72.27814,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2093",
+  "origin": "cs1",
+  "place": {
+    "city": "Keene",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "sentinelsource.com",
+      "url": "http://www.sentinelsource.com/news/local/psnh-squirrel-caused-sunday-power-outage-in-keene/article_12176b75-74e8-5466-8761-25138d735878.html"
+    }
+  ],
+  "status": "published",
+  "title": "PSNH: Squirrel caused Sunday power outage in Keene"
+}

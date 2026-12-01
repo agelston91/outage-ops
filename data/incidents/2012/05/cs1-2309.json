@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2309,
+  "date": "2012-05-28",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5225857,
+    "lat": 45.4647,
+    "lon": -98.48648,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2309",
+  "origin": "cs1",
+  "place": {
+    "city": "Aberdeen",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.aberdeennews.com",
+      "url": "http://articles.aberdeennews.com/2012-05-29/news/31879976_1_power-outages-power-lines-squirrel"
+    }
+  ],
+  "status": "published",
+  "title": "Animals causing power outages in area"
+}

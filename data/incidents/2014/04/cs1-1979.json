@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1979,
+  "customers": 630,
+  "date": "2014-04-09",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "lat": 45.62602,
+    "lon": 5.67085,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1979",
+  "origin": "cs1",
+  "place": {
+    "city": "Champagneux",
+    "country": "FR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ledauphine.com",
+      "url": "http://www.ledauphine.com/savoie/2014/04/10/une-coupure-de-courant-a-plonge-dans-le-noir-les-habitants-de-champagneux-vers-21-h-30-mercredi"
+    }
+  ],
+  "species": "Great Horned Owl",
+  "status": "published",
+  "title": "Un Grand-duc prive les habitants de courant"
+}

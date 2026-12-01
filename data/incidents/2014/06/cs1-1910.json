@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1910,
+  "customers": 2800,
+  "date": "2014-06-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4278890,
+    "lat": 38.84028,
+    "lon": -97.61142,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1910",
+  "origin": "cs1",
+  "place": {
+    "city": "Salina",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.kwch.com",
+      "url": "http://m.kwch.com/news/bird-causes-power-outage-in-salina/26365072"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage in Salina"
+}

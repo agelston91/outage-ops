@@ -1,0 +1,38 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 909,
+  "customers": null,
+  "date": "2016-09-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5487811,
+    "lat": 35.23338,
+    "lon": -106.66447,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0909",
+  "origin": "cs1",
+  "place": {
+    "city": "Rio Rancho",
+    "country": "US",
+    "region": "NM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "koat.com",
+      "url": "http://www.koat.com/news/rio-rancho-schools-say-snakes-cause-power-outage/41875470"
+    }
+  ],
+  "species": "Bull",
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Rio Rancho schools say snakes caused power outage"
+}

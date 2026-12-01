@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 115,
+  "customers": 700,
+  "date": "2018-07-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5992996,
+    "lat": 43.42537,
+    "lon": -80.5112,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0115",
+  "origin": "cs1",
+  "place": {
+    "city": "Kitchener",
+    "country": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "https://www.cbc.ca/news/canada/kitchener-waterloo/squirrel-blamed-for-700-customer-power-outage-in-kitchener-1.4733005"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for 700-customer power outage in Kitchener"
+}

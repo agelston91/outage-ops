@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1008,
+  "customers": null,
+  "date": "2016-07-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5149222,
+    "lat": 40.79895,
+    "lon": -81.37845,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1008",
+  "origin": "cs1",
+  "place": {
+    "city": "Canton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/755435235563667456"
+    }
+  ],
+  "status": "published",
+  "title": "Outage restored. Unfortunately a squirrel got caught on the line. Thanks for your patience."
+}

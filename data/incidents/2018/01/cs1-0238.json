@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 238,
+  "customers": 150,
+  "date": "2018-01-06",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 46.24291,
+    "lon": -118.96306,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0238",
+  "origin": "cs1",
+  "place": {
+    "city": "Martindale",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/franklinpud/status/949737529485312000"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel in Martindale substation has caused an outage for about 150 customers"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1628,
+  "customers": null,
+  "date": "2015-03-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4271086,
+    "lat": 38.4039,
+    "lon": -96.18166,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1628",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Emporia",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "emporiagazette.com",
+      "url": "http://www.emporiagazette.com/latest_news_and_features/article_9fb62e86-cf3a-11e4-af00-2b6ff0a831ce.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes grass fire"
+}

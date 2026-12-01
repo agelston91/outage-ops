@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2441,
+  "customers": null,
+  "date": "2009-11-30",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4143861,
+    "lat": 39.68372,
+    "lon": -75.74966,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2441",
+  "origin": "cs1",
+  "place": {
+    "city": "Newark",
+    "country": "US",
+    "region": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newarkpostonline.com",
+      "url": "http://www.newarkpostonline.com/news/local/article_a14f08d6-0297-5a43-af5b-60a0d1e5dd96.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Squirrel blamed for power outage"
+}

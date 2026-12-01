@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1031,
+  "customers": 2900,
+  "date": "2016-07-07",
+  "date_precision": "day",
+  "duration_min": 80,
+  "geo": {
+    "geonames_id": 5601615,
+    "lat": 43.13295,
+    "lon": -115.6912,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1031",
+  "origin": "cs1",
+  "place": {
+    "city": "Mountain Home",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mountainhomenews.com",
+      "url": "http://www.mountainhomenews.com/story/2319988.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel triggered power outage"
+}

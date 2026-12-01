@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1697,
+  "customers": 7000,
+  "date": "2014-12-04",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4174757,
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1697",
+  "origin": "cs1",
+  "place": {
+    "city": "Tampa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abcactionnews.com",
+      "url": "http://www.abcactionnews.com/news/region-tampa/power-outage-usf-tampa-campus-dark-7125-customers-without-electricity"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Squirrel knocks out power for 7,000+ at USF"
+}

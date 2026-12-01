@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 204,
+  "customers": 4000,
+  "date": "2018-04-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4149635,
+    "lat": 30.15298,
+    "lon": -85.56993,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0204",
+  "origin": "cs1",
+  "place": {
+    "city": "Callaway",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newsherald.com",
+      "url": "http://www.newsherald.com/news/20180409/bird-knocks-out-power-to-11000-in-callaway-springfield"
+    }
+  ],
+  "status": "published",
+  "title": "Bird knocks out power to 11,000 in Callaway, Springfield"
+}

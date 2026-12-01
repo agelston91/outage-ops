@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1251,
+  "customers": null,
+  "date": "2015-12-24",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 5392171,
+    "lat": 37.33939,
+    "lon": -121.89496,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1251",
+  "origin": "cs1",
+  "place": {
+    "city": "San Jose",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercurynews.com",
+      "url": "http://www.mercurynews.com/bay-area-news/ci_29304305/san-jose-part-oakridge-mall-loses-power-after"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "retail"
+  ],
+  "title": "San Jose: Part of Oakridge Mall loses power after bird fried by transformer"
+}

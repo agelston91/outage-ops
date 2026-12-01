@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 572,
+  "customers": null,
+  "date": "2017-06-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5725846,
+    "lat": 44.05207,
+    "lon": -123.08675,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0572",
+  "origin": "cs1",
+  "place": {
+    "city": "Eugene",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kval.com",
+      "url": "http://kval.com/news/local/the-squirrels-they-are-pretty-devious-squirrel-causes-outage-for-eweb-customers"
+    },
+    {
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/EWEButility/status/873925288362557440"
+    }
+  ],
+  "status": "published",
+  "title": "OUTAGE UPDATE: tech reports it looks like a squirrel caused outage. Doesn't see additional damage. Working to re-energize substation."
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1486,
+  "customers": null,
+  "date": "2015-07-07",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4933002,
+    "lat": 42.1487,
+    "lon": -72.60787,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1486",
+  "origin": "cs1",
+  "place": {
+    "city": "Chicopee",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://wwlp.com/2015/07/07/power-outage-in-chicopee/"
+    }
+  ],
+  "status": "published",
+  "title": "Power in Chicopee expected to be restored by afternoon"
+}

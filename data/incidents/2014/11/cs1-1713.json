@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1713,
+  "customers": null,
+  "date": "2014-11-16",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 3205653,
+    "lat": 47.93333,
+    "lon": 8.88333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1713",
+  "origin": "cs1",
+  "place": {
+    "city": "Emmingen-Liptingen",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "schwaebische.de",
+      "url": "http://www.schwaebische.de/region_artikel,-Vogel-loest-Stromausfall-aus-_arid,10122927_toid,694.html"
+    }
+  ],
+  "status": "published",
+  "title": "Vogel löst Stromausfall aus"
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 84,
+  "customers": 3000,
+  "date": "2018-07-27",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4959233,
+    "lat": 44.79674,
+    "lon": -68.76142,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0084",
+  "origin": "cs1",
+  "place": {
+    "city": "Brewer",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bangordailynews.com",
+      "url": "https://bangordailynews.com/2018/07/27/news/bangor/brewer-power-outage-affects-some-traffic-lights-friday-morning/"
+    },
+    {
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/emerame/status/1022830713391996928"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel caused Brewer power outage that affected some traffic lights"
+}

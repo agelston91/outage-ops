@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2380,
+  "customers": 4500,
+  "date": "2011-07-18",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5405380,
+    "lat": 38.10409,
+    "lon": -122.25664,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2380",
+  "origin": "cs1",
+  "place": {
+    "city": "Vallejo",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesheraldonline.com",
+      "url": "http://www.timesheraldonline.com/general-news/20110719/squirrel-may-be-cause-of-monday-morning-power-outage-in-vallejo"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel may be cause of Monday morning power outage in Vallejo"
+}

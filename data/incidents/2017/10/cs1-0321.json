@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 321,
+  "customers": null,
+  "date": "2017-10-24",
+  "date_precision": "day",
+  "duration_min": 15,
+  "geo": {
+    "geonames_id": 5063646,
+    "lat": 40.26806,
+    "lon": -96.74697,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0321",
+  "origin": "cs1",
+  "place": {
+    "city": "Beatrice",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kwbe.com",
+      "url": "http://kwbe.com/local-news/short-power-outage-affects-about-1000-beatrice-customers/"
+    }
+  ],
+  "status": "published",
+  "title": "Short Power Outage Affects About 1,000 Beatrice Customers"
+}

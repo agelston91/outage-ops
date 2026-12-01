@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 247,
+  "customers": 981,
+  "date": "2017-12-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4584738,
+    "lat": 34.49901,
+    "lon": -82.01426,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0247",
+  "origin": "cs1",
+  "place": {
+    "city": "Laurens",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/LaurensElectric/status/946034269754978305"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

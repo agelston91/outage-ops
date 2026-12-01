@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1952,
+  "customers": 780,
+  "date": "2014-05-06",
+  "date_precision": "day",
+  "duration_min": 135,
+  "geo": {
+    "geonames_id": 5067620,
+    "lat": 40.84167,
+    "lon": -96.29362,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1952",
+  "origin": "cs1",
+  "place": {
+    "city": "Elmwood",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fremonttribune.com",
+      "url": "http://fremonttribune.com/cass-news/news/birds-cause-power-outage-in-oppd-transformer/article_9b352edd-39f5-51cd-99aa-660297b927eb.html"
+    }
+  ],
+  "status": "published",
+  "title": "Birds cause power outage in OPPD transformer"
+}

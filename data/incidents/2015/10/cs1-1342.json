@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1342,
+  "customers": null,
+  "date": "2015-10-15",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4257415,
+    "lat": 38.22394,
+    "lon": -86.86222,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1342",
+  "origin": "cs1",
+  "place": {
+    "city": "Ferdinand",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "duboiscountyherald.com",
+      "url": "https://duboiscountyherald.com/b/raccoon-triggers-ferdinand-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon triggers Ferdinand power outage"
+}

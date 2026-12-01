@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2211,
+  "date": "2013-06-19",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4771075,
+    "lat": 37.41375,
+    "lon": -79.14225,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2211",
+  "origin": "cs1",
+  "place": {
+    "city": "Lynchburg",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "newsadvance.com",
+      "url": "http://www.newsadvance.com/news/local/article_89d713d2-d888-11e2-b831-0019bb30f31a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels, birds cause power outages in downtown"
+}

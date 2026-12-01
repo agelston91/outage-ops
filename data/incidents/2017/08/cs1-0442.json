@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 442,
+  "customers": null,
+  "date": "2017-08-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5043473,
+    "lat": 44.02163,
+    "lon": -92.4699,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0442",
+  "origin": "cs1",
+  "place": {
+    "city": "Rochester",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/rpuoutages/status/894928957610622976"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored near Soldiers Field area that was out. Cause was a squirrel."
+}

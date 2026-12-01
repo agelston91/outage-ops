@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 559,
+  "customers": null,
+  "date": "2017-06-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4335045,
+    "lat": 29.95465,
+    "lon": -90.07507,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0559",
+  "origin": "cs1",
+  "place": {
+    "city": "New Orleans",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/EntergyNOLA/status/876092492076257282"
+    }
+  ],
+  "status": "published",
+  "title": "Crews safely restored power overnight after a raccoon got into our equipment. We appreciate your patience."
+}

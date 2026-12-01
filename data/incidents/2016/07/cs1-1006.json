@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1006,
+  "customers": null,
+  "date": "2016-07-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5793271,
+    "lat": 47.41568,
+    "lon": -120.29313,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1006",
+  "notes": "carport fire",
+  "origin": "cs1",
+  "place": {
+    "city": "East Wenatchee",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "yakimaherald.com",
+      "url": "http://www.yakimaherald.com/news/local/crews-quickly-extinguish-squirrel-caused-carport-fire/article_8e9049ac-5107-11e6-8b37-cf709e72ce66.html"
+    }
+  ],
+  "status": "published",
+  "title": "Crews quickly extinguish squirrel-caused carport fire"
+}

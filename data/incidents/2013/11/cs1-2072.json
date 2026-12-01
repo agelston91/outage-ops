@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 2072,
+  "customers": 8700,
+  "date": "2013-11-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4699066,
+    "lat": 29.76328,
+    "lon": -95.36327,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2072",
+  "origin": "cs1",
+  "place": {
+    "city": "Houston",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "houston.culturemap.com",
+      "url": "http://houston.culturemap.com/news/city-life/11-13-13-mysterious-montrose-power-outage-is-finally-explained-and-you-wont-believe-the-shocking-culprit/#slide=0"
+    }
+  ],
+  "status": "published",
+  "title": "Mysterious Montrose power outage is finally explained: And you won't believe the shocking culprit"
+}

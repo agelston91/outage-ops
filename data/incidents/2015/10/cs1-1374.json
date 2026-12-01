@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1374,
+  "customers": 6300,
+  "date": "2015-10-02",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4281730,
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1374",
+  "origin": "cs1",
+  "place": {
+    "city": "Wichita",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kansas.com",
+      "url": "http://www.kansas.com/news/local/article37261758.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to thousands in southwest Wichita"
+}

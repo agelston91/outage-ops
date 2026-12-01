@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2510,
+  "customers": null,
+  "date": "2006-08-22",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 3448439,
+    "lat": -23.5475,
+    "lon": -46.63611,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2510",
+  "origin": "cs1",
+  "place": {
+    "city": "São Paulo",
+    "country": "BR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "noticias.terra.com.br",
+      "url": "http://noticias.terra.com.br/brasil/noticias/0,,OI1103811-EI306,00-Passarinho+teria+causado+queda+de+energia+em+SP.html"
+    }
+  ],
+  "status": "published",
+  "title": "Passarinho teria causado queda de energia em SP"
+}

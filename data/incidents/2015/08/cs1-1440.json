@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1440,
+  "customers": 4000,
+  "date": "2015-08-11",
+  "date_precision": "day",
+  "duration_min": 54,
+  "geo": {
+    "geonames_id": 4726206,
+    "lat": 29.42412,
+    "lon": -98.49363,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1440",
+  "origin": "cs1",
+  "place": {
+    "city": "San Antonio",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mysanantonio.com",
+      "url": "http://www.mysanantonio.com/news/local/article/Buzzard-sparks-power-outage-on-Northwest-Side-6437712.php"
+    }
+  ],
+  "species": "Buzzard",
+  "status": "published",
+  "title": "Buzzard sparks power outage on Northwest Side"
+}

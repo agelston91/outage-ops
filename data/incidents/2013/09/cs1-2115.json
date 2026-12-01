@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2115,
+  "date": "2013-09-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4228452,
+    "lat": 33.73205,
+    "lon": -84.91911,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2115",
+  "origin": "cs1",
+  "place": {
+    "city": "Villa Rica",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "times-georgian.com",
+      "url": "http://www.times-georgian.com/image_2ee861b4-2645-11e3-b48d-0019bb30f31a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage"
+}

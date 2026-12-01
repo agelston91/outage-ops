@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1004,
+  "customers": 2100,
+  "date": "2016-07-25",
+  "date_precision": "day",
+  "duration_min": 97,
+  "geo": {
+    "geonames_id": 6127950,
+    "lat": 49.08313,
+    "lon": -117.80224,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1004",
+  "origin": "cs1",
+  "place": {
+    "city": "Rossland",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "rosslandnews.com",
+      "url": "http://www.rosslandnews.com/news/388172652.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes city-wide power outage in Rossland"
+}

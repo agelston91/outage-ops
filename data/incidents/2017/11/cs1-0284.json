@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 284,
+  "customers": null,
+  "date": "2017-11-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2181100,
+    "lat": -37.98333,
+    "lon": 175.75,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0284",
+  "origin": "cs1",
+  "place": {
+    "city": "Tirau",
+    "country": "NZ",
+    "region": "Waikato"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "https://www.stuff.co.nz/waikato-times/news/98977394/bird-nests-cause-power-outage-in-tirau-matamata-and-hinuera"
+    }
+  ],
+  "species": "Bird nest",
+  "status": "published",
+  "title": "Bird nests cause power outage in Tirau, Matamata and Hinuera"
+}

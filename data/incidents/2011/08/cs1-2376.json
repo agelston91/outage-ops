@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2376,
+  "customers": 600,
+  "date": "2011-08-04",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 24.5762,
+    "lon": 120.8511,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2376",
+  "origin": "cs1",
+  "place": {
+    "city": "Touwu",
+    "country": "TW",
+    "region": "Miaoli"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "taipeitimes.com",
+      "url": "http://www.taipeitimes.com/News/lang/archives/2011/08/04/2003509852"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in 600 households"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1480,
+  "customers": 3000,
+  "date": "2015-07-12",
+  "date_precision": "day",
+  "duration_min": 270,
+  "geo": {
+    "geonames_id": 5376095,
+    "lat": 38.29714,
+    "lon": -122.28553,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1480",
+  "origin": "cs1",
+  "place": {
+    "city": "Napa",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.napavalleyregister.com",
+      "url": "http://m.napavalleyregister.com/news/local/outage-blacks-out-pg-e-customers-in-napa/article_01200fac-2728-5583-887f-bf3198eb42ae.html"
+    }
+  ],
+  "status": "published",
+  "title": "Outage blacks out 3000 PG&amp;E customers in Napa"
+}

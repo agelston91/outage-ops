@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 458,
+  "customers": null,
+  "date": "2017-07-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5640683,
+    "lat": 47.52468,
+    "lon": -111.27831,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0458",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Black Eagle",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "greatfallstribune.com",
+      "url": "http://www.greatfallstribune.com/story/news/2017/08/01/electrocuted-squirrel-ignites-small-fire-anaconda-hills/527936001/"
+    }
+  ],
+  "species": "Dove",
+  "status": "published",
+  "title": "Electrocuted squirrel ignites small fire at Anaconda Hills"
+}

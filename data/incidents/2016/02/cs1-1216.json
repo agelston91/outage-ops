@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1216,
+  "customers": null,
+  "date": "2016-02-14",
+  "date_precision": "day",
+  "duration_min": 660,
+  "geo": {
+    "geonames_id": 5202215,
+    "lat": 40.35535,
+    "lon": -80.0495,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1216",
+  "origin": "cs1",
+  "place": {
+    "city": "Mt Lebanon",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pittsburgh.cbslocal.com",
+      "url": "http://pittsburgh.cbslocal.com/2016/02/14/failed-transformer-leaves-mt-lebanon-residents-without-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Failed Transformer Leaves Mt. Lebanon Residents Without Power"
+}

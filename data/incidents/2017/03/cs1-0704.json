@@ -1,0 +1,35 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 704,
+  "customers": null,
+  "date": "2017-03-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2185018,
+    "lat": -40.35636,
+    "lon": 175.61113,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0704",
+  "notes": "Fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Palmerston North",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/national/90751037/ratgnawed-wires-spark-nighttime-blaze-at-rural-house"
+    }
+  ],
+  "status": "published",
+  "title": "Rat-gnawed wires spark night-time blaze at rural house"
+}

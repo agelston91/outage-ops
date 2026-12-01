@@ -1,0 +1,32 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 2202,
+  "date": "2013-06-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5493811,
+    "lat": 36.40725,
+    "lon": -105.57307,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2202",
+  "origin": "cs1",
+  "place": {
+    "city": "Taos",
+    "country": "US",
+    "region": "NM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "usatoday.com",
+      "url": "http://www.usatoday.com/story/news/nation/2013/06/28/beaver-web-outage/2473851/"
+    }
+  ],
+  "status": "published",
+  "title": "Eager beaver blamed for New Mexico Internet outage"
+}

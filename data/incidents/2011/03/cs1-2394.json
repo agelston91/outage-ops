@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2394,
+  "customers": 3555,
+  "date": "2011-03-30",
+  "date_precision": "day",
+  "duration_min": 72,
+  "geo": {
+    "geonames_id": 5003132,
+    "lat": 43.23418,
+    "lon": -86.24839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2394",
+  "origin": "cs1",
+  "place": {
+    "city": "Muskegon",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/muskegon/index.ssf/2011/03/squirrel_caused_thousands_to_l.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel caused thousands to lose power in Muskegon Heights"
+}

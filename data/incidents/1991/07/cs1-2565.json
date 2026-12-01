@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2565,
+  "customers": null,
+  "date": "1991-07-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5420241,
+    "lat": 37.27528,
+    "lon": -107.88007,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2565",
+  "origin": "cs1",
+  "place": {
+    "city": "Durango",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "durangoherald.com",
+      "url": "http://www.durangoherald.com/article/20160714/NEWS13/160719792/"
+    }
+  ],
+  "status": "published",
+  "title": "And the West is History"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1587,
+  "customers": null,
+  "date": "2015-04-29",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5288636,
+    "lat": 32.8795,
+    "lon": -111.75735,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1587",
+  "origin": "cs1",
+  "place": {
+    "city": "Casa Grande",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "trivalleycentral.com",
+      "url": "http://www.trivalleycentral.com/casa_grande_dispatch/area_news/bird-causes-downtown-power-outage/article_664e253e-e83c-11e4-8451-b323e26477ce.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes downtown power outage"
+}

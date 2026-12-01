@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2453,
+  "customers": 1500,
+  "date": "2009-04-21",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 5128581,
+    "lat": 40.71427,
+    "lon": -74.00597,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2453",
+  "origin": "cs1",
+  "place": {
+    "city": "New York",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2009/04/21/Parrots-knock-out-electricity/12081240348237/"
+    }
+  ],
+  "species": "Parrot",
+  "status": "published",
+  "title": "Parrots knock out electricity"
+}

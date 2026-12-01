@@ -1,0 +1,32 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1647,
+  "date": "2015-02-19",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5506956,
+    "lat": 36.17497,
+    "lon": -115.13722,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1647",
+  "origin": "cs1",
+  "place": {
+    "city": "Las Vegas",
+    "country": "US",
+    "region": "NV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "8newsnow.com",
+      "url": "http://www.8newsnow.com/story/28122839/breaking-news-power-outage-impacts-las-vegas-strip"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage impacts parts of Las Vegas Strip Monday night"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1210,
+  "customers": null,
+  "date": "2016-02-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 44.77195,
+    "lon": -85.50146,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1210",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Acme Township",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "record-eagle.com",
+      "url": "http://www.record-eagle.com/news/local_news/squirrel-sparks-garage-fire/article_a0ff06b0-52bc-5097-b66f-6f804aab9274.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel sparks garage fire"
+}

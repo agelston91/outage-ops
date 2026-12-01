@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 307,
+  "customers": null,
+  "date": "2017-11-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4148708,
+    "lat": 27.49893,
+    "lon": -82.57482,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0307",
+  "origin": "cs1",
+  "place": {
+    "city": "Bradenton",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "yourobserver.com",
+      "url": "https://www.yourobserver.com/article/bradenton-bald-eagle-electrocuted"
+    }
+  ],
+  "species": "Bald Eagle",
+  "status": "published",
+  "title": "Bradenton bald eagle electrocuted"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2273,
+  "customers": 3800,
+  "date": "2012-11-08",
+  "date_precision": "day",
+  "duration_min": 225,
+  "geo": {
+    "geonames_id": 4999360,
+    "lat": 42.81447,
+    "lon": -83.78245,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2273",
+  "origin": "cs1",
+  "place": {
+    "city": "Linden",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/flint/index.ssf/2012/11/squirrel_causes_power_outage_f.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel causes power outage for 3,800 Linden residents"
+}

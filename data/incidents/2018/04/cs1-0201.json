@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 201,
+  "customers": 44000,
+  "date": "2018-04-12",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4634946,
+    "lat": 35.96064,
+    "lon": -83.92074,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0201",
+  "origin": "cs1",
+  "place": {
+    "city": "Knoxville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "knoxnews.com",
+      "url": "https://www.knoxnews.com/story/news/local/2018/04/12/raccoon-knocks-out-power-43-000-knoxville-utilities-board-customers/511775002/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon knocks out power to 43,000 Knoxville Utilities Board customers"
+}

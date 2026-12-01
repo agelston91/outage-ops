@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1683,
+  "customers": null,
+  "date": "2014-12-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4394794,
+    "lat": 37.6806,
+    "lon": -92.66379,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1683",
+  "origin": "cs1",
+  "place": {
+    "city": "Lebanon",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lebanondailyrecord.com",
+      "url": "http://www.lebanondailyrecord.com/news/local/article_7dc30976-8a29-11e4-93ba-83fab0ce8c3a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Rogue squirrel, damaged equipment impact same area on separate days"
+}

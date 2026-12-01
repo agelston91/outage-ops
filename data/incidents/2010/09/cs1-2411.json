@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2411,
+  "customers": 1,
+  "date": "2010-09-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4850962,
+    "lat": 42.09276,
+    "lon": -93.93551,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2411",
+  "notes": "House explosion and fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Centerville",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "scarysquirrel.org",
+      "url": "http://www.scarysquirrel.org/attack/huff-n-puff/"
+    }
+  ],
+  "status": "published",
+  "title": "CENTERVILLE EXPLOSION: Squirrel blamed for massive blast that destroyed a home and injured several firefighters"
+}

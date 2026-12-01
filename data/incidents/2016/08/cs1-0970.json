@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 970,
+  "customers": null,
+  "date": "2016-08-17",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 6174041,
+    "lat": 48.4359,
+    "lon": -123.35155,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0970",
+  "origin": "cs1",
+  "place": {
+    "city": "Victoria",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timescolonist.com",
+      "url": "http://www.timescolonist.com/news/local/animal-blamed-for-power-outage-in-capital-region-1.2324409"
+    }
+  ],
+  "status": "published",
+  "title": "Animal blamed for power outage in capital region"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1350,
+  "customers": null,
+  "date": "2015-10-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4068590,
+    "lat": 34.7304,
+    "lon": -86.58594,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1350",
+  "origin": "cs1",
+  "place": {
+    "city": "Lauderdale",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.waaytv.com",
+      "url": "http://m.waaytv.com/appnews/small-power-outages-blamed-on-squirrels-others-are-isolated-incidents/article_c312d18a-712f-11e5-a31a-838c906ddfe8.html"
+    }
+  ],
+  "status": "published",
+  "title": "Small power outages blamed on squirrels; others are isolated incidents"
+}

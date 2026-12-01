@@ -1,0 +1,36 @@
+{
+  "agent": "insect",
+  "cause": "animal",
+  "cs1_row": 886,
+  "customers": null,
+  "date": "2016-10-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5746545,
+    "lat": 45.52345,
+    "lon": -122.67621,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0886",
+  "notes": "traffic lights",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/sellwoodbridge/status/788779089486225408"
+    }
+  ],
+  "species": "Ants",
+  "status": "published",
+  "title": "PBOT found that ants infested the signal control."
+}

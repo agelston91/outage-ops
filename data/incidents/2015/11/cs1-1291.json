@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1291,
+  "customers": null,
+  "date": "2015-11-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2661655,
+    "lat": 46.28249,
+    "lon": 7.41028,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1291",
+  "origin": "cs1",
+  "place": {
+    "city": "Ayent",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "24heures.ch",
+      "url": "http://www.24heures.ch/suisse/suisse-romande/aigle-prive-valais-central-electricite/story/15570587"
+    }
+  ],
+  "species": "Golden Eagle",
+  "status": "published",
+  "title": "An eagle deprives the central electricity Valais"
+}

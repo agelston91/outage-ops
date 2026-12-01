@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1900,
+  "customers": 1000,
+  "date": "2014-06-14",
+  "date_precision": "day",
+  "duration_min": 135,
+  "geo": {
+    "geonames_id": 5990579,
+    "lat": 49.88307,
+    "lon": -119.48568,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1900",
+  "origin": "cs1",
+  "place": {
+    "city": "Kelowna",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "http://www.castanet.net/news/Kelowna/117200/Power-outage-in-Kelowna"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage in Kelowna"
+}

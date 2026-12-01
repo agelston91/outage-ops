@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2008,
+  "customers": null,
+  "date": "2014-03-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5586437,
+    "lat": 43.6135,
+    "lon": -116.20345,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2008",
+  "origin": "cs1",
+  "place": {
+    "city": "Boise",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "idahostatesman.com",
+      "url": "http://www.idahostatesman.com/welcome_page/?shf=/2014/02/20/3040721_large-power-outage-affecting-west.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Bird caused large Boise power outage on Thursday"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1300,
+  "customers": null,
+  "date": "2015-11-13",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 6141256,
+    "lat": 52.13238,
+    "lon": -106.66892,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1300",
+  "origin": "cs1",
+  "place": {
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/SaskPower/status/665310630958641155"
+    }
+  ],
+  "status": "published",
+  "title": "Cause: Wildlife felled tree onto line"
+}

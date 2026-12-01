@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2329,
+  "date": "2012-03-24",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6146143,
+    "lat": 45.40008,
+    "lon": -71.89908,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2329",
+  "origin": "cs1",
+  "place": {
+    "city": "Sherbrooke",
+    "country": "CA",
+    "region": "QC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lapresse.ca",
+      "url": "http://www.lapresse.ca/la-tribune/201203/24/01-4509001-un-ecureuil-cause-une-panne-de-courant-importante.php"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel causes significant power failure"
+}

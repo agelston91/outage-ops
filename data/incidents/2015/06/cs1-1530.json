@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1530,
+  "customers": null,
+  "date": "2015-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4939549,
+    "lat": 42.24177,
+    "lon": -70.88977,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1530",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Hingham",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/massachusetts/hingham/police-log-drug-possession-squirrel-blows-power-more-0"
+    }
+  ],
+  "status": "published",
+  "title": "Hingham fire reported a dropped fuse in front of a pole on the street due to a squirrel."
+}

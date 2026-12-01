@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1772,
+  "customers": 13000,
+  "date": "2014-09-28",
+  "date_precision": "day",
+  "duration_min": 68,
+  "geo": {
+    "geonames_id": 5850248,
+    "lat": 21.98121,
+    "lon": -159.3721,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1772",
+  "origin": "cs1",
+  "place": {
+    "city": "Lihue",
+    "country": "US",
+    "region": "HI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thegardenisland.com",
+      "url": "http://thegardenisland.com/news/local/chicken-causes-major-power-outage/article_3c9d2bf2-486b-11e4-963d-b75803eaa30c.html"
+    }
+  ],
+  "species": "Chicken",
+  "status": "published",
+  "title": "Chicken causes major power outage"
+}

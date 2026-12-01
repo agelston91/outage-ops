@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 526,
+  "customers": null,
+  "date": "2017-07-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5133302,
+    "lat": 40.82316,
+    "lon": -72.60954,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0526",
+  "origin": "cs1",
+  "place": {
+    "city": "Quogue",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "27east.com",
+      "url": "http://www.27east.com/mobile/article.cfm//Quogue/527749/Squirrels-Might-Have-Caused-Fire-At-Quogue-Refuges-Ice-House"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels Might Have Caused Fire At Quogue Refuge's Ice House"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 2382,
+  "customers": null,
+  "date": "2011-07-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 294946,
+    "lat": 32.44192,
+    "lon": 34.9039,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2382",
+  "origin": "cs1",
+  "place": {
+    "city": "Hadera",
+    "country": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailymail.co.uk",
+      "url": "http://www.dailymail.co.uk/sciencetech/article-2011565/Jellyfish-shut-power-station-amid-claims-climate-change-caused-population-surge.html"
+    }
+  ],
+  "status": "published",
+  "title": "Attack of the jellyfish: Sea creatures shut down ANOTHER power station amid claims population surge is due to climate change"
+}

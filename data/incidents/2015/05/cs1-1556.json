@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1556,
+  "customers": 5497,
+  "date": "2015-05-26",
+  "date_precision": "day",
+  "duration_min": 303,
+  "geo": {
+    "geonames_id": 6114041,
+    "lat": 45.85015,
+    "lon": -63.66541,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1556",
+  "origin": "cs1",
+  "place": {
+    "city": "Pugwash",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "novanewsnow.com",
+      "url": "http://www.novanewsnow.com/News/Regional/2015-05-25/article-4158394/Raccoon-knocks-out-power-in-northern-Nova-Scotia/1"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon knocks out power in northern Nova Scotia"
+}

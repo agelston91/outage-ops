@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 874,
+  "customers": 320,
+  "date": "2016-10-25",
+  "date_precision": "day",
+  "duration_min": 270,
+  "geo": {
+    "geonames_id": 5990579,
+    "lat": 49.88307,
+    "lon": -119.48568,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0874",
+  "origin": "cs1",
+  "place": {
+    "city": "Kelowna",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "iheartradio.ca",
+      "url": "http://www.iheartradio.ca/am-1150/news/wildlife-the-cause-of-a-kelowna-power-outage-1.2097071"
+    }
+  ],
+  "status": "published",
+  "title": "WILDLIFE THE CAUSE OF A KELOWNA POWER OUTAGE"
+}

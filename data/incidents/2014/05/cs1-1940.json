@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1940,
+  "customers": 5600,
+  "date": "2014-05-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1940",
+  "origin": "cs1",
+  "place": {
+    "city": "Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "tennessean.com",
+      "url": "http://www.tennessean.com/story/news/local/2014/05/17/without-power-west-nashville/9237685/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage in West Nashville"
+}

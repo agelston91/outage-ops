@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1452,
+  "customers": 720,
+  "date": "2015-07-30",
+  "date_precision": "day",
+  "duration_min": 100,
+  "geo": {
+    "geonames_id": 5296189,
+    "lat": 35.22333,
+    "lon": -114.22301,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1452",
+  "origin": "cs1",
+  "place": {
+    "city": "Golden Valley",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kdminer.com",
+      "url": "http://kdminer.com/main.asp?SectionID=1&SubsectionID=1&ArticleID=66802"
+    }
+  ],
+  "species": "Bull Snake",
+  "status": "published",
+  "title": "Snake blamed for Golden Valley outage"
+}

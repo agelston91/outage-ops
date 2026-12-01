@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 607,
+  "customers": 1500,
+  "date": "2017-05-30",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4865996,
+    "lat": 42.48415,
+    "lon": -91.45543,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0607",
+  "origin": "cs1",
+  "place": {
+    "city": "Manchester",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kmch.com",
+      "url": "http://kmch.com/raccoon-causes-power-outage-in-manchester/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon Causes Power Outage in Manchester"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1976,
+  "customers": null,
+  "date": "2014-04-10",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4059102,
+    "lat": 31.22323,
+    "lon": -85.39049,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1976",
+  "origin": "cs1",
+  "place": {
+    "city": "Dothan",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtvy.com",
+      "url": "http://www.wtvy.com/home/headlines/Power-Outage-in-Downtown-Dothan-254567811.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "UPDATE - Dothan Power Outage Caused By Bird"
+}

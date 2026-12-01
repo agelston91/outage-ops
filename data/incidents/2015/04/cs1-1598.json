@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1598,
+  "customers": null,
+  "date": "2015-04-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4669635,
+    "lat": 32.44874,
+    "lon": -99.73314,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1598",
+  "origin": "cs1",
+  "place": {
+    "city": "Abilene",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bigcountryhomepage.com",
+      "url": "http://www.bigcountryhomepage.com/story/d/story/squirrel-causes-blackout-at-taylor-county-plaza-po/77284/U_sfSQ9BIEa1gSZMghS9lA"
+    }
+  ],
+  "status": "published",
+  "title": "Taylor County Plaza Will be Open on April 16th after a Power Outage the Day Before"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 954,
+  "customers": null,
+  "date": "2016-08-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5352963,
+    "lat": 34.43583,
+    "lon": -119.82764,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0954",
+  "notes": "17.9 acre Bar Fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Goleta",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksby.com",
+      "url": "http://www.ksby.com/story/32843774/officials-bar-fire-caused-by-bird-hitting-power-lines"
+    }
+  ],
+  "status": "published",
+  "title": "Officials: Bar Fire caused by bird hitting power lines"
+}

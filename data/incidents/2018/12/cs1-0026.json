@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 26,
+  "customers": 2000,
+  "date": "2018-12-05",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4259418,
+    "lat": 39.76838,
+    "lon": -86.15804,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0026",
+  "origin": "cs1",
+  "place": {
+    "city": "Vectren",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "courierpress.com",
+      "url": "https://www.courierpress.com/story/news/2018/12/05/squirrel-knocks-out-power-nearly-2-000-downtown-vectren-customers/2216077002/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power for nearly 2,000 Vectren customers"
+}

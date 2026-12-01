@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2094,
+  "customers": null,
+  "date": "2013-10-18",
+  "date_precision": "day",
+  "duration_min": 48,
+  "geo": {
+    "geonames_id": 2953276,
+    "lat": 48.12064,
+    "lon": 7.73982,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2094",
+  "origin": "cs1",
+  "place": {
+    "city": "Bahlingen",
+    "country": "DE",
+    "region": "Baden-Württemberg"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "badische-zeitung.de",
+      "url": "http://www.badische-zeitung.de/bahlingen/ratte-sorgt-fuer-stromausfall--76187318.html"
+    }
+  ],
+  "status": "published",
+  "title": "Rat ensures power outage"
+}

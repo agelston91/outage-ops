@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1077,
+  "customers": 5800,
+  "date": "2016-06-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5708894,
+    "lat": 40.72659,
+    "lon": -115.5859,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1077",
+  "origin": "cs1",
+  "place": {
+    "city": "Spring Creek",
+    "country": "US",
+    "region": "NV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "elkodaily.com",
+      "url": "http://elkodaily.com/news/local/bird-to-blame-for--hour-spring-creek-power-outage/article_44561c55-9b08-5f84-ae69-f013a9aaca6a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird to blame for 4-hour Spring Creek power outage"
+}

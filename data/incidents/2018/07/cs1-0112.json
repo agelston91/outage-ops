@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 112,
+  "customers": 6000,
+  "date": "2018-07-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5809844,
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0112",
+  "origin": "cs1",
+  "place": {
+    "city": "Seattle",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theregister.co.uk",
+      "url": "https://www.theregister.co.uk/2018/07/06/raccoon_blacks_out_seattle_power_grid/"
+    }
+  ],
+  "status": "published",
+  "title": "Rogue raccoon blacks out city power grid after shocking misstep"
+}

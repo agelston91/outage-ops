@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 834,
+  "customers": null,
+  "date": "2016-11-24",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4614088,
+    "lat": 35.15952,
+    "lon": -84.87661,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-0834",
+  "origin": "cs1",
+  "place": {
+    "city": "Cleveland",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "clevelandbanner.com",
+      "url": "http://clevelandbanner.com/stories/squirrel-carvesproblems-forturkey-day,47686"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel carves problems for ‘Turkey Day’"
+}

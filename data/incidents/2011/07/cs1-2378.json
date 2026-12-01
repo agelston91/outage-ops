@@ -1,0 +1,31 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 2378,
+  "date": "2011-07-21",
+  "date_precision": "day",
+  "geo": {
+    "lat": 44.64532,
+    "lon": -73.30235,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2378",
+  "origin": "cs1",
+  "place": {
+    "city": "South Hero",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket 29-3-3E5B1"
+}

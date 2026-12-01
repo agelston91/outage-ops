@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1498,
+  "customers": null,
+  "date": "2015-06-26",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5150529,
+    "lat": 41.4995,
+    "lon": -81.69541,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1498",
+  "origin": "cs1",
+  "place": {
+    "city": "Cleveland",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "clevelandbanner.com",
+      "url": "http://clevelandbanner.com/stories/squirrel-turns-out-lightson-northwest-cleveland,12152"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel turns out lights on Northwest Cleveland"
+}

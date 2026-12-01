@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 880,
+  "customers": null,
+  "date": "2016-10-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4505542,
+    "lat": 39.32924,
+    "lon": -82.10126,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0880",
+  "notes": "Ohio University",
+  "origin": "cs1",
+  "place": {
+    "city": "Athens",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thepostathens.com",
+      "url": "http://www.thepostathens.com/article/2016/10/campus-power-outage-squirrel"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Squirrel causes power outages across campus"
+}

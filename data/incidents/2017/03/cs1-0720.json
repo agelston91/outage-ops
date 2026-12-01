@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 720,
+  "customers": 875,
+  "date": "2017-03-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4480219,
+    "lat": 35.74541,
+    "lon": -81.68482,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0720",
+  "origin": "cs1",
+  "place": {
+    "city": "Morganton",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wsoctv.com",
+      "url": "http://www.wsoctv.com/news/local/squirrel-knocks-out-power-to-nearly-900-customers-in-morganton/502482676"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to nearly 900 customers in Morganton"
+}

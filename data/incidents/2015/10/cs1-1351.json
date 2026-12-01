@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1351,
+  "customers": 14000,
+  "date": "2015-10-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5314328,
+    "lat": 31.55454,
+    "lon": -110.30369,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1351",
+  "origin": "cs1",
+  "place": {
+    "city": "Sierra Vista",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "svherald.com",
+      "url": "http://www.svherald.com/news/morning-outage-affects-thousands-in-cochise-county/article_38bdc4b0-710a-11e5-a79b-9b5dba6bc762.html"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "title": "Morning outage affects thousands in Cochise"
+}

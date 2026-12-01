@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1855,
+  "customers": null,
+  "date": "2014-07-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5073661,
+    "lat": 40.67667,
+    "lon": -95.85917,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1855",
+  "origin": "cs1",
+  "place": {
+    "city": "Nebraska City",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ncnewspress.com",
+      "url": "http://www.ncnewspress.com/article/20140709/NEWS/140709895/-1/opinion"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel, device to blame for outages"
+}

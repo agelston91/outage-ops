@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2164,
+  "date": "2013-08-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5072006,
+    "lat": 40.8,
+    "lon": -96.66696,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2164",
+  "origin": "cs1",
+  "place": {
+    "city": "Lincoln",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "journalstar.com",
+      "url": "http://journalstar.com/news/local/power-outage-affecting-more-than-les-customers/article_dae9bb56-3920-58ee-adbe-1811c1e839c4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage affecting more than 500 LES customers caused by Squirrel"
+}

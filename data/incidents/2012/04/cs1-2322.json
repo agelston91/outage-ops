@@ -1,0 +1,31 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2322,
+  "date": "2012-04-24",
+  "date_precision": "day",
+  "geo": {
+    "lat": 40.3634,
+    "lon": -79.86644,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2322",
+  "origin": "cs1",
+  "place": {
+    "city": "West Mifflin",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "triblive.com",
+      "url": "http://triblive.com/home/1102458-74/power-squirrel-campus-ccac-failed-south-according-allegheny-brief-causes"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes brief power outage at CCAC south campus"
+}

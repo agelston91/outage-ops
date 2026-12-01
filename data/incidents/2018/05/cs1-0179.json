@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 179,
+  "customers": 1893,
+  "date": "2018-05-18",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5147784,
+    "lat": 41.02423,
+    "lon": -80.66285,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0179",
+  "origin": "cs1",
+  "place": {
+    "city": "Boardman",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wkbn.com",
+      "url": "http://www.wkbn.com/news/local-news/power-outage-in-boardman/1186723597"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage in Boardman"
+}

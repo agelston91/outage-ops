@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2470,
+  "customers": 9000,
+  "date": "2008-10-08",
+  "date_precision": "day",
+  "duration_min": 180,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5165755,
+    "lat": 40.84367,
+    "lon": -81.76402,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2470",
+  "notes": "fire in a breaker box",
+  "origin": "cs1",
+  "place": {
+    "city": "Orrville",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "the-daily-record.com",
+      "url": "http://www.the-daily-record.com/local%20news/2008/10/08/squirrel-wreaks-havoc-at-orrville-transformer-causing-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel wreaks havoc at Orrville transformer causing power outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 501,
+  "customers": 1300,
+  "date": "2017-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5253498,
+    "lat": 42.92889,
+    "lon": -88.83705,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0501",
+  "origin": "cs1",
+  "place": {
+    "city": "Ft. Atkinson",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailyunion.com",
+      "url": "http://www.dailyunion.com/news/article_9547594c-6b0b-11e7-8c75-eb19183284d0.html"
+    }
+  ],
+  "status": "published",
+  "title": "Momentary power outages in Fort Friday, Sunday"
+}

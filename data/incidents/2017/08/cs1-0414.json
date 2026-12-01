@@ -1,0 +1,36 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 414,
+  "customers": null,
+  "date": "2017-08-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5380748,
+    "lat": 37.44188,
+    "lon": -122.14302,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0414",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Palo Alto",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercurynews.com",
+      "url": "http://www.mercurynews.com/2017/08/23/stanford-dish-fire-caused-by-animal-officials-say/amp/"
+    }
+  ],
+  "status": "published",
+  "title": "Stanford Dish fire caused by animal, officials say"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2052,
+  "customers": 1,
+  "date": "2013-12-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 3530597,
+    "lat": 19.42847,
+    "lon": -99.12766,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2052",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "country": "MX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "expreso.ec",
+      "url": "http://expreso.ec/expreso/plantillas/nota_print.aspx?idArt=5400238&tipo=2"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "A pigeon would be the cause of a fire in a building"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 923,
+  "customers": 105,
+  "date": "2016-09-20",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5397095,
+    "lat": 38.29186,
+    "lon": -122.45804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0923",
+  "origin": "cs1",
+  "place": {
+    "city": "Sonoma",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sonomanews.com",
+      "url": "http://www.sonomanews.com/news/6110502-181/squirrel-sparks-studely-st-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel sparks Studley St. outage in Sonoma"
+}

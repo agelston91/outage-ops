@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2019,
+  "customers": 10,
+  "date": "2014-02-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5368335,
+    "lat": 37.38522,
+    "lon": -122.11413,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2019",
+  "origin": "cs1",
+  "place": {
+    "city": "Los Altos",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "losaltosonline.com",
+      "url": "http://www.losaltosonline.com/news/sections/news/199-city-affairs/46800-"
+    }
+  ],
+  "status": "published",
+  "title": "Left in the dark, residents question power outages"
+}

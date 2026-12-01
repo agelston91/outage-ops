@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1742,
+  "customers": 1000,
+  "date": "2014-10-28",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4866445,
+    "lat": 43.15357,
+    "lon": -93.20104,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1742",
+  "origin": "cs1",
+  "place": {
+    "city": "Mason City",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "globegazette.com",
+      "url": "http://globegazette.com/news/local/power-restored-to-downtown-mason-city/article_1638c97c-186a-5988-bf07-f18c7746c77f.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to downtown Mason City"
+}

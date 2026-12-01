@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1242,
+  "customers": null,
+  "date": "2016-01-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4554548,
+    "lat": 35.95954,
+    "lon": -95.36941,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1242",
+  "origin": "cs1",
+  "place": {
+    "city": "Wagoner",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "tulsaworld.com",
+      "url": "http://www.tulsaworld.com/electricity-out-again-over-the-weekend/article_ca5bb2ad-00b3-57d1-94dc-f6cde0906a28.html"
+    }
+  ],
+  "status": "published",
+  "title": "Electricity out again over the weekend"
+}

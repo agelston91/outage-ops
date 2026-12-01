@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2538,
+  "customers": null,
+  "date": "2001-05-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 41.73549,
+    "lon": -111.83439,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2538",
+  "origin": "cs1",
+  "place": {
+    "city": "Logan City",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.hjnews.com",
+      "url": "http://news.hjnews.com/logan-power-outage-caused-by-owl/article_f88ce0d9-d8c7-5f41-b874-fb66791b2f3a.html"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Logan power outage caused by owl"
+}

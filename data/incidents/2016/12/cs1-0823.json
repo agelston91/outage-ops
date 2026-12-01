@@ -1,0 +1,39 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 823,
+  "customers": 4000,
+  "date": "2016-12-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4278890,
+    "lat": 38.84028,
+    "lon": -97.61142,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0823",
+  "notes": "Lakewood Middle School",
+  "origin": "cs1",
+  "place": {
+    "city": "Salina",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "salinapost.com",
+      "url": "http://salinapost.com/2016/12/02/power-outage-impacts-salina-area/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "traffic_signals"
+  ],
+  "title": "Update: Power has been restored in most of Salina area"
+}

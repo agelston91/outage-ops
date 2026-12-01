@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 173,
+  "customers": 1900,
+  "date": "2018-05-23",
+  "date_precision": "day",
+  "duration_min": 540,
+  "geo": {
+    "geonames_id": 4472370,
+    "lat": 35.41069,
+    "lon": -80.84285,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0173",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntersville",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wcnc.com",
+      "url": "https://www.wcnc.com/article/news/snake-causes-power-outage-in-huntersville/275-557572382"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage in Huntersville"
+}

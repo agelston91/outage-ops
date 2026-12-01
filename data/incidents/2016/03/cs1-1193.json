@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1193,
+  "customers": 824,
+  "date": "2016-03-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 39.65736,
+    "lon": -82.5456,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1193",
+  "notes": "pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Berne Township",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lancastereaglegazette.com",
+      "url": "http://www.lancastereaglegazette.com/story/news/local/2016/03/11/pole-fire-causes-power-outages/81635130/"
+    }
+  ],
+  "status": "published",
+  "title": "Pole fire causes power outages"
+}

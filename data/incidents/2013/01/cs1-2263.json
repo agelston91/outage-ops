@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 2263,
+  "customers": 100,
+  "date": "2013-01-21",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4560349,
+    "lat": 39.95238,
+    "lon": -75.16362,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2263",
+  "origin": "cs1",
+  "place": {
+    "city": "Philadelphia",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "philadelphia.cbslocal.com",
+      "url": "http://philadelphia.cbslocal.com/2013/01/21/officials-cat-to-blame-for-power-outage-in-west-philadelphia/"
+    }
+  ],
+  "status": "published",
+  "title": "Officials: Cat To Blame For Power Outage In West Philadelphia"
+}

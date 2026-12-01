@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2054,
+  "customers": 6109,
+  "date": "2013-12-10",
+  "date_precision": "day",
+  "duration_min": 199,
+  "geo": {
+    "geonames_id": 5356521,
+    "lat": 33.86224,
+    "lon": -118.39952,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2054",
+  "origin": "cs1",
+  "place": {
+    "city": "Hermosa Beach",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/california/hermosabeach/power-out-for-8000-sce-customers-in-hermosa-beach"
+    }
+  ],
+  "species": "Parrot",
+  "status": "published",
+  "title": "Power Restored After Parrots Cause Blackout"
+}

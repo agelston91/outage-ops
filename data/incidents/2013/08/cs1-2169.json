@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2169,
+  "date": "2013-08-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5243145,
+    "lat": 43.62424,
+    "lon": -72.51843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2169",
+  "origin": "cs1",
+  "place": {
+    "city": "Woodstock",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "rutlandherald.com",
+      "url": "http://www.rutlandherald.com/article/20130804/THISJUSTIN/130809972"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Woodstock power outages"
+}

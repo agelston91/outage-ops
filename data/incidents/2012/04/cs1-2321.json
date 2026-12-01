@@ -1,0 +1,37 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2321,
+  "customers": 401,
+  "date": "2012-04-25",
+  "date_precision": "day",
+  "duration_min": 160,
+  "geo": {
+    "geonames_id": 5013924,
+    "lat": 43.00141,
+    "lon": -85.76809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2321",
+  "origin": "cs1",
+  "place": {
+    "city": "Walker",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/grand-rapids/index.ssf/2012/04/errant_raccoon_puts_kenowa_hil.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Errant raccoon puts Kenowa Hills high, middle schools on power-outage delay"
+}

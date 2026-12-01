@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 973,
+  "customers": null,
+  "date": "2016-08-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5372223,
+    "lat": 37.45383,
+    "lon": -122.18219,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0973",
+  "notes": "explosion",
+  "origin": "cs1",
+  "place": {
+    "city": "Menlo Park",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcbayarea.com",
+      "url": "http://www.nbcbayarea.com/news/local/Squirrel-Causes-Explosion-Power-Outage-in-Menlo-Park-Fire-Officials-390402502.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Explosion, Power Outage in Menlo Park: Fire Officials"
+}

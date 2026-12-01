@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1337,
+  "customers": 5400,
+  "date": "2015-10-18",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4945819,
+    "lat": 42.32509,
+    "lon": -72.6412,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1337",
+  "origin": "cs1",
+  "place": {
+    "city": "Northampton",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mobile.gazettenet.com",
+      "url": "http://mobile.gazettenet.com/home/19077686-108/sunday-morning-outage-leaves-5400-in-northampton-without-power-caused-by-animal-in-substation"
+    }
+  ],
+  "status": "published",
+  "title": "Sunday morning outage leaves 5,400 in Northampton without power, caused by animal in substation"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2494,
+  "date": "2007-10-12",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4297983,
+    "lat": 37.98869,
+    "lon": -84.47772,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-2494",
+  "origin": "cs1",
+  "place": {
+    "city": "Lexington",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "media.www.kykernel.com",
+      "url": "http://media.www.kykernel.com/media/storage/paper305/news/2007/10/12/CampusNews/Squirrel.Causes.Third.Power.Outage-3029509.shtml"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes third power outage"
+}

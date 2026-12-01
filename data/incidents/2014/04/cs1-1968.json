@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1968,
+  "customers": 2600,
+  "date": "2014-04-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5267332,
+    "lat": 42.73416,
+    "lon": -90.47846,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1968",
+  "origin": "cs1",
+  "place": {
+    "city": "Platteville",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "thonline.com",
+      "url": "http://www.thonline.com/news/tri-state/article_a413c88e-c703-11e3-b5f9-0017a43b2370.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Power restored in Platteville"
+}

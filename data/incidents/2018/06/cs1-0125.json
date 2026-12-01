@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 125,
+  "customers": 100,
+  "date": "2018-06-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4560349,
+    "lat": 39.95238,
+    "lon": -75.16362,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0125",
+  "origin": "cs1",
+  "place": {
+    "city": "Pike Township",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "readingeagle.com",
+      "url": "http://www.readingeagle.com/news/article/bird-blamed-for-knocking-out-power-to-more-than-100-in-pike-township"
+    }
+  ],
+  "status": "published",
+  "title": "Bird blamed for knocking out power to more than 100 in Pike Township"
+}

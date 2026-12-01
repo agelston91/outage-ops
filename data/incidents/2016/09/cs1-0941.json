@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 941,
+  "customers": 2468,
+  "date": "2016-09-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 37.22424,
+    "lon": -95.70831,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0941",
+  "origin": "cs1",
+  "place": {
+    "city": "Independance",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "indydailyreporter.com",
+      "url": "http://indydailyreporter.com/Content/News/News/Article/Raccoon-blamed-for-Westar-outage/1/98/26117"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon blamed for Westar outage"
+}

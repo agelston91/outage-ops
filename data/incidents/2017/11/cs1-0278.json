@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 278,
+  "customers": 2,
+  "date": "2017-11-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 42.63307,
+    "lon": -88.64371,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0278",
+  "origin": "cs1",
+  "place": {
+    "city": "Delavan",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gazettextra.com",
+      "url": "http://www.gazettextra.com/20171125/power_outage_reported_in_delavan"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage reported in Delavan"
+}

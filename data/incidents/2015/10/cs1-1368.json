@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1368,
+  "customers": 3000,
+  "date": "2015-10-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4167102,
+    "lat": 30.16607,
+    "lon": -81.70648,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1368",
+  "origin": "cs1",
+  "place": {
+    "city": "Orange Park",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wfmynews2.com",
+      "url": "http://www.wfmynews2.com/story/news/weird/2015/10/03/snake-knocks-out-power-thousands-orange-park-fla/73288956/"
+    }
+  ],
+  "status": "published",
+  "title": "Snake Knocks Out Power to Thousands in Orange Park, Fla."
+}

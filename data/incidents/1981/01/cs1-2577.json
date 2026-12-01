@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2577,
+  "customers": null,
+  "date": "1981-01-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4169452,
+    "lat": 26.92978,
+    "lon": -82.04537,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2577",
+  "origin": "cs1",
+  "place": {
+    "city": "Punta Gorda",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.google.com",
+      "url": "https://news.google.com/newspapers?nid=1755&dat=19810120&id=TOMbAAAAIBAJ&sjid=9GcEAAAAIBAJ&pg=2049,2184583&hl=en"
+    }
+  ],
+  "species": "Buzzard",
+  "status": "published",
+  "title": "Errant Buzzard Causes Damage"
+}

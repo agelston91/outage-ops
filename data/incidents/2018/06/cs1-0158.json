@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 158,
+  "customers": 26000,
+  "date": "2018-06-10",
+  "date_precision": "day",
+  "duration_min": 33,
+  "geo": {
+    "geonames_id": 12908892,
+    "lat": 25.06199,
+    "lon": 121.45703,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0158",
+  "origin": "cs1",
+  "place": {
+    "city": "New Taipei City",
+    "country": "TW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "taiwannews.com.tw",
+      "url": "https://www.taiwannews.com.tw/en/news/3453385"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage in New Taipei City"
+}

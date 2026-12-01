@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 990,
+  "customers": null,
+  "date": "2016-08-03",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 4068590,
+    "lat": 34.7304,
+    "lon": -86.58594,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0990",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntsville",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "decaturdaily.com",
+      "url": "http://www.decaturdaily.com/news/limestone_county/raccoon-creates-power-outage-in-limestone-county/article_93b6d585-5f1e-5e5d-b83a-73f12fd184c2.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon creates power outage in Limestone County"
+}

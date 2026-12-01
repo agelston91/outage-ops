@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 771,
+  "customers": null,
+  "date": "2017-01-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": -35.06667,
+    "lon": 149.65,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0771",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Tarago",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "goulburnpost.com.au",
+      "url": "http://www.goulburnpost.com.au/story/4416425/bird-caused-currandooley-fire/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird sparked Currandooley fire: RFS"
+}

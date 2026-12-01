@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1636,
+  "customers": null,
+  "date": "2015-03-11",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "lat": 48.99976,
+    "lon": 8.47432,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1636",
+  "origin": "cs1",
+  "place": {
+    "city": "Durlach",
+    "country": "DE",
+    "region": "Karlsruhe"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ka-news.de",
+      "url": "http://www.ka-news.de/region/karlsruhe/durlach/Karlsruhe~/Durlach-Stromausfall-fuer-20-Minuten-Marder-macht-Durlach-dunkel;art5993,1347501"
+    }
+  ],
+  "status": "published",
+  "title": "Stromausfall für 20 Minuten: Marder macht Durlach dunkel"
+}

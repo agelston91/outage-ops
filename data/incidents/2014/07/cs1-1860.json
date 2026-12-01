@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1860,
+  "customers": 23,
+  "date": "2014-07-08",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5836898,
+    "lat": 41.58746,
+    "lon": -109.2029,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1860",
+  "origin": "cs1",
+  "place": {
+    "city": "Rock Springs",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "washingtontimes.com",
+      "url": "http://www.washingtontimes.com/news/2014/jul/9/pigeon-triggers-blackout-knocks-out-newspaper/"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "targets": [
+    "media"
+  ],
+  "title": "Pigeon triggers blackout, knocks out newspaper"
+}

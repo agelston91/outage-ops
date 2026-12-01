@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 648,
+  "customers": 4500,
+  "date": "2017-05-09",
+  "date_precision": "day",
+  "duration_min": 300,
+  "geo": {
+    "geonames_id": 5003132,
+    "lat": 43.23418,
+    "lon": -86.24839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0648",
+  "origin": "cs1",
+  "place": {
+    "city": "Muskegon",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2017/05/09/Goose-caught-on-camera-causing-Michigan-power-outage/7851494351623/"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Goose caught on camera causing Michigan power outage"
+}

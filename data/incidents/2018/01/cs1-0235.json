@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 235,
+  "customers": 65,
+  "date": "2018-01-15",
+  "date_precision": "day",
+  "duration_min": 38,
+  "geo": {
+    "geonames_id": 4908737,
+    "lat": 41.91419,
+    "lon": -88.30869,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0235",
+  "origin": "cs1",
+  "place": {
+    "city": "St. Charles",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/cityofStCharles/status/953019365930266624"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel on an Overhead Distribution Circuit was the culprit."
+}

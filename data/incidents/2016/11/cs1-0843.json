@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 843,
+  "customers": 3100,
+  "date": "2016-11-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 46.59271,
+    "lon": -112.03611,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0843",
+  "origin": "cs1",
+  "place": {
+    "city": "Helana",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "helenair.com",
+      "url": "http://helenair.com/news/local/update-squirrel-caused-helena-power-outage/article_c9c36899-6673-5e7d-b1e8-c6ac9b999828.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Squirrel caused Helena power outage."
+}

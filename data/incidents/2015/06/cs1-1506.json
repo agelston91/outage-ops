@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1506,
+  "customers": 57,
+  "date": "2015-06-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4838524,
+    "lat": 41.53815,
+    "lon": -72.80704,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1506",
+  "origin": "cs1",
+  "place": {
+    "city": "Meriden",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "myrecordjournal.com",
+      "url": "http://www.myrecordjournal.com/meriden/meridennews/7424322-129/squirrel-causes-meriden-power-outage.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Meriden power outage"
+}

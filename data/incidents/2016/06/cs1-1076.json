@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1076,
+  "customers": 200,
+  "date": "2016-06-15",
+  "date_precision": "day",
+  "duration_min": 24,
+  "geo": {
+    "geonames_id": 5066001,
+    "lat": 41.42973,
+    "lon": -97.36838,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1076",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbus",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "columbustelegram.com",
+      "url": "http://columbustelegram.com/news/local/birds-cause-wednesday-evening-power-outage/article_5cae3173-6935-5a51-b31a-61f575f53807.html"
+    }
+  ],
+  "status": "published",
+  "title": "Birds cause Wednesday evening power outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 371,
+  "customers": null,
+  "date": "2017-09-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5149205,
+    "lat": 41.02506,
+    "lon": -80.76091,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0371",
+  "origin": "cs1",
+  "place": {
+    "city": "Canfield",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vindy.com",
+      "url": "http://www.vindy.com/news/2017/sep/21/metrosflbdigest/"
+    }
+  ],
+  "status": "published",
+  "title": "Canfield outage caused by wildlife"
+}

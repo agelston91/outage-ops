@@ -1,0 +1,33 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 938,
+  "customers": 400,
+  "date": "2016-09-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.00729,
+    "lon": -91.25235,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0938",
+  "origin": "cs1",
+  "place": {
+    "city": "Lynn",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kait8.com",
+      "url": "http://www.kait8.com/story/33053113/rodent-causes-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Rodent causes power outage"
+}

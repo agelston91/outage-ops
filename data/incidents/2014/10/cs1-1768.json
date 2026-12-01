@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1768,
+  "customers": 5000,
+  "date": "2014-10-01",
+  "date_precision": "day",
+  "duration_min": 55,
+  "geo": {
+    "geonames_id": 2640967,
+    "lat": 54.6,
+    "lon": -7.3,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1768",
+  "origin": "cs1",
+  "place": {
+    "city": "Omagh",
+    "country": "GB",
+    "region": "NIR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ulsterherald.com",
+      "url": "http://ulsterherald.com/2014/10/02/bird-caused-power-cut-to-5000-homes-in-omagh/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "internet",
+    "phones"
+  ],
+  "title": "flew into a main electricity substation, cutting power"
+}

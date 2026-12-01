@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2059,
+  "customers": 2000,
+  "date": "2013-12-01",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4917020,
+    "lat": 41.17893,
+    "lon": -90.31596,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2059",
+  "origin": "cs1",
+  "place": {
+    "city": "Woodhull",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wqad.com",
+      "url": "http://wqad.com/2013/11/30/residents-southeast-of-qc-without-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Updated: Squirrel to blame for power outages"
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 482,
+  "customers": 491,
+  "date": "2017-07-20",
+  "date_precision": "day",
+  "duration_min": 41,
+  "geo": {
+    "geonames_id": 5229794,
+    "lat": 43.70943,
+    "lon": -98.0298,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0482",
+  "origin": "cs1",
+  "place": {
+    "city": "Mitchell",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NorthWesternSD/status/888080266832564225"
+    },
+    {
+      "publisher": "mitchellrepublic.com",
+      "url": "http://www.mitchellrepublic.com/news/local/4300445-squirrel-sparks-brief-power-outage-downtown-mitchell?amp"
+    }
+  ],
+  "status": "published",
+  "title": "Mitchell, SD Outage:  A squirrel caused 491 customers to lose power the core area of town. All should be restored now."
+}

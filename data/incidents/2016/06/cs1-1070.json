@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1070,
+  "customers": null,
+  "date": "2016-06-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4535044,
+    "lat": 35.45816,
+    "lon": -95.94139,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1070",
+  "origin": "cs1",
+  "place": {
+    "city": "Dewar",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.newson6.com",
+      "url": "http://m.newson6.com/story.aspx?story=32253239&catId=112042"
+    }
+  ],
+  "status": "published",
+  "title": "This week's power outage related to last week's event"
+}

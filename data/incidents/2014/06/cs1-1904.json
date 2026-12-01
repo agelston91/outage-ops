@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1904,
+  "customers": 10000,
+  "date": "2014-06-12",
+  "date_precision": "day",
+  "duration_min": 330,
+  "geo": {
+    "geonames_id": 5751632,
+    "lat": 45.35651,
+    "lon": -122.8401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1904",
+  "notes": "2 incidents in article",
+  "origin": "cs1",
+  "place": {
+    "city": "Sherwood",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oregonlive.com",
+      "url": "http://www.oregonlive.com/tualatin/index.ssf/2014/06/squirrel_in_pge_substation_kno.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel in PGE substation knocked out power for thousands in Washington County"
+}

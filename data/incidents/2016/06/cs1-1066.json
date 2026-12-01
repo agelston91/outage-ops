@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1066,
+  "customers": 541,
+  "date": "2016-06-20",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4951788,
+    "lat": 42.10148,
+    "lon": -72.58981,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1066",
+  "origin": "cs1",
+  "place": {
+    "city": "Springfield",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://wwlp.com/2016/06/20/squirrel-responsible-for-springfield-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel responsible for Springfield power outage"
+}

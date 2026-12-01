@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 793,
+  "customers": null,
+  "date": "2016-12-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4135763,
+    "lat": 35.92425,
+    "lon": -94.18854,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0793",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "West Fork",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "5newsonline.com",
+      "url": "http://5newsonline.com/2016/12/30/squirrel-causes-grass-fire-in-west-fork/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Grass Fire In West Fork"
+}

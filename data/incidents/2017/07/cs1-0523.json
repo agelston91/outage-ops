@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 523,
+  "customers": null,
+  "date": "2017-07-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5156270,
+    "lat": 40.06812,
+    "lon": -82.5196,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0523",
+  "origin": "cs1",
+  "place": {
+    "city": "Granville",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/882617286728843265"
+    }
+  ],
+  "status": "published",
+  "title": "Granville: Animal contact caused damage to equipment. Crews are working to repair and hope to restore power within the hour."
+}

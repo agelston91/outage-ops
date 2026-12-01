@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1808,
+  "customers": 8000,
+  "date": "2014-09-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5713376,
+    "lat": 45.48706,
+    "lon": -122.80371,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1808",
+  "origin": "cs1",
+  "place": {
+    "city": "Beaverton",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "therepublic.com",
+      "url": "http://www.therepublic.com/view/story/32a406316e004ccc98a6b745344cb112/OR--Squirrel-Outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes another power outage at Beaverton despite electric fence at substation"
+}

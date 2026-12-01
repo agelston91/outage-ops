@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1227,
+  "customers": 5000,
+  "date": "2016-01-28",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 44.75448,
+    "lon": -63.84165,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1227",
+  "origin": "cs1",
+  "place": {
+    "city": "Upper Hammonds Plain",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/nova-scotia/squirrel-power-outage-1.3424462"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes large power outage in Hammonds Plains Road area"
+}

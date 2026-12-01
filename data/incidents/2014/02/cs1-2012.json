@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 2012,
+  "customers": 5033,
+  "date": "2014-02-23",
+  "date_precision": "day",
+  "duration_min": 78,
+  "geo": {
+    "geonames_id": 5112861,
+    "lat": 43.1859,
+    "lon": -76.17243,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2012",
+  "origin": "cs1",
+  "place": {
+    "city": "Clay",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cnycentral.com",
+      "url": "http://cnycentral.com/news/local/power-outage-hits-liverpool-clay-salina?id=1011005#.Uwtut4UkB8M"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage hits Liverpool, Clay, Salina"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 534,
+  "customers": null,
+  "date": "2017-07-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4466033,
+    "lat": 35.05266,
+    "lon": -78.87836,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0534",
+  "origin": "cs1",
+  "place": {
+    "city": "Fayetteville",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/LumbeeRiverEMC/posts/1217836715028219"
+    }
+  ],
+  "status": "published",
+  "title": "The outage in the Strickland Bridge Rd. area this morning was caused by a squirrel"
+}

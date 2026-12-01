@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 900,
+  "customers": null,
+  "date": "2016-10-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4580569,
+    "lat": 34.1954,
+    "lon": -82.16179,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0900",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenwood",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "indexjournal.com",
+      "url": "http://www.indexjournal.com/news/That-s-nuts-Squirrel-makes-lights-flicker-on-Bailey-Circle-18469402"
+    }
+  ],
+  "status": "published",
+  "title": "That's nuts! Squirrel makes lights flicker on Bailey Circle"
+}

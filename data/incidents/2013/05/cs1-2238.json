@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2238,
+  "date": "2013-05-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5007436,
+    "lat": 43.12003,
+    "lon": -85.56003,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2238",
+  "origin": "cs1",
+  "place": {
+    "city": "Rockford",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "rockford.wzzm13.com",
+      "url": "http://rockford.wzzm13.com/news/news/142033-update-squirrel-blamed-kent-county-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Kent County power outage"
+}

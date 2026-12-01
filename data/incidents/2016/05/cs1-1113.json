@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1113,
+  "customers": null,
+  "date": "2016-05-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5122432,
+    "lat": 42.44063,
+    "lon": -76.49661,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1113",
+  "origin": "cs1",
+  "place": {
+    "city": "Ithaca",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ithacajournal.com",
+      "url": "http://www.ithacajournal.com/story/news/2016/05/21/power-outage-ithacas-northside/84699262/"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage on Ithaca's Northside"
+}

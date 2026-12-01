@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 786,
+  "customers": 39,
+  "date": "2017-01-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5393015,
+    "lat": 37.35411,
+    "lon": -121.95524,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0786",
+  "origin": "cs1",
+  "place": {
+    "city": "Santa Clara",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/SantaClaraPower/status/817094874491035648"
+    }
+  ],
+  "status": "published",
+  "title": "Outage was caused by a squirrel"
+}

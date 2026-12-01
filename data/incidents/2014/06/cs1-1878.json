@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1878,
+  "customers": null,
+  "date": "2014-06-28",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 4801859,
+    "lat": 38.34982,
+    "lon": -81.63262,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1878",
+  "origin": "cs1",
+  "place": {
+    "city": "Charleston",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wvgazettemail.com",
+      "url": "http://www.wvgazettemail.com/article/20140630/DM01/140639941/1276"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "retail"
+  ],
+  "title": "Outage temporarily closed market"
+}

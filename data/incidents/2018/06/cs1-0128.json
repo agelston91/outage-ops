@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 128,
+  "customers": null,
+  "date": "2018-06-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5030005,
+    "lat": 47.42715,
+    "lon": -92.93769,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0128",
+  "origin": "cs1",
+  "place": {
+    "city": "Hibbing",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hibbingmn.com",
+      "url": "http://www.hibbingmn.com/news/local/squirrel-causes-sunday-power-outage/article_db33d39e-78b7-11e8-8c0b-17fc17147484.html"
+    }
+  ],
+  "status": "published",
+  "title": "SQUIRREL CAUSES SUNDAY POWER OUTAGE"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1552,
+  "customers": null,
+  "date": "2015-05-27",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5019116,
+    "lat": 46.35802,
+    "lon": -94.20083,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1552",
+  "origin": "cs1",
+  "place": {
+    "city": "Brainerd",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "brainerddispatch.com",
+      "url": "http://www.brainerddispatch.com/news/3753078-man-vs-bird-ospreys-culprits-outages-again"
+    }
+  ],
+  "species": "Osprey",
+  "status": "published",
+  "title": "Man vs. bird: Ospreys culprits in outages again"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 802,
+  "customers": 112,
+  "date": "2016-12-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5557293,
+    "lat": 57.05315,
+    "lon": -135.33088,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0802",
+  "origin": "cs1",
+  "place": {
+    "city": "Sitka",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kcaw.org",
+      "url": "http://www.kcaw.org/2016/12/16/sitka-wide-outage-traced-transmission-line/"
+    }
+  ],
+  "status": "published",
+  "title": "Sitka-wide outage traced to transmission line"
+}

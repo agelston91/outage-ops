@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1971,
+  "customers": 1700,
+  "date": "2014-04-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4776024,
+    "lat": 36.98038,
+    "lon": -76.42975,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1971",
+  "origin": "cs1",
+  "place": {
+    "city": "Newport News",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hamptonroads.com",
+      "url": "http://hamptonroads.com/2014/04/bird-knocks-out-power-1700-newport-news"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "prison"
+  ],
+  "title": "Bird knocks out power to 1,700 in Newport News"
+}

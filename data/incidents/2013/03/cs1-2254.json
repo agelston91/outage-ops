@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2254,
+  "date": "2013-03-22",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4554823,
+    "lat": 36.28031,
+    "lon": -97.89811,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2254",
+  "origin": "cs1",
+  "place": {
+    "city": "Waukomis",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "enidnews.com",
+      "url": "http://enidnews.com/localnews/x620881575/Squirrel-knocks-out-power-to-customers-in-Waukomis-area"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to customers in Waukomis area"
+}

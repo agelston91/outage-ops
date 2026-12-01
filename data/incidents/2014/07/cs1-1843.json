@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1843,
+  "customers": 1500,
+  "date": "2014-07-22",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4535961,
+    "lat": 36.39559,
+    "lon": -97.87839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1843",
+  "origin": "cs1",
+  "place": {
+    "city": "Enid",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "enidnews.com",
+      "url": "http://www.enidnews.com/news/local_news/update-power-outage-affects-downtown/article_74616675-d501-53b7-a8d1-5c5a25e383e1.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "UPDATE: Power outage affects 1,500 downtown"
+}

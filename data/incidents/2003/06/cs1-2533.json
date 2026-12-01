@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2533,
+  "customers": 2000,
+  "date": "2003-06-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5178127,
+    "lat": 40.60843,
+    "lon": -75.49018,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2533",
+  "origin": "cs1",
+  "place": {
+    "city": "Allentown",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.mcall.com",
+      "url": "http://articles.mcall.com/2003-06-20/news/3465696_1_ppl-electric-utilities-traffic-signal-transformer"
+    }
+  ],
+  "status": "published",
+  "title": "Allentown squirrel has run-in with transformer"
+}

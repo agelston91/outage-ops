@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 633,
+  "customers": null,
+  "date": "2017-05-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4405434,
+    "lat": 37.12005,
+    "lon": -93.48019,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0633",
+  "origin": "cs1",
+  "place": {
+    "city": "Republic",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/kytv/status/864824946341683200"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Empire Electric: squirrel in a substation causes outage affecting 3,900 customers in Republic. Power expected back within the hour."
+}

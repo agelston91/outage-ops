@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1627,
+  "customers": null,
+  "date": "2015-03-21",
+  "date_precision": "day",
+  "duration_min": 4,
+  "geo": {
+    "geonames_id": 5308305,
+    "lat": 34.23087,
+    "lon": -111.32514,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1627",
+  "origin": "cs1",
+  "place": {
+    "city": "Payson",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "paysonroundup.com",
+      "url": "http://www.paysonroundup.com/news/2015/mar/20/winter-leaves-dash-snow-rain/"
+    }
+  ],
+  "status": "published",
+  "title": "It had to do with a bird's nest on a pole"
+}

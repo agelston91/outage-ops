@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1533,
+  "customers": 413,
+  "date": "2015-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5391811,
+    "lat": 32.71571,
+    "lon": -117.16472,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1533",
+  "notes": "4 acre fire, $10,000 damages",
+  "origin": "cs1",
+  "place": {
+    "city": "San Diego",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sandiego6.com",
+      "url": "http://www.sandiego6.com/news/local/Fire-caused-by-transformer-scorches-4-acres-triggers-outage--306643321.html"
+    }
+  ],
+  "species": "Hawk (carrying snake)",
+  "status": "published",
+  "title": "HAWK CARRYING SNAKE HITS POWER LINE, SPARKS 4-ACRE FIRE"
+}

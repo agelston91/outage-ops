@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1468,
+  "customers": 7186,
+  "date": "2015-07-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4736096,
+    "lat": 33.42513,
+    "lon": -94.04769,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1468",
+  "origin": "cs1",
+  "place": {
+    "city": "Texarkana",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "texarkanagazette.com",
+      "url": "http://www.texarkanagazette.com/news/2015/07/19/bird-knocks-out-power-to-7-186-183769.php"
+    }
+  ],
+  "status": "published",
+  "title": "Bird knocks out power to 7,186"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 276,
+  "customers": null,
+  "date": "2017-11-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4278471,
+    "lat": 38.89527,
+    "lon": -98.86103,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0276",
+  "origin": "cs1",
+  "place": {
+    "city": "Russell",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krsl.com",
+      "url": "http://www.krsl.com/local-news/8722-squirrel-causes-brief-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Brief Power Outage"
+}

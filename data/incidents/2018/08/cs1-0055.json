@@ -1,0 +1,37 @@
+{
+  "agent": "mouse",
+  "cause": "animal",
+  "cs1_row": 55,
+  "customers": 2500,
+  "date": "2018-08-28",
+  "date_precision": "day",
+  "duration_min": 56,
+  "geo": {
+    "geonames_id": 2659289,
+    "lat": 46.72504,
+    "lon": 6.53069,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0055",
+  "origin": "cs1",
+  "place": {
+    "city": "Orbe",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "20min.ch",
+      "url": "https://www.20min.ch/ro/news/vaud/story/Un-loir-plonge-la-ville-d-Orbe-dans-le-noir-29820574"
+    },
+    {
+      "publisher": "24heures.ch",
+      "url": "https://www.24heures.ch/vaud-regions/nord-vaudois-broye/loir-prive-2500-foyers-electricite/story/16062636"
+    }
+  ],
+  "status": "published",
+  "title": "A dormouse plunges the city of Orbe in the dark"
+}

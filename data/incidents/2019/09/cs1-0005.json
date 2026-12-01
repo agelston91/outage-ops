@@ -1,0 +1,33 @@
+{
+  "agent": "mouse",
+  "cause": "animal",
+  "cs1_row": 5,
+  "customers": null,
+  "date": "2019-09-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 8379290,
+    "lat": 44.80583,
+    "lon": 11.7069,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0005",
+  "origin": "cs1",
+  "place": {
+    "city": "Cona",
+    "country": "IT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "estense.com",
+      "url": "https://www.estense.com/?p=806648"
+    }
+  ],
+  "status": "published",
+  "title": "A Cona un topo manda in tilt l’erogazione diretta dei farmaci"
+}

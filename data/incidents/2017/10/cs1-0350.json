@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 350,
+  "customers": null,
+  "date": "2017-10-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2920652,
+    "lat": 49.65308,
+    "lon": 9.94441,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0350",
+  "origin": "cs1",
+  "place": {
+    "city": "Giebelstadt",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "radiogong.com",
+      "url": "http://www.radiogong.com/news/regionalnews-aus-mainfranken.html?content=giebelstadt-nacht-mittwoch-donnerstag&singleID=53252"
+    }
+  ],
+  "status": "published",
+  "title": "Mainfranken: Marder provides power failure"
+}

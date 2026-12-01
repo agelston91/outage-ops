@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 299,
+  "customers": null,
+  "date": "2017-11-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4922830,
+    "lat": 40.18809,
+    "lon": -86.9039,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0299",
+  "origin": "cs1",
+  "place": {
+    "city": "Linden",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/tipmontremc/status/928319238976221191"
+    }
+  ],
+  "status": "published",
+  "title": "We're told that a squirrel is having a very bad day."
+}

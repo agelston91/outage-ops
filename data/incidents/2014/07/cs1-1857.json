@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1857,
+  "customers": 8000,
+  "date": "2014-07-09",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "geonames_id": 5713376,
+    "lat": 45.48706,
+    "lon": -122.80371,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1857",
+  "origin": "cs1",
+  "place": {
+    "city": "Beaverton",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oregonlive.com",
+      "url": "http://www.oregonlive.com/washingtoncounty/index.ssf/2014/07/squirrel_causes_temporary_powe.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes outages in Washington County. Again."
+}

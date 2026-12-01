@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1188,
+  "customers": 4000,
+  "date": "2016-03-15",
+  "date_precision": "day",
+  "duration_min": 480,
+  "geo": {
+    "geonames_id": 4591977,
+    "lat": 34.79178,
+    "lon": -82.49291,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1188",
+  "origin": "cs1",
+  "place": {
+    "city": "Powdersville",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "independentmail.com",
+      "url": "http://www.independentmail.com/news/power-outage-in-powdersville-community-schools-2e19754e-e5ac-1bb5-e053-0100007f0b92-372122501.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power restored after outage in Powdersville community, schools"
+}

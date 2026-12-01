@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 35,
+  "customers": 2000,
+  "date": "2018-11-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4329037,
+    "lat": 30.22243,
+    "lon": -92.65708,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0035",
+  "origin": "cs1",
+  "place": {
+    "city": "Jennings",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kplctv.com",
+      "url": "http://www.kplctv.com/2018/11/17/over-without-power-jennings/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Jennings after squirrel causes outage for over 2,000"
+}

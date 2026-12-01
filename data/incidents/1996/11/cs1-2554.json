@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2554,
+  "customers": 526,
+  "date": "1996-11-29",
+  "date_precision": "day",
+  "duration_min": 201,
+  "geo": {
+    "geonames_id": 5378538,
+    "lat": 37.80437,
+    "lon": -122.2708,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2554",
+  "origin": "cs1",
+  "place": {
+    "city": "Oakland",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/news/article/Squirrel-Induced-Outage-Delays-Oakland-Suppers-2957273.php"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel-Induced Outage Delays Oakland Suppers"
+}

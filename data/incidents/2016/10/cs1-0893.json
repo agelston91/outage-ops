@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 893,
+  "customers": 367,
+  "date": "2016-10-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 40.82481,
+    "lon": -75.87103,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0893",
+  "origin": "cs1",
+  "place": {
+    "city": "Summit Township",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "meadvilletribune.com",
+      "url": "http://www.meadvilletribune.com/news/squirrel-causes-power-outage/article_df6ee4c2-93ca-11e6-a6ea-ff0d3bc19ec9.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2298,
+  "date": "2012-07-22",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5088262,
+    "lat": 42.93369,
+    "lon": -72.27814,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2298",
+  "origin": "cs1",
+  "place": {
+    "city": "Keene",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "sentinelsource.com",
+      "url": "http://www.sentinelsource.com/news/local/squirrel-kills-power-to-city/article_75827c32-8b91-5f50-9910-5b629bb9e88b.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel kills power to city"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2504,
+  "customers": 4770,
+  "date": "2006-12-01",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "geonames_id": 5344157,
+    "lat": 37.70215,
+    "lon": -121.93579,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2504",
+  "origin": "cs1",
+  "place": {
+    "city": "Dublin",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "eastbaytimes.com",
+      "url": "http://www.eastbaytimes.com/2006/12/01/power-outage-blamed-on-turkey/"
+    }
+  ],
+  "species": "Turkey",
+  "status": "published",
+  "title": "Power outage blamed on turkey"
+}

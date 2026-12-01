@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1839,
+  "customers": 2700,
+  "date": "2014-07-24",
+  "date_precision": "day",
+  "duration_min": 170,
+  "geo": {
+    "geonames_id": 5786882,
+    "lat": 47.61038,
+    "lon": -122.20068,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1839",
+  "origin": "cs1",
+  "place": {
+    "city": "Bellevue",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bellevuereporter.com",
+      "url": "http://www.bellevuereporter.com/news/268523312.html?mobile=true"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university",
+    "traffic_signals"
+  ],
+  "title": "Lights restored to Bellevue College area after squirrel-related power outage"
+}

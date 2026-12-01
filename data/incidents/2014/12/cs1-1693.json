@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1693,
+  "customers": 9747,
+  "date": "2014-12-08",
+  "date_precision": "day",
+  "duration_min": 94,
+  "geo": {
+    "geonames_id": 5287565,
+    "lat": 35.14778,
+    "lon": -114.5683,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1693",
+  "origin": "cs1",
+  "place": {
+    "city": "Bullhead City",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mohavedailynews.com",
+      "url": "http://www.mohavedailynews.com/news/outages-affect-k-mec-customers-misty-weather-blamed-for-wednesday/article_71f22366-7dea-11e4-90b0-1fd4b7f71eed.html"
+    }
+  ],
+  "species": "Bird Droppings",
+  "status": "published",
+  "title": "Outages affect 10K MEC customers"
+}

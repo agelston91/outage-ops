@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1884,
+  "customers": 4000,
+  "date": "2014-06-24",
+  "date_precision": "day",
+  "duration_min": 390,
+  "geo": {
+    "geonames_id": 4392163,
+    "lat": 37.38227,
+    "lon": -89.66621,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1884",
+  "origin": "cs1",
+  "place": {
+    "city": "Jackson",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "semissourian.com",
+      "url": "http://www.semissourian.com/story/2094719.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird caused Jackson power outage Sunday"
+}

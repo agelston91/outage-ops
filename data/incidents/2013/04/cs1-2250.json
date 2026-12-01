@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2250,
+  "date": "2013-04-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5224151,
+    "lat": 41.82399,
+    "lon": -71.41283,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2250",
+  "origin": "cs1",
+  "place": {
+    "city": "Providence",
+    "country": "US",
+    "region": "RI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wavy.com",
+      "url": "http://www.wavy.com/dpp/news/local_news/newport_news/squirrel-causes-power-outage-on-peninsula"
+    }
+  ],
+  "status": "published",
+  "title": "Nearly 10K without power on Peninsula"
+}

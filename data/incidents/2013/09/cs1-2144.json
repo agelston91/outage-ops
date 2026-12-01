@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2144,
+  "date": "2013-09-09",
+  "date_precision": "day",
+  "fire": true,
+  "geo": {
+    "geonames_id": 5713587,
+    "lat": 44.05817,
+    "lon": -121.31531,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2144",
+  "notes": "brush fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Bend",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "bendbulletin.com",
+      "url": "http://www.bendbulletin.com/apps/pbcs.dll/article?AID=/20130909/NEWS0107/309090343/1001/NEWS01&nav_category=NEWS01"
+    }
+  ],
+  "status": "published",
+  "title": "Small brush fire causes power outages"
+}

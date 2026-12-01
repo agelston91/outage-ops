@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1784,
+  "customers": 1000,
+  "date": "2014-09-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5570160,
+    "lat": 40.58654,
+    "lon": -122.39168,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1784",
+  "origin": "cs1",
+  "place": {
+    "city": "Redding",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "actionnewsnow.com",
+      "url": "http://www.actionnewsnow.com/news/squirrel-knocks-out-power-to-1-000-redding-customers/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 1,000 Redding customers"
+}

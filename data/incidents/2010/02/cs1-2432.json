@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2432,
+  "customers": 22000,
+  "date": "2010-02-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5387428,
+    "lat": 37.93576,
+    "lon": -122.34775,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2432",
+  "origin": "cs1",
+  "place": {
+    "city": "Richmond",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sfgate.com",
+      "url": "http://www.sfgate.com/cgi-bin/article.cgi?f=/c/a/2010/02/05/BAOO1BSJC9.DTL"
+    }
+  ],
+  "status": "published",
+  "title": "Richmond raccoons knock out power to thousands"
+}

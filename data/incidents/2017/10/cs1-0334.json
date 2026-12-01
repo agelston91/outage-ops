@@ -1,0 +1,40 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 334,
+  "customers": null,
+  "date": "2017-10-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4832353,
+    "lat": 41.39482,
+    "lon": -73.45401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0334",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Danbury",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "https://patch.com/connecticut/southbury/s/g9777/squirrel-sparks-fire-danbury-report"
+    },
+    {
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/local/article/Transformer-catches-fire-in-Danbury-12279333.php"
+    }
+  ],
+  "status": "published",
+  "title": "Transformer catches fire in Danbury"
+}

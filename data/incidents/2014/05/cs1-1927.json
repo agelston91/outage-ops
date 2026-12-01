@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1927,
+  "customers": 1700,
+  "date": "2014-05-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.6135,
+    "lon": -116.20345,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1927",
+  "origin": "cs1",
+  "place": {
+    "city": "Biose",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktvb.com",
+      "url": "http://www.ktvb.com/story/local/2015/07/29/12187329/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel takes out power in Boise's North End"
+}

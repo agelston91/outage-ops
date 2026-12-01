@@ -1,0 +1,33 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 2024,
+  "customers": 2000,
+  "date": "2014-01-27",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 50.49923,
+    "lon": 9.6787,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2024",
+  "origin": "cs1",
+  "place": {
+    "city": "Löschenrod",
+    "country": "DE",
+    "region": "Eichenzell"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "osthessen-news.de",
+      "url": "http://osthessen-news.de/n1243316/eichenzell-baum-st%C3%BCrzt-in-freileitung-bei-l%C3%B6schenrod.html"
+    }
+  ],
+  "status": "published",
+  "title": "Tree falls in overhead line at Löschenrod"
+}

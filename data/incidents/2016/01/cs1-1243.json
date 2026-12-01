@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1243,
+  "customers": 1600,
+  "date": "2016-01-03",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4635340,
+    "lat": 36.24311,
+    "lon": -86.63555,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1243",
+  "origin": "cs1",
+  "place": {
+    "city": "Old Hickory",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NESpower/status/684027311440687104"
+    }
+  ],
+  "status": "published",
+  "title": "The outage in Old Hickory was caused by a squirrel."
+}

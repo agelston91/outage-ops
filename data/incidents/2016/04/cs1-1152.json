@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1152,
+  "customers": 2230,
+  "date": "2016-04-22",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 2647878,
+    "lat": 53.56539,
+    "lon": -0.07553,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1152",
+  "origin": "cs1",
+  "place": {
+    "city": "Grimsby",
+    "country": "GB",
+    "region": "North East Lincolnshire"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "grimsbytelegraph.co.uk",
+      "url": "http://www.grimsbytelegraph.co.uk/Mystery-solved-caused-powercut-Scartho/story-29158424-detail/story.html"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Mystery solved on what caused power cut in Scartho"
+}

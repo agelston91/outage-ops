@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1588,
+  "customers": 7600,
+  "date": "2015-04-28",
+  "date_precision": "day",
+  "duration_min": 450,
+  "geo": {
+    "geonames_id": 5830062,
+    "lat": 41.31137,
+    "lon": -105.5911,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1588",
+  "origin": "cs1",
+  "place": {
+    "city": "Laramie",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wyomingpublicmedia.org",
+      "url": "http://wyomingpublicmedia.org/post/power-outage-laramie-cancels-classes"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university",
+    "school"
+  ],
+  "title": "Power Outage In Laramie Cancels Classes"
+}

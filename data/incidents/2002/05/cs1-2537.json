@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2537,
+  "customers": 27570,
+  "date": "2002-05-22",
+  "date_precision": "day",
+  "duration_min": 174,
+  "geo": {
+    "geonames_id": 5345623,
+    "lat": 37.91576,
+    "lon": -122.31164,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2537",
+  "origin": "cs1",
+  "place": {
+    "city": "El Cerrito",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/news/baycitynews/article/Squirrel-causes-East-Bay-power-outage-2834098.php"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes East Bay power outage"
+}

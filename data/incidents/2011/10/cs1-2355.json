@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2355,
+  "customers": 14507,
+  "date": "2011-10-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4835395,
+    "lat": 41.02649,
+    "lon": -73.62846,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2355",
+  "notes": "blast shot flames 150ft into the air",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenwich",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailymail.co.uk",
+      "url": "http://www.dailymail.co.uk/news/article-2049041/Squirrel-causes-power-outage-Greenwich-nibbling-electricity-cable.html"
+    }
+  ],
+  "status": "published",
+  "title": "The squirrel who bit off more than he could chew: Rodent sparks 150ft blast after nibbling through electricity cable"
+}

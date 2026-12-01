@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 491,
+  "customers": null,
+  "date": "2017-07-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5815599,
+    "lat": 46.3043,
+    "lon": -119.36141,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0491",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "West Richland",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tri-cityherald.com",
+      "url": "http://www.tri-cityherald.com/news/local/crime/article161662488.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel starts fire in West Richland neighborhood Sunday morning"
+}

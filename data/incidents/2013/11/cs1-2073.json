@@ -1,0 +1,31 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2073,
+  "date": "2013-11-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2112923,
+    "lat": 37.75,
+    "lon": 140.46667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2073",
+  "origin": "cs1",
+  "place": {
+    "city": "Fukushima",
+    "country": "JP"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "au.news.yahoo.com",
+      "url": "http://au.news.yahoo.com/a/19727333/fukushima-plant-readies-for-dangerous-fuel-rod-removal/"
+    }
+  ],
+  "status": "published",
+  "title": "a power outage caused when a rat electrocuted itself on a circuit board"
+}

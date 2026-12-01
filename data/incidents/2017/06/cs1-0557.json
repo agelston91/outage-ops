@@ -1,0 +1,41 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 557,
+  "customers": 9000,
+  "date": "2017-06-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4686163,
+    "lat": 29.46079,
+    "lon": -95.05132,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0557",
+  "origin": "cs1",
+  "place": {
+    "city": "Dickinson",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "click2houston.com",
+      "url": "http://www.click2houston.com/news/thousands-without-power-in-galveston-county"
+    },
+    {
+      "publisher": "abc13.com",
+      "url": "http://abc13.com/news/bird-causes-power-outage-in-dickinson-area/2115429/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Bird causes temporary power outage in Galveston County, officials say"
+}

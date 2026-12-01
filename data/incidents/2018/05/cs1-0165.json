@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 165,
+  "customers": 200,
+  "date": "2018-05-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 53.28436,
+    "lon": -3.5822,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0165",
+  "origin": "cs1",
+  "place": {
+    "city": "Abergele",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailypost.co.uk",
+      "url": "https://www.dailypost.co.uk/news/hundreds-homes-left-without-power-14715075"
+    }
+  ],
+  "status": "published",
+  "title": "Hundreds of homes left without power after 'bird hits cable"
+}

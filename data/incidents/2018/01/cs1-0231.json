@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 231,
+  "customers": null,
+  "date": "2018-01-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 41.30839,
+    "lon": -80.95592,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0231",
+  "origin": "cs1",
+  "place": {
+    "city": "Southington",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tribtoday.com",
+      "url": "http://www.tribtoday.com/news/local-news/2018/01/squirrel-cuts-power-in-southington/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cuts power in Southington"
+}

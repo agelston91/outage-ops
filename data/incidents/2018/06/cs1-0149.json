@@ -1,0 +1,31 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 149,
+  "date": "2018-06-14",
+  "date_precision": "day",
+  "geo": {
+    "lat": 21.31556,
+    "lon": -158.00722,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0149",
+  "origin": "cs1",
+  "place": {
+    "city": "Kapilina Beach",
+    "country": "US",
+    "region": "HI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "staradvertiser.com",
+      "url": "http://www.staradvertiser.com/2018/06/14/breaking-news/rat-blamed-for-causing-extended-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Rat blamed for causing extended power outage"
+}

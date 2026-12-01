@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 521,
+  "customers": 700,
+  "date": "2017-07-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6159244,
+    "lat": 46.3912,
+    "lon": -63.78869,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0521",
+  "origin": "cs1",
+  "place": {
+    "city": "Summerside",
+    "country": "CA",
+    "region": "PE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "journalpioneer.com",
+      "url": "http://www.journalpioneer.com/news/local/2017/7/6/morning-power-outages-in-the-city-caused-by-animal-in-electrical.html"
+    }
+  ],
+  "status": "published",
+  "title": "Morning power outages in the City caused by animal in electrical lines"
+}

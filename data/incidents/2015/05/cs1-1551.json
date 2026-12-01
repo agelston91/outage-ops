@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1551,
+  "customers": null,
+  "date": "2015-05-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4295251,
+    "lat": 36.86561,
+    "lon": -87.49117,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1551",
+  "origin": "cs1",
+  "place": {
+    "city": "Hopkinsville",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kentuckynewera.com",
+      "url": "http://www.kentuckynewera.com/news/article_06539d3a-0484-11e5-a263-4be8835499e5.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird, blown transformer cut power in Christian County"
+}

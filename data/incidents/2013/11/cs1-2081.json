@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2081,
+  "customers": 1300,
+  "date": "2013-11-05",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 4682464,
+    "lat": 30.62798,
+    "lon": -96.33441,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2081",
+  "origin": "cs1",
+  "place": {
+    "city": "College Station",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kbtx.com",
+      "url": "http://www.kbtx.com/home/headlines/College-Station-Saturday-Power-Outage-230418501.html?ref=501"
+    }
+  ],
+  "status": "published",
+  "title": "College Station Saturday Power Outage"
+}

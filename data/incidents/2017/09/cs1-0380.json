@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 380,
+  "customers": 50,
+  "date": "2017-09-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2968631,
+    "lat": 43.25251,
+    "lon": 2.36397,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0380",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Villemoustaussou",
+    "country": "FR",
+    "region": "Aude"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stopru.org",
+      "url": "https://stopru.org/aude-a-fire-and-a-power-outage-caused-by-a-squirrel/19964"
+    }
+  ],
+  "status": "published",
+  "title": "AUDE: A FIRE AND A POWER OUTAGE CAUSED BY… A SQUIRREL"
+}

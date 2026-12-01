@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1640,
+  "customers": 3300,
+  "date": "2015-03-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2066338,
+    "lat": -31.88909,
+    "lon": 116.0107,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1640",
+  "origin": "cs1",
+  "place": {
+    "city": "Midland",
+    "country": "AU",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "au.news.yahoo.com",
+      "url": "https://au.news.yahoo.com/thewest/a/26560614/crows-spark-blackout-at-midland-shops/"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Crows sparked an outage at a shopping center"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 915,
+  "customers": 4112,
+  "date": "2016-09-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5001929,
+    "lat": 43.61558,
+    "lon": -84.24721,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0915",
+  "origin": "cs1",
+  "place": {
+    "city": "Midland",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ourmidland.com",
+      "url": "http://www.ourmidland.com/news/article/Midday-power-outage-strikes-Midland-9283490.php"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in city of Midland"
+}

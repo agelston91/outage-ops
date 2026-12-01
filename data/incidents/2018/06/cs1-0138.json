@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 138,
+  "customers": 11000,
+  "date": "2018-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5914977,
+    "lat": 50.75,
+    "lon": -119.23333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0138",
+  "origin": "cs1",
+  "place": {
+    "city": "Canoe",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/bchydro/status/1008941961561149440"
+    }
+  ],
+  "status": "published",
+  "title": "Crews will be heading to an outage affecting 11,000 customers in the"
+}

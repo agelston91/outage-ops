@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 359,
+  "customers": null,
+  "date": "2017-09-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4278890,
+    "lat": 38.84028,
+    "lon": -97.61142,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0359",
+  "origin": "cs1",
+  "place": {
+    "city": "Salina",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksal.com",
+      "url": "http://www.ksal.com/traffic-signals-damaged-by-wildlife/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "UPDATE: Squirrels Disable Salina Stoplight"
+}

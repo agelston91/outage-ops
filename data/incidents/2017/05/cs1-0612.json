@@ -1,0 +1,40 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 612,
+  "customers": null,
+  "date": "2017-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5662190,
+    "lat": 48.38829,
+    "lon": -115.556,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0612",
+  "notes": "fire, bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Libby",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thewesternnews.com",
+      "url": "http://www.thewesternnews.com/article/20170609/ARTICLE/170609948"
+    }
+  ],
+  "species": "Osprey",
+  "status": "published",
+  "targets": [
+    "water_plant"
+  ],
+  "title": "CLUMSY NESTING OSPREY CAUSES COMPRESSOR FIRE AT LIBBY WATER TREATMENT PLANT"
+}

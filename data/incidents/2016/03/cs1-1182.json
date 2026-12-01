@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1182,
+  "customers": 1250,
+  "date": "2016-03-21",
+  "date_precision": "day",
+  "duration_min": 141,
+  "geo": {
+    "geonames_id": 5268002,
+    "lat": 43.05165,
+    "lon": -91.14124,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1182",
+  "origin": "cs1",
+  "place": {
+    "city": "Prairie du Chien",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.lacrossetribune.com",
+      "url": "http://m.lacrossetribune.com/news/local/bird-blamed-for-prairie-du-chien-blackout/article_ef1f9b97-f011-581b-8fb4-2cd0f2ceb6c0.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird blamed for Prairie du Chien blackout"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 272,
+  "customers": null,
+  "date": "2017-12-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5967629,
+    "lat": 43.54594,
+    "lon": -80.25599,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0272",
+  "origin": "cs1",
+  "place": {
+    "city": "Guelph",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/GuelphHydro/status/936980593035812864"
+    }
+  ],
+  "status": "published",
+  "title": "#Guelph #Outage #UPDT for Harris. Animal contact. Crews making repairs.Thank you for your patience."
+}

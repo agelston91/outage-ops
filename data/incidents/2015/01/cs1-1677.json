@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1677,
+  "customers": 1000,
+  "date": "2015-01-05",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 2165828,
+    "lat": -27.55873,
+    "lon": 152.27618,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1677",
+  "origin": "cs1",
+  "place": {
+    "city": "Gatton",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gattonstar.com.au",
+      "url": "http://www.gattonstar.com.au/news/bird-strike-causes-widespread-power-outage/2501347/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird strike causes widespread power outage"
+}

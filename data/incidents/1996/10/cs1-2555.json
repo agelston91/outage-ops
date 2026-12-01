@@ -1,0 +1,39 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2555,
+  "customers": null,
+  "date": "1996-10-06",
+  "date_precision": "day",
+  "duration_min": 480,
+  "geo": {
+    "geonames_id": 5398563,
+    "lat": 37.42411,
+    "lon": -122.16608,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2555",
+  "notes": "Stanford U, BBN Planet hub - Bay-Area BARNet users at Stanford, U.C. Berkeley, Apple, Sun,\nHP, Lawrence Livermore, and SRI were cut off from the Internet.",
+  "origin": "cs1",
+  "place": {
+    "city": "Stanford",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nanog.org",
+      "url": "https://www.nanog.org/mailinglist/mailarchives/old_archive/1996-10/msg00378.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university",
+    "internet"
+  ],
+  "title": "Rats take down Stanford power and Silicon Valley Internet service"
+}

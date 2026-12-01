@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2312,
+  "date": "2012-05-22",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5419384,
+    "lat": 39.73915,
+    "lon": -104.9847,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2312",
+  "origin": "cs1",
+  "place": {
+    "city": "Denver",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kdvr.com",
+      "url": "http://kdvr.com/2012/05/22/squirrel-causes-power-outage-at-museum-of-nature-and-science/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage at Museum of Nature and Science"
+}

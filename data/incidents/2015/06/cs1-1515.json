@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1515,
+  "customers": 73,
+  "date": "2015-06-17",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 4832425,
+    "lat": 41.07871,
+    "lon": -73.46929,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1515",
+  "origin": "cs1",
+  "place": {
+    "city": "Darien",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "darientimes.com",
+      "url": "http://www.darientimes.com/51715/transformer-explodes-downed-power-lines-power-outages-in-darien-wednesday-morning/"
+    }
+  ],
+  "status": "published",
+  "title": "An intruding squirrel got into some equipment"
+}

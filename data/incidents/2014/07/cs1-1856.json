@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1856,
+  "customers": null,
+  "date": "2014-07-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2618425,
+    "lat": 55.67594,
+    "lon": 12.56553,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-1856",
+  "notes": "3 snakes caused",
+  "origin": "cs1",
+  "place": {
+    "city": "Djursland",
+    "country": "DK",
+    "region": "Syddjurs"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tv2oj.dk",
+      "url": "http://www.tv2oj.dk/artikel/218628:Syddjurs--Snoge-skyld-i-strOemafbrydelse"
+    }
+  ],
+  "status": "published",
+  "title": "Snoge skyld i strømafbrydelse"
+}

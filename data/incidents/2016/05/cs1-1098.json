@@ -1,0 +1,32 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1098,
+  "date": "2016-05-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2657832,
+    "lat": 57.14369,
+    "lon": -2.09814,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1098",
+  "origin": "cs1",
+  "place": {
+    "city": "Aberdeen",
+    "country": "GB",
+    "region": "SCT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pressandjournal.co.uk",
+      "url": "https://www.pressandjournal.co.uk/fp/news/aberdeen/932619/passengers-left-dark/"
+    }
+  ],
+  "status": "published",
+  "title": "Ravenous rodent causes power cut at Aberdeen train station"
+}

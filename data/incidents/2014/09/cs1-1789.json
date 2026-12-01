@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1789,
+  "customers": 600,
+  "date": "2014-09-22",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5663049,
+    "lat": 45.66244,
+    "lon": -110.56104,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1789",
+  "origin": "cs1",
+  "place": {
+    "city": "Livingston",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "billingsgazette.com",
+      "url": "http://billingsgazette.com/news/state-and-regional/montana/gas-leak-forces-evacuation-of-livingston-homes-goose-causes-another/article_4338e6d3-18aa-591e-bf4f-d9e0bbce4625.html"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "A goose struck a power line"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 811,
+  "customers": null,
+  "date": "2016-12-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0811",
+  "origin": "cs1",
+  "place": {
+    "city": "Witchita",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/WestarEnergy/status/807621077400768512"
+    }
+  ],
+  "status": "published",
+  "title": "should be restored now, squirrel came in contact with equipment that caused outage."
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1047,
+  "customers": 2200,
+  "date": "2016-06-29",
+  "date_precision": "day",
+  "duration_min": 270,
+  "geo": {
+    "lat": 46.3668,
+    "lon": -62.44864,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1047",
+  "origin": "cs1",
+  "place": {
+    "city": "Dingwells Mills",
+    "country": "CA",
+    "region": "PE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/prince-edward-island/kings-county-power-outage-1.3657429"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after wildlife gets into substation"
+}

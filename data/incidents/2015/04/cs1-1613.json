@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1613,
+  "customers": 5000,
+  "date": "2015-04-06",
+  "date_precision": "day",
+  "duration_min": 95,
+  "geo": {
+    "geonames_id": 4920423,
+    "lat": 41.1306,
+    "lon": -85.12886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1613",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Wayne",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wane.com",
+      "url": "http://wane.com/2015/04/06/power-outage-on-northeast-side-of-fort-wayne/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored on northeast side of Fort Wayne"
+}

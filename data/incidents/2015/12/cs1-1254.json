@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1254,
+  "customers": 5815,
+  "date": "2015-12-22",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4190396,
+    "lat": 34.20732,
+    "lon": -84.14019,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1254",
+  "origin": "cs1",
+  "place": {
+    "city": "Cumming",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "forsythnews.com",
+      "url": "http://www.forsythnews.com/section/2/article/29009/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for brief Sawnee EMC outages across Forsyth area"
+}

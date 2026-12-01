@@ -1,0 +1,37 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 2574,
+  "customers": null,
+  "date": "1984-09-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4156018,
+    "lat": 27.44671,
+    "lon": -80.32561,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2574",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Pierce",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "news.google.com",
+      "url": "https://news.google.com/newspapers?nid=1356&dat=19840905&id=2GAzAAAAIBAJ&sjid=RgYEAAAAIBAJ&pg=7101,1814800&hl=en"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "nuclear_plant"
+  ],
+  "title": "Jellyfish Return to Shutdown St. Lucie Nuclear Power Plant"
+}

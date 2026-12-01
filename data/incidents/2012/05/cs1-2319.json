@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2319,
+  "customers": 1147,
+  "date": "2012-05-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2193733,
+    "lat": -36.84853,
+    "lon": 174.76349,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2319",
+  "origin": "cs1",
+  "place": {
+    "city": "Auckland",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/auckland/local-news/6834504/Second-power-cut-hits-Auckland"
+    }
+  ],
+  "status": "published",
+  "title": "Second power cut hits Auckland"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2331,
+  "date": "2012-03-06",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5024756,
+    "lat": 44.42941,
+    "lon": -93.20188,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2331",
+  "origin": "cs1",
+  "place": {
+    "city": "Dundas",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "northfield.patch.com",
+      "url": "http://northfield.patch.com/articles/transformer-blows-power-out-for-many"
+    }
+  ],
+  "status": "published",
+  "title": "Power Restored to 3,000 Customers After Squirrel Causes Blown Transformer"
+}

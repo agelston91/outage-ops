@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 369,
+  "customers": null,
+  "date": "2017-09-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4300105,
+    "lat": 36.74172,
+    "lon": -88.63672,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0369",
+  "origin": "cs1",
+  "place": {
+    "city": "Mayfield",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westkentuckystar.com",
+      "url": "http://www.westkentuckystar.com/News/Local-Regional/Western-Kentucky/Squirrel-Causes-Power-Outage-in-Mayfield.aspx?feed=News&utm_source=dlvr.it&utm_medium=twitter"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage in Mayfield"
+}

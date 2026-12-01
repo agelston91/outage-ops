@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 638,
+  "customers": 9900,
+  "date": "2017-05-15",
+  "date_precision": "day",
+  "duration_min": 115,
+  "geo": {
+    "geonames_id": 5172078,
+    "lat": 40.28422,
+    "lon": -84.1555,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0638",
+  "origin": "cs1",
+  "place": {
+    "city": "Sidney",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "sidneydailynews.com",
+      "url": "http://sidneydailynews.com/news/76502/animal-causes-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Animal causes power outage"
+}

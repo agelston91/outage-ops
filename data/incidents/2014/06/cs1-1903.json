@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1903,
+  "customers": null,
+  "date": "2014-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5751632,
+    "lat": 45.35651,
+    "lon": -122.8401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1903",
+  "notes": "2 incidents in article",
+  "origin": "cs1",
+  "place": {
+    "city": "Sherwood",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oregonlive.com",
+      "url": "http://www.oregonlive.com/tualatin/index.ssf/2014/06/squirrel_in_pge_substation_kno.html"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Squirrel in PGE substation knocked out power for thousands in Washington County"
+}

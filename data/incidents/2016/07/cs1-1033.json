@@ -1,0 +1,39 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1033,
+  "customers": null,
+  "date": "2016-07-06",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5970014,
+    "lat": 45.48075,
+    "lon": -73.6467,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1033",
+  "notes": "McGill University Health Centre",
+  "origin": "cs1",
+  "place": {
+    "city": "Hampstead",
+    "country": "CA",
+    "region": "QC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "montrealgazette.com",
+      "url": "http://montrealgazette.com/news/local-news/surgeries-cancelled-after-blackout-at-muhc-superhospital"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Surgeries cancelled after blackout at MUHC superhospital"
+}

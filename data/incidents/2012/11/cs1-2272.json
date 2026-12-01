@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2272,
+  "customers": 2,
+  "date": "2012-11-19",
+  "date_precision": "day",
+  "duration_min": 119,
+  "geo": {
+    "geonames_id": 5240569,
+    "lat": 44.81088,
+    "lon": -73.08319,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2272",
+  "origin": "cs1",
+  "place": {
+    "city": "St Albans",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket 20-3-2A8"
+}

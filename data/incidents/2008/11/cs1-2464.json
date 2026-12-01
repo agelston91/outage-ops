@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2464,
+  "customers": null,
+  "date": "2008-11-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4164138,
+    "lat": 25.77427,
+    "lon": -80.19366,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-2464",
+  "origin": "cs1",
+  "place": {
+    "city": "Miami",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2008/11/11/Hannah-Montana-birds-blamed-for-outage/15541226445985/"
+    }
+  ],
+  "status": "published",
+  "title": "Hannah Montana,' birds blamed for outage"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2066,
+  "date": "2013-11-21",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4781708,
+    "lat": 37.55376,
+    "lon": -77.46026,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2066",
+  "origin": "cs1",
+  "place": {
+    "city": "Richmond",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.nbc12.com",
+      "url": "http://m.nbc12.com/#!/newsDetail/24026577"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel brings down power in south Richmond"
+}

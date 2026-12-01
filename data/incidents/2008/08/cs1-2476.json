@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2476,
+  "customers": 6000,
+  "date": "2008-08-25",
+  "date_precision": "day",
+  "duration_min": 80,
+  "geo": {
+    "geonames_id": 2657896,
+    "lat": 47.36667,
+    "lon": 8.55,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2476",
+  "origin": "cs1",
+  "place": {
+    "city": "Zurich",
+    "country": "CH",
+    "region": "Canton of Zürich"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "spiegel.de",
+      "url": "http://www.spiegel.de/international/zeitgeist/switzerland-misses-olympics-ceremony-squirrel-s-nut-hunt-halts-tv-broadcast-a-574246.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "broadcast"
+  ],
+  "title": "Switzerland Misses Olympics Ceremony: Squirrel's Nut Hunt Shut TV Broadcast"
+}

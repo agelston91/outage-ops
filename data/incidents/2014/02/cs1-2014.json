@@ -1,0 +1,35 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 2014,
+  "customers": 1500,
+  "date": "2014-02-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5008414,
+    "lat": 43.40836,
+    "lon": -84.60667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2014",
+  "notes": "cat had mouse in mouth",
+  "origin": "cs1",
+  "place": {
+    "city": "St Louis",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "riverfronttimes.com",
+      "url": "http://www.riverfronttimes.com/newsblog/2014/02/13/cat-chasing-mouse-causes-major-power-outage-for-1500-jefferson-county-homes"
+    }
+  ],
+  "status": "published",
+  "title": "Cat Chasing Mouse Causes Major Power Outage for 1,500 Jefferson County Homes"
+}

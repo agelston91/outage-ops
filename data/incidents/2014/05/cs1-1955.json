@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1955,
+  "customers": 3000,
+  "date": "2014-05-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4994999,
+    "lat": 46.28106,
+    "lon": -87.44097,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1955",
+  "origin": "cs1",
+  "place": {
+    "city": "Gwinn",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "uppermichiganssource.com",
+      "url": "http://uppermichiganssource.com/news/local/uppco-works-to-restore-power-outage?id=1039694"
+    }
+  ],
+  "status": "published",
+  "title": "UPPCO works to restore power outage"
+}

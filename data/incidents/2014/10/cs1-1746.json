@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1746,
+  "customers": 5400,
+  "date": "2014-10-24",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4945819,
+    "lat": 42.32509,
+    "lon": -72.6412,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1746",
+  "origin": "cs1",
+  "place": {
+    "city": "Northampton",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://wwlp.com/2014/10/24/massive-power-outage-in-northampton/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes a massive power outage in Northampton"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1611,
+  "customers": 1500,
+  "date": "2015-04-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4922462,
+    "lat": 40.4167,
+    "lon": -86.87529,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1611",
+  "origin": "cs1",
+  "place": {
+    "city": "Lafayette",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wlfi.com",
+      "url": "http://wlfi.com/2015/04/07/downtown-lafayette-experiencing-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes downtown Lafayette power outage"
+}

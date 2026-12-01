@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1426,
+  "customers": 2172,
+  "date": "2015-08-21",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5277142,
+    "lat": 42.99083,
+    "lon": -89.53318,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1426",
+  "origin": "cs1",
+  "place": {
+    "city": "Verona",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.host.madison.com",
+      "url": "http://m.host.madison.com/news/local/squirrel-disrupts-power-in-verona/article_98699143-3744-5032-b425-18f90c81c5d8.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel disrupt power in Verona"
+}

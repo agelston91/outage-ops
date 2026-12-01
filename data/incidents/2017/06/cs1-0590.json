@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 590,
+  "customers": 5465,
+  "date": "2017-06-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5283054,
+    "lat": 41.27954,
+    "lon": -72.8151,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0590",
+  "origin": "cs1",
+  "place": {
+    "city": "Branford",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtnh.com",
+      "url": "http://wtnh.com/2017/06/07/thousands-left-without-power-due-to-outage-in-branford/"
+    }
+  ],
+  "species": "Bird nest",
+  "status": "published",
+  "title": "Power restored in Branford after morning outage"
+}

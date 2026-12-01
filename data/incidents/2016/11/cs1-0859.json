@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 859,
+  "customers": 1500,
+  "date": "2016-11-03",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5261585,
+    "lat": 44.08861,
+    "lon": -87.65758,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0859",
+  "origin": "cs1",
+  "place": {
+    "city": "Manitowoc",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "htrnews.com",
+      "url": "http://www.htrnews.com/story/news/local/2016/11/03/squirrel-cuts-power-manitowoc-thursday/93249266/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cuts power in Manitowoc Thursday"
+}

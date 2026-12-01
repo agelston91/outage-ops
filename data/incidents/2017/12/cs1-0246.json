@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 246,
+  "customers": null,
+  "date": "2017-12-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1269515,
+    "lat": 26.91962,
+    "lon": 75.78781,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0246",
+  "origin": "cs1",
+  "place": {
+    "city": "Desert National Park",
+    "country": "IN",
+    "region": "Rajasthan"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.mongabay.com",
+      "url": "https://news.mongabay.com/2017/12/video-power-lines-killing-the-last-remaining-great-indian-bustards-in-india/"
+    }
+  ],
+  "species": "Great Indian Bustard",
+  "status": "published",
+  "title": "Power lines killing the last remaining Great Indian Bustards in India"
+}

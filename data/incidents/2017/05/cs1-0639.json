@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 639,
+  "customers": 1827,
+  "date": "2017-05-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 32.68999,
+    "lon": -96.45188,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0639",
+  "origin": "cs1",
+  "place": {
+    "city": "Heartland",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "inforney.com",
+      "url": "http://inforney.com/local-news/item/5602-buzzard-to-blame-for-monday-morning-power-outages-in-heartland-crandall-and-south-forney"
+    }
+  ],
+  "species": "Buzzard",
+  "status": "published",
+  "title": "Buzzard to blame for Monday morning power outages in Heartland, Crandall, and south Forney"
+}

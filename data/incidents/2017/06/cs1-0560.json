@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 560,
+  "customers": 6533,
+  "date": "2017-06-17",
+  "date_precision": "day",
+  "duration_min": 101,
+  "geo": {
+    "geonames_id": 4245336,
+    "lat": 37.7645,
+    "lon": -89.33509,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0560",
+  "origin": "cs1",
+  "place": {
+    "city": "Murphysboro",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kfvs12.com",
+      "url": "http://www.kfvs12.com/story/35679458/crews-restore-power-to-jackson-county-il-animal-blamed-for-outage"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Crews restore power to Jackson County, IL, animal blamed for outage"
+}

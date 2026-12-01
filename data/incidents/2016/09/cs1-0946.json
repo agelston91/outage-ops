@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 946,
+  "customers": null,
+  "date": "2016-09-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5234372,
+    "lat": 44.47588,
+    "lon": -73.21207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0946",
+  "origin": "cs1",
+  "place": {
+    "city": "Burlington",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BurlingtonElec/status/772600953291898881"
+    }
+  ],
+  "status": "published",
+  "title": "mall outage due to animal contact, Manhattan Dr./St. Mary St. area."
+}

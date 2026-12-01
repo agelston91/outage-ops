@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1133,
+  "customers": null,
+  "date": "2016-05-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 49.69999,
+    "lon": -112.81856,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1133",
+  "origin": "cs1",
+  "place": {
+    "city": "South Lethbridge",
+    "country": "CA",
+    "region": "AB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lethbridge.ca",
+      "url": "http://www.lethbridge.ca/NewsCentre/Pages/UnplannedPowerOutageSouthLethbridgeMay6-16.aspx"
+    }
+  ],
+  "status": "published",
+  "title": "Unplanned Power Outage South Lethbridge"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2507,
+  "customers": null,
+  "date": "2006-10-27",
+  "date_precision": "day",
+  "duration_min": 60,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5088090,
+    "lat": 44.41895,
+    "lon": -71.47453,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2507",
+  "notes": "substation fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Dartmouth",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thedartmouth.com",
+      "url": "http://thedartmouth.com/2006/10/27/squirrel-causes-hour-long-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes hour-long power outage"
+}

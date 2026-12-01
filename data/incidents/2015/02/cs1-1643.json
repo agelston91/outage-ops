@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1643,
+  "customers": 1,
+  "date": "2015-02-23",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 2651817,
+    "lat": 51.38333,
+    "lon": -0.1,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1643",
+  "origin": "cs1",
+  "place": {
+    "city": "Croydon",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.croydonadvertiser.co.uk",
+      "url": "http://m.croydonadvertiser.co.uk/Squirrel-causes-blaze-Broad-Green-property/story-26068615-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel almost causes blaze at Broad Green property"
+}

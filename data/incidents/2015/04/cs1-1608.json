@@ -1,0 +1,34 @@
+{
+  "agent": "caterpillar",
+  "cause": "animal",
+  "cs1_row": 1608,
+  "customers": null,
+  "date": "2015-04-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4706088,
+    "lat": 30.05799,
+    "lon": -94.79548,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1608",
+  "origin": "cs1",
+  "place": {
+    "city": "Liberty",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc13.com",
+      "url": "http://abc13.com/news/caterpillars-causing-area-power-outages/638691/"
+    }
+  ],
+  "status": "published",
+  "title": "Caterpillars were blamed for numerous outages"
+}

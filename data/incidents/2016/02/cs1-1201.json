@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1201,
+  "customers": 3000,
+  "date": "2016-02-29",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4671654,
+    "lat": 30.26715,
+    "lon": -97.74306,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1201",
+  "origin": "cs1",
+  "place": {
+    "city": "Austin",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "statesman.com",
+      "url": "http://www.statesman.com/news/news/local/austin-energy-blames-birds-nest-in-morning-power-o/nqZpQ/"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "title": "Austin Energy blames bird’s nest in morning power outage in East Austin"
+}

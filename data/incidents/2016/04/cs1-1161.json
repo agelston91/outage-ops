@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1161,
+  "customers": null,
+  "date": "2016-04-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5261457,
+    "lat": 43.07305,
+    "lon": -89.40123,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1161",
+  "notes": "small grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Madison",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.channel3000.com",
+      "url": "http://m.channel3000.com/news/Electrocuted-squirrel-sets-grass-fire/39002250"
+    }
+  ],
+  "status": "published",
+  "title": "Electrocuted squirrel sets grass fire"
+}

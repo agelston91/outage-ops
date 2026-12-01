@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 755,
+  "customers": 1253,
+  "date": "2017-02-09",
+  "date_precision": "day",
+  "duration_min": 112,
+  "geo": {
+    "geonames_id": 5107505,
+    "lat": 42.93173,
+    "lon": -76.56605,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0755",
+  "origin": "cs1",
+  "place": {
+    "city": "Auburn",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "auburnpub.com",
+      "url": "http://auburnpub.com/news/local/updated-power-outage-in-auburn-area-caused-by-squirrel-contact/article_bcbc8412-eed7-11e6-81df-b350d881004f.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage in Auburn area caused by 'squirrel contact'"
+}

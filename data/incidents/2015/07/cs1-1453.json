@@ -1,0 +1,33 @@
+{
+  "agent": "possum",
+  "cause": "animal",
+  "cs1_row": 1453,
+  "customers": 35,
+  "date": "2015-07-30",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": -38.65333,
+    "lon": 178.00417,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1453",
+  "origin": "cs1",
+  "place": {
+    "city": "Grisborne",
+    "country": "NZ",
+    "region": "Grisborne"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gisborneherald.co.nz",
+      "url": "http://gisborneherald.co.nz/localnews/1868295-135/gisborne-switched-on-to-power-saves"
+    }
+  ],
+  "status": "published",
+  "title": "Fatal finale to possum's pole dance"
+}

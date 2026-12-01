@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1294,
+  "customers": 4800,
+  "date": "2015-11-18",
+  "date_precision": "day",
+  "duration_min": 220,
+  "geo": {
+    "geonames_id": 4928492,
+    "lat": 40.17365,
+    "lon": -85.49414,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1294",
+  "origin": "cs1",
+  "place": {
+    "city": "Yorktown",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "thestarpress.com",
+      "url": "http://www.thestarpress.com/story/news/local/2015/11/17/4800-without-power-delaware-co/75963532/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes Yorktown power outage"
+}

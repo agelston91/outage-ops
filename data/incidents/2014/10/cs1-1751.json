@@ -1,0 +1,40 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1751,
+  "customers": 4500,
+  "date": "2014-10-21",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "geonames_id": 5224151,
+    "lat": 41.82399,
+    "lon": -71.41283,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1751",
+  "notes": "people trapped in elevators",
+  "origin": "cs1",
+  "place": {
+    "city": "Providence",
+    "country": "US",
+    "region": "RI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bostonglobe.com",
+      "url": "http://www.bostonglobe.com/news/nation/2014/10/21/squirrel-causes-outage-darkens-providence-offices/2AZ6eSZnSY5Wc32m4R8XmI/story.html?hootPostID=7a8e55e24a26550f9d587f0e22711078"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "government",
+    "courthouse",
+    "traffic_signals"
+  ],
+  "title": "Squirrel causes power outage in downtown Providence"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 527,
+  "customers": null,
+  "date": "2017-07-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5392171,
+    "lat": 37.33939,
+    "lon": -121.89496,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0527",
+  "notes": "Squirrel chewed through wire",
+  "origin": "cs1",
+  "place": {
+    "city": "San Jose",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercurynews.com",
+      "url": "http://www.mercurynews.com/2017/07/09/crackdown-on-illegal-4th-of-july-fireworks-fizzled/"
+    }
+  ],
+  "status": "published",
+  "title": "San Jose’s crackdown on illegal 4th of July fireworks fizzled"
+}

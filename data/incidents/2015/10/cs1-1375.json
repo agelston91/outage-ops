@@ -1,0 +1,33 @@
+{
+  "agent": "microbe",
+  "cause": "animal",
+  "cs1_row": 1375,
+  "customers": null,
+  "date": "2015-10-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1375",
+  "origin": "cs1",
+  "place": {
+    "city": "Aliso Canyon",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "arstechnica.com",
+      "url": "https://arstechnica.com/science/2019/05/massive-2015-natural-gas-leak-caused-by-microbial-corrosion-report-says/"
+    }
+  ],
+  "status": "published",
+  "title": "Massive 2015 natural gas leak caused by microbial corrosion, report says"
+}

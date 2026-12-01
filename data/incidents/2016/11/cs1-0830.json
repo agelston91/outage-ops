@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 830,
+  "customers": 2000,
+  "date": "2016-11-26",
+  "date_precision": "day",
+  "duration_min": 48,
+  "geo": {
+    "geonames_id": 5126183,
+    "lat": 40.68066,
+    "lon": -73.47429,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0830",
+  "origin": "cs1",
+  "place": {
+    "city": "Massapequa",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc7ny.com",
+      "url": "http://abc7ny.com/news/power-goes-out-at-sunrise-mall/1626695/"
+    }
+  ],
+  "status": "published",
+  "title": "SUNRISE MALL IN MASSAPEQUA LOSES POWER AFTER ANIMAL GETS INTO SUBSTATION"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1403,
+  "customers": 31102,
+  "date": "2015-09-10",
+  "date_precision": "day",
+  "duration_min": 9,
+  "geo": {
+    "geonames_id": 6155721,
+    "lat": 43.17126,
+    "lon": -79.24267,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1403",
+  "origin": "cs1",
+  "place": {
+    "city": "St. Catharines",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stcatharinesstandard.ca",
+      "url": "http://www.stcatharinesstandard.ca/2015/09/10/major-power-outage-in-st-catharines"
+    }
+  ],
+  "status": "published",
+  "title": "Brief power outage in St. Catharines"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 878,
+  "customers": 500,
+  "date": "2016-10-24",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 35.26758,
+    "lon": -92.55766,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0878",
+  "origin": "cs1",
+  "place": {
+    "city": "Springfield",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "4029tv.com",
+      "url": "http://www.4029tv.com/article/power-outages-reported-in-benton-county/7146566"
+    }
+  ],
+  "status": "published",
+  "title": "Animals blamed for power outages in Benton, Crawford Counties"
+}

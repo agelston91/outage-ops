@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1162,
+  "customers": 2200,
+  "date": "2016-04-12",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4940190,
+    "lat": 41.65289,
+    "lon": -70.2828,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1162",
+  "origin": "cs1",
+  "place": {
+    "city": "Hyannis",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "capecodtimes.com",
+      "url": "http://capecodtimes.com/article/20160412/NEWS/160419779"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Falling osprey nest cuts power to parts of Hyannis"
+}

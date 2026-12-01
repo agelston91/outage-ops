@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 318,
+  "customers": null,
+  "date": "2017-10-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4262171,
+    "lat": 37.94449,
+    "lon": -87.40529,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0318",
+  "origin": "cs1",
+  "place": {
+    "city": "Newburgh",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/VectrenStorm/status/923594635263598592"
+    }
+  ],
+  "status": "published",
+  "title": "Hi Suzanne.  I show the power has been restored.  It appears it was due to a squirrel. ^CA"
+}

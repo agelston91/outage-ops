@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1824,
+  "date": "2014-08-07",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5640193,
+    "lat": 45.28465,
+    "lon": -111.36829,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1824",
+  "origin": "cs1",
+  "place": {
+    "city": "Big Sky",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "m.lonepeaklookout.com",
+      "url": "http://m.lonepeaklookout.com/mobile/news/article_fd0567ba-1e5e-11e4-ae41-001a4bcf887a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird blamed for power outage that affected Big Sky area Monday afternoon"
+}

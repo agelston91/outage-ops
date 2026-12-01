@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2029,
+  "customers": 1750,
+  "date": "2014-01-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5586437,
+    "lat": 43.6135,
+    "lon": -116.20345,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2029",
+  "origin": "cs1",
+  "place": {
+    "city": "Boise",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktvb.com",
+      "url": "http://www.ktvb.com/story/local/2015/07/29/12073373/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Bird caused power outage near the mall"
+}

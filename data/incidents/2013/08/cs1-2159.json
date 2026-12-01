@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2159,
+  "date": "2013-08-16",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5206379,
+    "lat": 40.44062,
+    "lon": -79.99589,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2159",
+  "origin": "cs1",
+  "place": {
+    "city": "Pittsburgh",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "triblive.com",
+      "url": "http://triblive.com/mobile/4520292-96/fire-board-district"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for outage near Mills mall"
+}

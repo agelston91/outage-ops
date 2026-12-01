@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2424,
+  "customers": 3917,
+  "date": "2010-04-23",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 2655603,
+    "lat": 52.48142,
+    "lon": -1.89983,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2424",
+  "origin": "cs1",
+  "place": {
+    "city": "Birmingham",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "swns.com",
+      "url": "http://swns.com/news/thousands-of-homes-hit-be-power-blackout-as-squirrely-explodes-electricity-pylon-1203/"
+    }
+  ],
+  "status": "published",
+  "title": "Thousands of homes hit by power blackout as squirrel explodes electricity pylon"
+}

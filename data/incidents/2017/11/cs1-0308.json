@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 308,
+  "customers": null,
+  "date": "2017-11-02",
+  "date_precision": "day",
+  "duration_min": 10,
+  "geo": {
+    "geonames_id": 6240058,
+    "lat": -38.64824,
+    "lon": 177.99021,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0308",
+  "origin": "cs1",
+  "place": {
+    "city": "Te Hapara",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gisborneherald.co.nz",
+      "url": "http://gisborneherald.co.nz/localnews/3069802-135/bird-trips-power-supply-to-4000"
+    }
+  ],
+  "species": "Heron",
+  "status": "published",
+  "title": "Bird trips power supply to 4000"
+}

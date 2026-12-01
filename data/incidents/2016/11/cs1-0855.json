@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 855,
+  "customers": null,
+  "date": "2016-11-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5036727,
+    "lat": 44.4469,
+    "lon": -95.78835,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0855",
+  "origin": "cs1",
+  "place": {
+    "city": "Marshal",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "marshallindependent.com",
+      "url": "http://www.marshallindependent.com/page/content.detail/id/590860/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cause of Thursday morning power outage"
+}

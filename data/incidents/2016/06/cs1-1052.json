@@ -1,0 +1,38 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1052,
+  "customers": null,
+  "date": "2016-06-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 7874631,
+    "lat": 13.48754,
+    "lon": 144.78143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1052",
+  "notes": "school, water treatment plant",
+  "origin": "cs1",
+  "place": {
+    "city": "Tamuning",
+    "country": "GU"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "postguam.com",
+      "url": "http://www.postguam.com/news/local/brown-tree-snake-causes-brief-power-outage/article_68ec3d26-39d5-11e6-91d0-d36c4acaa642.html"
+    }
+  ],
+  "species": "Brown Tree Snake",
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Brown tree snake causes brief power outage"
+}

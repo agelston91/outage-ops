@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2142,
+  "date": "2013-09-10",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4509177,
+    "lat": 39.96118,
+    "lon": -82.99879,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2142",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbus",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "m.myfox28columbus.com",
+      "url": "http://m.myfox28columbus.com/news/Squirrel_Knocks_Out_Power_for_Thousands"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to thousands"
+}

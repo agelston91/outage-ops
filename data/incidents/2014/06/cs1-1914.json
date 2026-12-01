@@ -1,0 +1,32 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1914,
+  "date": "2014-06-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4554829,
+    "lat": 34.16704,
+    "lon": -97.99754,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1914",
+  "origin": "cs1",
+  "place": {
+    "city": "Waurika",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "waurikanewsdemocrat.com",
+      "url": "http://www.waurikanewsdemocrat.com/local/x1934105322/Serpent-in-the-works-causes-power-outage-for-PSO-customers"
+    }
+  ],
+  "status": "published",
+  "title": "Serpent in the works causes power outage for PSO customers"
+}

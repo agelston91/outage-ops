@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 532,
+  "customers": null,
+  "date": "2017-07-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5149222,
+    "lat": 40.79895,
+    "lon": -81.37845,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0532",
+  "origin": "cs1",
+  "place": {
+    "city": "Canton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/881873009086222337"
+    }
+  ],
+  "status": "published",
+  "title": "Canton NE Update: Crews found that an animal had made contact with the line &  they are making repairs now."
+}

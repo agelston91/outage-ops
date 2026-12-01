@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 398,
+  "customers": null,
+  "date": "2017-09-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5881639,
+    "lat": 51.64982,
+    "lon": -121.28594,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0398",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "100 Mile House",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mapleridgenews.com",
+      "url": "https://www.mapleridgenews.com/buzz/squirrel-causes-grass-fire-in-100-mile-house/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes grass fire in 100 Mile House"
+}

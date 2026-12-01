@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1978,
+  "customers": 3571,
+  "date": "2014-04-09",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4407010,
+    "lat": 39.76861,
+    "lon": -94.84663,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1978",
+  "origin": "cs1",
+  "place": {
+    "city": "Saint Joseph",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newspressnow.com",
+      "url": "http://www.newspressnow.com/news/local_news/article_07f334f1-cf5a-5845-8a16-d2c378044685.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon blamed for power outage"
+}

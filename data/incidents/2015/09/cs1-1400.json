@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1400,
+  "customers": 1000,
+  "date": "2015-09-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2633373,
+    "lat": 50.94159,
+    "lon": -2.63211,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1400",
+  "origin": "cs1",
+  "place": {
+    "city": "Yeovil",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bathchronicle.co.uk",
+      "url": "http://www.bathchronicle.co.uk/Somerset-village-blackout-squirrel-chews-power/story-27788550-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "title": "A blackout resulted from a squirrel chewing power cables"
+}

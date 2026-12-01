@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2156,
+  "date": "2013-08-20",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5975503,
+    "lat": 53.40009,
+    "lon": -117.58567,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2156",
+  "origin": "cs1",
+  "place": {
+    "city": "Hinton",
+    "country": "CA",
+    "region": "AB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "hintonparklander.com",
+      "url": "http://www.hintonparklander.com/2013/08/19/more-bird-related-power-outages-in-july"
+    }
+  ],
+  "status": "published",
+  "title": "Numerous outages in July blamed on Ravens by @FortisAlberta"
+}

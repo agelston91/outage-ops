@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1117,
+  "customers": 3600,
+  "date": "2016-05-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 30.67203,
+    "lon": -93.0456,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1117",
+  "origin": "cs1",
+  "place": {
+    "city": "Dry Creek",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kplctv.com",
+      "url": "http://www.kplctv.com/story/32065975/pesky-animals-causing-power-outages-across-swla"
+    }
+  ],
+  "status": "published",
+  "title": "Pesky animals causing power outages across Southwest Louisiana"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 530,
+  "customers": null,
+  "date": "2017-07-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.72812,
+    "lon": -91.85237,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0530",
+  "origin": "cs1",
+  "place": {
+    "city": "West Plains",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ozarkradionews.com",
+      "url": "https://www.ozarkradionews.com/local-news/dove-blamed-for-power-outage-in-west-plains"
+    }
+  ],
+  "species": "Dove",
+  "status": "published",
+  "title": "Dove blamed for power outage in West Plains"
+}

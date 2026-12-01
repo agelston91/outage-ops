@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 326,
+  "customers": null,
+  "date": "2017-10-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5245387,
+    "lat": 42.50835,
+    "lon": -89.03178,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0326",
+  "origin": "cs1",
+  "place": {
+    "city": "Beloit",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "channel3000.com",
+      "url": "http://www.channel3000.com/news/squirrel-likely-cause-of-loud-noise-that-locked-down-beloit-school/642216110"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel likely cause of loud noise that locked down Beloit school"
+}

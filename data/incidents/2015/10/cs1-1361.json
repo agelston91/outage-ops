@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1361,
+  "customers": 1600,
+  "date": "2015-10-07",
+  "date_precision": "day",
+  "duration_min": 34,
+  "geo": {
+    "geonames_id": 4377664,
+    "lat": 39.01695,
+    "lon": -94.28161,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1361",
+  "merged_into": "cs1-1360",
+  "origin": "cs1",
+  "place": {
+    "city": "Blue Springs",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "examiner.net",
+      "url": "http://www.examiner.net/article/20151007/NEWS/151009240/1994/NEWS"
+    }
+  ],
+  "status": "merged",
+  "title": "Squirrels cause power outage in city"
+}

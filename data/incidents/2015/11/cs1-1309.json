@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1309,
+  "customers": null,
+  "date": "2015-11-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5240509,
+    "lat": 43.61062,
+    "lon": -72.97261,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1309",
+  "origin": "cs1",
+  "place": {
+    "city": "Rutland",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "rutlandherald.com",
+      "url": "http://www.rutlandherald.com/article/20151105/THISJUSTIN/151109659/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel wrecks city transformer, pays price"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 917,
+  "customers": 3800,
+  "date": "2016-09-24",
+  "date_precision": "day",
+  "duration_min": 53,
+  "geo": {
+    "geonames_id": 5174358,
+    "lat": 40.0395,
+    "lon": -84.20328,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0917",
+  "origin": "cs1",
+  "place": {
+    "city": "Troy",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "daytondailynews.com",
+      "url": "http://www.daytondailynews.com/news/news/local/over-3800-miami-county-dpl-customers-without-power/nsdw5/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to thousands after substation repair"
+}

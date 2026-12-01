@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1582,
+  "customers": 1200,
+  "date": "2015-05-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5216260,
+    "lat": 41.53869,
+    "lon": -75.94659,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1582",
+  "origin": "cs1",
+  "place": {
+    "city": "Tunkhannock",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thetimes-tribune.com",
+      "url": "http://thetimes-tribune.com/news/roughly-1-200-without-power-in-tunkhannock-after-animal-gets-in-substation-1.1876702"
+    }
+  ],
+  "status": "published",
+  "title": "Roughly 1,200 without power in Tunkhannock after animal gets in substation"
+}

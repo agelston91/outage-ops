@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1882,
+  "customers": 4700,
+  "date": "2014-06-25",
+  "date_precision": "day",
+  "duration_min": 60,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5324200,
+    "lat": 38.00492,
+    "lon": -121.80579,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1882",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Antioch",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "insidebayarea.com",
+      "url": "http://www.insidebayarea.com/bay-area-news/ci_26046302/antioch-owl-believed-be-behind-downed-power-lines"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Antioch: Owl believed to be behind downed power lines that caused grass fire, outage"
+}

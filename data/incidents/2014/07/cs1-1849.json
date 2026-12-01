@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1849,
+  "customers": null,
+  "date": "2014-07-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5201027,
+    "lat": 40.19981,
+    "lon": -76.73108,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1849",
+  "origin": "cs1",
+  "place": {
+    "city": "Middletown",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox43.com",
+      "url": "http://fox43.com/2014/07/15/bird-causes-power-outage-in-middletown/#axzz37ZNxGuBZ"
+    }
+  ],
+  "status": "published",
+  "title": "Borough officials: Bird may have caused power outage in Middletown"
+}

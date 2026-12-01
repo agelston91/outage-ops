@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 57,
+  "customers": 6000,
+  "date": "2018-08-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5811696,
+    "lat": 47.65966,
+    "lon": -117.42908,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0057",
+  "origin": "cs1",
+  "place": {
+    "city": "Spokane",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kxly.com",
+      "url": "https://www.kxly.com/news/squirrel-knocks-out-power-for-thousands-in-north-spokane/786236317"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power for thousands in North Spokane"
+}

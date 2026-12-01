@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 1171,
+  "customers": null,
+  "date": "2016-04-05",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 2696059,
+    "lat": 58.13333,
+    "lon": 12.13333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1171",
+  "origin": "cs1",
+  "place": {
+    "city": "Lilla Edet",
+    "country": "SE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "ttela.se",
+      "url": "http://ttela.se/nyheter/lillaedet/1.4854190-katt-orsakade-stort-elavbrott-pa-sca"
+    }
+  ],
+  "status": "published",
+  "title": "Cat caused major power outages at SCA"
+}

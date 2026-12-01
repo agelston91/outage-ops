@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1408,
+  "customers": 386,
+  "date": "2015-09-09",
+  "date_precision": "day",
+  "duration_min": 615,
+  "geo": {
+    "geonames_id": 7281936,
+    "lat": 49.8625,
+    "lon": -119.58333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1408",
+  "origin": "cs1",
+  "place": {
+    "city": "West Kelowna",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kelownanow.com",
+      "url": "https://www.kelownanow.com/watercooler/news/news/West_Kelowna/15/09/09/West_Kelowna_Power_Outage_Sparked_by_Osprey_Nest/"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "West Kelowna Power Outage Sparked by Osprey Nest"
+}

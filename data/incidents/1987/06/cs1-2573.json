@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2573,
+  "customers": 1300,
+  "date": "1987-06-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5046063,
+    "lat": 44.77913,
+    "lon": -93.33634,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2573",
+  "origin": "cs1",
+  "place": {
+    "city": "Savage",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "swnewsmedia.com",
+      "url": "http://www.swnewsmedia.com/jordan_independent/news/local/looking_back/years-ago-squirrels-cuts-off-power-to-customers/article_6b2cdc83-6c40-5439-81a8-a8fe7f217892.html"
+    }
+  ],
+  "status": "published",
+  "title": "30 years ago, squirrels cuts off power to 1,300 customers"
+}

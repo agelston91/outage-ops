@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1781,
+  "customers": null,
+  "date": "2014-09-24",
+  "date_precision": "day",
+  "duration_min": 470,
+  "geo": {
+    "lat": 46.13817,
+    "lon": -122.93817,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1781",
+  "notes": "Reservoir overflow",
+  "origin": "cs1",
+  "place": {
+    "city": "Long View",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tdn.com",
+      "url": "http://tdn.com/news/local/squirrel-causes-outage-that-leads-to-columbia-heights-flooding/article_a0c658ac-43b5-11e4-a602-7316cee99982.html"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel triggered a power outage - causing city reservoirs to overflow"
+}

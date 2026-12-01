@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 759,
+  "customers": 128,
+  "date": "2017-02-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2652974,
+    "lat": 51.78967,
+    "lon": 1.15597,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0759",
+  "origin": "cs1",
+  "place": {
+    "city": "Clacton-on-Sea",
+    "country": "GB",
+    "region": "Essex"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "clactonandfrintongazette.co.uk",
+      "url": "http://www.clactonandfrintongazette.co.uk/news/north_essex_news/15073641.Panto_cancelled_due_to_blackout_caused_when_swan_flew_into_power_cables/"
+    }
+  ],
+  "species": "Swan",
+  "status": "published",
+  "title": "Dengie Amateur Music Group panto cancelled due to blackout caused when swan flew into power cables"
+}

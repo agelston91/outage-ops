@@ -1,0 +1,34 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 213,
+  "customers": 1100,
+  "date": "2018-03-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4304458,
+    "lat": 37.33482,
+    "lon": -82.87405,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0213",
+  "origin": "cs1",
+  "place": {
+    "city": "PIPPA PASSES",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wkyt.com",
+      "url": "http://www.wkyt.com/content/news/Power-outage-in-Knott-Co-caused-by-beaver-476996963.html?ref=963"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage in Knott Co. caused by beaver"
+}

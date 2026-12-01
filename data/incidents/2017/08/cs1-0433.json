@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 433,
+  "customers": 850,
+  "date": "2017-08-13",
+  "date_precision": "day",
+  "duration_min": 91,
+  "geo": {
+    "geonames_id": 5101178,
+    "lat": 40.98926,
+    "lon": -74.1407,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0433",
+  "origin": "cs1",
+  "place": {
+    "city": "Midland Park",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "northjersey.com",
+      "url": "http://www.northjersey.com/story/news/bergen/midland-park/2017/08/13/pseg-squirrel-culprit-power-outage-midland-park/562968001/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for power outage in Midland Park, utility says"
+}

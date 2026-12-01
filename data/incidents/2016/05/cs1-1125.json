@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1125,
+  "customers": 4870,
+  "date": "2016-05-11",
+  "date_precision": "day",
+  "duration_min": 44,
+  "geo": {
+    "geonames_id": 4664170,
+    "lat": 36.42423,
+    "lon": -89.05701,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1125",
+  "origin": "cs1",
+  "place": {
+    "city": "Union City",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "jacksonsun.com",
+      "url": "http://www.jacksonsun.com/story/news/2016/05/11/power-outages-across-region/84264482/"
+    }
+  ],
+  "status": "published",
+  "title": "Snake knocks out power"
+}

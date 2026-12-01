@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2032,
+  "customers": 24000,
+  "date": "2014-01-10",
+  "date_precision": "day",
+  "duration_min": 78,
+  "geo": {
+    "lat": 38.05518,
+    "lon": -122.74886,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-2032",
+  "origin": "cs1",
+  "place": {
+    "city": "Marin County",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercurynews.com",
+      "url": "http://www.mercurynews.com/california/ci_24872480/marin-county-squirrel-caused-power-outage-24-000"
+    }
+  ],
+  "status": "published",
+  "title": "Marin County: Squirrel caused power outage to 24,000 PG&E customers"
+}

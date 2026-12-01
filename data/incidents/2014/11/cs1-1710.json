@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1710,
+  "customers": null,
+  "date": "2014-11-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4881433,
+    "lat": 41.57002,
+    "lon": -91.26377,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1710",
+  "origin": "cs1",
+  "place": {
+    "city": "West Liberty",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "muscatinejournal.com",
+      "url": "http://muscatinejournal.com/news/local/west-liberty-weighs-the-balance-of-power/article_1219c187-cd0e-52ef-8acd-e6cac5e83b07.html"
+    }
+  ],
+  "status": "published",
+  "title": "West Liberty weighs the balance of power"
+}

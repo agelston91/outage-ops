@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1102,
+  "customers": 9000,
+  "date": "2016-05-25",
+  "date_precision": "day",
+  "duration_min": 69,
+  "geo": {
+    "geonames_id": 4791259,
+    "lat": 36.85293,
+    "lon": -75.97799,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1102",
+  "notes": "Naval Station Oceana",
+  "origin": "cs1",
+  "place": {
+    "city": "Virginia Beach",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wavy.com",
+      "url": "http://wavy.com/2016/05/25/thousands-without-power-near-naval-station-oceana-in-va-beach/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "military"
+  ],
+  "title": "Power restored after bird causes outage near Naval Station Oceana"
+}

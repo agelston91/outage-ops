@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2547,
+  "customers": null,
+  "date": "1999-07-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 41.73549,
+    "lon": -111.83439,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2547",
+  "notes": "small grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Logan City",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.hjnews.com",
+      "url": "http://news.hjnews.com/squirrel-causes-logan-power-outage/article_c33e5bd4-45b0-5726-a638-98b061af2421.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Logan power outage"
+}

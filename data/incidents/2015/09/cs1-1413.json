@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1413,
+  "customers": null,
+  "date": "2015-09-01",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5142056,
+    "lat": 43.1009,
+    "lon": -75.23266,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1413",
+  "origin": "cs1",
+  "place": {
+    "city": "Utica",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "uticaod.com",
+      "url": "http://www.uticaod.com/article/20150901/NEWS/150909978"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Power outage damages Utica College electrical system"
+}

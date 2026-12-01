@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 699,
+  "customers": 1300,
+  "date": "2017-03-27",
+  "date_precision": "day",
+  "duration_min": 165,
+  "geo": {
+    "lat": 48.1894,
+    "lon": -114.13734,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0699",
+  "origin": "cs1",
+  "place": {
+    "city": "Creston",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kpax.com",
+      "url": "http://www.kpax.com/story/35000503/power-outages-impact-creston-and-evergreen-residents"
+    }
+  ],
+  "status": "published",
+  "title": "Power outages impact Creston and Evergreen residents"
+}

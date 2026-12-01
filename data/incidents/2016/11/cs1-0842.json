@@ -1,0 +1,34 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 842,
+  "customers": null,
+  "date": "2016-11-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2660646,
+    "lat": 46.20222,
+    "lon": 6.14569,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0842",
+  "notes": "Large Hadron Collider shut down",
+  "origin": "cs1",
+  "place": {
+    "city": "Geneva",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "web.archive.org",
+      "url": "https://web.archive.org/web/20161127211018/https://indico.cern.ch/event/576259/contributions/2331967/attachments/1374360/2086546/2016.11.21-morning-meeting.WE.pdf"
+    }
+  ],
+  "status": "published",
+  "title": "Weasel Season II"
+}

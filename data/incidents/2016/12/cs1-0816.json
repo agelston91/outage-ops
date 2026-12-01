@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 816,
+  "customers": null,
+  "date": "2016-12-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5740099,
+    "lat": 42.32652,
+    "lon": -122.87559,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0816",
+  "origin": "cs1",
+  "place": {
+    "city": "Medford",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mailtribune.com",
+      "url": "http://www.mailtribune.com/news/20161208/flying-turkeys-cause-power-outages-in-east-medford"
+    }
+  ],
+  "species": "Turkey",
+  "status": "published",
+  "title": "Flying turkeys cause power outages in east Medford"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 746,
+  "customers": null,
+  "date": "2017-02-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4741752,
+    "lat": 33.91371,
+    "lon": -98.49339,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0746",
+  "origin": "cs1",
+  "place": {
+    "city": "Wichita Falls",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesrecordnews.com",
+      "url": "http://www.timesrecordnews.com/story/news/local/2017/02/21/squirrel-damage-stanley-building-costly-fix/98210060/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel damage to Stanley building to be costly fix"
+}

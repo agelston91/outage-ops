@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1160,
+  "customers": null,
+  "date": "2016-04-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 40.32896,
+    "lon": -79.64115,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1160",
+  "notes": "child injured",
+  "origin": "cs1",
+  "place": {
+    "city": "Penn Township",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtae.com",
+      "url": "http://www.wtae.com/news/goose-knocks-live-wires-onto-penntrafford-van-student-asked-to-check-the-wires-burned/39051404"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Penn-Trafford boy burned by live wire; driver who asked him to touch it fired"
+}

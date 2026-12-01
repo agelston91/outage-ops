@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 628,
+  "customers": null,
+  "date": "2017-05-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4227213,
+    "lat": 33.85455,
+    "lon": -84.21714,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0628",
+  "notes": "Fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Tucker",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbs46.com",
+      "url": "http://www.cbs46.com/story/35467756/georgia-power-blames-squirrel-for-nearly-burning-down-a-house"
+    }
+  ],
+  "status": "published",
+  "title": "Georgia Power blames squirrel for nearly burning down a house"
+}

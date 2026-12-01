@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1633,
+  "customers": 2,
+  "date": "2015-03-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4281730,
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1633",
+  "notes": "house fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Wichita",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "kake.com",
+      "url": "http://www.kake.com/home/headlines/Residents-blame-Westar-for-fires--296275521.html?device=phone&c=y"
+    }
+  ],
+  "status": "published",
+  "title": "Residents blame Westar for fires"
+}

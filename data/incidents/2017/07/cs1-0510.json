@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 510,
+  "customers": 2200,
+  "date": "2017-07-11",
+  "date_precision": "day",
+  "duration_min": 86,
+  "geo": {
+    "geonames_id": 2928751,
+    "lat": 48.73961,
+    "lon": 9.30473,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0510",
+  "origin": "cs1",
+  "place": {
+    "city": "Esslingen",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stuttgarter-nachrichten.de",
+      "url": "http://www.stuttgarter-nachrichten.de/inhalt.stromausfall-in-esslingen-ratte-loest-kurzschluss-aus.829c7602-dd33-46b1-b982-c818e5f4e54e.html"
+    }
+  ],
+  "status": "published",
+  "title": "rat triggers short circuit"
+}

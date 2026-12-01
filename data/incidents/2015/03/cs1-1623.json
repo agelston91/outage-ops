@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1623,
+  "customers": null,
+  "date": "2015-03-28",
+  "date_precision": "day",
+  "duration_min": 49,
+  "geo": {
+    "geonames_id": 4263681,
+    "lat": 39.82894,
+    "lon": -84.89024,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1623",
+  "origin": "cs1",
+  "place": {
+    "city": "Richmond",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "pal-item.com",
+      "url": "http://www.pal-item.com/story/news/2015/03/29/power/70627956/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage"
+}

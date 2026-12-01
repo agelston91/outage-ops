@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1448,
+  "customers": 8000,
+  "date": "2015-08-03",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 4885164,
+    "lat": 40.4842,
+    "lon": -88.99369,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1448",
+  "origin": "cs1",
+  "place": {
+    "city": "Bloomington",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pantagraph.com",
+      "url": "http://www.pantagraph.com/news/power-outage-reported-in-bloomington-area/article_427f3479-e35a-578a-bab8-55d142bae2b2.html"
+    }
+  ],
+  "status": "published",
+  "title": "A small animal caused a problem at a substation"
+}

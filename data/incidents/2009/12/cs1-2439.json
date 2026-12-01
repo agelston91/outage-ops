@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2439,
+  "customers": 9000,
+  "date": "2009-12-08",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "geonames_id": 5164916,
+    "lat": 41.31366,
+    "lon": -81.72457,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2439",
+  "origin": "cs1",
+  "place": {
+    "city": "North Royalton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "blog.cleveland.com",
+      "url": "http://blog.cleveland.com/metro/2009/12/first_energy_customers_without_1.html"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel shuts off the lights in North Royalton this morning"
+}

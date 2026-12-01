@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 743,
+  "customers": null,
+  "date": "2017-02-22",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "lat": 52.48023,
+    "lon": 12.57894,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0743",
+  "origin": "cs1",
+  "place": {
+    "city": "Radewege",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "maz-online.de",
+      "url": "http://www.maz-online.de/Lokales/Brandenburg-Havel/Schwan-fliegt-in-Stromleitung-und-verbrennt"
+    }
+  ],
+  "species": "Swan",
+  "status": "published",
+  "title": "Schwan fliegt in Stromleitung und verbrennt"
+}

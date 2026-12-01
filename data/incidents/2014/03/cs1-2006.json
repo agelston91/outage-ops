@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2006,
+  "customers": 3447,
+  "date": "2014-03-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4997384,
+    "lat": 42.24587,
+    "lon": -84.40135,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2006",
+  "origin": "cs1",
+  "place": {
+    "city": "Jackson",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/jackson/index.ssf/2014/03/squirrel_damages_substation_fu.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel damages substation fuse leaving nearly 3,500 without power in Jackson"
+}

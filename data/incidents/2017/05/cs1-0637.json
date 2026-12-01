@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 637,
+  "customers": null,
+  "date": "2017-05-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5554072,
+    "lat": 58.30194,
+    "lon": -134.41972,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0637",
+  "origin": "cs1",
+  "place": {
+    "city": "Juneau",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AELPJUNEAU/status/864165292942934016"
+    }
+  ],
+  "status": "published",
+  "title": "An unfortunate squirrel was the cause of our out the road outage this morning. All power should be restored."
+}

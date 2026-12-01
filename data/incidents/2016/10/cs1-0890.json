@@ -1,0 +1,32 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 890,
+  "date": "2016-10-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5234372,
+    "lat": 44.47588,
+    "lon": -73.21207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0890",
+  "origin": "cs1",
+  "place": {
+    "city": "Burlington",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BurlingtonElec/status/788042662519660544"
+    }
+  ],
+  "status": "published",
+  "title": "Outage due to animal contact. Crews are working to restore power."
+}

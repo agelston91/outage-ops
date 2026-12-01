@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 608,
+  "customers": null,
+  "date": "2017-05-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5389489,
+    "lat": 38.58157,
+    "lon": -121.4944,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0608",
+  "notes": "Fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Sacramento",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sacbee.com",
+      "url": "http://www.sacbee.com/news/local/crime/article153160174.html"
+    }
+  ],
+  "status": "published",
+  "title": "Fire consumes south Sacramento County grass field"
+}

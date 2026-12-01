@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1907,
+  "customers": 600,
+  "date": "2014-06-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4989343,
+    "lat": 42.18615,
+    "lon": -86.30836,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1907",
+  "origin": "cs1",
+  "place": {
+    "city": "Coloma",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wsjm.com",
+      "url": "http://www.wsjm.com/Squirrel-Blamed-For-Power-Outage/19191754"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed For Power Outage"
+}

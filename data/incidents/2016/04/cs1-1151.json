@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1151,
+  "customers": 6800,
+  "date": "2016-04-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4905687,
+    "lat": 40.69365,
+    "lon": -89.58899,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1151",
+  "notes": "School District 150",
+  "origin": "cs1",
+  "place": {
+    "city": "Peoria",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "centralillinoisproud.com",
+      "url": "http://www.centralillinoisproud.com/news/local-news/peoria-county-power-outage-impacts-6800-customers"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Peoria County Power Outage Impacts 6,800+ Customers"
+}

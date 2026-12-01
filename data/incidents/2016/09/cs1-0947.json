@@ -1,0 +1,34 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 947,
+  "customers": 10000,
+  "date": "2016-09-02",
+  "date_precision": "day",
+  "duration_min": 1,
+  "geo": {
+    "geonames_id": 5212532,
+    "lat": 41.06395,
+    "lon": -80.05645,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0947",
+  "origin": "cs1",
+  "place": {
+    "city": "Slippery Rock",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wcn247.com",
+      "url": "http://www.wcn247.com/beaver-causes-black-slippery-rock/"
+    }
+  ],
+  "status": "published",
+  "title": "Beaver Causes Black Out in Slippery Rock"
+}

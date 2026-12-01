@@ -1,0 +1,33 @@
+{
+  "agent": "weasel",
+  "cause": "animal",
+  "cs1_row": 2448,
+  "customers": null,
+  "date": "2009-09-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3435910,
+    "lat": -34.61315,
+    "lon": -58.37723,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2448",
+  "origin": "cs1",
+  "place": {
+    "city": "Buenos Aires",
+    "country": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "gob.gba.gov.ar",
+      "url": "http://www.gob.gba.gov.ar/legislacion/legislacion/OCEBA-09-277.HTML"
+    }
+  ],
+  "status": "published",
+  "title": "Ministry of Infrastructure"
+}

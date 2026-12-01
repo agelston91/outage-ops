@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2078,
+  "customers": 2482,
+  "date": "2013-11-06",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4682464,
+    "lat": 30.62798,
+    "lon": -96.33441,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2078",
+  "origin": "cs1",
+  "place": {
+    "city": "College Station",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtaw.com",
+      "url": "http://wtaw.com/2013/11/04/update-one-squirrel-causes-two-power-outages/"
+    }
+  ],
+  "status": "published",
+  "title": "Yesterday's Op in College Station TX, wasn't just one power outage, it was two!"
+}

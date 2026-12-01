@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1798,
+  "customers": 160,
+  "date": "2014-09-14",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5735537,
+    "lat": 45.32458,
+    "lon": -118.08772,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1798",
+  "origin": "cs1",
+  "place": {
+    "city": "La Grande",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "lagrandeobserver.com",
+      "url": "http://www.lagrandeobserver.com/News/Local-News/BRIEFLY-Squirrel-knocked-out-power-to-160-Sunday"
+    }
+  ],
+  "status": "published",
+  "title": "BRIEFLY: Squirrel knocked out power to 160 Sunday"
+}

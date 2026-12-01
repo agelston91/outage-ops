@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1658,
+  "customers": null,
+  "date": "2015-01-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 36.73006,
+    "lon": -93.51019,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1658",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Cape Fair",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ozarksfirst.com",
+      "url": "http://www.ozarksfirst.com/story/d/story/squirrel-blamed-for-fire-in-stone-county-mo/10767/4Kq-HNRrnEGQfHEOZj1cSw"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed for Fire in Stone County"
+}

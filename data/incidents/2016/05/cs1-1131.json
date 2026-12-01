@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1131,
+  "customers": 827,
+  "date": "2016-05-09",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4985180,
+    "lat": 43.59447,
+    "lon": -83.88886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1131",
+  "notes": "traffic lights",
+  "origin": "cs1",
+  "place": {
+    "city": "Bay City",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wnem.com",
+      "url": "http://www.wnem.com/story/31924453/power-outage-impacting-homes-traffic-signals"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels to blame for power outage"
+}

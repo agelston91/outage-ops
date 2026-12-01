@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 310,
+  "customers": null,
+  "date": "2017-10-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4656585,
+    "lat": 35.86815,
+    "lon": -83.56184,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0310",
+  "origin": "cs1",
+  "place": {
+    "city": "Sevierville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "themountainpress.com",
+      "url": "http://www.themountainpress.com/news/animals-cause-power-outages/article_345eebe3-b8c4-5877-900e-db1f9ffafc21.html"
+    }
+  ],
+  "status": "published",
+  "title": "Animals cause power outages"
+}

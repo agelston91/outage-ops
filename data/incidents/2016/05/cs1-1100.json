@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1100,
+  "customers": 800,
+  "date": "2016-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 35.10849,
+    "lon": -77.04411,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1100",
+  "origin": "cs1",
+  "place": {
+    "city": "Bern",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wcti12.com",
+      "url": "http://www.wcti12.com/news/Snake-results-in-power-outage-for-customers-in-New-Bern/39739956"
+    }
+  ],
+  "status": "published",
+  "title": "Snake results in power outage for customers in New Bern"
+}

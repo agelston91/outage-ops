@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 676,
+  "customers": 654,
+  "date": "2017-04-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5220248,
+    "lat": 40.32954,
+    "lon": -75.96521,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0676",
+  "origin": "cs1",
+  "place": {
+    "city": "Wyomissing",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "readingeagle.com",
+      "url": "http://www.readingeagle.com/news/article/squirrel-causes-power-outage-for-wyomissing-shillington-ppl-customers"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage for Wyomissing, Shillington PPL customers"
+}

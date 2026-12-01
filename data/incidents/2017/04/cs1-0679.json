@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 679,
+  "customers": 2000,
+  "date": "2017-04-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4933533,
+    "lat": 42.24177,
+    "lon": -70.80365,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0679",
+  "origin": "cs1",
+  "place": {
+    "city": "Cohasset",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patriotledger.com",
+      "url": "http://www.patriotledger.com/news/20170414/hundreds-had-no-electricity-in-cohasset-scituate-friday-morning"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "government"
+  ],
+  "title": "Hundreds had no electricity in Cohasset, Scituate Friday morning"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1576,
+  "customers": 70,
+  "date": "2015-05-10",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 2970637,
+    "lat": 47.3581,
+    "lon": 3.38619,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1576",
+  "origin": "cs1",
+  "place": {
+    "city": "Varzy",
+    "country": "FR",
+    "region": "Nièvre"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lejdc.fr",
+      "url": "http://www.lejdc.fr/nievre/actualite/pays/haut-nivernais/2015/05/11/un-ecureuil-provoque-une-coupure-electrique-sur-varzy-et-clamecy_11435985.html"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel caused a power outage in Varzy and Clamecy"
+}

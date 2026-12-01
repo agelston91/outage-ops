@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 902,
+  "customers": 3000,
+  "date": "2016-10-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5435477,
+    "lat": 38.35,
+    "lon": -104.72275,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0902",
+  "notes": "bird dropped item",
+  "origin": "cs1",
+  "place": {
+    "city": "Pueblo West",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krdo.com",
+      "url": "http://www.krdo.com/news/pueblo/san-isabel-electric-working-to-repair-power-outage/107576309"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Electricity restored after widespread power outage in Pueblo West"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1922,
+  "customers": 200,
+  "date": "2014-05-31",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5251436,
+    "lat": 44.81135,
+    "lon": -91.49849,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1922",
+  "origin": "cs1",
+  "place": {
+    "city": "Eau Claire",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wqow.com",
+      "url": "http://www.wqow.com/story/25661283/2014/05/31/power-outage-about-200-customers-in-eau-claire-without-power"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Power restored to about 200 customers in Eau Claire"
+}

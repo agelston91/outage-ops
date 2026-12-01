@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1019,
+  "customers": 900,
+  "date": "2016-07-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5148799,
+    "lat": 40.58839,
+    "lon": -82.42489,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1019",
+  "origin": "cs1",
+  "place": {
+    "city": "Butler Township",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whio.com",
+      "url": "http://www.whio.com/news/news/local/nearly-900-without-power-in-montgomery-co/nrw86/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for power outage in Butler Twp."
+}

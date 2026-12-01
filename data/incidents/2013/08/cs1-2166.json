@@ -1,0 +1,31 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2166,
+  "date": "2013-08-07",
+  "date_precision": "day",
+  "geo": {
+    "lat": 36.12208,
+    "lon": -79.42891,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2166",
+  "origin": "cs1",
+  "place": {
+    "city": "Morgantown",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.morganton.com",
+      "url": "http://m.morganton.com/news/government/article_176f99c0-fea5-11e2-a74c-0019bb30f31a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes weekend power outage"
+}

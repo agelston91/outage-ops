@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1099,
+  "customers": null,
+  "date": "2016-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 285787,
+    "lat": 29.367,
+    "lon": 47.97429,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1099",
+  "origin": "cs1",
+  "place": {
+    "city": "Kuwait City",
+    "country": "KW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "emirates247.com",
+      "url": "http://www.emirates247.com/news/region/snake-found-electrocuted-after-power-cut-2016-05-26-1.631146"
+    }
+  ],
+  "status": "published",
+  "title": "Snake found electrocuted after power cut"
+}

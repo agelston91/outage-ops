@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2046,
+  "customers": 990,
+  "date": "2013-12-26",
+  "date_precision": "day",
+  "duration_min": 240,
+  "fire": true,
+  "geo": {
+    "geonames_id": 6174041,
+    "lat": 48.4359,
+    "lon": -123.35155,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2046",
+  "notes": "pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Victoria",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timescolonist.com",
+      "url": "http://www.timescolonist.com/firefighters-put-out-blaze-after-seagull-catches-fire-on-power-pole-1.771285"
+    }
+  ],
+  "species": "Seagull",
+  "status": "published",
+  "title": "Firefighters put out blaze after seagull catches fire on power pole"
+}

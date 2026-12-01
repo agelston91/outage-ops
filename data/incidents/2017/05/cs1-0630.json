@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 630,
+  "customers": 2000,
+  "date": "2017-05-19",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4988362,
+    "lat": 43.22336,
+    "lon": -85.55142,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0630",
+  "origin": "cs1",
+  "place": {
+    "city": "Cedar Springs",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox17online.com",
+      "url": "http://fox17online.com/2017/05/19/squirrel-causes-power-outage-in-cedar-springs/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Cedar Springs"
+}

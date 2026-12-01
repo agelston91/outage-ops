@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 620,
+  "customers": null,
+  "date": "2017-05-22",
+  "date_precision": "day",
+  "duration_min": 15,
+  "geo": {
+    "geonames_id": 5889745,
+    "lat": 49.21679,
+    "lon": -68.14894,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0620",
+  "origin": "cs1",
+  "place": {
+    "city": "Baie-Comeau",
+    "country": "CA",
+    "region": "QC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lemanic.ca",
+      "url": "http://www.lemanic.ca/oiseau-selectrocute-cause-courte-panne-de-courant/"
+    }
+  ],
+  "status": "published",
+  "title": "A bird is electrocuted and causes a short power failure"
+}

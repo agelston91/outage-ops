@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2491,
+  "customers": 125,
+  "date": "2007-11-05",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4280539,
+    "lat": 39.04833,
+    "lon": -95.67804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2491",
+  "origin": "cs1",
+  "place": {
+    "city": "Topeka",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cjonline.com",
+      "url": "http://cjonline.com/stories/110507/loc_215015480.shtml"
+    }
+  ],
+  "status": "published",
+  "title": "Animal causes power outage"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2545,
+  "customers": 3800,
+  "date": "2000-01-01",
+  "date_precision": "day",
+  "duration_min": 80,
+  "geo": {
+    "geonames_id": 5219287,
+    "lat": 40.66676,
+    "lon": -75.49991,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-2545",
+  "notes": "Y2K",
+  "origin": "cs1",
+  "place": {
+    "city": "Whitehall",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.mcall.com",
+      "url": "http://articles.mcall.com/2000-01-02/news/3300969_1_y2k-bug-substation-breaker"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage * 3,800 Are Affected In West Allentown, South Whitehall Township."
+}

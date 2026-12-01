@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 139,
+  "customers": 10000,
+  "date": "2018-06-20",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4999360,
+    "lat": 42.81447,
+    "lon": -83.78245,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0139",
+  "origin": "cs1",
+  "place": {
+    "city": "Linden",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wnem.com",
+      "url": "http://www.wnem.com/story/38467875/breaking-nearly-10000-customers-without-power-near-genesee-county"
+    }
+  ],
+  "status": "published",
+  "title": "Animal causes massive power outage in Genesee County"
+}

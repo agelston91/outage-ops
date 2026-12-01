@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1921,
+  "customers": 3145,
+  "date": "2014-05-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4535389,
+    "lat": 34.5023,
+    "lon": -97.95781,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1921",
+  "origin": "cs1",
+  "place": {
+    "city": "Duncan",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.duncanbanner.com",
+      "url": "http://m.duncanbanner.com/duncanbanner/db_293436/contentdetail.htm?contentguid=RVXK1VZw"
+    }
+  ],
+  "status": "published",
+  "title": "Dead snake brings about power outages"
+}

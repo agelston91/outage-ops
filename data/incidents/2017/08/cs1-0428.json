@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 428,
+  "customers": null,
+  "date": "2017-08-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5611730,
+    "lat": 44.251,
+    "lon": -116.96933,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0428",
+  "origin": "cs1",
+  "place": {
+    "city": "Weiser",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/weiserite/status/897855999872163840"
+    }
+  ],
+  "status": "published",
+  "title": "Short power bump and outage in East end of town this morning was caused by a squirrel.  Crew was able to get power on quickly for residents."
+}

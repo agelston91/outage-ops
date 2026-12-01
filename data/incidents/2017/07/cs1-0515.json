@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 515,
+  "customers": 2300,
+  "date": "2017-07-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4920423,
+    "lat": 41.1306,
+    "lon": -85.12886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0515",
+  "origin": "cs1",
+  "place": {
+    "city": "Ft. Wayne",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "journalgazette.net",
+      "url": "http://www.journalgazette.net/article/20170707/WEB/170709937"
+    }
+  ],
+  "status": "published",
+  "title": "More than 2,300 without power briefly"
+}

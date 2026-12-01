@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 496,
+  "customers": null,
+  "date": "2017-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4094163,
+    "lat": 31.80877,
+    "lon": -85.96995,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0496",
+  "origin": "cs1",
+  "place": {
+    "city": "Troy",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/TroyALGov/status/885881676106256384"
+    }
+  ],
+  "status": "published",
+  "title": "POWER OUTAGE: A squirrel has tampered with the Elba hwy Substation causing a large outage. Crews are diligently working to restore power."
+}

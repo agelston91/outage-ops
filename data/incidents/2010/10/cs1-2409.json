@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2409,
+  "customers": 0,
+  "date": "2010-10-16",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 2643743,
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2409",
+  "notes": "7 car brake cables",
+  "origin": "cs1",
+  "place": {
+    "city": "Wiltshire",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "telegraph.co.uk",
+      "url": "http://www.telegraph.co.uk/news/uknews/8067516/Police-probe-into-vandalism-leads-to-a-gang-of-...-squirrels.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "phones"
+  ],
+  "title": "Police probe into vandalism leads to a gang of ... squirrels"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2463,
+  "customers": null,
+  "date": "2008-11-18",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 39.18361,
+    "lon": -96.57167,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2463",
+  "origin": "cs1",
+  "place": {
+    "city": "Manhatten",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wibw.com",
+      "url": "http://www.wibw.com/home/headlines/34621024.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Squirrels Blamed For Kansas State Power Outage"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 668,
+  "customers": 467,
+  "date": "2017-04-22",
+  "date_precision": "day",
+  "duration_min": 100,
+  "geo": {
+    "geonames_id": 2185018,
+    "lat": -40.35636,
+    "lon": 175.61113,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0668",
+  "origin": "cs1",
+  "place": {
+    "city": "Palmerston North",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/manawatu-standard/news/91835922/500-homes-without-power-in-palmerston-north-suburb"
+    }
+  ],
+  "status": "published",
+  "title": "Bird leaves 500 homes powerless in Palmerston North suburb"
+}

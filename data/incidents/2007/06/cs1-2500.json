@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2500,
+  "customers": null,
+  "date": "2007-06-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2500",
+  "origin": "cs1",
+  "place": {
+    "city": "Los Angeles",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.latimes.com",
+      "url": "http://articles.latimes.com/2007/jun/03/magazine/tm-squirrel22"
+    }
+  ],
+  "status": "published",
+  "title": "Damn Cute Menace"
+}

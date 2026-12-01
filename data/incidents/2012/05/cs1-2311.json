@@ -1,0 +1,30 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2311,
+  "date": "2012-05-23",
+  "date_precision": "day",
+  "geo": {
+    "lat": 45.63873,
+    "lon": -122.66149,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2311",
+  "origin": "cs1",
+  "place": {
+    "city": "Vancounver",
+    "country": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "columbian.com",
+      "url": "http://www.columbian.com/news/2012/may/23/power-outage-affects-thousands-east-vancouver/"
+    }
+  ],
+  "status": "published",
+  "title": "Errant squirrel blamed for power outage in east Vancouver"
+}

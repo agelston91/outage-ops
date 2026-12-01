@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2418,
+  "customers": 1,
+  "date": "2010-06-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5746545,
+    "lat": 45.52345,
+    "lon": -122.67621,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2418",
+  "notes": "Damage to Van",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "en.allexperts.com",
+      "url": "http://en.allexperts.com/q/Property-Casualty-Insurance-1544/2010/6/Squirrel-caused-snapped-line.htm"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel caused snapped line to damage car"
+}

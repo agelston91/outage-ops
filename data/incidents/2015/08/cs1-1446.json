@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1446,
+  "customers": 6500,
+  "date": "2015-08-04",
+  "date_precision": "day",
+  "duration_min": 195,
+  "geo": {
+    "geonames_id": 5225809,
+    "lat": 42.00288,
+    "lon": -71.51478,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1446",
+  "origin": "cs1",
+  "place": {
+    "city": "Woonsocket",
+    "country": "US",
+    "region": "RI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "woonsocketcall.com",
+      "url": "http://www.woonsocketcall.com/node/13581"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage strikes Woonsocket"
+}

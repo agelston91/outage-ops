@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 627,
+  "customers": null,
+  "date": "2017-05-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 34.13556,
+    "lon": -116.05417,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0627",
+  "origin": "cs1",
+  "place": {
+    "city": "TwnetnNine Palms",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "z1077fm.com",
+      "url": "http://z1077fm.com/cat-on-a-power-pole-causes-twentynine-palms-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "CAT ON A POWER POLE CAUSES TWENTYNINE PALMS POWER OUTAGE"
+}

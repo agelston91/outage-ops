@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1425,
+  "customers": 3125,
+  "date": "2015-08-21",
+  "date_precision": "day",
+  "duration_min": 253,
+  "geo": {
+    "geonames_id": 5774215,
+    "lat": 40.31412,
+    "lon": -112.00688,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1425",
+  "origin": "cs1",
+  "place": {
+    "city": "Eagle Mountain",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sltrib.com",
+      "url": "http://www.sltrib.com/home/2862125-155/more-than-3100-without-power-in"
+    }
+  ],
+  "status": "published",
+  "title": "Ill-fated squirrel triggers Eagle Mountain power outage"
+}

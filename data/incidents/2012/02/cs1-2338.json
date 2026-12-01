@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2338,
+  "customers": null,
+  "date": "2012-02-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 42.81424,
+    "lon": -73.93957,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2338",
+  "origin": "cs1",
+  "place": {
+    "city": "Union College",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/local/article/Power-returning-to-Union-College-2923464.php"
+    }
+  ],
+  "status": "published",
+  "title": "Power returning to Union College"
+}

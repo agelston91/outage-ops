@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2191,
+  "date": "2013-07-11",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4177887,
+    "lat": 26.71534,
+    "lon": -80.05337,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2191",
+  "origin": "cs1",
+  "place": {
+    "city": "West Palm Beach",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wptv.com",
+      "url": "http://www.wptv.com/dpp/news/national/squirrel-eats-car-video-south-fla-family-discovers-animal-with-an-appetite-for-destruction"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel eats car"
+}

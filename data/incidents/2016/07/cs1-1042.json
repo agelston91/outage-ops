@@ -1,0 +1,35 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1042,
+  "customers": 650,
+  "date": "2016-07-04",
+  "date_precision": "day",
+  "duration_min": 102,
+  "geo": {
+    "geonames_id": 5193309,
+    "lat": 41.23339,
+    "lon": -80.44868,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1042",
+  "origin": "cs1",
+  "place": {
+    "city": "Hermitage",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "sharonherald.com",
+      "url": "http://www.sharonherald.com/news/local_news/critters-blamed-for-power-outages/article_13244a96-d9bd-5417-9ea5-126ac3b86ec7.html"
+    }
+  ],
+  "status": "published",
+  "title": "Critters blamed for power outages"
+}

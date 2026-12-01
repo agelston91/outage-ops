@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 331,
+  "customers": 500,
+  "date": "2017-10-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4946546,
+    "lat": 42.11676,
+    "lon": -71.86479,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0331",
+  "origin": "cs1",
+  "place": {
+    "city": "Oxford",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "telegram.com",
+      "url": "http://www.telegram.com/news/20171018/animal-blamed-for-power-outage-in-auburn-oxford"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Animal blamed for power outage in Auburn, Oxford"
+}

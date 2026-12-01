@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 472,
+  "customers": 243,
+  "date": "2017-07-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5303752,
+    "lat": 33.05811,
+    "lon": -112.04764,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0472",
+  "origin": "cs1",
+  "place": {
+    "city": "Maricopa",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pinalcentral.com",
+      "url": "http://www.pinalcentral.com/maricopa_monitor/news/power-outage-leaves-maricopa-neighborhood-without-a-c/article_e4820106-4838-5885-a9b1-06f7c5e49e02.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage leaves Maricopa neighborhood without A/C"
+}

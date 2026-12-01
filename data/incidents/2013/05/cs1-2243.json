@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2243,
+  "date": "2013-05-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4174757,
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2243",
+  "notes": "squirrel-proof",
+  "origin": "cs1",
+  "place": {
+    "city": "Tampa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tbo.com",
+      "url": "http://tbo.com/news/politics/-million-to-squirrel-proof-tampa-water-plant-b82492875z1"
+    }
+  ],
+  "status": "published",
+  "title": "$1.5 million to squirrel-proof Tampa water plant"
+}

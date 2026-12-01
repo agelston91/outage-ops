@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 682,
+  "customers": null,
+  "date": "2017-04-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4285268,
+    "lat": 36.99032,
+    "lon": -86.4436,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0682",
+  "origin": "cs1",
+  "place": {
+    "city": "Bowling Green",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BGMU/status/852230711599919104"
+    }
+  ],
+  "status": "published",
+  "title": "The outage on Bryant Way and Winners Circle was caused by a bird and has been restored.  Thank you for your patience!"
+}

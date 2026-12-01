@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 354,
+  "customers": 108,
+  "date": "2017-10-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.64455,
+    "lon": -79.40712,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0354",
+  "origin": "cs1",
+  "place": {
+    "city": "Niagra",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/alectra_HamStC/status/915224464719302658"
+    }
+  ],
+  "status": "published",
+  "title": "Hi Mike, the cause of the outage in #StCath this morning was animal contact with our equipment."
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 815,
+  "customers": 1100,
+  "date": "2016-12-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2646393,
+    "lat": 52.33049,
+    "lon": -0.18651,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0815",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntingdon",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbc.com",
+      "url": "http://www.bbc.com/news/uk-england-norfolk-38253074"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power loss to 1,100 Huntingdon customers"
+}

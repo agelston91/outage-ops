@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2363,
+  "customers": null,
+  "date": "2011-09-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4691553,
+    "lat": 29.13358,
+    "lon": -98.15612,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2363",
+  "origin": "cs1",
+  "place": {
+    "city": "Floresville",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wilsoncountynews.com",
+      "url": "http://www.wilsoncountynews.com/news/2011-10-05/Local/FELPS_eyes_squirrel_as_cause_for_outage.html"
+    }
+  ],
+  "species": "Dove",
+  "status": "published",
+  "title": "FELPS eyes squirrel as cause for outage"
+}

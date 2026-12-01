@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1249,
+  "customers": 20083,
+  "date": "2015-12-25",
+  "date_precision": "day",
+  "duration_min": 5,
+  "geo": {
+    "geonames_id": 5406222,
+    "lat": 34.53611,
+    "lon": -117.29116,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1249",
+  "origin": "cs1",
+  "place": {
+    "city": "Victorville",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vvng.com",
+      "url": "http://www.vvng.com/brief-power-outage-christmas-morning-impacts-over-20000-customers/"
+    }
+  ],
+  "status": "published",
+  "title": "Brief Power Outage Christmas Morning Impacts over 20,000 Customers"
+}

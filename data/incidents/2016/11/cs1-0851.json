@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 851,
+  "customers": null,
+  "date": "2016-11-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 39.41427,
+    "lon": -77.41054,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0851",
+  "notes": "Urbana Elementary School",
+  "origin": "cs1",
+  "place": {
+    "city": "Fredrick",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fredericknewspost.com",
+      "url": "http://www.fredericknewspost.com/news/continuing_coverage/election_2016/power-trouble-at-frederick-county-polling-place-traced-to-squirrel/article_73222711-7d40-5bb1-933b-1367d04f2ed2.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power trouble at Frederick County polling place traced to squirrel"
+}

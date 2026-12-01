@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 460,
+  "customers": 2700,
+  "date": "2017-07-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4282812,
+    "lat": 36.86421,
+    "lon": -86.71027,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0460",
+  "origin": "cs1",
+  "place": {
+    "city": "Auburn",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbko.com",
+      "url": "http://www.wbko.com/content/news/Monday-morning-power-outage-caused-by-birds-in-an-Auburn-substation-437761553.html"
+    }
+  ],
+  "status": "published",
+  "title": "Monday morning power outage caused by birds in an Auburn substation"
+}

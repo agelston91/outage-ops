@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1727,
+  "customers": 1300,
+  "date": "2014-11-08",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4544349,
+    "lat": 35.46756,
+    "lon": -97.51643,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1727",
+  "origin": "cs1",
+  "place": {
+    "city": "Oklahoma City",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "koco.com",
+      "url": "http://www.koco.com/news/oklahoma-city-experiences-third-power-outage-within-a-day/29622384"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "retail"
+  ],
+  "title": "Oklahoma City experiences third power outage within a day"
+}

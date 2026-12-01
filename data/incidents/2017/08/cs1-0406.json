@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 406,
+  "customers": 4200,
+  "date": "2017-08-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4924104,
+    "lat": 41.0706,
+    "lon": -85.01441,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0406",
+  "origin": "cs1",
+  "place": {
+    "city": "New Haven",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wane.com",
+      "url": "http://wane.com/2017/08/29/more-than-4500-without-power-in-allen-county/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for outage that left thousands without power"
+}

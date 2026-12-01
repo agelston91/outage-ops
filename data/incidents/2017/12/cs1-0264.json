@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 264,
+  "customers": null,
+  "date": "2017-12-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5897540,
+    "lat": 44.07988,
+    "lon": -79.7816,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0264",
+  "origin": "cs1",
+  "place": {
+    "city": "Beeton",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "madhunt.com",
+      "url": "http://www.madhunt.com/outage-reasons-20171206.html"
+    }
+  ],
+  "status": "published",
+  "title": "Animal contact' and high winds cited for recent power outages"
+}

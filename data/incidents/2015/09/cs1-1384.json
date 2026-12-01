@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1384,
+  "customers": null,
+  "date": "2015-09-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4442913,
+    "lat": 32.25931,
+    "lon": -90.4226,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1384",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Raymond",
+    "country": "US",
+    "region": "MS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wjtv.com",
+      "url": "http://wjtv.com/2015/09/25/squirrel-to-blame-for-raymond-grass-fire/"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel likely touched a power line and caused an outage"
+}

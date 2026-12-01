@@ -1,0 +1,37 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2528,
+  "customers": null,
+  "date": "2004-09-05",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4140963,
+    "lat": 38.89511,
+    "lon": -77.03637,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2528",
+  "origin": "cs1",
+  "place": {
+    "city": "Washington",
+    "country": "US",
+    "region": "DC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Top_News/2004/09/05/Rats-dinner-blacks-out-airport/87471094411250/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "airport"
+  ],
+  "title": "Rat's dinner blacks out airport"
+}

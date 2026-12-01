@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2122,
+  "date": "2013-09-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5162180,
+    "lat": 41.552,
+    "lon": -81.43928,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2122",
+  "origin": "cs1",
+  "place": {
+    "city": "Mayfield",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cleveland.com",
+      "url": "http://www.cleveland.com/hillcrest/index.ssf/2013/09/squirrel_blamed_for_power_outa.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage in Mayfield"
+}

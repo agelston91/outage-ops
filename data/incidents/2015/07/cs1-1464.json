@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1464,
+  "customers": 500,
+  "date": "2015-07-23",
+  "date_precision": "day",
+  "duration_min": 330,
+  "geo": {
+    "lat": 42.70087,
+    "lon": -82.95909,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1464",
+  "origin": "cs1",
+  "place": {
+    "city": "Macomb",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "macombdaily.com",
+      "url": "http://www.macombdaily.com/general-news/20150723/north-macomb-power-outage-caused-by-bird-damaging-equipment"
+    }
+  ],
+  "status": "published",
+  "title": "North Macomb power outage caused by bird damaging equipment"
+}

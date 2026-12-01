@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2098,
+  "customers": 2500,
+  "date": "2013-10-15",
+  "date_precision": "day",
+  "duration_min": 422,
+  "geo": {
+    "lat": 36.12208,
+    "lon": -79.42891,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2098",
+  "origin": "cs1",
+  "place": {
+    "city": "Morgantown",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbtv.com",
+      "url": "http://www.wbtv.com/story/23687913/squirrel-causes-power-outage-in-morganton"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Morganton"
+}

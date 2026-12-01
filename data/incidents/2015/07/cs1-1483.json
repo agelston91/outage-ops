@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1483,
+  "customers": null,
+  "date": "2015-07-08",
+  "date_precision": "day",
+  "duration_min": 165,
+  "geo": {
+    "lat": 46.80833,
+    "lon": -100.78374,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1483",
+  "origin": "cs1",
+  "place": {
+    "city": "North Bismark",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bismarcktribune.com",
+      "url": "http://bismarcktribune.com/news/local/squirrel-causes-north-bismarck-power-outage/article_3e881f74-4b6d-5572-a763-ce66da02d681.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes north Bismarck power outage"
+}

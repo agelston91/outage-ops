@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1257,
+  "customers": 1253,
+  "date": "2015-12-18",
+  "date_precision": "day",
+  "duration_min": 51,
+  "geo": {
+    "geonames_id": 5836898,
+    "lat": 41.58746,
+    "lon": -109.2029,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1257",
+  "origin": "cs1",
+  "place": {
+    "city": "Rock Springs",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sweetwaternow.com",
+      "url": "http://sweetwaternow.com/breaking-major-power-outage-impacting-rock-springs/"
+    }
+  ],
+  "status": "published",
+  "title": "BREAKING: Power Outage Impacting Rock Springs"
+}

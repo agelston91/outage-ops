@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1872,
+  "customers": 9600,
+  "date": "2014-07-02",
+  "date_precision": "day",
+  "duration_min": 200,
+  "geo": {
+    "geonames_id": 5713376,
+    "lat": 45.48706,
+    "lon": -122.80371,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1872",
+  "origin": "cs1",
+  "place": {
+    "city": "Beaverton",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "katu.com",
+      "url": "http://www.katu.com/news/local/Thousands-lose-power-in-Washington-Co-265535171.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes large power outage in Washington County"
+}

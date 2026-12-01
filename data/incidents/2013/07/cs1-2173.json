@@ -1,0 +1,32 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2173,
+  "date": "2013-07-30",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4529987,
+    "lat": 36.74731,
+    "lon": -95.98082,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2173",
+  "origin": "cs1",
+  "place": {
+    "city": "Bartlesville",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bartlesvilleradio.com",
+      "url": "http://bartlesvilleradio.com/pages/news/57372013/snake-causes-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Snake Causes Power Outage"
+}

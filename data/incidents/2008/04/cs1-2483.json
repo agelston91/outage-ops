@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2483,
+  "customers": null,
+  "date": "2008-04-05",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 2673730,
+    "lat": 59.32938,
+    "lon": 18.06871,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2483",
+  "origin": "cs1",
+  "place": {
+    "city": "Stockholm",
+    "country": "SE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ap.google.com",
+      "url": "http://ap.google.com/article/ALeqM5gVlRpKVICnKcCbgpf9AdRSEnMBiwD8VRQ1OG0"
+    }
+  ],
+  "status": "published",
+  "title": "Zapped Rat Causes Stockholm Power Outage"
+}

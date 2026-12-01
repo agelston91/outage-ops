@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2119,
+  "date": "2013-09-27",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5059836,
+    "lat": 46.91054,
+    "lon": -98.70844,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2119",
+  "origin": "cs1",
+  "place": {
+    "city": "Jamestown",
+    "country": "US",
+    "region": "ND"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "jamestownsun.com",
+      "url": "http://www.jamestownsun.com/event/article/id/196077/group/homepage/"
+    }
+  ],
+  "status": "published",
+  "title": "Update: Squirrel causes power outage"
+}

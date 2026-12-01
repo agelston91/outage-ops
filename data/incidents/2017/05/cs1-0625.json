@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 625,
+  "customers": null,
+  "date": "2017-05-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4160983,
+    "lat": 28.30468,
+    "lon": -81.41667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0625",
+  "origin": "cs1",
+  "place": {
+    "city": "Kissimmee",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/KUAdirect/status/866458683932389378"
+    },
+    {
+      "publisher": "washingtonpost.com",
+      "url": "https://www.washingtonpost.com/national/raccoon-causes-power-outage-in-central-florida/2017/05/24/2266a9d4-407f-11e7-b29f-f40ffced2ddb_story.html"
+    }
+  ],
+  "status": "published",
+  "title": "All power in #Kissimmee has been restored. Outage cause: Wayward squirrel."
+}

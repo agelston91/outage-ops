@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1089,
+  "customers": 5000,
+  "date": "2016-06-06",
+  "date_precision": "day",
+  "duration_min": 100,
+  "geo": {
+    "geonames_id": 4896728,
+    "lat": 41.7942,
+    "lon": -87.59394,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1089",
+  "origin": "cs1",
+  "place": {
+    "city": "Hyde Park",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hpherald.com",
+      "url": "http://hpherald.com/2016/06/06/afternoon-power-outage-affects-majority-of-hyde-park/"
+    }
+  ],
+  "status": "published",
+  "title": "Afternoon power outage affects majority of Hyde Park"
+}

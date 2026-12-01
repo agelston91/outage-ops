@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1919,
+  "date": "2014-06-01",
+  "date_precision": "day",
+  "fire": true,
+  "geo": {
+    "lat": 40.58654,
+    "lon": -122.39168,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1919",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Dethel Church",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "m.redding.com",
+      "url": "http://m.redding.com/news/2014/may/31/firefighters-battle-blaze-near-bethel-church/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "church"
+  ],
+  "title": "UPDATED: SQUIRREL SPARKS BLAZE NEAR BETHEL CHURCH"
+}

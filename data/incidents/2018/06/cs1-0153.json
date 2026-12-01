@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 153,
+  "customers": 2000,
+  "date": "2018-06-12",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4929022,
+    "lat": 42.36723,
+    "lon": -72.51852,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0153",
+  "origin": "cs1",
+  "place": {
+    "city": "Amherst",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://www.wwlp.com/news/local-news/hampshire-county/more-than-2-000-without-power-in-amherst-pelham/1233938725"
+    }
+  ],
+  "status": "published",
+  "title": "Amherst power outage caused by squirrel"
+}

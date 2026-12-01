@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1206,
+  "customers": null,
+  "date": "2016-02-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4513057,
+    "lat": 39.97979,
+    "lon": -83.04074,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1206",
+  "origin": "cs1",
+  "place": {
+    "city": "Grandview Heights",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/701828027915829248"
+    }
+  ],
+  "status": "published",
+  "title": "The Grandview area outage has been restored. There was animal contact in the substation that caused the outage."
+}

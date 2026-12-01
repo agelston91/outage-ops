@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 542,
+  "customers": 655,
+  "date": "2017-06-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2653151,
+    "lat": 52.9118,
+    "lon": -1.23631,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0542",
+  "origin": "cs1",
+  "place": {
+    "city": "Chilwell",
+    "country": "GB",
+    "region": "Nottinghamshire"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "derbytelegraph.co.uk",
+      "url": "http://www.derbytelegraph.co.uk/chilwell-retail-park-suffers-power-cut-after-squirrel-electrocuted/story-30412093-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Retail park suffers power cut after squirrel electrocuted"
+}

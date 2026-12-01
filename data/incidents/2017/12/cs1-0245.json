@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 245,
+  "customers": null,
+  "date": "2017-12-28",
+  "date_precision": "day",
+  "duration_min": 25,
+  "geo": {
+    "geonames_id": 3573890,
+    "lat": 10.66668,
+    "lon": -61.51889,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0245",
+  "origin": "cs1",
+  "place": {
+    "city": "Port of Spain",
+    "country": "TT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "trinidadexpress.com",
+      "url": "http://www.trinidadexpress.com/20171230/features/power-outage-delays-gordons-installation"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "church"
+  ],
+  "title": "Power outage delays Gordon's installation"
+}

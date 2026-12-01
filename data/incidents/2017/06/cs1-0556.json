@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 556,
+  "customers": 4500,
+  "date": "2017-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5520993,
+    "lat": 31.75872,
+    "lon": -106.48693,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0556",
+  "origin": "cs1",
+  "place": {
+    "city": "El Paso",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kfoxtv.com",
+      "url": "http://kfoxtv.com/news/local/thousands-without-power-in-west-and-central-el-paso"
+    }
+  ],
+  "status": "published",
+  "title": "Update: Power restored to thousands affected by outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2333,
+  "date": "2012-02-20",
+  "date_precision": "day",
+  "fire": true,
+  "geo": {
+    "geonames_id": 4544349,
+    "lat": 35.46756,
+    "lon": -97.51643,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2333",
+  "notes": "house fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Oklahoma City",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news9.com",
+      "url": "http://www.news9.com/story/16972787/squirrel-may-be-to-blame-for-okc-house-fire"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel May Be To Blame For OKC House Fire"
+}

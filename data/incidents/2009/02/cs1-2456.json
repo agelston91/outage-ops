@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2456,
+  "customers": 6600,
+  "date": "2009-02-25",
+  "date_precision": "day",
+  "duration_min": 110,
+  "geo": {
+    "geonames_id": 4994325,
+    "lat": 43.06307,
+    "lon": -86.22839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2456",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Haven",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/grand-rapids/index.ssf/2009/02/wayward_squirrel_trips_transfo.html"
+    }
+  ],
+  "status": "published",
+  "title": "Wayward squirrel trips transformer's fusing, causes widespread Grand Haven power outage"
+}

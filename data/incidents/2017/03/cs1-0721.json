@@ -1,0 +1,39 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 721,
+  "customers": null,
+  "date": "2017-03-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4946863,
+    "lat": 42.52787,
+    "lon": -70.92866,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0721",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Peabody",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "salemnews.com",
+      "url": "http://www.salemnews.com/news/local_news/birds-are-blamed-for-water-treatment-plant-fire/article_099ca411-403d-578f-b773-2c0f584d168a.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "water_plant"
+  ],
+  "title": "Birds are blamed for water treatment plant fire"
+}

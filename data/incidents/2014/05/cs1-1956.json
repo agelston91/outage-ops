@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1956,
+  "customers": 2800,
+  "date": "2014-05-04",
+  "date_precision": "day",
+  "duration_min": 83,
+  "geo": {
+    "lat": 35.222,
+    "lon": -101.8313,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1956",
+  "origin": "cs1",
+  "place": {
+    "city": "Armarillo",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.amarillo.com",
+      "url": "http://m.amarillo.com/news/latest-news/2014-05-03/bird-causes-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage for about 2800 customers"
+}

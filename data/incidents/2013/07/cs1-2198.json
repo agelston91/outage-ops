@@ -1,0 +1,31 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2198,
+  "date": "2013-07-02",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2653877,
+    "lat": 51.27904,
+    "lon": 1.07992,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2198",
+  "origin": "cs1",
+  "place": {
+    "city": "Canterbury",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "recombu.com",
+      "url": "http://recombu.com/digital/news/wireless-broadband-isp-vfast-compromised-by-cable-thieving-vermin_M11222.html"
+    }
+  ],
+  "status": "published",
+  "title": "Wireless broadband ISP Vfast compromised by cable thieving vermin"
+}

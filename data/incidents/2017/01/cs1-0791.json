@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 791,
+  "customers": 100,
+  "date": "2017-01-02",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 41.45704,
+    "lon": -72.82316,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0791",
+  "origin": "cs1",
+  "place": {
+    "city": "Walingford",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "myrecordjournal.com",
+      "url": "http://www.myrecordjournal.com/news/wallingford/wallingfordnews/9803546-154/squirrel-knocks-out-power-in-wallingford.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power in Wallingford"
+}

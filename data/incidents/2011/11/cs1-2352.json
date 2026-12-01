@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2352,
+  "date": "2011-11-15",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4992982,
+    "lat": 43.01253,
+    "lon": -83.68746,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2352",
+  "origin": "cs1",
+  "place": {
+    "city": "Flint",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/flint/index.ssf/2011/11/squirrel_causes_flint_power_ou.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Flint power outage; Nearly 6,000 customers without power"
+}

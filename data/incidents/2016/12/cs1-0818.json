@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 818,
+  "customers": null,
+  "date": "2016-12-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4393217,
+    "lat": 39.09973,
+    "lon": -94.57857,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0818",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Kansas City",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "bizjournals.com",
+      "url": "http://www.bizjournals.com/kansascity/news/2016/12/05/downtown-kansas-city-power-outage.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Blame squirrel for downtown power failure"
+}

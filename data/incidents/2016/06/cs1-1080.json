@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1080,
+  "customers": 7000,
+  "date": "2016-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4580599,
+    "lat": 34.93873,
+    "lon": -82.22706,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1080",
+  "origin": "cs1",
+  "place": {
+    "city": "Greer",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wncn.com",
+      "url": "http://wncn.com/2016/06/12/snake-in-electrical-substation-cuts-power-in-sc-for-3rd-time-in-a-month/"
+    }
+  ],
+  "status": "published",
+  "title": "Snakes cause power outages in SC for 3rd time in a month"
+}

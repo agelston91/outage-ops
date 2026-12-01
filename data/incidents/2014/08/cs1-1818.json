@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1818,
+  "customers": 1300,
+  "date": "2014-08-14",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5861897,
+    "lat": 64.83778,
+    "lon": -147.71639,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1818",
+  "origin": "cs1",
+  "place": {
+    "city": "Fairbanks",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.newsminer.com",
+      "url": "http://m.newsminer.com/news/local_news/update-raven-sparked-fairbanks-power-outage/article_d3fa4d68-241c-11e4-8bc7-001a4bcf6878.html?mode=jqm"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Update: Raven sparked Fairbanks power outage"
+}

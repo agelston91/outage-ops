@@ -1,0 +1,36 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 493,
+  "customers": 31,
+  "date": "2017-07-16",
+  "date_precision": "day",
+  "duration_min": 150,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5576064,
+    "lat": 40.51525,
+    "lon": -107.54645,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0493",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Craig",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "denverpost.com",
+      "url": "http://www.denverpost.com/2017/07/18/raccoon-causes-moffat-county-wildfire/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes 7-acre wildfire in Moffat County"
+}

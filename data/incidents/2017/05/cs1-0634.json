@@ -1,0 +1,34 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 634,
+  "customers": null,
+  "date": "2017-05-16",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4448903,
+    "lat": 34.25807,
+    "lon": -88.70464,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0634",
+  "origin": "cs1",
+  "place": {
+    "city": "Tupelo",
+    "country": "US",
+    "region": "MS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "djournal.com",
+      "url": "http://djournal.com/news/local/cat-causes-mass-power-outage/article_11dc540f-007a-57ac-b723-99f6879f2905.html"
+    }
+  ],
+  "status": "published",
+  "title": "Cat causes mass power outage"
+}

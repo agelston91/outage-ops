@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 693,
+  "customers": null,
+  "date": "2017-04-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 41.4995,
+    "lon": -81.69541,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0693",
+  "origin": "cs1",
+  "place": {
+    "city": "Cleavland",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/clepublicpower/status/849267855497494530"
+    }
+  ],
+  "status": "published",
+  "title": "Sr. Lineman Dave Copeland works to restore a power outage caused by a squirrel this morning. #ThisIsCPP"
+}

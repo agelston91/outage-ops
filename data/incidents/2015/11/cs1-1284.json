@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1284,
+  "customers": 200,
+  "date": "2015-11-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4348240,
+    "lat": 39.53594,
+    "lon": -76.34829,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1284",
+  "origin": "cs1",
+  "place": {
+    "city": "Bel Air",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "baltimoresun.com",
+      "url": "http://www.baltimoresun.com/news/maryland/harford/belair/ph-ag-st-margaret-dinner-1127-20151126-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "St. Margaret's fourth annual Thanksgiving dinner goes on despite brief power outage"
+}

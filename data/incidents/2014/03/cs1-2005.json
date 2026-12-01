@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2005,
+  "customers": 0,
+  "date": "2014-03-11",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 2892794,
+    "lat": 49.00937,
+    "lon": 8.40444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2005",
+  "origin": "cs1",
+  "place": {
+    "city": "Karlsruhe",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "swr.de",
+      "url": "http://www.swr.de/landesschau-aktuell/bw/marder-sorgt-fuer-stromausfall/-/id=1622/did=13020326/nid=1622/10ihhvq/"
+    }
+  ],
+  "status": "published",
+  "title": "Marder sorgt für Stromausfall"
+}

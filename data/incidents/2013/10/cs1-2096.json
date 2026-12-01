@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2096,
+  "customers": null,
+  "date": "2013-10-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 6095645,
+    "lat": 44.56717,
+    "lon": -80.94349,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2096",
+  "notes": "pole fire, lines blocked road for 2 hours",
+  "origin": "cs1",
+  "place": {
+    "city": "Owen Sound",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bayshorebroadcasting.ca",
+      "url": "http://www.bayshorebroadcasting.ca/news_item.php?NewsID=60992"
+    }
+  ],
+  "status": "published",
+  "title": "Outage Caused by Squirrel"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "slug",
+  "cause": "animal",
+  "cs1_row": 1473,
+  "customers": null,
+  "date": "2015-07-15",
+  "date_precision": "day",
+  "duration_min": 1080,
+  "fire": true,
+  "geo": {
+    "geonames_id": 3033955,
+    "lat": 45.25913,
+    "lon": 4.09874,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1473",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Beauzac",
+    "country": "FR",
+    "region": "Haute-Loire"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "leprogres.fr",
+      "url": "http://www.leprogres.fr/haute-loire/2015/07/16/une-limace-penetre-dans-le-coffret-electrique-40-foyers-prives-de-courant-a-combres"
+    }
+  ],
+  "status": "published",
+  "title": "A slug enters the electrical cabinet: 40 private homes of current Combres"
+}

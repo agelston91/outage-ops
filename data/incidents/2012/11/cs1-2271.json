@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2271,
+  "customers": null,
+  "date": "2012-11-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 62.61667,
+    "lon": 27.13333,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2271",
+  "origin": "cs1",
+  "place": {
+    "city": "Suonenioki",
+    "country": "FI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "svit24.net",
+      "url": "http://svit24.net/curiosities/58-kuryozy/46110-zvychajna-bilka-zalyshyla-bez-elektryky-cile-misto"
+    }
+  ],
+  "status": "published",
+  "title": "ЗВИЧАЙНА БІЛКА ЗАЛИШИЛА БЕЗ ЕЛЕКТРИКИ ЦІЛЕ МІСТО"
+}

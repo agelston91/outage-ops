@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1653,
+  "customers": null,
+  "date": "2015-02-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1653",
+  "origin": "cs1",
+  "place": {
+    "city": "Los Angeles",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercurynews.com",
+      "url": "http://www.mercurynews.com/california/ci_27520962/bird-hit-power-line-causes-outage-at-los"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "airport"
+  ],
+  "title": "Bird hit on power line causes outage at Los Angeles airport"
+}

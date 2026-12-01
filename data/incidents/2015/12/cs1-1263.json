@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1263,
+  "customers": null,
+  "date": "2015-12-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5110506,
+    "lat": 41.26204,
+    "lon": -73.93819,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1263",
+  "origin": "cs1",
+  "place": {
+    "city": "Buchanan",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nypost.com",
+      "url": "http://nypost.com/2016/03/03/bird-poop-shut-down-indian-point-nuclear-plant/"
+    }
+  ],
+  "species": "Bird Droppings",
+  "status": "published",
+  "targets": [
+    "nuclear_plant"
+  ],
+  "title": "Bird poop shut down Indian Point nuclear plant"
+}

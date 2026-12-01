@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 183,
+  "customers": 5000,
+  "date": "2018-05-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4574989,
+    "lat": 34.68344,
+    "lon": -82.83737,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0183",
+  "origin": "cs1",
+  "place": {
+    "city": "Clemson",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wyff4.com",
+      "url": "http://www.wyff4.com/article/snake-slithers-onto-substation-power-lines-knocks-out-power-at-clemson/20718162"
+    }
+  ],
+  "status": "published",
+  "title": "snake caused a power outage Wednesday morning at Clemson University"
+}

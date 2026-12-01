@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1149,
+  "customers": null,
+  "date": "2016-04-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5506956,
+    "lat": 36.17497,
+    "lon": -115.13722,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1149",
+  "origin": "cs1",
+  "place": {
+    "city": "Las Vegas",
+    "country": "US",
+    "region": "NV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NVEnergy/status/723535776957386752"
+    }
+  ],
+  "status": "published",
+  "title": "The cause of the outage was due to an animal getting into the substation and having contact with our equipment."
+}

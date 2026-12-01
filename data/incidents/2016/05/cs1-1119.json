@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1119,
+  "customers": 2000,
+  "date": "2016-05-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4529987,
+    "lat": 36.74731,
+    "lon": -95.98082,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1119",
+  "origin": "cs1",
+  "place": {
+    "city": "Bartlesville",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newson6.com",
+      "url": "http://www.newson6.com/story/31976685/squirrel-causes-power-outage-in-bartlesville"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage In Bartlesville"
+}

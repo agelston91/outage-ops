@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 368,
+  "customers": 1960,
+  "date": "2017-09-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4558475,
+    "lat": 39.80066,
+    "lon": -76.98304,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0368",
+  "origin": "cs1",
+  "place": {
+    "city": "Hanover",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pennlive.com",
+      "url": "http://www.pennlive.com/news/2017/09/squirrel_hanover_power.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel leaves 2,000 without power"
+}

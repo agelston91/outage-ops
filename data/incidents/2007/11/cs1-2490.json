@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2490,
+  "customers": 1400,
+  "date": "2007-11-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4997249,
+    "lat": 46.45467,
+    "lon": -90.17101,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2490",
+  "origin": "cs1",
+  "place": {
+    "city": "Ironwood",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "foxnews.com",
+      "url": "http://www.foxnews.com/story/2007/11/20/squirrels-cause-power-outage-leave-hundreds-in-dark-in-two-midwest-cities.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels Cause Power Outage, Leave Hundreds in the Dark in Two Midwest Cities"
+}

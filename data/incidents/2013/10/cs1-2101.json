@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2101,
+  "customers": 119,
+  "date": "2013-10-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 39.98789,
+    "lon": -91.18849,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-2101",
+  "origin": "cs1",
+  "place": {
+    "city": "Adams County",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wgem.com",
+      "url": "http://www.wgem.com/story/23696457/2013/10/15/raccoon-causes-power-outage-in-adams-county"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage in Adams County"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 807,
+  "customers": null,
+  "date": "2016-12-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2833080,
+    "lat": 48.32441,
+    "lon": 10.04442,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0807",
+  "origin": "cs1",
+  "place": {
+    "city": "Senden",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wn.de",
+      "url": "http://www.wn.de/Muensterland/Kreis-Coesfeld/Senden/2631452-Erneuter-Glasfaser-Ausfall-Der-Marder-hat-zugebissen"
+    }
+  ],
+  "status": "published",
+  "title": "Der Marder hat zugebissen"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2082,
+  "date": "2013-11-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4614867,
+    "lat": 35.61507,
+    "lon": -87.03528,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2082",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbia",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "columbiadailyherald.com",
+      "url": "http://columbiadailyherald.com/sections/news/local-news/bird-downs-power-line-causes-outage.html"
+    }
+  ],
+  "status": "published",
+  "title": "Buzzard downs power line, causes outage"
+}

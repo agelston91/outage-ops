@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 898,
+  "customers": 2400,
+  "date": "2016-10-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5250470,
+    "lat": 44.34777,
+    "lon": -87.82732,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0898",
+  "origin": "cs1",
+  "place": {
+    "city": "Denmark",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox11online.com",
+      "url": "http://fox11online.com/news/local/green-bay/power-outages-in-brown-manitowoc-counties"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outages in Brown, Manitowoc counties"
+}

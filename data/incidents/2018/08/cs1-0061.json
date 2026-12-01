@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 61,
+  "date": "2018-08-24",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4726206,
+    "lat": 29.42412,
+    "lon": -98.49363,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0061",
+  "origin": "cs1",
+  "place": {
+    "city": "San Antonio",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "foxsanantonio.com",
+      "url": "https://foxsanantonio.com/news/local/birds-nest-too-close-to-electrical-lines-sparks-house-fire"
+    }
+  ],
+  "status": "published",
+  "title": "Bird's nest too close to electrical lines sparks house fire"
+}

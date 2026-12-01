@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1659,
+  "customers": null,
+  "date": "2015-01-27",
+  "date_precision": "day",
+  "duration_min": 210,
+  "geo": {
+    "geonames_id": 2661169,
+    "lat": 46.84986,
+    "lon": 9.53287,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1659",
+  "origin": "cs1",
+  "place": {
+    "city": "Chur",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "bote.ch",
+      "url": "http://www.bote.ch/vermischtes/rabe-verursacht-stromausfall"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "title": "Rabe, der in eine Leitung geflogen war"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1558,
+  "customers": 3800,
+  "date": "2015-05-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 35.99403,
+    "lon": -78.89862,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1558",
+  "origin": "cs1",
+  "place": {
+    "city": "Durhan",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc11.com",
+      "url": "http://abc11.com/news/squirrel-causes-durham-power-outage/1356612/"
+    }
+  ],
+  "status": "published",
+  "title": "SQUIRREL CAUSES DURHAM POWER OUTAGE"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2043,
+  "customers": 3000,
+  "date": "2013-12-26",
+  "date_precision": "day",
+  "duration_min": 647,
+  "geo": {
+    "geonames_id": 5105127,
+    "lat": 40.71562,
+    "lon": -74.36468,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2043",
+  "origin": "cs1",
+  "place": {
+    "city": "Summit",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/new-jersey/summit/raccoon-causes-widespread-power-outage"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Raccoon Causes Widespread Power Outage (UPDATED)"
+}

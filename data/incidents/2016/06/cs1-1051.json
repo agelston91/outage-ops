@@ -1,0 +1,34 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 1051,
+  "customers": 1574,
+  "date": "2016-06-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4965529,
+    "lat": 44.47841,
+    "lon": -68.03834,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1051",
+  "origin": "cs1",
+  "place": {
+    "city": "Gouldsboro",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bangordailynews.com",
+      "url": "https://bangordailynews.com/2016/06/27/news/hancock/more-than-1500-without-power-in-hancock-county/?ref=regionhancock"
+    }
+  ],
+  "status": "published",
+  "title": "More than 1,500 briefly lose power in Hancock County"
+}

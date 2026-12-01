@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1679,
+  "date": "2014-12-31",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2646828,
+    "lat": 52.25166,
+    "lon": 0.10643,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1679",
+  "origin": "cs1",
+  "place": {
+    "city": "Histon",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cambridge-news.co.uk",
+      "url": "http://www.cambridge-news.co.uk/8216-Scrooge-8217-squirrels-suspected-Christmas/story-25783180-detail/story.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Scrooge - squirrels suspected of Christmas lights sabotage in village near Cambridge"
+}

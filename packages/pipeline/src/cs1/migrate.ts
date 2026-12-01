@@ -1,0 +1,165 @@
+// npm run migrate:cs1 — rebuilds data/incidents/**/cs1-*.json and docs/migration-report.md from the archive.
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { incidentPath, loadReference } from "@oo/schema";
+import type { Incident, IncidentDraft, Place } from "@oo/schema";
+import { loadGazetteer } from "../geo/gazetteer.ts";
+import type { Gazetteer } from "../geo/gazetteer.ts";
+import { geocode, loadOverrides } from "../geo/geocode.ts";
+import type { GeoResult, Override } from "../geo/geocode.ts";
+import { listJsonFiles } from "../validate.ts";
+import { findDuplicateGroups, repeatedEvents, sharedLinks } from "./dedupe.ts";
+import { cs1RowToDraft } from "./normalize.ts";
+import type { Issue, PlaceReading } from "./normalize.ts";
+import { parseCs1Csv } from "./parse.ts";
+import { renderReport } from "./report.ts";
+
+export type MigrationSummary = {
+  rows: number;
+  published: number;
+  merged: number;
+  byPrecision: { city: number; region: number; country: number };
+  unplaced: number;
+  issues: number;
+};
+
+export type MigrationOptions = {
+  csvPath: string;
+  dataDir: string;
+  geonamesDir: string;
+  overridesPath: string;
+  reportPath: string;
+  originalMapPath?: string;
+  /** Defaults to <dataDir>/reference. */
+  referenceDir?: string;
+};
+
+/** One incident with how it was placed, for the report. */
+export type Placed = { incident: Incident; result: GeoResult; issues: Issue[]; title: string; fix?: string };
+
+const sortKeys = (value: unknown): unknown => {
+  if (Array.isArray(value)) return value.map(sortKeys);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(
+      Object.keys(value)
+        .sort()
+        .map((k) => [k, sortKeys((value as Record<string, unknown>)[k])]),
+    );
+  }
+  return value;
+};
+/** Sorted keys, two-space indent, trailing newline: the same input always gives the same bytes. */
+export const stableJson = (value: unknown) => `${JSON.stringify(sortKeys(value), null, 2)}\n`;
+
+const label = (p: Place) => `${p.country}/${p.region ?? "-"}`;
+const isCity = (r: GeoResult) => r.geo?.precision === "city" || r.geo?.precision === "point";
+
+/** Geocodes a draft; a misfiled row tries its other readings and keeps the first whose city exists. */
+function locate(
+  draft: IncidentDraft,
+  alternatives: PlaceReading[],
+  gz: Gazetteer,
+  overrides: Override[],
+): { place: Place; result: GeoResult; fix?: string } {
+  if (alternatives.length === 0) return { place: draft.place, result: geocode(draft.place, gz, overrides) };
+  const readings = alternatives.map(
+    (r): Place => ({ ...(draft.place.city ? { city: draft.place.city } : {}), ...(r.region ? { region: r.region } : {}), country: r.country }),
+  );
+  for (const place of readings) {
+    const result = geocode(place, gz, overrides);
+    if (isCity(result)) return { place, result, fix: `${label(draft.place)} → ${label(place)}: city found` };
+  }
+  const place = readings[0] as Place;
+  return {
+    place,
+    result: geocode(place, gz, overrides),
+    fix: `${label(draft.place)} → ${label(place)}: city not found under any reading, kept the first`,
+  };
+}
+
+function summarize(placed: Placed[]): MigrationSummary {
+  const published = placed.filter((p) => p.incident.status === "published");
+  const count = (precision: string[]) => published.filter((p) => precision.includes(p.incident.geo?.precision ?? "")).length;
+  return {
+    rows: placed.length,
+    published: published.length,
+    merged: placed.filter((p) => p.incident.status === "merged").length,
+    byPrecision: { city: count(["city", "point"]), region: count(["region"]), country: count(["country"]) },
+    unplaced: placed.filter((p) => !p.incident.geo).length,
+    issues: placed.reduce((n, p) => n + p.issues.length, 0),
+  };
+}
+
+export async function migrateCs1(opts: MigrationOptions): Promise<MigrationSummary> {
+  const ref = loadReference(opts.referenceDir ?? join(opts.dataDir, "reference"));
+  if (!existsSync(join(opts.geonamesDir, "cities500.txt"))) {
+    throw new Error(`No gazetteer in ${opts.geonamesDir}: run npm run geo:download first`);
+  }
+  const rows = parseCs1Csv(readFileSync(opts.csvPath, "utf8"));
+  const gz = loadGazetteer(opts.geonamesDir, ref.regions);
+  const overrides = loadOverrides(opts.overridesPath);
+
+  const converted = rows.map((row) => ({ row, ...cs1RowToDraft(row, ref) }));
+  const drafts = converted.map((c) => c.draft);
+  const merges = findDuplicateGroups(drafts);
+  const mergedInto = new Map(merges.flatMap((g) => g.merge.map((id) => [id, g.keep] as const)));
+
+  const placed: Placed[] = converted.map(({ row, draft, issues, alternatives }) => {
+    const { place, result, fix } = locate(draft, alternatives, gz, overrides);
+    const keep = mergedInto.get(draft.id);
+    const incident: Incident = {
+      ...draft,
+      place,
+      ...(result.geo ? { geo: result.geo } : {}),
+      ...(keep ? { status: "merged" as const, merged_into: keep } : {}),
+    };
+    return { incident, result, issues, title: row.title, ...(fix ? { fix } : {}) };
+  });
+
+  const incidentsDir = join(opts.dataDir, "incidents");
+  for (const file of listJsonFiles(incidentsDir)) if (/cs1-\d{4}\.json$/.test(file)) rmSync(file);
+  for (const { incident } of placed) {
+    const file = join(opts.dataDir, incidentPath(incident));
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, stableJson(incident));
+  }
+
+  const summary = summarize(placed);
+  const versionFile = join(opts.geonamesDir, "VERSION");
+  const gazetteerVersion = existsSync(versionFile)
+    ? (readFileSync(versionFile, "utf8").split("\n").find((l) => l.startsWith("cities500.zip")) ?? "").split(/\s+/)[1]
+    : undefined;
+  mkdirSync(dirname(opts.reportPath), { recursive: true });
+  writeFileSync(
+    opts.reportPath,
+    renderReport({
+      summary,
+      placed,
+      merges,
+      sharedLinks: sharedLinks(drafts, merges),
+      repeats: repeatedEvents(drafts, merges),
+      ref,
+      ...(gazetteerVersion ? { gazetteerVersion } : {}),
+    }),
+  );
+  return summary;
+}
+
+if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+  const root = fileURLToPath(new URL("../../../../", import.meta.url));
+  const summary = await migrateCs1({
+    csvPath: join(root, "data/raw/cs1/CyberSquirrel-map_data.csv"),
+    dataDir: join(root, "data"),
+    geonamesDir: join(root, "data/reference/geonames"),
+    overridesPath: join(root, "data/overrides/geocode.csv"),
+    reportPath: join(root, "docs/migration-report.md"),
+  });
+  const { byPrecision: p } = summary;
+  const share = (n: number) => `${((100 * n) / summary.published).toFixed(1)}%`;
+  console.log(`rows: ${summary.rows}`);
+  console.log(`published: ${summary.published}, merged: ${summary.merged}`);
+  console.log(`city: ${p.city} (${share(p.city)}), region: ${p.region} (${share(p.region)}), country: ${p.country} (${share(p.country)})`);
+  console.log(`unplaced: ${summary.unplaced}`);
+  console.log(`issues: ${summary.issues} (see docs/migration-report.md)`);
+}

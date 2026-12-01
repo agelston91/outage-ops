@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 241,
+  "customers": 33000,
+  "date": "2018-01-03",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5392171,
+    "lat": 37.33939,
+    "lon": -121.89496,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0241",
+  "origin": "cs1",
+  "place": {
+    "city": "San Jose",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktvu.com",
+      "url": "http://www.ktvu.com/news/power-restored-at-sjsu-outage-linked-to-squirrel"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored at SJSU, outage linked to squirrel"
+}

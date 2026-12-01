@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 618,
+  "date": "2017-05-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4560349,
+    "lat": 39.95238,
+    "lon": -75.16362,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0618",
+  "origin": "cs1",
+  "place": {
+    "city": "Center Township",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "butlerradio.com",
+      "url": "http://butlerradio.com/center-township-residents-dealing-with-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage"
+}

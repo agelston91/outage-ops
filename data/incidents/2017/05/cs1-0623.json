@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 623,
+  "customers": null,
+  "date": "2017-05-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 41.37061,
+    "lon": -81.0651,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0623",
+  "origin": "cs1",
+  "place": {
+    "city": "Parkman",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/ohioedison/status/866752275733241857"
+    }
+  ],
+  "status": "published",
+  "title": "The outage in your area was caused by a squirrel coming in contact w/ equipment"
+}

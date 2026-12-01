@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 922,
+  "customers": null,
+  "date": "2016-09-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5935277,
+    "lat": 44.67134,
+    "lon": -63.57719,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0922",
+  "origin": "cs1",
+  "place": {
+    "city": "Dartmouth",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/nspowerinc/status/778314824862330880"
+    }
+  ],
+  "species": "Osprey Nest",
+  "status": "published",
+  "title": "#Dartmouth outage unfortunately caused by osprey nest. No evidence of injured osprey."
+}

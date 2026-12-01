@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1834,
+  "customers": 6333,
+  "date": "2014-07-29",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "geonames_id": 5257080,
+    "lat": 44.97469,
+    "lon": -92.75687,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1834",
+  "origin": "cs1",
+  "place": {
+    "city": "Hudson",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hudsonstarobserver.com",
+      "url": "http://www.hudsonstarobserver.com/content/update-lights-are-back-hudson-crows-blame"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "UPDATE: Lights are back on in Hudson; crows to blame"
+}

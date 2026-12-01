@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 224,
+  "customers": null,
+  "date": "2018-02-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4584738,
+    "lat": 34.49901,
+    "lon": -82.01426,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0224",
+  "origin": "cs1",
+  "place": {
+    "city": "Laurens",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/LaurensElectric/status/965582524327104512"
+    }
+  ],
+  "status": "published",
+  "title": "This outage was caused by a (very unfortunate) squirrel"
+}

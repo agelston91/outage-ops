@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2553,
+  "customers": 10000,
+  "date": "1997-03-05",
+  "date_precision": "day",
+  "duration_min": 62,
+  "geo": {
+    "lat": 41.78586,
+    "lon": -88.14729,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2553",
+  "notes": "triggered a secondary equipment failure at two substations",
+  "origin": "cs1",
+  "place": {
+    "city": "Naperville",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.chicagotribune.com",
+      "url": "http://articles.chicagotribune.com/1997-03-05/news/9703050338_1_squirrel-power-outage-poole"
+    }
+  ],
+  "status": "published",
+  "title": "Rush-hour Power Outage Is Blamed On A Squirrel"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 435,
+  "customers": null,
+  "date": "2017-08-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 40.95605,
+    "lon": -75.99929,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0435",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Hazle Township",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "standardspeaker.com",
+      "url": "http://standardspeaker.com/news/squirrel-accused-of-starting-hazle-twp-fire-1.2228691"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel accused of starting Hazle Twp. fire"
+}

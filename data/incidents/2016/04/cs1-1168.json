@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1168,
+  "customers": 13,
+  "date": "2016-04-07",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 5420241,
+    "lat": 37.27528,
+    "lon": -107.88007,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1168",
+  "origin": "cs1",
+  "place": {
+    "city": "Durango",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "durangoherald.com",
+      "url": "http://www.durangoherald.com/article/20160407/NEWS01/160409709/-1/s/Crow-causes-Florida-Road-outage-"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Crow causes Florida Road outage"
+}

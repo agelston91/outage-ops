@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1492,
+  "customers": 1000,
+  "date": "2015-07-03",
+  "date_precision": "day",
+  "duration_min": 160,
+  "geo": {
+    "geonames_id": 4781708,
+    "lat": 37.55376,
+    "lon": -77.46026,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1492",
+  "origin": "cs1",
+  "place": {
+    "city": "Richmond",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.richmond.com",
+      "url": "http://m.richmond.com/news/latest-news/article_27a36df8-1ec4-5a2c-92ab-cb798733a246.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage caused by squirrel affects around 1,000 homes in Richmond"
+}

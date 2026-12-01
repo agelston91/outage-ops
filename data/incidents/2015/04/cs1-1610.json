@@ -1,0 +1,37 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 1610,
+  "customers": null,
+  "date": "2015-04-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1253405,
+    "lat": 25.31668,
+    "lon": 83.01041,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1610",
+  "origin": "cs1",
+  "place": {
+    "city": "Varanasi",
+    "country": "IN",
+    "region": "Uttar Pradesh"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "computerweekly.com",
+      "url": "http://www.computerweekly.com/blogs/it-downtime-blog/2015/04/monkeys-responsible-for-indian.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "internet"
+  ],
+  "title": "Monkeys responsible for Indian internet outage"
+}

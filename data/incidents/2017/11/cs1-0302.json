@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 302,
+  "customers": 1500,
+  "date": "2017-11-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4531370,
+    "lat": 35.83063,
+    "lon": -96.39112,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0302",
+  "origin": "cs1",
+  "place": {
+    "city": "Bristow",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktul.com",
+      "url": "http://ktul.com/news/local/bristow-residents-police-department-affected-by-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "OG&E: Power restored to Bristow, Sapulpa areas after outages"
+}

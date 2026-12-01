@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1247,
+  "customers": 600,
+  "date": "2015-12-28",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "geonames_id": 4431410,
+    "lat": 32.29876,
+    "lon": -90.18481,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1247",
+  "origin": "cs1",
+  "place": {
+    "city": "Jackson",
+    "country": "US",
+    "region": "MS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "clarionledger.com",
+      "url": "http://www.clarionledger.com/story/news/local/2015/12/28/entergy-animal-issues-led-downtown-jackson-outage/77980790/"
+    }
+  ],
+  "status": "published",
+  "title": "Entergy: 'Animal issues' led to downtown Jackson outage"
+}

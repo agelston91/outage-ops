@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2473,
+  "customers": 6100,
+  "date": "2008-09-22",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 40.78862,
+    "lon": -111.74243,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2473",
+  "origin": "cs1",
+  "place": {
+    "city": "Emigration Canyon",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "deseretnews.com",
+      "url": "http://www.deseretnews.com/article/700260844/Troublesome-squirrel-causes-power-outage.html"
+    }
+  ],
+  "status": "published",
+  "title": "Troublesome squirrel causes power outage"
+}

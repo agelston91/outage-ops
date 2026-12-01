@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2431,
+  "customers": 3000,
+  "date": "2010-02-18",
+  "date_precision": "day",
+  "duration_min": 25,
+  "geo": {
+    "geonames_id": 2193733,
+    "lat": -36.84853,
+    "lon": 174.76349,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2431",
+  "origin": "cs1",
+  "place": {
+    "city": "Auckland",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/national/3344614/Power-cut-affects-thousands-on-Aucklands-North-Shore"
+    }
+  ],
+  "status": "published",
+  "title": "Power cut affects thousands on Auckland's North Shore"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1423,
+  "customers": null,
+  "date": "2015-08-21",
+  "date_precision": "day",
+  "duration_min": 311,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5536630,
+    "lat": 37.67748,
+    "lon": -113.06189,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1423",
+  "notes": "50 acre fire, $10k damages",
+  "origin": "cs1",
+  "place": {
+    "city": "Cedar City",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "thespectrum.com",
+      "url": "http://www.thespectrum.com/story/news/local/cedar-city/2015/08/19/bird-blamed-fire-west-cedar-city/32031745/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird blamed in fire west of Cedar City"
+}

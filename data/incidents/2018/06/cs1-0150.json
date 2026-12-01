@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 150,
+  "customers": null,
+  "date": "2018-06-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4699066,
+    "lat": 29.76328,
+    "lon": -95.36327,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0150",
+  "origin": "cs1",
+  "place": {
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/CoServ_Energy/status/1006900200307191809"
+    }
+  ],
+  "status": "published",
+  "title": "The cause was, unfortunately, a small animal in the substation"
+}

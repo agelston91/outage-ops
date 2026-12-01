@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2068,
+  "date": "2013-11-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4776222,
+    "lat": 36.84681,
+    "lon": -76.28522,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2068",
+  "origin": "cs1",
+  "place": {
+    "city": "Norfolk",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wavy.com",
+      "url": "http://www.wavy.com/news/virginia/ap-virginia/naval-station-norfolk-neighborhood-sees-outages_17085280"
+    }
+  ],
+  "status": "published",
+  "title": "Naval Station Norfolk neighborhood sees outages"
+}

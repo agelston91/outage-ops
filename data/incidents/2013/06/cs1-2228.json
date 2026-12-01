@@ -1,0 +1,31 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2228,
+  "date": "2013-06-08",
+  "date_precision": "day",
+  "geo": {
+    "lat": 39.15017,
+    "lon": -123.20778,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2228",
+  "origin": "cs1",
+  "place": {
+    "city": "Ukaih",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ukiahdailyjournal.com",
+      "url": "http://www.ukiahdailyjournal.com/news/ci_23416827/squirrel-blamed-friday-morning-outage-ukiah"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Friday morning outage in Ukiah"
+}

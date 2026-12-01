@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2493,
+  "customers": null,
+  "date": "2007-10-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3673899,
+    "lat": 2.93001,
+    "lon": -75.27973,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2493",
+  "origin": "cs1",
+  "place": {
+    "city": "Neiva",
+    "country": "CO",
+    "region": "Huila"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "caracol.com.co",
+      "url": "http://caracol.com.co/radio/2007/10/14/entretenimiento/1192349820_493289.html"
+    }
+  ],
+  "species": "Boa",
+  "status": "published",
+  "title": "A snake left without power to Neiva and to several municipalities of the Huila"
+}

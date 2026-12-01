@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 933,
+  "customers": 3822,
+  "date": "2016-09-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4880981,
+    "lat": 41.61166,
+    "lon": -93.88523,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0933",
+  "origin": "cs1",
+  "place": {
+    "city": "Waukee",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "desmoinesregister.com",
+      "url": "http://www.desmoinesregister.com/story/news/local/waukee/2016/09/13/more-than-3800-without-power-waukee/90304818/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Waukee power outage caused by animal, MidAmerican says"
+}

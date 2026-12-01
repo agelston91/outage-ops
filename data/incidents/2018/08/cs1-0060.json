@@ -1,0 +1,34 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 60,
+  "customers": 595,
+  "date": "2018-08-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4866371,
+    "lat": 42.04943,
+    "lon": -92.90798,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0060",
+  "origin": "cs1",
+  "place": {
+    "city": "Marshalltown",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesrepublican.com",
+      "url": "http://www.timesrepublican.com/news/todays-news/2018/08/beaver-causes-power-outage-affecting-595-consumer-energy-customers-2/"
+    }
+  ],
+  "status": "published",
+  "title": "Beaver causes power outage affecting 595 Consumer Energy customers"
+}

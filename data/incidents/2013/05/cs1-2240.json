@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2240,
+  "date": "2013-05-26",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4509884,
+    "lat": 39.75895,
+    "lon": -84.19161,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2240",
+  "origin": "cs1",
+  "place": {
+    "city": "Dayton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.daytondailynews.com",
+      "url": "http://m.daytondailynews.com/news/news/local/squirrel-tree-briefly-knock-out-electricity/nX38x/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel, tree briefly knock out electricity"
+}

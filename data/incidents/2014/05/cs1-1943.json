@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1943,
+  "customers": 1400,
+  "date": "2014-05-14",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4461574,
+    "lat": 35.40888,
+    "lon": -80.58158,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1943",
+  "origin": "cs1",
+  "place": {
+    "city": "Concord",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "independenttribune.com",
+      "url": "http://www.independenttribune.com/news/snake-cuts-power-to-thousands-of-concord-residents/article_98a2c206-db95-11e3-84e6-001a4bcf6878.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake cuts power to thousands of Concord residents"
+}

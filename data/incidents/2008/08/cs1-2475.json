@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2475,
+  "customers": 50000,
+  "date": "2008-08-29",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 2637891,
+    "lat": 52.71009,
+    "lon": -2.75208,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2475",
+  "notes": "Royal Shrewsbury Hospital",
+  "origin": "cs1",
+  "place": {
+    "city": "Shrewsbury",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.bbc.co.uk",
+      "url": "http://news.bbc.co.uk/2/hi/uk_news/england/shropshire/8228332.stm"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Power failure hits town hospital"
+}

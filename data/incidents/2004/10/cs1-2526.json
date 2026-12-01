@@ -1,0 +1,34 @@
+{
+  "agent": "moose",
+  "cause": "animal",
+  "cs1_row": 2526,
+  "customers": null,
+  "date": "2004-10-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5907092,
+    "lat": 45.03341,
+    "lon": -79.31633,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2526",
+  "origin": "cs1",
+  "place": {
+    "city": "Bracebridge",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "snopes.com",
+      "url": "http://www.snopes.com/photos/animals/poormoose.asp#photo"
+    }
+  ],
+  "status": "published",
+  "title": "Photograph shows a moose hanging from power cables."
+}

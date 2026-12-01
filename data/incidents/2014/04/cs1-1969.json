@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1969,
+  "customers": null,
+  "date": "2014-04-16",
+  "date_precision": "day",
+  "duration_min": 270,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4086285,
+    "lat": 33.15123,
+    "lon": -85.37217,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1969",
+  "notes": "pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "therandolphleader.com",
+      "url": "http://www.therandolphleader.com/news/article_413d7d38-c57b-11e3-9105-0019bb2963f4.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "bank"
+  ],
+  "title": "Squirrel knocks out Roanoke power"
+}

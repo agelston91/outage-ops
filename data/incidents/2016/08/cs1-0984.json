@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 984,
+  "customers": null,
+  "date": "2016-08-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5128581,
+    "lat": 40.71427,
+    "lon": -74.00597,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0984",
+  "notes": "Ontario County Jail",
+  "origin": "cs1",
+  "place": {
+    "city": "Hopewell",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mpnnow.com",
+      "url": "http://www.mpnnow.com/news/20160809/whats-up-with-that-no-jailbreak-but-squirrels-pose-problems-anyway"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "prison"
+  ],
+  "title": "What's up with that?: No jailbreak, but squirrels pose problems, anyway"
+}

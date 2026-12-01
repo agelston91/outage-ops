@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1264,
+  "customers": null,
+  "date": "2015-12-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 47.19723,
+    "lon": 9.30891,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1264",
+  "origin": "cs1",
+  "place": {
+    "city": "Wildhaus-Alt St Johann",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "toponline.ch",
+      "url": "http://www.toponline.ch/stgallen/detail/art/stromausfall-in-unterwasser-wegen-kraehe-001698541/"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Stromausfall in Unterwasser wegen Krähe"
+}

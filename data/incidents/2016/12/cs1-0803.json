@@ -1,0 +1,34 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 803,
+  "customers": null,
+  "date": "2016-12-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5028537,
+    "lat": 47.23717,
+    "lon": -93.53021,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0803",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Rapids",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "kare11.com",
+      "url": "http://www.kare11.com/mb/news/weird/confused-beaver-chews-power-pole-instead-of-tree/370763906"
+    }
+  ],
+  "status": "published",
+  "title": "Confused beaver chews power pole instead of tree"
+}

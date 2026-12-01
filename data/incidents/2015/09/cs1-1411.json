@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1411,
+  "customers": 4500,
+  "date": "2015-09-03",
+  "date_precision": "day",
+  "duration_min": 145,
+  "geo": {
+    "geonames_id": 5688025,
+    "lat": 46.80833,
+    "lon": -100.78374,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1411",
+  "origin": "cs1",
+  "place": {
+    "city": "Bismark",
+    "country": "US",
+    "region": "ND"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kxnet.com",
+      "url": "http://www.kxnet.com/story/29946369/why-did-the-power-go-out-in-central-bismarck"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Why Did the Power Go Out in Central Bismarck?"
+}

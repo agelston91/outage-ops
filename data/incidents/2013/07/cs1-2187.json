@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2187,
+  "date": "2013-07-15",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4641239,
+    "lat": 35.14953,
+    "lon": -90.04898,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2187",
+  "origin": "cs1",
+  "place": {
+    "city": "Memphis",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wmctv.com",
+      "url": "http://www.wmctv.com/story/22843154/power-restored-to-medical-district-after-squirrel-causes-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel leads to multiple power outages for medical district"
+}

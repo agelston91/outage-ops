@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1750,
+  "customers": 1826,
+  "date": "2014-10-22",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5173171,
+    "lat": 41.1595,
+    "lon": -81.44039,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1750",
+  "origin": "cs1",
+  "place": {
+    "city": "Stow",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.stowsentry.com",
+      "url": "http://m.stowsentry.com/news%20local/2014/10/21/authorities-say-squirrel-to-blame-for-brief-power-outage-in-stow-s-wyoga-lake-residential"
+    }
+  ],
+  "status": "published",
+  "title": "Authorities say squirrel to blame for brief power outage in Stow' Wyoga Lake residential development"
+}

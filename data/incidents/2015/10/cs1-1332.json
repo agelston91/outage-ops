@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1332,
+  "customers": 1000,
+  "date": "2015-10-20",
+  "date_precision": "day",
+  "duration_min": 15,
+  "geo": {
+    "geonames_id": 5435464,
+    "lat": 38.25445,
+    "lon": -104.60914,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1332",
+  "origin": "cs1",
+  "place": {
+    "city": "Pueblo",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kktv.com",
+      "url": "http://www.kktv.com/home/headlines/Power-outage-on-the-south-side-of-Pueblo-334700321.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "hospital"
+  ],
+  "title": "Power Outage On The South Side Of Pueblo"
+}

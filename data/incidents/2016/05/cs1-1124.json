@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1124,
+  "customers": null,
+  "date": "2016-05-11",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4579418,
+    "lat": 35.07179,
+    "lon": -81.64982,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1124",
+  "notes": "Gaffney High",
+  "origin": "cs1",
+  "place": {
+    "city": "Gaffney",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gaffneyledger.com",
+      "url": "http://www.gaffneyledger.com/news/2016-05-11/Local_News/NUTS_Squirrel_causes_power_outage.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "NUTS: Squirrel causes power outage"
+}

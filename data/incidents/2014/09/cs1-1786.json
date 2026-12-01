@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1786,
+  "customers": 5200,
+  "date": "2014-09-23",
+  "date_precision": "day",
+  "duration_min": 629,
+  "geo": {
+    "lat": 40.13767,
+    "lon": -83.7695,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1786",
+  "origin": "cs1",
+  "place": {
+    "city": "Champaign County",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "title": "A squirrel got into some equipment and cut power"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel got into some equipment and cut power"
+}

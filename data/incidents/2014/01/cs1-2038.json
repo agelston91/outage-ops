@@ -1,0 +1,30 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 2038,
+  "date": "2014-01-01",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 323786,
+    "lat": 39.91987,
+    "lon": 32.85427,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2038",
+  "origin": "cs1",
+  "place": {
+    "country": "TR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "hurriyetdailynews.com",
+      "url": "http://www.hurriyetdailynews.com/turkish-elections-power-blackout-culprit-found-a-cat.aspx?pageID=238&nID=64393&NewsCatID=341"
+    }
+  ],
+  "status": "published",
+  "title": "Turkish elections power blackout culprit found: A cat"
+}

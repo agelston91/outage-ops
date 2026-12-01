@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 518,
+  "customers": null,
+  "date": "2017-07-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6104841,
+    "lat": 49.48328,
+    "lon": -113.95195,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0518",
+  "origin": "cs1",
+  "place": {
+    "city": "Pincher Creek",
+    "country": "CA",
+    "region": "AB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "globalnews.ca",
+      "url": "http://globalnews.ca/news/3583379/bird-causes-power-outage-for-thousands-in-southern-alberta/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage for thousands in southern Alberta"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2100,
+  "customers": 200,
+  "date": "2013-10-15",
+  "date_precision": "day",
+  "duration_min": 55,
+  "geo": {
+    "geonames_id": 4166673,
+    "lat": 29.1872,
+    "lon": -82.14009,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2100",
+  "origin": "cs1",
+  "place": {
+    "city": "Ocala",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ocala.com",
+      "url": "http://www.ocala.com/article/20131015/ARTICLES/131019804/1005/SPORTS01?Title=Squirrel-to-blame-for-power-outage-affecting-150-200-customers"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for power outage affecting 150-200 customers"
+}

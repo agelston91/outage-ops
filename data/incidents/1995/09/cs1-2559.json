@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2559,
+  "customers": null,
+  "date": "1995-09-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5586437,
+    "lat": 43.6135,
+    "lon": -116.20345,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2559",
+  "origin": "cs1",
+  "place": {
+    "city": "Boise",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "spokesman.com",
+      "url": "http://www.spokesman.com/stories/1995/oct/22/how-to-stop-a-squirrels-power-lunch/"
+    }
+  ],
+  "status": "published",
+  "title": "How To Stop A Squirrel’s Power Lunch"
+}

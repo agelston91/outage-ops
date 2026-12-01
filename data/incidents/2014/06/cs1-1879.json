@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1879,
+  "customers": null,
+  "date": "2014-06-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4996248,
+    "lat": 42.78752,
+    "lon": -86.10893,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1879",
+  "origin": "cs1",
+  "place": {
+    "city": "Holland",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whtc.com",
+      "url": "http://whtc.com/news/articles/2014/jun/28/power-outage-in-hollands-southeast-side-crews-already-on-site/"
+    }
+  ],
+  "status": "published",
+  "title": "...a squirrel found its way into some of the electrical equipment..."
+}

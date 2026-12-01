@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 962,
+  "customers": 524,
+  "date": "2016-08-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4955376,
+    "lat": 42.43981,
+    "lon": -72.63481,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0962",
+  "origin": "cs1",
+  "place": {
+    "city": "Whately",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://wwlp.com/2016/08/23/bird-blamed-for-power-outage-hazardous-materials-situation-in-whately/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird knocks out electricity in Whately"
+}

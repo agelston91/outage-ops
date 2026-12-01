@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 863,
+  "customers": null,
+  "date": "2016-10-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4659005,
+    "lat": 35.0123,
+    "lon": -85.70441,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0863",
+  "origin": "cs1",
+  "place": {
+    "city": "South Pittsburg",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/svalleyec/status/793202957756039174"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel responsible for power outage in South Pittsburg. Power should be back on around 5:30 CDT."
+}

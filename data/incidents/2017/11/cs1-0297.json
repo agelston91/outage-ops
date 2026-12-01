@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 297,
+  "customers": 50,
+  "date": "2017-11-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 40.52587,
+    "lon": -86.75806,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0297",
+  "origin": "cs1",
+  "place": {
+    "city": "Americus",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/tipmontremc/status/928680122101755904"
+    }
+  ],
+  "status": "published",
+  "title": "The outage has been restored. Another squirrel having a very bad day."
+}

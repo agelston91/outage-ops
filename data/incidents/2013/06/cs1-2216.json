@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2216,
+  "date": "2013-06-16",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5391811,
+    "lat": 32.71571,
+    "lon": -117.16472,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2216",
+  "origin": "cs1",
+  "place": {
+    "city": "San Diego",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "utsandiego.com",
+      "url": "http://www.utsandiego.com/news/2013/Jun/15/driver-drowns-beemer-after-squirrel-encounter/"
+    }
+  ],
+  "status": "published",
+  "title": "Beemer' drowns after squirrel encounter"
+}

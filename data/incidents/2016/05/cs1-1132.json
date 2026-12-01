@@ -1,0 +1,34 @@
+{
+  "agent": "kangaroo",
+  "cause": "animal",
+  "cs1_row": 1132,
+  "customers": null,
+  "date": "2016-05-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2144914,
+    "lat": -33.41096,
+    "lon": 150.06456,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1132",
+  "origin": "cs1",
+  "place": {
+    "city": "Wallerawang",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lithgowmercury.com.au",
+      "url": "http://www.lithgowmercury.com.au/story/3896798/serious-injuries-in-brays-lane-pile-up/"
+    }
+  ],
+  "status": "published",
+  "title": "Serious injuries in Brays Lane pile up"
+}

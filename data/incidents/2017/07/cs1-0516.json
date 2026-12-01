@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 516,
+  "customers": null,
+  "date": "2017-07-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4905687,
+    "lat": 40.69365,
+    "lon": -89.58899,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0516",
+  "origin": "cs1",
+  "place": {
+    "city": "Peoria",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "centralillinoisproud.com",
+      "url": "http://www.centralillinoisproud.com/news/local-news/update-ameren-restores-power-near-northwoods-mall/761048077"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Ameren restores power near Northwoods Mall"
+}

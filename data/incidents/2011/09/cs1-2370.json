@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2370,
+  "date": "2011-09-04",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5811696,
+    "lat": 47.65966,
+    "lon": -117.42908,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2370",
+  "origin": "cs1",
+  "place": {
+    "city": "Spokane",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lmtribune.com",
+      "url": "http://lmtribune.com/northwest/article_80e5de71-f9eb-5cec-8e5d-54ca2fd09e31.html"
+    }
+  ],
+  "status": "published",
+  "title": "Critters cut 'Net, phones"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "fox",
+  "cause": "animal",
+  "cs1_row": 1765,
+  "customers": 8000,
+  "date": "2014-10-05",
+  "date_precision": "day",
+  "deaths": 1,
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 5546220,
+    "lat": 37.10415,
+    "lon": -113.58412,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1765",
+  "notes": "1 dead",
+  "origin": "cs1",
+  "place": {
+    "city": "St. George",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox13now.com",
+      "url": "http://fox13now.com/2014/10/08/family-says-man-died-after-fox-got-into-substation-caused-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Family says man died after fox got into substation, caused power outage"
+}

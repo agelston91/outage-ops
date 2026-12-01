@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1430,
+  "customers": null,
+  "date": "2015-08-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2873891,
+    "lat": 49.4891,
+    "lon": 8.46694,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1430",
+  "origin": "cs1",
+  "place": {
+    "city": "Mannheim",
+    "country": "DE",
+    "region": "Baden-Württemberg"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "focus.de",
+      "url": "http://www.focus.de/regional/baden-wuerttemberg/verkehr-zuege-wegen-stromausfall-im-bahnhof-mannheim-umgeleitet_id_4887228.html"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "title": "Bird ensures power outage: Rail partially paralyzed"
+}

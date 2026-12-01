@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1583,
+  "customers": null,
+  "date": "2015-05-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5008768,
+    "lat": 42.16671,
+    "lon": -83.78161,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1583",
+  "origin": "cs1",
+  "place": {
+    "city": "Saline",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "heritage.com",
+      "url": "http://www.heritage.com/articles/2015/05/05/saline_reporter/news/doc55490ad443882149402493.txt"
+    }
+  ],
+  "status": "published",
+  "title": "DTE Energy restores power to 4,000 after squirrel causes Saline area power outage"
+}

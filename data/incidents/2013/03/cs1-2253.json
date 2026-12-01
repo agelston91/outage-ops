@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2253,
+  "date": "2013-03-24",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5392567,
+    "lat": 37.97353,
+    "lon": -122.53109,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2253",
+  "origin": "cs1",
+  "place": {
+    "city": "San Rafael",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "marinij.com",
+      "url": "http://www.marinij.com/sanrafael/ci_22861357/squirrel-suspected-causing-downtown-san-rafael-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel suspected of causing downtown San Rafael power outage"
+}

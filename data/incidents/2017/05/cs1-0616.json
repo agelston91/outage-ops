@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 616,
+  "customers": null,
+  "date": "2017-05-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 45.41117,
+    "lon": -75.69812,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0616",
+  "origin": "cs1",
+  "place": {
+    "city": "Ottowa",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/hydroottawa/status/867813577624756224"
+    }
+  ],
+  "status": "published",
+  "title": "Cause of outage: squirrel contact with overhead transformer."
+}

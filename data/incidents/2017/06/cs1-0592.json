@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 592,
+  "customers": 1300,
+  "date": "2017-06-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4615851,
+    "lat": 35.16453,
+    "lon": -86.01054,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0592",
+  "origin": "cs1",
+  "place": {
+    "city": "Cowan",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dremc.com",
+      "url": "http://www.dremc.com/squirrel-causes-outage-in-cowan-area/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes outage in Cowan area"
+}

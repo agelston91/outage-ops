@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1684,
+  "customers": null,
+  "date": "2014-12-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4969398,
+    "lat": 44.10035,
+    "lon": -70.21478,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1684",
+  "notes": "$2500 out of packet expenses",
+  "origin": "cs1",
+  "place": {
+    "city": "Lewiston",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wmtw.com",
+      "url": "http://www.wmtw.com/news/squirrels-chew-through-lewistons-christmas-tree/30324634"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Squirrels chew through Lewiston's Christmas tree"
+}

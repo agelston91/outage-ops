@@ -1,0 +1,33 @@
+{
+  "agent": "lizard",
+  "cause": "animal",
+  "cs1_row": 461,
+  "customers": 1300,
+  "date": "2017-07-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 26.61708,
+    "lon": -80.07231,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0461",
+  "origin": "cs1",
+  "place": {
+    "city": "Lake Worth",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbs12.com",
+      "url": "http://cbs12.com/news/local/lizard-sparks-brief-power-outage-in-lake-worth"
+    }
+  ],
+  "status": "published",
+  "title": "Lizard sparks brief power outage in Lake Worth"
+}

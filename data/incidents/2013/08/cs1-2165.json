@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2165,
+  "date": "2013-08-08",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4409896,
+    "lat": 37.21533,
+    "lon": -93.29824,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2165",
+  "origin": "cs1",
+  "place": {
+    "city": "Springfield",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "ozarksfirst.com",
+      "url": "http://www.ozarksfirst.com/story/squirrel-blamed-for-power-outage-along-branson-strip/d/story/EX1ilkN7h0qy2FfjO8ZEDQ"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed for Power Outage Along Branson Strip"
+}

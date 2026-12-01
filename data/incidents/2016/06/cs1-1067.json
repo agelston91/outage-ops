@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1067,
+  "customers": 23,
+  "date": "2016-06-20",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5278159,
+    "lat": 43.04946,
+    "lon": -88.00759,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1067",
+  "origin": "cs1",
+  "place": {
+    "city": "Wauwatosa",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wauwatosanow.com",
+      "url": "http://www.wauwatosanow.com/news/tosa-customers-temporarily-lose-power-after-squirrel-causes-blown-fuse-b99747347z1-383628481.html"
+    }
+  ],
+  "status": "published",
+  "title": "Tosa customers temporarily lose power after squirrel causes blown fuse"
+}

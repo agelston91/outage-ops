@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1752,
+  "customers": 1905,
+  "date": "2014-10-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5571092,
+    "lat": 40.59932,
+    "lon": -122.49196,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1752",
+  "origin": "cs1",
+  "place": {
+    "city": "Shasta County",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "redding.com",
+      "url": "http://www.redding.com/news/local-news/more-than-1900-affected-by-power-outages"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "An outage caused by a squirrel that got into a substation"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1009,
+  "customers": 100000,
+  "date": "2016-07-19",
+  "date_precision": "day",
+  "duration_min": 180,
+  "fire": true,
+  "geo": {
+    "lat": 43.3813,
+    "lon": -112.12331,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1009",
+  "notes": "substation fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Shelly",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "theeagle.com",
+      "url": "http://www.theeagle.com/news/nation/company-crows-knocked-out-power-to-in-states/article_c6fd771b-ef36-5901-962f-f1af111a9d06.html"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Company: Crows knocked out power to 100,000 in 3 states"
+}

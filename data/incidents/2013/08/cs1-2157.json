@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2157,
+  "date": "2013-08-20",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5807236,
+    "lat": 47.54037,
+    "lon": -122.63625,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2157",
+  "origin": "cs1",
+  "place": {
+    "city": "Port Orchard",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "king5.com",
+      "url": "http://www.king5.com/story/local/2015/08/27/13289746/"
+    }
+  ],
+  "status": "published",
+  "title": "Puget Sound Energy said a squirrel may have knocked out a trench transformer around 7 a.m."
+}

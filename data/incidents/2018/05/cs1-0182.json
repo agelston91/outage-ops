@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 182,
+  "customers": 3500,
+  "date": "2018-05-17",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 4975802,
+    "lat": 43.65737,
+    "lon": -70.2589,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0182",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wgme.com",
+      "url": "http://wgme.com/news/local/squirrel-cuts-power-to-over-3500-people-in-penobscot-county"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel cuts power to over 3,500 people in Penobscot County"
+}

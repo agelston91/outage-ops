@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2499,
+  "customers": 34000,
+  "date": "2007-06-15",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4509177,
+    "lat": 39.96118,
+    "lon": -82.99879,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-2499",
+  "origin": "cs1",
+  "place": {
+    "city": "Irving",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailystandard.com",
+      "url": "http://www.dailystandard.com/archive/story_single.php?rec_id=3252"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "phones",
+    "internet"
+  ],
+  "title": "Squirrel causes problems"
+}

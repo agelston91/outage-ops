@@ -1,0 +1,34 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 1429,
+  "customers": 15000,
+  "date": "2015-08-19",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "geonames_id": 2676176,
+    "lat": 59.19554,
+    "lon": 17.62525,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1429",
+  "origin": "cs1",
+  "place": {
+    "city": "Södertälje",
+    "country": "SE",
+    "region": "Stockholm"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thelocal.se",
+      "url": "http://www.thelocal.se/20150819/beaver-knocks-out-power-to-thousands-in-sweden"
+    }
+  ],
+  "status": "published",
+  "title": "Swedish beaver knocks out power for thousands"
+}

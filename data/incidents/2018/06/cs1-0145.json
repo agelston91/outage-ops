@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 145,
+  "customers": 6500,
+  "date": "2018-06-17",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 44.25011,
+    "lon": -79.46632,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0145",
+  "origin": "cs1",
+  "place": {
+    "city": "Keswick",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "yorkregion.com",
+      "url": "https://www.yorkregion.com/news-story/8669381-update-power-restored-to-6-500-customers-in-keswick-east-gwillimbury-bradford/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to 6,500 customers in Keswick, East Gwillimbury, Bradford"
+}

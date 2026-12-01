@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 512,
+  "customers": null,
+  "date": "2017-07-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1279233,
+    "lat": 23.02579,
+    "lon": 72.58727,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0512",
+  "origin": "cs1",
+  "place": {
+    "city": "Ahmedabad",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesofindia.indiatimes.com",
+      "url": "http://timesofindia.indiatimes.com/city/ahmedabad/electricity-line-kills-great-indian-bustard/articleshow/59534924.cms?from=mdr"
+    }
+  ],
+  "species": "Great Indian Bustard",
+  "status": "published",
+  "title": "Electricity line kills great Indian bustard"
+}

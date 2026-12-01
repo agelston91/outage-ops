@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 667,
+  "customers": null,
+  "date": "2017-04-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5309842,
+    "lat": 34.54002,
+    "lon": -112.4685,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0667",
+  "origin": "cs1",
+  "place": {
+    "city": "Prescott",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.dcourier.com",
+      "url": "http://m.dcourier.com/news/2017/apr/22/bird-nesting-power-line-starts-wildland-fire/?templates=mobile"
+    }
+  ],
+  "status": "published",
+  "title": "Bird nesting on power line starts wildland fire"
+}

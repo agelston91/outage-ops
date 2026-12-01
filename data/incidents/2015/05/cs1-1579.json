@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1579,
+  "customers": null,
+  "date": "2015-05-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5020938,
+    "lat": 44.78941,
+    "lon": -93.60218,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1579",
+  "origin": "cs1",
+  "place": {
+    "city": "Chaska",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "swnewsmedia.com",
+      "url": "http://www.swnewsmedia.com/chaska_herald/news/local/fly-by-power-outage/article_3e7ae5d6-9609-5e70-8072-7389ed9aad82.html"
+    }
+  ],
+  "status": "published",
+  "title": "Fly-by power outage"
+}

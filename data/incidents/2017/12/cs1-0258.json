@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 258,
+  "customers": 8000,
+  "date": "2017-12-17",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5642934,
+    "lat": 46.00382,
+    "lon": -112.53474,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0258",
+  "origin": "cs1",
+  "place": {
+    "city": "Butte",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mtstandard.com",
+      "url": "http://mtstandard.com/news/local/bird-causes-power-outage-affecting-customers/article_02c32405-6c5e-5fac-9f10-ca9d4f6cd50d.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage affecting 8,000 customers"
+}

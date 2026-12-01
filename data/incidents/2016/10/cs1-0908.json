@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 908,
+  "customers": 5400,
+  "date": "2016-10-01",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5655240,
+    "lat": 47.50024,
+    "lon": -111.30081,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0908",
+  "origin": "cs1",
+  "place": {
+    "city": "Great Falls",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krtv.com",
+      "url": "http://www.krtv.com/story/33294557/weekend-power-outage-in-great-falls-caused-by-a-bird"
+    }
+  ],
+  "status": "published",
+  "title": "Weekend power outage in Great Falls caused by a bird"
+}

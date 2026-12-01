@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 727,
+  "customers": null,
+  "date": "2017-03-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4670094,
+    "lat": 32.72345,
+    "lon": -99.2973,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0727",
+  "origin": "cs1",
+  "place": {
+    "city": "Albany",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thealbanynews.net",
+      "url": "http://www.thealbanynews.net/archives/49287"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1205,
+  "customers": 1750,
+  "date": "2016-02-26",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 5749213,
+    "lat": 42.43595,
+    "lon": -123.172,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1205",
+  "origin": "cs1",
+  "place": {
+    "city": "Rogue River",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kdrv.com",
+      "url": "http://www.kdrv.com/Pacific_Power_Plans_Intentional_Outage_to_Move_Osprey_Nest_.html"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Pacific Power Plans Intentional Outage to Move Osprey Nest"
+}

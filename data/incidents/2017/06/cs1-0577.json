@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 577,
+  "customers": null,
+  "date": "2017-06-09",
+  "date_precision": "day",
+  "duration_min": 106,
+  "geo": {
+    "geonames_id": 5809844,
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0577",
+  "origin": "cs1",
+  "place": {
+    "city": "Arcadia",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theolympian.com",
+      "url": "http://www.theolympian.com/news/local/article155520484.html"
+    }
+  ],
+  "species": "Bald eagle",
+  "status": "published",
+  "title": "Power outage caused by ‘Tesla the Wonder Eagle’"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 468,
+  "customers": 2130,
+  "date": "2017-07-27",
+  "date_precision": "day",
+  "duration_min": 58,
+  "geo": {
+    "geonames_id": 5368346,
+    "lat": 37.37966,
+    "lon": -122.13746,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0468",
+  "origin": "cs1",
+  "place": {
+    "city": "Los Altos Hills",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "https://patch.com/california/losaltos/thousands-without-power-los-altos-hills-area"
+    }
+  ],
+  "status": "published",
+  "title": "Bird Causes Los Altos Hills Power Outage: PG&E"
+}

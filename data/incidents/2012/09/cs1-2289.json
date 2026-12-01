@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2289,
+  "customers": 3100,
+  "date": "2012-09-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4744709,
+    "lat": 38.88101,
+    "lon": -77.10428,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2289",
+  "origin": "cs1",
+  "place": {
+    "city": "Arlington",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "huffingtonpost.com",
+      "url": "http://www.huffingtonpost.com/2012/09/05/squirrel-power-outage-arlington_n_1858824.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage In Arlington County"
+}

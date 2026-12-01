@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1757,
+  "customers": null,
+  "date": "2014-10-13",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 2963962,
+    "lat": 52.67472,
+    "lon": -6.2925,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1757",
+  "origin": "cs1",
+  "place": {
+    "city": "Gorey",
+    "country": "IE",
+    "region": "County Wexford"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.independent.ie",
+      "url": "http://m.independent.ie/regionals/goreyguardian/news/bungling-bird-kills-goreys-power-supply-30645057.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Bungling bird kills Gorey's power supply"
+}

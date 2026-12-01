@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1535,
+  "customers": 11000,
+  "date": "2015-06-08",
+  "date_precision": "day",
+  "duration_min": 78,
+  "geo": {
+    "geonames_id": 5490263,
+    "lat": 35.68698,
+    "lon": -105.9378,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1535",
+  "origin": "cs1",
+  "place": {
+    "city": "Santa Fe",
+    "country": "US",
+    "region": "NM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "santafenewmexican.com",
+      "url": "http://www.santafenewmexican.com/news/local_news/bird-strike-causes-to-lose-power/article_9c208a38-f992-5c13-926e-775a357cd1bb.html"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "title": "Bird strike causes 11,000 to lose power"
+}

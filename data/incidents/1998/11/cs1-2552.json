@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2552,
+  "customers": 17000,
+  "date": "1998-11-07",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5392171,
+    "lat": 37.33939,
+    "lon": -121.89496,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2552",
+  "origin": "cs1",
+  "place": {
+    "city": "San Jose",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/bayarea/article/Power-Outages-Blamed-on-Squirrel-Crow-2979635.php"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Power Outages Blamed on Squirrel, Crow"
+}

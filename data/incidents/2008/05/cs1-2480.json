@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2480,
+  "customers": 200,
+  "date": "2008-05-20",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4280539,
+    "lat": 39.04833,
+    "lon": -95.67804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2480",
+  "origin": "cs1",
+  "place": {
+    "city": "Topeka",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wibw.com",
+      "url": "http://www.wibw.com/home/headlines/19122354.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Sparks Topeka Outage"
+}

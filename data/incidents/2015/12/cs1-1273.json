@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1273,
+  "customers": 13300,
+  "date": "2015-12-05",
+  "date_precision": "day",
+  "duration_min": 217,
+  "geo": {
+    "geonames_id": 5084868,
+    "lat": 43.20814,
+    "lon": -71.53757,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1273",
+  "origin": "cs1",
+  "place": {
+    "city": "Concord",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/new-hampshire/concord-nh/massive-power-outage-hits-capital-region"
+    }
+  ],
+  "species": "Hawk",
+  "status": "published",
+  "title": "UPDATE: Bird on a Wire Caused Power Outage"
+}

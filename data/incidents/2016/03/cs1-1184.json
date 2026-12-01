@@ -1,0 +1,39 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1184,
+  "customers": 590,
+  "date": "2016-03-20",
+  "date_precision": "day",
+  "duration_min": 275,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5786899,
+    "lat": 48.75955,
+    "lon": -122.48822,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1184",
+  "notes": "explosion and small fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Bellingham",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "bellinghamherald.com",
+      "url": "http://www.bellinghamherald.com/news/local/article67255277.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "prison"
+  ],
+  "title": "Power outage hits Whatcom County Jail, downtown Bellingham"
+}

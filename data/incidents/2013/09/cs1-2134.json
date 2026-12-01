@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2134,
+  "customers": 2500,
+  "date": "2013-09-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4186416,
+    "lat": 33.58011,
+    "lon": -85.07661,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2134",
+  "origin": "cs1",
+  "place": {
+    "city": "Carrollton",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "times-georgian.com",
+      "url": "http://www.times-georgian.com/bird-causes-power-outage/image_2ee861b4-2645-11e3-b48d-0019bb30f31a.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Bird causes power outage"
+}

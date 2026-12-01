@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2153,
+  "date": "2013-08-23",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5243145,
+    "lat": 43.62424,
+    "lon": -72.51843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2153",
+  "origin": "cs1",
+  "place": {
+    "city": "Woodstock",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vnews.com",
+      "url": "http://www.vnews.com/news/townbytown/woodstock/7936278-95/woodstock-power-outage-blamed-on-squirrel"
+    }
+  ],
+  "status": "published",
+  "title": "Woodstock Power Outage Blamed on Squirrel"
+}

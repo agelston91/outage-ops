@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1349,
+  "customers": null,
+  "date": "2015-10-12",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4917592,
+    "lat": 40.10532,
+    "lon": -85.68025,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1349",
+  "origin": "cs1",
+  "place": {
+    "city": "Anderson",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.heraldbulletin.com",
+      "url": "http://m.heraldbulletin.com/news/local_news/power-restored-on-east-side-of-anderson/article_6603aa76-70f5-11e5-b87a-e7a4256d192f.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored on east side of Anderson"
+}

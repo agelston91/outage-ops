@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2044,
+  "customers": 2000,
+  "date": "2013-12-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4150010,
+    "lat": 26.52202,
+    "lon": -82.18926,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2044",
+  "origin": "cs1",
+  "place": {
+    "city": "Captiva",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbc-2.com",
+      "url": "http://www.nbc-2.com/story/24296605/bird-causes-power-outage-for-around-2000-lcec-customers"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Bird causes power outage for around 2,000 LCEC customers"
+}

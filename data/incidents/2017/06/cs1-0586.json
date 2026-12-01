@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 586,
+  "customers": null,
+  "date": "2017-06-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2960992,
+    "lat": 52.25833,
+    "lon": -7.11194,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0586",
+  "origin": "cs1",
+  "place": {
+    "city": "Waterford",
+    "country": "IE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/esbnetworks/status/872826335659511810"
+    }
+  ],
+  "status": "published",
+  "title": "We had a bird trip a line in #Waterford today  but animals are the second most common cause of outages in the U.S Hat tip to @Cybersquirrel1"
+}

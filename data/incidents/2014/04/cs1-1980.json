@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1980,
+  "customers": 3000,
+  "date": "2014-04-08",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5147968,
+    "lat": 41.37477,
+    "lon": -83.65132,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1980",
+  "origin": "cs1",
+  "place": {
+    "city": "Bowling Green",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bgnews.com",
+      "url": "http://www.bgnews.com/city/squirrel-causes-blackout-to-residents-on-sunday-morning/article_41df17a0-beb5-11e3-a8b1-0019bb2963f4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes blackout to 3000 residents"
+}

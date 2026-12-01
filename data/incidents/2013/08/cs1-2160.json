@@ -1,0 +1,32 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2160,
+  "date": "2013-08-14",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5856195,
+    "lat": 21.30694,
+    "lon": -157.85833,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2160",
+  "origin": "cs1",
+  "place": {
+    "city": "Honolulu",
+    "country": "US",
+    "region": "HI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hawaiinewsnow.com",
+      "url": "http://www.hawaiinewsnow.com/story/23135587/rat-to-blame-for-large-downtown-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Rat to blame for large Downtown power outage"
+}

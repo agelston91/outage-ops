@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1819,
+  "date": "2014-08-14",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5000947,
+    "lat": 46.54354,
+    "lon": -87.39542,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1819",
+  "origin": "cs1",
+  "place": {
+    "city": "Marquette",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "miningjournal.net",
+      "url": "http://www.miningjournal.net/page/content.detail/id/603252/Squirrel-causes-power-outage.html?nav=5001"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1801,
+  "date": "2014-09-12",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5104882,
+    "lat": 41.03343,
+    "lon": -74.63849,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1801",
+  "origin": "cs1",
+  "place": {
+    "city": "Sparta",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "njherald.com",
+      "url": "http://www.njherald.com/w/main/story/119981040"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Sunday morning power outage in Sparta"
+}

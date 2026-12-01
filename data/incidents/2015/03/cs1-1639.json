@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1639,
+  "customers": null,
+  "date": "2015-03-09",
+  "date_precision": "day",
+  "duration_min": 405,
+  "geo": {
+    "geonames_id": 5139568,
+    "lat": 40.56233,
+    "lon": -74.13986,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1639",
+  "origin": "cs1",
+  "place": {
+    "city": "Staten Island",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "silive.com",
+      "url": "http://www.silive.com/news/index.ssf/2015/03/power_restored_after_outage_at.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power restored after squirrel causes hours-long outage at College of Staten Island campus"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2274,
+  "customers": 4600,
+  "date": "2012-11-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 35.00508,
+    "lon": -85.6583,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2274",
+  "origin": "cs1",
+  "place": {
+    "city": "Antioch",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NESpower/status/265899660760215553"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels are at it again. This time they knocked out power to 4,600 customers in the Nolensville Rd. area."
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1626,
+  "customers": 8600,
+  "date": "2015-03-22",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 43.4065,
+    "lon": -124.22428,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1626",
+  "notes": "animal guards melted in the incident",
+  "origin": "cs1",
+  "place": {
+    "city": "South Bend",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktvz.com",
+      "url": "http://www.ktvz.com/news/major-power-outage-hits-8600-in-southern-bend/31955116"
+    }
+  ],
+  "status": "published",
+  "title": "S. Bend power back on after animal-caused outage"
+}

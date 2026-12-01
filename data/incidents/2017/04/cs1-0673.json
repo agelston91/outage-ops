@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 673,
+  "customers": null,
+  "date": "2017-04-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 40.68094,
+    "lon": -73.61541,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0673",
+  "origin": "cs1",
+  "place": {
+    "city": "North Hempstead",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "https://patch.com/new-york/portwashington/osprey-nest-moved-safer-location-port-washington"
+    }
+  ],
+  "species": "Osprey nest",
+  "status": "published",
+  "title": "Osprey Nest Moved To Safer Location In Port Washington"
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1335,
+  "customers": 6000,
+  "date": "2015-10-19",
+  "date_precision": "day",
+  "duration_min": 360,
+  "geo": {
+    "geonames_id": 4922462,
+    "lat": 40.4167,
+    "lon": -86.87529,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1335",
+  "origin": "cs1",
+  "place": {
+    "city": "Lafayette",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "purdueexponent.org",
+      "url": "http://www.purdueexponent.org/city_state/article_db37f145-8787-5b2d-81f4-c3f1f14e81dc.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university",
+    "courthouse"
+  ],
+  "title": "Squirrel apparent cause of weekend power outage"
+}

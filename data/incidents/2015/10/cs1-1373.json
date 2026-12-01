@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1373,
+  "customers": null,
+  "date": "2015-10-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5593399,
+    "lat": 43.03325,
+    "lon": -112.43831,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1373",
+  "notes": "No power outage but small fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Hall",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "idahostatejournal.com",
+      "url": "http://www.idahostatejournal.com/news/local/owl-burst-into-flames-after-coming-into-contact-with-power/article_f6e9c7d8-bc6c-5e0b-876a-e83393cd2351.html"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Owl burst into flames after coming into contact with power lines on Fort Hall Indian Reservation"
+}

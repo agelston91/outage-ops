@@ -1,0 +1,36 @@
+{
+  "agent": "gopher",
+  "cause": "animal",
+  "cs1_row": 2518,
+  "customers": 44000,
+  "date": "2005-07-21",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6173331,
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-2518",
+  "origin": "cs1",
+  "place": {
+    "city": "Pendleton",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thefreelibrary.com",
+      "url": "http://www.thefreelibrary.com/%60Utility+negligence+grills+squirrel'.-a0134418873"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "phones"
+  ],
+  "title": "Utility negligence grills squirrel"
+}

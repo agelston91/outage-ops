@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 729,
+  "customers": null,
+  "date": "2017-03-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4988362,
+    "lat": 43.22336,
+    "lon": -85.55142,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0729",
+  "origin": "cs1",
+  "place": {
+    "city": "Cedar Springs",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cedarspringspost.com",
+      "url": "http://cedarspringspost.com/2017/06/09/distribution-wire-burns-causes-power-outage/"
+    }
+  ],
+  "species": "Turkey",
+  "status": "published",
+  "title": "Distribution wire burns, causes power outage"
+}

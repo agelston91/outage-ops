@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1433,
+  "customers": 4800,
+  "date": "2015-08-15",
+  "date_precision": "day",
+  "duration_min": 35,
+  "geo": {
+    "geonames_id": 4273299,
+    "lat": 38.06084,
+    "lon": -97.92977,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1433",
+  "origin": "cs1",
+  "place": {
+    "city": "Hutchinson",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hutchnews.com",
+      "url": "http://www.hutchnews.com/news/local_state_news/hutchinson-and-wichita-power-outages-monday-not-related-rather-a/article_39671c3f-5c87-528a-8f00-42d7096015b8.html"
+    }
+  ],
+  "status": "published",
+  "title": "Hutchinson and Wichita power outages Monday not related"
+}

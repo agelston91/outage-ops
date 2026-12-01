@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1747,
+  "customers": 450,
+  "date": "2014-10-23",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5420241,
+    "lat": 37.27528,
+    "lon": -107.88007,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1747",
+  "origin": "cs1",
+  "place": {
+    "city": "Durango",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "durangoherald.com",
+      "url": "http://www.durangoherald.com/apps/pbcs.dll/article?aid=/20141023/NEWS01/141029825&template=mobileart"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage"
+}

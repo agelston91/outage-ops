@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 587,
+  "customers": 14076,
+  "date": "2017-06-08",
+  "date_precision": "day",
+  "duration_min": 35,
+  "geo": {
+    "geonames_id": 5367929,
+    "lat": 33.76696,
+    "lon": -118.18923,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0587",
+  "origin": "cs1",
+  "place": {
+    "city": "Long Beach",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lbpost.com",
+      "url": "https://lbpost.com/news/2000011035-squirrel-and-balloon-cause-dueling-blackouts-in-long-beach-each-affecting-over-14-000-customers"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel and Balloon Cause Dueling Blackouts in Long Beach, Affecting Over 28,000 Customers"
+}

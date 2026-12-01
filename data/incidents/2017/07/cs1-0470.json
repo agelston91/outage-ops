@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 470,
+  "customers": 45000,
+  "date": "2017-07-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5391811,
+    "lat": 32.71571,
+    "lon": -117.16472,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0470",
+  "origin": "cs1",
+  "place": {
+    "city": "San Diego",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sandiegouniontribune.com",
+      "url": "http://www.sandiegouniontribune.com/news/public-safety/sd-me-power-outage-20170725-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for outage that left 45K without power"
+}

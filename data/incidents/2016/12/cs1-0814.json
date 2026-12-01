@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 814,
+  "customers": 3200,
+  "date": "2016-12-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5017761,
+    "lat": 44.62274,
+    "lon": -93.76857,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0814",
+  "notes": "Belle Plaine Junior-Senior High School",
+  "origin": "cs1",
+  "place": {
+    "city": "Belle Plaine",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "belleplaineherald.com",
+      "url": "http://belleplaineherald.com/Content/News/News/Article/Squirrel-KOs-Power-Leaves-Belle-Plaine-Area-in-the-Dark/7/48/8826"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel KOs Power, Leaves Belle Plaine, Area in the Dark"
+}

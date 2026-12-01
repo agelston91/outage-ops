@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2201,
+  "date": "2013-06-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5990579,
+    "lat": 49.88307,
+    "lon": -119.48568,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2201",
+  "origin": "cs1",
+  "place": {
+    "city": "Kelowna",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "castanet.net",
+      "url": "http://www.castanet.net/news/Kelowna/94414/Squirrel-triggers-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel triggers power outage"
+}

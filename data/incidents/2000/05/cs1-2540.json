@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2540,
+  "customers": null,
+  "date": "2000-05-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2267057,
+    "lat": 38.72509,
+    "lon": -9.1498,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2540",
+  "notes": "southern half of portugal'",
+  "origin": "cs1",
+  "place": {
+    "city": "Lisbon",
+    "country": "PT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "en.wikipedia.org",
+      "url": "https://en.wikipedia.org/wiki/List_of_major_power_outages#2000"
+    }
+  ],
+  "species": "Stork",
+  "status": "published",
+  "title": "the electrocution of an unfortunate stork, which landed \"on the wrong place at the wrong time\""
+}

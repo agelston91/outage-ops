@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1660,
+  "customers": 1595,
+  "date": "2015-01-27",
+  "date_precision": "day",
+  "duration_min": 96,
+  "geo": {
+    "geonames_id": 4835395,
+    "lat": 41.02649,
+    "lon": -73.62846,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1660",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenwich",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/connecticut/greenwich/power-outages-connecticut-date-report-0"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Hundreds Lose Power"
+}

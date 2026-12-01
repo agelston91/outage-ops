@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1518,
+  "customers": null,
+  "date": "2015-06-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5525577,
+    "lat": 33.57786,
+    "lon": -101.85517,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1518",
+  "origin": "cs1",
+  "place": {
+    "city": "Lubbock",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.kcbd.com",
+      "url": "http://m.kcbd.com/kcbd/db_331352/contentdetail.htm?contentguid=5ZRZAl3O"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Monday morning power outage"
+}

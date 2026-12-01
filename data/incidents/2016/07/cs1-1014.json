@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1014,
+  "customers": 17,
+  "date": "2016-07-15",
+  "date_precision": "day",
+  "duration_min": 51,
+  "geo": {
+    "geonames_id": 4920423,
+    "lat": 41.1306,
+    "lon": -85.12886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1014",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Wayne",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nremc.com",
+      "url": "http://www.nremc.com/content/recent-power-outages"
+    }
+  ],
+  "status": "published",
+  "title": "Recent Power Outages"
+}

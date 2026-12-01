@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2213,
+  "customers": null,
+  "date": "2013-06-17",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 6243926,
+    "lat": -41.51603,
+    "lon": 173.9528,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2213",
+  "origin": "cs1",
+  "place": {
+    "city": "Blenheim",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/marlborough-express/news/8803967/Power-cut-to-homes"
+    }
+  ],
+  "status": "published",
+  "title": "Power cut to homes"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 795,
+  "customers": 80,
+  "date": "2016-12-29",
+  "date_precision": "day",
+  "duration_min": 97,
+  "geo": {
+    "geonames_id": 4845585,
+    "lat": 41.14149,
+    "lon": -73.3579,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0795",
+  "origin": "cs1",
+  "place": {
+    "city": "Westport",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westportnow.com",
+      "url": "http://www.westportnow.com/index.php?/v3/comments/squirrel_knocks_out_power/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Knocks Out Power"
+}

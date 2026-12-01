@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2104,
+  "customers": 1000,
+  "date": "2013-10-13",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5570160,
+    "lat": 40.58654,
+    "lon": -122.39168,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2104",
+  "origin": "cs1",
+  "place": {
+    "city": "Redding",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "redding.com",
+      "url": "http://www.redding.com/news/2013/oct/11/several-hundred-reu-customers-without-power-reddin/"
+    }
+  ],
+  "status": "published",
+  "title": "REU: Squirrel jumping on power lines knocks out power for about 1,000 customers"
+}

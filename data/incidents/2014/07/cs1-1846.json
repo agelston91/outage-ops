@@ -1,0 +1,36 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1846,
+  "customers": null,
+  "date": "2014-07-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4160021,
+    "lat": 30.33218,
+    "lon": -81.65565,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1846",
+  "notes": "mentioned in article about different snake caused outage",
+  "origin": "cs1",
+  "place": {
+    "city": "Jacksonville",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "jacksonville.com",
+      "url": "http://jacksonville.com/news/crime/2014-07-22/story/snake-causes-power-outage-st-johns-town-center-jacksonville"
+    }
+  ],
+  "species": "Rattlesnake",
+  "status": "published",
+  "title": "Slithering culprit leaves St. Johns Town Center shoppers, diners in the dark Tuesday evening"
+}

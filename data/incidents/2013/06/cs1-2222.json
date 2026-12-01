@@ -1,0 +1,31 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2222,
+  "date": "2013-06-13",
+  "date_precision": "day",
+  "geo": {
+    "lat": 34.98837,
+    "lon": -80.53073,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-2222",
+  "origin": "cs1",
+  "place": {
+    "city": "Union County",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbtv.com",
+      "url": "http://www.wbtv.com/story/22581245/snake-in-power-equipment-causes-outage-to-thousands-in-union-co"
+    }
+  ],
+  "status": "published",
+  "title": "Snake in power equipment causes outage to thousands in Union Co"
+}

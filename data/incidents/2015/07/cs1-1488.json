@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1488,
+  "customers": 1600,
+  "date": "2015-07-05",
+  "date_precision": "day",
+  "duration_min": 79,
+  "geo": {
+    "geonames_id": 4103117,
+    "lat": 35.90007,
+    "lon": -90.58205,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1488",
+  "origin": "cs1",
+  "place": {
+    "city": "Brookland",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.wmctv.com",
+      "url": "http://m.wmctv.com/wmctv/pm_/contentdetail.htm?contentguid=od:1X0fIgSm"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage at substation"
+}

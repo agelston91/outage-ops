@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2387,
+  "customers": 110,
+  "date": "2011-06-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4835395,
+    "lat": 41.02649,
+    "lon": -73.62846,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2387",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenwich",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/news/article/More-than-2-000-in-Greenwich-still-without-power-1417402.php"
+    }
+  ],
+  "status": "published",
+  "title": "More than 2,000 in Greenwich still without power"
+}

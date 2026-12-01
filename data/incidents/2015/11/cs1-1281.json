@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1281,
+  "customers": 9900,
+  "date": "2015-11-26",
+  "date_precision": "day",
+  "duration_min": 77,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1281",
+  "origin": "cs1",
+  "place": {
+    "city": "Los Angeles",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbclosangeles.com",
+      "url": "http://www.nbclosangeles.com/news/local/Wayward-Squirrel-Triggers-Power-Outage-that-Affects-9900-Customers-355221011.html"
+    }
+  ],
+  "status": "published",
+  "title": "Wayward Squirrel Triggers Power Outage That Affects 9,900 Customers"
+}

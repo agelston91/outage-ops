@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 985,
+  "customers": null,
+  "date": "2016-08-05",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 50.45008,
+    "lon": -104.6178,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0985",
+  "origin": "cs1",
+  "place": {
+    "city": "Rosemont",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westcentralonline.com",
+      "url": "http://www.westcentralonline.com/local/power-outage-on-thursday"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage on Thursday"
+}

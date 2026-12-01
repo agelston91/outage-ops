@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2478,
+  "customers": 10000,
+  "date": "2008-07-16",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5809844,
+    "lat": 47.60621,
+    "lon": -122.33207,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2478",
+  "origin": "cs1",
+  "place": {
+    "city": "Seattle",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "seattlepi.com",
+      "url": "http://www.seattlepi.com/local/article/Owl-causes-power-outage-in-Shoreline-1279460.php"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Owl causes power outage in Shoreline"
+}

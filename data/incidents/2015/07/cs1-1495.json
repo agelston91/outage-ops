@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1495,
+  "customers": 4000,
+  "date": "2015-07-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4782167,
+    "lat": 37.27097,
+    "lon": -79.94143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1495",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wdbj7.com",
+      "url": "http://www.wdbj7.com/news/local/roanoke/power-outages-affecting-christiansburg-roanoke-areas/33950840"
+    }
+  ],
+  "status": "published",
+  "title": "Power outages affecting Christiansburg, Roanoke areas"
+}

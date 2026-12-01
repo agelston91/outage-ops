@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 613,
+  "customers": null,
+  "date": "2017-05-26",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4260223,
+    "lat": 39.09089,
+    "lon": -84.84995,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0613",
+  "origin": "cs1",
+  "place": {
+    "city": "Lawrenceburg",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "eaglecountryonline.com",
+      "url": "http://eaglecountryonline.com/local-article/nuts-power-went-out-in-lawrenceburg/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "traffic_signals"
+  ],
+  "title": "Nuts! Power Went Out In Lawrenceburg"
+}

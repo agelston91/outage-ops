@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 289,
+  "customers": null,
+  "date": "2017-11-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4590739,
+    "lat": 33.76321,
+    "lon": -81.24482,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0289",
+  "origin": "cs1",
+  "place": {
+    "city": "Pelion",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "foxcarolina.com",
+      "url": "http://www.foxcarolina.com/story/36863009/renegade-squirrel-cause-of-large-40-acre-fire-in-pelion-officials-say"
+    },
+    {
+      "publisher": "wrdw.com",
+      "url": "http://www.wrdw.com/content/news/Squirrel-to-blame-for-fire-that-burned-40-acres-caused-11000-in-damage-458056193.html"
+    }
+  ],
+  "status": "published",
+  "title": "Renegade squirrel cause of large 40-acre fire in Pelion, officials say"
+}

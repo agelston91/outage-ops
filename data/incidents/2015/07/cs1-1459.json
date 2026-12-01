@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1459,
+  "customers": 2000,
+  "date": "2015-07-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5372253,
+    "lat": 37.30216,
+    "lon": -120.48297,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1459",
+  "origin": "cs1",
+  "place": {
+    "city": "Merced",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercedsunstar.com",
+      "url": "http://www.mercedsunstar.com/news/local/article28866739.html"
+    }
+  ],
+  "status": "published",
+  "title": "Merced power outage affects 2,000 customers"
+}

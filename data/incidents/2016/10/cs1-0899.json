@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 899,
+  "customers": 1800,
+  "date": "2016-10-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5002344,
+    "lat": 41.91643,
+    "lon": -83.39771,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0899",
+  "origin": "cs1",
+  "place": {
+    "city": "Monroe",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "monroenews.com",
+      "url": "http://www.monroenews.com/news/20161008/power-restored-in-southeastern-monroe-county"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in southeastern Monroe County"
+}

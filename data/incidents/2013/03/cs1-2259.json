@@ -1,0 +1,32 @@
+{
+  "agent": "bat",
+  "cause": "animal",
+  "cs1_row": 2259,
+  "date": "2013-03-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6354957,
+    "lat": -25.28762,
+    "lon": 152.76936,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2259",
+  "origin": "cs1",
+  "place": {
+    "city": "Hervey Bay",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "frasercoastchronicle.com.au",
+      "url": "http://www.frasercoastchronicle.com.au/news/bats-cause-blackout-1700-homes-hervey-bay/1795629/"
+    }
+  ],
+  "status": "published",
+  "title": "Bats cause blackout to 1700 homes in Hervey Bay"
+}

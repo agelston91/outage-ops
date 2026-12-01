@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 108,
+  "customers": 3560,
+  "date": "2018-07-11",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "lat": 42.96336,
+    "lon": -85.66809,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0108",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Rapids",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "woodtv.com",
+      "url": "https://www.woodtv.com/news/kent-county/3-500-customers-without-power-in-grand-rapids-wyoming/1295308575"
+    }
+  ],
+  "status": "published",
+  "title": "Consumers: Animal to blame for outage in GR, Wyoming"
+}

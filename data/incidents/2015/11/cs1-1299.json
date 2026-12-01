@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1299,
+  "customers": 2979,
+  "date": "2015-11-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5197079,
+    "lat": 40.03788,
+    "lon": -76.30551,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1299",
+  "origin": "cs1",
+  "place": {
+    "city": "Lancaster",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "lancasteronline.com",
+      "url": "http://lancasteronline.com/news/local/almost-all-power-restored-in-latest-power-outage-saturday-in/article_08cad990-8ac9-11e5-85e7-9349407d52ab.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in latest power outage Saturday in Lancaster city"
+}

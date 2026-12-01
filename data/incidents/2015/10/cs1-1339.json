@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1339,
+  "customers": 600,
+  "date": "2015-10-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4299670,
+    "lat": 37.3281,
+    "lon": -87.49889,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1339",
+  "origin": "cs1",
+  "place": {
+    "city": "Madisonville",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "messenger-inquirer.com",
+      "url": "http://www.messenger-inquirer.com/news/local/bird-causes-power-outage-to-parts-of-madisonville/article_ac54c278-52c3-5ad7-ab04-66a340970d27.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage to parts of Madisonville"
+}

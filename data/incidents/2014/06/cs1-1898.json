@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1898,
+  "customers": 133,
+  "date": "2014-06-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5213681,
+    "lat": 40.79339,
+    "lon": -77.86,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1898",
+  "origin": "cs1",
+  "place": {
+    "city": "State College",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "statecollege.com",
+      "url": "http://www.statecollege.com/news/local-news/power-restored-after-college-heights-outage,1459585/"
+    }
+  ],
+  "status": "published",
+  "title": "Power Restored After College Heights Outage"
+}

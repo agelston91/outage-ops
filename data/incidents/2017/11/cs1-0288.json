@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 288,
+  "customers": 450,
+  "date": "2017-11-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4936812,
+    "lat": 42.58342,
+    "lon": -71.8023,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0288",
+  "origin": "cs1",
+  "place": {
+    "city": "Fitchburg",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/931224347318083585"
+    }
+  ],
+  "status": "published",
+  "title": "All #FitchburgMA customers have been restored. The outage was caused by a squirrel."
+}

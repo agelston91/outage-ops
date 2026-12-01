@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1673,
+  "customers": 27,
+  "date": "2015-01-12",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4274277,
+    "lat": 38.97167,
+    "lon": -95.23525,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1673",
+  "origin": "cs1",
+  "place": {
+    "city": "Lawrence",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "www2.ljworld.com",
+      "url": "http://www2.ljworld.com/news/2015/jan/12/power-outages-monday-leave-hundreds-without-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Electrical outages on Monday leave hundreds without power"
+}

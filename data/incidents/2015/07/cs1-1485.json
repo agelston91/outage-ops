@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1485,
+  "customers": null,
+  "date": "2015-07-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4253387,
+    "lat": 38.86116,
+    "lon": -90.09761,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1485",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Wood River",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thetelegraph.com",
+      "url": "https://thetelegraph.com/archive/60221/news-local-article_5484bd6a-7ccb-56a8-8352-b71a2fbd5124-html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird on a wire sparks fire, power outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 925,
+  "customers": 9246,
+  "date": "2016-09-19",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4761166,
+    "lat": 37.40986,
+    "lon": -76.52662,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0925",
+  "origin": "cs1",
+  "place": {
+    "city": "Gloucester Courthouse",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wavy.com",
+      "url": "http://wavy.com/2016/09/19/snake-causes-massive-power-outage-in-gloucester-county/"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes massive power outage in Gloucester County"
+}

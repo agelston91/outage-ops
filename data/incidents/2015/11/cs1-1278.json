@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1278,
+  "customers": null,
+  "date": "2015-11-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4839822,
+    "lat": 41.1176,
+    "lon": -73.4079,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1278",
+  "notes": "Christmas",
+  "origin": "cs1",
+  "place": {
+    "city": "Norwalk",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcnewyork.com",
+      "url": "http://www.nbcnewyork.com/news/local/Norwalk-Connecticut-Blames-Squirrel-Christmas-Tree-Snafu-Fairfield-359500661.html"
+    }
+  ],
+  "status": "published",
+  "title": "Connecticut City Blames Squirrels for Christmas Tree Snafu"
+}

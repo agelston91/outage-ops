@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 918,
+  "customers": 2400,
+  "date": "2016-09-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5811696,
+    "lat": 47.65966,
+    "lon": -117.42908,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0918",
+  "origin": "cs1",
+  "place": {
+    "city": "Spokane",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "myfoxspokane.com",
+      "url": "http://www.myfoxspokane.com/squirrel-knocks-out-power-to-thousands-of-avista-customers/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to thousands of Avista customers"
+}

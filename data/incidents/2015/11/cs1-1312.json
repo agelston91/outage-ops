@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1312,
+  "customers": 270,
+  "date": "2015-11-03",
+  "date_precision": "day",
+  "duration_min": 105,
+  "geo": {
+    "lat": 43.21681,
+    "lon": -79.76633,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1312",
+  "origin": "cs1",
+  "place": {
+    "city": "Stony Creek",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/hamilton/news/power-outage-from-animal-contact-for-270-east-mountain-homes-1.3301207"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage from 'animal contact' for 270 east Mountain homes"
+}

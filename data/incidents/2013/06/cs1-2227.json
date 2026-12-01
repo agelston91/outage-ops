@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2227,
+  "date": "2013-06-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4997787,
+    "lat": 42.29171,
+    "lon": -85.58723,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2227",
+  "origin": "cs1",
+  "place": {
+    "city": "Kalamazoo",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "freep.com",
+      "url": "http://www.freep.com/article/20130609/NEWS06/306090133/squirrel-power-outage-kalamazoo"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in parts of Kalamazoo"
+}

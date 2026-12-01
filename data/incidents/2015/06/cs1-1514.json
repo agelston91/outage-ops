@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1514,
+  "customers": null,
+  "date": "2015-06-17",
+  "date_precision": "day",
+  "duration_min": 175,
+  "geo": {
+    "geonames_id": 5711789,
+    "lat": 42.19458,
+    "lon": -122.70948,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1514",
+  "origin": "cs1",
+  "place": {
+    "city": "Ashland",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.dailytidings.com",
+      "url": "http://m.dailytidings.com/article/20150615/NEWS/150619847"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon shorts out power supply"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2058,
+  "customers": 1400,
+  "date": "2013-12-03",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 5992500,
+    "lat": 44.22976,
+    "lon": -76.48098,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2058",
+  "origin": "cs1",
+  "place": {
+    "city": "Kingston",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "983flyfm.com",
+      "url": "http://www.983flyfm.com/News/Headlines/Power-Outage-Affects-14-000-in-Kingston-and-Napane"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage Affects 14,000 in Kingston and Napanee"
+}

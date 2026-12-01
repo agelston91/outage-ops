@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1525,
+  "customers": null,
+  "date": "2015-06-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6119109,
+    "lat": 50.45008,
+    "lon": -104.6178,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1525",
+  "origin": "cs1",
+  "place": {
+    "city": "Regina",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/saskatchewan/power-outage-hits-regina-again-1.3108664"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage hits Regina, again"
+}

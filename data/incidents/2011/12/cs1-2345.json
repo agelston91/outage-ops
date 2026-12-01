@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2345,
+  "date": "2011-12-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5157064,
+    "lat": 40.96367,
+    "lon": -81.33122,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-2345",
+  "origin": "cs1",
+  "place": {
+    "city": "Hartville",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "cantonrep.com",
+      "url": "http://www.cantonrep.com/news/x704939947/Blown-fuse-squirrel-cause-localized-power-outages"
+    }
+  ],
+  "status": "published",
+  "title": "Blown fuse, squirrel cause localized power outages"
+}

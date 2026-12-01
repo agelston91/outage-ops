@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 994,
+  "customers": null,
+  "date": "2016-08-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 44.26006,
+    "lon": -72.57539,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0994",
+  "origin": "cs1",
+  "place": {
+    "city": "Montpellier",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/greenmtnpower/status/760080871139540992"
+    }
+  ],
+  "status": "published",
+  "title": "OUTAGE UPDATE: Crews working - goal to have power restored by 10 in #montp #vt Squirrel caused outage at the substation."
+}

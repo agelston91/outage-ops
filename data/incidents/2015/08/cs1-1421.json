@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1421,
+  "customers": 5700,
+  "date": "2015-08-24",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 41.20893,
+    "lon": -86.115,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1421",
+  "origin": "cs1",
+  "place": {
+    "city": "Tippecanoe",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wlfi.com",
+      "url": "http://wlfi.com/2015/08/24/traffic-lights-go-dark-after-power-outage-in-wl/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after outage in West Lafayette"
+}

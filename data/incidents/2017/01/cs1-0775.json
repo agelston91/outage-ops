@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 775,
+  "customers": 2242,
+  "date": "2017-01-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5287565,
+    "lat": 35.14778,
+    "lon": -114.5683,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0775",
+  "origin": "cs1",
+  "place": {
+    "city": "Bullhead City",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "mohavedailynews.com",
+      "url": "http://www.mohavedailynews.com/news/power-in-neighborhood-knocked-out-twice/article_6564ac2c-de23-11e6-967a-47f098d23699.html"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Power in neighborhood knocked out twice"
+}

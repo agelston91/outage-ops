@@ -1,0 +1,33 @@
+{
+  "agent": "possum",
+  "cause": "animal",
+  "cs1_row": 1831,
+  "customers": 1,
+  "date": "2014-08-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2158177,
+    "lat": -37.814,
+    "lon": 144.96332,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1831",
+  "origin": "cs1",
+  "place": {
+    "city": "Melbourne",
+    "country": "AU"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "heraldsun.com.au",
+      "url": "http://www.heraldsun.com.au/leader/east/elderly-couple-face-freezing-night-without-heating-after-possum-cuts-power-to-home/story-fngnvlxu-1227010519579"
+    }
+  ],
+  "status": "published",
+  "title": "Possum cuts power to home"
+}

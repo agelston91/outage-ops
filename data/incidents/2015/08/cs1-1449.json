@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1449,
+  "customers": 376,
+  "date": "2015-08-03",
+  "date_precision": "day",
+  "duration_min": 80,
+  "geo": {
+    "geonames_id": 5793427,
+    "lat": 47.81065,
+    "lon": -122.37736,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1449",
+  "origin": "cs1",
+  "place": {
+    "city": "Edmonds",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "myedmondsnews.com",
+      "url": "http://myedmondsnews.com/2015/08/errant-squirrel-causes-monday-morning-power-outage-downtown/"
+    }
+  ],
+  "status": "published",
+  "title": "Errant squirrel causes Monday morning power outage downtown"
+}

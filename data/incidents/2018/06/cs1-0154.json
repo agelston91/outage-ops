@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 154,
+  "customers": 2000,
+  "date": "2018-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4759556,
+    "lat": 37.36375,
+    "lon": -79.28975,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0154",
+  "origin": "cs1",
+  "place": {
+    "city": "Forest",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wset.com",
+      "url": "http://wset.com/news/local/thousands-without-power-in-forest-due-to-a-bird"
+    }
+  ],
+  "status": "published",
+  "title": "Thousands without power in Forest due to a bird"
+}

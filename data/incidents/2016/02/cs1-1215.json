@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1215,
+  "customers": null,
+  "date": "2016-02-16",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5412230,
+    "lat": 39.1911,
+    "lon": -106.81754,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1215",
+  "origin": "cs1",
+  "place": {
+    "city": "Aspen",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "aspentimes.com",
+      "url": "http://www.aspentimes.com/news/20666842-113/raven-on-power-line-causes-outage-in-downtown"
+    }
+  ],
+  "species": "Raven",
+  "status": "published",
+  "title": "Raven on power line causes outage in downtown Aspen"
+}

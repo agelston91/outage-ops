@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1861,
+  "date": "2014-07-08",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5731371,
+    "lat": 45.52289,
+    "lon": -122.98983,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1861",
+  "origin": "cs1",
+  "place": {
+    "city": "Hillsboro",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "kgw.com",
+      "url": "http://www.kgw.com/errors/404/"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage leads to car crashes in Hillsboro"
+}

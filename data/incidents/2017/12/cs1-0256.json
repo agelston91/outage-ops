@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 256,
+  "customers": null,
+  "date": "2017-12-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4677008,
+    "lat": 30.67436,
+    "lon": -96.36996,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0256",
+  "origin": "cs1",
+  "place": {
+    "city": "Bryan",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BTU_BryanTX/status/942502503840706570"
+    }
+  ],
+  "status": "published",
+  "title": "The cause of the outage on Hicks Lane is a squirrel contacting a line."
+}

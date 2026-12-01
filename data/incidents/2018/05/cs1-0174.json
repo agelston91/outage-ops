@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 174,
+  "customers": 600,
+  "date": "2018-05-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4379966,
+    "lat": 37.30588,
+    "lon": -89.51815,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0174",
+  "origin": "cs1",
+  "place": {
+    "city": "Cape Girardeau",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kfvs12.com",
+      "url": "http://www.kfvs12.com/story/38259334/birds-nest-fire-down-power-line-caused-electrical-fires-at-cape-girardeau-businesses"
+    }
+  ],
+  "status": "published",
+  "title": "Bird's nest fire, down power line caused electrical fires at Cape Girardeau businesses"
+}

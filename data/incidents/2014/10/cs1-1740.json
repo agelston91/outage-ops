@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1740,
+  "customers": 3375,
+  "date": "2014-10-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5003132,
+    "lat": 43.23418,
+    "lon": -86.24839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1740",
+  "origin": "cs1",
+  "place": {
+    "city": "Muskegon",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/muskegon/index.ssf/2014/10/power_out_for_3400_customers_i.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Power out for 3,400 customers in Muskegon Community College, Muskegon Township area"
+}

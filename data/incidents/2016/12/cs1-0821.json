@@ -1,0 +1,41 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 821,
+  "customers": null,
+  "date": "2016-12-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5088262,
+    "lat": 42.93369,
+    "lon": -72.27814,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0821",
+  "origin": "cs1",
+  "place": {
+    "city": "Keene",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sentinelsource.com",
+      "url": "http://www.sentinelsource.com/news/local/squirrel-the-culprit-behind-outage-at-top-of-keene-christmas/article_0fcee0c6-3e2a-5743-ab14-908cb10a156a.html"
+    },
+    {
+      "publisher": "sentinelsource.com",
+      "url": "http://www.sentinelsource.com/news/local/a-gnawing-pain-this-year-tree-lighters-ready-for-wire/article_a7fbb720-b7ea-5fea-ba9b-bf28d298a83f.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Squirrel the culprit behind outage at top of Keene Christmas tree"
+}

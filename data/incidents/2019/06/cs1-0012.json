@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 12,
+  "customers": null,
+  "date": "2019-06-03",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 7268049,
+    "lat": 13.44761,
+    "lon": 144.80109,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0012",
+  "origin": "cs1",
+  "place": {
+    "city": "Mangilao",
+    "country": "GU"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "postguam.com",
+      "url": "https://www.postguam.com/news/local/gpa-electrocuted-cat-caused-outage/article_141178c4-8505-11e9-b8e3-830692cf65de.html"
+    }
+  ],
+  "status": "published",
+  "title": "GPA: Electrocuted cat caused outage"
+}

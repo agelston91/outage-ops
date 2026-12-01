@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 553,
+  "date": "2017-06-21",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4408117,
+    "lat": 37.14644,
+    "lon": -92.76878,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0553",
+  "origin": "cs1",
+  "place": {
+    "city": "Seymour",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "webstercountycitizen.com",
+      "url": "http://www.webstercountycitizen.com/news/article_ef1ca256-5ba7-11e7-ab50-eff12470bbce.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels the culprit for power outages"
+}

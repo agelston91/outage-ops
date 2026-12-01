@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1319,
+  "customers": 950,
+  "date": "2015-11-01",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 41.28148,
+    "lon": -73.49818,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1319",
+  "origin": "cs1",
+  "place": {
+    "city": "Ridgedield",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.hamlethub.com",
+      "url": "http://news.hamlethub.com/ridgefield/life/49782-squirrel-causes-9-of-ridgefield-to-lose-power-today"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes 9% of Ridgefield to lose power today"
+}

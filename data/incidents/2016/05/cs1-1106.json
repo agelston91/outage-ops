@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1106,
+  "customers": null,
+  "date": "2016-05-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4933002,
+    "lat": 42.1487,
+    "lon": -72.60787,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1106",
+  "origin": "cs1",
+  "place": {
+    "city": "Chicopee",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "adweek.com",
+      "url": "http://www.adweek.com/tvspy/squirrel-takes-massachusetts-station-off-the-air/170945"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "broadcast"
+  ],
+  "title": "Squirrel Takes Massachusetts Station Off the Air"
+}

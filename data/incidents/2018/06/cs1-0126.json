@@ -1,0 +1,32 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 126,
+  "date": "2018-06-26",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5856195,
+    "lat": 21.30694,
+    "lon": -157.85833,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0126",
+  "origin": "cs1",
+  "place": {
+    "city": "Honolulu",
+    "country": "US",
+    "region": "HI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "medium.com",
+      "url": "https://medium.com/@PoweringHawaii/oh-rats-two-recent-outages-linked-to-rodents-fb852b4a45fb"
+    }
+  ],
+  "status": "published",
+  "title": "Oh rats! Two recent outages linked to rodents"
+}

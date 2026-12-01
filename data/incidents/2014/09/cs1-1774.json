@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1774,
+  "customers": 1000,
+  "date": "2014-09-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4273299,
+    "lat": 38.06084,
+    "lon": -97.92977,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1774",
+  "origin": "cs1",
+  "place": {
+    "city": "Hutchinson",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "m.hutchnews.com",
+      "url": "http://m.hutchnews.com/news/local_state_news/hutchinson-power-outage-blamed-on-squirrel/article_354385a1-f158-5bf6-afeb-d3f83ddaf4d8.html"
+    }
+  ],
+  "status": "published",
+  "title": "Hutchinson power outage blamed on squirrel"
+}

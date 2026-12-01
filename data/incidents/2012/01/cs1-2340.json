@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2340,
+  "date": "2012-01-30",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5059836,
+    "lat": 46.91054,
+    "lon": -98.70844,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2340",
+  "origin": "cs1",
+  "place": {
+    "city": "Jamestown",
+    "country": "US",
+    "region": "ND"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newsdakota.com",
+      "url": "http://www.newsdakota.com/2012/01/30/squirrel-causes-jamestown-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Jamestown Power Outage"
+}

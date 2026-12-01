@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 563,
+  "customers": null,
+  "date": "2017-06-14",
+  "date_precision": "day",
+  "duration_min": 128,
+  "geo": {
+    "geonames_id": 1273294,
+    "lat": 28.65195,
+    "lon": 77.23149,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0563",
+  "origin": "cs1",
+  "place": {
+    "city": "Delhi",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hindustantimes.com",
+      "url": "http://www.hindustantimes.com/delhi-news/delhi-metro-trains-running-slow-on-blue-line-huge-crowds-form-at-stations/story-4pQgyHa4f2VTYy0BPytlCL.html"
+    }
+  ],
+  "species": "Eagle",
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Delhi Metro services resume three hours after bird snaps Blue Line cable"
+}

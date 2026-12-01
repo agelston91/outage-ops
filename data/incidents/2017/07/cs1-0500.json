@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 500,
+  "customers": 1400,
+  "date": "2017-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4357141,
+    "lat": 39.64176,
+    "lon": -77.71999,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0500",
+  "origin": "cs1",
+  "place": {
+    "city": "Hagerstown",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "heraldmailmedia.com",
+      "url": "http://www.heraldmailmedia.com/news/local/official-animal-likely-caused-hagerstown-power-outage/article_eef5a426-bbea-5838-a8ae-7b8dbb6af415.html"
+    }
+  ],
+  "status": "published",
+  "title": "Official: Animal likely caused Hagerstown power outage"
+}

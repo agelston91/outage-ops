@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1728,
+  "customers": 14800,
+  "date": "2014-11-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1728",
+  "origin": "cs1",
+  "place": {
+    "city": "Los Angeles",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mynewsla.com",
+      "url": "http://mynewsla.com/life/2014/11/07/bird-causes-large-power-outage-mid-city-los-angeles-area/"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Bird causes large power outage in Mid-City area of Los Angeles"
+}

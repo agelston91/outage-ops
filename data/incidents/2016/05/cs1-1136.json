@@ -1,0 +1,34 @@
+{
+  "agent": "bat",
+  "cause": "animal",
+  "cs1_row": 1136,
+  "customers": null,
+  "date": "2016-05-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2147714,
+    "lat": -33.86785,
+    "lon": 151.20732,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1136",
+  "origin": "cs1",
+  "place": {
+    "city": "Eurobodalla Shire",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wattelectricalnews.com",
+      "url": "http://www.wattelectricalnews.com/NEWS/Bat-outages-continue-in-Eurobodalla/31593"
+    }
+  ],
+  "status": "published",
+  "title": "Bat outages continue in Eurobodalla"
+}

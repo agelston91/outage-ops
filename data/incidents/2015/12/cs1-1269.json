@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1269,
+  "customers": 3000,
+  "date": "2015-12-11",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4387496,
+    "lat": 38.84671,
+    "lon": -91.94796,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1269",
+  "origin": "cs1",
+  "place": {
+    "city": "Fulton",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abc17news.com",
+      "url": "http://www.abc17news.com/news/squirrel-suspected-after-parts-of-fulton-lose-power/36917964"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed after thousands lose electricity in Fulton"
+}

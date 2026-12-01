@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1748,
+  "customers": null,
+  "date": "2014-10-22",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4264617,
+    "lat": 38.95922,
+    "lon": -85.89025,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1748",
+  "origin": "cs1",
+  "place": {
+    "city": "Seymour",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbiw.com",
+      "url": "http://www.wbiw.com/local/archive/2014/10/squirrel-caused-power-outage-in-seymour.php"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Caused Power Outage In Seymour"
+}

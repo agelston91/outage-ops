@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 462,
+  "customers": null,
+  "date": "2017-07-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5810988,
+    "lat": 47.91288,
+    "lon": -122.09818,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0462",
+  "origin": "cs1",
+  "place": {
+    "city": "Snohomish",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "komonews.com",
+      "url": "http://komonews.com/news/local/crews-work-quickly-after-bird-chews-through-power-pole-in-snohomish-co"
+    }
+  ],
+  "status": "published",
+  "title": "Crews work quickly after bird pecks through power pole in Snohomish Co."
+}

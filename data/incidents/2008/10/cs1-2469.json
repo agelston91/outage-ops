@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2469,
+  "customers": 155,
+  "date": "2008-10-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5811696,
+    "lat": 47.65966,
+    "lon": -117.42908,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2469",
+  "notes": "fiery chain reaction that led to a power line collapse, car fire, natural gas fire and a power outage",
+  "origin": "cs1",
+  "place": {
+    "city": "Spokane",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kxly.com",
+      "url": "http://www.kxly.com/Global/story.asp?S=9145810&nav=menu683_2_7"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel leaves trail of destruction in its wake"
+}

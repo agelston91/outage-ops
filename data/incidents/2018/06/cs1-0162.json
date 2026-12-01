@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 162,
+  "customers": 563,
+  "date": "2018-06-06",
+  "date_precision": "day",
+  "duration_min": 33,
+  "geo": {
+    "geonames_id": 4292826,
+    "lat": 36.99588,
+    "lon": -85.91192,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0162",
+  "origin": "cs1",
+  "place": {
+    "city": "Glasgow",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "glasgowdailytimes.com",
+      "url": "http://www.glasgowdailytimes.com/news/gepb-power-outage-due-to-bird-that-tripped-circuit-breaker/article_7819a5de-69a5-11e8-bdad-138efe6581d0.html"
+    }
+  ],
+  "status": "published",
+  "title": "GEPB power outage due to bird that tripped circuit breaker"
+}

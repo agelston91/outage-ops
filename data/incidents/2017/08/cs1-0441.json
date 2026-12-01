@@ -1,0 +1,35 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 441,
+  "customers": null,
+  "date": "2017-08-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2761369,
+    "lat": 48.20849,
+    "lon": 16.37208,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0441",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Styria",
+    "country": "AT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "20min.ch",
+      "url": "http://www.20min.ch/wissen/news/story/18314461"
+    }
+  ],
+  "status": "published",
+  "title": "Ratte legt österreichisches Kraftwerk lahm"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1267,
+  "customers": 3600,
+  "date": "2015-12-13",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 41.52364,
+    "lon": -90.57764,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1267",
+  "origin": "cs1",
+  "place": {
+    "city": "Davenport",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wqad.com",
+      "url": "http://wqad.com/2015/12/13/widespread-power-outages-reported-in-the-quad-cities/"
+    }
+  ],
+  "status": "published",
+  "title": "Widespread power outages surrounding the Quad Cities"
+}

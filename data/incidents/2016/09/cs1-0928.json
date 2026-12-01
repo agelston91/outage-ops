@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 928,
+  "customers": null,
+  "date": "2016-09-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3247449,
+    "lat": 50.77664,
+    "lon": 6.08342,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0928",
+  "origin": "cs1",
+  "place": {
+    "city": "Aachen",
+    "country": "DE",
+    "region": "Ruhr"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "derwesten.de",
+      "url": "http://www.derwesten.de/staedte/essen/massive-verspaetungen-bei-der-bahn-im-revier-id12199228.html"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "S-Bahn evacuated - S6 probably disturbed until 22:00"
+}

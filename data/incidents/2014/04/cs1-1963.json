@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1963,
+  "customers": null,
+  "date": "2014-04-27",
+  "date_precision": "day",
+  "duration_min": 43,
+  "geo": {
+    "geonames_id": 2885679,
+    "lat": 47.66033,
+    "lon": 9.17582,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1963",
+  "origin": "cs1",
+  "place": {
+    "city": "Konstanz",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "konstanz.de",
+      "url": "http://www.konstanz.de/rathaus/medienportal/mitteilungen/06406/index.html"
+    }
+  ],
+  "status": "published",
+  "title": "Rat ensures power outage"
+}

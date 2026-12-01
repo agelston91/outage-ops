@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1329,
+  "customers": null,
+  "date": "2015-10-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 34.55372,
+    "lon": -94.3391,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1329",
+  "notes": "1 acre fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Potter",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.arkansasonline.com",
+      "url": "http://m.arkansasonline.com/news/2015/oct/20/squirrel-shorts-out-transformer-polk-county-causin/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes 1-acre grass fire in Polk County"
+}

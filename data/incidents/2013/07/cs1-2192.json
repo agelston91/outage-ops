@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2192,
+  "date": "2013-07-10",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4581833,
+    "lat": 32.21632,
+    "lon": -80.75261,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2192",
+  "origin": "cs1",
+  "place": {
+    "city": "Hilton Head",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "islandpacket.com",
+      "url": "http://www.islandpacket.com/2013/07/10/2573253/palmetto-electric-outages-reported.html"
+    }
+  ],
+  "status": "published",
+  "title": "Palmetto Electric outages reported in Beaufort County"
+}

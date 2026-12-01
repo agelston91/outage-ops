@@ -1,0 +1,32 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1770,
+  "date": "2014-10-01",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4560349,
+    "lat": 39.95238,
+    "lon": -75.16362,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1770",
+  "origin": "cs1",
+  "place": {
+    "city": "Philadelphia",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "philadelphia.cbslocal.com",
+      "url": "http://philadelphia.cbslocal.com/2014/09/30/juniata-deals-with-dead-raccoon-rotting-in-overhead-wires-for-two-weeks/"
+    }
+  ],
+  "status": "published",
+  "title": "Eww! Juniata Deals With Dead Raccoon, Rotting In Overhead Wires For Two Weeks"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 709,
+  "customers": 900,
+  "date": "2017-03-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.60431,
+    "lon": -78.63167,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0709",
+  "origin": "cs1",
+  "place": {
+    "city": "Buffalo Junction",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "facebook.com",
+      "url": "https://www.facebook.com/mecklenburgelectriccooperative/posts/1405483746169338"
+    }
+  ],
+  "status": "published",
+  "title": "a squirrel on a transformer causing the outage affecting 900 members"
+}

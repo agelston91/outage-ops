@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 498,
+  "customers": 2500,
+  "date": "2017-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6173031,
+    "lat": 52.83329,
+    "lon": -119.2525,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0498",
+  "origin": "cs1",
+  "place": {
+    "city": "Valemount",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/bchydro/status/885914977911144448"
+    }
+  ],
+  "status": "published",
+  "title": "Update #Valemount outage: crews have restored power after an outage caused by a bird at the substation."
+}

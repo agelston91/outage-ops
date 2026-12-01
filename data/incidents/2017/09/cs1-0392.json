@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 392,
+  "customers": null,
+  "date": "2017-09-08",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4902476,
+    "lat": 41.5067,
+    "lon": -90.51513,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0392",
+  "origin": "cs1",
+  "place": {
+    "city": "Moline",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ourquadcities.com",
+      "url": "http://www.ourquadcities.com/news/morning-4-moline-power-outage-school-checks-issued-big-fat-greek-festival-tractor-parade-show/806885185"
+    }
+  ],
+  "status": "published",
+  "title": "Morning 4: Moline power outage, school checks issued, Big Fat Greek festival, Tractor Parade & Show"
+}

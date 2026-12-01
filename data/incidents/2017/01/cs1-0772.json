@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 772,
+  "customers": 2242,
+  "date": "2017-01-20",
+  "date_precision": "day",
+  "duration_min": 103,
+  "geo": {
+    "geonames_id": 5287565,
+    "lat": 35.14778,
+    "lon": -114.5683,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0772",
+  "origin": "cs1",
+  "place": {
+    "city": "Bullhead City",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "mohavedailynews.com",
+      "url": "http://www.mohavedailynews.com/news/bird-causes-third-mec-outage/article_314a1f56-dede-11e6-a6ee-4f4c1b7a61ad.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes third MEC outage"
+}

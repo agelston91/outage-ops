@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1932,
+  "customers": 2007,
+  "date": "2014-05-26",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4560349,
+    "lat": 39.95238,
+    "lon": -75.16362,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1932",
+  "origin": "cs1",
+  "place": {
+    "city": "Philadelphia",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcphiladelphia.com",
+      "url": "http://www.nbcphiladelphia.com/news/breaking/North-Philly-Power-Outage-260654441.html"
+    }
+  ],
+  "status": "published",
+  "title": "Chewed Wires Knock Out Power to Thousands"
+}

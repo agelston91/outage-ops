@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1458,
+  "customers": 2005,
+  "date": "2015-07-28",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "lat": 33.90448,
+    "lon": -78.97615,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1458",
+  "origin": "cs1",
+  "place": {
+    "city": "Horry County",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wistv.com",
+      "url": "http://www.wistv.com/story/29656150/snake-to-blame-for-more-than-2000-people-without-power"
+    }
+  ],
+  "status": "published",
+  "title": "Snake to blame for more than 2,000 people without power"
+}

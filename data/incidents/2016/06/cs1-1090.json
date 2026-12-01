@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1090,
+  "customers": 1500,
+  "date": "2016-06-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 33.58426,
+    "lon": -102.16323,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1090",
+  "notes": "sparked a small fire at an electricity substation.",
+  "origin": "cs1",
+  "place": {
+    "city": "Smyer",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lubbockonline.com",
+      "url": "http://lubbockonline.com/filed-online/2016-06-06/critter-blamed-power-outage-affecting-1500-plus-near-smyer#"
+    }
+  ],
+  "status": "published",
+  "title": "Critter' blamed for power outage affecting 1,500-plus near Smyer"
+}

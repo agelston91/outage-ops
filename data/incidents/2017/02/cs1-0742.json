@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 742,
+  "customers": null,
+  "date": "2017-02-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5187247,
+    "lat": 40.31011,
+    "lon": -75.12989,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0742",
+  "origin": "cs1",
+  "place": {
+    "city": "Doylestown",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesleader.com",
+      "url": "http://timesleader.com/sports/637733/misericordia-faces-desales-for-freedom-conference-mens-basketball-title"
+    }
+  ],
+  "status": "published",
+  "title": "squirrel bit through a power line at Delaware Valley"
+}

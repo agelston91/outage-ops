@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2111,
+  "customers": 457,
+  "date": "2013-10-03",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5162512,
+    "lat": 41.13839,
+    "lon": -81.86375,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2111",
+  "origin": "cs1",
+  "place": {
+    "city": "Medina",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cleveland.com",
+      "url": "http://www.cleveland.com/medina/index.ssf/2013/10/squirrel_causes_power_outage_i.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Medina"
+}

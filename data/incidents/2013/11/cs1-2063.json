@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2063,
+  "date": "2013-11-27",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5843495,
+    "lat": 44.0169,
+    "lon": -107.95537,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2063",
+  "origin": "cs1",
+  "place": {
+    "city": "Worland",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "mybighornbasin.com",
+      "url": "http://www.mybighornbasin.com/pages/17838287.php"
+    }
+  ],
+  "status": "published",
+  "title": "Bird Causes Power Outage In Worland And Surrounding Areas"
+}

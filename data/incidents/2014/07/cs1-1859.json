@@ -1,0 +1,40 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1859,
+  "customers": 4000,
+  "date": "2014-07-09",
+  "date_precision": "day",
+  "duration_min": 120,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5173930,
+    "lat": 41.1145,
+    "lon": -83.17797,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1859",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Tiffin",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cleveland.com",
+      "url": "http://www.cleveland.com/nation/index.ssf/2014/07/how_a_tiny_birds_nest_caused_major_power_outage_monday_in_tiffin.html"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "How a tiny bird's nest caused major power outage Monday in Tiffin"
+}

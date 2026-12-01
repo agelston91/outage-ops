@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1292,
+  "customers": null,
+  "date": "2015-11-19",
+  "date_precision": "day",
+  "duration_min": 780,
+  "geo": {
+    "geonames_id": 1711082,
+    "lat": 8.25,
+    "lon": 124.4,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1292",
+  "origin": "cs1",
+  "place": {
+    "city": "Iligan City",
+    "country": "PH",
+    "region": "Lanao del Norte"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newsinfo.inquirer.net",
+      "url": "http://newsinfo.inquirer.net/740963/snake-not-sabotage-caused-13-hour-power-outage-in-lanao-norte-ngcp"
+    }
+  ],
+  "status": "published",
+  "title": "Snake, not sabotage, caused 13-hour power outage in Lanao Norte – NGCP"
+}

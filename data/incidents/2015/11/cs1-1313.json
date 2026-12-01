@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1313,
+  "customers": 2000,
+  "date": "2015-11-02",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4624180,
+    "lat": 36.38838,
+    "lon": -86.44666,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1313",
+  "origin": "cs1",
+  "place": {
+    "city": "Gallatin",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "tennessean.com",
+      "url": "http://www.tennessean.com/story/news/local/sumner/gallatin/2015/11/02/squirrel-causes-gallatin-power-outage/75036394/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Gallatin power outage"
+}

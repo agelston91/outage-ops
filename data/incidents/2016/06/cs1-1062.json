@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1062,
+  "customers": 1300,
+  "date": "2016-06-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5000611,
+    "lat": 44.24445,
+    "lon": -86.32425,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1062",
+  "origin": "cs1",
+  "place": {
+    "city": "Manistee",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "9and10news.com",
+      "url": "http://www.9and10news.com/story/32285229/manistee-county-consumers-energy-customers-react-to-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Manistee County Consumers Energy Customers React to Power Outage"
+}

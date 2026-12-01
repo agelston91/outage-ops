@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1760,
+  "date": "2014-10-12",
+  "date_precision": "day",
+  "fire": true,
+  "geo": {
+    "geonames_id": 5601538,
+    "lat": 46.73239,
+    "lon": -117.00017,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1760",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Moscow",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dnews.com",
+      "url": "http://dnews.com/local/article_569dde94-0258-5eb2-a86a-02bf52994b00.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel electrocution starts grass fire"
+}

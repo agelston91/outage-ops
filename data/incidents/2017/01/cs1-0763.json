@@ -1,0 +1,36 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 763,
+  "customers": null,
+  "date": "2017-01-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1275339,
+    "lat": 19.07283,
+    "lon": 72.88261,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0763",
+  "origin": "cs1",
+  "place": {
+    "city": "Mumbai",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "indiatoday.intoday.in",
+      "url": "http://indiatoday.intoday.in/story/mumbai-solapur-rail-traffic-hit-as-monkey-gets-electrocuted/1/869911.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Mumbai-Solapur rail traffic hit as monkey gets electrocuted"
+}

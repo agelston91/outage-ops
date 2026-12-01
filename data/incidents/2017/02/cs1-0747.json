@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 747,
+  "customers": 3300,
+  "date": "2017-02-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5245359,
+    "lat": 44.44416,
+    "lon": -87.9201,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0747",
+  "origin": "cs1",
+  "place": {
+    "city": "Bellevue",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbc26.com",
+      "url": "http://www.nbc26.com/news/power-outage-reported-in-brown-county"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage reported in Brown County"
+}

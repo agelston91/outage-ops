@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1222,
+  "customers": 4000,
+  "date": "2016-02-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4924006,
+    "lat": 40.19338,
+    "lon": -85.38636,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1222",
+  "origin": "cs1",
+  "place": {
+    "city": "Muncie",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theindychannel.com",
+      "url": "http://www.theindychannel.com/news/local-news/squirrel-causes-massive-power-outage-in-muncie"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes massive power outage in Muncie"
+}

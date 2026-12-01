@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1890,
+  "customers": 4185,
+  "date": "2014-06-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4990729,
+    "lat": 42.33143,
+    "lon": -83.04575,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1890",
+  "origin": "cs1",
+  "place": {
+    "city": "Aberdeen",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "woodradio.com",
+      "url": "http://www.woodradio.com/articles/wood-news-125494/updatedconsumers-energy-isolated-outages-gr-belmont-12490750"
+    }
+  ],
+  "status": "published",
+  "title": "A  squirrel chewing wires was blamed for a power cut"
+}

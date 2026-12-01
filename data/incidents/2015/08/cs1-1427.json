@@ -1,0 +1,36 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1427,
+  "customers": null,
+  "date": "2015-08-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2944388,
+    "lat": 53.07582,
+    "lon": 8.80717,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1427",
+  "origin": "cs1",
+  "place": {
+    "city": "Bremen",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "suub.uni-bremen.de",
+      "url": "http://www.suub.uni-bremen.de/ueber-uns/neues-aus-der-suub/stromausfall"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Stromausfall"
+}

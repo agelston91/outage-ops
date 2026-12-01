@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 575,
+  "customers": 6418,
+  "date": "2017-06-11",
+  "date_precision": "day",
+  "duration_min": 540,
+  "geo": {
+    "geonames_id": 5807487,
+    "lat": 46.2068,
+    "lon": -119.76892,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0575",
+  "origin": "cs1",
+  "place": {
+    "city": "Prosser",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailysunnews.com",
+      "url": "http://www.dailysunnews.com/news/2017/jun/05/squirrel-knocks-out-power-thousands-sunday/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to thousands Sunday"
+}

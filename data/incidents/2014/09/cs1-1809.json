@@ -1,0 +1,31 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1809,
+  "customers": 3000,
+  "date": "2014-09-05",
+  "date_precision": "day",
+  "geo": {
+    "lat": 48.3002,
+    "lon": 15.57311,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1809",
+  "origin": "cs1",
+  "place": {
+    "city": "Ratzersdorf",
+    "country": "AT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "shortnews.de",
+      "url": "http://www.shortnews.de/id/1107129/niederoesterreich-marder-verursacht-stromausfall?utm_source=rss&utm_medium=alles&utm_campaign=140905"
+    }
+  ],
+  "status": "published",
+  "title": "Marder verursacht Stromausfall"
+}

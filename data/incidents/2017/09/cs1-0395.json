@@ -1,0 +1,33 @@
+{
+  "agent": "cat",
+  "cause": "animal",
+  "cs1_row": 395,
+  "customers": null,
+  "date": "2017-09-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2649622,
+    "lat": 51.3148,
+    "lon": 0.88856,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0395",
+  "origin": "cs1",
+  "place": {
+    "city": "Faversham",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kentonline.co.uk",
+      "url": "http://www.kentonline.co.uk/faversham/news/daredevil-tightrope-cat-saved-131700/"
+    }
+  ],
+  "status": "published",
+  "title": "Faversham: Daredevil cat saved by power engineers after getting stranded on 30ft pole"
+}

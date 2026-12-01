@@ -1,0 +1,33 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1766,
+  "customers": null,
+  "date": "2014-10-04",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 3691148,
+    "lat": -3.55592,
+    "lon": -80.44258,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1766",
+  "origin": "cs1",
+  "place": {
+    "city": "Tumbes",
+    "country": "PE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "elcomercio.pe",
+      "url": "http://elcomercio.pe/peru/tumbes/raton-causo-apagon-tumbes-noticia-1761632?ref=flujo_tags_517124&ft=nota_8&e=titulo"
+    }
+  ],
+  "status": "published",
+  "title": "Mouse caused a blackout in Tumbes"
+}

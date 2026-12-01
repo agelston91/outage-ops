@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1827,
+  "date": "2014-08-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4552215,
+    "lat": 36.11561,
+    "lon": -97.05837,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1827",
+  "origin": "cs1",
+  "place": {
+    "city": "Stillwater",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.stwnewspress.com",
+      "url": "http://m.stwnewspress.com/stillwaternews/db_291324/contentdetail.htm?contentguid=bJOegEG3"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Payne County to lose its cool"
+}

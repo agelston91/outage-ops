@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2025,
+  "customers": 2311,
+  "date": "2014-01-26",
+  "date_precision": "day",
+  "duration_min": 96,
+  "geo": {
+    "lat": 37.94854,
+    "lon": -122.5247,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2025",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenbrae",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "marinij.com",
+      "url": "http://www.marinij.com/marinnews/ci_24994441/squirrel-blamed-greenbrae-centered-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Greenbrae-centered power outage"
+}

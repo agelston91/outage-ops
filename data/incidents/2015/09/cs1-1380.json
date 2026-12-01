@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1380,
+  "customers": null,
+  "date": "2015-09-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4335045,
+    "lat": 29.95465,
+    "lon": -90.07507,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1380",
+  "origin": "cs1",
+  "place": {
+    "city": "New Orleans",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wdsu.com",
+      "url": "http://www.wdsu.com/news/local-news/new-orleans/entergy-crews-working-to-repair-power-outages-in-southeast-louisiana/35513116"
+    }
+  ],
+  "status": "published",
+  "title": "An animal was blamed for causing an outage"
+}

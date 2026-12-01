@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 670,
+  "customers": 1231,
+  "date": "2017-04-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 32.35209,
+    "lon": -90.73482,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0670",
+  "origin": "cs1",
+  "place": {
+    "city": "Bovina",
+    "country": "US",
+    "region": "MS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vicksburgpost.com",
+      "url": "http://www.vicksburgpost.com/2017/04/21/squirrel-damages-bovina-substation-bovina-elementary-dismisses-early/"
+    }
+  ],
+  "status": "published",
+  "title": "Unlucky squirrel blamed for power outage"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 168,
+  "customers": 350,
+  "date": "2018-05-25",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5145476,
+    "lat": 41.08144,
+    "lon": -81.51901,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0168",
+  "origin": "cs1",
+  "place": {
+    "city": "Akron",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "clevescene.com",
+      "url": "https://www.clevescene.com/scene-and-heard/archives/2018/05/25/one-squirrel-takes-out-power-in-downtown-akron-this-morning"
+    }
+  ],
+  "status": "published",
+  "title": "One Squirrel Takes Out Power in Downtown Akron This Morning"
+}

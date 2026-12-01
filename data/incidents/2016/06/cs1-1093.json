@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1093,
+  "customers": null,
+  "date": "2016-06-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 30.47242,
+    "lon": -85.96521,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1093",
+  "notes": "Life saved",
+  "origin": "cs1",
+  "place": {
+    "city": "Bruce",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ect.coop",
+      "url": "http://www.ect.coop/editors-pick/two-linemen-and-a-squirrel-save-a-life/92907"
+    }
+  ],
+  "status": "published",
+  "title": "Two Linemen and a Squirrel Save a Life"
+}

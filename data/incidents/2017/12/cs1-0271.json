@@ -1,0 +1,41 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 271,
+  "customers": null,
+  "date": "2017-12-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5104495,
+    "lat": 40.13206,
+    "lon": -74.03458,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0271",
+  "origin": "cs1",
+  "place": {
+    "city": "Sea Girt",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcnewyork.com",
+      "url": "https://www.nbcnewyork.com/news/local/Sea-Girt-Christmas-Display-Wires-Vandal-Squirrel-461538333.html"
+    },
+    {
+      "publisher": "wthr.com",
+      "url": "https://www.wthr.com/article/police-squirrel-blamed-for-vandalizing-christmas-lights"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Police Say Wire-Hungry Squirrel Vandalized NJ Town's Christmas Display"
+}

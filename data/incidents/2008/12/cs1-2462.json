@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2462,
+  "customers": 3000,
+  "date": "2008-12-26",
+  "date_precision": "day",
+  "duration_min": 100,
+  "geo": {
+    "geonames_id": 2186239,
+    "lat": -39.06667,
+    "lon": 174.08333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2462",
+  "notes": "possible sewage spill into the Mangati Stream",
+  "origin": "cs1",
+  "place": {
+    "city": "New Plymouth",
+    "country": "NZ",
+    "region": "Taranaki"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "stuff.co.nz",
+      "url": "http://www.stuff.co.nz/taranaki-daily-news/news/777939/Power-cut-sparks-sewage-fear"
+    }
+  ],
+  "status": "published",
+  "title": "Power cut sparks sewage fear"
+}

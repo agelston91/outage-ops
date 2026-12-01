@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1830,
+  "customers": 2000,
+  "date": "2014-08-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5598538,
+    "lat": 46.41655,
+    "lon": -117.01766,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1830",
+  "origin": "cs1",
+  "place": {
+    "city": "Lewiston",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.lmtribune.com",
+      "url": "http://m.lmtribune.com/northwest/article_e29a91d0-9507-5436-be5d-8803e27bc900.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Bird blamed for Asotin County power outage"
+}

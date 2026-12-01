@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1662,
+  "date": "2015-01-23",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4958141,
+    "lat": 43.49258,
+    "lon": -70.45338,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1662",
+  "origin": "cs1",
+  "place": {
+    "city": "Biddeford",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "journaltribune.com",
+      "url": "http://www.journaltribune.com/news/local_stories/article_7ade01e4-a314-11e4-99b0-572ee961805c.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Biddeford-Saco"
+}

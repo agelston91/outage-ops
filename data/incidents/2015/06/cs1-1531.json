@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1531,
+  "customers": 2193,
+  "date": "2015-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 38.25424,
+    "lon": -85.75941,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1531",
+  "origin": "cs1",
+  "place": {
+    "city": "Lousville",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wave3.com",
+      "url": "http://www.wave3.com/story/29274482/squirrel-causes-power-outage-for-thousands-in-jefferson-co"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage for thousands in Jefferson County"
+}

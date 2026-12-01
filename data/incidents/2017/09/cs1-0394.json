@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 394,
+  "customers": 400,
+  "date": "2017-09-07",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4493316,
+    "lat": 35.78264,
+    "lon": -80.8873,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0394",
+  "origin": "cs1",
+  "place": {
+    "city": "Statesville",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "statesville.com",
+      "url": "http://www.statesville.com/news/photo-squirrel-knocks-out-power-in-statesville/article_2d3c3760-9409-11e7-947c-abda264e02eb.html"
+    }
+  ],
+  "status": "published",
+  "title": "PHOTO: Squirrel knocks out power in Statesville"
+}

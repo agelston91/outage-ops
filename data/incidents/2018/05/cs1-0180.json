@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 180,
+  "customers": null,
+  "date": "2018-05-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 40.0039,
+    "lon": -97.76893,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0180",
+  "origin": "cs1",
+  "place": {
+    "city": "Byron",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "communitynewscorp.com",
+      "url": "http://www.communitynewscorp.com/main.asp?SectionID=1&SubSectionID=94&ArticleID=13196"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel is apparent cause for power outage at Byron High School"
+}

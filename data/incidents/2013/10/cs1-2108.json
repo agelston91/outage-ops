@@ -1,0 +1,32 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 2108,
+  "date": "2013-10-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4453066,
+    "lat": 35.60095,
+    "lon": -82.55402,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2108",
+  "origin": "cs1",
+  "place": {
+    "city": "Asheville",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "blackmountainnews.com",
+      "url": "http://www.blackmountainnews.com/article/20131007/NEWS01/310070072/Duke-Energy-spokesman-Squirrel-caused-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage reported in downtown Asheville"
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2053,
+  "customers": null,
+  "date": "2013-12-13",
+  "date_precision": "day",
+  "duration_min": 262,
+  "geo": {
+    "geonames_id": 5558857,
+    "lat": 40.44821,
+    "lon": -122.29778,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2053",
+  "origin": "cs1",
+  "place": {
+    "city": "Anderson",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "redding.com",
+      "url": "https://www.redding.com/news/2013/dec/12/power-outage-affecting-3700-anderson-pge-customers/?print=1"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "UPDATED: Squirrel to blame for power outage in Anderson"
+}

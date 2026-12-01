@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 294,
+  "customers": null,
+  "date": "2017-11-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5969782,
+    "lat": 43.25011,
+    "lon": -79.84963,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0294",
+  "origin": "cs1",
+  "place": {
+    "city": "Hamilton",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/alectra_HamStC/status/929731345802252291"
+    }
+  ],
+  "status": "published",
+  "title": "crews are still working to repair damage caused by an animal coming in contact with our equipment."
+}

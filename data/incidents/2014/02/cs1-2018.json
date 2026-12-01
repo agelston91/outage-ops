@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2018,
+  "customers": 26,
+  "date": "2014-02-05",
+  "date_precision": "day",
+  "duration_min": 55,
+  "geo": {
+    "geonames_id": 5381002,
+    "lat": 39.75961,
+    "lon": -121.62192,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2018",
+  "origin": "cs1",
+  "place": {
+    "city": "Paradise",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "paradisepost.com",
+      "url": "http://www.paradisepost.com/general-news/20140204/monday-fire-just-an-old-chicken-coop"
+    }
+  ],
+  "status": "published",
+  "title": "There was a power outage caused by a squirrel...a couple hours prior to the fire"
+}

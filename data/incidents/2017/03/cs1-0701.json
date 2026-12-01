@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 701,
+  "customers": null,
+  "date": "2017-03-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1715348,
+    "lat": 7.07306,
+    "lon": 125.61278,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0701",
+  "origin": "cs1",
+  "place": {
+    "city": "Davao City",
+    "country": "PH",
+    "region": "Mindanao"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "davaotoday.com",
+      "url": "http://davaotoday.com/main/economy/technical-problem-electrocuted-bird-cause-unscheduled-power-interruptions-in-davao/"
+    }
+  ],
+  "status": "published",
+  "title": "Technical problem, electrocuted bird cause unscheduled power interruptions in Davao"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2304,
+  "customers": 100000,
+  "date": "2012-06-21",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 3451055,
+    "lat": -17.79806,
+    "lon": -50.92806,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2304",
+  "origin": "cs1",
+  "place": {
+    "city": "Rio Verde",
+    "country": "BR",
+    "region": "Goiås"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "g1.globo.com",
+      "url": "http://g1.globo.com/goias/noticia/2012/06/passaro-causa-apagao-e-deixa-mais-de-100-mil-sem-luz-em-rio-verde-go.html"
+    }
+  ],
+  "species": "Buff-necked ibis",
+  "status": "published",
+  "title": "Bird causes blackout and leaves more than 100 thousand without light in Rio Verde, GO"
+}

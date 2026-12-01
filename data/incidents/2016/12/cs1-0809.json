@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 809,
+  "customers": 1534,
+  "date": "2016-12-12",
+  "date_precision": "day",
+  "duration_min": 259,
+  "geo": {
+    "lat": 45.67207,
+    "lon": -118.7886,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0809",
+  "origin": "cs1",
+  "place": {
+    "city": "Pendelton",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "eastoregonian.com",
+      "url": "http://www.eastoregonian.com/eo/local-news/20161212/power-failure-affects-1534-customers-in-pendleton"
+    }
+  ],
+  "species": "Osprey nest",
+  "status": "published",
+  "title": "Power failure affects 1,534 customers in Pendleton"
+}

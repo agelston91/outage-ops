@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2256,
+  "date": "2013-03-20",
+  "date_precision": "day",
+  "fire": true,
+  "geo": {
+    "geonames_id": 2643743,
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2256",
+  "notes": "house fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Essex",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tntmagazine.com",
+      "url": "http://www.tntmagazine.com/news/london/hes-a-fire-starter-a-cute-furry-fire-starter-squirrel-blamed-for-essex-house-fire"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Essex house fire"
+}

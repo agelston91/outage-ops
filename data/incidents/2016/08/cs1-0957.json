@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 957,
+  "customers": null,
+  "date": "2016-08-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5920288,
+    "lat": 46.23459,
+    "lon": -63.1256,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0957",
+  "origin": "cs1",
+  "place": {
+    "city": "Charlottetown",
+    "country": "CA",
+    "region": "PE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "theguardian.pe.ca",
+      "url": "http://www.theguardian.pe.ca/News/Local/2016-08-24/article-4623437/Raccoons-cause-disturbance%2C-power-outage-in-Charlottetown/1"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoons cause disturbance, power outage in Charlottetown"
+}

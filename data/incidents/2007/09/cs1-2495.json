@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2495,
+  "customers": null,
+  "date": "2007-09-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6167865,
+    "lat": 43.65333,
+    "lon": -79.38389,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2495",
+  "origin": "cs1",
+  "place": {
+    "city": "Toronto",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/toronto/story/2007/09/19/tto-hydro.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Toronto power outage"
+}

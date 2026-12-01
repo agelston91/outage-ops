@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1667,
+  "customers": 8200,
+  "date": "2015-01-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4393217,
+    "lat": 39.09973,
+    "lon": -94.57857,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1667",
+  "origin": "cs1",
+  "place": {
+    "city": "Kansas City",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.kmbc.com",
+      "url": "http://m.kmbc.com/news/several-thousand-without-power-in-brookside-waldo-areas-of-kc/30745692"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in Brookside, Waldo areas of KC"
+}

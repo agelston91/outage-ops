@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1736,
+  "customers": 3060,
+  "date": "2014-10-30",
+  "date_precision": "day",
+  "duration_min": 70,
+  "geo": {
+    "geonames_id": 4271086,
+    "lat": 38.4039,
+    "lon": -96.18166,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1736",
+  "origin": "cs1",
+  "place": {
+    "city": "Emporia",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.emporiagazette.com",
+      "url": "http://m.emporiagazette.com/latest_news_and_features/article_74aa2d0a-6045-11e4-9710-001a4bcf6878.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals",
+    "university"
+  ],
+  "title": "UPDATED: Squirrel causes widespread power outage"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2065,
+  "date": "2013-11-22",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5512827,
+    "lat": 39.64908,
+    "lon": -119.70741,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2065",
+  "origin": "cs1",
+  "place": {
+    "city": "Spanish Springs",
+    "country": "US",
+    "region": "NV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "rgj.com",
+      "url": "http://www.rgj.com/article/20131117/NEWS/311170062/Update-Power-restored-Spanish-Springs-bird-caused-outage?nclick_check=1"
+    }
+  ],
+  "status": "published",
+  "title": "Update: Power restored in Spanish Springs; a bird caused outage"
+}

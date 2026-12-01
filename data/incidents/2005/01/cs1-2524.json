@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2524,
+  "date": "2005-01-28",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2930680,
+    "lat": 51.46043,
+    "lon": 13.52001,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2524",
+  "origin": "cs1",
+  "place": {
+    "city": "Elsterwerda",
+    "country": "DE",
+    "region": "Brandenburg"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lr-online.de",
+      "url": "http://www.lr-online.de/regionen/elsterwerda/Eichhoernchen-sorgte-fuer-Stromausfall;art1059,807225"
+    }
+  ],
+  "status": "published",
+  "title": "Eichhörnchen sorgte für Stromausfall"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 358,
+  "customers": null,
+  "date": "2017-09-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5914921,
+    "lat": 45.15792,
+    "lon": -64.4252,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0358",
+  "origin": "cs1",
+  "place": {
+    "city": "Canning",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/nspowerinc/status/914133974489997314"
+    }
+  ],
+  "status": "published",
+  "title": "Hi Anne - the outage was caused by a bird interference."
+}

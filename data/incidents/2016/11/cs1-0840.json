@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 840,
+  "customers": 5000,
+  "date": "2016-11-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5295985,
+    "lat": 33.53865,
+    "lon": -112.18599,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0840",
+  "origin": "cs1",
+  "place": {
+    "city": "Glendale",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "azcentral.com",
+      "url": "http://www.azcentral.com/story/news/local/phoenix/2016/11/22/thousands-north-valley-without-power/94320666/"
+    }
+  ],
+  "status": "published",
+  "title": "Thousands in north Valley without power"
+}

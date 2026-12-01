@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1219,
+  "customers": 120,
+  "date": "2016-02-08",
+  "date_precision": "day",
+  "duration_min": 44,
+  "geo": {
+    "geonames_id": 5245387,
+    "lat": 42.50835,
+    "lon": -89.03178,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1219",
+  "origin": "cs1",
+  "place": {
+    "city": "Beloit",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "beloitdailynews.com",
+      "url": "http://www.beloitdailynews.com/news/illinois/regional-roundup/article_f7dde5fe-ce76-11e5-998b-3ff8de58924e.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage reported on Beloit’s West Side"
+}

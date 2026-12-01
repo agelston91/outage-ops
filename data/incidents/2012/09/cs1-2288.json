@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2288,
+  "customers": 1652,
+  "date": "2012-09-13",
+  "date_precision": "day",
+  "duration_min": 167,
+  "geo": {
+    "lat": 44.01553,
+    "lon": -73.16937,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2288",
+  "origin": "cs1",
+  "place": {
+    "city": "Middlebury",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "addisonindependent.com",
+      "url": "http://www.addisonindependent.com/201209squirrel-storm-causes-power-outages"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel, storm causes power outages"
+}

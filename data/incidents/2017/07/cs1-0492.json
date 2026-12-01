@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 492,
+  "customers": 300,
+  "date": "2017-07-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5177568,
+    "lat": 41.09978,
+    "lon": -80.64952,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0492",
+  "origin": "cs1",
+  "place": {
+    "city": "Youngstown",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wkbn.com",
+      "url": "http://wkbn.com/2017/07/16/ohio-edison-power-outage-in-youngstown-caused-by-animal/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Ohio Edison: Power outage in Youngstown caused by animal"
+}

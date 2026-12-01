@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1398,
+  "customers": 660,
+  "date": "2015-09-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2988507,
+    "lat": 48.85341,
+    "lon": 2.3488,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-1398",
+  "origin": "cs1",
+  "place": {
+    "city": "Coulmer Orgères",
+    "country": "FR",
+    "region": "Coulmer"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ouest-france.fr",
+      "url": "http://www.ouest-france.fr/normandie/echauffour-61370/coupure-de-courant-un-corbeau-prive-600-foyers-delectricite-2827100"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Power cut. A crow deprived of electricity 600 homes"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 955,
+  "customers": 3500,
+  "date": "2016-08-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 29.95465,
+    "lon": -90.07507,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0955",
+  "origin": "cs1",
+  "place": {
+    "city": "Carrollton",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nola.com",
+      "url": "http://www.nola.com/business/index.ssf/2016/08/power_outage_carrollton_enterg.html"
+    }
+  ],
+  "status": "published",
+  "title": "3,500 without power in Carrollton, Black Pearl, Audubon, Entergy says"
+}

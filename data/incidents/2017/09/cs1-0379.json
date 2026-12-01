@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 379,
+  "customers": 3867,
+  "date": "2017-09-16",
+  "date_precision": "day",
+  "duration_min": 59,
+  "geo": {
+    "geonames_id": 5523369,
+    "lat": 31.69261,
+    "lon": -106.20748,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0379",
+  "origin": "cs1",
+  "place": {
+    "city": "Horizon City",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kfoxtv.com",
+      "url": "http://kfoxtv.com/news/local/bird-knocks-out-power-for-nearly-4000-people-in-horizon-city"
+    }
+  ],
+  "status": "published",
+  "title": "Bird knocks out power for nearly 4,000 people in Horizon City"
+}

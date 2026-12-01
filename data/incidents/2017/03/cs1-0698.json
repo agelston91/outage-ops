@@ -1,0 +1,36 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 698,
+  "customers": 1000,
+  "date": "2017-03-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4281730,
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-0698",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Malvern",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kvoe.com",
+      "url": "http://www.kvoe.com/newsedit/18056-animal-related-outage-knocks-power-offline-for-roughly-1-000-westar-lyon-coffey-customers"
+    }
+  ],
+  "status": "published",
+  "title": "Animal-related outage knocks power offline for roughly 1,000 Westar, Lyon-Coffey customers"
+}

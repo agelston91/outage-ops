@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1026,
+  "customers": null,
+  "date": "2016-07-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5085966,
+    "lat": 42.98148,
+    "lon": -70.94783,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1026",
+  "origin": "cs1",
+  "place": {
+    "city": "Exeter",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/751773986611089409"
+    }
+  ],
+  "status": "published",
+  "title": "The cause of the outage was a bird flying into the lines."
+}

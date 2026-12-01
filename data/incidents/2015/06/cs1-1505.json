@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1505,
+  "customers": 540,
+  "date": "2015-06-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2950159,
+    "lat": 52.52437,
+    "lon": 13.41053,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1505",
+  "notes": "the early edition of the Berliner Zeitung was therefore appeared with some errors.",
+  "origin": "cs1",
+  "place": {
+    "city": "Berlin",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tagesspiegel.de",
+      "url": "http://www.tagesspiegel.de/medien/stromausfaelle-am-alexanderplatz-berliner-zeitung-und-mehr-als-500-haushalte-ohne-strom-wegen-einer-ratte/11954280.html"
+    }
+  ],
+  "status": "published",
+  "title": "Berliner Zeitung and more than 500 households without electricity - because of a rat"
+}

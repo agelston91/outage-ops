@@ -1,0 +1,34 @@
+{
+  "agent": "bobcat",
+  "cause": "animal",
+  "cs1_row": 448,
+  "customers": 3530,
+  "date": "2017-08-06",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5333207,
+    "lat": 35.56414,
+    "lon": -121.08075,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0448",
+  "origin": "cs1",
+  "place": {
+    "city": "Cambria",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sanluisobispo.com",
+      "url": "http://www.sanluisobispo.com/news/local/community/cambrian/article166057042.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bobcat’s fateful climb cuts power to 3,530 Cambria residents"
+}

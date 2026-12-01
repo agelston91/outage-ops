@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 852,
+  "customers": null,
+  "date": "2016-11-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2649571,
+    "lat": 51.4462,
+    "lon": -0.41388,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0852",
+  "origin": "cs1",
+  "place": {
+    "city": "Feltham",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbc.com",
+      "url": "http://www.bbc.com/news/uk-england-37895403"
+    }
+  ],
+  "species": "Swan",
+  "status": "published",
+  "title": "Awkward' swan on line causes delays on South West Trains"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1048,
+  "customers": null,
+  "date": "2016-06-27",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5100062,
+    "lat": 41.00176,
+    "lon": -74.3671,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1048",
+  "notes": "traffic lights",
+  "origin": "cs1",
+  "place": {
+    "city": "Kinnelon",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "northjersey.com",
+      "url": "http://www.northjersey.com/community-news/town-government/wayward-squirrel-causes-boro-wide-power-outage-1.1622990"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for town-wide power outages in Kinnelon"
+}

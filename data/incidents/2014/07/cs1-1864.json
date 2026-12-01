@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1864,
+  "customers": 4334,
+  "date": "2014-07-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5008327,
+    "lat": 42.10976,
+    "lon": -86.48002,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1864",
+  "origin": "cs1",
+  "place": {
+    "city": "St. Joseph",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ktiv.com",
+      "url": "http://www.ktiv.com/story/25955928/2014/07/07/update-all-power-restored-to-indiana-michigan-power-customers"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: All power restored to Indiana Michigan Power customers"
+}

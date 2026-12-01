@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2158,
+  "date": "2013-08-19",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5368361,
+    "lat": 34.05223,
+    "lon": -118.24368,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-2158",
+  "origin": "cs1",
+  "place": {
+    "city": "Lamorinda",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lamorinda.patch.com",
+      "url": "http://lamorinda.patch.com/groups/police-and-fire/p/power-outage-in-orinda-and-moraga"
+    }
+  ],
+  "status": "published",
+  "title": "Update: All Power Restored to Lamorinda, Blue Jay the Cause"
+}

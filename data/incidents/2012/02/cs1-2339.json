@@ -1,0 +1,32 @@
+{
+  "agent": "iguana",
+  "cause": "animal",
+  "cs1_row": 2339,
+  "date": "2012-02-01",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4568127,
+    "lat": 18.46633,
+    "lon": -66.10572,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2339",
+  "origin": "cs1",
+  "place": {
+    "city": "San Juan",
+    "country": "PR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "primerahora.com",
+      "url": "http://www.primerahora.com/noticias/puerto-rico/nota/cuandolosanimalesatacannuestrosservicios-1006761/"
+    }
+  ],
+  "status": "published",
+  "title": "When animals attack our services"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "mouse",
+  "cause": "animal",
+  "cs1_row": 1992,
+  "customers": null,
+  "date": "2014-03-24",
+  "date_precision": "day",
+  "duration_min": 70,
+  "geo": {
+    "lat": 50.81341,
+    "lon": 7.1368,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1992",
+  "origin": "cs1",
+  "place": {
+    "city": "Oberlar",
+    "country": "DE",
+    "region": "Troisdorf"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksta.de",
+      "url": "http://www.ksta.de/troisdorf/stromausfall-in-troisdorf-70-minuten-ohne-strom,15189204,26649286.html"
+    }
+  ],
+  "status": "published",
+  "title": "70 minutes without electricity"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2223,
+  "date": "2013-06-13",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4771075,
+    "lat": 37.41375,
+    "lon": -79.14225,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2223",
+  "origin": "cs1",
+  "place": {
+    "city": "Lynchburg",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "newsadvance.com",
+      "url": "http://www.newsadvance.com/news/local/article_a76a18ca-d420-11e2-aa2e-001a4bcf6878.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Lynchburg power outage -- again"
+}

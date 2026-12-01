@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 474,
+  "customers": 1195,
+  "date": "2017-07-24",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4407294,
+    "lat": 37.98144,
+    "lon": -90.04178,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0474",
+  "origin": "cs1",
+  "place": {
+    "city": "Ste. Genevieve.",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.kfvs12.com",
+      "url": "http://m.kfvs12.com/kfvs12/db_349220/contentdetail.htm?contentguid=3hUsDQve"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage in Ste. Genevieve County, MO"
+}

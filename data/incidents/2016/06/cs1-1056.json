@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1056,
+  "customers": null,
+  "date": "2016-06-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5101687,
+    "lat": 40.20011,
+    "lon": -74.02792,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1056",
+  "origin": "cs1",
+  "place": {
+    "city": "Neptune",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "app.com",
+      "url": "http://www.app.com/story/news/local/emergencies/2016/06/23/power-out-around-neptune/86287388/"
+    }
+  ],
+  "species": "Swan",
+  "status": "published",
+  "title": "Bird knocks power out for 1,000 around Neptune"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1721,
+  "customers": 3500,
+  "date": "2014-11-11",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 2650122,
+    "lat": 57.64947,
+    "lon": -3.31843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1721",
+  "origin": "cs1",
+  "place": {
+    "city": "Elgin",
+    "country": "GB",
+    "region": "SCT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.stv.tv",
+      "url": "http://news.stv.tv/north/299268-blackout-which-left-3500-homes-without-power-caused-by-bird-strike/"
+    }
+  ],
+  "status": "published",
+  "title": "Blackout which left 3500 homes without power caused by bird strike"
+}

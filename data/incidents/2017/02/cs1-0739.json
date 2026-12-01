@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 739,
+  "customers": 1600,
+  "date": "2017-02-23",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4397211,
+    "lat": 39.12308,
+    "lon": -93.19687,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0739",
+  "origin": "cs1",
+  "place": {
+    "city": "Marshall",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "marshallnews.com",
+      "url": "http://www.marshallnews.com/story/2391106.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "MMU receives grant to support electric pole inspections"
+}

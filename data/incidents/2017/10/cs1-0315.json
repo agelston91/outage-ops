@@ -1,0 +1,37 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 315,
+  "customers": 3500,
+  "date": "2017-10-29",
+  "date_precision": "day",
+  "duration_min": 300,
+  "geo": {
+    "lat": 53.006,
+    "lon": -105.143,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0315",
+  "origin": "cs1",
+  "place": {
+    "city": "Weldon",
+    "country": "CA",
+    "region": "SK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "panow.com",
+      "url": "http://panow.com/article/718666/area-power-outage-caused-beaver-saskpower"
+    },
+    {
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/saskatoon/beaver-knocks-power-prince-albert-sask-1.4378901"
+    }
+  ],
+  "status": "published",
+  "title": "Area power outage caused by beaver: SaskPower"
+}

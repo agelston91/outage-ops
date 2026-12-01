@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 365,
+  "customers": null,
+  "date": "2017-09-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4386981,
+    "lat": 36.68506,
+    "lon": -93.1199,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0365",
+  "origin": "cs1",
+  "place": {
+    "city": "Forsyth",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ozarksfirst.com",
+      "url": "http://www.ozarksfirst.com/news/squirrel-starts-brush-fire-in-taney-county/819111652"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Starts Brush Fire in Taney County"
+}

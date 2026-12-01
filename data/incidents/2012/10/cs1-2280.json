@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2280,
+  "customers": 100,
+  "date": "2012-10-21",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "lat": 40.95977,
+    "lon": -74.07441,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-2280",
+  "notes": "Nearly 100 NJ Transit trains and 30 Amtrak trains were affected",
+  "origin": "cs1",
+  "place": {
+    "city": "Bergen County",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nj.com",
+      "url": "http://www.nj.com/news/index.ssf/2012/10/nutty.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Nutty chaos: Squirrel responsible for Amtrak delays along Northeast corridor"
+}

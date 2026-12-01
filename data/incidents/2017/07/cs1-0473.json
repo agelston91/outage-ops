@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 473,
+  "customers": 9000,
+  "date": "2017-07-24",
+  "date_precision": "day",
+  "duration_min": 18,
+  "geo": {
+    "geonames_id": 2701680,
+    "lat": 59.3793,
+    "lon": 13.50357,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0473",
+  "origin": "cs1",
+  "place": {
+    "city": "Karlstad",
+    "country": "SE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "metro.se",
+      "url": "https://www.metro.se/artikel/%C3%B6ver-9-000-drabbades-av-str%C3%B6mavbrott-p%C3%A5-grund-av-en-duva"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Over 9,000 were affected by power failure - due to a pigeon"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 819,
+  "customers": 3000,
+  "date": "2016-12-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4552969,
+    "lat": 35.56089,
+    "lon": -97.55143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0819",
+  "origin": "cs1",
+  "place": {
+    "city": "The Village",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "koco.com",
+      "url": "http://www.koco.com/article/the-village-residents-left-in-dark-during-bedlam-game-due-to-power-outage/8468063"
+    }
+  ],
+  "status": "published",
+  "title": "The Village residents left in dark during Bedlam game due to power outage"
+}

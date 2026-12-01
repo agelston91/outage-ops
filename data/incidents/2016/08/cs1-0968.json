@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 968,
+  "customers": 25,
+  "date": "2016-08-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5112375,
+    "lat": 42.90339,
+    "lon": -78.75475,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0968",
+  "notes": "traffic lights",
+  "origin": "cs1",
+  "place": {
+    "city": "Cheektowaga",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2016/08/19/Squirrel-causes-power-outage-near-Buffalo-airport/4581471628000/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "airport"
+  ],
+  "title": "Squirrel causes power outage near Buffalo airport"
+}

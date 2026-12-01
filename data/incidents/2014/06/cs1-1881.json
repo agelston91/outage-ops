@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1881,
+  "customers": null,
+  "date": "2014-06-27",
+  "date_precision": "day",
+  "duration_min": 30,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5111656,
+    "lat": 43.97812,
+    "lon": -75.60936,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1881",
+  "notes": "pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Carthage",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "watertowndailytimes.com",
+      "url": "http://www.watertowndailytimes.com/article/20140627/NEWS03/140628966"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Carthage Power Outage"
+}

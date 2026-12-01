@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1712,
+  "customers": null,
+  "date": "2014-11-17",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5601538,
+    "lat": 46.73239,
+    "lon": -117.00017,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1712",
+  "origin": "cs1",
+  "place": {
+    "city": "Moscow",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lmtribune.com",
+      "url": "http://lmtribune.com/northwest/article_45322891-2c66-5026-8d79-0e634e8b251f.html"
+    }
+  ],
+  "status": "published",
+  "title": "Errant rodent knocks out power to eastside section of Moscow"
+}

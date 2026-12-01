@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2564,
+  "customers": 7300,
+  "date": "1991-11-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5203804,
+    "lat": 40.68621,
+    "lon": -75.49685,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2564",
+  "origin": "cs1",
+  "place": {
+    "city": "Northampton",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tnonline.com",
+      "url": "http://www.tnonline.com/2012/oct/29/squirrel-causes-blackout-360-homes"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed For Outage That Cut Power To 7,300"
+}

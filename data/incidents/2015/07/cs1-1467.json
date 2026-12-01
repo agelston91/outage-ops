@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1467,
+  "customers": 7771,
+  "date": "2015-07-20",
+  "date_precision": "day",
+  "duration_min": 159,
+  "geo": {
+    "geonames_id": 4994358,
+    "lat": 42.96336,
+    "lon": -85.66809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1467",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Rapids",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/grand-rapids/index.ssf/2015/07/squirrel_in_substation_cuts_po.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel in substation cuts power to more than 7,000 in Grand Rapids"
+}

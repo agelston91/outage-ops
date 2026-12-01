@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 688,
+  "customers": null,
+  "date": "2017-04-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5554072,
+    "lat": 58.30194,
+    "lon": -134.41972,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0688",
+  "origin": "cs1",
+  "place": {
+    "city": "Juneau",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AELPJUNEAU/status/850544654399324161"
+    },
+    {
+      "publisher": "ktoo.org",
+      "url": "http://www.ktoo.org/2017/04/09/aelp-bird-top-suspect-in-downtown-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Outage appears to have been caused by a bird.  Power is back on. Enjoy Folk Fest & First Friday."
+}

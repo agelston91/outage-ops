@@ -1,0 +1,32 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1915,
+  "date": "2014-06-04",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4336153,
+    "lat": 30.53353,
+    "lon": -92.08151,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1915",
+  "origin": "cs1",
+  "place": {
+    "city": "Opelousas",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "dailyworld.com",
+      "url": "http://www.dailyworld.com/article/20140606/NEWS01/306050010/Major-power-outage-blamed-raccoon"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon blamed for major power outage"
+}

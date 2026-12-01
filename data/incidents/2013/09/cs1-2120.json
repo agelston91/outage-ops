@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2120,
+  "date": "2013-09-27",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4760059,
+    "lat": 38.30318,
+    "lon": -77.46054,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2120",
+  "origin": "cs1",
+  "place": {
+    "city": "Fredericksburg",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "news.fredericksburg.com",
+      "url": "http://news.fredericksburg.com/newsdesk/2013/09/26/errant-squirrel-puts-city-in-dark/"
+    }
+  ],
+  "status": "published",
+  "title": "Errant squirrel puts city in dark"
+}

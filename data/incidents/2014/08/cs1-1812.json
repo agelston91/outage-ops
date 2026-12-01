@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1812,
+  "customers": 5000,
+  "date": "2014-08-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4778626,
+    "lat": 37.22793,
+    "lon": -77.40193,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1812",
+  "origin": "cs1",
+  "place": {
+    "city": "Petersburg",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wric.com",
+      "url": "http://wric.com/story/26402761/over-5000-without-power-in-colonial-heights-petersburg"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes 5,000 To Lose Power in Colonial Heights"
+}

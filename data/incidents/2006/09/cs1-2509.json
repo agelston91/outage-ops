@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2509,
+  "customers": null,
+  "date": "2006-09-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4677344,
+    "lat": 32.13988,
+    "lon": -95.32023,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2509",
+  "notes": "30 acre fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Bullard",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kltv.com",
+      "url": "http://www.kltv.com/story/5361479/30-acre-fire-started-by-squirrel?clienttype=printable"
+    }
+  ],
+  "status": "published",
+  "title": "30-Acre Fire Started By Squirrel"
+}

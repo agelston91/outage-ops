@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1065,
+  "customers": 760,
+  "date": "2016-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6232260,
+    "lat": -36.86489,
+    "lon": 174.73695,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1065",
+  "origin": "cs1",
+  "place": {
+    "city": "Grey Lynn",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "nzherald.co.nz",
+      "url": "http://www.nzherald.co.nz/nz/news/article.cfm?c_id=1&objectid=11659655"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outages in Auckland suburb of Grey Lynn"
+}

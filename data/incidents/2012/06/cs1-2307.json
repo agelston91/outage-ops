@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2307,
+  "customers": 1100,
+  "date": "2012-06-09",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "lat": 38.16007,
+    "lon": -85.65968,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2307",
+  "origin": "cs1",
+  "place": {
+    "city": "Newburgh",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wave3.com",
+      "url": "http://www.wave3.com/story/20126941/squirrel-is-blame-for-newburgh-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel is to blame for Newburgh power outage"
+}

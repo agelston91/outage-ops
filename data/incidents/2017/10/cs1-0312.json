@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 312,
+  "customers": 2255,
+  "date": "2017-10-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 8556295,
+    "lat": 45.45732,
+    "lon": -75.50433,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0312",
+  "origin": "cs1",
+  "place": {
+    "city": "Orleans",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/hydroottawa/status/925403759823523841"
+    },
+    {
+      "publisher": "ottawasun.com",
+      "url": "http://ottawasun.com/news/local-news/squirrel-contact-blamed-for-orleans-outage-that-plunges-thousands-into-darkness/wcm/63985352-bcce-4e44-bd09-c08dc5ddd428"
+    }
+  ],
+  "status": "published",
+  "title": "Outage in Orleans caused by squirrel contact, crews found 2 lighting arresters blown."
+}

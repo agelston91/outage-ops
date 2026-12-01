@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 283,
+  "customers": 200,
+  "date": "2017-11-22",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4958721,
+    "lat": 44.41397,
+    "lon": -68.58669,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0283",
+  "origin": "cs1",
+  "place": {
+    "city": "Blue Hill",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ellsworthamerican.com",
+      "url": "https://www.ellsworthamerican.com/maine-news/nearly-3000-outages-reported-blue-hill-area-tuesday/"
+    }
+  ],
+  "status": "published",
+  "title": "Nearly 3,000 outages reported in Blue Hill area Tuesday"
+}

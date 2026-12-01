@@ -1,0 +1,33 @@
+{
+  "agent": "rodent",
+  "cause": "animal",
+  "cs1_row": 2330,
+  "customers": 2400,
+  "date": "2012-03-09",
+  "date_precision": "day",
+  "duration_min": 298,
+  "geo": {
+    "lat": 34.12686,
+    "lon": -118.32946,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2330",
+  "origin": "cs1",
+  "place": {
+    "city": "Hollywood Hills",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbclosangeles.com",
+      "url": "http://www.nbclosangeles.com/news/local/Hollywood-Hills-Without-Power.html"
+    }
+  ],
+  "status": "published",
+  "title": "Rodents Cause Hollywood Hills Power Outage"
+}

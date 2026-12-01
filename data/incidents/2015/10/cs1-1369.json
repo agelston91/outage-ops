@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1369,
+  "customers": 2359,
+  "date": "2015-10-04",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5811729,
+    "lat": 47.67323,
+    "lon": -117.23937,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1369",
+  "origin": "cs1",
+  "place": {
+    "city": "Spokane Valley",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "krem.com",
+      "url": "http://www.krem.com/story/news/local/spokane-county/2015/10/03/squirrel-leaves-thousands-without-power-in-spokane-valley/73287014/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel leaves thousands without power in Spokane Valley"
+}

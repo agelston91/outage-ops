@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 187,
+  "customers": 3000,
+  "date": "2018-05-14",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5005484,
+    "lat": 45.37334,
+    "lon": -84.95533,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0187",
+  "origin": "cs1",
+  "place": {
+    "city": "Petoskey",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "petoskeynews.com",
+      "url": "https://www.petoskeynews.com/blue/updated-squirrel-causes-petoskey-power-outage/article_9bc106ee-5776-11e8-b226-935fcd096e58.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Squirrel causes Petoskey power outage"
+}

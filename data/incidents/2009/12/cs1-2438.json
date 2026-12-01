@@ -1,0 +1,32 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 2438,
+  "customers": 20000,
+  "date": "2009-12-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2761369,
+    "lat": 48.20849,
+    "lon": 16.37208,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2438",
+  "origin": "cs1",
+  "place": {
+    "country": "AT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hln.be",
+      "url": "http://www.hln.be/hln/nl/959/Bizar/article/detail/1041764/2009/12/14/Marter-zet-20-000-gezinnen-zonder-stroom.dhtml"
+    }
+  ],
+  "status": "published",
+  "title": "Marten puts 20,000 households without power"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "mountain_lion",
+  "cause": "animal",
+  "cs1_row": 1169,
+  "customers": null,
+  "date": "2016-04-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5671996,
+    "lat": 47.69355,
+    "lon": -114.16317,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1169",
+  "origin": "cs1",
+  "place": {
+    "city": "Polson",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcmontana.com",
+      "url": "http://www.nbcmontana.com/news/mountain-lion-rescued-from-power-pole-near-polson/38906256"
+    }
+  ],
+  "status": "published",
+  "title": "Mountain lion rescued from power pole near Polson"
+}

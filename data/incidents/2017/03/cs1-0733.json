@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 733,
+  "customers": null,
+  "date": "2017-03-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4409896,
+    "lat": 37.21533,
+    "lon": -93.29824,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0733",
+  "origin": "cs1",
+  "place": {
+    "city": "Springfield",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/DruryUniversity/status/837381409186660353"
+    }
+  ],
+  "status": "published",
+  "title": "An animal got into some electrical equipment, affecting service on campus."
+}

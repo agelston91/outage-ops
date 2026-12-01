@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 782,
+  "customers": null,
+  "date": "2017-01-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5131692,
+    "lat": 44.69949,
+    "lon": -73.45291,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0782",
+  "origin": "cs1",
+  "place": {
+    "city": "Plattsburgh",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "pressrepublican.com",
+      "url": "http://www.pressrepublican.com/news/local_news/squirrels-send-strand-off-center-over-holiday-lights/article_8ee09271-d2a7-5190-a9c5-483d9ff4f6a7.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "holiday_lights"
+  ],
+  "title": "Squirrels send Strand off center over holiday lights"
+}

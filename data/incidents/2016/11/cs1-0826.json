@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 826,
+  "customers": null,
+  "date": "2016-11-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 33.52066,
+    "lon": -86.80249,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0826",
+  "notes": "Central Park Elementary School",
+  "origin": "cs1",
+  "place": {
+    "city": "Birbingham",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wvtm13.com",
+      "url": "http://www.wvtm13.com/article/new-blood-test-may-predict-if-you-ll-be-alive-in-5-years/8376805"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Multiple schools impacted by power outages"
+}

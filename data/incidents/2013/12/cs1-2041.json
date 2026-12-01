@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2041,
+  "customers": 1900,
+  "date": "2013-12-30",
+  "date_precision": "day",
+  "duration_min": 280,
+  "geo": {
+    "geonames_id": 4906215,
+    "lat": 40.61309,
+    "lon": -88.74701,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2041",
+  "origin": "cs1",
+  "place": {
+    "city": "Pleasant Hill",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "blogs.desmoinesregister.com",
+      "url": "http://blogs.desmoinesregister.com/dmr/index.php/2013/12/29/power-being-restored-in-pleasant-hill-after-morning-accident"
+    }
+  ],
+  "status": "published",
+  "title": "Update: All power restored in Pleasant Hill after morning outage"
+}

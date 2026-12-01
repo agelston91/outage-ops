@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 94,
+  "customers": null,
+  "date": "2018-07-19",
+  "date_precision": "day",
+  "duration_min": 840,
+  "geo": {
+    "geonames_id": 4703223,
+    "lat": 31.11712,
+    "lon": -97.7278,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0094",
+  "origin": "cs1",
+  "place": {
+    "city": "Killeen",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kdhnews.com",
+      "url": "http://kdhnews.com/news/local/squirrel-determined-to-be-cause-of-power-outage-at-housing/article_75bffa42-8ae1-11e8-9256-0ba680d82628.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel determined to be cause of power outage at housing complex"
+}

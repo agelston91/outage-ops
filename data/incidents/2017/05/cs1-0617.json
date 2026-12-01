@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 617,
+  "customers": 6500,
+  "date": "2017-05-25",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4482066,
+    "lat": 36.08735,
+    "lon": -81.92734,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0617",
+  "origin": "cs1",
+  "place": {
+    "city": "Newland",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "goblueridge.net",
+      "url": "http://www.goblueridge.net/index.php/news/35042-a-bird-causes-widespread-power-outage-in-avery-county"
+    }
+  ],
+  "status": "published",
+  "title": "A BIRD CAUSES WIDESPREAD POWER OUTAGE IN AVERY COUNTY"
+}

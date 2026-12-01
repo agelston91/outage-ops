@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1720,
+  "customers": null,
+  "date": "2014-11-12",
+  "date_precision": "day",
+  "duration_min": 160,
+  "geo": {
+    "geonames_id": 5007989,
+    "lat": 43.41947,
+    "lon": -83.95081,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1720",
+  "origin": "cs1",
+  "place": {
+    "city": "Saginaw Township",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/saginaw/index.ssf/2014/11/squirrel_causes_power_outage_c.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel causes power outage, cancels class at White Pine Middle School in Saginaw Township"
+}

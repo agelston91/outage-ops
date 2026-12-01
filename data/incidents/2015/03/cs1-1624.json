@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1624,
+  "customers": null,
+  "date": "2015-03-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5586437,
+    "lat": 43.6135,
+    "lon": -116.20345,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1624",
+  "origin": "cs1",
+  "place": {
+    "city": "Boise",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "idahostatesman.com",
+      "url": "http://www.idahostatesman.com/2015/03/27/3721130_power-outage-in-dowtown-boise.html?rh=1"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "A goose flew into a power line, causing a blackout"
+}

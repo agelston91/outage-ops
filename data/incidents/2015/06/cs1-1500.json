@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1500,
+  "customers": null,
+  "date": "2015-06-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4452808,
+    "lat": 35.73265,
+    "lon": -78.85029,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1500",
+  "origin": "cs1",
+  "place": {
+    "city": "Apex",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "eveningtribune.com",
+      "url": "http://www.eveningtribune.com/article/20150624/OPINION/150629841"
+    }
+  ],
+  "status": "published",
+  "title": "Hungry serpent sparks power outage"
+}

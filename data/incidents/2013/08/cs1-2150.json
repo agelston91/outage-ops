@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2150,
+  "date": "2013-08-28",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4250542,
+    "lat": 39.80172,
+    "lon": -89.64371,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2150",
+  "origin": "cs1",
+  "place": {
+    "city": "Springfield",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wics.com",
+      "url": "http://www.wics.com/template/inews_wire/wires.regional.il/36f66b88-wics.com.shtml"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Normal power outage"
+}

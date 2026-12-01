@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 454,
+  "customers": 1770,
+  "date": "2017-08-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5296802,
+    "lat": 31.85425,
+    "lon": -110.9937,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0454",
+  "origin": "cs1",
+  "place": {
+    "city": "Green Valley",
+    "country": "US",
+    "region": "AZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gvnews.com",
+      "url": "http://www.gvnews.com/news/snakes-causes-power-outage-in-green-valley/article_d55da46e-77cc-11e7-b54d-9f2bac820de6.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snakes causes power outage in Green Valley"
+}

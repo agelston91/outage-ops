@@ -1,0 +1,31 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2182,
+  "date": "2013-07-16",
+  "date_precision": "day",
+  "geo": {
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2182",
+  "origin": "cs1",
+  "place": {
+    "city": "Witchita",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kansas.com",
+      "url": "http://www.kansas.com/2013/06/24/2861440/power-outage-hits-nearly-10000.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored for Westar customers; squirrel cause of equipment failure"
+}

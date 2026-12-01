@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1520,
+  "customers": 62,
+  "date": "2015-06-15",
+  "date_precision": "day",
+  "duration_min": 130,
+  "geo": {
+    "geonames_id": 5146965,
+    "lat": 40.36116,
+    "lon": -83.75966,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1520",
+  "origin": "cs1",
+  "place": {
+    "city": "Bellefontaine",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "examiner.org",
+      "url": "http://www.examiner.org/news/50774-lightning-strikes-squirrel-affect-electric-service"
+    }
+  ],
+  "status": "published",
+  "title": "Lightning strikes, squirrel affect electric service"
+}

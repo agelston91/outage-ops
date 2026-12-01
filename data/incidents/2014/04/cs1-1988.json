@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1988,
+  "customers": null,
+  "date": "2014-04-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 44.83416,
+    "lon": -87.37704,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1988",
+  "origin": "cs1",
+  "place": {
+    "city": "Sturgeon",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "doorcountydailynews.com",
+      "url": "http://www.doorcountydailynews.com/mobile/news/details.cfm?clientid=28&id=120228"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed For Sturgeon Bay Power Outage"
+}

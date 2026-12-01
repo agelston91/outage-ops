@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2048,
+  "customers": null,
+  "date": "2013-12-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": 38.99399,
+    "lon": -80.23203,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2048",
+  "notes": "brush fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Bukhannon",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theintermountain.com",
+      "url": "http://www.theintermountain.com/page/content.detail/id/566989/Squirrel-blamed-for-brush-fire.html?nav=5014"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Blamed for Brush Fire"
+}

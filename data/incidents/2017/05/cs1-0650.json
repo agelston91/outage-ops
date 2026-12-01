@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 650,
+  "customers": 1900,
+  "date": "2017-05-08",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 5803990,
+    "lat": 47.13014,
+    "lon": -119.27808,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0650",
+  "origin": "cs1",
+  "place": {
+    "city": "Moses Lake",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "columbiabasinherald.com",
+      "url": "http://www.columbiabasinherald.com/article/20170508/ARTICLE/170509930"
+    }
+  ],
+  "status": "published",
+  "title": "SQUIRREL CAUSES ELECTRICAL OUTAGE"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 796,
+  "customers": null,
+  "date": "2016-12-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 30.74853,
+    "lon": -96.45858,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0796",
+  "origin": "cs1",
+  "place": {
+    "city": "Benchley",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/btu_bryantx/status/813788979485114370"
+    }
+  ],
+  "status": "published",
+  "title": "All power has been restored to the Benchley area, a squirrel caused the outage. Thank you for your patience. #btualerts"
+}

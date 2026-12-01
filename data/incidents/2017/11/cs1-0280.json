@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 280,
+  "customers": 3000,
+  "date": "2017-11-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5072006,
+    "lat": 40.8,
+    "lon": -96.66696,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0280",
+  "origin": "cs1",
+  "place": {
+    "city": "Lincoln",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "klkntv.com",
+      "url": "http://www.klkntv.com/story/36913799/update-squirrel-to-blame-for-power-outages-to-3000-people-in-north-lincoln"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: squirrel to blame for power outages to 3,000+ people in north Lincoln"
+}

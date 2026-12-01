@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1597,
+  "customers": 90,
+  "date": "2015-04-17",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4846834,
+    "lat": 42.03471,
+    "lon": -93.61994,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1597",
+  "origin": "cs1",
+  "place": {
+    "city": "Ames",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.amestrib.com",
+      "url": "http://m.amestrib.com/news/power-outage-affects-ames-historic-district"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage affects Ames historic district"
+}

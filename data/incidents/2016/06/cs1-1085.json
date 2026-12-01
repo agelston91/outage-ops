@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1085,
+  "date": "2016-06-08",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6139417,
+    "lat": 50.69981,
+    "lon": -119.26907,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1085",
+  "origin": "cs1",
+  "place": {
+    "city": "Salmon Arm",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/british-columbia/osprey-nests-causing-power-outages-moved-by-b-c-hydro-1.3623423"
+    }
+  ],
+  "species": "Osprey nest",
+  "status": "published",
+  "title": "Osprey nests causing power outages moved by B.C. Hydro"
+}

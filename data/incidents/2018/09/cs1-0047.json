@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 47,
+  "customers": null,
+  "date": "2018-09-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3007957,
+    "lat": 44.90145,
+    "lon": 5.78874,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0047",
+  "origin": "cs1",
+  "place": {
+    "city": "La Mure",
+    "country": "FR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lacommere43.fr",
+      "url": "https://www.lacommere43.fr/monistrol-et-environs/item/17639-bas-en-basset-un-oiseau-prive-plusieurs-centaines-de-foyers-de-courant-electrique.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bas-en-Basset: a bird deprives several hundred households of electric current"
+}

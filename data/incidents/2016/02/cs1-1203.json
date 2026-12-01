@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1203,
+  "customers": 1300,
+  "date": "2016-02-28",
+  "date_precision": "day",
+  "duration_min": 76,
+  "geo": {
+    "geonames_id": 5103396,
+    "lat": 40.90121,
+    "lon": -74.51432,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1203",
+  "origin": "cs1",
+  "place": {
+    "city": "Rockaway",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nj.com",
+      "url": "http://www.nj.com/morris/index.ssf/2016/02/morris_county_power_outage_caused_by_animal_contac.html"
+    }
+  ],
+  "status": "published",
+  "title": "Morris County power outage caused by 'animal contact'"
+}

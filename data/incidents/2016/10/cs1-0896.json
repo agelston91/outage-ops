@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 896,
+  "customers": null,
+  "date": "2016-10-13",
+  "date_precision": "day",
+  "duration_min": 600,
+  "geo": {
+    "geonames_id": 2641108,
+    "lat": 56.41535,
+    "lon": -5.47184,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0896",
+  "origin": "cs1",
+  "place": {
+    "city": "Oban",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "scotsman.com",
+      "url": "http://www.scotsman.com/news/woodpeckers-blamed-for-ten-hour-power-outage-1-4257380"
+    }
+  ],
+  "status": "published",
+  "title": "Woodpeckers blamed for ten-hour power outage"
+}

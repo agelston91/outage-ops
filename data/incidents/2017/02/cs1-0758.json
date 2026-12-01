@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 758,
+  "customers": 560,
+  "date": "2017-02-07",
+  "date_precision": "day",
+  "duration_min": 80,
+  "geo": {
+    "lat": 38.89616,
+    "lon": -89.34063,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0758",
+  "origin": "cs1",
+  "place": {
+    "city": "Smithboro",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sweci.com",
+      "url": "http://www.sweci.com/Home/News-and-Information/News-Room.aspx/2017/02/07/Animal-Disrupts-Power-at-Smithboro-Substation"
+    }
+  ],
+  "status": "published",
+  "title": "Animal Disrupts Power at Smithboro Substation"
+}

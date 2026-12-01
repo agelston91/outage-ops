@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1960,
+  "customers": null,
+  "date": "2014-05-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4068590,
+    "lat": 34.7304,
+    "lon": -86.58594,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1960",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntsville",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "waff.com",
+      "url": "http://www.waff.com/story/25400589/utility-crews-work-to-repair-medical-district-power-outage"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Utility crews restore power after Medical District outage"
+}

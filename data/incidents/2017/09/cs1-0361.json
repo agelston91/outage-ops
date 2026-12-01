@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 361,
+  "customers": 5000,
+  "date": "2017-09-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5730389,
+    "lat": 44.27401,
+    "lon": -123.17065,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0361",
+  "origin": "cs1",
+  "place": {
+    "city": "Harrisburg",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kval.com",
+      "url": "http://kval.com/news/local/thousands-without-power-in-harrisburg-junction-city-area"
+    }
+  ],
+  "species": "Starling",
+  "status": "published",
+  "title": "Power outage in Harrisburg, Junction City area caused by bird"
+}

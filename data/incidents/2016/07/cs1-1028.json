@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1028,
+  "customers": null,
+  "date": "2016-07-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4830455,
+    "lat": 34.31815,
+    "lon": -86.49582,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1028",
+  "origin": "cs1",
+  "place": {
+    "city": "Arab",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "thearabtribune.com",
+      "url": "http://www.thearabtribune.com/news/snake-causes-widespread-power-outage/article_b168132a-452b-11e6-abaa-af2e05776f98.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes widespread power outage"
+}

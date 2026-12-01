@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1271,
+  "customers": 540,
+  "date": "2015-12-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.87683,
+    "lon": -116.99488,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1271",
+  "origin": "cs1",
+  "place": {
+    "city": "Nyssa",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "argusobserver.com",
+      "url": "http://www.argusobserver.com/news/squirrel-thought-to-be-behind-power-outage/article_f3907758-9e9e-11e5-acc6-7b7ec8111ad5.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel thought to be behind power outage"
+}

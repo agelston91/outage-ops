@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1996,
+  "customers": 10,
+  "date": "2014-03-16",
+  "date_precision": "day",
+  "duration_min": 36,
+  "geo": {
+    "geonames_id": 5263045,
+    "lat": 43.0389,
+    "lon": -87.90647,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1996",
+  "notes": "230000 gallons of sewage in Lake Michigan; sewage treatment plant",
+  "origin": "cs1",
+  "place": {
+    "city": "Milwaukee",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "jsonline.com",
+      "url": "http://www.jsonline.com/news/milwaukee/how-a-pesky-squirrel-set-off-a-dump-of-sewage-into-lake-michigan-b99226109z1-250465701.html?referral=http%3A%2F%2Fwww.jsonline.com%2Fmore%2Fnews%2Fmilwaukee%2Fhow-a-pesky-squirrel-set-off-a-dump-of-sewage-into-lake-michigan-b99226109z1-250465701.html"
+    }
+  ],
+  "status": "published",
+  "title": "How a pesky squirrel set off a dump of sewage into Lake Michigan"
+}

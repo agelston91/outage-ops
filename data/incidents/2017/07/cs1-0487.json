@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 487,
+  "customers": 6500,
+  "date": "2017-07-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 40.33693,
+    "lon": -104.9122,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0487",
+  "origin": "cs1",
+  "place": {
+    "city": "Johnstown",
+    "country": "US",
+    "region": "GA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "9news.com",
+      "url": "http://www.9news.com/news/local/snake-knocks-out-power-for-6500-people/457655780"
+    }
+  ],
+  "status": "published",
+  "title": "Snake knocks out power for 6,500 people"
+}

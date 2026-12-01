@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 781,
+  "customers": null,
+  "date": "2017-01-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5242889,
+    "lat": 43.64896,
+    "lon": -72.31926,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0781",
+  "origin": "cs1",
+  "place": {
+    "city": "White River Junction",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "dailyuv.com",
+      "url": "https://dailyuv.com/news/881236"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel kills power to downtown White River Junction"
+}

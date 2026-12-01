@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 865,
+  "customers": null,
+  "date": "2016-10-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2176632,
+    "lat": -33.41665,
+    "lon": 149.5806,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0865",
+  "origin": "cs1",
+  "place": {
+    "city": "Bathurst",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westernadvocate.com.au",
+      "url": "http://www.westernadvocate.com.au/story/4262819/flock-of-birds-blamed-for-power-outage-photos/"
+    }
+  ],
+  "status": "published",
+  "title": "Bathurst power outage caused by bird strike"
+}

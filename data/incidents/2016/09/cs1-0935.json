@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 935,
+  "customers": 9400,
+  "date": "2016-09-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4644312,
+    "lat": 35.84562,
+    "lon": -86.39027,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0935",
+  "origin": "cs1",
+  "place": {
+    "city": "Murfreesboro",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dnj.com",
+      "url": "http://www.dnj.com/story/news/2016/09/11/more-than-9000-without-power-rutherford-county/90224164/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Rutherford County"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 324,
+  "customers": null,
+  "date": "2017-10-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4955128,
+    "lat": 42.27926,
+    "lon": -71.1495,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0324",
+  "origin": "cs1",
+  "place": {
+    "city": "West Roxbury",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/EversourceMA/status/922092300779556864"
+    }
+  ],
+  "status": "published",
+  "title": "Crews are making repairs to damaged equipment caused by an animal."
+}

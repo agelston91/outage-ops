@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 817,
+  "customers": 6170,
+  "date": "2016-12-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4944350,
+    "lat": 42.10426,
+    "lon": -72.31897,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0817",
+  "origin": "cs1",
+  "place": {
+    "city": "Monson",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwlp.com",
+      "url": "http://wwlp.com/2016/12/07/more-than-6000-without-power-in-monson-palmer-brimfield-and-wales/"
+    }
+  ],
+  "status": "published",
+  "title": "Animal blamed for power outage affecting 6,000 customers"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 270,
+  "customers": 565,
+  "date": "2017-12-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 44.07988,
+    "lon": -79.7816,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0270",
+  "origin": "cs1",
+  "place": {
+    "city": "Beeton",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "ksla.com",
+      "url": "http://www.ksla.com/Global/story.asp?S=8209348&nav=0RY5"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel contact was blamed for a blackout"
+}

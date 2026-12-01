@@ -1,0 +1,33 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 2040,
+  "customers": null,
+  "date": "2013-12-30",
+  "date_precision": "day",
+  "duration_min": 93,
+  "geo": {
+    "geonames_id": 898188,
+    "lat": -16.53818,
+    "lon": 28.70876,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2040",
+  "origin": "cs1",
+  "place": {
+    "city": "Siavonga",
+    "country": "ZM"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "allafrica.com",
+      "url": "http://allafrica.com/stories/201401140268.html"
+    }
+  ],
+  "status": "published",
+  "title": "Zambia: Monkeys Caused Blackout"
+}

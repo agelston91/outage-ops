@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1250,
+  "customers": 3000,
+  "date": "2015-12-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4930231,
+    "lat": 42.27704,
+    "lon": -72.40092,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1250",
+  "origin": "cs1",
+  "place": {
+    "city": "Belchertown",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westernmassnews.com",
+      "url": "http://www.westernmassnews.com/story/30829577/squirrel-causes-major-power-outage-in-belchertown"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes major power outage in Belchertown"
+}

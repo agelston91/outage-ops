@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 864,
+  "customers": null,
+  "date": "2016-10-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5174358,
+    "lat": 40.0395,
+    "lon": -84.20328,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0864",
+  "notes": "County Election Board",
+  "origin": "cs1",
+  "place": {
+    "city": "Troy",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mydaytondailynews.com",
+      "url": "http://www.mydaytondailynews.com/news/news/local/squirrel-responsible-for-power-outage-at-miami-cou/ns2Zr/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel responsible for power outage at Miami County elections board"
+}

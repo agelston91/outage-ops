@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 25,
+  "customers": 1000,
+  "date": "2018-12-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4881346,
+    "lat": 41.57721,
+    "lon": -93.71133,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0025",
+  "origin": "cs1",
+  "place": {
+    "city": "West Des Moines",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whotv.com",
+      "url": "https://whotv.com/2018/12/12/squirrel-in-substation-leaves-5-west-des-moines-schools-without-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Power Restored After Squirrel in Substation Left 5 West Des Moines Schools Without Electricity"
+}

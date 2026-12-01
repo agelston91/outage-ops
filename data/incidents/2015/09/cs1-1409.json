@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1409,
+  "date": "2015-09-05",
+  "date_precision": "day",
+  "duration_min": 23,
+  "geo": {
+    "geonames_id": 3435910,
+    "lat": -34.61315,
+    "lon": -58.37723,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-1409",
+  "origin": "cs1",
+  "place": {
+    "country": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "laarena.com.ar",
+      "url": "http://www.laarena.com.ar/la_ciudad-una_paloma_causo_apagon-121636-115.html"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "A pigeon caused blackout"
+}

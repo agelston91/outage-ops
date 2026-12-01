@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2009,
+  "customers": 1300,
+  "date": "2014-03-01",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 20.88933,
+    "lon": -156.47293,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2009",
+  "origin": "cs1",
+  "place": {
+    "city": "Kahluui",
+    "country": "US",
+    "region": "HI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mauinow.com",
+      "url": "http://mauinow.com/2014/02/22/brief-bird-knocks-out-power-to-1300-in-kahului/"
+    }
+  ],
+  "status": "published",
+  "title": "BRIEF: Bird Blamed for Power Outage to 1300 in Kahului"
+}

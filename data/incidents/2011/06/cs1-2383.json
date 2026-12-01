@@ -1,0 +1,37 @@
+{
+  "agent": "jellyfish",
+  "cause": "animal",
+  "cs1_row": 2383,
+  "customers": null,
+  "date": "2011-06-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2650776,
+    "lat": 56.00062,
+    "lon": -2.51418,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2383",
+  "origin": "cs1",
+  "place": {
+    "city": "Dunbar",
+    "country": "GB",
+    "region": "SCT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbc.com",
+      "url": "http://www.bbc.com/news/uk-scotland-13981189"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "nuclear_plant"
+  ],
+  "title": "Jellyfish force Torness nuclear power station closure"
+}

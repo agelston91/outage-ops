@@ -1,0 +1,36 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 2506,
+  "customers": null,
+  "date": "2006-10-31",
+  "date_precision": "day",
+  "duration_min": 360,
+  "geo": {
+    "geonames_id": 3374036,
+    "lat": 13.10732,
+    "lon": -59.62021,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2506",
+  "origin": "cs1",
+  "place": {
+    "country": "BB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.bb",
+      "url": "http://www.cbc.bb/content/view/8087/10/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "bank"
+  ],
+  "title": "Monkey shuts down island for seven hours"
+}

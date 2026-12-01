@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2296,
+  "customers": 3400,
+  "date": "2012-07-27",
+  "date_precision": "day",
+  "duration_min": 270,
+  "geo": {
+    "geonames_id": 4993022,
+    "lat": 43.06308,
+    "lon": -83.85107,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2296",
+  "origin": "cs1",
+  "place": {
+    "city": "Flushing",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/flint/index.ssf/2012/07/squirrel_knocks_out_power_to_3.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 3,400 Consumers Energy customers in Flushing area"
+}

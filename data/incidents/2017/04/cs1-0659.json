@@ -1,0 +1,38 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 659,
+  "customers": null,
+  "date": "2017-04-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4677008,
+    "lat": 30.67436,
+    "lon": -96.36996,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0659",
+  "origin": "cs1",
+  "place": {
+    "city": "Bryan",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BTU_BryanTX/status/857216552994832384"
+    },
+    {
+      "publisher": "kbtx.com",
+      "url": "http://www.kbtx.com/content/news/More-than-5000-BTU-customers-affected-by-power-outage-420450594.html"
+    }
+  ],
+  "status": "published",
+  "title": "we apologize for the inconvenience this morning. A raccoon contacted our transmission equipment, causing the outage."
+}

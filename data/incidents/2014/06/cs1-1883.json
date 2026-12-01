@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1883,
+  "date": "2014-06-25",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5957776,
+    "lat": 45.94541,
+    "lon": -66.66558,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1883",
+  "origin": "cs1",
+  "place": {
+    "city": "Fredericton",
+    "country": "CA",
+    "region": "NB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/m/news/#!/content/1.2686720"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 700 Fredericton residents"
+}

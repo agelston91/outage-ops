@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1145,
+  "customers": 3000,
+  "date": "2016-04-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4739526,
+    "lat": 31.54933,
+    "lon": -97.14667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1145",
+  "origin": "cs1",
+  "place": {
+    "city": "Waco",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "groesbeckjournal.com",
+      "url": "http://www.groesbeckjournal.com/articles/2016/04/28/sneaky-snakes-are-out-and-about-0"
+    }
+  ],
+  "status": "published",
+  "title": "Sneaky snakes are out and about"
+}

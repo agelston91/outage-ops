@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 525,
+  "customers": 4600,
+  "date": "2017-07-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0525",
+  "origin": "cs1",
+  "place": {
+    "city": "Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wsmv.com",
+      "url": "http://www.wsmv.com/story/35813431/power-restored-to-over-4600-nes-customers-in-hillsboro-west-end"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to over 4,600 NES customers in Hillsboro-West End"
+}

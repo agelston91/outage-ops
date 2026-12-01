@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1908,
+  "customers": null,
+  "date": "2014-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5957776,
+    "lat": 45.94541,
+    "lon": -66.66558,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1908",
+  "notes": "Marysville Data Centre",
+  "origin": "cs1",
+  "place": {
+    "city": "Fredericton",
+    "country": "CA",
+    "region": "NB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/new-brunswick/data-centre-power-auditor-general-1.3873446"
+    }
+  ],
+  "species": "Osprey Nest",
+  "status": "published",
+  "title": "No recovery plan in place, 2 years after osprey incident at data centre: AG"
+}

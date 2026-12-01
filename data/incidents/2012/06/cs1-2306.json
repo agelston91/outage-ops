@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2306,
+  "date": "2012-06-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4347778,
+    "lat": 39.29038,
+    "lon": -76.61219,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2306",
+  "origin": "cs1",
+  "place": {
+    "city": "Baltimore",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "perryhall.patch.com",
+      "url": "http://perryhall.patch.com/articles/honeygo-belair-traffic-signal-outage-homes-lose-power"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Caused 2,500 Perry Hall Power Outages, BGE Official Says"
+}

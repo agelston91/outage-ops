@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 740,
+  "customers": 1000,
+  "date": "2017-02-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5907990,
+    "lat": 43.1334,
+    "lon": -80.26636,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0740",
+  "origin": "cs1",
+  "place": {
+    "city": "Brantford",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "brantfordexpositor.ca",
+      "url": "http://www.brantfordexpositor.ca/2017/02/23/power-still-out-at-downtown-apartment-complex"
+    }
+  ],
+  "status": "published",
+  "title": "Brantford Power handles outages in three areas"
+}

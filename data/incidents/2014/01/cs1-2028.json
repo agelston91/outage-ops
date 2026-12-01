@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2028,
+  "customers": 3602,
+  "date": "2014-01-21",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4551177,
+    "lat": 35.32729,
+    "lon": -96.9253,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2028",
+  "origin": "cs1",
+  "place": {
+    "city": "Shawnee",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news-star.com",
+      "url": "http://www.news-star.com/article/20140120/NEWS/140129968/1994"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes brief power outage for 3,602 customers"
+}

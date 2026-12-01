@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 101,
+  "customers": 600,
+  "date": "2018-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5059163,
+    "lat": 46.87719,
+    "lon": -96.7898,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0101",
+  "origin": "cs1",
+  "place": {
+    "city": "Fargo",
+    "country": "US",
+    "region": "ND"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "inforum.com",
+      "url": "https://inforum.com/news/government-and-politics/4472836-power-restored-more-600-fm-area-residents-after-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to more than 600 FM area residents after outage"
+}

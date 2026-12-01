@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2247,
+  "date": "2013-04-30",
+  "date_precision": "day",
+  "fire": true,
+  "geo": {
+    "lat": 35.65283,
+    "lon": -97.4781,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2247",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Edmond",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "newschannel10.com",
+      "url": "http://www.newschannel10.com/story/22113621/edmond-wild-fire-out-squirrel-may-have-sparked-it"
+    }
+  ],
+  "status": "published",
+  "title": "Edmond wild fire out, squirrel may have sparked it"
+}

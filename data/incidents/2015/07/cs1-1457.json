@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1457,
+  "customers": null,
+  "date": "2015-07-28",
+  "date_precision": "day",
+  "duration_min": 7,
+  "geo": {
+    "geonames_id": 2917540,
+    "lat": 51.09102,
+    "lon": 6.5827,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1457",
+  "origin": "cs1",
+  "place": {
+    "city": "Grevenbroich",
+    "country": "DE",
+    "region": "Rhine-Westphalia"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "rp-online.de",
+      "url": "http://www.rp-online.de/nrw/staedte/grevenbroich/zwei-tauben-verursachen-stromausfall-aid-1.5271105"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Two pigeons cause power outage"
+}

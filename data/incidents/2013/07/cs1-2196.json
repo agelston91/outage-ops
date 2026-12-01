@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2196,
+  "date": "2013-07-02",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4714131,
+    "lat": 29.703,
+    "lon": -98.12445,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2196",
+  "origin": "cs1",
+  "place": {
+    "city": "New Braunfels",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "kgnb.am",
+      "url": "http://kgnb.am/news/monday-power-outage-affects-900-nbu-customers-squirrel-blamed"
+    }
+  ],
+  "status": "published",
+  "title": "Monday Power Outage Affects 900 NBU Customers - Squirrel Blamed"
+}

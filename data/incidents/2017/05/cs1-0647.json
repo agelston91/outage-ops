@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 647,
+  "customers": 72,
+  "date": "2017-05-10",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 60.58729,
+    "lon": -1.33562,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0647",
+  "origin": "cs1",
+  "place": {
+    "city": "North Roe",
+    "country": "GB",
+    "region": "SCT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "shetnews.co.uk",
+      "url": "http://www.shetnews.co.uk/newsbites/14560-bird-s-nest-causes-power-cut"
+    }
+  ],
+  "species": "Nest",
+  "status": "published",
+  "title": "Bird’s nest causes power cut"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1651,
+  "customers": 906,
+  "date": "2015-02-16",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5506956,
+    "lat": 36.17497,
+    "lon": -115.13722,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1651",
+  "origin": "cs1",
+  "place": {
+    "city": "Las Vegas",
+    "country": "US",
+    "region": "NV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "jrn.com",
+      "url": "http://www.jrn.com/ktnv/news/Several-resorts-on-Las-Vegas-Strip-impacted-by-power-outage-292133881.html"
+    }
+  ],
+  "status": "published",
+  "title": "An animal in equipment cut power on the Strip"
+}

@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1259,
+  "customers": null,
+  "date": "2015-12-16",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4535961,
+    "lat": 36.39559,
+    "lon": -97.87839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1259",
+  "notes": "Vance Air Force base",
+  "origin": "cs1",
+  "place": {
+    "city": "Enid",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "enidnews.com",
+      "url": "http://www.enidnews.com/news/vas_inside_the_gate/squirrel-causes-power-outage-at-vance/article_882160e1-c0dc-5f31-92bc-87f8f1b69618.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "military"
+  ],
+  "title": "Squirrel causes power outage at Vance"
+}

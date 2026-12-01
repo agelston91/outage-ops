@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1020,
+  "customers": 263,
+  "date": "2016-07-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5123477,
+    "lat": 41.92704,
+    "lon": -73.99736,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1020",
+  "origin": "cs1",
+  "place": {
+    "city": "Kingston",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "recordonline.com",
+      "url": "http://www.recordonline.com/article/20160712/NEWS/160719896"
+    }
+  ],
+  "status": "published",
+  "title": "Power out for 263 in Kingston"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2248,
+  "date": "2013-04-27",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6182962,
+    "lat": 42.30008,
+    "lon": -83.01654,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2248",
+  "origin": "cs1",
+  "place": {
+    "city": "Windsor",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "blogs.windsorstar.com",
+      "url": "http://blogs.windsorstar.com/2013/04/26/blacker-bolder-and-ready-to-breed-beware-the-windsor-squirrel/"
+    }
+  ],
+  "status": "published",
+  "title": "Blacker, bolder, and ready to breed: Beware the Windsor squirrel"
+}

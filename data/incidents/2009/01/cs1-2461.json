@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2461,
+  "customers": 1,
+  "date": "2009-01-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2648263,
+    "lat": 51.11314,
+    "lon": 0.45615,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2461",
+  "notes": "Attorney General's house fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Goudhurst",
+    "country": "GB",
+    "region": "Kent"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "squirrelicious.blogspot.com",
+      "url": "http://squirrelicious.blogspot.com/2009_01_01_archive.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels have been blamed for setting a former attorney general's house on fire."
+}

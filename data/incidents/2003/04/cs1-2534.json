@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2534,
+  "customers": null,
+  "date": "2003-04-10",
+  "date_precision": "day",
+  "duration_min": 78,
+  "geo": {
+    "lat": 45.8994,
+    "lon": -108.30152,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2534",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntley",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "billingsgazette.com",
+      "url": "http://billingsgazette.com/news/local/bird-s-nest-causes-power-outage/article_307f257a-a0b1-5b2a-863c-f39ff96af8e2.html"
+    }
+  ],
+  "status": "published",
+  "title": "Bird's nest causes power outage"
+}

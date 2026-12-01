@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1166,
+  "customers": 350,
+  "date": "2016-04-07",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4247703,
+    "lat": 39.9356,
+    "lon": -91.40987,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1166",
+  "origin": "cs1",
+  "place": {
+    "city": "Quincy",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AmerenIllinois/status/718190751847460864"
+    }
+  ],
+  "status": "published",
+  "title": "A bird caused a 30-minute outage that impacted approx. 350 customers"
+}

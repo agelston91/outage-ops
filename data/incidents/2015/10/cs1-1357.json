@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1357,
+  "customers": 15000,
+  "date": "2015-10-10",
+  "date_precision": "day",
+  "duration_min": 255,
+  "geo": {
+    "geonames_id": 2179537,
+    "lat": -41.28664,
+    "lon": 174.77557,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-1357",
+  "origin": "cs1",
+  "place": {
+    "city": "Canterbury",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "i.stuff.co.nz",
+      "url": "http://i.stuff.co.nz/the-press/news/72890822/Bird-to-blame-for-power-outage-affecting-15-000-homes"
+    }
+  ],
+  "status": "published",
+  "title": "Bird to blame for power outage affecting 15,000 homes"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1661,
+  "customers": 700,
+  "date": "2015-01-27",
+  "date_precision": "day",
+  "duration_min": 1155,
+  "geo": {
+    "geonames_id": 5406567,
+    "lat": 36.33023,
+    "lon": -119.29206,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1661",
+  "origin": "cs1",
+  "place": {
+    "city": "Visalia",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "visaliatimesdelta.com",
+      "url": "http://www.visaliatimesdelta.com/story/news/local/2015/01/21/birds-likely-caused-downtown-visalia-blackout/22128755/"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Birds likely caused downtown Visalia blackout"
+}

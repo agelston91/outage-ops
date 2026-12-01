@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2071,
+  "customers": null,
+  "date": "2013-11-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4261585,
+    "lat": 39.61282,
+    "lon": -86.37416,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2071",
+  "origin": "cs1",
+  "place": {
+    "city": "Mooresville",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "reporter-times.com",
+      "url": "http://www.reporter-times.com/mdt/news/local/squirrel-causes-havoc-with-power-lines/article_4e6cc32d-2ccd-500f-a52f-e2db1773649b.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel causes havoc with power lines"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1858,
+  "customers": 4200,
+  "date": "2014-07-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4919987,
+    "lat": 41.68199,
+    "lon": -85.97667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1858",
+  "origin": "cs1",
+  "place": {
+    "city": "Elkhart",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "thenewsdispatch.com",
+      "url": "http://www.thenewsdispatch.com/news/indiana_state_news/article_d9fdcc0d-3d21-5ff3-958c-3cd0de703830.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel leaves 4,200 in Indiana with no power"
+}

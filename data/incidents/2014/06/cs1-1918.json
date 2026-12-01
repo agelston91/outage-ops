@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1918,
+  "date": "2014-06-01",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4252548,
+    "lat": 38.33589,
+    "lon": -90.14983,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1918",
+  "origin": "cs1",
+  "place": {
+    "city": "Waterloo",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "kmov.com",
+      "url": "http://www.kmov.com/news/local/Squirrels-are-the-cause-of-power-outages-in-Metro-East-town-262064861.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels causing power outages in a Metro-East town"
+}

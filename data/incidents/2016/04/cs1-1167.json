@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1167,
+  "customers": 240,
+  "date": "2016-04-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5815342,
+    "lat": 47.42346,
+    "lon": -120.31035,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1167",
+  "origin": "cs1",
+  "place": {
+    "city": "Wenatchee",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wenatcheeworld.com",
+      "url": "https://www.wenatcheeworld.com/news/2016/apr/07/birds-cause-downtown-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes downtown power outage"
+}

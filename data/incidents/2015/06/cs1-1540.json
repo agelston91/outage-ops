@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1540,
+  "customers": 4000,
+  "date": "2015-06-03",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 41.24119,
+    "lon": -76.72385,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1540",
+  "origin": "cs1",
+  "place": {
+    "city": "Hughsville",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "muncyluminary.com",
+      "url": "http://www.muncyluminary.com/page/content.detail/id/539151/Power-outage-affected-over-4-000-customers.html?nav=5036"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage affected over 4,000 customers"
+}

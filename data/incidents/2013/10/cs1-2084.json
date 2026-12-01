@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2084,
+  "customers": 1500,
+  "date": "2013-10-31",
+  "date_precision": "day",
+  "duration_min": 10,
+  "geo": {
+    "lat": 35.04563,
+    "lon": -85.30968,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2084",
+  "origin": "cs1",
+  "place": {
+    "city": "Cattanooga",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wrcbtv.com",
+      "url": "http://www.wrcbtv.com/story/23829068/downtown-north-shore-hit-by-power-outage"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "UPDATE: Morning power outage caused by squirrel"
+}

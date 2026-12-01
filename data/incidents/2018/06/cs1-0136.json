@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 136,
+  "date": "2018-06-21",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5967629,
+    "lat": 43.54594,
+    "lon": -80.25599,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0136",
+  "origin": "cs1",
+  "place": {
+    "city": "Guelph",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/GuelphHydro/status/1009904996102627328"
+    }
+  ],
+  "status": "published",
+  "title": "Both were caused by squirrel contacts on Old Hanlon Rd"
+}

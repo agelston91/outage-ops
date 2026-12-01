@@ -1,0 +1,32 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 164,
+  "date": "2018-06-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4677008,
+    "lat": 30.67436,
+    "lon": -96.36996,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0164",
+  "origin": "cs1",
+  "place": {
+    "city": "Bryan",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BTU_BryanTX/status/1004156512992940033"
+    }
+  ],
+  "status": "published",
+  "title": "The outage in Meadowcreek Subdivision has been restored. The cause was animal contact."
+}

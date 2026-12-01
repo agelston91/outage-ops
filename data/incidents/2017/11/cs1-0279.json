@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 279,
+  "customers": null,
+  "date": "2017-11-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4529292,
+    "lat": 34.63813,
+    "lon": -99.33398,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0279",
+  "origin": "cs1",
+  "place": {
+    "city": "Altus",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kswo.com",
+      "url": "http://www.kswo.com/story/36916326/squirrel-causes-power-outage-at-altus-afb"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "military"
+  ],
+  "title": "Squirrel causes power outage at Altus AFB"
+}

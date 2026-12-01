@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 413,
+  "customers": 2450,
+  "date": "2017-08-24",
+  "date_precision": "day",
+  "duration_min": 93,
+  "geo": {
+    "geonames_id": 5099836,
+    "lat": 40.72816,
+    "lon": -74.07764,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0413",
+  "origin": "cs1",
+  "place": {
+    "city": "Jersey City",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nj.com",
+      "url": "http://www.nj.com/hudson/index.ssf/2017/08/early_morning_jersey_city_power_outage_caused_by_r.html"
+    }
+  ],
+  "status": "published",
+  "title": "Early morning Jersey City power outage caused by raccoon: PSEG"
+}

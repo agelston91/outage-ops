@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2208,
+  "date": "2013-06-24",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4866445,
+    "lat": 43.15357,
+    "lon": -93.20104,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2208",
+  "origin": "cs1",
+  "place": {
+    "city": "Mason City",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "globegazette.com",
+      "url": "http://globegazette.com/news/local/power-restored-in-mason-city/article_45e03a5a-dcf2-11e2-96f2-0019bb2963f4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Mason City"
+}

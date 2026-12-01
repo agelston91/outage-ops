@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 40,
+  "customers": null,
+  "date": "2018-10-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5579276,
+    "lat": 40.16721,
+    "lon": -105.10193,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0040",
+  "origin": "cs1",
+  "place": {
+    "city": "Longmont",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timescall.com",
+      "url": "http://www.timescall.com/longmont-local-news/ci_32230850/squirrel-briefly-cuts-off-power-part-longmont-thursday"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel briefly cuts off power in part of Longmont Thursday afternoon"
+}

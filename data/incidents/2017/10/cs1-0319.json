@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 319,
+  "customers": 3682,
+  "date": "2017-10-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5161347,
+    "lat": 40.83728,
+    "lon": -81.25955,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0319",
+  "origin": "cs1",
+  "place": {
+    "city": "Louisville",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cantonrep.com",
+      "url": "http://www.cantonrep.com/news/20171025/squirrel-blamed-for-louisville-power-outage"
+    },
+    {
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/923258171547930626"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Louisville power outage"
+}

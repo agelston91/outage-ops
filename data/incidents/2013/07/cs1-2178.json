@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2178,
+  "date": "2013-07-24",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5746545,
+    "lat": 45.52345,
+    "lon": -122.67621,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2178",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "koin.com",
+      "url": "http://www.koin.com/2013/07/23/crash-knocks-out-power-to-3000-in-se-portland/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 3,000 in SE Portland"
+}

@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2556,
+  "customers": 8600,
+  "date": "1996-09-20",
+  "date_precision": "day",
+  "duration_min": 300,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5391945,
+    "lat": 34.28195,
+    "lon": -118.43897,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2556",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "San Fernando",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "articles.latimes.com",
+      "url": "http://articles.latimes.com/1996-09-20/local/me-45858_1_power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Sets Off Fire, Power Outage"
+}

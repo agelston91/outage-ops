@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 77,
+  "date": "2018-08-14",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 6089426,
+    "lat": 46.3168,
+    "lon": -79.46633,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0077",
+  "origin": "cs1",
+  "place": {
+    "city": "North Bay",
+    "country": "CA",
+    "region": "ON"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NBHydro/status/1029435430964473857"
+    }
+  ],
+  "status": "published",
+  "title": "Cause of outage was from a blown fuse resulting from a squirrel making contact with a live conductor."
+}

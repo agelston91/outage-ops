@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1494,
+  "customers": 5300,
+  "date": "2015-07-02",
+  "date_precision": "day",
+  "duration_min": 135,
+  "geo": {
+    "geonames_id": 5013924,
+    "lat": 43.00141,
+    "lon": -85.76809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1494",
+  "origin": "cs1",
+  "place": {
+    "city": "Walker",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "woodtv.com",
+      "url": "http://woodtv.com/2015/07/02/more-than-2k-without-power-in-walker-gr-area/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to more than 5K in Walker-GR area"
+}

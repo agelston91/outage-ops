@@ -1,0 +1,34 @@
+{
+  "agent": "monkey",
+  "cause": "animal",
+  "cs1_row": 1372,
+  "customers": null,
+  "date": "2015-10-02",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": -20.32674,
+    "lon": 30.06648,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1372",
+  "notes": "$1200 revenue lost",
+  "origin": "cs1",
+  "place": {
+    "city": "Zvishavane",
+    "country": "ZW",
+    "region": "Midlands"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theguardian.com",
+      "url": "http://www.theguardian.com/world/2015/oct/01/zimbabwe-baboons-radio-station-off-air"
+    }
+  ],
+  "status": "published",
+  "title": "Primates monkey around and take Zimbabwe radio station off air"
+}

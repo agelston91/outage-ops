@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 794,
+  "customers": null,
+  "date": "2016-12-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5066637,
+    "lat": 42.41555,
+    "lon": -96.41836,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0794",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Dakota City",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "siouxlandnews.com",
+      "url": "http://siouxlandnews.com/news/local/squirrel-blamed-for-grass-fire-in-dakota-city"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for grass fire in Dakota City"
+}

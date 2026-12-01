@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 65,
+  "customers": 240,
+  "date": "2018-08-23",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5380748,
+    "lat": 37.44188,
+    "lon": -122.14302,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0065",
+  "origin": "cs1",
+  "place": {
+    "city": "Palo Alto",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "padailypost.com",
+      "url": "https://padailypost.com/2018/08/23/power-outage-reported-in-palo-alto/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored; outage caused by a bird"
+}

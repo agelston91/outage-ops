@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1000,
+  "customers": 4000,
+  "date": "2016-07-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4453066,
+    "lat": 35.60095,
+    "lon": -82.55402,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1000",
+  "origin": "cs1",
+  "place": {
+    "city": "Asheville",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wlos.com",
+      "url": "http://wlos.com/news/local/parts-of-downtown-asheville-in-the-dark-after-duke-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Downtown Asheville Duke outage caused by squirrel in substation"
+}

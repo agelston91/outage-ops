@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 812,
+  "customers": 5343,
+  "date": "2016-12-10",
+  "date_precision": "day",
+  "duration_min": 150,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5178127,
+    "lat": 40.60843,
+    "lon": -75.49018,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0812",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Allentown",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mcall.com",
+      "url": "http://www.mcall.com/news/breaking/mc-downtown-allentown-power-outage-20161210-story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for fire at PPL substation"
+}

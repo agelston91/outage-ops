@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2130,
+  "date": "2013-09-16",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4771075,
+    "lat": 37.41375,
+    "lon": -79.14225,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2130",
+  "origin": "cs1",
+  "place": {
+    "city": "Lynchburg",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wset.com",
+      "url": "http://www.wset.com/story/23431200/update-power-restored-in-downtown-lynchburg"
+    }
+  ],
+  "status": "published",
+  "title": "Update: Power Restored in Downtown Lynchburg"
+}

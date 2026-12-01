@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1003,
+  "customers": 2300,
+  "date": "2016-07-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4256038,
+    "lat": 39.20144,
+    "lon": -85.92138,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1003",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbus",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "1010wcsi.com",
+      "url": "http://1010wcsi.com/duke-outage-affects-2300-in-northern-columbus/"
+    }
+  ],
+  "status": "published",
+  "title": "Duke outage affects 2,300+ in northern Columbus"
+}

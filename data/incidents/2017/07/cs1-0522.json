@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 522,
+  "customers": null,
+  "date": "2017-07-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 58.27564,
+    "lon": -134.39302,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0522",
+  "origin": "cs1",
+  "place": {
+    "city": "Douglas",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AELPJUNEAU/status/882639738145918976"
+    }
+  ],
+  "status": "published",
+  "title": "This morning's outage was caused by a squirrel. Power is being restored to Douglas. A few folks will still be without power for repairs"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1139,
+  "customers": 4500,
+  "date": "2016-04-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2187074,
+    "lat": -35.75,
+    "lon": 174.2,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1139",
+  "origin": "cs1",
+  "place": {
+    "city": "Maungatapere",
+    "country": "NZ",
+    "region": "Northland"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "nzherald.co.nz",
+      "url": "http://www.nzherald.co.nz/northern-advocate/news/article.cfm?c_id=1503450&objectid=11631096"
+    }
+  ],
+  "status": "published",
+  "title": "Bird strike downs power"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 475,
+  "customers": null,
+  "date": "2017-07-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5155393,
+    "lat": 40.01923,
+    "lon": -82.87934,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0475",
+  "origin": "cs1",
+  "place": {
+    "city": "Gahanna",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/AEPOhio/status/889110506690273281"
+    }
+  ],
+  "status": "published",
+  "title": "It appears an animal got too close to our equipment. Crews should have the outage restored around 1030 am."
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2163,
+  "date": "2013-08-09",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5391959,
+    "lat": 37.77493,
+    "lon": -122.41942,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2163",
+  "origin": "cs1",
+  "place": {
+    "city": "San Francisco",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abclocal.go.com",
+      "url": "http://abclocal.go.com/kgo/story?section=news/local/san_francisco&id=9199680"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage on Treasure Island"
+}

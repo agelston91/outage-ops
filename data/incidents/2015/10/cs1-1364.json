@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1364,
+  "customers": 4355,
+  "date": "2015-10-06",
+  "date_precision": "day",
+  "duration_min": 118,
+  "geo": {
+    "geonames_id": 4391812,
+    "lat": 39.09112,
+    "lon": -94.41551,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1364",
+  "origin": "cs1",
+  "place": {
+    "city": "Independence",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "examiner.net",
+      "url": "http://www.examiner.net/article/20151007/NEWS/151009240/1994/NEWS"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels were blamed for a pair of outages in the city"
+}

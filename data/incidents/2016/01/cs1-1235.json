@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1235,
+  "customers": 7300,
+  "date": "2016-01-11",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "lat": 35.02731,
+    "lon": -90.02926,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1235",
+  "origin": "cs1",
+  "place": {
+    "city": "Whitehaven",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cleveland19.com",
+      "url": "http://www.cleveland19.com/story/30939898/over-7000-without-power-in-whitehaven"
+    }
+  ],
+  "status": "published",
+  "title": "All lights back on after raccoon causes large power outage in Whitehaven"
+}

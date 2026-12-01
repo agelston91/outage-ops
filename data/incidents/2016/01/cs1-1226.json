@@ -1,0 +1,38 @@
+{
+  "agent": "gopher",
+  "cause": "animal",
+  "cs1_row": 1226,
+  "customers": null,
+  "date": "2016-01-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5578567,
+    "lat": 40.98833,
+    "lon": -102.26435,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1226",
+  "notes": "911 system",
+  "origin": "cs1",
+  "place": {
+    "city": "Julesburg",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "julesburgadvocate.com",
+      "url": "http://www.julesburgadvocate.com/ci_29442636/gopher-blame-centurylink-outage"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "internet"
+  ],
+  "title": "Gopher to blame for Centurylink Outage"
+}

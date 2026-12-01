@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 735,
+  "customers": null,
+  "date": "2017-02-27",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4074267,
+    "lat": 34.69926,
+    "lon": -86.74833,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0735",
+  "origin": "cs1",
+  "place": {
+    "city": "Madison",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "waaytv.com",
+      "url": "http://www.waaytv.com/appnews/update-power-restored-in-madison-after-hour-long-outage/article_f2d49a4a-fcff-11e6-84fb-6fd7c86b9a15.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Power restored in Madison after hour-long outage"
+}

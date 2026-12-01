@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 456,
+  "customers": 650,
+  "date": "2017-08-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4677008,
+    "lat": 30.67436,
+    "lon": -96.36996,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0456",
+  "origin": "cs1",
+  "place": {
+    "city": "Bryan",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kagstv.com",
+      "url": "http://www.kagstv.com/news/local/bryan-power-outage-leaves-aprox-650-people-without-power/461170542"
+    }
+  ],
+  "status": "published",
+  "title": "Bryan Power Outage Leaves Aprox. 650 People Without Power"
+}

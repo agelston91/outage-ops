@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1422,
+  "customers": null,
+  "date": "2015-08-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5788822,
+    "lat": 45.58706,
+    "lon": -122.39954,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1422",
+  "notes": "20x20' grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Camas",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "columbian.com",
+      "url": "http://www.columbian.com/news/2015/aug/21/squirrel-believed-have-caused-camas-grass-fire/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel believed to have caused Camas grass fire"
+}

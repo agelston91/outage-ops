@@ -1,0 +1,38 @@
+{
+  "agent": "mongoose",
+  "cause": "animal",
+  "cs1_row": 2447,
+  "customers": null,
+  "date": "2009-09-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5856195,
+    "lat": 21.30694,
+    "lon": -157.85833,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2447",
+  "origin": "cs1",
+  "place": {
+    "city": "Honolulu",
+    "country": "US",
+    "region": "HI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "hawaiinewsnow.com",
+      "url": "http://www.hawaiinewsnow.com/story/11236186/a-mongoose-was-loose"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school",
+    "university"
+  ],
+  "title": "A Mongoose Was Loose"
+}

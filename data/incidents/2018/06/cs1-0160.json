@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 160,
+  "date": "2018-06-07",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5038108,
+    "lat": 46.87386,
+    "lon": -96.76951,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0160",
+  "origin": "cs1",
+  "place": {
+    "city": "Moorhead",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/mpsutility/status/1004725124162048001"
+    }
+  ],
+  "status": "published",
+  "title": "The power was restored at 7:48 AM today and was caused by a squirrel"
+}

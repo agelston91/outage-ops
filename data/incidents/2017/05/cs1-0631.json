@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 631,
+  "customers": null,
+  "date": "2017-05-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 43.02398,
+    "lon": -70.91367,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0631",
+  "origin": "cs1",
+  "place": {
+    "city": "Stratham",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/865908956438417409"
+    }
+  ],
+  "status": "published",
+  "title": "All customers were restored as of 8:25am. A squirrel was the cause."
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2183,
+  "date": "2013-07-15",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4140963,
+    "lat": 38.89511,
+    "lon": -77.03637,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2183",
+  "origin": "cs1",
+  "place": {
+    "city": "Washington",
+    "country": "US",
+    "region": "DC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "washingtonpost.com",
+      "url": "http://www.washingtonpost.com/local/snake-in-electrical-substation-apparently-caused-power-outage-for-10000-in-northern-virginia/2013/07/14/e01197dc-eca5-11e2-b46e-f15eec37b46c_story.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake in electrical substation apparently caused power outage for 10,000 in northern Virginia"
+}

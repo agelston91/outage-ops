@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 7,
+  "customers": 21,
+  "date": "2019-06-25",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "geonames_id": 5177568,
+    "lat": 41.09978,
+    "lon": -80.64952,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0007",
+  "origin": "cs1",
+  "place": {
+    "city": "Youngstown",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wkbn.com",
+      "url": "https://www.wkbn.com/news/local-news/mahoning-county-courthouse-closed-due-to-power-outage/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "courthouse"
+  ],
+  "title": "Squirrel causes power outage that closes Mahoning County Courthouse"
+}

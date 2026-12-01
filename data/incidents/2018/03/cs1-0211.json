@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 211,
+  "customers": 7345,
+  "date": "2018-03-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.75342,
+    "lon": -83.84409,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0211",
+  "origin": "cs1",
+  "place": {
+    "city": "Warren",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/WarrenRECC/status/974136119699886080"
+    }
+  ],
+  "status": "published",
+  "title": "The outage affecting 7,345 members earlier was caused by a raccoon"
+}

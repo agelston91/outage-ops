@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 836,
+  "customers": null,
+  "date": "2016-11-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4281730,
+    "lat": 37.69224,
+    "lon": -97.33754,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-0836",
+  "origin": "cs1",
+  "place": {
+    "city": "Wichita",
+    "country": "US",
+    "region": "KS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/KSNNews/status/801877501425451008"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Power restored to NW Wichita. Squirrel was the cause of the outage."
+}

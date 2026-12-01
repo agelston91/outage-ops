@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 991,
+  "customers": 1000,
+  "date": "2016-08-03",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 4782167,
+    "lat": 37.27097,
+    "lon": -79.94143,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0991",
+  "origin": "cs1",
+  "place": {
+    "city": "Roanoke",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.roanoke.com",
+      "url": "http://m.roanoke.com/news/local/roanoke/power-restored-to-roanokers/article_5fc4fbfe-0579-5d9f-9b51-eaa33a9deabf.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to Roanokers"
+}

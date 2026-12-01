@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 251,
+  "customers": 1,
+  "date": "2017-12-24",
+  "date_precision": "day",
+  "fire": true,
+  "geo": {
+    "geonames_id": 5372223,
+    "lat": 37.45383,
+    "lon": -122.18219,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0251",
+  "notes": "House Fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Menlo Park",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercurynews.com",
+      "url": "https://www.mercurynews.com/2017/12/24/squirrel-likely-sparked-minor-house-fire-in-menlo-park/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel likely culprit in Menlo Park house fire"
+}

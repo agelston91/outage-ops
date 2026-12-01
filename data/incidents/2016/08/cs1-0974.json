@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 974,
+  "customers": 2000,
+  "date": "2016-08-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 44.30033,
+    "lon": -75.98051,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0974",
+  "origin": "cs1",
+  "place": {
+    "city": "Collins Landing",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwnytv.com",
+      "url": "http://www.wwnytv.com/news/local/Bird-Nest-Causes-Northern-Jefferson-Power-Outage-390294651.html"
+    }
+  ],
+  "species": "Bird nest",
+  "status": "published",
+  "title": "Bird Nest Causes Northern Jefferson Power Outage"
+}

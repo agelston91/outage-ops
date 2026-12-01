@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1850,
+  "customers": 2000,
+  "date": "2014-07-15",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4575352,
+    "lat": 34.00071,
+    "lon": -81.03481,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1850",
+  "origin": "cs1",
+  "place": {
+    "city": "Horrey County",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.wmbfnews.com",
+      "url": "http://m.wmbfnews.com/#!/newsDetail/26022202"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage at Horry County substation"
+}

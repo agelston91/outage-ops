@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2242,
+  "date": "2013-05-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4174757,
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2242",
+  "origin": "cs1",
+  "place": {
+    "city": "Tampa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "wap.myfoxtampabay.com",
+      "url": "http://wap.myfoxtampabay.com/w/main/story/91700666/"
+    }
+  ],
+  "status": "published",
+  "title": "After squirrel incident, TECO pledges money for power lines"
+}

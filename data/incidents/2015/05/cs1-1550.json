@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1550,
+  "customers": null,
+  "date": "2015-05-27",
+  "date_precision": "day",
+  "duration_min": 17,
+  "geo": {
+    "geonames_id": 4924733,
+    "lat": 40.75365,
+    "lon": -86.06888,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1550",
+  "origin": "cs1",
+  "place": {
+    "city": "Peru",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstrib.com",
+      "url": "http://newstrib.com/main.asp?SectionID=2&SubSectionID=27&ArticleID=44272"
+    }
+  ],
+  "status": "published",
+  "title": "Peru residents see brief morning power outage"
+}

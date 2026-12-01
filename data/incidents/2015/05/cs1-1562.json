@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1562,
+  "customers": 2530,
+  "date": "2015-05-23",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 48.75955,
+    "lon": -122.48822,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1562",
+  "origin": "cs1",
+  "place": {
+    "city": "Belingham",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kgmi.com",
+      "url": "http://kgmi.com/news/007700-007700-power-restored-birchwood/"
+    }
+  ],
+  "status": "published",
+  "title": "Power to Birchwood neighborhood restored"
+}

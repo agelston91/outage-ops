@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1876,
+  "customers": 2940,
+  "date": "2014-07-01",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4850962,
+    "lat": 42.09276,
+    "lon": -93.93551,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1876",
+  "origin": "cs1",
+  "place": {
+    "city": "Centerville",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "dailyiowegian.com",
+      "url": "http://www.dailyiowegian.com/news/local_news/raccoon-kills-power/article_33f6c2a7-bb7a-5b98-8d80-da130705614c.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon causes power outage; electricity should be restored soon"
+}

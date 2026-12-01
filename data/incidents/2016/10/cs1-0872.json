@@ -1,0 +1,32 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 872,
+  "customers": null,
+  "date": "2016-10-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": -26.12862,
+    "lon": 27.93051,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0872",
+  "origin": "cs1",
+  "place": {
+    "city": "Weltevredenpark",
+    "country": "ZA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "roodepoortnorthsider.co.za",
+      "url": "http://roodepoortnorthsider.co.za/238237/snake-cause-darkness/"
+    }
+  ],
+  "status": "published",
+  "title": "Snake cause darkness"
+}

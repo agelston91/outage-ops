@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1991,
+  "customers": 1040,
+  "date": "2014-03-26",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "lat": 35.38663,
+    "lon": -118.97732,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1991",
+  "origin": "cs1",
+  "place": {
+    "city": "East Bakersfield",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "turnto23.com",
+      "url": "http://www.turnto23.com/news/local-news/power-outage-affects-1070-pge-customers-in-east-bakersfield-032414"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage affecting 1,070 PG&E customers in East Bakersfield"
+}

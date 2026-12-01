@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 300,
+  "customers": 200,
+  "date": "2017-11-08",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5423573,
+    "lat": 39.06387,
+    "lon": -108.55065,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0300",
+  "origin": "cs1",
+  "place": {
+    "city": "Grand Junction",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westernslopenow.com",
+      "url": "http://www.westernslopenow.com/news/local-news/power-outage-disrupts-local-businesses/854002092"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage Disrupts Local Businesses"
+}

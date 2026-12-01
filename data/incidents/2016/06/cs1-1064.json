@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1064,
+  "customers": null,
+  "date": "2016-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5012639,
+    "lat": 42.60559,
+    "lon": -83.14993,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1064",
+  "origin": "cs1",
+  "place": {
+    "city": "Troy",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theoaklandpress.com",
+      "url": "http://www.theoaklandpress.com/general-news/20160620/damage-by-squirrels-caused-troy-hotel-fire-alarm-evacuation"
+    }
+  ],
+  "status": "published",
+  "title": "Damage by squirrels caused Troy hotel fire alarm, evacuation"
+}

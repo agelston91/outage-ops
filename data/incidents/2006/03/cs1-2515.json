@@ -1,0 +1,35 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 2515,
+  "customers": 15000,
+  "date": "2006-03-04",
+  "date_precision": "day",
+  "duration_min": 60,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2917788,
+    "lat": 54.08905,
+    "lon": 13.40244,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2515",
+  "notes": "transformer fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Greifswald",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "spiegel.de",
+      "url": "http://www.spiegel.de/panorama/marder-attacke-15-000-haushalte-in-greifswald-ohne-strom-a-409458.html"
+    }
+  ],
+  "status": "published",
+  "title": "Marder-Attacke: 15.000 Haushalte in Greifswald ohne Strom"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2390,
+  "customers": null,
+  "date": "2011-05-28",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4933002,
+    "lat": 42.1487,
+    "lon": -72.60787,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2390",
+  "origin": "cs1",
+  "place": {
+    "city": "Chicopee",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "masslive.com",
+      "url": "http://www.masslive.com/news/index.ssf/2011/05/chicopee_power_outages_reporte.html"
+    }
+  ],
+  "status": "published",
+  "title": "Chicopee power outages reported"
+}

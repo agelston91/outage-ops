@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1730,
+  "customers": 386,
+  "date": "2014-11-07",
+  "date_precision": "day",
+  "duration_min": 50,
+  "geo": {
+    "lat": -23.38032,
+    "lon": 150.50595,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1730",
+  "origin": "cs1",
+  "place": {
+    "city": "North Rockhampton",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "m.themorningbulletin.com.au",
+      "url": "http://m.themorningbulletin.com.au/news/if-you-can-avoid-lakes-creek-rd-do-so/2445998/"
+    }
+  ],
+  "status": "published",
+  "title": "Pelican responsible for power outage in North Rockhampton"
+}

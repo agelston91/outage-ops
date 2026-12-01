@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 988,
+  "customers": 1150,
+  "date": "2016-08-05",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 4936812,
+    "lat": 42.58342,
+    "lon": -71.8023,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0988",
+  "origin": "cs1",
+  "place": {
+    "city": "Fitchburg",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/761529573989289984"
+    }
+  ],
+  "status": "published",
+  "title": "Crews quickly restored an outage afft. ~1150 cstmrs in the #FitchburgMA area due to a bird."
+}

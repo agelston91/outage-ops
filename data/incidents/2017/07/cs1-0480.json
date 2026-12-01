@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 480,
+  "customers": 8000,
+  "date": "2017-07-20",
+  "date_precision": "day",
+  "duration_min": 3600,
+  "geo": {
+    "geonames_id": 4936174,
+    "lat": 41.5515,
+    "lon": -70.61475,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0480",
+  "origin": "cs1",
+  "place": {
+    "city": "Falmouth",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "capenews.net",
+      "url": "https://www.capenews.net/falmouth/news/crow-causes-power-outage-for-nearly-k-in-falmouth/article_a87d84c6-0189-551b-ac0e-d8a40cb66623.html"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Crow Causes Power Outage For Nearly 8K In Falmouth"
+}

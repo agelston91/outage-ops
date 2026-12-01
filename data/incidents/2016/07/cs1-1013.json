@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1013,
+  "customers": 36,
+  "date": "2016-07-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5083654,
+    "lat": 43.31508,
+    "lon": -71.62091,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1013",
+  "origin": "cs1",
+  "place": {
+    "city": "Boscawen",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/753922339935485952"
+    }
+  ],
+  "status": "published",
+  "title": "There was a squirrel that was on the lines and caused the outage."
+}

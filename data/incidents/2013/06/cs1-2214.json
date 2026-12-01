@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2214,
+  "customers": 5500,
+  "date": "2013-06-17",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4503078,
+    "lat": 39.40206,
+    "lon": -75.03934,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2214",
+  "origin": "cs1",
+  "place": {
+    "city": "Millville",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nj.com",
+      "url": "http://www.nj.com/cumberland/index.ssf/2013/06/squirrel_blamed_for_millville_power_outage.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Millville power outage"
+}

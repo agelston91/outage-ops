@@ -1,0 +1,39 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1841,
+  "customers": null,
+  "date": "2014-07-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4106458,
+    "lat": 35.0887,
+    "lon": -92.4421,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1841",
+  "notes": "people trapped in elevator",
+  "origin": "cs1",
+  "place": {
+    "city": "Conway",
+    "country": "US",
+    "region": "AR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thecabin.net",
+      "url": "http://thecabin.net/news/local/2014-07-22/power-outages-reported-conway#.VwLrDPkrLIU"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals",
+    "care_home"
+  ],
+  "title": "Update: Power outages reported in Conway"
+}

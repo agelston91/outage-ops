@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1532,
+  "customers": 2000,
+  "date": "2015-06-09",
+  "date_precision": "day",
+  "duration_min": 0,
+  "geo": {
+    "geonames_id": 5601538,
+    "lat": 46.73239,
+    "lon": -117.00017,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1532",
+  "origin": "cs1",
+  "place": {
+    "city": "Moscow",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dnews.com",
+      "url": "http://dnews.com/local/morning-power-failure-in-moscow-caused-by-goose/article_d5499345-3ad6-5d65-8cf9-197d75ba87f1.html"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "An outage caused by a goose getting into power equipment"
+}

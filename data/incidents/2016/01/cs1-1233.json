@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1233,
+  "customers": null,
+  "date": "2016-01-14",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5238685,
+    "lat": 44.26006,
+    "lon": -72.57539,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1233",
+  "origin": "cs1",
+  "place": {
+    "city": "Montpelier",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "abcnews.go.com",
+      "url": "http://abcnews.go.com/US/wireStory/squirrel-triggers-power-outage-vermont-statehouse-36291763"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "government"
+  ],
+  "title": "Squirrel Triggers Power Outage at Vermont Statehouse"
+}

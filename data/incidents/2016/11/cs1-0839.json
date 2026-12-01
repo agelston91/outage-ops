@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 839,
+  "customers": null,
+  "date": "2016-11-22",
+  "date_precision": "day",
+  "duration_min": 55,
+  "geo": {
+    "geonames_id": 5069802,
+    "lat": 40.58612,
+    "lon": -98.38839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0839",
+  "notes": "Hastings College",
+  "origin": "cs1",
+  "place": {
+    "city": "Hastings",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcneb.com",
+      "url": "http://www.nbcneb.com/content/news/Hastings-College-Lake-Hastings-residents-without-power-Hastings-Utilities-investigating-402486076.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Power restored in the Hastings College, Lake Hastings areas"
+}

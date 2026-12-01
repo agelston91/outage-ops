@@ -1,0 +1,39 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 776,
+  "customers": null,
+  "date": "2017-01-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "lat": -35.06667,
+    "lon": 149.65,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0776",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Tarago",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "E"
+      },
+      "publisher": "theaustralian.com.au",
+      "url": "http://www.theaustralian.com.au/news/nation/flaming-crows-bird-on-wire-sparks-bushfire/news-story/22148adfcc118eae0ca015ab426392ce"
+    },
+    {
+      "publisher": "theaustralian.com.au",
+      "url": "http://www.theaustralian.com.au/business/mining-energy/wind-farm-company-sued-over-bushfire-caused-by-electrocuted-crow/news-story/cf8edb2df871fa4e4bfcf917bd6d727a"
+    }
+  ],
+  "status": "published",
+  "title": "Flaming crows: bird on wire sparks bushfire"
+}

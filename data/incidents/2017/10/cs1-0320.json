@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 320,
+  "customers": 400,
+  "date": "2017-10-25",
+  "date_precision": "day",
+  "duration_min": 270,
+  "geo": {
+    "geonames_id": 4938378,
+    "lat": 42.58759,
+    "lon": -72.59953,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0320",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenfield",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "recorder.com",
+      "url": "http://www.recorder.com/Downtown-Greenfield-power-outage-13313692"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Power restored at 6:30 p.m. after sudden power loss closes Greenfield businesses"
+}

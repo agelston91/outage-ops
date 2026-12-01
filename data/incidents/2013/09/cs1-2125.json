@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2125,
+  "date": "2013-09-20",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5744253,
+    "lat": 45.35734,
+    "lon": -122.60676,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2125",
+  "origin": "cs1",
+  "place": {
+    "city": "Oregon City",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oregonlive.com",
+      "url": "http://www.oregonlive.com/clackamascounty/index.ssf/2013/09/1600_without_power_in_clackama.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel leaves one home without power in Clackamas County"
+}

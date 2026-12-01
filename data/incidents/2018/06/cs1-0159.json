@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 159,
+  "customers": 1644,
+  "date": "2018-06-08",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5257754,
+    "lat": 42.68279,
+    "lon": -89.01872,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0159",
+  "origin": "cs1",
+  "place": {
+    "city": "Janesville",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gazettextra.com",
+      "url": "http://www.gazettextra.com/no_meter/update-power-restored-to-janesville-s-northeast-side/article_059df6d4-8d48-5d27-90fb-5d552ca9a648.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored to Janesville's northeast side"
+}

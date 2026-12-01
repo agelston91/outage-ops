@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1279,
+  "customers": 1500,
+  "date": "2015-11-30",
+  "date_precision": "day",
+  "duration_min": 201,
+  "geo": {
+    "lat": 44.01553,
+    "lon": -73.16937,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1279",
+  "origin": "cs1",
+  "place": {
+    "city": "Middlebury",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "addisonindependent.com",
+      "url": "http://www.addisonindependent.com/201511squirel-causes-middlebury-power-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes Middlebury power outage"
+}

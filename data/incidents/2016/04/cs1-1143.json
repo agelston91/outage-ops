@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1143,
+  "customers": 3600,
+  "date": "2016-04-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 30.63214,
+    "lon": -85.58882,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1143",
+  "origin": "cs1",
+  "place": {
+    "city": "Wausau",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "jcfloridan.com",
+      "url": "http://www.jcfloridan.com/news/local/article_bea5b14e-0cc5-11e6-bcca-1b42d88ab24a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes power outage"
+}

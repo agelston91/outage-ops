@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2414,
+  "customers": null,
+  "date": "2010-09-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1701668,
+    "lat": 14.6042,
+    "lon": 120.9822,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-2414",
+  "origin": "cs1",
+  "place": {
+    "city": "Bohol",
+    "country": "PH",
+    "region": "Manila"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.abs-cbn.com",
+      "url": "http://news.abs-cbn.com/nation/regions/09/10/10/snake-causes-blackout-bohol"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes blackout in Bohol"
+}

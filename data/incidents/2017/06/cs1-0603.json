@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 603,
+  "customers": 3500,
+  "date": "2017-06-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5655240,
+    "lat": 47.50024,
+    "lon": -111.30081,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0603",
+  "origin": "cs1",
+  "place": {
+    "city": "Great Falls",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NorthWestern_MT/status/870386614928887811"
+    },
+    {
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NorthWestern_MT/status/870382612287819777"
+    }
+  ],
+  "status": "published",
+  "title": "Great Falls update: Power has been restored. The outage was caused by a squirrel. ^bl"
+}

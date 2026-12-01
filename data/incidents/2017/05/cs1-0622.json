@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 622,
+  "customers": null,
+  "date": "2017-05-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 35.50962,
+    "lon": -75.99602,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0622",
+  "origin": "cs1",
+  "place": {
+    "city": "Engelhard",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/tidelandemc/status/866643125946732545"
+    }
+  ],
+  "status": "published",
+  "title": "Ridge Rd circuit back on at 8:48 am. Outage was caused by a squirrel."
+}

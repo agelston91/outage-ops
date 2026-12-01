@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2403,
+  "customers": 1300,
+  "date": "2010-12-31",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 35.27842,
+    "lon": -93.13379,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2403",
+  "origin": "cs1",
+  "place": {
+    "city": "Russellville",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox16.com",
+      "url": "https://www.fox16.com/news/state-news/power-outage-in-russellville-caused-by-squirrel-officials-say/1681421349"
+    }
+  ],
+  "status": "published",
+  "title": "Power Outage in Russellville Caused by Squirrel, Officials Say"
+}

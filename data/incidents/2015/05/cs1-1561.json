@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1561,
+  "customers": 2566,
+  "date": "2015-05-23",
+  "date_precision": "day",
+  "duration_min": 44,
+  "geo": {
+    "geonames_id": 5604353,
+    "lat": 47.71796,
+    "lon": -116.95159,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1561",
+  "origin": "cs1",
+  "place": {
+    "city": "Post Falls",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "spokesman.com",
+      "url": "http://www.spokesman.com/blogs/hbo/2015/may/22/squirrel-kos-post-falls-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel KOs Post Falls Power"
+}

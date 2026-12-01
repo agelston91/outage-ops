@@ -1,0 +1,32 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2185,
+  "date": "2013-07-15",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4588718,
+    "lat": 33.68906,
+    "lon": -78.88669,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2185",
+  "origin": "cs1",
+  "place": {
+    "city": "Myrtle Beach",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbtw.com",
+      "url": "http://www.wbtw.com/story/22795819/snake-on-power-line-causes-outage-in-nc-town"
+    }
+  ],
+  "status": "published",
+  "title": "Snake slithering on power line causes outage in NC town"
+}

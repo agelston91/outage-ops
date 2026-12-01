@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1719,
+  "customers": null,
+  "date": "2014-11-12",
+  "date_precision": "day",
+  "duration_min": 105,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4881433,
+    "lat": 41.57002,
+    "lon": -91.26377,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1719",
+  "notes": "small explosion, pole fire",
+  "origin": "cs1",
+  "place": {
+    "city": "West Liberty",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "westlibertyindex.com",
+      "url": "http://westlibertyindex.com/article.php?viewID=5945"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes chaos"
+}

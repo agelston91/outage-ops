@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 543,
+  "customers": 1000,
+  "date": "2017-06-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4800081,
+    "lat": 39.28648,
+    "lon": -80.2562,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0543",
+  "origin": "cs1",
+  "place": {
+    "city": "Bridgeport",
+    "country": "US",
+    "region": "WV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wdtv.com",
+      "url": "http://www.wdtv.com/content/news/Over-1000-without-power-in-Bridgeport-430907073.html"
+    }
+  ],
+  "status": "published",
+  "title": "Read more at http://www.derbytelegraph.co.uk/chilwell-retail-park-suffers-power-cut-after-squirrel-electrocuted/story-30412093-detail/story.html#2jgpf24axZl8Cqgd.99"
+}

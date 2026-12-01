@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1330,
+  "customers": null,
+  "date": "2015-10-20",
+  "date_precision": "day",
+  "duration_min": 190,
+  "geo": {
+    "geonames_id": 5793639,
+    "lat": 46.99651,
+    "lon": -120.54785,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1330",
+  "origin": "cs1",
+  "place": {
+    "city": "Ellensburg",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailyrecordnews.com",
+      "url": "http://www.dailyrecordnews.com/members/ellensburg-power-outage-caused-by-bird/article_6f3ae426-7751-11e5-bfb0-3f4ab82b0a1d.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Ellensburg power outage caused by bird"
+}

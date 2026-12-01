@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 965,
+  "customers": 6000,
+  "date": "2016-08-21",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 6173331,
+    "lat": 49.24966,
+    "lon": -123.11934,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0965",
+  "origin": "cs1",
+  "place": {
+    "city": "Vancouver",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cknw.com",
+      "url": "http://www.cknw.com/2016/08/21/215212/"
+    }
+  ],
+  "status": "published",
+  "title": "Unlucky squirrel remembered, blamed for outage"
+}

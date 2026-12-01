@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 768,
+  "customers": 250,
+  "date": "2017-01-26",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "lat": 45.15638,
+    "lon": -87.16817,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0768",
+  "origin": "cs1",
+  "place": {
+    "city": "Ephraim",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "greenbaypressgazette.com",
+      "url": "http://www.greenbaypressgazette.com/story/news/local/door-co/news/2017/01/26/power-out-northern-door-county/97083646/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes morning power outage"
+}

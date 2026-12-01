@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 695,
+  "customers": null,
+  "date": "2017-04-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5408522,
+    "lat": 34.05612,
+    "lon": -118.43063,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0695",
+  "origin": "cs1",
+  "place": {
+    "city": "Westwood",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "plumasnews.com",
+      "url": "http://www.plumasnews.com/massive-telecommunications-outage-blamed-squirrels/"
+    }
+  ],
+  "status": "published",
+  "title": "Massive telecommunications outage blamed on squirrels"
+}

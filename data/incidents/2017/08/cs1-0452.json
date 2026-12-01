@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 452,
+  "customers": null,
+  "date": "2017-08-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4252548,
+    "lat": 38.33589,
+    "lon": -90.14983,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0452",
+  "origin": "cs1",
+  "place": {
+    "city": "Waterloo",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/MCECooperative/status/892744478351601665"
+    }
+  ],
+  "status": "published",
+  "title": "We experienced an outage last night off Baum Road caused by a squirrel.  It ended up burning out the top of the pole."
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1593,
+  "customers": 920,
+  "date": "2015-04-21",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 638936,
+    "lat": 66.49897,
+    "lon": 25.68867,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1593",
+  "origin": "cs1",
+  "place": {
+    "city": "Rovaniemi",
+    "country": "FI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "translate.google.com",
+      "url": "https://translate.google.com/translate?hl=en&sl=ru&u=http://fontanka.fi/articles/19588/&prev=search"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel de-energized around a thousand homes in Rovaniemi"
+}

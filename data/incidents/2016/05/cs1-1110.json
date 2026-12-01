@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1110,
+  "customers": 7000,
+  "date": "2016-05-22",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5268249,
+    "lat": 42.72613,
+    "lon": -87.78285,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1110",
+  "origin": "cs1",
+  "place": {
+    "city": "Racine",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "journaltimes.com",
+      "url": "http://journaltimes.com/news/local/raccoon-takes-out-power-to-thousands/article_27c1b640-489b-576a-9def-c73c385e9ee4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon takes out power to thousands"
+}

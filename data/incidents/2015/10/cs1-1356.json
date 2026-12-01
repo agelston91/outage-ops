@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1356,
+  "customers": null,
+  "date": "2015-10-10",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4515318,
+    "lat": 39.05202,
+    "lon": -82.63655,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1356",
+  "origin": "cs1",
+  "place": {
+    "city": "Jackson",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "timesjournal.com",
+      "url": "http://www.timesjournal.com/news/article_d0ebe4d5-ac0d-54b6-b89d-77fef4a618de.html"
+    }
+  ],
+  "species": "Blackbird",
+  "status": "published",
+  "title": "An outage was caused by a pair of blackbirds"
+}

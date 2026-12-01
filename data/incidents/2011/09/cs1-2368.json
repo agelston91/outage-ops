@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2368,
+  "customers": 16237,
+  "date": "2011-09-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5372253,
+    "lat": 37.30216,
+    "lon": -120.48297,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2368",
+  "origin": "cs1",
+  "place": {
+    "city": "Merced",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercedsunstar.com",
+      "url": "http://www.mercedsunstar.com/news/local/article3260759.html"
+    }
+  ],
+  "status": "published",
+  "title": "PG&E: Saturday's massive power outage in Merced caused by bird"
+}

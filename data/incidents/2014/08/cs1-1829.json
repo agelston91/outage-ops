@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1829,
+  "customers": 7300,
+  "date": "2014-08-04",
+  "date_precision": "day",
+  "duration_min": 43,
+  "geo": {
+    "geonames_id": 5196357,
+    "lat": 40.81645,
+    "lon": -79.52199,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1829",
+  "origin": "cs1",
+  "place": {
+    "city": "Kittanning",
+    "country": "US",
+    "region": "PA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kittanningpaper.com",
+      "url": "http://www.kittanningpaper.com/2014/08/04/electrocuted-squirrel-causes-power-outage/47420"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "broadcast"
+  ],
+  "title": "Electrocuted Squirrel Causes Power Outage"
+}

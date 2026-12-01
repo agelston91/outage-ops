@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1220,
+  "customers": 5500,
+  "date": "2016-02-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4553433,
+    "lat": 36.15398,
+    "lon": -95.99277,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1220",
+  "origin": "cs1",
+  "place": {
+    "city": "Tulsa",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "tulsaworld.com",
+      "url": "http://www.tulsaworld.com/news/local/thousands-without-in-power-in-east-tulsa-multiple-schools-affected/article_11e9cb22-f013-59b8-ad58-dc1411fb6f00.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel causes large power outage in east Tulsa after it 'touched the wrong thing'"
+}

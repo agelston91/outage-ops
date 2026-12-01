@@ -1,0 +1,37 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 464,
+  "customers": null,
+  "date": "2017-07-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2950159,
+    "lat": 52.52437,
+    "lon": 13.41053,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0464",
+  "origin": "cs1",
+  "place": {
+    "city": "Berlin",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "translate.google.com",
+      "url": "https://translate.google.com/translate?depth=1&hl=en&nv=1&rurl=translate.google.com&sl=auto&sp=nmt4&tl=en&u=https://www.rbb-online.de/panorama/beitrag/2017/07/knall-laerm-west-berlin-nacht-kraftwerk-waschbaer.html"
+    },
+    {
+      "publisher": "thetimes.co.uk",
+      "url": "https://www.thetimes.co.uk/article/Raccoon-caused-explosion-at-berlin-siemensstadt-power-station-lkq0n3jwk"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon provides for massive nighttime retirement in Berlin"
+}

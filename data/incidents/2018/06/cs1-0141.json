@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 141,
+  "customers": 3200,
+  "date": "2018-06-20",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.0684,
+    "lon": -90.95595,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0141",
+  "origin": "cs1",
+  "place": {
+    "city": "Walnut Ridge",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kait8.com",
+      "url": "http://www.kait8.com/story/38472881/power-restored-in-lawrence-county-after-snake-damages-breaker"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Lawrence County after snake damages breaker"
+}

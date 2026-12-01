@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 387,
+  "customers": 4300,
+  "date": "2017-09-12",
+  "date_precision": "day",
+  "duration_min": 143,
+  "geo": {
+    "geonames_id": 5164706,
+    "lat": 40.87589,
+    "lon": -81.40234,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0387",
+  "origin": "cs1",
+  "place": {
+    "city": "North Canton",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cantonrep.com",
+      "url": "http://www.cantonrep.com/news/20170912/power-restored-for-nearly-all-customers-in-north-canton"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel blamed for knocking out power to more than 4,000 customers."
+}

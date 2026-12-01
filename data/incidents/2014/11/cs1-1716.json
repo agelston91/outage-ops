@@ -1,0 +1,36 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1716,
+  "customers": 1118,
+  "date": "2014-11-14",
+  "date_precision": "day",
+  "duration_min": 98,
+  "geo": {
+    "geonames_id": 5380420,
+    "lat": 37.61383,
+    "lon": -122.48692,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1716",
+  "merged_into": "cs1-1715",
+  "notes": "two incidents",
+  "origin": "cs1",
+  "place": {
+    "city": "Pacifica",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mercurynews.com",
+      "url": "http://www.mercurynews.com/pacifica/ci_26964678/bird-hits-pg-e-equipment"
+    }
+  ],
+  "status": "merged",
+  "title": "Bird hits PG&E equipment"
+}

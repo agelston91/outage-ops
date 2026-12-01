@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1127,
+  "customers": 2000,
+  "date": "2016-05-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5125011,
+    "lat": 43.17061,
+    "lon": -78.69031,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1127",
+  "notes": "Lockport High School, Emmet Belknap Intermediate School, and Roy B. Kelley Elementary school",
+  "origin": "cs1",
+  "place": {
+    "city": "Lockport",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "niagara-gazette.com",
+      "url": "http://www.niagara-gazette.com/news/local_news/squirrel-causes-power-outage-shuts-down-schools-in-lockport/article_1d04b234-1799-11e6-b285-c35454a9fd53.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel causes power outage, shuts down schools in Lockport"
+}

@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 59,
+  "customers": 3000,
+  "date": "2018-08-24",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5391811,
+    "lat": 32.71571,
+    "lon": -117.16472,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0059",
+  "origin": "cs1",
+  "place": {
+    "city": "San Diego",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox5sandiego.com",
+      "url": "https://fox5sandiego.com/2018/08/24/animal-causes-power-outage-for-nearly-3k/"
+    }
+  ],
+  "status": "published",
+  "title": "Animal causes power outage for nearly 3K"
+}

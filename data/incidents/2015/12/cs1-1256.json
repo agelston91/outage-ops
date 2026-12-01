@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1256,
+  "customers": 8000,
+  "date": "2015-12-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4762894,
+    "lat": 37.02987,
+    "lon": -76.34522,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1256",
+  "origin": "cs1",
+  "place": {
+    "city": "Hampton",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wavy.com",
+      "url": "http://wavy.com/2015/12/18/outage-in-hampton-leaves-more-than-5000-without-power/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored in Hampton after squirrel causes outage."
+}

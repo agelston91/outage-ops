@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1194,
+  "customers": null,
+  "date": "2016-03-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1194",
+  "notes": "house fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Nashville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "firehouse.com",
+      "url": "http://www.firehouse.com/news/12180439/firefighter-news-nashville-fire-officials-say-squirrels-started-fire"
+    }
+  ],
+  "status": "published",
+  "title": "Fire destroys South Nashville home, squirrel may be to blame"
+}

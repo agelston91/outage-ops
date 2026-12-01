@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2257,
+  "date": "2013-03-19",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4705692,
+    "lat": 29.50745,
+    "lon": -95.09493,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2257",
+  "origin": "cs1",
+  "place": {
+    "city": "League City",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "galvestondailynews.com",
+      "url": "http://www.galvestondailynews.com/news/local_news/article_cd463c94-8d27-11e2-8a07-0019bb30f31a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to 6,100"
+}

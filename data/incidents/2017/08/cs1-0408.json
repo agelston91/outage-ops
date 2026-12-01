@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 408,
+  "customers": null,
+  "date": "2017-08-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4250542,
+    "lat": 39.80172,
+    "lon": -89.64371,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0408",
+  "origin": "cs1",
+  "place": {
+    "city": "Springfield",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/CWLP_/status/902149622126317568"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE 7:40 am: Power should be back on for all customers. Outage was caused by squirrel"
+}

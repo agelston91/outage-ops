@@ -1,0 +1,34 @@
+{
+  "agent": "fox",
+  "cause": "animal",
+  "cs1_row": 1714,
+  "customers": null,
+  "date": "2014-11-15",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "geonames_id": 5546220,
+    "lat": 37.10415,
+    "lon": -113.58412,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1714",
+  "origin": "cs1",
+  "place": {
+    "city": "St. George",
+    "country": "US",
+    "region": "UT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "stgeorgeutah.com",
+      "url": "http://www.stgeorgeutah.com/news/archive/2014/11/15/ccj-another-foxy-power-outage-leaves-st-george-residents-in-the-dark/"
+    }
+  ],
+  "status": "published",
+  "title": "A fox was the culprit behind a power outage"
+}

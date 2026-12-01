@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1620,
+  "customers": 664,
+  "date": "2015-03-31",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "lat": 44.46856,
+    "lon": -109.43766,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1620",
+  "origin": "cs1",
+  "place": {
+    "city": "Wapiti",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "codyenterprise.com",
+      "url": "http://www.codyenterprise.com/news/local/article_a0dd8d54-d8c7-11e4-b01d-db1ef78a2d98.html"
+    }
+  ],
+  "species": "Goose (Canadian)",
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "A Canada goose flew into a power line"
+}

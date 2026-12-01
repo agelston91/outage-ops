@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1286,
+  "customers": 4400,
+  "date": "2015-11-24",
+  "date_precision": "day",
+  "duration_min": 77,
+  "geo": {
+    "geonames_id": 4580569,
+    "lat": 34.1954,
+    "lon": -82.16179,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1286",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenwood County",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "indexjournal.com",
+      "url": "http://www.indexjournal.com/news/Duke-power-outage-affects-southern-Greenwood-County"
+    }
+  ],
+  "status": "published",
+  "title": "A flock of buzzards caused a power outage"
+}

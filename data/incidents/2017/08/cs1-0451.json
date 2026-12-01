@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 451,
+  "customers": null,
+  "date": "2017-08-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5803457,
+    "lat": 47.8601,
+    "lon": -122.2043,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0451",
+  "origin": "cs1",
+  "place": {
+    "city": "Mill Creek",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/snopud/status/892809872974110720"
+    }
+  ],
+  "status": "published",
+  "title": "Power is back in Mill Creek. Thanks everyone! Cause of the outage was a Squirrel"
+}

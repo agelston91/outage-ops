@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 372,
+  "customers": 1532,
+  "date": "2017-09-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4838524,
+    "lat": 41.53815,
+    "lon": -72.80704,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0372",
+  "origin": "cs1",
+  "place": {
+    "city": "Meriden",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "myrecordjournal.com",
+      "url": "http://www.myrecordjournal.com/news/meriden/meridennews/10894733-154/squirrel-causes-over-1500-power-outages-in-meriden-this-morning.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes over 1,500 power outages in Meriden this morning"
+}

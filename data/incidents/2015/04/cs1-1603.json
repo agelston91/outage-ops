@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1603,
+  "customers": 657,
+  "date": "2015-04-13",
+  "date_precision": "day",
+  "duration_min": 341,
+  "geo": {
+    "lat": 44.2833,
+    "lon": -92.42213,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1603",
+  "origin": "cs1",
+  "place": {
+    "city": "Zumbro Falls",
+    "country": "US",
+    "region": "MN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "postbulletin.com",
+      "url": "http://www.postbulletin.com/news/local/squirrel-leaves-mazeppa-zumbro-falls-in-the-dark/article_f0870fbb-2d23-565c-bb4a-026a37892fc3.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel leaves Mazeppa, Zumbro Falls in the dark"
+}

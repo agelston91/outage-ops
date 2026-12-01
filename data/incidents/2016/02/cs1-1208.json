@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1208,
+  "customers": 778,
+  "date": "2016-02-21",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 30.28743,
+    "lon": -96.96332,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1208",
+  "origin": "cs1",
+  "place": {
+    "city": "Lincoln",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kxan.com",
+      "url": "http://kxan.com/2016/02/21/squirrel-knocks-out-power-of-hundreds-in-lee-county/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power of hundreds in Lee County"
+}

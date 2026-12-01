@@ -1,0 +1,34 @@
+{
+  "agent": "leopard",
+  "cause": "animal",
+  "cs1_row": 529,
+  "customers": null,
+  "date": "2017-07-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1261258,
+    "lat": 18.67154,
+    "lon": 78.0988,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0529",
+  "origin": "cs1",
+  "place": {
+    "city": "Nizamabad",
+    "country": "IN",
+    "region": "Telangana"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "deccanherald.com",
+      "url": "http://www.deccanherald.com/content/620796/leopard-found-dead-atop-electric.html"
+    }
+  ],
+  "status": "published",
+  "title": "Leopard found dead atop electric poll; officials rule out role of poachers"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "cow",
+  "cause": "animal",
+  "cs1_row": 3,
+  "customers": 800,
+  "date": "2020-05-08",
+  "date_precision": "day",
+  "duration_min": 300,
+  "geo": {
+    "geonames_id": 2653354,
+    "lat": 55.71204,
+    "lon": -4.09629,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0003",
+  "origin": "cs1",
+  "place": {
+    "city": "Chapelton",
+    "country": "GB",
+    "region": "SCT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbc.com",
+      "url": "https://www.bbc.com/news/uk-scotland-glasgow-west-52591605"
+    }
+  ],
+  "status": "published",
+  "title": "Bull's bid to scratch 'itchy bum' cuts off power to 800 homes"
+}

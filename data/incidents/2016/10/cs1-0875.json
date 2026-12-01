@@ -1,0 +1,38 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 875,
+  "customers": null,
+  "date": "2016-10-24",
+  "date_precision": "day",
+  "duration_min": 210,
+  "geo": {
+    "geonames_id": 4843786,
+    "lat": 41.80843,
+    "lon": -72.24952,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0875",
+  "notes": "University of Connecticut",
+  "origin": "cs1",
+  "place": {
+    "city": "Storrs",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nbcconnecticut.com",
+      "url": "http://www.nbcconnecticut.com/news/local/Circuit-Failure-Causes-Widespread-Power-Outage-on-UConn-Campus-398199261.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university"
+  ],
+  "title": "Squirrel Caused Widespread Power Outages at UConn That Canceled Classes"
+}

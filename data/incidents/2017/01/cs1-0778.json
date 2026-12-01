@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 778,
+  "customers": 1371,
+  "date": "2017-01-16",
+  "date_precision": "day",
+  "duration_min": 240,
+  "geo": {
+    "geonames_id": 5597711,
+    "lat": 43.68074,
+    "lon": -114.36366,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0778",
+  "origin": "cs1",
+  "place": {
+    "city": "Ketchum",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "mtexpress.com",
+      "url": "http://www.mtexpress.com/news/ketchum/squirrel-knocks-out-power-to-homes-north-of-ketchum-sunday/article_3d203cc2-dc34-11e6-9afe-eb6c5b26480d.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks out power to homes north of Ketchum Sunday"
+}

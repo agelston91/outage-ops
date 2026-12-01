@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1190,
+  "customers": null,
+  "date": "2016-03-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5068052,
+    "lat": 40.06084,
+    "lon": -95.60193,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1190",
+  "origin": "cs1",
+  "place": {
+    "city": "Falls City",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "us92.com",
+      "url": "http://us92.com/falls-city-news/squirrel-causes-saturdays-falls-city-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Saturday’s Falls City Power Outage"
+}

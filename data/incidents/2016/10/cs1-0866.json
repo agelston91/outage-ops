@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 866,
+  "customers": 20000,
+  "date": "2016-10-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2785341,
+    "lat": 50.60715,
+    "lon": 3.38932,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0866",
+  "origin": "cs1",
+  "place": {
+    "city": "Tournai",
+    "country": "BE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dhnet.be",
+      "url": "http://www.dhnet.be/regions/tournai-ath-mouscron/tournai-une-fouine-responsable-d-une-enorme-coupure-de-courant-585c17abcd70b7ef93e4ae1e"
+    }
+  ],
+  "status": "published",
+  "title": "Tournai: A madman responsible for a huge power cut"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 198,
+  "customers": 1100,
+  "date": "2018-04-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4834157,
+    "lat": 41.14121,
+    "lon": -73.26373,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0198",
+  "origin": "cs1",
+  "place": {
+    "city": "FAIRFIELD",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "connecticut.news12.com",
+      "url": "http://connecticut.news12.com/story/37983481/uimore-than-1000without-power-in-fairfield"
+    }
+  ],
+  "status": "published",
+  "title": "Utility blames power outage on squirrel nibbling wires"
+}

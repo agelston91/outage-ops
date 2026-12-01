@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2022,
+  "customers": 43,
+  "date": "2014-01-28",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4685907,
+    "lat": 33.21484,
+    "lon": -97.13307,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2022",
+  "origin": "cs1",
+  "place": {
+    "city": "Denton",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dentonrc.com",
+      "url": "http://www.dentonrc.com/local-news/local-news-headlines/20140127-squirrel-causes-power-outage.ece"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage"
+}

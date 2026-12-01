@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1147,
+  "customers": 22500,
+  "date": "2016-04-24",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 2745123,
+    "lat": 51.6825,
+    "lon": 5.07083,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1147",
+  "origin": "cs1",
+  "place": {
+    "city": "Waalwijk",
+    "country": "NL",
+    "region": "North Brabant"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nltimes.nl",
+      "url": "http://www.nltimes.nl/2016/04/25/pigeon-causes-power-outage-leaving-22500-without-electricity/"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "Pigeon Causes Power Outage, Leaving 22,500 Without Electricity"
+}

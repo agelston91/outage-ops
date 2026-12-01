@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 869,
+  "customers": 1173,
+  "date": "2016-10-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4893591,
+    "lat": 41.88753,
+    "lon": -88.30535,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0869",
+  "origin": "cs1",
+  "place": {
+    "city": "Geneva",
+    "country": "US",
+    "region": "IL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "patch.com",
+      "url": "http://patch.com/illinois/geneva/significant-power-outage-reported-geneva?utm_content=buffere07ba"
+    }
+  ],
+  "status": "published",
+  "title": "Power Restored Following Morning Outage in Geneva Caused by Squirrel on Power Line"
+}

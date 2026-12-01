@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2427,
+  "customers": 6000,
+  "date": "2010-04-15",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "geonames_id": 4959473,
+    "lat": 43.91452,
+    "lon": -69.96533,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2427",
+  "origin": "cs1",
+  "place": {
+    "city": "Brunswick",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2010/04/15/Ospreys-knock-out-power-in-Maine/95571271361039/"
+    }
+  ],
+  "species": "Bird Nest (Osprey)",
+  "status": "published",
+  "title": "Ospreys knock out power in Maine"
+}

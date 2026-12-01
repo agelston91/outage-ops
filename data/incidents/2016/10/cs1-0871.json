@@ -1,0 +1,34 @@
+{
+  "agent": "possum",
+  "cause": "animal",
+  "cs1_row": 871,
+  "customers": null,
+  "date": "2016-10-26",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2159220,
+    "lat": -21.15345,
+    "lon": 149.16554,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0871",
+  "origin": "cs1",
+  "place": {
+    "city": "Mackay",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailymercury.com.au",
+      "url": "http://www.dailymercury.com.au/news/possum-dies-after-fire-around-power-pole/3104525/"
+    }
+  ],
+  "status": "published",
+  "title": "Possum dies after \"fire\" around power pole"
+}

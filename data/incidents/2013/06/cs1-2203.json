@@ -1,0 +1,31 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 2203,
+  "date": "2013-06-25",
+  "date_precision": "day",
+  "geo": {
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2203",
+  "origin": "cs1",
+  "place": {
+    "city": "West Meade",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/NESpower/status/349886452844339200"
+    }
+  ],
+  "status": "published",
+  "title": "A snake is to blame for knocking out power to 7,000 customers overnight in West Meade."
+}

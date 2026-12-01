@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1999,
+  "customers": null,
+  "date": "2014-03-14",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 38.99388,
+    "lon": -105.05693,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1999",
+  "origin": "cs1",
+  "place": {
+    "city": "Woodland",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kktv.com",
+      "url": "http://www.kktv.com/news/headlines/Raccoon-Knocks-Out-Power-For-Thousands-In-Woodland-Park-250055541.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon Knocks Out Power For Thousands In Woodland Park"
+}

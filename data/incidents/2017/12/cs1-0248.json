@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 248,
+  "customers": null,
+  "date": "2017-12-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4071267,
+    "lat": 32.89985,
+    "lon": -85.40106,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0248",
+  "origin": "cs1",
+  "place": {
+    "city": "Lafayette",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thelafayettesun.com",
+      "url": "http://thelafayettesun.com/squirrel-blamed-for-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage"
+}

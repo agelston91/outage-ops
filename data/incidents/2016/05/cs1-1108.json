@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1108,
+  "customers": 11922,
+  "date": "2016-05-23",
+  "date_precision": "day",
+  "duration_min": 29,
+  "geo": {
+    "geonames_id": 4364312,
+    "lat": 38.3365,
+    "lon": -75.08491,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1108",
+  "notes": "traffic signals",
+  "origin": "cs1",
+  "place": {
+    "city": "Ocean City",
+    "country": "US",
+    "region": "MD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "delmarvanow.com",
+      "url": "http://www.delmarvanow.com/story/news/local/delaware/2016/05/23/power-outage-fenwick-oc-knocks-out-traffic-ligthts/84768316/"
+    }
+  ],
+  "status": "published",
+  "title": "Power back on, no word on squirrel"
+}

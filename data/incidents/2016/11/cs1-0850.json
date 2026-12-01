@@ -1,0 +1,33 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 850,
+  "customers": 3900,
+  "date": "2016-11-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 39.61152,
+    "lon": -75.21022,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0850",
+  "origin": "cs1",
+  "place": {
+    "city": "Upper Pittsgrove",
+    "country": "US",
+    "region": "NJ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nj.com",
+      "url": "http://www.nj.com/salem/index.ssf/2016/11/brief_power_outage_caused_by_animal_ace_says.html"
+    }
+  ],
+  "status": "published",
+  "title": "Brief power outage caused by animal, ACE says"
+}

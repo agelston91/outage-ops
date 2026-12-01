@@ -1,0 +1,34 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1258,
+  "customers": null,
+  "date": "2015-12-16",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 2881485,
+    "lat": 48.52961,
+    "lon": 12.16179,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1258",
+  "origin": "cs1",
+  "place": {
+    "city": "Landshut",
+    "country": "DE",
+    "region": "Bavaria"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "br.de",
+      "url": "http://www.br.de/nachrichten/niederbayern/inhalt/stromausfall-landshut-100.html"
+    }
+  ],
+  "status": "published",
+  "title": "Marder verursachte Blackout in Landshut"
+}

@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2484,
+  "customers": 20,
+  "date": "2008-03-27",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 5811995,
+    "lat": 48.24121,
+    "lon": -122.37071,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2484",
+  "origin": "cs1",
+  "place": {
+    "city": "Stanwood",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "upi.com",
+      "url": "http://www.upi.com/Odd_News/2008/03/27/Felled-geese-take-power-lines-with-them/92901206656170/"
+    }
+  ],
+  "species": "Goose",
+  "status": "published",
+  "title": "Felled geese take power lines with them"
+}

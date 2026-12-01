@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2451,
+  "customers": 3000,
+  "date": "2009-05-28",
+  "date_precision": "day",
+  "duration_min": 138,
+  "geo": {
+    "geonames_id": 5003132,
+    "lat": 43.23418,
+    "lon": -86.24839,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2451",
+  "origin": "cs1",
+  "place": {
+    "city": "Muskegon",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mlive.com",
+      "url": "http://www.mlive.com/news/muskegon/index.ssf/2009/05/consumers_squirrel_caused_musk.html"
+    }
+  ],
+  "status": "published",
+  "title": "Consumers: Squirrel caused Muskegon County power outage"
+}

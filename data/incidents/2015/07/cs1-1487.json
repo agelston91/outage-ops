@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 1487,
+  "customers": 4110,
+  "date": "2015-07-07",
+  "date_precision": "day",
+  "duration_min": 515,
+  "geo": {
+    "lat": 37.22361,
+    "lon": -107.34088,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1487",
+  "origin": "cs1",
+  "place": {
+    "city": "Piedra",
+    "country": "US",
+    "region": "CO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "pagosadailypost.com",
+      "url": "http://pagosadailypost.com/2015/07/07/a-raccoon-may-he-rest-in-peace-shuts-down-pagosa-lakes/"
+    }
+  ],
+  "status": "published",
+  "title": "A Raccoon, May He Rest in Peace, Shuts Down Pagosa Lakes"
+}

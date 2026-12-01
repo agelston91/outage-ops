@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 405,
+  "customers": null,
+  "date": "2017-08-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4074267,
+    "lat": 34.69926,
+    "lon": -86.74833,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0405",
+  "origin": "cs1",
+  "place": {
+    "city": "Madison",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/HSVUtilities/status/902337741639356416"
+    }
+  ],
+  "status": "published",
+  "title": "SERVICE RESTORED - NE Madison County. The outage was caused by a equipment failure following a squirrel intrusion."
+}

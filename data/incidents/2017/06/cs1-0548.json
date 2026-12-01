@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 548,
+  "customers": null,
+  "date": "2017-06-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 4936812,
+    "lat": 42.58342,
+    "lon": -71.8023,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0548",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Fitchburg",
+    "country": "US",
+    "region": "MA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/Unitil/status/878583468170645506"
+    }
+  ],
+  "status": "published",
+  "title": "Crews swiftly restored the am outage. A squirrel caused breaker failure & fire."
+}

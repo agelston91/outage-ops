@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 16,
+  "customers": 22000,
+  "date": "2019-01-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4326868,
+    "lat": 30.50463,
+    "lon": -90.46293,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0016",
+  "origin": "cs1",
+  "place": {
+    "city": "Hammond",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbrz.com",
+      "url": "http://www.wbrz.com/news/bird-collides-with-power-system-knocks-out-electricity-and-most-traffic-lights-in-hammond/"
+    }
+  ],
+  "status": "published",
+  "title": "Bird collides with power system, knocks out electricity and most traffic lights in Hammond"
+}

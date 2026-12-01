@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1602,
+  "customers": 3600,
+  "date": "2015-04-14",
+  "date_precision": "day",
+  "duration_min": 309,
+  "geo": {
+    "geonames_id": 5735238,
+    "lat": 42.22487,
+    "lon": -121.78167,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1602",
+  "origin": "cs1",
+  "place": {
+    "city": "Klamath Falls",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "heraldandnews.com",
+      "url": "http://www.heraldandnews.com/news/power-outage-linked-to-animal-interference-at-substation/article_07cacf01-2056-5048-adf3-7d8be454b76c.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage linked to animal interference at substation"
+}

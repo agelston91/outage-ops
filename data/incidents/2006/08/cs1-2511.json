@@ -1,0 +1,33 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2511,
+  "customers": null,
+  "date": "2006-08-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3117735,
+    "lat": 40.4165,
+    "lon": -3.70256,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-2511",
+  "origin": "cs1",
+  "place": {
+    "country": "ES"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "elperiodicoextremadura.com",
+      "url": "http://www.elperiodicoextremadura.com/noticias/extremadura/apagones-provocados-ciguenas-podran-reducirse-factura-luz_255205.html"
+    }
+  ],
+  "species": "Stork",
+  "status": "published",
+  "title": "Power outages caused by storks may be reduced in the light bill"
+}

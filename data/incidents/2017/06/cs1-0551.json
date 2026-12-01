@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 551,
+  "customers": null,
+  "date": "2017-06-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4705176,
+    "lat": 31.06378,
+    "lon": -98.1817,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0551",
+  "origin": "cs1",
+  "place": {
+    "city": "Lampasas",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kcentv.com",
+      "url": "http://www.kcentv.com/news/local/bird-causes-massive-power-outage-in-lampasas-city-says/450986811"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes massive power outage in Lampasas, city says"
+}

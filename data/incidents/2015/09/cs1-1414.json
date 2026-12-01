@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1414,
+  "customers": 4000,
+  "date": "2015-09-01",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4049979,
+    "lat": 33.52066,
+    "lon": -86.80249,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1414",
+  "origin": "cs1",
+  "place": {
+    "city": "Birmingham",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "al.com",
+      "url": "http://www.al.com/news/birmingham/index.ssf/2015/09/squirrel_caused_4000_to_lose_p.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel caused 4000 to lose power in Birmingham"
+}

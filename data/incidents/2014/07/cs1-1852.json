@@ -1,0 +1,36 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1852,
+  "customers": null,
+  "date": "2014-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2644726,
+    "lat": 51.29652,
+    "lon": -0.3338,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1852",
+  "notes": "grass fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Leatherhead",
+    "country": "GB",
+    "region": "London"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thisislocallondon.co.uk",
+      "url": "http://www.thisislocallondon.co.uk/news/11338489.Squirrel_starts_blaze_at_electrical_substation/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel starts blaze at electrical substation in Leatherhead"
+}

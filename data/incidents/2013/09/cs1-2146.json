@@ -1,0 +1,36 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 2146,
+  "customers": null,
+  "date": "2013-09-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2661552,
+    "lat": 46.94809,
+    "lon": 7.44744,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2146",
+  "origin": "cs1",
+  "place": {
+    "city": "Bern",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "derbund.ch",
+      "url": "http://www.derbund.ch/bern/nachrichten/Wegen-Ratte-Stromausfall-im-Inselspital-/story/25580132"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Because rat: power outage at the Inselspital"
+}

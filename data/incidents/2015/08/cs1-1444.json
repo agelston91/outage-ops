@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1444,
+  "customers": 60,
+  "date": "2015-08-07",
+  "date_precision": "day",
+  "duration_min": 150,
+  "geo": {
+    "geonames_id": 4920423,
+    "lat": 41.1306,
+    "lon": -85.12886,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1444",
+  "origin": "cs1",
+  "place": {
+    "city": "Fort Wayne",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wane.com",
+      "url": "http://wane.com/2015/08/07/lutheran-hospital-campus-loses-power/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital"
+  ],
+  "title": "Power restored around Lutheran Hospital campus"
+}

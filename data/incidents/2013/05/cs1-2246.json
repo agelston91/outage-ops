@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2246,
+  "date": "2013-05-01",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4671240,
+    "lat": 32.73569,
+    "lon": -97.10807,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2246",
+  "origin": "cs1",
+  "place": {
+    "city": "Arlington",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "theshorthorn.com",
+      "url": "http://www.theshorthorn.com/news/squirrel-causes-power-outage-at-on-campus-apartments/article_d45d057c-b26f-11e2-aa2e-001a4bcf6878.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage at on-campus apartments"
+}

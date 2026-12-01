@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 887,
+  "customers": null,
+  "date": "2016-10-18",
+  "date_precision": "day",
+  "duration_min": 25,
+  "geo": {
+    "geonames_id": 5835606,
+    "lat": 44.75384,
+    "lon": -108.75735,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0887",
+  "origin": "cs1",
+  "place": {
+    "city": "Powell",
+    "country": "US",
+    "region": "WY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "powelltribune.com",
+      "url": "http://www.powelltribune.com/news/item/15346-squirrel-causes-city-wide-power-outage-tuesday-morning"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes city-wide power outage Tuesday morning"
+}

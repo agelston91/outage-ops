@@ -1,0 +1,35 @@
+{
+  "agent": "possum",
+  "cause": "animal",
+  "cs1_row": 465,
+  "customers": null,
+  "date": "2017-07-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2174003,
+    "lat": -27.46794,
+    "lon": 153.02809,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0465",
+  "notes": "train",
+  "origin": "cs1",
+  "place": {
+    "city": "Brisbane",
+    "country": "AU",
+    "region": "QLD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "mobile.abc.net.au",
+      "url": "http://mobile.abc.net.au/news/2017-07-27/roma-street-train-delays/8747518?pfmredir=sm"
+    }
+  ],
+  "status": "published",
+  "title": "Brisbane train delays resolved: possum responsible for power fault at Roma Street station"
+}

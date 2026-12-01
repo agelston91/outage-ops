@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2457,
+  "customers": 10000,
+  "date": "2009-02-18",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4691930,
+    "lat": 32.72541,
+    "lon": -97.32085,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2457",
+  "notes": "boil water advisory",
+  "origin": "cs1",
+  "place": {
+    "city": "Ft Worth",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "theeagle.com",
+      "url": "http://www.theeagle.com/news/texas/squirrel-blamed-for-fort-worth-outage/article_eb25c923-511e-5090-b681-20561d9df35c.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for Fort Worth outage"
+}

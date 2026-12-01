@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 884,
+  "customers": 4,
+  "date": "2016-10-21",
+  "date_precision": "day",
+  "duration_min": 20,
+  "geo": {
+    "geonames_id": 5693164,
+    "lat": 42.10163,
+    "lon": -102.87215,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0884",
+  "origin": "cs1",
+  "place": {
+    "city": "Alliance",
+    "country": "US",
+    "region": "NE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "alliancetimes.com",
+      "url": "http://alliancetimes.com/a-bird-and-a-squirrel-cause-power-outages/"
+    }
+  ],
+  "status": "published",
+  "title": "A Bird And A Squirrel Cause Power Outages"
+}

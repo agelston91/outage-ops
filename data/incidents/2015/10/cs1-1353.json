@@ -1,0 +1,37 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1353,
+  "customers": 3000,
+  "date": "2015-10-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 41.38583,
+    "lon": -93.26937,
+    "precision": "city",
+    "source": "override"
+  },
+  "holiday": true,
+  "id": "cs1-1353",
+  "origin": "cs1",
+  "place": {
+    "city": "Pleasentville",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whotv.com",
+      "url": "http://whotv.com/2015/10/12/power-outage-causes-cancellation-of-classes-for-some-schools/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power Outage Causes Cancellation of Classes"
+}

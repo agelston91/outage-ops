@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 109,
+  "customers": 2700,
+  "date": "2018-07-10",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 4315588,
+    "lat": 30.44332,
+    "lon": -91.18747,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0109",
+  "origin": "cs1",
+  "place": {
+    "city": "Baton Rouge",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wbrz.com",
+      "url": "http://www.wbrz.com/news/power-restored-after-squirrel-causes-outages-in-ebr/"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after squirrel causes outages in EBR"
+}

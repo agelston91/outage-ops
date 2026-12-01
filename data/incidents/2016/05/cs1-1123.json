@@ -1,0 +1,35 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 1123,
+  "customers": 6000,
+  "date": "2016-05-13",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4593142,
+    "lat": 34.92487,
+    "lon": -81.02508,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1123",
+  "origin": "cs1",
+  "place": {
+    "city": "Rock Hill",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wsoctv.com",
+      "url": "http://www.wsoctv.com/news/local/snakes-crawl-into-power-transformer-cause-rock-hill-outage/281048622"
+    }
+  ],
+  "species": "Black snake",
+  "status": "published",
+  "title": "Snakes cause thousands in Rock Hill to lose power"
+}

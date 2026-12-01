@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 642,
+  "customers": 2200,
+  "date": "2017-05-13",
+  "date_precision": "day",
+  "duration_min": 180,
+  "geo": {
+    "geonames_id": 6183235,
+    "lat": 49.8844,
+    "lon": -97.14704,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0642",
+  "origin": "cs1",
+  "place": {
+    "city": "Winnipeg",
+    "country": "CA",
+    "region": "MB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "cbc.ca",
+      "url": "http://www.cbc.ca/news/canada/manitoba/manitoba-hydro-winnipeg-outage-crow-1.4114330"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Crow causes 3-hour power outage for 2,200 Winnipeggers"
+}

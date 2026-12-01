@@ -1,0 +1,37 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 774,
+  "customers": null,
+  "date": "2017-01-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4335045,
+    "lat": 29.95465,
+    "lon": -90.07507,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0774",
+  "origin": "cs1",
+  "place": {
+    "city": "New Orleans",
+    "country": "US",
+    "region": "LA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wwltv.com",
+      "url": "http://www.wwltv.com/news/local/orleans/orleans-criminal-court-closed-wednesday-due-to-electrical-problem/387006799"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "courthouse"
+  ],
+  "title": "Rat causes power outage, forces Orleans criminal court to close"
+}

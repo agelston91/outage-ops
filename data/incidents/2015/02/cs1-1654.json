@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1654,
+  "customers": 1274,
+  "date": "2015-02-12",
+  "date_precision": "day",
+  "duration_min": 75,
+  "geo": {
+    "lat": 41.05038,
+    "lon": -72.35619,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1654",
+  "origin": "cs1",
+  "place": {
+    "city": "Silver Beach",
+    "country": "US",
+    "region": "NY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "shelterislandreporter.timesreview.com",
+      "url": "http://shelterislandreporter.timesreview.com/2015/02/18/why-did-the-bird-black-out-the-island/"
+    }
+  ],
+  "species": "Seagull",
+  "status": "published",
+  "title": "A gull that chewed throug a wire knocked out electricity"
+}

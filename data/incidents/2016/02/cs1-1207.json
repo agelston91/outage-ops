@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1207,
+  "customers": 1000,
+  "date": "2016-02-21",
+  "date_precision": "day",
+  "duration_min": 35,
+  "geo": {
+    "geonames_id": 5088262,
+    "lat": 42.93369,
+    "lon": -72.27814,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1207",
+  "origin": "cs1",
+  "place": {
+    "city": "Keene",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "sentinelsource.com",
+      "url": "http://www.sentinelsource.com/news/local/power-outage-again-causes-problem-at-liberty-utilities-facility-in/article_173771ab-b5b8-5149-9ba9-7c43b8f0e792.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power outage again causes problem at Liberty Utilities facility in Keene"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1863,
+  "customers": 8000,
+  "date": "2014-07-07",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 5746545,
+    "lat": 45.52345,
+    "lon": -122.67621,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1863",
+  "origin": "cs1",
+  "place": {
+    "city": "Portland",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "koin.com",
+      "url": "http://koin.com/2014/07/07/washington-county-residents-again-in-the-dark/"
+    }
+  ],
+  "status": "published",
+  "title": "Ah nuts: Squirrel leads to another outage, says PGE"
+}

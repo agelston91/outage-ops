@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1870,
+  "customers": 10000,
+  "date": "2014-07-03",
+  "date_precision": "day",
+  "duration_min": 110,
+  "geo": {
+    "lat": 45.56007,
+    "lon": -123.09849,
+    "precision": "region",
+    "source": "override"
+  },
+  "id": "cs1-1870",
+  "origin": "cs1",
+  "place": {
+    "city": "Washington County",
+    "country": "US",
+    "region": "OR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "koin.com",
+      "url": "http://koin.com/2014/07/02/power-out-for-thousands-in-washington-county/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to blame for outage, PGE says"
+}

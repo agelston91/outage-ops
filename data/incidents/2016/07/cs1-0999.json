@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 999,
+  "customers": null,
+  "date": "2016-07-28",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4482101,
+    "lat": 35.66986,
+    "lon": -81.22147,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0999",
+  "origin": "cs1",
+  "place": {
+    "city": "Newton",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "observernewsonline.com",
+      "url": "http://www.observernewsonline.com/content/black-bird-blamed-newton-blackout"
+    }
+  ],
+  "status": "published",
+  "title": "Black bird blamed for Newton blackout"
+}

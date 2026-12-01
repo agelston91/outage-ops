@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1025,
+  "customers": 1700,
+  "date": "2016-07-10",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5084868,
+    "lat": 43.20814,
+    "lon": -71.53757,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1025",
+  "origin": "cs1",
+  "place": {
+    "city": "Concord",
+    "country": "US",
+    "region": "NH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "boston.com",
+      "url": "https://www.boston.com/news/local-news/2016/07/10/squirrel-causes-power-outage-new-hampshire"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes power outage in New Hampshire"
+}

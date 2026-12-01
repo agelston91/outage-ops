@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2174,
+  "date": "2013-07-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4389418,
+    "lat": 39.70838,
+    "lon": -91.35848,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2174",
+  "origin": "cs1",
+  "place": {
+    "city": "Hannibal",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "hannibal.net",
+      "url": "http://www.hannibal.net/article/20130722/NEWS/130729931/1001/NEWS"
+    }
+  ],
+  "status": "published",
+  "title": "Early bird causes outage"
+}

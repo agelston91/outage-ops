@@ -1,0 +1,34 @@
+{
+  "agent": "rat",
+  "cause": "animal",
+  "cs1_row": 1744,
+  "customers": null,
+  "date": "2014-10-26",
+  "date_precision": "day",
+  "duration_min": 213,
+  "geo": {
+    "geonames_id": 2881956,
+    "lat": 51.99223,
+    "lon": 8.79301,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1744",
+  "origin": "cs1",
+  "place": {
+    "city": "Lage",
+    "country": "DE",
+    "region": "North Rhine-Westphalia"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lz.de",
+      "url": "http://www.lz.de/lippe/lage/20243110_Kurzzeitiger-Stromausfall-in-Lage.html"
+    }
+  ],
+  "status": "published",
+  "title": "Ratte löst Stromausfall aus"
+}

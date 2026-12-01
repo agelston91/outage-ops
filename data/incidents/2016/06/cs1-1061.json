@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1061,
+  "customers": null,
+  "date": "2016-06-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6324729,
+    "lat": 44.64269,
+    "lon": -63.57688,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1061",
+  "origin": "cs1",
+  "place": {
+    "city": "Halifax",
+    "country": "CA",
+    "region": "NS"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/nspowerinc/status/745266713688743936"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "sometimes wildlife comes into contact with our equipment."
+}

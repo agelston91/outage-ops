@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1848,
+  "customers": 46,
+  "date": "2014-07-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5814916,
+    "lat": 46.06458,
+    "lon": -118.34302,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1848",
+  "origin": "cs1",
+  "place": {
+    "city": "Walla Walla",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "union-bulletin.com",
+      "url": "http://union-bulletin.com/news/2014/jul/18/power-failures-reported-walla-walla-college-place/"
+    }
+  ],
+  "status": "published",
+  "title": "A squirrel caused one of two blackouts"
+}

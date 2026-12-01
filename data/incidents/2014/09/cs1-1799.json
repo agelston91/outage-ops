@@ -1,0 +1,37 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1799,
+  "customers": 153,
+  "date": "2014-09-13",
+  "date_precision": "day",
+  "duration_min": 40,
+  "geo": {
+    "geonames_id": 4839704,
+    "lat": 41.39093,
+    "lon": -72.85954,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1799",
+  "origin": "cs1",
+  "place": {
+    "city": "North Haven",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nhregister.com",
+      "url": "http://www.nhregister.com/general-news/20140913/power-outage-affects-stores-on-universal-drive-in-north-haven"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "A squirrel had an unfortunate encounter with equipment"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1708,
+  "customers": null,
+  "date": "2014-11-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4386289,
+    "lat": 37.78088,
+    "lon": -90.42179,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1708",
+  "origin": "cs1",
+  "place": {
+    "city": "Farmington",
+    "country": "US",
+    "region": "MO"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailyjournalonline.com",
+      "url": "http://www.dailyjournalonline.com/farmington-press/news/local/power-outage-in-portion-of-farmington/article_0dac6e8a-4e23-5fcc-89ea-2ed3081c495a.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power restored after outage reported in part of Farmington"
+}

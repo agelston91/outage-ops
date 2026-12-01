@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 446,
+  "customers": null,
+  "date": "2017-08-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4155988,
+    "lat": 27.75225,
+    "lon": -81.80175,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0446",
+  "merged_into": "cs1-0445",
+  "origin": "cs1",
+  "place": {
+    "city": "Ft. Meade",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theledger.com",
+      "url": "http://www.theledger.com/news/20170807/power-outage-has-left-downtown-fort-meade-in-dark-again"
+    }
+  ],
+  "status": "merged",
+  "title": "Power outage has left downtown Fort Meade in the dark again"
+}

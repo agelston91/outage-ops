@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1137,
+  "customers": null,
+  "date": "2016-05-01",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 6159244,
+    "lat": 46.3912,
+    "lon": -63.78869,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1137",
+  "origin": "cs1",
+  "place": {
+    "city": "Summerside",
+    "country": "CA",
+    "region": "PE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "journalpioneer.com",
+      "url": "http://www.journalpioneer.com/News/Local/2016-05-02/article-4516168/Summerside-suspects-crow-may-have-sparked-electrical-outage/1"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Summerside suspects crow may have sparked electrical outage"
+}

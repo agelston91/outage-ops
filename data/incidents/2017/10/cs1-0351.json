@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 351,
+  "customers": null,
+  "date": "2017-10-03",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 47.36196,
+    "lon": 9.08001,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0351",
+  "origin": "cs1",
+  "place": {
+    "city": "Bütschwil-Ganterschwil",
+    "country": "CH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fm1today.ch",
+      "url": "http://www.fm1today.ch/fischreiher-loest-stromausfall-aus/600276"
+    },
+    {
+      "publisher": "likemag.com",
+      "url": "http://likemag.com/de/ein-fischreiher-loest-stromausfall-in-st-galler-gemeinden-aus/632492"
+    }
+  ],
+  "species": "Grey Heron",
+  "status": "published",
+  "title": "Fishers cause a power failure"
+}

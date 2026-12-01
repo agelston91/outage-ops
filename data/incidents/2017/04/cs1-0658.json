@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 658,
+  "customers": 3000,
+  "date": "2017-04-28",
+  "date_precision": "day",
+  "duration_min": 45,
+  "geo": {
+    "geonames_id": 4989266,
+    "lat": 41.94033,
+    "lon": -85.00052,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0658",
+  "origin": "cs1",
+  "place": {
+    "city": "Coldwater",
+    "country": "US",
+    "region": "MI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wtvbam.com",
+      "url": "http://wtvbam.com/news/articles/2017/apr/28/raccoon-blamed-for-coldwater-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon blamed for Coldwater power outage"
+}

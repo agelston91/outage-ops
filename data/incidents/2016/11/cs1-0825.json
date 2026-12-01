@@ -1,0 +1,36 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 825,
+  "customers": null,
+  "date": "2016-11-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2760123,
+    "lat": 51.925,
+    "lon": 6.58056,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0825",
+  "origin": "cs1",
+  "place": {
+    "city": "Aalten",
+    "country": "NL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "gelderlander.nl",
+      "url": "http://www.gelderlander.nl/regio/achterhoek/winterswijk/opnieuw-treinuitval-nadat-steenmarter-spoorkabel-kapot-knaagt-1.6692365"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Re-train failure after steenmarter track cable broken gnaws"
+}

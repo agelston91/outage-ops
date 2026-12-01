@@ -1,0 +1,33 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 53,
+  "customers": 3400,
+  "date": "2018-09-04",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 35.61266,
+    "lon": -77.36635,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0053",
+  "origin": "cs1",
+  "place": {
+    "city": "Greeneville",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "greenevillesun.com",
+      "url": "https://www.greenevillesun.com/news/local_news/raccoon-causes-power-outage/article_0cae760e-f5de-56d1-bc68-ca2c364bb386.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon Causes Power Outage"
+}

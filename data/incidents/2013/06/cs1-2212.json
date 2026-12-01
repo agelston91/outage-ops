@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2212,
+  "date": "2013-06-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5369906,
+    "lat": 34.02577,
+    "lon": -118.7804,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2212",
+  "origin": "cs1",
+  "place": {
+    "city": "Malibu",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "malibutimes.com",
+      "url": "http://www.malibutimes.com/news/article_e173f1ee-d795-11e2-88cd-0019bb2963f4.html"
+    }
+  ],
+  "status": "published",
+  "title": "We do not limit our attacks to electricty - Squirells have damaged the park... irrigation system and vegetation"
+}

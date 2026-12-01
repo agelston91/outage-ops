@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1953,
+  "customers": 137,
+  "date": "2014-05-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5330582,
+    "lat": 33.91668,
+    "lon": -117.90006,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1953",
+  "origin": "cs1",
+  "place": {
+    "city": "Brea",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "oc-breeze.com",
+      "url": "http://www.oc-breeze.com/2014/05/06/51720_unplanned-power-outages-in-orange-county-as-of-tuesday-may-6/"
+    }
+  ],
+  "status": "published",
+  "title": "Unplanned power outages in Orange County as of Tuesday, May 6"
+}

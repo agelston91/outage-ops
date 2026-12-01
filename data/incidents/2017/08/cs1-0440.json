@@ -1,0 +1,35 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 440,
+  "customers": null,
+  "date": "2017-08-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 5134086,
+    "lat": 43.15478,
+    "lon": -77.61556,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0440",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Rochester",
+    "country": "US"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kaaltv.com",
+      "url": "http://www.kaaltv.com/news/transformer-fire-causes-massive-outage-in-southeast-rochester/4567578/"
+    }
+  ],
+  "status": "published",
+  "title": "Transformer Fire Causes Massive Outage in Southeast Rochester"
+}

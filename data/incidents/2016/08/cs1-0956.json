@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 956,
+  "customers": 100,
+  "date": "2016-08-25",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3021661,
+    "lat": 46.82852,
+    "lon": 3.46192,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0956",
+  "origin": "cs1",
+  "place": {
+    "city": "Decize",
+    "country": "FR"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "lejdc.fr",
+      "url": "http://www.lejdc.fr/decize/insolite/2016/08/25/demenagement-spectaculaire-d-un-nid-de-cigognes-apres-une-coupure-d-electricite-a-decize_12045406.html"
+    }
+  ],
+  "species": "Stork",
+  "status": "published",
+  "title": "Déménagement spectaculaire d'un nid de cigognes, après une coupure d'électricité à Decize"
+}

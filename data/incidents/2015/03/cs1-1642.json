@@ -1,0 +1,38 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1642,
+  "customers": null,
+  "date": "2015-03-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4145381,
+    "lat": 39.74595,
+    "lon": -75.54659,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-1642",
+  "origin": "cs1",
+  "place": {
+    "city": "Wicomico County",
+    "country": "US",
+    "region": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "delaware1059.com",
+      "url": "http://www.delaware1059.com/story.php?id=15243"
+    }
+  ],
+  "species": "Bird Nest",
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Bird's nest linked to power outage"
+}

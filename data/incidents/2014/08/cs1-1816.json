@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1816,
+  "customers": 18000,
+  "date": "2014-08-17",
+  "date_precision": "day",
+  "duration_min": 65,
+  "geo": {
+    "geonames_id": 5327422,
+    "lat": 33.88168,
+    "lon": -118.11701,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1816",
+  "origin": "cs1",
+  "place": {
+    "city": "Bellflower",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whittierdailynews.com",
+      "url": "http://www.whittierdailynews.com/general-news/20140817/crow-flies-into-power-line-18k-sce-customers-affected-by-outage"
+    }
+  ],
+  "species": "Crow",
+  "status": "published",
+  "title": "Crow flies into power line, 18k SCE customers affected by outage"
+}

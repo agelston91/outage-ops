@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 41,
+  "customers": 3000,
+  "date": "2018-10-24",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 4574324,
+    "lat": 32.77632,
+    "lon": -79.93275,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0041",
+  "origin": "cs1",
+  "place": {
+    "city": "Charleston",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "postandcourier.com",
+      "url": "https://www.postandcourier.com/news/charleston-county-power-outages-were-caused-by-wildlife-sce-g/article_0406f084-d79b-11e8-b368-1f8b8a585dc4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Charleston County power outages were caused by wildlife, SCE&G says"
+}

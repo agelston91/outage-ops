@@ -1,0 +1,35 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1155,
+  "customers": 8000,
+  "date": "2016-04-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4973333,
+    "lat": 44.83534,
+    "lon": -69.27394,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1155",
+  "origin": "cs1",
+  "place": {
+    "city": "Newport",
+    "country": "US",
+    "region": "ME"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "foxbangor.com",
+      "url": "http://www.foxbangor.com/news/item/14270-a-number-of-power-outages-were-reported-early-this-morning"
+    }
+  ],
+  "species": "Bird nest (Osprey)",
+  "status": "published",
+  "title": "A number of power outages were reported early this morning"
+}

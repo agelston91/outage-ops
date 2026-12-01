@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1700,
+  "customers": 308,
+  "date": "2014-12-02",
+  "date_precision": "day",
+  "duration_min": 65,
+  "geo": {
+    "geonames_id": 4520163,
+    "lat": 39.72534,
+    "lon": -84.17411,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1700",
+  "origin": "cs1",
+  "place": {
+    "city": "Oakwood",
+    "country": "US",
+    "region": "OH"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "whio.com",
+      "url": "http://www.whio.com/news/news/local/power-outage-impacts-hundreds-in-montgomery-co/njJpp/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel gets blame for power outage"
+}

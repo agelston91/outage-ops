@@ -1,0 +1,36 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1928,
+  "customers": 4000,
+  "date": "2014-05-27",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "lat": 36.85293,
+    "lon": -75.97799,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1928",
+  "origin": "cs1",
+  "place": {
+    "city": "Virgina Beach",
+    "country": "US",
+    "region": "VA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wavy.com",
+      "url": "http://wavy.com/2014/05/27/animal-causes-large-power-outage-in-vb/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Power outages rampant in Virginia Beach"
+}

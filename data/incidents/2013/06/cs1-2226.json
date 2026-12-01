@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2226,
+  "customers": null,
+  "date": "2013-06-09",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 3430863,
+    "lat": -38.00042,
+    "lon": -57.5562,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "cs1-2226",
+  "origin": "cs1",
+  "place": {
+    "country": "AR",
+    "region": "Buenos Aires"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "elancasti.com.ar",
+      "url": "http://www.elancasti.com.ar/info-gral/2014/4/28/paloma-provoco-apagon-casi-horas-229384.html"
+    }
+  ],
+  "species": "Pigeon",
+  "status": "published",
+  "title": "A pigeon caused a blackout of almost 2 hours"
+}

@@ -1,0 +1,40 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1840,
+  "customers": 2000,
+  "date": "2014-07-23",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4477525,
+    "lat": 34.61834,
+    "lon": -79.01045,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1840",
+  "notes": "people trapped in elevator",
+  "origin": "cs1",
+  "place": {
+    "city": "Lumberton",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "robesonian.com",
+      "url": "http://robesonian.com/news/news/310289/Squirrel-causes-power-outage-2-people-trapped-on-elevator"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "hospital",
+    "courthouse",
+    "business"
+  ],
+  "title": "Squirrel causes power outage, 2 people trapped on elevator"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 706,
+  "customers": null,
+  "date": "2017-03-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5767686,
+    "lat": 44.70804,
+    "lon": -100.05984,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0706",
+  "origin": "cs1",
+  "place": {
+    "city": "Onida",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "onidawatchman.com",
+      "url": "http://www.onidawatchman.com/news/article_6fde582a-0e74-11e7-93b1-e7cfe0b2b53b.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel for breakfast?"
+}

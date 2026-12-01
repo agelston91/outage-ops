@@ -1,0 +1,36 @@
+{
+  "agent": "slug",
+  "cause": "animal",
+  "cs1_row": 2366,
+  "customers": null,
+  "date": "2011-09-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2651513,
+    "lat": 54.52429,
+    "lon": -1.55039,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2366",
+  "origin": "cs1",
+  "place": {
+    "city": "Darlington",
+    "country": "GB"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theguardian.com",
+      "url": "https://www.theguardian.com/uk/the-northerner/2011/sep/14/slugs-trafficlights-snails-pillarboxes-royal-mail-chris-mcewan-county-durham"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Slug brings Darlington traffic to a halt"
+}

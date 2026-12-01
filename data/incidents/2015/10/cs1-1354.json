@@ -1,0 +1,35 @@
+{
+  "agent": "beaver",
+  "cause": "animal",
+  "cs1_row": 1354,
+  "customers": 3000,
+  "date": "2015-10-12",
+  "date_precision": "day",
+  "duration_min": 270,
+  "geo": {
+    "geonames_id": 5231851,
+    "lat": 43.54369,
+    "lon": -96.72796,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "holiday": true,
+  "id": "cs1-1354",
+  "origin": "cs1",
+  "place": {
+    "city": "Sioux Falls",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ksfy.com",
+      "url": "http://www.ksfy.com/home/headlines/3000-Xcel-Energy-customers-lose-power-in-Sioux-Falls-area-331985542.html"
+    }
+  ],
+  "status": "published",
+  "title": "UPDATE: Downed power line to blame for power outage"
+}

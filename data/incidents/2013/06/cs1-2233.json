@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2233,
+  "date": "2013-06-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4593142,
+    "lat": 34.92487,
+    "lon": -81.02508,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2233",
+  "origin": "cs1",
+  "place": {
+    "city": "Rock Hill",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "heraldonline.com",
+      "url": "http://www.heraldonline.com/2013/06/05/4919986/power-out-in-rock-hill-after-bird.html"
+    }
+  ],
+  "status": "published",
+  "title": "Power out in Rock Hill after squirrel hits electrical equipment"
+}

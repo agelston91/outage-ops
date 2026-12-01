@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2560,
+  "customers": 600,
+  "date": "1994-10-27",
+  "date_precision": "day",
+  "duration_min": 255,
+  "geo": {
+    "lat": 47.47021,
+    "lon": -115.80183,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-2560",
+  "origin": "cs1",
+  "place": {
+    "city": "Pullman",
+    "country": "US",
+    "region": "ID"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "news.google.com",
+      "url": "https://news.google.com/newspapers?nid=2026&dat=19941027&id=UIokAAAAIBAJ&sjid=1NAFAAAAIBAJ&pg=3457,3095245&hl=en"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Dies in Pullman Power Outage"
+}

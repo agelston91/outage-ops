@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 382,
+  "customers": 111,
+  "date": "2017-09-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4257227,
+    "lat": 37.97476,
+    "lon": -87.55585,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0382",
+  "origin": "cs1",
+  "place": {
+    "city": "Evansville",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/VectrenStorm/status/908487421859418112"
+    }
+  ],
+  "status": "published",
+  "title": "Outage near Slaughter Ave ETR 7:45. Squirrel on powerbank blew several fuses."
+}

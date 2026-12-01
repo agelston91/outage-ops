@@ -1,0 +1,32 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2181,
+  "date": "2013-07-18",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 5660340,
+    "lat": 48.19579,
+    "lon": -114.31291,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2181",
+  "origin": "cs1",
+  "place": {
+    "city": "Kalispell",
+    "country": "US",
+    "region": "MT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "dailyinterlake.com",
+      "url": "http://www.dailyinterlake.com/news/law_roundup/article_4321641a-ef49-11e2-8e4a-0019bb2963f4.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrels cause two power outages"
+}

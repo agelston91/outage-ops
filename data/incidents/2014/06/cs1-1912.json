@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1912,
+  "customers": null,
+  "date": "2014-06-05",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4691553,
+    "lat": 29.13358,
+    "lon": -98.15612,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1912",
+  "origin": "cs1",
+  "place": {
+    "city": "Floresville",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "connection.ebscohost.com",
+      "url": "http://connection.ebscohost.com/c/articles/96536264/squirrel-sparks-outage"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel sparks outage"
+}

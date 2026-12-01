@@ -1,0 +1,39 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 1326,
+  "customers": null,
+  "date": "2015-10-22",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4553433,
+    "lat": 36.15398,
+    "lon": -95.99277,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1326",
+  "origin": "cs1",
+  "place": {
+    "city": "Tulsa",
+    "country": "US",
+    "region": "OK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tulsaworld.com",
+      "url": "http://www.tulsaworld.com/news/downtown/rodent-knocks-out-power-to-osu-medical-center-southwest-downtown/article_1a60182b-b548-50be-b82f-79f5cf99f095.html"
+    }
+  ],
+  "species": "Large Mouse or Small Rat",
+  "status": "published",
+  "targets": [
+    "university",
+    "hospital"
+  ],
+  "title": "Rodent knocks out power to OSU Medical Center, southwest downtown buildings"
+}

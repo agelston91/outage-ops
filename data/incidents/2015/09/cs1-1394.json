@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 1394,
+  "customers": null,
+  "date": "2015-09-15",
+  "date_precision": "day",
+  "duration_min": 70,
+  "geo": {
+    "geonames_id": 2751283,
+    "lat": 50.84833,
+    "lon": 5.68889,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1394",
+  "origin": "cs1",
+  "place": {
+    "city": "Maastricht",
+    "country": "NL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "ad.nl",
+      "url": "http://www.ad.nl/binnenland/knagende-steenmarter-zet-zuid-limburg-in-het-donker~a05f9e97/"
+    }
+  ],
+  "status": "published",
+  "title": "Gnawing stone marten put South Limburg in the dark"
+}

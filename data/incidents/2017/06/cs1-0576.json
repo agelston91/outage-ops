@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 576,
+  "customers": 3810,
+  "date": "2017-06-11",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5350937,
+    "lat": 36.74773,
+    "lon": -119.77237,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0576",
+  "origin": "cs1",
+  "place": {
+    "city": "Fresno",
+    "country": "US",
+    "region": "CA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fresnobee.com",
+      "url": "http://www.fresnobee.com/news/local/article155629274.html"
+    }
+  ],
+  "status": "published",
+  "title": "Wayward bird hits line, knocks out power for about 3,800 in Fresno"
+}

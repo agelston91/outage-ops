@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2102,
+  "customers": 60,
+  "date": "2013-10-15",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4174757,
+    "lat": 27.94752,
+    "lon": -82.45843,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2102",
+  "notes": "mentions prior incidents",
+  "origin": "cs1",
+  "place": {
+    "city": "Tampa",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "tbo.com",
+      "url": "http://tbo.com/news/business/squirrel-blamed-for-power-outage-at-tampa-condo-20131014/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel blamed for power outage at Tampa condo"
+}

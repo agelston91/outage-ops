@@ -1,0 +1,34 @@
+{
+  "agent": "possum",
+  "cause": "animal",
+  "cs1_row": 285,
+  "customers": 8000,
+  "date": "2017-11-17",
+  "date_precision": "day",
+  "duration_min": 120,
+  "geo": {
+    "geonames_id": 8347809,
+    "lat": -33.74821,
+    "lon": 151.22322,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0285",
+  "origin": "cs1",
+  "place": {
+    "city": "Frenchs Forest",
+    "country": "AU",
+    "region": "NSW"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "dailytelegraph.com.au",
+      "url": "http://www.dailytelegraph.com.au/newslocal/manly-daily/possum-causes-power-outage-across-three-suburbs/news-story/8490604a387c120b2f2d70755c264b82?nk=5011df7f1982f79693469fe050175c86-1511201032"
+    }
+  ],
+  "status": "published",
+  "title": "Possum causes power outage across three suburbs"
+}

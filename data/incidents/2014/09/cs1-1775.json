@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1775,
+  "customers": null,
+  "date": "2014-09-27",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 5767918,
+    "lat": 44.36832,
+    "lon": -100.35097,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1775",
+  "origin": "cs1",
+  "place": {
+    "city": "Pierre",
+    "country": "US",
+    "region": "SD"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "todayskccr.com",
+      "url": "http://todayskccr.com/blog/squirrel-knocks-off-substation-leads-to-power-outage/"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel knocks off substation, leads to power outage"
+}

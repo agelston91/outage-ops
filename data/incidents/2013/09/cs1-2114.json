@@ -1,0 +1,32 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 2114,
+  "date": "2013-09-29",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4859365,
+    "lat": 41.23499,
+    "lon": -95.13749,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2114",
+  "origin": "cs1",
+  "place": {
+    "city": "Griswold",
+    "country": "US",
+    "region": "IA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "radioiowa.com",
+      "url": "http://www.radioiowa.com/2013/09/10/wayward-bird-causes-power-outage-in-three-counties/"
+    }
+  ],
+  "status": "published",
+  "title": "Wayward bird causes power outage in three counties"
+}

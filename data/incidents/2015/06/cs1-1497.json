@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1497,
+  "customers": 8500,
+  "date": "2015-06-28",
+  "date_precision": "day",
+  "duration_min": 62,
+  "geo": {
+    "geonames_id": 4682464,
+    "lat": 30.62798,
+    "lon": -96.33441,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1497",
+  "origin": "cs1",
+  "place": {
+    "city": "College Station",
+    "country": "US",
+    "region": "TX"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "m.theeagle.com",
+      "url": "http://m.theeagle.com/news/local/college-station-power-outage-blamed-on-squirrel/article_4b3b4536-7938-5cd7-91c4-5374449f29ea.html?mode=jqm"
+    }
+  ],
+  "status": "published",
+  "title": "College Station power outage blamed on squirrel"
+}

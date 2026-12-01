@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1239,
+  "customers": 4000,
+  "date": "2016-01-06",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5255068,
+    "lat": 42.9614,
+    "lon": -88.01259,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1239",
+  "origin": "cs1",
+  "place": {
+    "city": "Greenfield",
+    "country": "US",
+    "region": "WI"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "fox6now.com",
+      "url": "http://fox6now.com/2016/01/06/we-energies-squirrel-gets-into-transformer-knocks-out-power-to-thousands/"
+    }
+  ],
+  "status": "published",
+  "title": "We Energies: Power restored after squirrel gets into transformer, knocks out power"
+}

@@ -1,0 +1,34 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 602,
+  "customers": null,
+  "date": "2017-06-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5511077,
+    "lat": 39.52963,
+    "lon": -119.8138,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0602",
+  "origin": "cs1",
+  "place": {
+    "city": "Reno",
+    "country": "US",
+    "region": "NV"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "ketr.org",
+      "url": "http://ketr.org/post/snakes-cause-power-outage-lamar-county"
+    }
+  ],
+  "status": "published",
+  "title": "Snakes Cause Power Outage in Lamar County"
+}

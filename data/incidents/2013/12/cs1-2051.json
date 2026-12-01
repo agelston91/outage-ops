@@ -1,0 +1,32 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 2051,
+  "date": "2013-12-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4453066,
+    "lat": 35.60095,
+    "lon": -82.55402,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2051",
+  "origin": "cs1",
+  "place": {
+    "city": "Asheville",
+    "country": "US",
+    "region": "NC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "B"
+      },
+      "publisher": "blackmountainnews.com",
+      "url": "http://www.blackmountainnews.com/errors/404/"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon shorts out power to UNC Asheville"
+}

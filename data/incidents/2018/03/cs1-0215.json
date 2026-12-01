@@ -1,0 +1,33 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 215,
+  "customers": null,
+  "date": "2018-03-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1275679,
+    "lat": 29.373,
+    "lon": 78.13636,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0215",
+  "origin": "cs1",
+  "place": {
+    "city": "Bijnor",
+    "country": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "nyoooz.com",
+      "url": "https://www.nyoooz.com/news/meerut/1050732/10feetlong-snake-enters-power-house-in-bijnor-forest-dept-continues-search-for-hours-without-any-success-power-disrupted/"
+    }
+  ],
+  "status": "published",
+  "title": "10-feet-long snake enters power house in Bijnor"
+}

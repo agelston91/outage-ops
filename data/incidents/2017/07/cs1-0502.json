@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 502,
+  "customers": 900,
+  "date": "2017-07-14",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 6173031,
+    "lat": 52.83329,
+    "lon": -119.2525,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0502",
+  "origin": "cs1",
+  "place": {
+    "city": "Valemount",
+    "country": "CA",
+    "region": "BC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "therockymountaingoat.com",
+      "url": "http://www.therockymountaingoat.com/2017/07/bird-causes-power-outage-to-valemount/?utm_content=bufferf818a&utm_medium=social&utm_source=twitter.com&utm_campaign=buffer"
+    }
+  ],
+  "status": "published",
+  "title": "Bird causes power outage to Valemount"
+}

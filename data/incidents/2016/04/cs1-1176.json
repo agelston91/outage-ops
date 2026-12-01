@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1176,
+  "customers": 864,
+  "date": "2016-04-01",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 5789683,
+    "lat": 46.71621,
+    "lon": -122.9543,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1176",
+  "origin": "cs1",
+  "place": {
+    "city": "Centralia",
+    "country": "US",
+    "region": "WA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "chronline.com",
+      "url": "http://www.chronline.com/crime/squirrel-causes-power-outage-in-centralia/article_8840f136-f834-11e5-9d08-dbc4cf5e34af.html"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel Causes Power Outage in Centralia"
+}

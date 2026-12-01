@@ -1,0 +1,35 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 2530,
+  "customers": null,
+  "date": "2004-07-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4832353,
+    "lat": 41.39482,
+    "lon": -73.45401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-2530",
+  "notes": "also: cat",
+  "origin": "cs1",
+  "place": {
+    "city": "Danbury",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/news/article/Squirrel-cat-suspects-in-plaza-power-failure-61864.php"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel, cat suspects in plaza power failure"
+}

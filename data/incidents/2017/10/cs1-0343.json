@@ -1,0 +1,34 @@
+{
+  "agent": "unidentified",
+  "cause": "animal",
+  "cs1_row": 343,
+  "customers": null,
+  "date": "2017-10-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4068590,
+    "lat": 34.7304,
+    "lon": -86.58594,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0343",
+  "origin": "cs1",
+  "place": {
+    "city": "Huntsville",
+    "country": "US",
+    "region": "AL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/HSVUtilities/status/917069974841155585"
+    }
+  ],
+  "status": "published",
+  "title": "The outage was caused by an animal making contact with electrical equipment."
+}

@@ -1,0 +1,37 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 409,
+  "customers": null,
+  "date": "2017-08-28",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": true,
+  "geo": {
+    "geonames_id": 2640037,
+    "lat": 51.48199,
+    "lon": -2.76973,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0409",
+  "notes": "fire",
+  "origin": "cs1",
+  "place": {
+    "city": "Portishead",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbc.com",
+      "url": "http://www.bbc.com/news/uk-england-bristol-41072875"
+    }
+  ],
+  "species": "Owl",
+  "status": "published",
+  "title": "Owl disrupts Avon and Somerset police's phone system"
+}

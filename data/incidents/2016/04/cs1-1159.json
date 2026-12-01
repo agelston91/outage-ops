@@ -1,0 +1,34 @@
+{
+  "agent": "bird",
+  "cause": "animal",
+  "cs1_row": 1159,
+  "customers": 4500,
+  "date": "2016-04-17",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4295251,
+    "lat": 36.86561,
+    "lon": -87.49117,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1159",
+  "origin": "cs1",
+  "place": {
+    "city": "Hopkinsville",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "kentuckynewera.com",
+      "url": "http://www.kentuckynewera.com/news/article_c9e5b850-049c-11e6-8027-635d196c45d5.html"
+    }
+  ],
+  "status": "published",
+  "title": "Large power outage in Christian County"
+}

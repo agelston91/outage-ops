@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1228,
+  "customers": 5,
+  "date": "2016-01-23",
+  "date_precision": "day",
+  "duration_min": 30,
+  "geo": {
+    "lat": 44.93644,
+    "lon": -72.2051,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-1228",
+  "origin": "cs1",
+  "place": {
+    "city": "Newport City",
+    "country": "US",
+    "region": "VT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "vermontelectric.coop",
+      "url": "http://www.vermontelectric.coop/outage"
+    }
+  ],
+  "status": "published",
+  "title": "Ticket #E64409803077541"
+}

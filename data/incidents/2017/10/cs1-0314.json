@@ -1,0 +1,33 @@
+{
+  "agent": "marten",
+  "cause": "animal",
+  "cs1_row": 314,
+  "customers": null,
+  "date": "2017-10-29",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 2895044,
+    "lat": 50.92878,
+    "lon": 11.5899,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0314",
+  "origin": "cs1",
+  "place": {
+    "city": "Jena",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "thib24.de",
+      "url": "https://thib24.de/52927/jena-marder-verursacht-kurzschluss-und-loest-alarm-im-burgaupark-aus/"
+    }
+  ],
+  "status": "published",
+  "title": "Marder triggers police action"
+}

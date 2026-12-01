@@ -1,0 +1,38 @@
+{
+  "agent": "bear",
+  "cause": "animal",
+  "cs1_row": 582,
+  "customers": 12,
+  "date": "2017-06-09",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "lat": 61.21806,
+    "lon": -149.90028,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0582",
+  "origin": "cs1",
+  "place": {
+    "city": "Maountain View",
+    "country": "US",
+    "region": "AK"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "adn.com",
+      "url": "https://www.adn.com/alaska-news/wildlife/2017/06/09/black-bear-electrocuted-after-climbing-anchorage-power-pole/"
+    },
+    {
+      "publisher": "ktva.com",
+      "url": "http://www.ktva.com/black-bear-responsible-power-outage-ml-p-says-746/"
+    }
+  ],
+  "species": "Black Bear",
+  "status": "published",
+  "title": "Black bear electrocuted after it climbed an Anchorage power pole"
+}

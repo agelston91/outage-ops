@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 605,
+  "customers": null,
+  "date": "2017-05-30",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4285268,
+    "lat": 36.99032,
+    "lon": -86.4436,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0605",
+  "origin": "cs1",
+  "place": {
+    "city": "Bowling Green",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "twitter.com",
+      "url": "https://twitter.com/BGMU/status/869907999086845953"
+    }
+  ],
+  "status": "published",
+  "title": "Power has been restored. A squirrel damaged several cutouts and arresters on a pole on Hospital Hill causing the substation breaker to open."
+}
