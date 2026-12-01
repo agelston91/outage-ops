@@ -1,0 +1,38 @@
+{
+  "US": {
+    "codes": {
+      "AL": "AL", "AK": "AK", "AZ": "AZ", "AR": "AR", "CA": "CA", "CO": "CO", "CT": "CT", "DE": "DE", "DC": "DC",
+      "FL": "FL", "GA": "GA", "HI": "HI", "ID": "ID", "IL": "IL", "IN": "IN", "IA": "IA", "KS": "KS", "KY": "KY",
+      "LA": "LA", "ME": "ME", "MD": "MD", "MA": "MA", "MI": "MI", "MN": "MN", "MS": "MS", "MO": "MO", "MT": "MT",
+      "NE": "NE", "NV": "NV", "NH": "NH", "NJ": "NJ", "NM": "NM", "NY": "NY", "NC": "NC", "ND": "ND", "OH": "OH",
+      "OK": "OK", "OR": "OR", "PA": "PA", "RI": "RI", "SC": "SC", "SD": "SD", "TN": "TN", "TX": "TX", "UT": "UT",
+      "VT": "VT", "VA": "VA", "WA": "WA", "WV": "WV", "WI": "WI", "WY": "WY"
+    },
+    "territories": { "GU": "GU", "GUAM": "GU", "GAUM": "GU", "PR": "PR", "PUERTO RICO": "PR" },
+    "suspect": {
+      "NB": [["CA", "NB"], ["US", "NE"]],
+      "MH": [["US", "MN"]],
+      "PN": [["US", "PA"]],
+      "IO": [["US", "IA"]]
+    }
+  },
+  "CA": {
+    "codes": {
+      "AB": "01", "BC": "02", "MB": "03", "NB": "04", "NL": "05", "NS": "07", "ON": "08",
+      "PE": "09", "QC": "10", "SK": "11", "YT": "12", "NT": "13", "NU": "14"
+    },
+    "aliases": { "AL": "AB", "NF": "NL", "OT": "ON", "PEI": "PE", "PQ": "QC", "YUKON": "YT" },
+    "suspect": { "MN": [["CA", "MB"], ["US", "MN"]] }
+  },
+  "AU": {
+    "codes": { "ACT": "01", "NSW": "02", "NT": "03", "QLD": "04", "SA": "05", "TAS": "06", "VIC": "07", "WA": "08" },
+    "aliases": { "QSL": "QLD", "QL": "QLD", "TM": "TAS", "VI": "VIC" }
+  },
+  "GB": {
+    "codes": { "ENG": "ENG", "NIR": "NIR", "SCT": "SCT", "WLS": "WLS" },
+    "aliases": {
+      "ENGLAND": "ENG", "SCOTLAND": "SCT", "WALES": "WLS", "NORTHERN IRELAND": "NIR",
+      "NI": "NIR", "SC": "SCT", "SW": "ENG"
+    }
+  }
+}
