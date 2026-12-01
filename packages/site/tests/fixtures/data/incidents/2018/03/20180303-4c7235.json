@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "date": "2018-03-03",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4575352,
+    "lat": 34.00071,
+    "lon": -81.03481,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20180303-4c7235",
+  "origin": "manual",
+  "place": {
+    "city": "Columbia",
+    "country": "US",
+    "region": "SC"
+  },
+  "retraction_reason": "Not a power outage: the story was about a TV blackout.",
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "Example News",
+      "title": "Squirrel blamed for TV blackout",
+      "url": "https://example.com/fixture/retracted-story"
+    }
+  ],
+  "status": "retracted",
+  "title": "Squirrel blamed for TV blackout"
+}

@@ -11,6 +11,8 @@ const cache = new Map<string, unknown>();
 
 function readBuilt<T>(name: string): T {
   const file = join(paths.publicDir, "data", name);
+  // The dev server keeps modules loaded, so read again there: npm run build:data may have rewritten the file.
+  if (import.meta.env.DEV) cache.delete(file);
   if (!cache.has(file)) {
     if (!existsSync(file)) throw new Error(`${file} is missing: run npm run build:data first (npm run build does both)`);
     cache.set(file, JSON.parse(readFileSync(file, "utf8")));
@@ -33,7 +35,7 @@ let labels: ReferenceLabels | undefined;
 
 /** Display names from data/reference: agents.squirrel = "Squirrel", countries.US = "United States". */
 export function referenceLabels(): ReferenceLabels {
-  if (!labels) {
+  if (!labels || import.meta.env.DEV) {
     const read = (name: string) => JSON.parse(readFileSync(join(paths.referenceDir, `${name}.json`), "utf8")) as Record<string, Def>;
     const pick = (defs: Record<string, Def>) =>
       Object.fromEntries(Object.entries(defs).map(([key, def]) => [key, def.label ?? def.name ?? key]));
@@ -52,7 +54,7 @@ let props: IncidentProps[] | undefined;
 
 /** Every point in the year files, as the map gets them (for the first page of the list, written into the HTML). */
 export function allIncidentProps(): IncidentProps[] {
-  if (!props) {
+  if (!props || import.meta.env.DEV) {
     props = siteIndex().years.flatMap(
       ({ file }) => readBuilt<PointCollection<IncidentProps>>(file).features.map((f) => f.properties),
     );

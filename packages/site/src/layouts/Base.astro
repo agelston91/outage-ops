@@ -13,13 +13,17 @@ interface Props {
   /** The navigation item for this page, marked aria-current. */
   current?: "map" | "scoreboard" | "data" | "about";
   ogType?: "website" | "article";
+  /** A path under the base (e.g. "incident/cs1-0018/") when this page stands for another one. */
+  canonicalPath?: string;
+  /** e.g. "noindex" for merged and retracted incidents. */
+  robots?: string;
 }
 
-const { title, description = DEFAULT_DESCRIPTION, current, ogType = "website" } = Astro.props;
+const { title, description = DEFAULT_DESCRIPTION, current, ogType = "website", canonicalPath, robots } = Astro.props;
 
 const fullTitle = title === SITE_NAME ? title : `${title} | ${SITE_NAME}`;
 const { asOf } = siteIndex();
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const canonical = Astro.site ? new URL(canonicalPath ? href(canonicalPath) : Astro.url.pathname, Astro.site).href : undefined;
 const nav = [
   { key: "map", label: "Map", path: "" },
   { key: "scoreboard", label: "Scoreboard", path: "scoreboard/" },
@@ -39,6 +43,7 @@ const nav = [
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content={ogType} />
+    {robots && <meta name="robots" content={robots} />}
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" type="image/svg+xml" href={href("favicon.svg")} />

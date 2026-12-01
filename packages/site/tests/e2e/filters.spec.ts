@@ -21,7 +21,7 @@ test("with nothing filtered the count line shows every outage", { tag: "@smoke" 
 test("the card's link shows the fixture's 2017 squirrels in the count, the panel, the list and the map", { tag: "@fixture" }, async ({ page }) => {
   await open(page, CARD_URL);
   await expect(page.locator("#oo-count")).toHaveText("4 outages");
-  await expect(page.locator("#oo-count-total")).toHaveText(" of 13");
+  await expect(page.locator("#oo-count-total")).toHaveText(" of 15");
   await expect(page.getByRole("checkbox", { name: /Animals/ })).toBeChecked();
   await expect(page.locator("#oo-animal")).toHaveValue("preset:squirrel");
   await expect(page.locator("#oo-year")).toHaveValue("2017");
@@ -52,7 +52,7 @@ test("a filter changes the address, the count and the list; Clear filters undoes
   await expect(rows(page).first()).toContainText("Weather and falling trees: Wind");
   await expect(page.locator("[data-animal-picker]")).toBeHidden();
   await page.getByRole("button", { name: "Clear filters" }).click();
-  await expect(page.locator("#oo-count")).toHaveText("13 outages");
+  await expect(page.locator("#oo-count")).toHaveText("15 outages");
   await expect(page).not.toHaveURL(/\?/);
 });
 
@@ -91,7 +91,7 @@ test("Download CSV saves the incidents the filters leave", { tag: "@fixture" }, 
 test("?focus=<id> flies to that incident and opens its popup", { tag: "@fixture" }, async ({ page }) => {
   await open(page, `./?focus=${lone.id}`);
   await expect(page.locator(".maplibregl-popup").getByRole("heading")).toHaveText(lone.title, { timeout: 30_000 });
-  await expect(page.locator("#oo-count")).toHaveText("13 outages");
+  await expect(page.locator("#oo-count")).toHaveText("15 outages");
 });
 
 test("the list pages through the archive 100 at a time", { tag: "@archive" }, async ({ page }) => {

@@ -652,6 +652,258 @@ th.count {
   font-size: 0.8125rem;
 }
 
+/* Scoreboard */
+.scoreboard section {
+  max-width: 60rem;
+}
+
+.hero-line {
+  margin: 0 0 1.5rem;
+  font-family: var(--signage);
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.hero-line strong {
+  display: block;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--transformer-deep);
+}
+
+.section-lede {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+
+/* CS1's classic table: the scoreboard's one loud element. */
+.ops-table {
+  min-width: min(100%, 26rem);
+  font-size: 1.125rem;
+}
+
+.ops-table th[scope="row"] {
+  font-weight: 400;
+}
+
+.ops-table td.count {
+  font-family: var(--signage);
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+
+.ops-human th,
+.ops-human td {
+  border-top: 3px solid var(--transformer);
+  border-bottom: 0;
+  padding-top: 0.6rem;
+  font-weight: 600;
+  color: var(--transformer-deep);
+}
+
+.cause-table th[scope="row"] {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.two-up {
+  display: grid;
+  gap: 0 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  max-width: 60rem;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  max-width: 60rem;
+}
+
+.figures div {
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-left: 3px solid var(--transformer);
+}
+
+.figures dt {
+  color: var(--ink-soft);
+}
+
+.figures dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--signage);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--transformer-deep);
+}
+
+/* The outages-per-year chart */
+.year-bars {
+  margin: 0;
+  padding: 1rem 1rem 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+
+.year-bars figcaption {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chart-legend .swatch,
+.cause-table .swatch {
+  border-radius: 2px;
+  border: 0;
+}
+
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.year-bars-svg {
+  display: block;
+  width: 100%;
+  min-width: 36rem;
+  height: auto;
+  margin-top: 0.5rem;
+}
+
+.year-bars-svg text {
+  font-family: var(--text);
+  font-size: 12px;
+  fill: var(--ink-soft);
+}
+
+.year-bars-svg .chart-peak {
+  font-family: var(--signage);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.chart-grid line {
+  stroke: #e3e8e4;
+  stroke-width: 1;
+}
+
+.chart-baseline {
+  stroke: var(--steel);
+  stroke-width: 1;
+}
+
+.chart-hit {
+  fill: transparent;
+}
+
+.chart-bar:hover .chart-hit {
+  fill: rgb(51 73 59 / 0.06);
+}
+
+.chart-table {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.chart-table summary {
+  cursor: pointer;
+  color: var(--link);
+}
+
+/* Incident pages */
+.incident {
+  max-width: 50rem;
+}
+
+.incident-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--ink-soft);
+  font-family: var(--signage);
+  font-size: 1.125rem;
+}
+
+.incident h1 {
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  gap: 0;
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.facts div {
+  display: contents;
+}
+
+.facts dt,
+.facts dd {
+  margin: 0;
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  color: var(--ink-soft);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}
+
+.sources {
+  padding-left: 1.25rem;
+}
+
+.sources li + li {
+  margin-top: 0.6rem;
+}
+
+.sources a {
+  overflow-wrap: anywhere;
+}
+
+.source-meta {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.notice {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border-left: 4px solid var(--ink);
+}
+
+.notice h2 {
+  margin-top: 0;
+}
+
+a.button-secondary {
+  display: inline-block;
+  text-decoration: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

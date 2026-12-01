@@ -1,33 +1,21 @@
 // The popup for one map point. Every piece of text goes through escapeHtml.
 import type { IncidentProps } from "@oo/pipeline/build/types";
 import { CAUSE_LABELS } from "../lib/causes.ts";
-import { formatCount, formatDate } from "../lib/format.ts";
+import { formatCount, formatDate, formatDuration } from "../lib/format.ts";
 import { href } from "../lib/url.ts";
 import { escapeHtml } from "./escape.ts";
+
+export { formatDuration };
 
 /** Labels from data/reference, keyed like the data: agents.squirrel = "Squirrel". */
 export type Labels = { agents: Record<string, string>; targets: Record<string, string> };
 export type PopupContext = { labels?: Partial<Labels>; base?: string };
 
 /** "mountain_lion" → "Mountain lion", for a key without a label. */
-const fromKey = (key: string) => {
+export const fromKey = (key: string) => {
   const words = key.replaceAll("_", " ");
   return words.charAt(0).toUpperCase() + words.slice(1);
 };
-
-const plural = (n: number, unit: string) => `${n} ${unit}${n === 1 ? "" : "s"}`;
-
-/** Minutes in words: 90 → "1 hour 30 minutes", 3000 → "2 days 2 hours". */
-export function formatDuration(minutes: number): string {
-  if (minutes < 1) return "under a minute";
-  const total = Math.round(minutes);
-  const days = Math.floor(total / 1440);
-  const hours = Math.floor((total % 1440) / 60);
-  const mins = total % 60;
-  if (days > 0) return [plural(days, "day"), hours > 0 ? plural(hours, "hour") : ""].filter(Boolean).join(" ");
-  if (hours > 0) return [plural(hours, "hour"), mins > 0 ? plural(mins, "minute") : ""].filter(Boolean).join(" ");
-  return plural(mins, "minute");
-}
 
 const APPROXIMATE: Partial<Record<IncidentProps["precision"], string>> = {
   region: "Approximate location: placed in the region, not the town.",

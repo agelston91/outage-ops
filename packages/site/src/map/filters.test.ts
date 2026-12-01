@@ -25,7 +25,7 @@ const ids = (s: Partial<FilterState>, withScope = true) =>
   filterCollection(fixture, { ...defaultFilters(), ...s }, withScope ? scope : {}).features.map((f) => f.properties.id);
 
 test("the fixture is what these tests expect", () => {
-  assert.equal(fixture.features.length, 13);
+  assert.equal(fixture.features.length, 15);
 });
 
 test("toQuery writes the card's example, and fromQuery reads it back", () => {
@@ -67,7 +67,7 @@ test("fromQuery ignores unknown keys and drops values it can't use", () => {
 test("matches: cause", () => {
   assert.deepEqual(ids({ causes: ["weather"] }), ["20170308-1c8ee8"]);
   assert.equal(ids({ causes: ["animal"] }).length, 12);
-  assert.equal(ids({}).length, 13, "no causes chosen means every cause");
+  assert.equal(ids({}).length, 15, "no causes chosen means every cause");
 });
 
 test("matches: animal, scoped to the animals' own cause", () => {
@@ -120,7 +120,7 @@ test("matches: text search over title and place, ignoring case and accents", () 
 });
 
 test("focus picks an incident to show without filtering", () => {
-  assert.equal(ids({ focus: "cs1-0018" }).length, 13);
+  assert.equal(ids({ focus: "cs1-0018" }).length, 15);
 });
 
 test("toCsv quotes a title with a comma and quotes, and keeps blank and '-' apart", () => {
@@ -130,7 +130,7 @@ test("toCsv quotes a title with a comma and quotes, and keeps blank and '-' apar
   const csv = toCsv(tricky);
   const [header, ...rows] = csv.trimEnd().split("\n");
   assert.equal(header, "id,date,title,cause,agent,place,lat,lon,customers,duration_min,targets,fire");
-  assert.equal(rows.length, 13);
+  assert.equal(rows.length, 15);
   assert.ok(csv.includes(`cs1-0018,2019-01-16,"Squirrel ""hits"" a substation, 3,000 lose power",animal,squirrel,"Bangor, ME, US",`));
   assert.ok(rows.some((r) => r.startsWith("cs1-2271,") && r.includes(",-,")), "null customers is -");
   assert.ok(csv.includes("traffic_signals"));

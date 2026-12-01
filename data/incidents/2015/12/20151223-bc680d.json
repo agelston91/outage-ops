@@ -1,0 +1,84 @@
+{
+  "agent": "intrusion",
+  "cause": "cyber",
+  "customers": null,
+  "date": "2015-12-23",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 707471,
+    "lat": 48.92312,
+    "lon": 24.71248,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "20151223-bc680d",
+  "notes": "One of three distribution companies attacked within half an hour of each other; CISA counts about 225,000 customers across the three, with no figure for each company. Attackers opened breakers remotely and wiped computers with KillDisk.",
+  "origin": "manual",
+  "place": {
+    "country": "UA",
+    "region": "Ivano-Frankivsk Oblast"
+  },
+  "sources": [
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20160405170728/http://www.oe.if.ua:80/showarticle.php?id=3412&id_cat=2"
+      },
+      "publisher": "Prykarpattyaoblenergo",
+      "url": "http://www.oe.if.ua/showarticle.php?id=3412&id_cat=2"
+    },
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20261201005207/https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01"
+      },
+      "publisher": "CISA",
+      "title": "Cyber-Attack Against Ukrainian Critical Infrastructure",
+      "url": "https://www.cisa.gov/news-events/ics-alerts/ir-alert-h-16-056-01"
+    },
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20261119152402/https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/"
+      },
+      "published": "2017-06-12",
+      "publisher": "ESET",
+      "title": "Industroyer: Biggest threat to industrial control systems since Stuxnet",
+      "url": "https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/"
+    },
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20230408122401/http://www.bbc.com/news/technology-35204921"
+      },
+      "publisher": "bbc.com",
+      "url": "http://www.bbc.com/news/technology-35204921"
+    },
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20200519224527/https://www.theregister.co.uk/2016/01/27/ukraine_blackenergy_analysis/"
+      },
+      "publisher": "theregister.co.uk",
+      "url": "http://www.theregister.co.uk/2016/01/27/ukraine_blackenergy_analysis/"
+    },
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20261012055232/https://www.wired.com/2016/01/everything-we-know-about-ukraines-power-plant-hack/"
+      },
+      "publisher": "wired.com",
+      "url": "https://www.wired.com/2016/01/everything-we-know-about-ukraines-power-plant-hack/"
+    }
+  ],
+  "status": "published",
+  "title": "Ukraine Prykarpattyaoblenergo power distribution facility hacked, causes outage",
+  "updated": "2026-12-01"
+}

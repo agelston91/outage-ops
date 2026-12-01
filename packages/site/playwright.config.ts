@@ -61,6 +61,10 @@ const { baseURL, webServer, ...filters } = target();
 export default defineConfig({
   testDir: "tests/e2e",
   outputDir: "test-results",
+  // Each page starts a WebGL map, which headless Chromium draws on the CPU: give tests room under load.
+  timeout: 60_000,
+  expect: { timeout: 10_000 },
+  workers: process.env.CI ? 2 : 3,
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,

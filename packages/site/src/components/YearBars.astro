@@ -1,0 +1,104 @@
+---
+// Outages per year, stacked by cause: an SVG drawn at build time (no chart library), with its numbers as a table.
+import type { SiteStats } from "@oo/pipeline/build/types";
+import { CAUSE_COLOURS, CAUSE_LABELS } from "../lib/causes.ts";
+import { formatCount } from "../lib/format.ts";
+import { FIRST_FULL_YEAR, columnTitle, layoutYearBars } from "../lib/year-bars.ts";
+
+interface Props {
+  byYear: SiteStats["byYear"];
+}
+
+const chart = layoutYearBars(Astro.props.byYear);
+const { plot, barWidth } = chart;
+const slot = (plot.right - plot.left) / Math.max(chart.bars.length, 1);
+// Year labels every five years, plus the "Before 2000" column and the last year. Next to "Before 2000" the
+// 2000 column goes unlabelled, or the two would read as one.
+const hasEarlier = chart.bars[0]?.key === "earlier";
+const labelled = (key: string, k: number) =>
+  key === "earlier" ||
+  k === chart.bars.length - 1 ||
+  (Number(key) % 5 === 0 && !(hasEarlier && Number(key) === FIRST_FULL_YEAR));
+---
+
+<figure class="year-bars">
+  <figcaption id="year-bars-caption">
+    Outages per year, by cause. The years before {FIRST_FULL_YEAR} share one column: the archive has only a few
+    outages from each of them.
+  </figcaption>
+  {
+    chart.causes.length > 1 && (
+      <ul class="chart-legend" aria-label="Causes">
+        {chart.causes.map((c) => (
+          <li>
+            <span class="swatch" style={`--swatch: ${CAUSE_COLOURS[c]}`} aria-hidden="true"></span>
+            {CAUSE_LABELS[c]}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+  <div class="chart-scroll">
+    <svg class="year-bars-svg" viewBox={`0 0 ${chart.width} ${chart.height}`} role="img" aria-labelledby="year-bars-caption">
+      <g class="chart-grid">
+        {
+          chart.ticks.map((t) => (
+            <g>
+              <line x1={plot.left} x2={plot.right} y1={t.y} y2={t.y}></line>
+              <text x={plot.left - 8} y={t.y} dy="0.32em" text-anchor="end">{t.label}</text>
+            </g>
+          ))
+        }
+      </g>
+      {
+        chart.bars.map((bar, k) => (
+          <g class="chart-bar">
+            <title>{columnTitle(bar, chart.causes)}</title>
+            <rect class="chart-hit" x={bar.x - (slot - barWidth) / 2} y={plot.top} width={slot} height={plot.bottom - plot.top}></rect>
+            {bar.segments.map((s) => <path d={s.d} fill={s.colour}></path>)}
+            {labelled(bar.key, k) && (
+              <text class="chart-x" x={bar.x + barWidth / 2} y={plot.bottom + 16} text-anchor="middle">
+                {bar.label.map((line, i) => (
+                  <tspan x={bar.x + barWidth / 2} dy={i === 0 ? 0 : "1.15em"}>{line}</tspan>
+                ))}
+              </text>
+            )}
+          </g>
+        ))
+      }
+      {
+        chart.peak && (
+          <text class="chart-peak" x={chart.peak.x + barWidth / 2} y={chart.peak.top - 6} text-anchor="middle">
+            {formatCount(chart.peak.total)}
+          </text>
+        )
+      }
+      <line class="chart-baseline" x1={plot.left} x2={plot.right} y1={plot.bottom} y2={plot.bottom}></line>
+    </svg>
+  </div>
+  <details class="chart-table">
+    <summary>The numbers behind the chart</summary>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Year</th>
+          {chart.causes.map((c) => <th scope="col" class="count">{CAUSE_LABELS[c]}</th>)}
+          <th scope="col" class="count">All causes</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          chart.bars
+            .filter((b) => b.total > 0)
+            .map((b) => (
+              <tr>
+                <th scope="row">{b.name}</th>
+                {chart.causes.map((c) => <td class="count">{formatCount(b.byCause[c])}</td>)}
+                <td class="count">{formatCount(b.total)}</td>
+              </tr>
+            ))
+        }
+      </tbody>
+    </table>
+  </details>
+</figure>

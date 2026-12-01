@@ -1,0 +1,33 @@
+{
+  "agent": "balloon",
+  "cause": "other",
+  "date": "2014-05-05",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2643743,
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20140505-80ca37",
+  "notes": "<img src=x onerror=alert(2)> Test fixture, not a real outage.",
+  "origin": "manual",
+  "place": {
+    "city": "London",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "Example \"News\" & Co",
+      "title": "<b onmouseover=alert(3)>A balloon in the lines</b>",
+      "url": "https://example.com/fixture/hostile-title"
+    }
+  ],
+  "status": "published",
+  "title": "<script>alert(1)</script>"
+}
