@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/reference/geonames/
+data/cache/
+data/raw/cs1/original-map.json
+.superpowers/
+*.log
+.DS_Store
