@@ -65,6 +65,8 @@ export function incidentProps(i: Published): IncidentProps {
     ...(i.agent !== undefined ? { agent: i.agent } : {}),
     title: i.title,
     place: placeLabel(i.place),
+    country: i.place.country,
+    ...(i.place.region !== undefined ? { region: i.place.region } : {}),
     ...(i.customers !== undefined ? { customers: i.customers } : {}),
     ...(i.duration_min !== undefined ? { duration_min: i.duration_min } : {}),
     targets: i.targets ?? [],

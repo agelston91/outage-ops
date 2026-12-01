@@ -5,6 +5,7 @@
   "description": "Archive import, geocoding, validation, the site's data files and (later) news intake.",
   "type": "module",
   "exports": {
+    "./build/csv": "./src/build/csv.ts",
     "./build/site-data": "./src/build/site-data.ts",
     "./build/types": "./src/build/types.ts"
   },

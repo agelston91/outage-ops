@@ -1,7 +1,8 @@
 // Build time only (page frontmatter): the files from npm run build:data, read once per build.
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { SiteIndex, SiteStats } from "@oo/pipeline/build/types";
+import type { IncidentProps, PointCollection, SiteIndex, SiteStats } from "@oo/pipeline/build/types";
+import type { Cause } from "./causes.ts";
 
 /** Absolute folders from site.config.mjs, put in by astro.config.mjs (vite.define). */
 declare const __OO_PATHS__: { dataDir: string; referenceDir: string; publicDir: string; outDir: string };
@@ -24,17 +25,37 @@ export type ReferenceLabels = {
   agents: Record<string, string>;
   targets: Record<string, string>;
   countries: Record<string, string>;
+  /** Which cause each agent belongs to. */
+  agentCause: Record<string, Cause>;
 };
+type Def = { label?: string; name?: string; cause?: Cause };
 let labels: ReferenceLabels | undefined;
 
 /** Display names from data/reference: agents.squirrel = "Squirrel", countries.US = "United States". */
 export function referenceLabels(): ReferenceLabels {
   if (!labels) {
-    const read = (name: string) =>
-      JSON.parse(readFileSync(join(paths.referenceDir, `${name}.json`), "utf8")) as Record<string, { label?: string; name?: string }>;
-    const pick = (defs: Record<string, { label?: string; name?: string }>) =>
+    const read = (name: string) => JSON.parse(readFileSync(join(paths.referenceDir, `${name}.json`), "utf8")) as Record<string, Def>;
+    const pick = (defs: Record<string, Def>) =>
       Object.fromEntries(Object.entries(defs).map(([key, def]) => [key, def.label ?? def.name ?? key]));
-    labels = { agents: pick(read("agents")), targets: pick(read("targets")), countries: pick(read("countries")) };
+    const agents = read("agents");
+    labels = {
+      agents: pick(agents),
+      targets: pick(read("targets")),
+      countries: pick(read("countries")),
+      agentCause: Object.fromEntries(Object.entries(agents).map(([key, def]) => [key, def.cause as Cause])),
+    };
   }
   return labels;
+}
+
+let props: IncidentProps[] | undefined;
+
+/** Every point in the year files, as the map gets them (for the first page of the list, written into the HTML). */
+export function allIncidentProps(): IncidentProps[] {
+  if (!props) {
+    props = siteIndex().years.flatMap(
+      ({ file }) => readBuilt<PointCollection<IncidentProps>>(file).features.map((f) => f.properties),
+    );
+  }
+  return [...props];
 }

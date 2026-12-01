@@ -94,6 +94,8 @@ test("year files hold their year's points, sorted by date then id, with absent a
       agent: "squirrel",
       title: "Squirrel cuts power to 1,400 in downtown Bangor",
       place: "Bangor, ME, US",
+      country: "US",
+      region: "ME",
       customers: 1400,
       duration_min: 60,
       targets: [],

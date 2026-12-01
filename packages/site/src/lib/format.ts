@@ -10,6 +10,13 @@ export function formatDate(iso: string): string {
   return longDate.format(date);
 }
 
+const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+
+/** "2019-01-16" → "16 Jan 2019", for tables. */
+export function formatShortDate(iso: string): string {
+  return shortDate.format(new Date(`${iso.slice(0, 10)}T00:00:00Z`));
+}
+
 const integer = new Intl.NumberFormat("en-GB");
 
 /** 6330352 → "6,330,352" */

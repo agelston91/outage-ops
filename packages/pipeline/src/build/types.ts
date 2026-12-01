@@ -13,6 +13,9 @@ export type IncidentProps = {
   title: string;
   /** "Columbia, SC, US": city, region and country code, leaving out the parts that aren't known. */
   place: string;
+  /** For the country and region filters (T2.4): place can't be split back reliably ("Lisbon, PT" vs "SC, US"). */
+  country: string;
+  region?: string;
   /** Absent: not checked. null: looked for, not reported. */
   customers?: number | null;
   duration_min?: number | null;

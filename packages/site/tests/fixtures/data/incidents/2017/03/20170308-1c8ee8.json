@@ -1,0 +1,36 @@
+{
+  "agent": "wind",
+  "cause": "weather",
+  "customers": 12000,
+  "date": "2017-03-08",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 2179537,
+    "lat": -41.28664,
+    "lon": 174.77557,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20170308-1c8ee8",
+  "notes": "Test fixture, not a real outage.",
+  "origin": "manual",
+  "place": {
+    "city": "Wellington",
+    "country": "NZ"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "Example News",
+      "title": "High winds cut power to 12,000 in Wellington",
+      "url": "https://example.com/fixture/wellington-wind"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "High winds cut power to 12,000 in Wellington"
+}

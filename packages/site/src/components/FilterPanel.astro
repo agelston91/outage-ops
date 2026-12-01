@@ -1,0 +1,101 @@
+---
+// The filter panel. Its options come from the data at build time; src/map/form.ts reads and fills it.
+import { CAUSE_INFO } from "../lib/causes.ts";
+import { referenceLabels, siteIndex, siteStats } from "../lib/data.ts";
+import { formatCount } from "../lib/format.ts";
+
+const stats = siteStats();
+const labels = referenceLabels();
+const causes = CAUSE_INFO.filter((c) => stats.byCause[c.cause] > 0);
+const animals = stats.byAgent.filter((a) => labels.agentCause[a.agent] === "animal");
+const years = [...siteIndex().years].reverse();
+const first = siteIndex().years[0]?.year;
+const countries = stats.byCountry.map((c) => ({ ...c, name: labels.countries[c.country] ?? c.country }));
+---
+
+<div class="filters-wrap">
+  <button type="button" class="filters-toggle" aria-expanded="false" aria-controls="oo-filters">Filters</button>
+  <form id="oo-filters" class="filters" data-collapsed aria-label="Filter the outages">
+    <fieldset class="filter-group">
+      <legend>Cause</legend>
+      <div class="chips">
+        {
+          causes.map((c) => (
+            <label class="chip">
+              <input type="checkbox" name="cause" value={c.cause} />
+              <span class="swatch" style={`--swatch: ${c.colour}`} aria-hidden="true"></span>
+              <span>{c.label}</span>
+              <span class="chip-count">{formatCount(stats.byCause[c.cause])}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="filter-group" data-animal-picker>
+      <label for="oo-animal">Animal</label>
+      <select id="oo-animal" name="animal">
+        <option value="">All animals</option>
+        <option value="preset:squirrel">Squirrel</option>
+        <option value="preset:other">Other animals</option>
+        <optgroup label="One animal">
+          {animals.map((a) => <option value={`agent:${a.agent}`}>{`${a.label} (${formatCount(a.count)})`}</option>)}
+        </optgroup>
+      </select>
+    </div>
+
+    <fieldset class="filter-group">
+      <legend>When</legend>
+      <label for="oo-year">Year</label>
+      <select id="oo-year" name="year">
+        <option value="">Any year</option>
+        {years.map((y) => <option value={String(y.year)}>{`${y.year} (${formatCount(y.count)})`}</option>)}
+      </select>
+      <div class="date-range">
+        <label>From <input type="date" name="from" min={first ? `${first}-01-01` : undefined} /></label>
+        <label>To <input type="date" name="to" min={first ? `${first}-01-01` : undefined} /></label>
+      </div>
+    </fieldset>
+
+    <fieldset class="filter-group">
+      <legend>Where</legend>
+      <label for="oo-country">Country</label>
+      <select id="oo-country" name="country">
+        <option value="">Anywhere</option>
+        {countries.map((c) => <option value={c.country}>{`${c.name} (${formatCount(c.count)})`}</option>)}
+      </select>
+      <label for="oo-region">State or region</label>
+      <select id="oo-region" name="region" disabled>
+        <option value="">Anywhere in the country</option>
+      </select>
+    </fieldset>
+
+    <div class="filter-group">
+      <label for="oo-min">At least this many customers</label>
+      <input id="oo-min" type="number" name="min_customers" min="0" step="1" inputmode="numeric" />
+      <p class="hint">Leaves out outages whose count wasn't reported or checked.</p>
+    </div>
+
+    <fieldset class="filter-group">
+      <legend>Facilities hit</legend>
+      <div class="chips">
+        {
+          stats.targets.map((t) => (
+            <label class="chip">
+              <input type="checkbox" name="target" value={t.target} />
+              <span>{t.label}</span>
+              <span class="chip-count">{formatCount(t.count)}</span>
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+
+    <div class="filter-group">
+      <label for="oo-q">Search titles and places</label>
+      <input id="oo-q" type="search" name="q" autocomplete="off" spellcheck="false" />
+    </div>
+
+    <button type="reset" class="button-secondary">Clear filters</button>
+  </form>
+</div>

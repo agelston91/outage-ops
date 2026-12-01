@@ -253,13 +253,14 @@ th.count {
   text-align: right;
 }
 
-/* The map page: a short intro, then the map as wide as the window. */
-.map-page {
+/* The map page: intro and count, then the filters beside the map, then the list. */
+.explore {
+  --map-height: clamp(360px, 68vh, 760px);
   padding-bottom: 2rem;
 }
 
 .map-intro {
-  padding: 1.25rem var(--gutter) 1rem;
+  padding: 1.25rem var(--gutter) 0.5rem;
 }
 
 .map-intro h1 {
@@ -271,10 +272,269 @@ th.count {
   margin: 0;
 }
 
-.oo-map {
-  height: clamp(360px, 68vh, 760px);
-  background: #e6e9e6;
+.count-line {
+  margin: 0;
+  padding: 0.25rem var(--gutter) 0.75rem;
+  font-family: var(--signage);
+  font-size: 1.3125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-line strong {
+  font-weight: 600;
+  color: var(--transformer-deep);
+}
+
+.count-line span {
+  color: var(--ink-soft);
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   border-block: 1px solid var(--rule);
+}
+
+.oo-map {
+  height: var(--map-height);
+  background: #e6e9e6;
+}
+
+.map-error {
+  margin: 0;
+  padding: 3rem var(--gutter);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.map-note {
+  margin: 0;
+  padding: 0 var(--gutter) 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* Filters */
+.filters-wrap {
+  padding: 0.75rem var(--gutter);
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: 0.75rem;
+}
+
+.filters-toggle {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--transformer);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--transformer-deep);
+  cursor: pointer;
+}
+
+.filters[data-collapsed] {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .explore-grid {
+    grid-template-columns: 19rem minmax(0, 1fr);
+  }
+
+  .filters-wrap {
+    max-height: var(--map-height);
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .filters-toggle {
+    display: none;
+  }
+
+  .filters,
+  .filters[data-collapsed] {
+    display: flex;
+    padding-top: 0;
+  }
+}
+
+.filter-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filter-group legend,
+.filter-group > label {
+  display: block;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.filter-group[hidden] {
+  display: none;
+}
+
+.filters select,
+.filters input[type="date"],
+.filters input[type="number"],
+.filters input[type="search"] {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--steel);
+  border-radius: 3px;
+}
+
+.filters select:disabled {
+  color: var(--ink-soft);
+  background: var(--paper);
+}
+
+.date-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.date-range label {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chip input {
+  margin: 0;
+  accent-color: var(--transformer);
+}
+
+.chip:has(input:checked) {
+  background: var(--transformer-wash);
+  border-color: var(--transformer);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.chip-count {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.button-secondary {
+  align-self: flex-start;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: var(--transformer-deep);
+  background: var(--panel);
+  border: 1px solid var(--transformer);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: var(--transformer-wash);
+}
+
+.button-secondary:disabled {
+  color: var(--ink-soft);
+  border-color: var(--rule);
+  cursor: default;
+}
+
+/* The list under the map */
+.incident-list {
+  padding: 1.5rem var(--gutter) 0;
+}
+
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+}
+
+.list-head h2 {
+  margin: 0;
+}
+
+.list-status {
+  margin: 0.5rem 0 0.75rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.incident-table {
+  width: 100%;
+  font-size: 0.9375rem;
+}
+
+.incident-table th {
+  font-family: var(--signage);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.incident-table td:first-child,
+.incident-table td:nth-child(4),
+.incident-table td.count {
+  white-space: nowrap;
+}
+
+.incident-table td:nth-child(2) {
+  min-width: 18rem;
+  overflow-wrap: anywhere;
+}
+
+.list-pages {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
 }
 
 .map-legend {

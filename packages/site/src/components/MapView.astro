@@ -1,23 +1,15 @@
 ---
-// The map of every published incident, with its legend. The script below runs MapLibre in the browser.
+// The map and its key. src/map/app.ts starts MapLibre in the browser.
 import { CAUSE_INFO } from "../lib/causes.ts";
-import { referenceLabels, siteIndex, siteStats } from "../lib/data.ts";
+import { siteStats } from "../lib/data.ts";
 import { href } from "../lib/url.ts";
-import { DEFAULT_STYLE } from "../map/config.ts";
-import type { MapConfig } from "../map/config.ts";
 
-const { agents, targets } = referenceLabels();
-const config: MapConfig = {
-  styleUrl: import.meta.env.PUBLIC_MAP_STYLE || DEFAULT_STYLE,
-  years: siteIndex().years.map((y) => y.year),
-  labels: { agents, targets },
-};
 const stats = siteStats();
 const causes = CAUSE_INFO.filter((c) => stats.byCause[c.cause] > 0);
 ---
 
 <section class="map-section" aria-label="Map of outages">
-  <div id="oo-map" class="oo-map" data-config={JSON.stringify(config)}></div>
+  <div id="oo-map" class="oo-map"></div>
   <ul class="map-legend" aria-label="Map key">
     {
       causes.map((c) => (
@@ -31,16 +23,5 @@ const causes = CAUSE_INFO.filter((c) => stats.byCause[c.cause] > 0);
     <li><span class="swatch swatch-hollow" aria-hidden="true"></span>Approximate location</li>
     <li><span class="swatch swatch-cluster" aria-hidden="true"></span>Several outages; select to zoom in</li>
   </ul>
+  <p class="map-note">The <a href="#incident-list">list below the map</a> has the same outages as text.</p>
 </section>
-
-<script>
-  import { startMap } from "../map/main.ts";
-
-  const el = document.getElementById("oo-map");
-  if (el?.dataset.config) {
-    startMap(el, JSON.parse(el.dataset.config)).catch((error: unknown) => {
-      el.dataset.error = "true";
-      console.error("The map could not load", error);
-    });
-  }
-</script>
