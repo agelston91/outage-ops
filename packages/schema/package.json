@@ -1,0 +1,13 @@
+{
+  "name": "@oo/schema",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Incident, source and queue schemas, ids and reference data loading.",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "zod": "^3.25.76"
+  }
+}

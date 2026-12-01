@@ -1,0 +1,11 @@
+{
+  "name": "@oo/pipeline",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Archive import, geocoding, validation and (later) news intake.",
+  "type": "module",
+  "dependencies": {
+    "@oo/schema": "*",
+    "zod": "^3.25.76"
+  }
+}

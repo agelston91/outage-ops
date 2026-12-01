@@ -1,0 +1,7 @@
+# Keep LF everywhere so generated files are byte-identical on Windows, macOS and Linux.
+* text=auto eol=lf
+# The CS1 archive is checksummed: never let git rewrite its line endings.
+data/raw/** -text
+*.png binary
+*.xlsx binary
+*.zip binary

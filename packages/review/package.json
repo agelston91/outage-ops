@@ -1,0 +1,7 @@
+{
+  "name": "@oo/review",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local review desk (Phase 4, docs/PLAN.md). Empty for now.",
+  "type": "module"
+}

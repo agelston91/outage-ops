@@ -1,0 +1,29 @@
+{
+  "name": "outage-ops",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open map of power outages and their causes, starting from the CyberSquirrel1 archive.",
+  "license": "MIT",
+  "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "check": "npm run typecheck && npm test",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test \"packages/*/test/**/*.test.ts\"",
+    "validate": "node packages/pipeline/src/validate.ts",
+    "save:cs1-map": "node scripts/save-cs1-map.mjs",
+    "dev": "node -e \"console.error('Not built yet: the site arrives in Phase 3 (docs/PLAN.md).');process.exit(1)\"",
+    "build": "node -e \"console.error('Not built yet: the site build arrives in Phase 2-3 (docs/PLAN.md).');process.exit(1)\"",
+    "review": "node -e \"console.error('Not built yet: the review desk arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\"",
+    "intake": "node -e \"console.error('Not built yet: news intake arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\""
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.3",
+    "typescript": "^7.0.2"
+  }
+}

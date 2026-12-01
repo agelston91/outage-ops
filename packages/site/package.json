@@ -1,0 +1,7 @@
+{
+  "name": "@oo/site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Public static site (Phase 3, docs/PLAN.md). Empty for now.",
+  "type": "module"
+}
