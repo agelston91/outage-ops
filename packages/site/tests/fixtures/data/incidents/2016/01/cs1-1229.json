@@ -1,0 +1,39 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1229,
+  "customers": 730,
+  "date": "2016-01-20",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 4832353,
+    "lat": 41.39482,
+    "lon": -73.45401,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-1229",
+  "notes": "second time in six weeks a squirrel",
+  "origin": "cs1",
+  "place": {
+    "city": "Danbury",
+    "country": "US",
+    "region": "CT"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "newstimes.com",
+      "url": "http://www.newstimes.com/news/article/Generator-kicks-in-after-Danbury-City-Hall-loses-6771718.php"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "government",
+    "library"
+  ],
+  "title": "Power restored to downtown Danbury after squirrel gets into equipment"
+}

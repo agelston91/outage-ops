@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <!-- Outage Ops mark: a lightning bolt on transformer green, with one map dot in the animal colour. -->
+  <rect width="32" height="32" rx="6" fill="#33493b"/>
+  <path d="M18.5 4 8.5 18h6.2L12.8 28 23.5 13h-6.4L18.5 4Z" fill="#ffffff"/>
+  <circle cx="25" cy="25" r="4" fill="#d55e00" stroke="#ffffff" stroke-width="1.5"/>
+</svg>

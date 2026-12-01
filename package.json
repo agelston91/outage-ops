@@ -9,19 +9,21 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "check": "npm run typecheck && npm test",
-    "typecheck": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p packages/site/tsconfig.json",
     "test": "node --test \"packages/*/test/**/*.test.ts\"",
     "validate": "node packages/pipeline/src/validate.ts",
     "geo:download": "node packages/pipeline/src/geo/download.ts",
     "migrate:cs1": "node packages/pipeline/src/cs1/migrate.ts",
     "build:data": "node packages/pipeline/src/build/site-data.ts",
     "save:cs1-map": "node scripts/save-cs1-map.mjs",
-    "dev": "node -e \"console.error('Not built yet: the site arrives in Phase 3 (docs/PLAN.md).');process.exit(1)\"",
-    "build": "node -e \"console.error('Not built yet: the site build arrives in Phase 2-3 (docs/PLAN.md).');process.exit(1)\"",
+    "dev": "npm run build:data && npm run dev -w @oo/site",
+    "build": "npm run build:data && npm run build -w @oo/site",
+    "preview": "npm run preview -w @oo/site",
+    "test:e2e": "npm run test:e2e -w @oo/site",
     "review": "node -e \"console.error('Not built yet: the review desk arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\"",
     "intake": "node -e \"console.error('Not built yet: news intake arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\""
   },

@@ -1,0 +1,34 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 770,
+  "customers": null,
+  "date": "2017-01-24",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 4265737,
+    "lat": 39.4667,
+    "lon": -87.41391,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0770",
+  "origin": "cs1",
+  "place": {
+    "city": "Terre Haute",
+    "country": "US",
+    "region": "IN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "mywabashvalley.com",
+      "url": "http://www.mywabashvalley.com/news/squirrel-to-blame-for-south-side-outage/644950703"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel to Blame for South Side Outage"
+}

@@ -2,8 +2,12 @@
   "name": "@oo/pipeline",
   "version": "0.1.0",
   "private": true,
-  "description": "Archive import, geocoding, validation and (later) news intake.",
+  "description": "Archive import, geocoding, validation, the site's data files and (later) news intake.",
   "type": "module",
+  "exports": {
+    "./build/site-data": "./src/build/site-data.ts",
+    "./build/types": "./src/build/types.ts"
+  },
   "dependencies": {
     "@oo/schema": "*",
     "date-holidays": "^3.40.0",

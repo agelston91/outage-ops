@@ -5,6 +5,11 @@ data/cache/
 data/raw/cs1/original-map.json
 # Built by npm run build:data from data/incidents/
 packages/site/public/data/
+# Astro's generated types, the browser tests' build and their results
+.astro/
+packages/site/.e2e/
+test-results/
+playwright-report/
 .superpowers/
 *.log
 .DS_Store

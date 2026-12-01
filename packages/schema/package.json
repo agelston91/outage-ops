@@ -5,7 +5,8 @@
   "description": "Incident, source and queue schemas, ids and reference data loading.",
   "type": "module",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./causes": "./src/causes.ts"
   },
   "dependencies": {
     "zod": "^3.25.76"

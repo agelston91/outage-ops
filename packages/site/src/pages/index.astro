@@ -1,0 +1,16 @@
+---
+import Base from "../layouts/Base.astro";
+import { siteIndex } from "../lib/data.ts";
+import { formatCount } from "../lib/format.ts";
+
+const { total } = siteIndex();
+---
+
+<Base title="Map of power outages and their causes" current="map">
+  <div class="page">
+    <h1>Power outages and what caused them</h1>
+    <p class="lede">
+      {formatCount(total)} outages, starting from the CyberSquirrel1 archive of outages caused by animals.
+    </p>
+  </div>
+</Base>
