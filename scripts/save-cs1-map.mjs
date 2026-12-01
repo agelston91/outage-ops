@@ -2,8 +2,9 @@
 // Saves the live CyberSquirrel1 map's data to data/raw/cs1/original-map.json (docs/PLAN.md, T0.1).
 // The map page is all rights reserved: this file is for internal cross-checks of our own geocoding
 // only. It is git-ignored and must never be published or copied into the dataset.
+import { realpathSync } from "node:fs";
 import { mkdir, writeFile } from "node:fs/promises";
-import { dirname, resolve } from "node:path";
+import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const ENDPOINT = "https://cybersquirrel1.com/open_street_maps.php";
@@ -45,7 +46,17 @@ export async function saveCs1Map({
   return entries.length;
 }
 
-if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+// Real paths: Node resolves symlinks in import.meta.url but not in process.argv[1].
+const isMain = (() => {
+  try {
+    const a = realpathSync(process.argv[1] ?? "");
+    const b = fileURLToPath(import.meta.url);
+    return process.platform === "win32" ? a.toLowerCase() === b.toLowerCase() : a === b;
+  } catch {
+    return false;
+  }
+})();
+if (isMain) {
   const outPath = fileURLToPath(new URL("../data/raw/cs1/original-map.json", import.meta.url));
   const count = await saveCs1Map({ outPath, log: (line) => console.log(line) });
   console.log(`Wrote ${count} entries to ${outPath} (expected about 1,760). Internal use only; never publish.`);

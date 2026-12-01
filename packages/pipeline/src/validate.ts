@@ -4,6 +4,7 @@ import { join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident } from "@oo/schema";
+import { isMainModule } from "./main.ts";
 
 export type ValidationResult = { count: number; errors: string[] };
 
@@ -50,7 +51,7 @@ export function validateIncidents(dataDir: string, refDir: string): ValidationRe
   return { count: files.length, errors };
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isMainModule(import.meta.url)) {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
   const { count, errors } = validateIncidents(join(root, "data"), join(root, "data", "reference"));
   if (errors.length > 0) {

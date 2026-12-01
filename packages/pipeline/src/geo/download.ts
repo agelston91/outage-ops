@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { crc32, inflateRawSync } from "node:zlib";
+import { isMainModule } from "../main.ts";
 
 export const GEONAMES_URL = "https://download.geonames.org/export/dump/";
 export const GEONAMES_FILES = ["cities500.zip", "admin1CodesASCII.txt", "countryInfo.txt"] as const;
@@ -95,7 +96,7 @@ export async function download(outDir: string, date: string, fetchImpl: FetchLik
   install(files, outDir, date, GEONAMES_URL, lastModified);
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isMainModule(import.meta.url)) {
   const outDir = fileURLToPath(new URL("../../../../data/reference/geonames/", import.meta.url));
   const date = new Date().toISOString().slice(0, 10);
   const from = process.argv.indexOf("--from");

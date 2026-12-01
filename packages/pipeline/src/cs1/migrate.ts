@@ -14,6 +14,7 @@ import { cs1RowToDraft } from "./normalize.ts";
 import type { Issue, PlaceReading } from "./normalize.ts";
 import { parseCs1Csv } from "./parse.ts";
 import { renderReport } from "./report.ts";
+import { isMainModule } from "../main.ts";
 
 export type MigrationSummary = {
   rows: number;
@@ -146,7 +147,7 @@ export async function migrateCs1(opts: MigrationOptions): Promise<MigrationSumma
   return summary;
 }
 
-if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
+if (isMainModule(import.meta.url)) {
   const root = fileURLToPath(new URL("../../../../", import.meta.url));
   const summary = await migrateCs1({
     csvPath: join(root, "data/raw/cs1/CyberSquirrel-map_data.csv"),
