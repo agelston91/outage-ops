@@ -1,0 +1,55 @@
+name: Intake live check (T3.5, throwaway)
+
+# Lives only on the branch spike/intake-live. GDELT refuses the owner's machine, so T3.5's live check runs here: a
+# 24-hour intake run against GDELT and the owner's Google Alerts feeds, its queue, rejected and run files committed
+# back to this branch, then npm run validate on them. What is committed is links, headlines, the model's fields and
+# up to three short evidence quotes per queue item; no article text. Push to this branch (or run it from the Actions
+# tab) to run it again.
+on:
+  push:
+    branches: [spike/intake-live]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: intake-live
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run geo:download
+      - name: Intake over the last 24 hours
+        timeout-minutes: 40
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: npm run --silent intake -- --since 24h --list 2>&1 | tee intake-24h.txt; exit ${PIPESTATUS[0]}
+      - name: Commit the queue, rejected and run files back to this branch
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p spikes/intake-live
+          if [ -f intake-24h.txt ]; then mv intake-24h.txt "spikes/intake-live/intake-24h-${GITHUB_RUN_NUMBER}.txt"; fi
+          git add data/queue data/rejected data/runs spikes/intake-live
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Intake live check, run ${GITHUB_RUN_NUMBER} (from the runner)"
+          for i in 1 2 3; do
+            if git pull --rebase origin spike/intake-live && git push origin HEAD:spike/intake-live; then exit 0; fi
+            sleep 5
+          done
+          exit 1
+      - name: Check the queue files
+        if: always()
+        run: npm run validate
