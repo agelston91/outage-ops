@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://theaugustapress.com/power-outage-affects-evans-area",
+      "published": "2021-06-06T17:16:05+00:00",
+      "publisher": "The Augusta Press",
+      "title": "Power Outage Affects Evans Area",
+      "url": "https://theaugustapress.com/power-outage-affects-evans-area/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://transgardsolutions.com/news-release-the-worst-animal-caused-outages-of-2021",
+      "published": "2021-12-21T20:47:00+00:00",
+      "publisher": "TransGard Solutions",
+      "title": "TransGard reveals 2021 list of worst animal-caused outages",
+      "url": "https://transgardsolutions.com/news-release-the-worst-animal-caused-outages-of-2021/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 7000,
+    "date": "2021-06-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Around 7,000 Georgia Power customers in Evans currently have no power.",
+      "apparently a snake made its way into a substation, tripping the system"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Evans",
+      "country": "US",
+      "region": "GA"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "flags": [
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4193699,
+        "lat": 33.53375,
+        "lon": -82.13067,
+        "name": "Evans",
+        "population": 29011,
+        "region": "Georgia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4193699,
+      "lat": 33.53375,
+      "lon": -82.13067,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5abb09814d"
+}

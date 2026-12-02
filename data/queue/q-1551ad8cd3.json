@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://news.yahoo.com/aep-reports-power-outages-west-152115680.html",
+      "published": "2021-12-02T20:15:59Z",
+      "publisher": "Abilene Reporter-News (Yahoo News)",
+      "title": "AEP reports power outages in west Abilene Thursday",
+      "url": "https://news.yahoo.com/aep-reports-power-outages-west-152115680.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 2560,
+    "date": "2021-12-02",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A squirrel in a transformer was to blame for a power outage",
+      "affecting about 2,560 customers Thursday morning in west Abilene"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Abilene",
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4669635,
+        "lat": 32.44874,
+        "lon": -99.73314,
+        "name": "Abilene",
+        "population": 125182,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4669635,
+      "lat": 32.44874,
+      "lon": -99.73314,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1551ad8cd3"
+}

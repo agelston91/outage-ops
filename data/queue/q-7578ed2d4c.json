@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/news/2395886561152-power-restored-to-thousands-following-hours-long-outage-in-altoona",
+      "published": "2021-10-07T15:28:12.000Z",
+      "publisher": "NewsBreak (WTAJ)",
+      "title": "Power restored to thousands following hours-long outage in Altoona",
+      "url": "https://www.newsbreak.com/news/2395886561152-power-restored-to-thousands-following-hours-long-outage-in-altoona",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.altoonamirror.com/news/local-news/2021/10/squirrel-causes-downtown-power-outage",
+      "publisher": "Altoona Mirror",
+      "title": "Squirrel causes downtown power outage",
+      "url": "https://www.altoonamirror.com/news/local-news/2021/10/squirrel-causes-downtown-power-outage/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 5000,
+    "date": "2021-10-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Penelec reported a squirrel broke through an animal guard at the Westfall Substation",
+      "Over 5,000 customers in the city of Altoona were affected by the outage"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Altoona",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5178195,
+        "lat": 40.51868,
+        "lon": -78.39474,
+        "name": "Altoona",
+        "population": 45344,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5178195,
+      "lat": 40.51868,
+      "lon": -78.39474,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7578ed2d4c"
+}
