@@ -232,6 +232,10 @@ test("the intake config names a GDELT query for the US and one for Canada, and t
     config.gdelt.queries.map((q) => q.query.match(/sourcecountry:(\w+)/)?.[1]),
     ["US", "CA"],
   );
+  // T3.3's choice (spikes/extraction/REPORT.md), and a cap on what one run may spend.
+  assert.equal(config.extraction.model, "claude-sonnet-5-5");
+  assert.equal(config.extraction.effort, "low");
+  assert.ok(config.extraction.maxArticlesPerRun >= 1);
   const now = new Date("2026-12-02T12:00:00Z");
   assert.deepEqual(parseIntakeArgs(["--since", "6h", "--dry-run", "--sources-only"], now), {
     since: new Date("2026-12-02T06:00:00Z"),
@@ -425,6 +429,7 @@ const config = (feeds: IntakeConfig["feeds"] = []): IntakeConfig => ({
   windowOverlapHours: 1,
   gdelt: { minIntervalSeconds: 5, retryAfterSeconds: 20, queries: [{ name: "gdelt-us", query: "q" }] },
   feeds,
+  extraction: { model: "claude-sonnet-5-5", effort: "low", maxArticlesPerRun: 50 },
 });
 const atomEntry = (n: string, published?: string) =>
   `<entry><title>Story ${n}</title><link href="https://feeds.example/${n}"/>${published ? `<published>${published}</published>` : ""}</entry>`;

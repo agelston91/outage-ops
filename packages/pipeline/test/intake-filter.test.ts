@@ -263,6 +263,7 @@ const config: IntakeConfig = {
     ],
   },
   feeds: [],
+  extraction: { model: "claude-sonnet-5-5", effort: "low", maxArticlesPerRun: 50 },
 };
 /** GDELT answers the US query with the rows above; the Canadian one fails, or answers with nothing. */
 const fakeGdelt =

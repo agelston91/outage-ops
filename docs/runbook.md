@@ -42,6 +42,16 @@ OO_E2E=archive npm run test:e2e          # the browser tests against dist/
 npx lhci autorun --collect.startServerCommand="npm run preview -- --port 4331" --collect.url=http://localhost:4331/ --collect.url=http://localhost:4331/scoreboard/
 ```
 
+## The Claude API key
+
+News intake (`npm run intake`) and the extractor's evaluation (`npm run eval:extract`) read articles with the Claude API, which needs `ANTHROPIC_API_KEY` in the process's environment. Keep the key out of the repository and out of chat. On Windows it is a user variable (`setx ANTHROPIC_API_KEY "<key>"` once, in your own terminal); hand it to one command only:
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User"); npm run eval:extract; Remove-Item Env:ANTHROPIC_API_KEY
+```
+
+A run with a wrong key stops at its first article and exits 1.
+
 ## Roll back
 
 Revert the commit that broke the site and push the revert to `main`:

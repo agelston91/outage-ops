@@ -20,6 +20,13 @@ export const IntakeConfigSchema = z.strictObject({
   }),
   /** RSS or Atom feeds, such as Google Alerts' "Deliver to: RSS feed" links. */
   feeds: z.array(z.strictObject({ name, url: httpUrl })),
+  /** How articles are read (T3.4): the model and effort T3.3 chose, and how many stories one run may read. */
+  extraction: z.strictObject({
+    model: z.string().regex(/^claude-[a-z0-9-]+$/, "a Claude model id"),
+    effort: z.enum(["low", "medium", "high"]),
+    /** Story groups read per run at most; the rest are left unread (not marked seen) and counted in the run line. */
+    maxArticlesPerRun: z.number().int().min(1).max(1000),
+  }),
 });
 export type IntakeConfig = z.infer<typeof IntakeConfigSchema>;
 

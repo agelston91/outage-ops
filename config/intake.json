@@ -15,5 +15,10 @@
       }
     ]
   },
-  "feeds": []
+  "feeds": [],
+  "extraction": {
+    "model": "claude-sonnet-5-5",
+    "effort": "low",
+    "maxArticlesPerRun": 50
+  }
 }
