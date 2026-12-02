@@ -42,9 +42,7 @@
       "traffic_signals"
     ]
   },
-  "flags": [
-    "agent_unlisted:animal, possibly a squirrel"
-  ],
+  "flags": [],
   "geocode": {
     "candidates": [
       {

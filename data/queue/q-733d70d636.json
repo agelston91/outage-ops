@@ -37,7 +37,9 @@
       "region": "NC"
     },
     "targets": [
-      "government"
+      "government",
+      "business",
+      "elections"
     ]
   },
   "flags": [],

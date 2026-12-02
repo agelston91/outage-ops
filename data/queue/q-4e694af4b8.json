@@ -32,7 +32,6 @@
     "targets": []
   },
   "flags": [
-    "agent_unlisted:animal contact",
     "low_confidence"
   ],
   "geocode": {

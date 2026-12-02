@@ -33,9 +33,7 @@
       "traffic_signals"
     ]
   },
-  "flags": [
-    "agent_unlisted:animal contact at the substation"
-  ],
+  "flags": [],
   "geocode": {
     "candidates": [
       {

@@ -53,7 +53,8 @@ function publishedIndex() {
 const DAY = 86_400_000;
 const daysApart = (a, b) => Math.abs(new Date(`${a}T00:00:00Z`) - new Date(`${b}T00:00:00Z`)) / DAY;
 
-const GENERIC_ANIMAL = /^(an? )?(unknown |unidentified |small )?(animal|animals|wildlife|critter|critters|creature)s?$/i;
+// Wording that names no particular animal ("animal contact", "wild animal", "wildlife activity"): no agent_unlisted flag.
+const GENERIC_ANIMAL = /\b(animals?|wildlife|critters?|creatures?)\b/i;
 const PEOPLE = new Set(["people", "residents"]);
 
 function picksFromFiles() {

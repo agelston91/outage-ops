@@ -22,7 +22,7 @@
       "an animal contact issue",
       "At one point, CMP reported more than 5,000 customers without power."
     ],
-    "fire": true,
+    "fire": false,
     "is_power_outage": true,
     "place": {
       "city": "Scarborough",
@@ -31,9 +31,7 @@
     },
     "targets": []
   },
-  "flags": [
-    "agent_unlisted:animal contact"
-  ],
+  "flags": [],
   "geocode": {
     "candidates": [
       {

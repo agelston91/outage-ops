@@ -45,9 +45,7 @@
     },
     "targets": []
   },
-  "flags": [
-    "agent_unlisted:animal contact"
-  ],
+  "flags": [],
   "geocode": {
     "candidates": [
       {

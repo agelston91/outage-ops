@@ -32,7 +32,6 @@
     "targets": []
   },
   "flags": [
-    "agent_unlisted:animal interaction",
     "geocode_from_named_town"
   ],
   "geocode": {

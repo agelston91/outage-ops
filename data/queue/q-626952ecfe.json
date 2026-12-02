@@ -31,9 +31,7 @@
     },
     "targets": []
   },
-  "flags": [
-    "agent_unlisted:animal interference"
-  ],
+  "flags": [],
   "geocode": {
     "candidates": [
       {

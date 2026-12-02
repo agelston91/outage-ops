@@ -171,7 +171,9 @@
         "customers_unit": "customers",
         "duration_min": null,
         "targets": [
-          "government"
+          "government",
+          "business",
+          "elections"
         ],
         "fire": false,
         "cause_suspected": false,

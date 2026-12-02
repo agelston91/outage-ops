@@ -101,7 +101,7 @@
         "customers_unit": "customers",
         "duration_min": null,
         "targets": [],
-        "fire": true,
+        "fire": false,
         "cause_suspected": false,
         "confidence": 0.8,
         "evidence": [

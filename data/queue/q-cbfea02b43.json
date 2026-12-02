@@ -48,7 +48,6 @@
     "targets": []
   },
   "flags": [
-    "agent_unlisted:animal (too badly burned to identify)",
     "geocode_low"
   ],
   "geocode": {

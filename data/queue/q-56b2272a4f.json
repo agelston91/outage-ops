@@ -41,9 +41,7 @@
       "business"
     ]
   },
-  "flags": [
-    "agent_unlisted:animal or bird"
-  ],
+  "flags": [],
   "geocode": {
     "candidates": [
       {

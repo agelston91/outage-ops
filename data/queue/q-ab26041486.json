@@ -32,7 +32,6 @@
     "targets": []
   },
   "flags": [
-    "agent_unlisted:animal or bird",
     "cause_suspected"
   ],
   "geocode": {

@@ -1,0 +1,500 @@
+[
+ {
+  "qid": "q-121217d09b",
+  "unit": "2022-07",
+  "week": "2022-W27",
+  "place": {
+   "city": "Odessa",
+   "country": "US",
+   "region": "MO"
+  },
+  "fire": true,
+  "customers": null,
+  "flags": [],
+  "evidence": [
+   "an animal got into a substation owned by the city",
+   "outage began impacting Odessa at around 1 a.m. Wednesday",
+   "All circuits have been re-energized."
+  ],
+  "articles": [
+   "https://www.kctv5.com/2022/07/07/odessa-spends-wednesday-without-power-after-animal-gets-into-substation/",
+   "https://790waeb.iheart.com/content/2022-07-07-animal-gets-into-power-substation-knocks-out-electricity-for-entire-city"
+  ]
+ },
+ {
+  "qid": "q-33a7753a1f",
+  "unit": "2023-05",
+  "week": "2023-W21",
+  "place": {
+   "city": "Binghamton",
+   "country": "US",
+   "region": "NY"
+  },
+  "fire": true,
+  "customers": 535,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "The outage started around 7:30 a.m. Wednesday.",
+   "About 535 customers were affected by the outage.",
+   "The body of a squirrel who had come into contact with electrical equipment"
+  ],
+  "articles": [
+   "https://wnbf.com/errant-squirrel-knocks-out-binghamton-power/"
+  ]
+ },
+ {
+  "qid": "q-3932766de6",
+  "unit": "2021-04",
+  "week": "2021-W14",
+  "place": {
+   "city": "Avon",
+   "country": "US",
+   "region": "CO"
+  },
+  "fire": true,
+  "customers": null,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "A raccoon caused the power outage that beset the upper Eagle River Valley",
+   "Power was out for more than an hour as a result of the incident"
+  ],
+  "articles": [
+   "https://www.vaildaily.com/news/vail-to-avon-power-outage-was-caused-by-a-raccoon/",
+   "https://www.vaildaily.com/news/no-word-from-holy-cross-on-vail-to-avon-power-outage-saturday/"
+  ]
+ },
+ {
+  "qid": "q-417d1dac3f",
+  "unit": "2026-04",
+  "week": "2026-W15",
+  "place": {
+   "city": "Daliao",
+   "country": "TW",
+   "region": "Kaohsiung"
+  },
+  "fire": true,
+  "customers": 752,
+  "customers_unit": "households",
+  "flags": [
+   "geocode_low"
+  ],
+  "evidence": [
+   "因松鼠誤觸電線桿避雷器導致線路跳脫",
+   "一度影響752戶"
+  ],
+  "articles": [
+   "https://udn.com/news/story/7327/9431694"
+  ]
+ },
+ {
+  "qid": "q-4778995062",
+  "unit": "2025-06",
+  "week": "2025-W25",
+  "place": {
+   "city": "Harlan",
+   "country": "US",
+   "region": "KY"
+  },
+  "fire": true,
+  "customers": 6600,
+  "customers_unit": "customers",
+  "flags": [
+   "cause_suspected"
+  ],
+  "evidence": [
+   "We did find a dead squirrel that possibly could be to blame",
+   "triggering outages for approximately 6,600 customers"
+  ],
+  "articles": [
+   "https://www.wymt.com/2025/06/19/unusual-cause-suspected-harlan-transformer-fire/"
+  ]
+ },
+ {
+  "qid": "q-54d30d9b93",
+  "unit": "2021-05",
+  "week": "2021-W21",
+  "place": {
+   "city": "Wareham",
+   "country": "US",
+   "region": "MA"
+  },
+  "fire": true,
+  "customers": 1506,
+  "customers_unit": "customers",
+  "flags": [
+   "geocode_low"
+  ],
+  "evidence": [
+   "caused by an osprey working on building a nest on a utility pole",
+   "1,506 customers lost power initially"
+  ],
+  "articles": [
+   "https://wareham.theweektoday.com/node/53204"
+  ]
+ },
+ {
+  "qid": "q-8de877f9d7",
+  "unit": "2021-09",
+  "week": "2021-W37",
+  "place": {
+   "city": "Denton",
+   "country": "US",
+   "region": "NC"
+  },
+  "fire": true,
+  "customers": 1400,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "approximately 1,400 Duke Energy customers lost power at around 10:00 am Wednesday",
+   "Fire at the Duke Substation has been extinguished"
+  ],
+  "articles": [
+   "https://www.newsweek.com/entire-town-nearly-left-without-power-after-snake-started-electrical-fire-1629986",
+   "https://www.upi.com/Odd_News/2021/09/16/substation-snake-Duke-Energy-Denton-North-Carolina/5881631810630/",
+   "https://www.wnct.com/news/north-carolina/snake-knocks-out-power-for-more-than-1000-people-in-denton/"
+  ]
+ },
+ {
+  "qid": "q-bf0f5aa987",
+  "unit": "2022-05",
+  "week": "2022-W19",
+  "place": {
+   "city": "Lake Country",
+   "country": "CA",
+   "region": "BC"
+  },
+  "fire": true,
+  "customers": 3500,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "More than 3,500 BC Hydro customers were without power on Thursday",
+   "The osprey have been dropping debris and sticks onto the cross arm"
+  ],
+  "articles": [
+   "https://globalnews.ca/news/8832001/fourth-power-outage-10-days-lake-country-osprey-nesting"
+  ]
+ },
+ {
+  "qid": "q-cbfea02b43",
+  "unit": "2023-02",
+  "week": "2023-W05",
+  "place": {
+   "city": "Anderson Township",
+   "country": "US",
+   "region": "OH"
+  },
+  "fire": true,
+  "customers": 2300,
+  "customers_unit": "customers",
+  "flags": [
+   "agent_unlisted:animal (too badly burned to identify)",
+   "geocode_low"
+  ],
+  "evidence": [
+   "An animal caused the substation fire that could be seen for miles",
+   "More than 2,300 customers - mostly in Anderson Township - were without power"
+  ],
+  "articles": [
+   "https://local12.com/news/local/heres-what-caused-the-substation-fire-in-anderson-that-could-be-seen-for-miles-cincinnati-duke-energy-markley-dunn-power-outage-animal",
+   "https://www.yahoo.com/news/were-2-substation-outages-overnight-143313962.html",
+   "https://sports.yahoo.com/fires-anderson-township-substation-fire-021018010.html"
+  ]
+ },
+ {
+  "qid": "q-e57a29d075",
+  "unit": "2022-08",
+  "week": "2022-W33",
+  "place": {
+   "city": "Fairhaven",
+   "country": "US",
+   "region": "MA"
+  },
+  "fire": true,
+  "customers": null,
+  "flags": [],
+  "evidence": [
+   "Eversource reported a squirrel shorted out two phases at a switch location",
+   "Eversource quickly restored power to Fairhaven in less than 10 minutes"
+  ],
+  "articles": [
+   "https://fairhavenneighborhoodnews.com/power-outage-caused-by-squirrel/",
+   "https://fun107.com/fairhaven-explosion-squirrel-fire-power-outage/"
+  ]
+ },
+ {
+  "qid": "q-2ca69d2839",
+  "unit": "2021-03",
+  "week": "2021-W09",
+  "place": {
+   "city": "Pātea",
+   "country": "NZ",
+   "region": "Taranaki"
+  },
+  "fire": false,
+  "customers": 1298,
+  "customers_unit": "customers",
+  "flags": [
+   "cause_suspected"
+  ],
+  "evidence": [
+   "it was believed a rogue possum sparked the failure",
+   "the largest power cut affected 1,298 customers on Saturday, March 6",
+   "all customers had their power restored by 4.13am on Sunday"
+  ],
+  "articles": [
+   "https://www.nzherald.co.nz/whanganui-chronicle/news/eleven-power-cuts-in-two-weeks-sparks-anger-from-patea-residents/4LSA4FYQSBT5MAQV3IYZOHTRV4",
+   "https://www.stuff.co.nz/taranaki-daily-news/news/300252647/possum-one-of-the-reasons-for-11-power-cuts-in-two-weeks-at-ptea"
+  ]
+ },
+ {
+  "qid": "q-3587aba110",
+  "unit": "2022-12",
+  "week": "2022-W51",
+  "place": {
+   "city": "San Diego",
+   "country": "US",
+   "region": "CA"
+  },
+  "fire": false,
+  "customers": 6758,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "A squirrel caused a power outage Thursday",
+   "affecting 6,758 customers in Normal Heights, North Park and University Heights"
+  ],
+  "articles": [
+   "https://timesofsandiego.com/?p=216956",
+   "https://www.nbcsandiego.com/news/local/squirrel-knocks-out-power-for-thousands-in-san-diego-sdge/3127628/",
+   "https://www.10news.com/news/local-news/san-diego-news/squirrel-knocks-out-power-to-thousands-of-sdg-e-customers"
+  ]
+ },
+ {
+  "qid": "q-56b2272a4f",
+  "unit": "2024-10",
+  "week": "2024-W40",
+  "place": {
+   "city": "Southgate",
+   "country": "US",
+   "region": "MI"
+  },
+  "fire": false,
+  "customers": 8200,
+  "customers_unit": "customers",
+  "flags": [
+   "agent_unlisted:animal or bird"
+  ],
+  "evidence": [
+   "an estimated 8,200 DTE customers were without power",
+   "The DTE outage map says an animal or bird damaged DTE equipment"
+  ],
+  "articles": [
+   "https://www.audacy.com/wwjnewsradio/news/local/animal-causes-power-outage-for-thousands-of-people-downriver",
+   "https://www.clickondetroit.com/news/local/2024/10/01/thousands-of-downriver-residents-without-power/"
+  ]
+ },
+ {
+  "qid": "q-99f7ff9741",
+  "unit": "2024-04",
+  "week": "2024-W16",
+  "place": {
+   "city": "Oak Creek",
+   "country": "US",
+   "region": "WI"
+  },
+  "fire": false,
+  "customers": 16000,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "a raccoon got into some equipment and caused an outage",
+   "around 16,000 people"
+  ],
+  "articles": [
+   "https://www.fox6now.com/news/we-energies-power-outage-oak-creek-raccoon",
+   "https://www.wisn.com/article/raccoon-causes-power-outages-in-oak-creek-and-south-milwaukee/60557403",
+   "https://www.cbs58.com/news/we-energies-outage-map-shows-around-15-000-outages-in-milwaukee-county"
+  ]
+ },
+ {
+  "qid": "q-9aff9c8f82",
+  "unit": "2025-12",
+  "week": "2025-W50",
+  "place": {
+   "city": "Twin Falls",
+   "country": "US",
+   "region": "ID"
+  },
+  "fire": false,
+  "customers": 8381,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "One of our friendly woodland creatures got inside a substation",
+   "More than 8,300 Twin Falls businesses and homes experienced a power outage Wednesday"
+  ],
+  "articles": [
+   "https://www.kmvt.com/news/2025/12/11/squirrel-causes-power-outage-more-than-8300-twin-falls-residents",
+   "https://kool965.com/twin-falls-power-outage-december-10/"
+  ]
+ },
+ {
+  "qid": "q-a34e4f1e2c",
+  "unit": "2021-10",
+  "week": "2021-W42",
+  "place": {
+   "city": "Huntersville",
+   "country": "US",
+   "region": "NC"
+  },
+  "fire": false,
+  "customers": 10000,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "About 10,000 Energy United customers in the Lake Norman area lost power",
+   "reported finding a squirrel in the Northcross electrical substation"
+  ],
+  "articles": [
+   "https://news.yahoo.com/just-nuts-one-squirrel-caused-175236434.html",
+   "https://www.theweathernetwork.com/en/news/nature/animals/a-squirrel-caused-a-power-outage-that-affected-10-000-people",
+   "https://www.wbtv.com/2021/10/23/squirrel-causes-major-power-outage-around-huntersville-cornelius/"
+  ]
+ },
+ {
+  "qid": "q-b3d156b10e",
+  "unit": "2025-03",
+  "week": "2025-W13",
+  "place": {
+   "city": "Rochester",
+   "country": "US",
+   "region": "MN"
+  },
+  "fire": false,
+  "customers": 4000,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "A raccoon on a transformer caused the outage, according to RPU.",
+   "Over 4,000 customers are affected by a power outage in Rochester"
+  ],
+  "articles": [
+   "https://www.kaaltv.com/news/power-outage-affects-thousands-in-rochester-wednesday-morning-according-to-rpu/",
+   "https://www.cbsnews.com/minnesota/news/raccoon-causes-minnesota-rochester-power-outage/",
+   "https://www.yahoo.com/news/raccoon-survives-causing-power-outage-172220375.html"
+  ]
+ },
+ {
+  "qid": "q-ca3c9f2aba",
+  "unit": "2022-09",
+  "week": "2022-W36",
+  "place": {
+   "city": "Virginia Beach",
+   "country": "US",
+   "region": "VA"
+  },
+  "fire": false,
+  "customers": 10000,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "a squirrel got into a Virginia Beach substation around 8:45 a.m.",
+   "power was restored after an hour and nine minutes"
+  ],
+  "articles": [
+   "https://www.13newsnow.com/article/life/animals/squirrel-power-outage-over-10000-virginia-beach-customers-dominion-energy/291-cbd0daf8-a57e-4914-b78a-def0d80626e3",
+   "https://news.yahoo.com/squirrel-causes-over-10-000-190654254.html"
+  ]
+ },
+ {
+  "qid": "q-ea629cd1df",
+  "unit": "2025-11",
+  "week": "2025-W48",
+  "place": {
+   "city": "Bangor",
+   "country": "US",
+   "region": "ME"
+  },
+  "fire": false,
+  "customers": 3251,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "animal contact on the line",
+   "about 3,251 Versant customers without electricity Sunday morning"
+  ],
+  "articles": [
+   "https://www.bangordailynews.com/2025/11/30/bangor/more-than-3200-without-electricity-bangor/",
+   "https://www.themainewire.com/2025/12/just-nuts-squirrel-disrupts-post-holiday-bangor-airport-rush-trips-power-for-3000-residents/"
+  ]
+ },
+ {
+  "qid": "q-ef855a1a24",
+  "unit": "2023-09",
+  "week": "2023-W37",
+  "place": {
+   "city": "Missoula",
+   "country": "US",
+   "region": "MT"
+  },
+  "fire": false,
+  "customers": 15000,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "after a squirrel damaged a local substation",
+   "nearly 15,000 NorthWestern Energy customers lost power for roughly 45 minutes"
+  ],
+  "articles": [
+   "https://www.mtpr.org/montana-news/2023-09-18/squirrels-take-out-thousands-of-missoula-residents-electricity"
+  ]
+ },
+ {
+  "qid": "q-f1f5b61a7e",
+  "unit": "2023-10",
+  "week": "2023-W43",
+  "place": {
+   "city": "Wood River",
+   "country": "US",
+   "region": "IL"
+  },
+  "fire": false,
+  "customers": 2800,
+  "customers_unit": "customers",
+  "flags": [],
+  "evidence": [
+   "A squirrel chewed through wires at a Ameren substation in Illinois Monday",
+   "The power outage for West Alton and Woodriver residents lasted for three hours"
+  ],
+  "articles": [
+   "https://www.audacy.com/kmox/news/local/illinois-power-outage-cause-by-squirrel-chewing-through-wire"
+  ]
+ },
+ {
+  "qid": "q-fe5ce4f0d5",
+  "unit": "2022-04",
+  "week": "2022-W16",
+  "place": {
+   "city": "Wareham",
+   "country": "US",
+   "region": "MA"
+  },
+  "fire": false,
+  "customers": 10000,
+  "customers_unit": "customers",
+  "flags": [
+   "geocode_low"
+  ],
+  "evidence": [
+   "found damaged equipment caused by a nesting osprey that dropped a branch",
+   "About 10,000 customers were affected in total"
+  ],
+  "articles": [
+   "https://wareham.theweektoday.com/node/57612"
+  ]
+ }
+]
