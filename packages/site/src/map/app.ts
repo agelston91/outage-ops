@@ -44,12 +44,16 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
   let map: MapHandle | undefined;
   writeForm(form, state, ctx);
 
+  let first = true;
   const render = () => {
     visible = filterCollection(all, state, scope);
     const n = visible.features.length;
     count.textContent = `${formatCount(n)} ${n === 1 ? "outage" : "outages"}`;
     total.textContent = isFiltered(state) ? ` of ${formatCount(all.features.length)}` : "";
-    list.show(visible.features);
+    // Unfiltered, the list's first page is already in the HTML: keep it rather than draw it again.
+    if (first && !isFiltered(state)) list.adopt(visible.features);
+    else list.show(visible.features);
+    first = false;
     void map?.show(visible);
   };
   const remember = () => {
@@ -95,6 +99,10 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
   document.body.dataset.explorer = "ready";
 
   try {
+    // Let the browser paint the count and the list before the map's large script arrives.
+    await new Promise<void>((resolve) =>
+      "requestIdleCallback" in window ? window.requestIdleCallback(() => resolve(), { timeout: 1500 }) : setTimeout(resolve, 0),
+    );
     const { startMap } = await import("./main.ts");
     map = await startMap(mapEl, config, { all, visible });
     if (state.focus) map.focus(state.focus);
