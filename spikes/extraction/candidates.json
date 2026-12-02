@@ -1,0 +1,554 @@
+{
+  "since": "2026-11-22T16:38:03.021Z",
+  "until": "2026-12-02T16:38:03.021Z",
+  "counts": {
+    "gdelt-us": "failed: api.gdeltproject.org: fetch failed (UND_ERR_CONNECT_TIMEOUT) after 5 tries",
+    "gdelt-ca": 27,
+    "gdelt-us-spanish": 16,
+    "gdelt-ca-french": 5
+  },
+  "unique": 43,
+  "dropped": [],
+  "candidates": [
+    {
+      "id": "057af2c85c25",
+      "url": "https://www.diariolasamericas.com/eeuu/que-se-descifra-del-historico-dialogo-eeuu-china-y-rusia-n5405877",
+      "canonical": "https://www.diariolasamericas.com/eeuu/que-se-descifra-del-historico-dialogo-eeuu-china-y-rusia-n5405877",
+      "title": "¿ Qué se descifra del histórico diálogo entre EEUU, China y Rusia?",
+      "published": "2026-11-28T17:45:00Z",
+      "domain": "diariolasamericas.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "0e0a1de2878a",
+      "url": "https://www.motorward.com/BL-De-15W-Base-G13-Repuesto-Para-L-mparas-Hal-genas-Y-874005",
+      "canonical": "https://www.motorward.com/BL-De-15W-Base-G13-Repuesto-Para-L-mparas-Hal-genas-Y-874005",
+      "title": "F15T8 BL Luz Negra 15W G13 T8 Lámpara Halógena Bombilla UV - A F15T8 / BL De 15W – Base G13, Repuesto Para Lámparas Halógenas Y Sistemas De Luz Negra",
+      "published": "2026-11-30T04:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "103d40c1aa35",
+      "url": "https://www.motorward.com/Correa-AVX10-Trapezoidal-Cl-sica-Para-Coche-Ancho-10-Mm-908694",
+      "canonical": "https://www.motorward.com/Correa-AVX10-Trapezoidal-Cl-sica-Para-Coche-Ancho-10-Mm-908694",
+      "title": "Correa AVX10 PIX Automóvil Correa AVX10 – Trapezoidal Clásica Para Coche, Ancho 10 Mm, Alto 8 Mm, De PIX",
+      "published": "2026-11-24T01:30:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "1e784c42ebc9",
+      "url": "https://cowichanvalleycitizen.com/2026/11/28/lake-cowichan-kraken-playing-through-tough-november/",
+      "canonical": "https://cowichanvalleycitizen.com/2026/11/28/lake-cowichan-kraken-playing-through-tough-november",
+      "title": "Lake Cowichan Kraken playing through tough November | Cowichan Valley Citizen",
+      "published": "2026-11-28T18:30:00Z",
+      "domain": "cowichanvalleycitizen.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "29900232228e",
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/pub-greenlights-806m-for-150-megawatt-combustion-turbine-plant-in-holyrood-9.7440971",
+      "canonical": "https://www.cbc.ca/news/canada/newfoundland-labrador/pub-greenlights-806m-for-150-megawatt-combustion-turbine-plant-in-holyrood-9.7440971",
+      "title": "PUB greenlights $806M for 150 - megawatt combustion turbine plant in Holyrood",
+      "published": "2026-11-29T19:30:00Z",
+      "domain": "cbc.ca",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "35564317ac00",
+      "url": "https://ottawasun.com/entertainment/music/taylor-swift-alleged-bully-vanity-fair-hatchet-article",
+      "canonical": "https://ottawasun.com/entertainment/music/taylor-swift-alleged-bully-vanity-fair-hatchet-article",
+      "title": "Taylor Swift outed as bully in Vanity Fair hatchet piece",
+      "published": "2026-11-24T20:15:00Z",
+      "domain": "ottawasun.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "3db1bf1e568d",
+      "url": "https://capebretonpost.com/news/high-winds-expected-cause-of-power-outages-in-cape-breton-dec-1-2026/",
+      "canonical": "https://capebretonpost.com/news/high-winds-expected-cause-of-power-outages-in-cape-breton-dec-1-2026",
+      "title": "High winds expected cause of power outages in Cape Breton: Dec. 1, 2026",
+      "published": "2026-12-02T03:30:00Z",
+      "domain": "capebretonpost.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "3dec4e853096",
+      "url": "https://www.motorward.com/n-Gast-K205-Para-Motor-Neum-tico-Repuesto-Original-De-F-brica-627171",
+      "canonical": "https://www.motorward.com/n-Gast-K205-Para-Motor-Neum-tico-Repuesto-Original-De-F-brica-627171",
+      "title": "Kit De Reparación Gast K205 Para Motor Neumático, Repuesto Original De Fábrica Kit Reparación Motor Neumático",
+      "published": "2026-11-28T19:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "3dee2201923b",
+      "url": "https://listindiario.com/el-deporte/formula-1/20261127/regreso-f1-qatar-tension-ferrari-rivalidad-verstappen-russell_931754.html",
+      "canonical": "https://listindiario.com/el-deporte/formula-1/20261127/regreso-f1-qatar-tension-ferrari-rivalidad-verstappen-russell_931754.html",
+      "title": "El regreso de la F1 a Qatar: entre tensión en Ferrari y la rivalidad Verstappen - Russell",
+      "published": "2026-11-28T05:15:00Z",
+      "domain": "listindiario.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "406a8d2d751c",
+      "url": "https://yukon-news.com/2026/11/29/editorial-ready-for-the-next-digital-blackout-yukon/",
+      "canonical": "https://yukon-news.com/2026/11/29/editorial-ready-for-the-next-digital-blackout-yukon",
+      "title": "EDITORIAL: Ready for the next digital blackout, Yukon?",
+      "published": "2026-11-29T14:30:00Z",
+      "domain": "yukon-news.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "55c60ba64f12",
+      "url": "https://www.simcoereformer.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+      "canonical": "https://www.simcoereformer.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+      "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+      "published": "2026-11-29T20:30:00Z",
+      "domain": "simcoereformer.ca",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [
+        {
+          "url": "https://www.theobserver.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.theobserver.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-29T20:30:00Z",
+          "domain": "theobserver.ca"
+        },
+        {
+          "url": "https://www.northernnews.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.northernnews.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-29T20:30:00Z",
+          "domain": "northernnews.ca"
+        },
+        {
+          "url": "https://www.timminspress.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.timminspress.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-29T21:15:00Z",
+          "domain": "timminspress.com"
+        },
+        {
+          "url": "https://www.standard-freeholder.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.standard-freeholder.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-30T00:30:00Z",
+          "domain": "standard-freeholder.com"
+        },
+        {
+          "url": "https://www.thewhig.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.thewhig.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-30T00:45:00Z",
+          "domain": "thewhig.com"
+        }
+      ]
+    },
+    {
+      "id": "5c38b52a0d9e",
+      "url": "https://www.motorward.com/LP-Compatible-Con-Ingersoll-Rand-7100-Env-o-Desde-Chicago-EE-543625",
+      "canonical": "https://www.motorward.com/LP-Compatible-Con-Ingersoll-Rand-7100-Env-o-Desde-Chicago-EE-543625",
+      "title": "Pistón Para Compresor Ingersoll Rand Pistón LP Compatible Con Ingersoll Rand 7100, Envío Desde Chicago, EE. UU.",
+      "published": "2026-11-28T08:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "61288e3aa8a3",
+      "url": "https://www.motorward.com/Correa-En-V-Toro-OEM-86-1960-1-2-X-162-De-Allwyn-413306",
+      "canonical": "https://www.motorward.com/Correa-En-V-Toro-OEM-86-1960-1-2-X-162-De-Allwyn-413306",
+      "title": "Correa En V Toro OEM 86 - 1960 – 1 / 2 ″ X 162 ″ De Allwyn, Fabricada En India, Repuesto Original Correa De Repuesto",
+      "published": "2026-11-26T05:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "7530bf8f0e9b",
+      "url": "https://www.sherbrookerecord.com/power-outage-what-should-you-do-when-traffic-lights-are-not-working/",
+      "canonical": "https://www.sherbrookerecord.com/power-outage-what-should-you-do-when-traffic-lights-are-not-working",
+      "title": "Power outage: What should you do when traffic lights are not working?",
+      "published": "2026-11-26T22:45:00Z",
+      "domain": "sherbrookerecord.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "861f15bedcdf",
+      "url": "https://www.ledevoir.com/monde/europe/1027838/espagne-jeunesse-quete-radicalite-rallie-extreme-droite",
+      "canonical": "https://www.ledevoir.com/monde/europe/1027838/espagne-jeunesse-quete-radicalite-rallie-extreme-droite",
+      "title": "Législatives en Espagne: Vox, parti dextrême droite, en tête des intentions de vote chez les jeunes",
+      "published": "2026-11-26T05:15:00Z",
+      "domain": "ledevoir.com",
+      "language": "French",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca",
+        "gdelt-ca-french"
+      ],
+      "copies": []
+    },
+    {
+      "id": "8d8c7b044364",
+      "url": "https://www.motorward.com/Husqvarna-40-45-49-Y-Jonsered-2041-2045-360745",
+      "canonical": "https://www.motorward.com/Husqvarna-40-45-49-Y-Jonsered-2041-2045-360745",
+      "title": "Filtro De Aire Para Motosierra Husqvarna 40, 45, 49 Y Jonsered 2041, 2045, 2050 Filtro Aire Husqvarna 40",
+      "published": "2026-11-24T02:30:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "910a1fc1a275",
+      "url": "https://www.motorward.com/5-F150-Para-Pistolas-L-ser-SUP21-SUP21T-SUP21TF-SUP23T-656574",
+      "canonical": "https://www.motorward.com/5-F150-Para-Pistolas-L-ser-SUP21-SUP21T-SUP21TF-SUP23T-656574",
+      "title": "Lente Focal Láser D20T4. 5 Lente Focal D20T4. 5 F150 Para Pistolas Láser SUP21, SUP21T, SUP21TF, SUP23T",
+      "published": "2026-11-25T03:30:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "b46ebc6688e6",
+      "url": "https://listindiario.com/las-mundiales/20261125/amnistia-acusa-israel-imponer-medidas-obstaculizan-nacimientos-gaza_931466.html",
+      "canonical": "https://listindiario.com/las-mundiales/20261125/amnistia-acusa-israel-imponer-medidas-obstaculizan-nacimientos-gaza_931466.html",
+      "title": "Amnistía acusa a Israel de imponer medidas que obstaculizan los nacimientos en Gaza",
+      "published": "2026-11-26T05:15:00Z",
+      "domain": "listindiario.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "b4c39ffb0a82",
+      "url": "https://www.simcoereformer.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan/",
+      "canonical": "https://www.simcoereformer.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan",
+      "title": "WildBrain Enters into New Automatic Share Purchase Plan",
+      "published": "2026-12-01T00:30:00Z",
+      "domain": "simcoereformer.ca",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [
+        {
+          "url": "https://www.recorder.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan/",
+          "canonical": "https://www.recorder.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan",
+          "title": "WildBrain Enters into New Automatic Share Purchase Plan",
+          "published": "2026-12-01T00:30:00Z",
+          "domain": "recorder.ca"
+        }
+      ]
+    },
+    {
+      "id": "b505f6b89043",
+      "url": "https://www.winnipegfreepress.com/business/2026/11/29/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains",
+      "canonical": "https://www.winnipegfreepress.com/business/2026/11/29/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains",
+      "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains – Winnipeg Free Press",
+      "published": "2026-11-29T05:45:00Z",
+      "domain": "winnipegfreepress.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [
+        {
+          "url": "https://www.niagarafallsreview.ca/business/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_1aa8f371-f2cf-5621-8c10-dd616c2f2239.html",
+          "canonical": "https://www.niagarafallsreview.ca/business/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_1aa8f371-f2cf-5621-8c10-dd616c2f2239.html",
+          "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains",
+          "published": "2026-11-29T09:45:00Z",
+          "domain": "niagarafallsreview.ca"
+        }
+      ]
+    },
+    {
+      "id": "b7c0a386aac3",
+      "url": "https://www.brandonsun.com/local/2026/11/24/kinew-touts-gains-in-health-care-affordability",
+      "canonical": "https://www.brandonsun.com/local/2026/11/24/kinew-touts-gains-in-health-care-affordability",
+      "title": "Kinew touts gains in health care, affordability – Brandon Sun",
+      "published": "2026-11-25T03:45:00Z",
+      "domain": "brandonsun.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "b7cf3be7ea1a",
+      "url": "https://www.teletica.com/politica/tras-aval-a-recortes-poder-judicial-recuerda-a-laura-fernandez-compromiso-que-ella-asumio_422015",
+      "canonical": "https://www.teletica.com/politica/tras-aval-a-recortes-poder-judicial-recuerda-a-laura-fernandez-compromiso-que-ella-asumio_422015",
+      "title": "Tras aval a recortes, Poder Judicial recuerda a Laura Fernández compromiso que ella asumió",
+      "published": "2026-11-28T17:45:00Z",
+      "domain": "teletica.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "ca30b6492095",
+      "url": "https://www.cbc.ca/news/canada/ottawa/strawberry-blonde-bakery-closes-kanata-location-after-summer-transformer-explosion-9.7443562",
+      "canonical": "https://www.cbc.ca/news/canada/ottawa/strawberry-blonde-bakery-closes-kanata-location-after-summer-transformer-explosion-9.7443562",
+      "title": "Strawberry Blonde Bakery closes Kanata location after transformer explosion left business without power",
+      "published": "2026-12-02T02:45:00Z",
+      "domain": "cbc.ca",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "d0c73617af03",
+      "url": "https://www.diariolibre.com/actualidad/justicia/2026/11/24/aplazan-apelacion-del-caso-de-los-hermanos-medina-sanchez/3730540",
+      "canonical": "https://www.diariolibre.com/actualidad/justicia/2026/11/24/aplazan-apelacion-del-caso-de-los-hermanos-medina-sanchez/3730540",
+      "title": "Aplazan apelación del caso de los hermanos Medina Sánchez",
+      "published": "2026-11-25T00:45:00Z",
+      "domain": "diariolibre.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "d52d673f4274",
+      "url": "https://dominicanrepublicpost.com/congreso-acepta-pe-aumente-deficit-publico-en-rd85000-millones-para-usarlos-en-menos-de-dos-meses/",
+      "canonical": "https://dominicanrepublicpost.com/congreso-acepta-pe-aumente-deficit-publico-en-rd85000-millones-para-usarlos-en-menos-de-dos-meses",
+      "title": "Congreso acepta PE aumente deficit publico en RD$85, 000 millones para usarlos en menos de dos meses - Dominican Republic Post – Caribbean News, Business, Travel & Culture",
+      "published": "2026-11-25T04:45:00Z",
+      "domain": "dominicanrepublicpost.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "dadbccbfdaaa",
+      "url": "https://www.straight.com/music/cumberlands-woodstove-festival-highlights-some-of-bcs-best-musicians",
+      "canonical": "https://www.straight.com/music/cumberlands-woodstove-festival-highlights-some-of-bcs-best-musicians",
+      "title": "Cumberland Woodstove Festival highlights some of B. C. best musicians",
+      "published": "2026-11-24T01:30:00Z",
+      "domain": "straight.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "eb89c68de965",
+      "url": "https://www.lecourriersud.com/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada/",
+      "canonical": "https://www.lecourriersud.com/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada",
+      "title": "Nissan Rogue hybride 2027: les premières unités arrivent au Canada",
+      "published": "2026-11-23T03:30:00Z",
+      "domain": "lecourriersud.com",
+      "language": "French",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca",
+        "gdelt-ca-french"
+      ],
+      "copies": [
+        {
+          "url": "https://www.lechodemaskinonge.com/actualites-automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada/",
+          "canonical": "https://www.lechodemaskinonge.com/actualites-automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada",
+          "title": "Nissan Rogue hybride 2027: les premières unités arrivent au Canada",
+          "published": "2026-11-23T03:30:00Z",
+          "domain": "lechodemaskinonge.com"
+        },
+        {
+          "url": "https://www.lanouvelle.net/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada/",
+          "canonical": "https://www.lanouvelle.net/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada",
+          "title": "Nissan Rogue hybride 2027: les premières unités arrivent au Canada - La Nouvelle Union et LAvenir de l Érable",
+          "published": "2026-11-23T03:30:00Z",
+          "domain": "lanouvelle.net"
+        }
+      ]
+    },
+    {
+      "id": "ee4371cbb066",
+      "url": "https://www.motorward.com/450V-AC-De-Aluminio-Para-Arranque-Y-Marcha-Marca-JCM-460198",
+      "canonical": "https://www.motorward.com/450V-AC-De-Aluminio-Para-Arranque-Y-Marcha-Marca-JCM-460198",
+      "title": "Condensador CBB60 18uF Condensador De Motor CBB60 De 18µF 450V AC, De Aluminio, Para Arranque Y Marcha, Marca JCM",
+      "published": "2026-11-26T05:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "f5bbe357d28b",
+      "url": "https://www.saultstar.com/press-releases/newsfile/product-air-issues-a-winter-backup-power-guide-for-western-washington-homeowners/",
+      "canonical": "https://www.saultstar.com/press-releases/newsfile/product-air-issues-a-winter-backup-power-guide-for-western-washington-homeowners",
+      "title": "Product Air Issues a Winter Backup Power Guide for Western Washington Homeowners",
+      "published": "2026-11-27T20:30:00Z",
+      "domain": "saultstar.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": []
+    },
+    {
+      "id": "f8565310b6d3",
+      "url": "https://www.simcoe.com/opinion/columnists/the-great-blackout-did-not-happen-on-tuesday-but-it-might-in-the-future/article_dc2ec843-d5bd-5e2d-ac7f-450b84c5346e.html",
+      "canonical": "https://www.simcoe.com/opinion/columnists/the-great-blackout-did-not-happen-on-tuesday-but-it-might-in-the-future/article_dc2ec843-d5bd-5e2d-ac7f-450b84c5346e.html",
+      "title": "The Great Blackout hasnt happened yet but it still could",
+      "published": "2026-11-27T02:15:00Z",
+      "domain": "simcoe.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [
+        {
+          "url": "https://www.caledonenterprise.com/opinion/columnists/the-great-blackout-did-not-happen-on-tuesday-but-it-might-in-the-future/article_30784fdd-e130-5355-9833-13cb2f8a9995.html",
+          "canonical": "https://www.caledonenterprise.com/opinion/columnists/the-great-blackout-did-not-happen-on-tuesday-but-it-might-in-the-future/article_30784fdd-e130-5355-9833-13cb2f8a9995.html",
+          "title": "The Great Blackout hasnt happened yet but it still could",
+          "published": "2026-11-28T02:30:00Z",
+          "domain": "caledonenterprise.com"
+        }
+      ]
+    },
+    {
+      "id": "fc0bbee2c269",
+      "url": "https://laopinion.com/2026/12/01/inmigrante-guatemalteco-es-acusado-de-presuntamente-morder-en-el-muslo-a-un-agente-del-ice/",
+      "canonical": "https://laopinion.com/2026/12/01/inmigrante-guatemalteco-es-acusado-de-presuntamente-morder-en-el-muslo-a-un-agente-del-ice",
+      "title": "Inmigrante guatemalteco es acusado de presuntamente morder en el muslo a un agente del ICE",
+      "published": "2026-12-02T03:00:00Z",
+      "domain": "laopinion.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    },
+    {
+      "id": "fcbbaeef54d8",
+      "url": "https://www.lesaffaires.com/communique-de-presse/fermeture-de-la-scierie-st-michel-apres-la-scierie-lassurance-emploi-leur-ferme-la-porte/",
+      "canonical": "https://www.lesaffaires.com/communique-de-presse/fermeture-de-la-scierie-st-michel-apres-la-scierie-lassurance-emploi-leur-ferme-la-porte",
+      "title": "Fermeture de la Scierie St - Michel - Après la scierie, lassurance - emploi leur ferme la porte",
+      "published": "2026-11-28T19:00:00Z",
+      "domain": "lesaffaires.com",
+      "language": "French",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca",
+        "gdelt-ca-french"
+      ],
+      "copies": []
+    },
+    {
+      "id": "fe7b212515e3",
+      "url": "https://www.deperu.com/tv/DNdwMZkAZC8.fuerte-temblor-en-junin-sismo-de-6-7-provoca-apagones-y-alarma-en-la-zona-de-chanchamayo-correo.UC_r8BVAjEb2cTfTPowQKAjg.html",
+      "canonical": "https://www.deperu.com/tv/DNdwMZkAZC8.fuerte-temblor-en-junin-sismo-de-6-7-provoca-apagones-y-alarma-en-la-zona-de-chanchamayo-correo.UC_r8BVAjEb2cTfTPowQKAjg.html",
+      "title": "Video: ¡ FUERTE TEMBLOR EN JUNÍN! Sismo de 6. 7 provoca apagones y alarma en la zona de Chanchamayo Correo por Diario Correo",
+      "published": "2026-11-24T22:30:00Z",
+      "domain": "deperu.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": []
+    }
+  ]
+}
