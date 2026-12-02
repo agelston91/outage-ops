@@ -2,10 +2,10 @@
   "agent": "raccoon",
   "cause": "animal",
   "cs1_row": 885,
-  "customers": 27000,
-  "date": "2016-10-20",
+  "customers": 26831,
+  "date": "2016-10-21",
   "date_precision": "day",
-  "duration_min": null,
+  "duration_min": 185,
   "geo": {
     "geonames_id": 5419384,
     "lat": 39.73915,
@@ -14,6 +14,7 @@
     "source": "geonames"
   },
   "id": "cs1-0885",
+  "notes": "Corrected from the source: the outage began at 3:55 a.m. on Friday 21 October 2016; Xcel counted 26,831 customers without power, most of them in Aurora rather than Denver; Xcel had power back for everyone by 7 a.m., so it lasted at most 3 hours 5 minutes; two hospitals switched to backup power and some traffic lights went out",
   "origin": "cs1",
   "place": {
     "city": "Denver",
@@ -27,8 +28,20 @@
       },
       "publisher": "denverpost.com",
       "url": "http://www.denverpost.com/2016/10/21/aurora-power-outage-raccoon-electrocuted/"
+    },
+    {
+      "publisher": "denver7.com",
+      "url": "https://www.denver7.com/news/front-range/aurora/power-out-for-thousands-in-aurora"
+    },
+    {
+      "publisher": "cbsnews.com",
+      "url": "https://www.cbsnews.com/colorado/news/power-outage-caused-by-raccoon/"
     }
   ],
   "status": "published",
+  "targets": [
+    "hospital",
+    "traffic_signals"
+  ],
   "title": "Power restored to nearly 27,000 Denver and Aurora residents after raccoon trips transformer"
 }

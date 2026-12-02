@@ -67,4 +67,6 @@ For each incident it prints:
 2. Use **Show on map**. Is the point where the place is, and hollow if it's only approximate?
 3. Open every source, and its Wayback copy where there is one. Does the link still work?
 
-Open an issue for anything wrong, and fix it in the data (`AGENTS.md` has the rules), never by hand in `dist/`.
+Fix anything wrong in the data, never by hand in `dist/`. For an archive row, add a line to `data/overrides/corrections.csv` with the story's link and a note (`data/overrides/README.md`), then run `npm run migrate:cs1`. Open an issue for anything you can't fix at once.
+
+When the source is gone, its Wayback copy stands in. If neither can be read, say so in the issue rather than guessing.

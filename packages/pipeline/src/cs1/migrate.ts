@@ -9,6 +9,8 @@ import type { Gazetteer } from "../geo/gazetteer.ts";
 import { geocode, loadOverrides } from "../geo/geocode.ts";
 import type { GeoResult, Override } from "../geo/geocode.ts";
 import { listJsonFiles } from "../validate.ts";
+import { applyCorrections, loadCorrections } from "./corrections.ts";
+import type { AppliedCorrection } from "./corrections.ts";
 import { findDuplicateGroups, repeatedEvents, sharedLinks } from "./dedupe.ts";
 import { cs1RowToDraft } from "./normalize.ts";
 import type { Issue, PlaceReading } from "./normalize.ts";
@@ -30,14 +32,23 @@ export type MigrationOptions = {
   dataDir: string;
   geonamesDir: string;
   overridesPath: string;
+  /** data/overrides/corrections.csv: fixes to archive rows from their sources. No path or no file: none. */
+  correctionsPath?: string;
   reportPath: string;
   originalMapPath?: string;
   /** Defaults to <dataDir>/reference. */
   referenceDir?: string;
 };
 
-/** One incident with how it was placed, for the report. */
-export type Placed = { incident: Incident; result: GeoResult; issues: Issue[]; title: string; fix?: string };
+/** One incident with how it was placed and what was corrected, for the report. */
+export type Placed = {
+  incident: Incident;
+  result: GeoResult;
+  issues: Issue[];
+  title: string;
+  corrected: AppliedCorrection[];
+  fix?: string;
+};
 
 const sortKeys = (value: unknown): unknown => {
   if (Array.isArray(value)) return value.map(sortKeys);
@@ -100,13 +111,21 @@ export async function migrateCs1(opts: MigrationOptions): Promise<MigrationSumma
   const rows = parseCs1Csv(readFileSync(opts.csvPath, "utf8"));
   const gz = loadGazetteer(opts.geonamesDir, ref.regions);
   const overrides = loadOverrides(opts.overridesPath);
+  const corrections = loadCorrections(opts.correctionsPath, ref);
+  const archiveRows = new Set(rows.map((r) => r.row));
+  for (const c of corrections) if (!archiveRows.has(c.row)) throw new Error(`corrections: row ${c.row} is not in the archive`);
 
-  const converted = rows.map((row) => ({ row, ...cs1RowToDraft(row, ref) }));
+  // Corrections apply before duplicates are found, so a corrected date or animal is the one compared.
+  const converted = rows.map((row) => {
+    const { draft, issues, alternatives } = cs1RowToDraft(row, ref);
+    const { draft: corrected, applied } = applyCorrections(draft, corrections, ref);
+    return { row, draft: corrected, issues, alternatives, applied };
+  });
   const drafts = converted.map((c) => c.draft);
   const merges = findDuplicateGroups(drafts);
   const mergedInto = new Map(merges.flatMap((g) => g.merge.map((id) => [id, g.keep] as const)));
 
-  const placed: Placed[] = converted.map(({ row, draft, issues, alternatives }) => {
+  const placed: Placed[] = converted.map(({ row, draft, issues, alternatives, applied }) => {
     const { place, result, fix } = locate(draft, alternatives, gz, overrides);
     const keep = mergedInto.get(draft.id);
     const incident: Incident = {
@@ -115,7 +134,7 @@ export async function migrateCs1(opts: MigrationOptions): Promise<MigrationSumma
       ...(result.geo ? { geo: result.geo } : {}),
       ...(keep ? { status: "merged" as const, merged_into: keep } : {}),
     };
-    return { incident, result, issues, title: row.title, ...(fix ? { fix } : {}) };
+    return { incident, result, issues, title: row.title, corrected: applied, ...(fix ? { fix } : {}) };
   });
 
   const incidentsDir = join(opts.dataDir, "incidents");
@@ -154,6 +173,7 @@ if (isMainModule(import.meta.url)) {
     dataDir: join(root, "data"),
     geonamesDir: join(root, "data/reference/geonames"),
     overridesPath: join(root, "data/overrides/geocode.csv"),
+    correctionsPath: join(root, "data/overrides/corrections.csv"),
     reportPath: join(root, "docs/migration-report.md"),
   });
   const { byPrecision: p } = summary;

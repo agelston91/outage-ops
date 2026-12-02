@@ -1,10 +1,14 @@
-# Geocoding overrides
+# Overrides
+
+Reviewed fixes that the archive migration (`npm run migrate:cs1`) applies on every run, so the generated incident files stay reproducible from the archive. Never edit `data/incidents/**/cs1-*.json` by hand.
+
+## Geocoding: geocode.csv
 
 `geocode.csv` gives coordinates for archive places the gazetteer (GeoNames cities500) can't place at a city. A line matches an incident's place exactly as stored — city, region and country, compared without case or accents — and always wins over the gazetteer.
 
 Columns: `city,region,country,lat,lon,precision,note`. Precision is `point`, `city`, `region` or `country`; 0,0 is rejected. The note says where the point came from.
 
-## How the first lines were made (December 2026)
+### How the first lines were made (December 2026)
 
 The first migration placed 82.8% of the 2,570 published archive incidents at a city. The fix pass worked through the report's low-confidence list:
 
@@ -16,3 +20,24 @@ The first migration placed 82.8% of the 2,570 published archive incidents at a c
 The incident keeps the place text exactly as CS1 recorded it, so a line that corrects the region moves the point but not the label (for example "Naperville, NY" now sits in Illinois). Places still at region or country level are listed in `docs/migration-report.md` with blank lines ready to fill in.
 
 Coordinates are from GeoNames (CC BY 4.0).
+
+## Corrections: corrections.csv
+
+`corrections.csv` fixes an archive row's facts after checking the row against its source, as the monthly spot-check does (`docs/runbook.md`). One line per field.
+
+Columns: `cs1_row,field,value,source,note`.
+
+- `field` is one of:
+  - `date`: YYYY-MM-DD, the local date the outage began;
+  - `customers` or `duration_min`: a whole number, or `null` for "looked for, not reported";
+  - `targets`: facility ids from `data/reference/targets.json`, separated by `;` (empty removes them);
+  - `agent`: a key of `data/reference/agents.json`. The agent brings its own cause, and the old species is dropped.
+- `source` is the link to the story that shows the right value. `note` says what it shows, in our own words and for readers: the incident's notes gain "Corrected from the source: " followed by each note.
+- Each line's story joins the incident's sources unless it's already there (the same address, ignoring http or https, `www.` and a trailing slash). So a value taken from another outlet brings that outlet's link with it.
+- A duration runs from when the outage began to when the last customers got power back. "Back by 10 a.m." is only an upper bound. Record it when the story pins the end down, as staged restoration figures do, and say "at most" in the note. Otherwise leave `duration_min` alone and give the times in the note.
+- A line for a row the archive doesn't have stops the migration. The migration report lists every correction with its old and new values.
+- The place text stays as CS1 recorded it. To move a point, use `geocode.csv`.
+
+### The first lines (December 2026)
+
+The first monthly spot-check drew cs1-0885, cs1-1029 and cs1-2347. Each was checked against its cited story, or the story's new address on the same site, and against other coverage; two more readers then tried to overturn each finding. CS1 had cs1-0885 a day early (the outage began at 3:55 a.m. on Friday 21 October 2016), with the headline's rounded count. Its duration and its traffic lights come from Denver7 and CBS4. cs1-1029 had no count, though the paper gave one. Its story moved without a redirect, so the new address joins the sources.

@@ -57,3 +57,4 @@ The archive is kept exactly as released, checked by its checksums. To map it, it
 - Every place got coordinates: 95% of the outages are placed at their town, and 337 places were set by hand.
 - Customer counts and durations became numbers, keeping blank (not checked) and "-" (not reported) apart.
 - Fires and deaths were read from the notes.
+- Rows found wrong when checked against their sources were corrected, and each corrected outage's page says what changed. The list is `data/overrides/corrections.csv` in the repository.

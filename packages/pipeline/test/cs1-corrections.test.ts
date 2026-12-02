@@ -1,0 +1,128 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { loadReference } from "@oo/schema";
+import type { IncidentDraft } from "@oo/schema";
+import { CORRECTIONS_HEADER, applyCorrections, parseCorrections } from "../src/cs1/corrections.ts";
+
+const ref = loadReference(fileURLToPath(new URL("../../../data/reference/", import.meta.url)));
+const HEADER = `${CORRECTIONS_HEADER.join(",")}\n`;
+const STORY = "https://www.denverpost.com/2016/10/21/aurora-power-outage-raccoon-electrocuted/";
+
+const raccoon = (extra: Partial<IncidentDraft> = {}): IncidentDraft => ({
+  id: "cs1-0885",
+  status: "published",
+  date: "2016-10-20",
+  date_precision: "day",
+  title: "Power restored to nearly 27,000 Denver and Aurora residents after raccoon trips transformer",
+  cause: "animal",
+  agent: "raccoon",
+  place: { city: "Denver", region: "CO", country: "US" },
+  customers: 27000,
+  duration_min: null,
+  sources: [{ url: STORY }],
+  origin: "cs1",
+  cs1_row: 885,
+  ...extra,
+});
+
+test("a corrections file gives one typed correction per line", () => {
+  const corrections = parseCorrections(
+    HEADER +
+      `885,date,2016-10-21,${STORY},"the outage began early on 21 October 2016, not the 20th"\n` +
+      `885,customers,26831,${STORY},the utility counted 26831 customers\n` +
+      `885,targets,hospital,${STORY},two hospitals ran on backup power\n` +
+      "\n" +
+      "12,duration_min,null,https://example.com/a,the story gives no duration\n" +
+      "13,agent,bird,https://example.com/b,the story names a bird\n",
+    ref,
+  );
+  assert.deepEqual(
+    corrections.map((c) => [c.row, c.field, c.value]),
+    [
+      [885, "date", "2016-10-21"],
+      [885, "customers", 26831],
+      [885, "targets", ["hospital"]],
+      [12, "duration_min", null],
+      [13, "agent", "bird"],
+    ],
+  );
+  assert.equal(corrections[0]?.note, "the outage began early on 21 October 2016, not the 20th");
+  assert.equal(corrections[0]?.source, STORY);
+});
+
+test("a bad line is refused, naming its line", () => {
+  const line = (text: string) => () => parseCorrections(`${HEADER}${text}\n`, ref);
+  assert.throws(() => parseCorrections("row,field\n", ref), /header must be cs1_row,field,value,source,note/);
+  assert.throws(line(`0,date,2016-10-21,${STORY},n`), /line 2: cs1_row must be an archive row number/);
+  assert.throws(line(`885,title,x,${STORY},n`), /line 2: field must be one of date, customers, duration_min, targets, agent/);
+  assert.throws(line(`885,date,2016-02-30,${STORY},n`), /line 2: "2016-02-30" is not a date/);
+  assert.throws(line(`885,customers,-5,${STORY},n`), /line 2: customers must be a whole number or null/);
+  assert.throws(line(`885,customers,4000.5,${STORY},n`), /line 2: customers must be a whole number or null/);
+  assert.throws(line(`885,targets,spaceport,${STORY},n`), /line 2: unknown target "spaceport"/);
+  assert.throws(line(`885,agent,dragon,${STORY},n`), /line 2: unknown agent "dragon"/);
+  assert.throws(line("885,date,2016-10-21,denverpost.com,n"), /line 2: source must be an http\(s\) link/);
+  assert.throws(line(`885,date,2016-10-21,${STORY},`), /line 2: note must say what the source shows/);
+  assert.throws(
+    () => parseCorrections(`${HEADER}885,date,2016-10-21,${STORY},a\n885,date,2016-10-22,${STORY},b\n`, ref),
+    /line 3: row 885 already has a date correction/,
+  );
+});
+
+test("corrections change only their own row, and the notes say what changed", () => {
+  const corrections = parseCorrections(
+    HEADER +
+      `885,date,2016-10-21,${STORY},the outage began early on 21 October 2016\n` +
+      `885,customers,26831,${STORY},the utility counted 26831 customers\n` +
+      `885,targets,hospital,${STORY},two hospitals ran on backup power\n`,
+    ref,
+  );
+  const { draft, applied } = applyCorrections(raccoon({ notes: "electrocuted" }), corrections, ref);
+  assert.equal(draft.date, "2016-10-21");
+  assert.equal(draft.customers, 26831);
+  assert.deepEqual(draft.targets, ["hospital"]);
+  assert.equal(draft.duration_min, null);
+  assert.equal(
+    draft.notes,
+    "electrocuted; Corrected from the source: the outage began early on 21 October 2016; the utility counted 26831 customers; two hospitals ran on backup power",
+  );
+  assert.deepEqual(
+    applied.map((a) => [a.field, a.from, a.to]),
+    [
+      ["date", "2016-10-20", "2016-10-21"],
+      ["customers", 27000, 26831],
+      ["targets", undefined, ["hospital"]],
+    ],
+  );
+
+  const other = raccoon({ id: "cs1-0012", cs1_row: 12 });
+  assert.deepEqual(applyCorrections(other, corrections, ref), { draft: other, applied: [] });
+});
+
+test("a correction's story joins the sources unless it's already there, whatever its scheme, www or trailing slash", () => {
+  const denver7 = "https://www.denver7.com/news/front-range/aurora/power-out-for-thousands-in-aurora";
+  const corrections = parseCorrections(
+    HEADER +
+      `885,date,2016-10-21,${STORY.replace("https://www.", "https://")},the outage began early on 21 October 2016\n` +
+      `885,duration_min,185,${denver7},power was back for everyone by 7 a.m.\n` +
+      `885,customers,26831,${denver7}/,Xcel counted 26831 customers\n`,
+    ref,
+  );
+  const { draft } = applyCorrections(raccoon({ sources: [{ url: STORY.replace("https:", "http:"), archive: { status: "Y" } }] }), corrections, ref);
+  assert.deepEqual(draft.sources, [
+    { url: STORY.replace("https:", "http:"), archive: { status: "Y" } },
+    { url: denver7, publisher: "denver7.com" },
+  ]);
+});
+
+test("an agent correction brings the agent's own cause and drops the old species; empty targets remove them", () => {
+  const corrections = parseCorrections(
+    `${HEADER}885,agent,bird,${STORY},the story names a bird\n885,targets,,${STORY},no facility lost power\n`,
+    ref,
+  );
+  const { draft } = applyCorrections(raccoon({ species: "Raccoon", targets: ["hospital"] }), corrections, ref);
+  assert.equal(draft.agent, "bird");
+  assert.equal(draft.cause, ref.agents.bird?.cause);
+  assert.equal("species" in draft, false);
+  assert.equal("targets" in draft, false);
+});

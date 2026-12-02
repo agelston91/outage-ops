@@ -1,6 +1,6 @@
 # CS1 archive migration report
 
-Written by `npm run migrate:cs1` from `data/raw/cs1/CyberSquirrel-map_data.csv`, with coordinates from GeoNames (cities500.zip sha256 `a059822a281aff0e8cf2635d2f31b29a51cd83fd8437b48dad433528d26b5154`) and the reviewed lines in `data/overrides/geocode.csv`. Don't edit it by hand: fix the cause and re-run.
+Written by `npm run migrate:cs1` from `data/raw/cs1/CyberSquirrel-map_data.csv`, with coordinates from GeoNames (cities500.zip sha256 `a059822a281aff0e8cf2635d2f31b29a51cd83fd8437b48dad433528d26b5154`) and the reviewed lines in `data/overrides/geocode.csv` and `data/overrides/corrections.csv`. Don't edit it by hand: fix the cause and re-run.
 
 ## Summary
 
@@ -14,6 +14,7 @@ Written by `npm run migrate:cs1` from `data/raw/cs1/CyberSquirrel-map_data.csv`,
 | Placed at a country only | 33 |
 | Not placed | 0 |
 | Placed by a line in data/overrides/geocode.csv | 337 |
+| Corrected from their sources (data/overrides/corrections.csv) | 2 |
 | Archive problems noted | 40 |
 
 ## Duplicates
@@ -108,6 +109,13 @@ Written by `npm run migrate:cs1` from `data/raw/cs1/CyberSquirrel-map_data.csv`,
 - cs1-1735 Fredericton: US/NB → CA/NB: city found
 - cs1-1777 Stratford: US/ON → CA/ON: city found
 - cs1-2411 Centerville: US/IO → US/IA: city found
+
+## Corrected from their sources (2)
+
+Each change is a line in `data/overrides/corrections.csv`, made after checking the row against its source; the incident's notes say what changed.
+
+- cs1-0885: date 2016-10-20 → 2016-10-21; customers 27000 → 26831; duration_min null → 185; targets (none) → hospital, traffic_signals (https://www.denverpost.com/2016/10/21/aurora-power-outage-raccoon-electrocuted/, https://www.denver7.com/news/front-range/aurora/power-out-for-thousands-in-aurora, https://www.cbsnews.com/colorado/news/power-outage-caused-by-raccoon/)
+- cs1-1029: customers null → 3700 (https://dailyinterlake.com/news/2016/jul/08/power-restored-after-squirrel-caused-outage-6/)
 
 ## Places to check: low confidence (101 places)
 

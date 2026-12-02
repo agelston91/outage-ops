@@ -1,0 +1,6 @@
+cs1_row,field,value,source,note
+885,date,2016-10-21,https://www.denverpost.com/2016/10/21/aurora-power-outage-raccoon-electrocuted/,the outage began at 3:55 a.m. on Friday 21 October 2016
+885,customers,26831,https://www.denverpost.com/2016/10/21/aurora-power-outage-raccoon-electrocuted/,"Xcel counted 26,831 customers without power, most of them in Aurora rather than Denver"
+885,duration_min,185,https://www.denver7.com/news/front-range/aurora/power-out-for-thousands-in-aurora,"Xcel had power back for everyone by 7 a.m., so it lasted at most 3 hours 5 minutes"
+885,targets,hospital;traffic_signals,https://www.cbsnews.com/colorado/news/power-outage-caused-by-raccoon/,two hospitals switched to backup power and some traffic lights went out
+1029,customers,3700,https://dailyinterlake.com/news/2016/jul/08/power-restored-after-squirrel-caused-outage-6/,"3,700 Flathead Electric Cooperative members lost power from about 7:50 a.m., and it was back by 10 a.m."

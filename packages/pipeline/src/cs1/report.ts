@@ -16,6 +16,13 @@ const cell = (s: string) => s.replace(/\|/g, "\\|").replace(/\s+/g, " ").trim();
 const where = (p: Placed) => [p.incident.place.city, p.incident.place.region, p.incident.place.country].filter(Boolean).join(", ");
 const pct = (n: number, of: number) => (of === 0 ? "0%" : `${((100 * n) / of).toFixed(1)}%`);
 const csvCell = (s: string) => (/[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s);
+/** A field's value as the report shows it: absent and null kept apart, lists joined. */
+const shown = (v: unknown): string => {
+  if (v === undefined) return "(none)";
+  if (v === null) return "null";
+  if (Array.isArray(v)) return v.length ? v.join(", ") : "(none)";
+  return String(v);
+};
 
 function countTable(title: string, counts: Map<string, number>, sortByCount = true): string[] {
   const rows = [...counts].sort((a, b) => (sortByCount ? b[1] - a[1] : 0) || a[0].localeCompare(b[0]));
@@ -31,7 +38,7 @@ export function renderReport(input: ReportInput): string {
     "",
     "Written by `npm run migrate:cs1` from `data/raw/cs1/CyberSquirrel-map_data.csv`, with coordinates from GeoNames" +
       (input.gazetteerVersion ? ` (cities500.zip sha256 \`${input.gazetteerVersion}\`)` : "") +
-      " and the reviewed lines in `data/overrides/geocode.csv`. Don't edit it by hand: fix the cause and re-run.",
+      " and the reviewed lines in `data/overrides/geocode.csv` and `data/overrides/corrections.csv`. Don't edit it by hand: fix the cause and re-run.",
     "",
     "## Summary",
     "",
@@ -45,6 +52,7 @@ export function renderReport(input: ReportInput): string {
     `| Placed at a country only | ${s.byPrecision.country} |`,
     `| Not placed | ${s.unplaced} |`,
     `| Placed by a line in data/overrides/geocode.csv | ${published.filter((p) => p.incident.geo?.source === "override").length} |`,
+    `| Corrected from their sources (data/overrides/corrections.csv) | ${placed.filter((p) => p.corrected.length > 0).length} |`,
     `| Archive problems noted | ${s.issues} |`,
     "",
     "## Duplicates",
@@ -66,6 +74,21 @@ export function renderReport(input: ReportInput): string {
   const fixes = placed.filter((p) => p.fix);
   out.push("## Misfiled regions, resolved by trying other readings", "");
   out.push(...(fixes.length ? fixes.map((p) => `- ${p.incident.id} ${cell(p.incident.place.city ?? "(no city)")}: ${p.fix}`) : ["None."]), "");
+
+  const corrected = placed.filter((p) => p.corrected.length > 0);
+  out.push(
+    `## Corrected from their sources (${corrected.length})`,
+    "",
+    "Each change is a line in `data/overrides/corrections.csv`, made after checking the row against its source; the incident's notes say what changed.",
+    "",
+    ...(corrected.length
+      ? corrected.map((p) => {
+          const changes = p.corrected.map((c) => `${c.field} ${cell(shown(c.from))} → ${cell(shown(c.to))}`).join("; ");
+          return `- ${p.incident.id}: ${changes} (${[...new Set(p.corrected.map((c) => c.source))].join(", ")})`;
+        })
+      : ["None."]),
+    "",
+  );
 
   const byPlace = (list: Placed[]) => {
     const groups = new Map<string, Placed[]>();
