@@ -53,7 +53,7 @@
       "reason": "a blackout in another sense: drinking, poetry, tattoos"
     },
     {
-      "pattern": "^(?!.*\\b(?:{{electric}}|{{service}})\\b)(?=.*\\b(?:bars?|drink\\w*|thanksgiving|alcohol|binge|part(?:y|ies))\\b).*\\bblackout wednesday\\b",
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{service}})\\b)(?=.*\\b(?:bars?|drink\\w*|thanksgiving|alcohol|binge|part(?:y|ies)|sober|dui|dwi|impaired|designated|crash\\w*|rides?|risks?|police|patrols?)\\b).*\\bblackout wednesday\\b",
       "reason": "Blackout Wednesday, the night before Thanksgiving"
     }
   ]
