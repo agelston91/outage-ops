@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fox7austin.com/news/texas-counties-power-outage-bird",
+      "published": "2022-04-13T20:59:59-05:00",
+      "publisher": "FOX 7 Austin",
+      "title": "Bird causes power outage for thousands in Eastern Travis County area",
+      "url": "https://www.fox7austin.com/news/texas-counties-power-outage-bird",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 5100,
+    "date": "2022-04-13",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Bluebonnet announced that a bird was the cause of the outage",
+      "substation serving 5,100 customers near Manor"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Manor",
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4708989,
+        "lat": 30.34076,
+        "lon": -97.55695,
+        "name": "Manor",
+        "population": 7587,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4708989,
+      "lat": 30.34076,
+      "lon": -97.55695,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bdfcf686b3"
+}

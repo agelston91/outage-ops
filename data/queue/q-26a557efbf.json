@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nbcsandiego.com/news/local/more-than-14k-without-power-in-east-county/3030760",
+      "published": "2022-08-24T09:19:04-07:00",
+      "publisher": "NBC 7 San Diego",
+      "title": "Bird Caused Power Outage That Left 14K SDG&E Customers Without Power in Eastern San Diego County",
+      "url": "https://www.nbcsandiego.com/news/local/more-than-14k-without-power-in-east-county/3030760/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.10news.com/news/local-news/power-outage-leaves-thousands-in-east-san-diego-parts-of-east-county-in-dark-082422",
+      "published": "2022-08-24",
+      "publisher": "ABC 10 News San Diego KGTV",
+      "title": "SDG&E: Bird responsible for power outage in east San Diego, parts of East County",
+      "url": "https://www.10news.com/news/local-news/power-outage-leaves-thousands-in-east-san-diego-parts-of-east-county-in-dark-082422",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.upi.com/Odd_News/2022/08/25/bird-knocks-out-power-San-Diego-County-California/4941661449769",
+      "published": "2022-08-25",
+      "publisher": "UPI",
+      "title": "Power outage affecting more than 14,000 blamed on bird",
+      "url": "https://www.upi.com/Odd_News/2022/08/25/bird-knocks-out-power-San-Diego-County-California/4941661449769/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 14000,
+    "date": "2022-08-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A bird that struck a piece of San Diego Gas & Electric equipment",
+      "more than 14,000 homes and businesses temporarily without power Wednesday morning"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "San Diego",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5391811,
+        "lat": 32.71571,
+        "lon": -117.16472,
+        "name": "San Diego",
+        "population": 1404452,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5391811,
+      "lat": 32.71571,
+      "lon": -117.16472,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-26a557efbf"
+}

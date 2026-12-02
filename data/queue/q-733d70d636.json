@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cbs6albany.com/news/offbeat/squirrel-cuts-the-power-for-more-than-3000-in-one-north-carolina-city-downtown-asheville-duke-energy-register-of-deeds-planning-tax-collections-the-health-department-government-administration-family-justice-center-election-services-economic-services",
+      "published": "2022-06-23T14:53:12.000Z",
+      "publisher": "WRGB",
+      "title": "Squirrel cuts power for more than 3,000 people in one city",
+      "url": "https://cbs6albany.com/news/offbeat/squirrel-cuts-the-power-for-more-than-3000-in-one-north-carolina-city-downtown-asheville-duke-energy-register-of-deeds-planning-tax-collections-the-health-department-government-administration-family-justice-center-election-services-economic-services",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.upi.com/Odd_News/2022/06/23/Asheville-North-Carolina-power-outage-squirrel/1751656005188",
+      "publisher": "UPI",
+      "title": "Squirrel knocks out power to 3,000 in downtown Asheville, N.C.",
+      "url": "https://www.upi.com/Odd_News/2022/06/23/Asheville-North-Carolina-power-outage-squirrel/1751656005188/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 3000,
+    "date": "2022-06-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel had gotten into some wiring and caused the outage",
+      "impacted more than 3,000 customers in the downtown area"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Asheville",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": [
+      "government"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4453066,
+        "lat": 35.60095,
+        "lon": -82.55402,
+        "name": "Asheville",
+        "population": 95056,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4453066,
+      "lat": 35.60095,
+      "lon": -82.55402,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-733d70d636"
+}

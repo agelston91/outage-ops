@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.punekarnews.in/pune-60000-customers-lost-their-electricity-due-to-a-cat-in-bhosari-and-akurdi",
+      "published": "2022-03-23T16:18:26+00:00",
+      "publisher": "Punekar News",
+      "title": "Pune: 60,000 Customers Lost Their Electricity Due To A Cat In Bhosari And Akurdi",
+      "url": "https://www.punekarnews.in/pune-60000-customers-lost-their-electricity-due-to-a-cat-in-bhosari-and-akurdi/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.lokmattimes.com/pune/power-outage-affects-at-least-60000-consumers-in-pimpri-chinchwad-due-to-cat-a473",
+      "published": "2022-03-23",
+      "publisher": "Lokmat Times",
+      "title": "Power outage affects at least 60,000 consumers in Pimpri Chinchwad due to Cat",
+      "url": "https://www.lokmattimes.com/pune/power-outage-affects-at-least-60000-consumers-in-pimpri-chinchwad-due-to-cat-a473",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "cat",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 60000,
+    "date": "2022-03-23",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a cat climbed on the transformer at around 5:30 am",
+      "60,000 customers lost their electricity"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Pimpri-Chinchwad",
+      "country": "IN",
+      "region": "Maharashtra"
+    },
+    "targets": [
+      "industry"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "IN",
+        "geonames_id": 7626690,
+        "lat": 18.61867,
+        "lon": 73.80375,
+        "name": "Pimpri-Chinchwad",
+        "population": 1727692,
+        "region": "Maharashtra"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 7626690,
+      "lat": 18.61867,
+      "lon": 73.80375,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-193690746c"
+}

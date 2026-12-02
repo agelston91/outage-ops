@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.odt.co.nz/news/dunedin/power-outage-caused-by-possum-p8c6z35b",
+      "published": "2022-06-07T23:07:22Z",
+      "publisher": "Otago Daily Times",
+      "title": "Power outage caused by possum",
+      "url": "https://www.odt.co.nz/news/dunedin/power-outage-caused-by-possum-p8c6z35b",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "possum",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": null,
+    "date": "2022-06-07",
+    "date_basis": "text",
+    "duration_min": 65,
+    "evidence": [
+      "a possum had become caught in live wires",
+      "power in the area was out from about 11.50pm to 12.55am"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Wingatui",
+      "country": "NZ",
+      "region": "Otago"
+    },
+    "targets": [
+      "rail"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NZ",
+        "geonames_id": 2179017,
+        "lat": -45.88333,
+        "lon": 170.38333,
+        "name": "Wingatui",
+        "population": 1030,
+        "region": "Otago"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2179017,
+      "lat": -45.88333,
+      "lon": 170.38333,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-9d3c3ce8ae"
+}

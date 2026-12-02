@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://fairhavenneighborhoodnews.com/power-outage-caused-by-squirrel",
+      "published": "2022-08-17T23:55:24+00:00",
+      "publisher": "Fairhaven Neighborhood News",
+      "title": "Power outage caused by squirrel",
+      "url": "https://fairhavenneighborhoodnews.com/power-outage-caused-by-squirrel/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://fun107.com/fairhaven-explosion-squirrel-fire-power-outage",
+      "publisher": "FUN 107",
+      "title": "Fairhaven Explosion Causes Fire, Power Outage",
+      "url": "https://fun107.com/fairhaven-explosion-squirrel-fire-power-outage/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2022-08-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Eversource reported a squirrel shorted out two phases at a switch location",
+      "Eversource quickly restored power to Fairhaven in less than 10 minutes"
+    ],
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fairhaven",
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4936087,
+        "lat": 41.6376,
+        "lon": -70.90365,
+        "name": "Fairhaven",
+        "population": 16453,
+        "region": "Massachusetts"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4936087,
+      "lat": 41.6376,
+      "lon": -70.90365,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e57a29d075"
+}
