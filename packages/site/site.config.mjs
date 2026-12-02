@@ -5,7 +5,8 @@
 //   OO_PUBLIC_DIR     static files, including data/ from npm run build:data (default: public)
 //   OO_OUT_DIR        the build (default: dist)
 //   SITE_URL          the public URL, e.g. https://example.github.io/outage-ops/ (sets Astro's site and base)
-import { resolve } from "node:path";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const siteRoot = fileURLToPath(new URL(".", import.meta.url));
@@ -19,6 +20,23 @@ export function sitePaths(env = process.env) {
     publicDir: env.OO_PUBLIC_DIR ? resolve(env.OO_PUBLIC_DIR) : resolve(siteRoot, "public"),
     outDir: env.OO_OUT_DIR ? resolve(env.OO_OUT_DIR) : resolve(siteRoot, "dist"),
   };
+}
+
+/**
+ * Ids of the incident files that aren't published (merged or retracted): their pages say noindex, so they stay out
+ * of the sitemap.
+ * @param {string} dataDir
+ * @returns {string[]}
+ */
+export function unlistedIncidentIds(dataDir) {
+  const dir = join(dataDir, "incidents");
+  const ids = [];
+  for (const file of readdirSync(dir, { recursive: true })) {
+    if (!String(file).endsWith(".json")) continue;
+    const incident = JSON.parse(readFileSync(join(dir, String(file)), "utf8"));
+    if (incident.status !== "published") ids.push(incident.id);
+  }
+  return ids.sort();
 }
 
 /**

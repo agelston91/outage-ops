@@ -42,7 +42,7 @@ const firstPage = allIncidentProps().sort(newestFirst).slice(0, PAGE_SIZE).map((
     <section id="incident-list" class="incident-list" aria-labelledby="list-heading">
       <div class="list-head">
         <h2 id="list-heading">The outages as a list</h2>
-        <button type="button" id="oo-download-csv" class="button-secondary" hidden>Download CSV of this selection</button>
+        <button type="button" id="oo-download-csv" class="button-secondary" disabled>Download CSV of this selection</button>
         <a href={href("data/")}>All the data</a>
       </div>
       <p class="list-status" data-list-status>

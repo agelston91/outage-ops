@@ -11,6 +11,7 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
     "@oo/pipeline": "*",
     "@oo/schema": "*",
     "astro": "^7.4.14",

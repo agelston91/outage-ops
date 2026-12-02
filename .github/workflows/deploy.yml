@@ -1,0 +1,92 @@
+name: Deploy
+
+# Builds the site, publishes it to GitHub Pages, then checks the live site (docs/runbook.md).
+# Needs Settings → Pages → Build and deployment → Source: GitHub Actions.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/**"
+      - "data/incidents/**"
+      - "data/reference/**"
+  # Daily, so "Updated" on the site stays current.
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - id: pages
+        uses: actions/configure-pages@v6
+      - run: npm ci
+      - run: npm run check
+      - run: npm run validate
+      - name: Build
+        run: npm run build
+        env:
+          # The Pages address, with the repository's path for a project site (https://<owner>.github.io/<repo>/).
+          SITE_URL: ${{ steps.pages.outputs.base_url }}/
+          PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: packages/site/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5
+
+  check:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Browser smoke tests against the live site
+        run: npm run test:e2e
+        env:
+          OO_E2E: deployed
+          OO_E2E_BASE_URL: ${{ needs.deploy.outputs.page_url }}
+      - name: Lighthouse (accessibility 95+ on both pages; performance 80+ on the map, 90+ on the scoreboard)
+        run: |
+          status=0
+          npx lhci autorun --collect.url="${PAGE_URL}" --collect.url="${PAGE_URL}scoreboard/" || status=$?
+          node scripts/lighthouse-summary.mjs
+          exit $status
+        env:
+          PAGE_URL: ${{ needs.deploy.outputs.page_url }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          if-no-files-found: ignore

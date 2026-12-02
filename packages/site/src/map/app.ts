@@ -79,8 +79,9 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
     render();
     remember();
   });
+  // The button is in the HTML from the start (disabled), so enabling it doesn't move the page.
   const csvButton = element<HTMLButtonElement>("oo-download-csv");
-  csvButton.hidden = false;
+  csvButton.disabled = false;
   csvButton.addEventListener("click", () => download("outages-selection.csv", toCsv(visible.features)));
 
   // On a narrow screen the panel folds away behind a "Filters" button.

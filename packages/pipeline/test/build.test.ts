@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import { CAUSES } from "@oo/schema";
 import { countField, csvField } from "../src/build/csv.ts";
 import { usFederalHoliday } from "../src/build/holidays.ts";
@@ -254,4 +255,7 @@ test("on the archive, the stats total equals the published count and deaths equa
   assert.equal(stats.fires, 154);
   assert.ok(existsSync(join(outDir, "years/1937.geojson")));
   assert.deepEqual(summary.warnings, []);
+  // T2.7: the map loads whole year files, so the largest must stay under 1 MB gzipped.
+  const gzipped = readdirSync(join(outDir, "years")).map((f) => gzipSync(readFileSync(join(outDir, "years", f))).length);
+  assert.ok(Math.max(...gzipped) < 1_000_000, `largest year file is ${Math.max(...gzipped)} bytes gzipped`);
 });

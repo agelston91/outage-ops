@@ -21,14 +21,16 @@
     "build:data": "node packages/pipeline/src/build/site-data.ts",
     "docs:schema": "node packages/schema/scripts/data-dictionary.ts",
     "save:cs1-map": "node scripts/save-cs1-map.mjs",
-    "dev": "npm run build:data && npm run dev -w @oo/site",
+    "dev": "npm run build:data && npm run dev -w @oo/site --",
     "build": "npm run build:data && npm run build -w @oo/site",
-    "preview": "npm run preview -w @oo/site",
+    "preview": "npm run preview -w @oo/site --",
     "test:e2e": "npm run test:e2e -w @oo/site",
+    "spot-check": "node scripts/spot-check.mjs",
     "review": "node -e \"console.error('Not built yet: the review desk arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\"",
     "intake": "node -e \"console.error('Not built yet: news intake arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\""
   },
   "devDependencies": {
+    "@lhci/cli": "^0.16.1",
     "@types/node": "^26.6.3",
     "typescript": "^7.0.2"
   }

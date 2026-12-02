@@ -2,7 +2,7 @@
 
 An open map of power outages and what caused them — squirrels, birds, storms, cars, cyberattacks and the rest — in the spirit of the old CyberSquirrel1 map. It starts from the 2,578-row CyberSquirrel1 archive and will grow with outages found in the news, each approved by a person before it is published.
 
-**Status:** Phase 0–1. The archive is imported: every row is an incident file in `data/incidents/` with coordinates from GeoNames. The public site, news intake and review desk come next (`docs/PLAN.md`).
+**Status:** Phases 0–2. The archive is imported (every row is an incident file in `data/incidents/` with coordinates from GeoNames) and the public site is built from it: a map with filters and a list, a scoreboard, a page per incident, and the data as CSV and GeoJSON. It is published to GitHub Pages at <https://agelston91.github.io/outage-ops/> (`docs/runbook.md`). News intake and the review desk come next (`docs/PLAN.md`).
 
 ## Quick start
 
@@ -34,6 +34,7 @@ On Windows, if the checkout sits in a deep folder, run `git config core.longpath
 | Path | What |
 | --- | --- |
 | `docs/DESIGN.md`, `docs/PLAN.md` | Design and the task cards |
+| `docs/runbook.md` | Deploying, rolling back and the monthly spot-check |
 | `docs/migration-report.md` | What the archive import changed, merged and could not place exactly |
 | `packages/schema` | zod schemas for incidents, sources and queue items; ids; reference data |
 | `packages/pipeline` | Archive import, GeoNames geocoder, validation, the site's data files |

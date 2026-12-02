@@ -13,3 +13,5 @@ playwright-report/
 .superpowers/
 *.log
 .DS_Store
+# Lighthouse CI results
+.lighthouseci/
