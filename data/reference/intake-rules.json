@@ -1,0 +1,60 @@
+{
+  "words": {
+    "electric": "power\\w*|electric\\w*|grid|hydro|energy|utility|utilities|transformers?|substations?|lightning|voltage|generators?|brownouts?|in the dark|lights? (?:out|go out|went out)|downed (?:lines?|wires?)|(?:power|utility) poles?|without (?:power|electricity)|duquesne light|pg&e|centerpoint|con ?ed(?:ison)?",
+    "service": "outages?|without service|restor\\w* (?:power|service)|cuts? (?:power|service)|customers",
+    "blackout": "blackouts?|black(?:s|ed)? out",
+    "animal": "squirrels?|beavers?|monkeys?|rats?|raccoons?|birds?|snakes?|possums?|opossums?|martens?|cats?|mice|mouse|bats?|rodents?|gophers?|iguanas?|crows?|ospreys?|owls?|hawks?|geese|goose|chew\\w*|gnaw\\w*|nest\\w*",
+    "weather": "storms?|winds?|ice|snow\\w*|hurricanes?|tornado\\w*|wildfires?|fires?|heat ?waves?|flood\\w*",
+    "product": "apps?|websites?|site|servers?|cloud|internet|wi-?fi|cellular|cell service|network|email|software|platform|it|aws|azure|microsoft|outlook|gmail|facebook|instagram|whatsapp|threads|tiktok|youtube|netflix|spotify|discord|slack|zoom|chatgpt|steam|playstation|xbox live|xbox|crowdstrike|cloudflare|at&t|verizon|t-mobile|comcast|xfinity"
+  },
+  "drop": [
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{service}}|{{blackout}})\\b).*\\bsquirrel hill\\b",
+      "reason": "Squirrel Hill, the Pittsburgh neighbourhood, with no outage in the headline"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{service}}|{{blackout}})\\b).*\\bsquirrel girl\\b",
+      "reason": "Squirrel Girl, the comic character"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{service}}|{{blackout}}|caus\\w*|blam\\w*)\\b).*\\b(?:flying squirrels|squirrels? (?:brewing|brewery|beer|ales?|ipa))\\b",
+      "reason": "a team or brewery named after squirrels, with no outage in the headline"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{animal}}|outages?)\\b).*(?:\\b(?:blackout (?:rules?|dates?|policy|restrictions?)|(?:tv|television|broadcast|media|news|information|communications?|directv|carriage|streaming|channels?) blackouts?)\\b|\\b(?:dish|directv|spectrum|comcast|xfinity|youtube tv|hulu|sling|fubo)\\b.*\\bblackouts?\\b|\\b(?:games?|match(?:es)?|broadcasts?|telecasts?) (?:is |was |will be )?blacked out\\b)",
+      "reason": "a TV, sports, media or booking blackout, not a power cut"
+    },
+    {
+      "pattern": "\\b(?:offensive|scoring|hitting|batting|home run|homer) power outage\\b|\\bpower outage at the plate\\b",
+      "reason": "a power outage in the sporting sense"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:delay\\w*|halt\\w*|suspend\\w*|postpone\\w*|stadium|field|park|arena|dome)\\b).*\\bpower outages?\\b.*\\b(?:in|after) (?:a )?(?:loss|defeat)\\b(?! of)",
+      "reason": "a power outage in the sporting sense"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:delay\\w*|halt\\w*|suspend\\w*|postpone\\w*|stadium|field|park|arena|dome|lights?|fans|customers|without|homes)\\b).*\\bpower outage\\b.*\\b(?:homerless|homers?|home runs?|slump|bats)\\b",
+      "reason": "a power outage in the sporting sense"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{blackout}}|{{animal}}|{{weather}})\\b).*\\b(?:{{product}}) (?:outages?|(?:is |goes |went )?down)\\b",
+      "reason": "an app, website or network outage with no electric cause in the headline"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{animal}}|{{weather}}|outages?)\\b).*\\b(?:internet|phone|cell|telecom) blackouts?\\b",
+      "reason": "an internet or phone shutdown with no electric cause in the headline"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{service}})\\b).*\\bblackout(?:\\s*-\\s*|\\s+)(?:(?:roller|window|thermal|cellular|curtain|blind) )?(?:curtains?|blinds?|shades?|drapes?|liners?)\\b",
+      "reason": "blackout curtains and blinds"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{service}})\\b).*\\bblackout (?:poetry|tattoos?|drunk|drinking)\\b",
+      "reason": "a blackout in another sense: drinking, poetry, tattoos"
+    },
+    {
+      "pattern": "^(?!.*\\b(?:{{electric}}|{{service}})\\b)(?=.*\\b(?:bars?|drink\\w*|thanksgiving|alcohol|binge|part(?:y|ies))\\b).*\\bblackout wednesday\\b",
+      "reason": "Blackout Wednesday, the night before Thanksgiving"
+    }
+  ]
+}

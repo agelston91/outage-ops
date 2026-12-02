@@ -26,13 +26,15 @@ An open, public map of power outages and what caused them: squirrels, birds, sto
 | `npm run build` | `build:data`, then the static site into `packages/site/dist/`. `SITE_URL=https://user.github.io/repo/` sets the site's base path |
 | `npm run dev` / `npm run preview` | `build:data`, then the Astro dev server / serves `packages/site/dist/` |
 | `npm run test:e2e` | Playwright browser tests. By default they build a test site from `packages/site/tests/fixtures/data` into `packages/site/.e2e/` (under `/oo-test/`, with test hooks). `OO_E2E=archive` tests `dist/` instead (run `npm run build` first); `OO_E2E=deployed OO_E2E_BASE_URL=<url>` runs the `@smoke` tests against a live site |
-| `npm run intake -- --since 6h` | News intake over a window (`6h`, `90m`, `2d` or an ISO time; `--until` ends it). Sources and queries are in `config/intake.json`. So far only `--sources-only` runs: it prints how many articles each source found and how many are new. `--dry-run` writes nothing |
+| `npm run intake -- --since 6h` | News intake over a window (`6h`, `90m`, `2d` or an ISO time; `--until` ends it). Sources and queries are in `config/intake.json`. A plain run screens the sources: it skips links already seen, applies the pre-filter (`data/reference/intake-rules.json`) and groups copies of one story, prints the drops and copy groups (`--list` also prints every kept story), and appends the run's line to `data/runs/<YYYY-MM>.jsonl`, even when a source fails. Until T3.4 it stops after the pre-filter. `--dry-run` writes nothing; `--sources-only` only counts each source's articles and how many are new |
 
 ## News intake (packages/pipeline/src/intake)
 
 - Every request goes through `makeHttp` (`http.ts`): it sends `User-Agent: OutageOps/0.1 (+<site URL>/about/)`, keeps GDELT to one request every 5 seconds, reads the whole body (capped) inside its timeout, and retries 429, 502–504 and dropped connections with a doubling wait. A Retry-After over two minutes is not waited out: the reply comes back to be reported. GDELT reports bad queries and its limit as plain text, which `fetchGdelt` turns into errors.
 - An article is recognised by `canonicalUrl` (`canonical.ts`), which keeps every non-tracking query pair byte for byte. `loadSeen` collects every canonical link already in incidents, the queue and the rejected logs, so nothing is read twice.
-- Feeds are read without an XML library (`sources/rss.ts`), with linear scans only: a hostile feed can't make the reader backtrack. Everything taken from a feed or GDELT is text, escaped wherever it reaches HTML.
+- Feeds are read without an XML library (`sources/rss.ts`), with linear scans only: a hostile feed can't make the reader backtrack. Everything taken from a feed or GDELT is text, with control characters removed, escaped wherever it reaches HTML.
+- The pre-filter drops a story for good, so every rule in `intake-rules.json` starts with a guard: a headline that also has outage words (`words.electric`, `words.service`…) is kept for the model. A guard leaves out its own rule's trigger ("TV blackout" can't be guarded by "blackout"). `test/fixtures/prefilter-headlines.json` must stay right: no real outage dropped, and no archive title either.
+- Copy grouping (`precluster.ts`) is strict, because a wrong join hides a follow-up: a headline joins a group only when it matches every member, has no conflicting number, and is within 48 hours of the group's first article.
 
 ## The site (packages/site)
 

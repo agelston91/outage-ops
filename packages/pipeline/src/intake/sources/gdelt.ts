@@ -42,7 +42,8 @@ function toArticle(row: Row): Article | undefined {
     canonical,
     title,
     ...(published ? { published } : {}),
-    domain: text(row.domain)?.toLowerCase().replace(/^www\./, "") ?? domainOf(canonical),
+    // GDELT's domain field, when it is a plain host name; otherwise the link's own.
+    domain: /^[a-z0-9.-]+$/.test(text(row.domain)?.toLowerCase() ?? "") ? (text(row.domain) as string).toLowerCase().replace(/^www\./, "") : domainOf(canonical),
     ...(language ? { language } : {}),
     ...(sourceCountry ? { sourceCountry } : {}),
     via: "gdelt",

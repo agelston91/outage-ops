@@ -1,21 +1,25 @@
-// npm run intake -- --since 6h [--until <time>] [--dry-run] [--sources-only]
-// Finds new outage stories. T3.1 builds the first step, the news sources; the pre-filter, extraction, placing and
-// the queue follow in T3.2 to T3.5 (docs/PLAN.md).
+// npm run intake -- --since 6h [--until <time>] [--dry-run] [--sources-only] [--list]
+// Finds new outage stories. Built so far: the news sources (T3.1), then links already seen, the pre-filter and
+// copies of one story (T3.2). Extraction, placing and the queue follow in T3.4 and T3.5 (docs/PLAN.md).
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { isMainModule } from "../main.ts";
 import { loadIntakeConfig } from "./config.ts";
 import type { IntakeConfig } from "./config.ts";
 import { makeHttp, userAgent } from "./http.ts";
+import { loadIntakeRules } from "./prefilter.ts";
+import type { IntakeRules } from "./prefilter.ts";
+import { appendRunLine, screen } from "./screen.ts";
+import type { RunLine, Screened } from "./screen.ts";
 import { loadSeen } from "./seen.ts";
 import { fetchGdelt } from "./sources/gdelt.ts";
 import { fetchFeed } from "./sources/rss.ts";
 import type { Article, HttpGet } from "./types.ts";
 
-export type IntakeArgs = { since: Date; until: Date; dryRun: boolean; sourcesOnly: boolean };
+export type IntakeArgs = { since: Date; until: Date; dryRun: boolean; sourcesOnly: boolean; list: boolean };
 
 const UNITS = { m: 60_000, h: 3_600_000, d: 86_400_000 } as const;
-const FLAGS = new Set(["--since", "--until", "--dry-run", "--sources-only"]);
+const FLAGS = new Set(["--since", "--until", "--dry-run", "--sources-only", "--list"]);
 const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
 
 /** "6h", "90m" or "2d" before `now`, or an ISO 8601 date or time. Impossible dates (2026-11-31) are refused. */
@@ -41,7 +45,7 @@ export function parseIntakeArgs(argv: string[], now = new Date()): IntakeArgs {
   const values = new Map<string, string>();
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i] as string;
-    if (!FLAGS.has(arg)) throw new Error(`unknown argument "${arg}"; use --since, --until, --dry-run or --sources-only`);
+    if (!FLAGS.has(arg)) throw new Error(`unknown argument "${arg}"; use --since, --until, --dry-run, --sources-only or --list`);
     if (arg === "--since" || arg === "--until") {
       const value = argv[++i];
       if (!value || value.startsWith("--")) throw new Error(`${arg} needs a value, e.g. ${arg} 6h`);
@@ -54,7 +58,7 @@ export function parseIntakeArgs(argv: string[], now = new Date()): IntakeArgs {
   const untilText = values.get("--until");
   const until = untilText ? parseWhen(untilText, now, "--until") : now;
   if (since.getTime() >= until.getTime()) throw new Error("--since must be before --until");
-  return { since, until, dryRun: argv.includes("--dry-run"), sourcesOnly: argv.includes("--sources-only") };
+  return { since, until, dryRun: argv.includes("--dry-run"), sourcesOnly: argv.includes("--sources-only"), list: argv.includes("--list") };
 }
 
 /** A source's articles, its warnings (parts of the window that failed, windows still full), or why it failed. */
@@ -96,13 +100,102 @@ export async function fetchSources(
   return results;
 }
 
-async function main(): Promise<void> {
-  const args = parseIntakeArgs(process.argv.slice(2));
-  if (!args.sourcesOnly) {
-    console.error("Only --sources-only works so far; the rest of intake arrives with T3.2 to T3.5 (docs/PLAN.md).");
-    process.exitCode = 2;
-    return;
+export type ScreenOptions = {
+  config: IntakeConfig;
+  rules: IntakeRules;
+  dataDir: string;
+  since: Date;
+  until: Date;
+  http: { gdelt: HttpGet; feeds: HttpGet };
+  now?: Date;
+};
+
+/**
+ * Every step before the model: the sources, links already seen, the pre-filter and copies of one story, and the
+ * run's line with its drops and their reasons. Nothing is written: the caller appends the line once, at the end of
+ * the run, so the later steps (T3.4, T3.5) can add what they did to it first.
+ */
+export async function screenSources(opts: ScreenOptions): Promise<{ results: SourceResult[]; screened: Screened; line: RunLine }> {
+  const results = await fetchSources(opts.config, opts.since, opts.until, opts.http);
+  const screened = screen(
+    results.flatMap((r) => r.articles),
+    await loadSeen(opts.dataDir),
+    opts.rules,
+  );
+  const line: RunLine = {
+    at: iso(opts.now ?? new Date()),
+    since: iso(opts.since),
+    until: iso(opts.until),
+    sources: results.map((r) => ({
+      name: r.name,
+      articles: r.articles.length,
+      ...(r.warnings ? { warnings: r.warnings } : {}),
+      ...(r.error ? { error: r.error } : {}),
+    })),
+    articles: screened.articles,
+    fresh: screened.fresh,
+    prefiltered: screened.drops.length,
+    groups: screened.groups.length,
+    drops: screened.drops,
+  };
+  return { results, screened, line };
+}
+
+/** What the CLI works with; tests pass fakes. */
+export type IntakeDeps = {
+  dataDir: string;
+  config: IntakeConfig;
+  rules: IntakeRules;
+  http: { gdelt: HttpGet; feeds: HttpGet };
+  now?: Date;
+  print?: (line: string) => void;
+};
+
+/**
+ * The CLI: parses the arguments, runs what is built so far, prints a report and returns the exit code: 0, or 1
+ * when a source failed. A plain run appends its line to data/runs/ even when a source failed; --dry-run writes
+ * nothing.
+ */
+export async function intake(argv: string[], deps: IntakeDeps): Promise<number> {
+  const print = deps.print ?? ((line: string) => console.log(line));
+  const now = deps.now ?? new Date();
+  const args = parseIntakeArgs(argv, now);
+  const { config, http, dataDir } = deps;
+  const report = (results: SourceResult[]) => {
+    for (const r of results) {
+      print(`  ${r.name}: ${r.error ? `failed: ${r.error}` : `${r.articles.length} article(s)`}`);
+      for (const w of r.warnings ?? []) print(`    ${w}`);
+    }
+    if (config.feeds.length === 0) print("  feeds: none configured (Google Alerts feed links go in config/intake.json)");
+  };
+  print(`News sources, ${iso(args.since)} to ${iso(args.until)}${args.dryRun ? " (dry run)" : ""}:`);
+  if (args.sourcesOnly) {
+    const results = await fetchSources(config, args.since, args.until, http);
+    report(results);
+    const seen = await loadSeen(dataDir);
+    const links = new Set(results.flatMap((r) => r.articles.map((a) => a.canonical)));
+    const fresh = [...links].filter((c) => !seen.has(c)).length;
+    print(`  total: ${links.size} link(s), ${links.size - fresh} already seen, ${fresh} new`);
+    return results.some((r) => r.error) ? 1 : 0;
   }
+  const { results, screened, line } = await screenSources({ config, rules: deps.rules, dataDir, since: args.since, until: args.until, http, now });
+  report(results);
+  print(`${line.articles} link(s), ${line.fresh} new; the pre-filter dropped ${line.prefiltered}, leaving ${line.groups} story group(s).`);
+  for (const d of screened.drops) print(`  dropped: ${d.title} (${d.reason})`);
+  for (const g of screened.groups) {
+    const first = g[0] as Article;
+    if (g.length > 1) print(`  ${g.length} copies: ${g.map((a) => a.domain).join(", ")}: ${first.title}`);
+    else if (args.list) print(`  kept: ${first.title} (${first.domain}${first.language && first.language !== "English" ? `, ${first.language}` : ""})`);
+  }
+  if (args.dryRun) print("Dry run: nothing written.");
+  else {
+    await appendRunLine(dataDir, line);
+    print("Run logged in data/runs/. Extraction arrives with T3.4; this run stops after the pre-filter.");
+  }
+  return results.some((r) => r.error) ? 1 : 0;
+}
+
+async function main(): Promise<void> {
   const root = fileURLToPath(new URL("../../../../", import.meta.url));
   const config = loadIntakeConfig();
   const agent = userAgent(config.siteUrl);
@@ -115,18 +208,7 @@ async function main(): Promise<void> {
     }),
     feeds: makeHttp({ userAgent: agent }),
   };
-  const results = await fetchSources(config, args.since, args.until, http);
-  const seen = await loadSeen(join(root, "data"));
-  console.log(`News sources, ${iso(args.since)} to ${iso(args.until)}${args.dryRun ? " (dry run)" : ""}:`);
-  for (const r of results) {
-    console.log(`  ${r.name}: ${r.error ? `failed: ${r.error}` : `${r.articles.length} article(s)`}`);
-    for (const w of r.warnings ?? []) console.log(`    ${w}`);
-  }
-  if (config.feeds.length === 0) console.log("  feeds: none configured (Google Alerts feed links go in config/intake.json)");
-  const links = new Set(results.flatMap((r) => r.articles.map((a) => a.canonical)));
-  const fresh = [...links].filter((c) => !seen.has(c)).length;
-  console.log(`  total: ${links.size} link(s), ${links.size - fresh} already seen, ${fresh} new`);
-  if (results.some((r) => r.error)) process.exitCode = 1;
+  process.exitCode = await intake(process.argv.slice(2), { dataDir: join(root, "data"), config, rules: loadIntakeRules(), http });
 }
 
 if (isMainModule(import.meta.url)) {

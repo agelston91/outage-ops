@@ -51,7 +51,9 @@ function decodeWith(named: Record<string, string>, s: string): string {
   return s.replace(/&(#[xX][0-9a-fA-F]+|#\d+|[a-zA-Z][a-zA-Z0-9]*);/g, (whole, ref: string) => {
     if (ref.startsWith("#")) {
       const code = ref[1] === "x" || ref[1] === "X" ? Number.parseInt(ref.slice(2), 16) : Number.parseInt(ref.slice(1), 10);
-      const ok = Number.isInteger(code) && code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff);
+      // Control characters (an escape sequence spelled &#27;[2K) stay as written: they'd reach a terminal or a log.
+      const control = (code < 0x20 && code !== 0x09 && code !== 0x0a && code !== 0x0d) || (code >= 0x7f && code <= 0x9f);
+      const ok = Number.isInteger(code) && code > 0 && code <= 0x10ffff && (code < 0xd800 || code > 0xdfff) && !control;
       return ok ? String.fromCodePoint(code) : whole;
     }
     return named[ref] ?? whole;
@@ -69,8 +71,12 @@ export function stripTags(s: string): string {
   return s.replace(/<\/?([a-zA-Z][a-zA-Z0-9]*)\b[^<>]*>/g, (_tag, name: string) => (INLINE.test(name) ? "" : " "));
 }
 
-/** Collapses runs of whitespace, no-break spaces included, and trims. */
-export const squeeze = (s: string) => s.replace(/[\s ]+/g, " ").trim();
+/** Removes control characters, collapses runs of whitespace (no-break spaces included) and trims. */
+export const squeeze = (s: string) =>
+  s
+    .replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f-\u009f]/g, "")
+    .replace(/[\s ]+/g, " ")
+    .trim();
 
 /** Text from an HTML fragment: tags out, entities decoded, spaces collapsed. */
 export const textFromHtml = (html: string) => squeeze(decodeEntities(stripTags(html)));

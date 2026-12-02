@@ -389,7 +389,7 @@ Also: `popupHtml` keeps a Cyrillic and emoji title intact; only `<`, `>`, `&` an
 - `prefilter(a: Article, rules: IntakeRules): { keep: boolean; reason?: string }`
 - `preclusterByTitle(articles: Article[]): Article[][]`: titles compared as word sets, lower-cased, without punctuation or outlet names; Jaccard similarity of at least 0.8 within 48 hours makes one group, earliest first
 
-**Types:** `IntakeRules = { drop: { pattern: string; reason: string }[] }`: case-insensitive regular expressions tested against the title.
+**Types:** `IntakeRules = { words?: Record<string, string>; drop: { pattern: string; reason: string }[] }`: case-insensitive regular expressions tested against the title. `words` (added in T3.2) are named word lists a pattern uses as `{{name}}`, so each rule's guard, the outage words that keep a headline whatever else it says, is written once.
 
 **Rules:** drop only clear non-matches, because the model makes the real call. CS1's false friends (Squirrel Hill, Squirrel Girl, squirrel-named teams and breweries); TV and sports blackouts ("blackout rule", "blackout dates", "media blackout"); figurative power outages in sports; app and website outages with no electric cause; blackout curtains. Keep every non-English title for the model to judge.
 

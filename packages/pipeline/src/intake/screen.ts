@@ -1,0 +1,75 @@
+// The steps before any model call: one article per link, skip links already met, the pre-filter, and copies of
+// one story grouped. Then the run log, where every run's counts and drops are kept.
+import { mkdir, open } from "node:fs/promises";
+import { dirname, join } from "node:path";
+import { preclusterByTitle } from "./precluster.ts";
+import { prefilter } from "./prefilter.ts";
+import type { IntakeRules } from "./prefilter.ts";
+import type { Article } from "./types.ts";
+
+/** An article the pre-filter dropped, and why. */
+export type Drop = { canonical: string; title: string; reason: string };
+
+export type Screened = {
+  /** Articles from every source, one per canonical link. */
+  articles: number;
+  /** Of those, the links not met before. */
+  fresh: number;
+  /** Fresh articles the pre-filter dropped, each with its reason. */
+  drops: Drop[];
+  /** The articles kept, copies of one headline grouped together, earliest first. */
+  groups: Article[][];
+};
+
+/** The first source to report a link wins, so a GDELT article and its feed copy count once. */
+export function screen(found: Article[], seen: Set<string>, rules: IntakeRules): Screened {
+  const unique = new Map<string, Article>();
+  for (const a of found) if (!unique.has(a.canonical)) unique.set(a.canonical, a);
+  const fresh = [...unique.values()].filter((a) => !seen.has(a.canonical));
+  const drops: Drop[] = [];
+  const kept: Article[] = [];
+  for (const a of fresh) {
+    const verdict = prefilter(a, rules);
+    if (verdict.keep) kept.push(a);
+    else drops.push({ canonical: a.canonical, title: a.title, reason: verdict.reason ?? "pre-filter" });
+  }
+  return { articles: unique.size, fresh: fresh.length, drops, groups: preclusterByTitle(kept) };
+}
+
+/** One line of data/runs/<YYYY-MM>.jsonl. T3.5 adds what extraction and the queue did. */
+export type RunLine = {
+  at: string;
+  since: string;
+  until: string;
+  sources: { name: string; articles: number; warnings?: string[]; error?: string }[];
+  articles: number;
+  fresh: number;
+  prefiltered: number;
+  groups: number;
+  drops: Drop[];
+};
+
+/**
+ * Appends the run's line to data/runs/<YYYY-MM>.jsonl (by the run's own time) and returns the file. The line is
+ * one write; after a line an earlier run left cut off, it starts on a line of its own.
+ */
+export async function appendRunLine(dataDir: string, line: RunLine): Promise<string> {
+  const file = join(dataDir, "runs", `${line.at.slice(0, 7)}.jsonl`);
+  await mkdir(dirname(file), { recursive: true });
+  const handle = await open(file, "a+");
+  try {
+    const { size } = await handle.stat();
+    let lead = "";
+    if (size > 0) {
+      const last = Buffer.alloc(1);
+      await handle.read(last, 0, 1, size - 1);
+      if (last[0] !== 0x0a) lead = "\n";
+    }
+    const bytes = Buffer.from(`${lead}${JSON.stringify(line)}\n`);
+    const { bytesWritten } = await handle.write(bytes, 0, bytes.length, null);
+    if (bytesWritten !== bytes.length) throw new Error(`${file}: wrote ${bytesWritten} of ${bytes.length} bytes`);
+  } finally {
+    await handle.close();
+  }
+  return file;
+}

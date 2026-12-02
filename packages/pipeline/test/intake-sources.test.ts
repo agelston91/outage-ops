@@ -238,7 +238,9 @@ test("the intake config names a GDELT query for the US and one for Canada, and t
     until: now,
     dryRun: true,
     sourcesOnly: true,
+    list: false,
   });
+  assert.equal(parseIntakeArgs(["--since", "6h", "--list"], now).list, true);
   assert.equal(parseIntakeArgs(["--since", "2026-12-01T00:00:00Z", "--until", "90m"], now).until.toISOString(), "2026-12-02T10:30:00.000Z");
   assert.throws(() => parseIntakeArgs([], now), /--since is required/);
   assert.throws(() => parseIntakeArgs(["--since", "yesterday"], now), /--since: "yesterday"/);
@@ -260,6 +262,13 @@ test("a link gets one canonical with or without tracking: the rest of the query 
   assert.equal(canonicalUrl(pairs[0] as string), pairs[0]);
   assert.equal(canonicalUrl("https://n.example/story?amp&fbclid=1"), "https://n.example/story?amp");
   assert.equal(canonicalUrl("https://n.example/a?utm_source=x&&b=2&"), "https://n.example/a?b=2");
+});
+
+test("control characters never survive into a title or a snippet, spelled as references or raw", () => {
+  assert.equal(tidyTitle("NFL ends TV blackout rule &#27;[2K&#x1b;[1A"), "NFL ends TV blackout rule &#27;[2K&#x1b;[1A");
+  assert.equal(tidyTitle("Storm\u001b]52;c;eA==\u0007 leaves 3,000 without power"), "Storm]52;c;eA== leaves 3,000 without power");
+  assert.equal(tidyTitle("Line one\nline two\ttabbed"), "Line one line two tabbed");
+  assert.equal(tidyTitle("Caf&#233; &#8212; d&#xE9;j&#xE0; vu"), "Café — déjà vu");
 });
 
 test("tidyTitle takes out the space before punctuation and never joins numbers", () => {
