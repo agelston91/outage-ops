@@ -20,13 +20,21 @@ function overridesFile(body = ""): string {
   return path;
 }
 
-async function run(dataDir: string, overridesPath = overridesFile()) {
+const CORRECTIONS_HEADER = "cs1_row,field,value,source,note\n";
+function correctionsFile(body: string): string {
+  const path = join(mkdtempSync(join(tmpdir(), "oo-corrections-")), "corrections.csv");
+  writeFileSync(path, CORRECTIONS_HEADER + body);
+  return path;
+}
+
+async function run(dataDir: string, overridesPath = overridesFile(), correctionsPath?: string) {
   return migrateCs1({
     csvPath: here("./fixtures/cs1-30.csv"),
     dataDir,
     referenceDir,
     geonamesDir: here("./fixtures/geonames-cs1-30/"),
     overridesPath,
+    ...(correctionsPath ? { correctionsPath } : {}),
     reportPath: join(dataDir, "migration-report.md"),
   });
 }
@@ -89,6 +97,36 @@ test("an overrides row moves a low-confidence place to city precision", async ()
   const after = await run(dataDir, overridesFile(`${city},${region},${country},45.5,-73.5,city,test\n`));
   assert.equal(after.byPrecision.city, before.byPrecision.city + 1);
   assert.deepEqual(read(dataDir, incidentPath(coarse)).geo, { lat: 45.5, lon: -73.5, precision: "city", source: "override" });
+});
+
+test("a corrections line fixes an archive row from its source, and the notes and the report say so", async () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "oo-migrate-"));
+  const story = "https://example.com/columbia-outage";
+  await run(
+    dataDir,
+    overridesFile(),
+    correctionsFile(
+      `1,date,2020-11-18,${story},the story says the outage began on 18 November\n` +
+        `1,customers,1500,${story},the utility counted 1500 customers\n`,
+    ),
+  );
+  const fixed = read(dataDir, "incidents/2020/11/cs1-0001.json");
+  assert.equal(fixed.date, "2020-11-18");
+  assert.equal(fixed.customers, 1500);
+  assert.match(fixed.notes, /Corrected from the source: the story says the outage began on 18 November; the utility counted 1500 customers$/);
+  assert.deepEqual(fixed.sources.at(-1), { url: story, publisher: "example.com" });
+  assert.deepEqual(validateIncidents(dataDir, referenceDir).errors, []);
+  const report = readFileSync(join(dataDir, "migration-report.md"), "utf8");
+  assert.match(report, /\| Corrected from their sources \(data\/overrides\/corrections\.csv\) \| 1 \|/);
+  assert.match(report, /- cs1-0001: date 2020-11-17 → 2020-11-18; customers .+ → 1500 \(https:\/\/example\.com\/columbia-outage\)/);
+});
+
+test("a correction for a row the archive doesn't have stops the migration", async () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "oo-migrate-"));
+  await assert.rejects(
+    run(dataDir, overridesFile(), correctionsFile("2999,date,2020-11-18,https://example.com/a,the story says so\n")),
+    /corrections: row 2999 is not in the archive/,
+  );
 });
 
 const draft = (row: number, extra: Partial<IncidentDraft> = {}): IncidentDraft => ({

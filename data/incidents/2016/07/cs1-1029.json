@@ -2,7 +2,7 @@
   "agent": "squirrel",
   "cause": "animal",
   "cs1_row": 1029,
-  "customers": null,
+  "customers": 3700,
   "date": "2016-07-08",
   "date_precision": "day",
   "duration_min": null,
@@ -14,6 +14,7 @@
     "source": "geonames"
   },
   "id": "cs1-1029",
+  "notes": "Corrected from the source: 3,700 Flathead Electric Cooperative members lost power from about 7:50 a.m., and it was back by 10 a.m.",
   "origin": "cs1",
   "place": {
     "city": "Kalispell",
@@ -27,6 +28,10 @@
       },
       "publisher": "dailyinterlake.com",
       "url": "http://www.dailyinterlake.com/news/local_montana/power-restored-after-squirrel-caused-outage/article_bfd3f1c6-451d-11e6-9136-4b4b5d11f7ae.html"
+    },
+    {
+      "publisher": "dailyinterlake.com",
+      "url": "https://dailyinterlake.com/news/2016/jul/08/power-restored-after-squirrel-caused-outage-6/"
     }
   ],
   "status": "published",
