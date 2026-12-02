@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://manlyobserver.com.au/flying-fox-causes-power-outage-across-manly-and-fairlight",
+      "published": "2025-10-17T09:59:27+00:00",
+      "publisher": "Manly Observer",
+      "title": "Flying Fox Causes Power Outage Across Manly and Fairlight",
+      "url": "https://manlyobserver.com.au/flying-fox-causes-power-outage-across-manly-and-fairlight/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bat",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 3000,
+    "date": "2025-10-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a mother flying fox and her baby became tangled in power lines",
+      "leaving more than 3,000 properties without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Manly",
+      "country": "AU",
+      "region": "NSW"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "AU",
+        "geonames_id": 2158867,
+        "lat": -33.79798,
+        "lon": 151.28826,
+        "name": "Manly",
+        "population": 16170,
+        "region": "New South Wales"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2158867,
+      "lat": -33.79798,
+      "lon": 151.28826,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-144e2a719b"
+}

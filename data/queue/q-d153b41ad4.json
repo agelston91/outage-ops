@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newcastleherald.com.au/story/8899704/possum-causes-early-morning-power-outage-in-mayfield",
+      "published": "2025-02-23T03:16:00+00:00",
+      "publisher": "Newcastle Herald",
+      "title": "Possum puts out power for thousands in Mayfield",
+      "url": "https://www.newcastleherald.com.au/story/8899704/possum-causes-early-morning-power-outage-in-mayfield/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "possum",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 2000,
+    "date": "2025-02-23",
+    "date_basis": "text",
+    "duration_min": 45,
+    "evidence": [
+      "a possum had hit the wires on Macquarie and Fitzroy streets",
+      "Ausgrid worked to restore power to 2000 homes"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Mayfield",
+      "country": "AU",
+      "region": "NSW"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "AU",
+        "geonames_id": 10103855,
+        "lat": -32.89793,
+        "lon": 151.73613,
+        "name": "Mayfield",
+        "population": 9218,
+        "region": "New South Wales"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 10103855,
+      "lat": -32.89793,
+      "lon": 151.73613,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d153b41ad4"
+}

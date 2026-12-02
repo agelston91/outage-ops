@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wymt.com/2025/06/19/unusual-cause-suspected-harlan-transformer-fire",
+      "published": "2025-06-19T22:25:36.642Z",
+      "publisher": "WYMT",
+      "title": "Unusual cause suspected in Harlan transformer fire",
+      "url": "https://www.wymt.com/2025/06/19/unusual-cause-suspected-harlan-transformer-fire/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 6600,
+    "date": "2025-06-18",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "We did find a dead squirrel that possibly could be to blame",
+      "triggering outages for approximately 6,600 customers"
+    ],
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Harlan",
+      "country": "US",
+      "region": "KY"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4294072,
+        "lat": 36.84314,
+        "lon": -83.32185,
+        "name": "Harlan",
+        "population": 1639,
+        "region": "Kentucky"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4294072,
+      "lat": 36.84314,
+      "lon": -83.32185,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4778995062"
+}

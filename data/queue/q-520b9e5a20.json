@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.myradioworks.net/post/federated-restores-power-after-monday-outage-in-some-areas",
+      "published": "2025-04-22T18:51:49.457Z",
+      "publisher": "Radio Works",
+      "title": "Federated restores power after Monday outage in some areas",
+      "url": "https://www.myradioworks.net/post/federated-restores-power-after-monday-outage-in-some-areas",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 617,
+    "date": "2025-04-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A bird landed on the substation equipment, which caused a large arc",
+      "About 617 Federated Rural Electric members"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Heron Lake",
+      "country": "US",
+      "region": "MN"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5029962,
+        "lat": 43.79496,
+        "lon": -95.32028,
+        "name": "Heron Lake",
+        "population": 676,
+        "region": "Minnesota"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5029962,
+      "lat": 43.79496,
+      "lon": -95.32028,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-520b9e5a20"
+}

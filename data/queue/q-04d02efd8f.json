@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/barrie/article/unexpected-visitor-causes-innisfil-power-outage",
+      "published": "2025-04-15T21:40:37.29Z",
+      "publisher": "CTV News",
+      "title": "Unexpected visitor causes Innisfil power outage",
+      "url": "https://www.ctvnews.ca/barrie/article/unexpected-visitor-causes-innisfil-power-outage/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 8500,
+    "date": "2025-04-14",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Around 8,500 InnPower customers in Innisfil experienced an unexpected power outage",
+      "An osprey attempting to nest on a key supply circuit"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Innisfil",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5983433,
+        "lat": 44.30011,
+        "lon": -79.64964,
+        "name": "Innisfil",
+        "population": 43326,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5983433,
+      "lat": 44.30011,
+      "lon": -79.64964,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-04d02efd8f"
+}

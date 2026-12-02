@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/why-did-nearly-3-000-213955191.html",
+      "published": "2025-01-27T21:39:55Z",
+      "publisher": "Yahoo News (The News Tribune)",
+      "title": "Why did nearly 3,000 Puyallup residents lose power Sunday? Here’s what we found out",
+      "url": "https://www.yahoo.com/news/why-did-nearly-3-000-213955191.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "rat",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 2800,
+    "date": "2025-01-26",
+    "date_basis": "text",
+    "duration_min": 290,
+    "evidence": [
+      "One rat caused nearly 3,000 residents to lose power Sunday in Puyallup",
+      "The rest had their power restored about 7:20 p.m. Sunday."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Puyallup",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "flags": [
+    "customers_are_people"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5807575,
+        "lat": 47.18538,
+        "lon": -122.2929,
+        "name": "Puyallup",
+        "population": 39659,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5807575,
+      "lat": 47.18538,
+      "lon": -122.2929,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3f64c1b277"
+}

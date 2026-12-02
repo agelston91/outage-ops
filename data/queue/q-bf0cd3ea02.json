@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://sandbach.nub.news/news/local-news/wildlife-has-been-blamed-for-a-power-cut-involving-thousands-of-homes-in-sandbach-278039",
+      "published": "2025-11-06T16:00:00+00:00",
+      "publisher": "Sandbach Nub News",
+      "title": "Wildlife has been blamed for a power cut involving thousands of homes in Sandbach",
+      "url": "https://sandbach.nub.news/news/local-news/wildlife-has-been-blamed-for-a-power-cut-involving-thousands-of-homes-in-sandbach-278039",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": null,
+    "date": "2025-11-06",
+    "date_basis": "text",
+    "duration_min": 97,
+    "evidence": [
+      "Wildlife on the overhead line network is being blamed for the power cut",
+      "power was restored to the remaining affected customers by 14.45 pm"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sandbach",
+      "country": "GB",
+      "region": "ENG"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "GB",
+        "geonames_id": 2638600,
+        "lat": 53.14515,
+        "lon": -2.36251,
+        "name": "Sandbach",
+        "population": 17976,
+        "region": "England"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2638600,
+      "lat": 53.14515,
+      "lon": -2.36251,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bf0cd3ea02"
+}

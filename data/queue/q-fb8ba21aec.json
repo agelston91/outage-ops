@@ -1,0 +1,77 @@
+{
+  "articles": [
+    {
+      "canonical": "https://abc11.com/post/durham-power-outage-duke-energy-more-9000-east/16335098",
+      "published": "2025-05-06T03:46:00Z",
+      "publisher": "ABC11 Raleigh-Durham",
+      "title": "Black snake may be to blame for power outage to over 10K customers in Durham, Duke Energy says",
+      "url": "https://abc11.com/post/durham-power-outage-duke-energy-more-9000-east/16335098/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.wsoctv.com/news/local/snake-causes-power-outage-over-10000-people-north-carolina/ZUZ2JOY3AVHCZG7FNPRO3TQ2A4",
+      "published": "2025-05-07T11:33:24.06Z",
+      "publisher": "WSOC TV",
+      "title": "Snake causes power outage for over 10,000 people in North Carolina",
+      "url": "https://www.wsoctv.com/news/local/snake-causes-power-outage-over-10000-people-north-carolina/ZUZ2JOY3AVHCZG7FNPRO3TQ2A4/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.newsweek.com/snakes-cutting-power-thousands-north-carolina-duke-energy-2071765",
+      "publisher": "Newsweek",
+      "title": "Snakes Are Cutting Power to Thousands of People",
+      "url": "https://www.newsweek.com/snakes-cutting-power-thousands-north-carolina-duke-energy-2071765",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 10000,
+    "date": "2025-05-05",
+    "date_basis": "text",
+    "duration_min": 150,
+    "evidence": [
+      "a black snake had come into contact with power lines",
+      "The outage occurred Monday around 11 p.m.",
+      "Power was restored around 1:30 a.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Durham",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected",
+    "customers_are_people"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4464368,
+        "lat": 35.99403,
+        "lon": -78.89862,
+        "name": "Durham",
+        "population": 257636,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4464368,
+      "lat": 35.99403,
+      "lon": -78.89862,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fb8ba21aec"
+}

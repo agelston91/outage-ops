@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kciiradio.com/2025/03/22/power-outage-affects-southeast-iowa-friday",
+      "published": "2025-03-22T11:15:10-05:00",
+      "publisher": "KCII Radio",
+      "title": "Power Outage Affects Southeast Iowa Friday",
+      "url": "https://www.kciiradio.com/2025/03/22/power-outage-affects-southeast-iowa-friday/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2025-03-21",
+    "date_basis": "text",
+    "duration_min": 85,
+    "evidence": [
+      "The cause of the outage was described as an animal interaction.",
+      "the outage lasted one hour and 25 minutes"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Northwest Washington County",
+      "country": "US",
+      "region": "IA"
+    },
+    "targets": []
+  },
+  "flags": [
+    "agent_unlisted:animal interaction",
+    "geocode_from_named_town"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4880731,
+        "lat": 41.29918,
+        "lon": -91.69294,
+        "name": "Washington",
+        "population": 7408,
+        "region": "Iowa"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4880731,
+      "lat": 41.29918,
+      "lon": -91.69294,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-86f97ee1fa"
+}

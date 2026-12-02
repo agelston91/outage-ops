@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.stuttgarter-zeitung.de/lokales/esslingen/17000-haushalte-stromausfall-marder-esslingen-ostfildern-denkendorf-78878743.html",
+      "published": "2025-11-18T14:46:00+01:00",
+      "publisher": "Stuttgarter Zeitung",
+      "title": "Tier legt ganzes Stromnetz lahm",
+      "url": "https://www.stuttgarter-zeitung.de/lokales/esslingen/17000-haushalte-stromausfall-marder-esslingen-ostfildern-denkendorf-78878743.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "marten",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 17000,
+    "date": "2025-11-12",
+    "date_basis": "text",
+    "duration_min": 7,
+    "evidence": [
+      "Verantwortlich ist den weiteren Angaben zufolge ein Marder gewesen",
+      "wir gehen aber von rund 17.000 aus"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Esslingen am Neckar",
+      "country": "DE",
+      "region": "Baden-Württemberg"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "DE",
+        "geonames_id": 2928751,
+        "lat": 48.73961,
+        "lon": 9.30473,
+        "name": "Esslingen",
+        "population": 92390,
+        "region": "Baden-Wurttemberg"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2928751,
+      "lat": 48.73961,
+      "lon": 9.30473,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b664e7be62"
+}

@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://kchi.com/latest-news/power-outage-caused-by-squirrel",
+      "published": "2025-09-22T14:10:51-05:00",
+      "publisher": "KCHI",
+      "title": "Power Outage Caused By Squirrel",
+      "url": "https://kchi.com/latest-news/power-outage-caused-by-squirrel/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2025-09-22",
+    "date_basis": "text",
+    "duration_min": 45,
+    "evidence": [
+      "the outage was caused by a squirrel",
+      "Power was out for about 45 minutes"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Chillicothe",
+      "country": "US",
+      "region": "MO"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4381104,
+        "lat": 39.79529,
+        "lon": -93.55244,
+        "name": "Chillicothe",
+        "population": 9487,
+        "region": "Missouri"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4381104,
+      "lat": 39.79529,
+      "lon": -93.55244,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0971c147a9"
+}

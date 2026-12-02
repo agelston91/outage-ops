@@ -1,0 +1,57 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.rnz.co.nz/news/business/572148/power-cut-for-some-auckland-households",
+      "published": "2025-09-05T12:56:19+12:00",
+      "publisher": "RNZ",
+      "title": "Power cut for some Auckland households",
+      "url": "https://www.rnz.co.nz/news/business/572148/power-cut-for-some-auckland-households",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": null,
+    "date": "2025-09-05",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "attributed to damage to power lines caused by a bird"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Avondale",
+      "country": "NZ",
+      "region": "Auckland"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NZ",
+        "geonames_id": 2193703,
+        "lat": -36.88333,
+        "lon": 174.7,
+        "name": "Avondale",
+        "population": 26450,
+        "region": "Auckland"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2193703,
+      "lat": -36.88333,
+      "lon": 174.7,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-642d7cd224"
+}

@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.actionnews5.com/2025/10/06/raccoon-blame-massive-mlgw-outage-southeast-memphis",
+      "published": "2025-10-06T03:05:52.83Z",
+      "publisher": "Action News 5 (WMC)",
+      "title": "Raccoon to blame for massive MLGW outage in Southeast Memphis",
+      "url": "https://www.actionnews5.com/2025/10/06/raccoon-blame-massive-mlgw-outage-southeast-memphis/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.fox13memphis.com/news/over-7-500-mlgw-customers-without-power/article_949524cf-7f1f-4d1f-a0bb-6c6f6a230587.html",
+      "published": "2025-10-06T09:45:00-05:00",
+      "publisher": "FOX13 Memphis",
+      "title": "Raccoon identified as culprit in MLGW power outage that left 7.5K customers in the dark",
+      "url": "https://www.fox13memphis.com/news/over-7-500-mlgw-customers-without-power/article_949524cf-7f1f-4d1f-a0bb-6c6f6a230587.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.95,
+    "customers": 7597,
+    "date": "2025-10-05",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A raccoon is to blame for a major power outage",
+      "Power was fully restored by 11:19 p.m. on Sunday."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Memphis",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4641239,
+        "lat": 35.14953,
+        "lon": -90.04898,
+        "name": "Memphis",
+        "population": 633104,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4641239,
+      "lat": 35.14953,
+      "lon": -90.04898,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a032d7ca1e"
+}

@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://patch.com/california/san-diego/amp/33108790/over-4-000-sdg-e-customers-without-power-in-san-diego",
+      "published": "2025-10-22T17:16:34.000Z",
+      "publisher": "San Diego Patch",
+      "title": "Over 4,000 SDG&E Customers Without Power In San Diego",
+      "url": "https://patch.com/california/san-diego/amp/33108790/over-4-000-sdg-e-customers-without-power-in-san-diego",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 4154,
+    "date": "2025-10-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "An animal has come into contact with our electric system",
+      "the outages were impacting 4,154 customers."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "San Diego",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5391811,
+        "lat": 32.71571,
+        "lon": -117.16472,
+        "name": "San Diego",
+        "population": 1404452,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5391811,
+      "lat": 32.71571,
+      "lon": -117.16472,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8594d1207f"
+}

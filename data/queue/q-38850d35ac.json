@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kxlh.com/news/helena-news/power-outage-in-helena-caused-by-squirrel",
+      "published": "2025-06-03",
+      "publisher": "KXLH News Helena",
+      "title": "Power outage in Helena caused by squirrel",
+      "url": "https://www.kxlh.com/news/helena-news/power-outage-in-helena-caused-by-squirrel",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.kpax.com/news/montana-news/squirrel-knocks-out-power-to-thousands-in-helena-tuesday-morning",
+      "published": "2025-06-03",
+      "publisher": "KPAX",
+      "title": "Squirrel knocks out power to thousands in Helena Tuesday morning",
+      "url": "https://www.kpax.com/news/montana-news/squirrel-knocks-out-power-to-thousands-in-helena-tuesday-morning",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.92,
+    "customers": 14500,
+    "date": "2025-06-03",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel was the culprit",
+      "knocking out power around 7:05 a.m.",
+      "about 14,500 customers in the Helena area lost power Tuesday morning"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Helena",
+      "country": "US",
+      "region": "MT"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5656882,
+        "lat": 46.59271,
+        "lon": -112.03611,
+        "name": "Helena",
+        "population": 32091,
+        "region": "Montana"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5656882,
+      "lat": 46.59271,
+      "lon": -112.03611,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-38850d35ac"
+}
