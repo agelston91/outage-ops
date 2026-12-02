@@ -18,15 +18,46 @@ function element<T extends HTMLElement>(id: string): T {
   return el as T;
 }
 
+/** How long the map waits for a reader who doesn't move, touch, scroll or type before it starts anyway. */
+export const MAP_START_FALLBACK_MS = 8000;
+
+/**
+ * Resolves on the reader's first move, touch, scroll or keypress, or after `fallbackMs`. MapLibre's script is
+ * large and its WebGL start-up blocks the page for a moment, so it waits until someone is there to use it.
+ */
+function whenEngaged(fallbackMs: number): Promise<void> {
+  const events = ["pointermove", "pointerdown", "touchstart", "wheel", "scroll", "keydown", "focusin"] as const;
+  return new Promise((resolve) => {
+    const options = { capture: true, passive: true } as const;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const go = () => {
+      clearTimeout(timer);
+      for (const name of events) window.removeEventListener(name, go, options);
+      resolve();
+    };
+    for (const name of events) window.addEventListener(name, go, options);
+    timer = setTimeout(go, fallbackMs);
+  });
+}
+
+/**
+ * Saves text as a file. A data: link carries the file itself, so a download can't be cut short while the map
+ * starts up on the same click (a blob: link was, in Chromium).
+ */
 function download(name: string, text: string): void {
-  const url = URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
+  const encoded = encodeURIComponent(text);
+  // Browsers cap a URL at about 2 MB; a bigger selection goes through a blob, kept for a minute.
+  const url =
+    encoded.length < 1_500_000
+      ? `data:text/csv;charset=utf-8,${encoded}`
+      : URL.createObjectURL(new Blob([text], { type: "text/csv;charset=utf-8" }));
   const a = document.createElement("a");
   a.href = url;
   a.download = name;
   document.body.append(a);
   a.click();
   a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  if (url.startsWith("blob:")) setTimeout(() => URL.revokeObjectURL(url), 60_000);
 }
 
 export async function startExplorer(config: ExplorerConfig): Promise<void> {
@@ -99,9 +130,11 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
   document.body.dataset.explorer = "ready";
 
   try {
-    // Let the browser paint the count and the list before the map's large script arrives.
+    // The page, the count and the list work without the map. The map starts once a reader moves, touches,
+    // scrolls or types (or after a few seconds); a link to one incident on the map starts it at once.
+    if (!state.focus) await whenEngaged(MAP_START_FALLBACK_MS);
     await new Promise<void>((resolve) =>
-      "requestIdleCallback" in window ? window.requestIdleCallback(() => resolve(), { timeout: 1500 }) : setTimeout(resolve, 0),
+      "requestIdleCallback" in window ? window.requestIdleCallback(() => resolve(), { timeout: 500 }) : setTimeout(resolve, 0),
     );
     const { startMap } = await import("./main.ts");
     map = await startMap(mapEl, config, { all, visible });

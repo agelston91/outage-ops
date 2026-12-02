@@ -30,6 +30,7 @@ test("the card's link shows the fixture's 2017 squirrels in the count, the panel
   await expect(rows(page).first()).toContainText("29 Jan 2017");
   await expect(rows(page).first()).toContainText("6,269");
   await expect(rows(page).nth(2)).toContainText("Not reported");
+  await page.mouse.move(20, 20);
   await page.waitForFunction(() => window.__ooMap?.loaded === 4, undefined, { timeout: 30_000 });
 });
 
@@ -77,6 +78,7 @@ test("search, country and region, customers and facilities narrow the list", { t
 
 test("Download CSV saves the incidents the filters leave", { tag: "@fixture" }, async ({ page }) => {
   await open(page, CARD_URL);
+  // The click is the reader's first move, so it also starts the map: the download must survive that.
   const [download] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /Download CSV/ }).click()]);
   expect(download.suggestedFilename()).toBe("outages-selection.csv");
   const stream = await download.createReadStream();

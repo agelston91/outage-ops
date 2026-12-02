@@ -300,6 +300,14 @@ th.count {
   background: #e6e9e6;
 }
 
+.map-loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
 .map-error {
   margin: 0;
   padding: 3rem var(--gutter);
