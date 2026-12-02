@@ -1,0 +1,102 @@
+{
+  "unit": "2020-12",
+  "searches": 9,
+  "weeks": {
+    "2020-W49": {
+      "pick": {
+        "date": "2020-12-06",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Sandpoint",
+          "region": "ID",
+          "country": "US"
+        },
+        "customers": 7508,
+        "customers_unit": "customers",
+        "duration_min": 660,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "caused by a bird entering the substation in the area",
+          "About 7,508 Avista Utilities customers lost power just before 1 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://bonnercountydailybee.com/news/2020/dec/08/bird-causes-sunday-power-outage/",
+            "title": "Bird causes Sunday power outage",
+            "publisher": "Bonner County Daily Bee",
+            "published": "2020-12-08",
+            "read": true
+          }
+        ],
+        "rank_note": "7,508 Avista customers (Sandpoint and Sagle area), about 1 p.m. Sunday 6 Dec until just after midnight (duration approximate); only qualifying outage found for the week.",
+        "runners_up": []
+      }
+    },
+    "2020-W50": {
+      "pick": null,
+      "why_empty": "1 lead (a video game review, not an outage); searches for 7-13 Dec 2020 found nothing besides the 6 Dec Sandpoint outage (W49)"
+    },
+    "2020-W51": {
+      "pick": {
+        "date": "2020-12-17",
+        "date_basis": "published",
+        "agent": "bird",
+        "animal_text": "starlings",
+        "place": {
+          "city": "Airth",
+          "region": "SCT",
+          "country": "GB"
+        },
+        "customers": 50,
+        "customers_unit": "homes",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "Electricity in approximately 50 homes in Airth, near Falkirk, cut off briefly",
+          "thousands of starlings unsettling the cables"
+        ],
+        "articles": [
+          {
+            "url": "https://www.itv.com/news/2020-12-17/roosting-starlings-behind-mysterious-power-cuts-in-scottish-village",
+            "title": "Roosting starlings behind mysterious power cuts in Scottish village",
+            "publisher": "ITV News",
+            "published": "2020-12-17T22:59:00Z",
+            "read": true
+          },
+          {
+            "url": "https://news.stv.tv/east-central/mystery-power-cuts-caused-by-spectacular-dancing-starlings",
+            "title": "Mystery power cuts caused by spectacular 'dancing' starlings",
+            "publisher": "STV News",
+            "published": "2020-12-17T13:25:51+00:00",
+            "read": false
+          },
+          {
+            "url": "https://www.spenergynetworks.co.uk/news/pages/move_over_starling.aspx",
+            "title": "Starling murmurings cause power trips",
+            "publisher": "SP Energy Networks",
+            "published": "2020-12-17",
+            "read": false
+          }
+        ],
+        "rank_note": "Only readable lead for the week: about 50 homes, repeated ~10-second cuts over several evenings (exact start date not stated, so the publication date is used).",
+        "runners_up": []
+      }
+    },
+    "2020-W52": {
+      "pick": null,
+      "why_empty": "no leads; holiday-period and December searches found only other years (the Sacramento turkey outage is 2023)"
+    },
+    "2020-W53": {
+      "pick": null,
+      "why_empty": "no leads; searches for late December 2020 found nothing qualifying"
+    }
+  }
+}

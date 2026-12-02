@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wdsu.com/article/more-than-8000-people-without-power-in-multiple-neighborhoods-across-new-orleans/37065893",
+      "published": "2021-07-19T14:08:00Z",
+      "publisher": "WDSU",
+      "title": "Majority of power restored to New Orleans Entergy customers after animal entered Derbigny substation",
+      "url": "https://www.wdsu.com/article/more-than-8000-people-without-power-in-multiple-neighborhoods-across-new-orleans/37065893",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.fox8live.com/2021/07/19/6700-entergy-customers-without-power-after-animal-came-into-contact-with-equipment",
+      "published": "2021-07-19",
+      "publisher": "FOX 8 WVUE",
+      "title": "Majority of power restored after animal came into contact with equipment",
+      "url": "https://www.fox8live.com/2021/07/19/6700-entergy-customers-without-power-after-animal-came-into-contact-with-equipment/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://wrno.iheart.com/content/2021-07-19-entergy-new-orleans-says-monday-power-outage-due-to-animal-in-substation",
+      "published": "2021-07-19T20:29:00Z",
+      "publisher": "News Talk 99.5 WRNO",
+      "title": "Entergy New Orleans Says Monday Power Outage Due To Animal In Substation",
+      "url": "https://wrno.iheart.com/content/2021-07-19-entergy-new-orleans-says-monday-power-outage-due-to-animal-in-substation/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 8000,
+    "date": "2021-07-19",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "an animal got into the Derbigny substation, causing the outage",
+      "At its highest, more than 8,000 customers were without power."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "New Orleans",
+      "country": "US",
+      "region": "LA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4335045,
+        "lat": 29.95465,
+        "lon": -90.07507,
+        "name": "New Orleans",
+        "population": 362701,
+        "region": "Louisiana"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4335045,
+      "lat": 29.95465,
+      "lon": -90.07507,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-93f8aae334"
+}

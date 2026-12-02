@@ -1,0 +1,78 @@
+{
+  "unit": "2022-07",
+  "candidates": [
+    {
+      "week": "2022-W27",
+      "date": "2022-07-06",
+      "place": "Odessa, MO, US",
+      "animal": "unidentified",
+      "customers": null,
+      "duration_min": 1227,
+      "targets": [],
+      "fire": true,
+      "url": "https://www.kctv5.com/2022/07/07/odessa-spends-wednesday-without-power-after-animal-gets-into-substation/",
+      "title": "Odessa spends Wednesday without power after animal gets into substation",
+      "status": "pick",
+      "note": "whole city, ~20 h, line fire"
+    },
+    {
+      "week": "2022-W28",
+      "date": "2022-07-12",
+      "place": "Victoria, BC, CA",
+      "animal": "bird",
+      "customers": 1800,
+      "duration_min": 60,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/vancouver/vancouver-island/article/bird-crashing-into-wires-caused-power-outage-in-downtown-victoria/",
+      "title": "Bird crashing into wires caused power outage in downtown Victoria",
+      "status": "pick",
+      "note": "BC Hydro bird strike"
+    },
+    {
+      "week": "2022-W29",
+      "date": "2022-07-24",
+      "place": "Germantown, MD, US",
+      "animal": "unidentified",
+      "customers": 6500,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals",
+        "business"
+      ],
+      "fire": false,
+      "url": "https://www.nbcwashington.com/weather/weather-stories/6500-residents-without-power-in-montgomery-county-after-outage-caused-by-animal-contact/3115021/",
+      "title": "Power Restored to 6,500 Residents in Montgomery County",
+      "status": "pick",
+      "note": "Potomac Edison said animal contact, squirrel-sized"
+    },
+    {
+      "week": "2022-W30",
+      "date": "2022-07-28",
+      "place": "Nukhab, Taif, SA",
+      "animal": "cat",
+      "customers": null,
+      "duration_min": 60,
+      "targets": [],
+      "fire": false,
+      "url": "https://gulfnews.com/world/gulf/saudi/cat-blamed-for-power-cut-in-saudi-district-1.89573318",
+      "title": "Cat blamed for power cut in Saudi district",
+      "status": "pick",
+      "note": "one hour, no count; day from publication date"
+    },
+    {
+      "week": "2022-W30",
+      "date": "2022-07-31",
+      "place": "Ellesmere, ENG, GB",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.shropshirestar.com/news/local-hubs/oswestry/ellesmere/2022/07/31/householders-left-without-power-after-curious-squirrel-explores-electrical-box",
+      "title": "Householders left without power after curious squirrel explores electrical box",
+      "status": "unreadable",
+      "note": "Shropshire Star blocked (403); no count"
+    }
+  ]
+}

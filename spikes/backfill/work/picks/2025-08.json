@@ -1,0 +1,140 @@
+{
+  "unit": "2025-08",
+  "searches": 7,
+  "weeks": {
+    "2025-W32": {
+      "pick": {
+        "date": "2025-08-09",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "culebra (snake)",
+        "place": {
+          "city": "Dorado",
+          "region": "Vega Alta, Toa Alta",
+          "country": "PR"
+        },
+        "customers": 30000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "una culebra fue la causa del apagón",
+          "por más de 24 horas"
+        ],
+        "articles": [
+          {
+            "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/luma-energy-alega-que-una-culebra-causo-el-apagon-que-afecto-a-mas-de-30000-clientes/",
+            "title": "LUMA Energy alega que una culebra causó el apagón que afectó a más de 30,000 clientes",
+            "publisher": "Primera Hora",
+            "read": true,
+            "published": "2025-08-12T19:23:08.928Z"
+          },
+          {
+            "url": "https://www.metro.pr/noticias/2025/08/11/otra-vez-culebra-fue-la-causante-de-averia-que-dejo-a-miles-sin-luz-en-el-fin-de-semana/",
+            "title": "¡Otra vez! Culebra fue la causante de avería que dejó a miles sin luz en el fin de semana",
+            "publisher": "Metro Puerto Rico",
+            "read": true,
+            "published": "2025-08-11T17:26:15.854Z"
+          }
+        ],
+        "rank_note": "Headline says more than 30,000 customers, over 24 hours; next best PEI osprey, 27,000. Start day only given as the 9-10 Aug weekend (Saturday assumed); both days are in W32",
+        "runners_up": [
+          {
+            "date": "2025-08-05",
+            "place": "Prince and Queens counties, PE, CA",
+            "animal": "bird",
+            "customers": 27000,
+            "url": "https://www.cbc.ca/news/canada/prince-edward-island/power-outage-customers-western-pei-1.7601927",
+            "title": "Osprey responsible for power outage in parts of central, western P.E.I."
+          }
+        ]
+      }
+    },
+    "2025-W33": {
+      "pick": {
+        "date": "2025-08-11",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "owl",
+        "place": {
+          "city": "Jacksonville",
+          "region": "FL",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": 80,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "an owl caused the outage",
+          "power had been fully restored"
+        ],
+        "articles": [
+          {
+            "url": "https://www.news4jax.com/news/local/2025/08/11/watch-news4jax-captures-video-of-power-line-sparking-flashing-before-power-outage-at-ribault-high-school/",
+            "title": "Owl caused power outage at Ribault High School, JEA says",
+            "publisher": "WJXT (News4JAX)",
+            "read": true,
+            "published": "2025-08-11T10:00:00Z"
+          }
+        ],
+        "rank_note": "Only readable qualifying outage found for the week: Ribault High School area on first day of school, about 6:00 to 7:20 a.m.; no count given",
+        "runners_up": []
+      }
+    },
+    "2025-W34": {
+      "pick": null,
+      "why_empty": "No leads; about 8 searches across animals, regions and dates found nothing readable. Possible lead: a Hibbing MN utility PDF names an August 24 city-wide outage with a raccoon (about 6,700 services) but returned no text and nothing else confirms it"
+    },
+    "2025-W35": {
+      "pick": {
+        "date": "2025-08-29",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Pyes Pa",
+          "region": "Bay of Plenty",
+          "country": "NZ"
+        },
+        "customers": 903,
+        "customers_unit": "properties",
+        "duration_min": 41,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.8,
+        "evidence": [
+          "believed to have been caused by a bird hitting overhead power lines"
+        ],
+        "articles": [
+          {
+            "url": "https://www.nzherald.co.nz/bay-of-plenty-times/news/unplanned-power-cut-hits-903-homes-in-pyes-pa-tauranga/E7A354DJMREOBN57B5NXVOLOSE/",
+            "title": "Power out again for 903 homes in Pyes Pa",
+            "publisher": "NZ Herald (Bay of Plenty Times)",
+            "read": true,
+            "published": "2025-08-29T04:08:34.975Z"
+          }
+        ],
+        "rank_note": "903 properties from 2 p.m. to 2.41 p.m. (Powerco: believed bird); next best Wake Forest NC squirrel, 600 customers. Story is partly paywalled; the visible text was used",
+        "runners_up": [
+          {
+            "date": "2025-08-30",
+            "place": "Wake Forest, NC, US",
+            "animal": "squirrel",
+            "customers": 600,
+            "url": "https://www.wakeforestnc.gov/news/wake-forest-power-responding-outages-affecting-over-600-customers",
+            "title": "Wake Forest Power responding to outages affecting over 600 customers"
+          }
+        ]
+      }
+    }
+  }
+}

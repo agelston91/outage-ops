@@ -1,0 +1,169 @@
+{
+  "unit": "2021-10",
+  "searches": 42,
+  "weeks": {
+    "2021-W40": {
+      "pick": {
+        "date_basis": "text",
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2021-10-07",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Altoona",
+          "region": "PA",
+          "country": "US"
+        },
+        "customers": 5000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "confidence": 0.85,
+        "evidence": [
+          "Penelec reported a squirrel broke through an animal guard at the Westfall Substation",
+          "Over 5,000 customers in the city of Altoona were affected by the outage"
+        ],
+        "articles": [
+          {
+            "url": "https://www.newsbreak.com/news/2395886561152-power-restored-to-thousands-following-hours-long-outage-in-altoona",
+            "title": "Power restored to thousands following hours-long outage in Altoona",
+            "publisher": "NewsBreak (WTAJ)",
+            "published": "2021-10-07T15:28:12.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.altoonamirror.com/news/local-news/2021/10/squirrel-causes-downtown-power-outage/",
+            "title": "Squirrel causes downtown power outage",
+            "publisher": "Altoona Mirror",
+            "read": true
+          }
+        ],
+        "rank_note": "5,000+ customers for almost 6 hours; next best Opelousas 2,682 (unreadable) and Salta cat (no count, 35 min)",
+        "runners_up": [
+          {
+            "date": "2021-10-06",
+            "place": "Opelousas, LA, US",
+            "animal": "squirrel",
+            "customers": 2682,
+            "url": "https://www.katc.com/news/st-landry-parish/outage-wednesday-in-opelousas-caused-by-squirrel",
+            "title": "Outage Wednesday in Opelousas caused by squirrel"
+          },
+          {
+            "date": "2021-10-04",
+            "place": "Salta, Salta, AR",
+            "animal": "cat",
+            "customers": null,
+            "url": "https://www.cadena3.com/noticia/juntos/un-gato-provoco-un-apagon-en-la-ciudad-de-salta_306415",
+            "title": "Un gato provocó un apagón en la ciudad de Salta"
+          }
+        ]
+      }
+    },
+    "2021-W41": {
+      "pick": {
+        "date_basis": "text",
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2021-10-17",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "North Saanich",
+          "region": "BC",
+          "country": "CA"
+        },
+        "customers": 1937,
+        "customers_unit": "customers",
+        "duration_min": 115,
+        "confidence": 0.9,
+        "evidence": [
+          "BC Hydro says the outage was caused after a bird struck some power lines.",
+          "a total of 1,937 customers in an area covering parts of North Saanich"
+        ],
+        "articles": [
+          {
+            "url": "https://cheknews.ca/nearly-2000-without-power-in-saanich-peninsula-900858/",
+            "title": "BC Hydro restores power to nearly 2,000 customers in Saanich Peninsula after bird hits wires",
+            "publisher": "CHEK News",
+            "published": "2021-10-17T23:13:12+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only lead for the week: 1,937 customers for 1h55m",
+        "runners_up": []
+      }
+    },
+    "2021-W42": {
+      "pick": {
+        "date_basis": "text",
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2021-10-23",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Huntersville",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": 10000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "confidence": 0.95,
+        "evidence": [
+          "About 10,000 Energy United customers in the Lake Norman area lost power",
+          "reported finding a squirrel in the Northcross electrical substation"
+        ],
+        "articles": [
+          {
+            "url": "https://news.yahoo.com/just-nuts-one-squirrel-caused-175236434.html",
+            "title": "Just nuts: One squirrel caused a Lake Norman power outage for 10,000 customers",
+            "publisher": "Yahoo News (Charlotte Observer)",
+            "published": "2021-10-23T17:52:36Z",
+            "read": true
+          },
+          {
+            "url": "https://www.theweathernetwork.com/en/news/nature/animals/a-squirrel-caused-a-power-outage-that-affected-10-000-people",
+            "title": "A squirrel caused a power outage that affected 10,000 people",
+            "publisher": "The Weather Network",
+            "published": "2021-10-25T19:56:41.620Z",
+            "read": true
+          },
+          {
+            "url": "https://www.wbtv.com/2021/10/23/squirrel-causes-major-power-outage-around-huntersville-cornelius/",
+            "title": "Squirrel causes major power outage around Huntersville, Cornelius",
+            "publisher": "WBTV",
+            "published": "2021-10-23",
+            "read": false
+          }
+        ],
+        "rank_note": "10,000 customers, restored by mid-day; next best Long Branch NJ ~2,900 residents (unidentified animal)",
+        "runners_up": [
+          {
+            "date": "2021-10-19",
+            "place": "Long Branch, NJ, US",
+            "animal": "unidentified",
+            "customers": 2900,
+            "url": "https://patch.com/new-jersey/longbranch/power-outage-impacted-2-900-long-branch-residents-tuesday",
+            "title": "Power Outage Impacted 2,900 Long Branch Residents Tuesday"
+          },
+          {
+            "date": "2021-10-24",
+            "place": "Brean, ENG, GB",
+            "animal": "bird",
+            "customers": 62,
+            "url": "https://www.burnham-on-sea.com/news/seven-hour-power-cut-temporarily-shuts-brean-businesses-and-hits-over-60-homes/",
+            "title": "Seven-hour power cut temporarily shuts Brean pubs and cafes plus hits 62 homes"
+          }
+        ]
+      }
+    },
+    "2021-W43": {
+      "pick": null,
+      "why_empty": "1 lead (Torness jellyfish shutdown): only a blocked page, and searches suggest it recalls the 2011 event, so rejected; about 4 more searches found nothing"
+    }
+  }
+}

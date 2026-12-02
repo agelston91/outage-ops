@@ -1,0 +1,89 @@
+{
+  "unit": "2026-08",
+  "candidates": [
+    {
+      "week": "2026-W33",
+      "date": "2026-08-10",
+      "place": "Rocky Harbour, NL, CA",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://ntv.ca/news/west-coast-power-outage-enters-second-day-restoration-delayed-until-midnight/",
+      "title": "West coast power outage enters second day, restoration delayed until midnight",
+      "status": "pick",
+      "note": "two communities (Rocky Harbour, Norris Point) without power from early Monday until 3:30 a.m. 12 Aug (story says both nearly 40 and nearly 48 hours); no count. Gravelines jellyfish and Trinidad manicou had no comparable customer outage"
+    },
+    {
+      "week": "2026-W33",
+      "date": "2026-08-11",
+      "place": "San Juan and Santa Cruz, TT",
+      "animal": "possum",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://guardian.co.tt/news/manicou-blamed-for-power-outages-in-san-juan-santa-cruz-6.2.2644910.90c7fef934",
+      "title": "Manicou blamed for power outages in San Juan, Santa Cruz",
+      "status": "runner_up",
+      "note": "runner-up"
+    },
+    {
+      "week": "2026-W34",
+      "date": "2026-08-18",
+      "place": "Scalloway, SCT, GB",
+      "animal": "bird",
+      "customers": 3500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.shetnews.co.uk/2026/08/18/geese-hitting-power-line-may/",
+      "title": "Geese hitting power line may have caused major outage",
+      "status": "pick",
+      "note": "3,500 homes for about 30 min; cause only suspected (unclear whether SSEN or the reporter named geese). Next best 146 customers (bird, Las Vegas). Fort Scott KS wildlife outage (~2,000, 17 Aug) was paywalled"
+    },
+    {
+      "week": "2026-W34",
+      "date": "2026-08-19",
+      "place": "Las Vegas, NV, US",
+      "animal": "bird",
+      "customers": 146,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.fox5vegas.com/2026/08/19/bird-causes-blown-fuse-power-outage-near-sahara-avenue-nellis-boulevard/",
+      "title": "Bird causes blown fuse, power outage near Sahara Avenue, Nellis Boulevard",
+      "status": "runner_up",
+      "note": "runner-up"
+    },
+    {
+      "week": "2026-W33",
+      "date": "2026-08-10",
+      "place": "Gravelines, FR",
+      "animal": "jellyfish",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/world/article/jellyfish-swarm-forces-shutdown-of-three-reactors-at-nuclear-plant/",
+      "title": "Jellyfish swarm forces shutdown of three reactors at nuclear plant",
+      "status": "rejected",
+      "note": "reactors shut down, no customer outage"
+    },
+    {
+      "week": "2026-W34",
+      "date": "2026-08-17",
+      "place": "Fort Scott, KS, US",
+      "animal": "unidentified",
+      "customers": 2000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.fstribune.com/news/wildlife-incident-at-substation-causes-power-outages-for-nearly-2000-fort-scott-customers-7ed070c0",
+      "title": "Wildlife Incident at Substation Causes Power Outages for Nearly 2,000 Fort Scott Customers",
+      "status": "unreadable",
+      "note": "paywalled, headline only"
+    }
+  ]
+}

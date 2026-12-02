@@ -1,0 +1,75 @@
+{
+  "unit": "2020-11",
+  "candidates": [
+    {
+      "week": "2020-W47",
+      "date": "2020-11-21",
+      "place": "South Bend, IN, US",
+      "animal": "unidentified",
+      "customers": 1811,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://abc57.com/news/indiana-michigan-power-reports-massive-power-outage-in-parts-of-south-bend",
+      "title": "Indiana Michigan Power reports massive power outage in parts of South Bend",
+      "status": "pick",
+      "note": "\"animal contact\" per I&M; date from search metadata"
+    },
+    {
+      "week": "2020-W47",
+      "date": "2020-11-18",
+      "place": null,
+      "animal": "raccoon",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": null,
+      "title": "Idaho power line worker looking for 50-pound pet raccoon lost in Oklahoma",
+      "status": "rejected",
+      "note": "pet raccoon, not an outage"
+    },
+    {
+      "week": "2020-W47",
+      "date": "2020-11-16",
+      "place": "Columbia, SC, US",
+      "animal": "squirrel",
+      "customers": 1800,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://lasvegassun.com/news/2020/nov/16/squirrelly-situation-critter-causes-south-carolina/",
+      "title": "Squirrelly situation: Critter causes South Carolina outages",
+      "status": "out_of_unit",
+      "note": "began 16 Nov, before the gap starts on 18 Nov"
+    },
+    {
+      "week": "2020-W47",
+      "date": "2020-11-19",
+      "place": null,
+      "animal": null,
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": null,
+      "title": "The Quiet Power of Farmed Animal Sanctuaries",
+      "status": "rejected",
+      "note": "not an outage"
+    },
+    {
+      "week": "2020-W48",
+      "date": "2020-11-27",
+      "place": null,
+      "animal": null,
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": null,
+      "title": "Alpha animals must bow to the majority when they abuse their power",
+      "status": "rejected",
+      "note": "not an outage"
+    }
+  ]
+}

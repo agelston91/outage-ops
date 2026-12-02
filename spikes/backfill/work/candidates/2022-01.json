@@ -1,0 +1,19 @@
+{
+  "unit": "2022-01",
+  "candidates": [
+    {
+      "week": "2022-W04",
+      "date": "2022-01-26",
+      "place": "Iligan City, PH",
+      "animal": "snake",
+      "customers": 61000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://mindanews.com/top-stories/2022/01/snake-causes-blackout-in-iligan/",
+      "title": "Snake causes blackout in Iligan",
+      "status": "unreadable",
+      "note": "MindaNews and Inquirer both 403 to the reader; only search-snippet facts (61,000 clients per ILPI, about 1.5 h from 9:11 a.m.)"
+    }
+  ]
+}

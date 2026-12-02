@@ -1,0 +1,80 @@
+{
+  "unit": "2024-02",
+  "candidates": [
+    {
+      "week": "2024-W05",
+      "date": "2024-02-01",
+      "place": "Toronto, ON, CA",
+      "animal": "raccoon",
+      "customers": 7000,
+      "duration_min": 170,
+      "targets": [
+        "rail"
+      ],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/toronto/article/how-did-a-raccoon-knock-out-power-for-large-swaths-of-downtown-toronto-last-night/",
+      "title": "How did a raccoon knock out power for large swaths of downtown Toronto last night?",
+      "status": "pick",
+      "note": "read; Hydro One station; 7:40 to 10:30 pm; 7 elevator rescues"
+    },
+    {
+      "week": "2024-W07",
+      "date": "2024-02-12",
+      "place": "John Day, OR, US",
+      "animal": "bird",
+      "customers": 50,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://bluemountaineagle.com/2024/02/12/blown-fuses-lead-to-small-power-outage-in-john-day",
+      "title": "Blown fuses lead to small power outage in John Day",
+      "status": "rejected",
+      "note": "only a possible bird (crews unsure), about 50 customers; not read in full"
+    },
+    {
+      "week": "2024-W07",
+      "date": "2024-02-16",
+      "place": "Kodiak, AK, US",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": 60,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.kmxt.org/news/2024-02-23/kodiak-eagles-disrupting-citys-electrical-grid-potentially-caused-recent-power-outages-in-town",
+      "title": "Kodiak eagles disrupting city’s electrical grid, potentially caused recent power outages in town",
+      "status": "other",
+      "note": "read; eagle flew into substation, about an hour, no count; mentioned only in the week 8 pick story, so week left empty"
+    },
+    {
+      "week": "2024-W08",
+      "date": "2024-02-22",
+      "place": "Kodiak, AK, US",
+      "animal": "bird",
+      "customers": 2000,
+      "duration_min": 60,
+      "targets": [
+        "retail",
+        "industry"
+      ],
+      "fire": false,
+      "url": "https://www.kmxt.org/news/2024-02-23/kodiak-eagles-disrupting-citys-electrical-grid-potentially-caused-recent-power-outages-in-town",
+      "title": "Kodiak eagles disrupting city’s electrical grid, potentially caused recent power outages in town",
+      "status": "pick",
+      "note": "read; utility CEO: could have been an eagle (suspected); at least 2,000 residents"
+    },
+    {
+      "week": "2024-W09",
+      "date": "2024-02-29",
+      "place": "Wake Forest, NC, US",
+      "animal": "unidentified",
+      "customers": 300,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wakeforestnc.gov/node/5452",
+      "title": "WF Power crews responding to downtown power outage",
+      "status": "rejected",
+      "note": "read; town utility says an animal inside the switch, about 300 customers, but page shows no date so the week is unconfirmed"
+    }
+  ]
+}

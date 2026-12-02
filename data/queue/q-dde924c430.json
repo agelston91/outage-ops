@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://woodradio.iheart.com/alternate/amp/2025-07-28-power-outage-in-parts-of-grand-rapids-on-near-west-and-southwest-sides",
+      "published": "2025-07-28T14:21:00Z",
+      "publisher": "Newsradio WOOD 1300 and 106.9 FM",
+      "title": "Widely scattered power outages in West Michigan",
+      "url": "https://woodradio.iheart.com/alternate/amp/2025-07-28-power-outage-in-parts-of-grand-rapids-on-near-west-and-southwest-sides",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.fox17online.com/news/local-news/grand-rapids/power-outage-affects-people-in-southwest-grand-rapids",
+      "published": "2025-07-28",
+      "publisher": "FOX 17",
+      "title": "Power restored in southwest Grand Rapids",
+      "url": "https://www.fox17online.com/news/local-news/grand-rapids/power-outage-affects-people-in-southwest-grand-rapids",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 4300,
+    "date": "2025-07-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel that got into a substation caused about 4,300 outages",
+      "a squirrel caused the issue at the Wealthy Street Substation"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Grand Rapids",
+      "country": "US",
+      "region": "MI"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4994358,
+        "lat": 42.96336,
+        "lon": -85.66809,
+        "name": "Grand Rapids",
+        "population": 195097,
+        "region": "Michigan"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4994358,
+      "lat": 42.96336,
+      "lon": -85.66809,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-dde924c430"
+}

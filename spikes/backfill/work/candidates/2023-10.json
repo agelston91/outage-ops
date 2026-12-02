@@ -1,0 +1,108 @@
+{
+  "unit": "2023-10",
+  "candidates": [
+    {
+      "week": "2023-W40",
+      "date": "2023-10-02",
+      "place": "Murfreesboro, TN, US",
+      "animal": "squirrel",
+      "customers": 58,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wgnsradio.com/article/83464/squirrel-cut-power-to-58-boro-homes-monday-am",
+      "title": "Squirrel Cut Power To 58 'Boro Homes Monday AM",
+      "status": "pick",
+      "note": "utility (Middle Tennessee Electric) said probably a squirrel; small"
+    },
+    {
+      "week": "2023-W41",
+      "date": "2023-10-12",
+      "place": "Bend, OR, US",
+      "animal": "squirrel",
+      "customers": 18000,
+      "duration_min": 200,
+      "targets": [
+        "school",
+        "traffic_signals",
+        "courthouse",
+        "business"
+      ],
+      "fire": false,
+      "url": "https://ktvz.com/news/accidents-crashes/2023/10/12/squirrel-in-bend-substation-causes-power-outage-that-affected-18000-pacific-power-customers-many-for-hours/",
+      "title": "Squirrel in Bend substation causes power outage that affected 18,000 Pacific Power customers, many for hours",
+      "status": "pick",
+      "note": "Pacific Power: official cause \"animal interference\", squirrel found in substation (hypothesis)"
+    },
+    {
+      "week": "2023-W42",
+      "date": "2023-10-19",
+      "place": "East Providence, RI, US",
+      "animal": "unidentified",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://turnto10.com/news/local/widespread-power-outage-in-east-providence-rhode-island-city-hall-schools-homes-businesses-broadway-warren-avenue-kent-heights-october-19-2023",
+      "title": "Power restored to thousands of homes, businesses in East Providence",
+      "status": "pick",
+      "note": "readable story gives no count; ~14,000 only from unread ABC6/WPRI snippets; mayor squirrel photo not utility-confirmed"
+    },
+    {
+      "week": "2023-W42",
+      "date": "2023-10-22",
+      "place": "Camden, ME, US",
+      "animal": "squirrel",
+      "customers": 2600,
+      "duration_min": 150,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.newscentermaine.com/article/news/local/squirrel-knocks-out-power-for-some-camden-area-residents-maine-utilities-central-maine-power-cmp/97-93d65796-656b-40d2-9701-420f127e9871",
+      "title": "Squirrel causes power outage for some Camden-area residents",
+      "status": "runner_up",
+      "note": "read; CMP says squirrel in substation; 2,600 people, about 10 to 12:30"
+    },
+    {
+      "week": "2023-W42",
+      "date": "2023-10-21",
+      "place": "Townsville, QLD, AU",
+      "animal": "unidentified",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://aemo.com.au/-/media/files/electricity/nem/market_notices_and_events/power_system_incident_reports/2023/trip-of-ross-275-kv-no-2-busbar.pdf?la=en",
+      "title": "Trip of Ross 275 kV No 2 busbar",
+      "status": "other",
+      "note": "not read; \"consistent with wildlife contact\" only, no count"
+    },
+    {
+      "week": "2023-W43",
+      "date": "2023-10-23",
+      "place": "Wood River, IL, US",
+      "animal": "squirrel",
+      "customers": 2800,
+      "duration_min": 180,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.audacy.com/kmox/news/local/illinois-power-outage-cause-by-squirrel-chewing-through-wire",
+      "title": "Illinois residents experience power outage Monday morning after squirrel chewed through wires at Ameren substation",
+      "status": "pick",
+      "note": "Ameren spokesperson quoted"
+    },
+    {
+      "week": "2023-W43",
+      "date": "2023-10-23",
+      "place": "Milwaukee, WI, US",
+      "animal": "beaver",
+      "customers": 2800,
+      "duration_min": 120,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.tmj4.com/news/local-news/beaver-to-blame-for-tree-falling-causing-power-outage-in-milwaukee",
+      "title": "Beaver to blame for tree falling, causing power outage in Milwaukee",
+      "status": "runner_up",
+      "note": "read; We Energies: beaver gnawed tree that fell on equipment; 11 a.m. to 1 p.m.; FOX6 says nearly 3,000 and \"Oct. 22\" (Monday was Oct. 23)"
+    }
+  ]
+}

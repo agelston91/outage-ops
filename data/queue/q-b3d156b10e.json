@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kaaltv.com/news/power-outage-affects-thousands-in-rochester-wednesday-morning-according-to-rpu",
+      "published": "2025-03-26T08:05:02+00:00",
+      "publisher": "ABC 6 News (KAAL)",
+      "title": "UPDATE: RPU says raccoon that caused early morning Rochester power outage survived",
+      "url": "https://www.kaaltv.com/news/power-outage-affects-thousands-in-rochester-wednesday-morning-according-to-rpu/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.cbsnews.com/minnesota/news/raccoon-causes-minnesota-rochester-power-outage",
+      "published": "2025-03-27T09:56:00-05:00",
+      "publisher": "CBS News Minnesota",
+      "title": "Raccoon knocks power out for thousands of Minnesota residents, utility officials say",
+      "url": "https://www.cbsnews.com/minnesota/news/raccoon-causes-minnesota-rochester-power-outage/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/raccoon-survives-causing-power-outage-172220375.html",
+      "published": "2025-03-27T17:22:20Z",
+      "publisher": "Yahoo News",
+      "title": "Raccoon survives after causing power outage in Rochester",
+      "url": "https://www.yahoo.com/news/raccoon-survives-causing-power-outage-172220375.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 4000,
+    "date": "2025-03-26",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A raccoon on a transformer caused the outage, according to RPU.",
+      "Over 4,000 customers are affected by a power outage in Rochester"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rochester",
+      "country": "US",
+      "region": "MN"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5043473,
+        "lat": 44.02163,
+        "lon": -92.4699,
+        "name": "Rochester",
+        "population": 112225,
+        "region": "Minnesota"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5043473,
+      "lat": 44.02163,
+      "lon": -92.4699,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b3d156b10e"
+}

@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://columbiabasinherald.com/news/2023/nov/16/bird-likely-cause-of-moses-lake-outage",
+      "published": "2023-11-16",
+      "publisher": "Columbia Basin Herald",
+      "title": "Bird likely cause of Moses Lake outage",
+      "url": "https://columbiabasinherald.com/news/2023/nov/16/bird-likely-cause-of-moses-lake-outage",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.65,
+    "customers": null,
+    "date": "2023-11-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A bird touched an energized component in the (Wheeler substation)",
+      "lasted about two hours Thursday morning"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Moses Lake",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5803990,
+        "lat": 47.13014,
+        "lon": -119.27808,
+        "name": "Moses Lake",
+        "population": 22082,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5803990,
+      "lat": 47.13014,
+      "lon": -119.27808,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8b04a709ae"
+}

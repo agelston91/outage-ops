@@ -1,0 +1,188 @@
+{
+  "unit": "2021-07",
+  "searches": 39,
+  "weeks": {
+    "2021-W26": {
+      "pick": {
+        "date_basis": "text",
+        "fire": false,
+        "cause_suspected": false,
+        "targets": [],
+        "duration_min": 170,
+        "customers_unit": "customers",
+        "date": "2021-06-28",
+        "agent": "bird",
+        "animal_text": "raven",
+        "place": {
+          "city": "St. Albert",
+          "region": "AB",
+          "country": "CA"
+        },
+        "customers": 9010,
+        "confidence": 0.9,
+        "evidence": [
+          "the cause of the outage was determined to be a raven",
+          "approximately 9,010 customers were without power when an outage occurred around 2:20 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/edmonton/article/raven-causes-power-outage-for-thousands-in-st-albert-northwest-edmonton/",
+            "title": "Raven causes power outage for thousands in St. Albert, northwest Edmonton",
+            "publisher": "CTV News Edmonton",
+            "published": "2021-06-28T22:03:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "9,010 FortisAlberta customers from 2:20 to 5:10 p.m. (plus 363 EPCOR customers in NW Edmonton); the only lead for the week",
+        "runners_up": []
+      }
+    },
+    "2021-W27": {
+      "pick": {
+        "date_basis": "text",
+        "fire": false,
+        "cause_suspected": false,
+        "targets": [
+          "traffic_signals"
+        ],
+        "duration_min": 33,
+        "customers_unit": "customers",
+        "date": "2021-07-07",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bangor",
+          "region": "ME",
+          "country": "US"
+        },
+        "customers": 7226,
+        "confidence": 0.95,
+        "evidence": [
+          "A squirrel was to blame for a power outage in Bangor on Wednesday night",
+          "Some 7,226 customers in Penobscot County were affected, according to the utility."
+        ],
+        "articles": [
+          {
+            "url": "https://www.bangordailynews.com/2021/07/08/bangor/a-squirrel-is-to-blame-for-last-nights-downtown-bangor-power-outage/",
+            "title": "A squirrel is to blame for last night’s downtown Bangor power outage",
+            "publisher": "Bangor Daily News",
+            "published": "2021-07-08T16:21:30+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "7,226 customers for 33 minutes (6:34 to 7:07 p.m.), downtown traffic signals out; only lead",
+        "runners_up": []
+      }
+    },
+    "2021-W28": {
+      "pick": {
+        "date_basis": "text",
+        "fire": false,
+        "cause_suspected": false,
+        "targets": [],
+        "duration_min": null,
+        "customers_unit": "people",
+        "date": "2021-07-18",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Miamisburg",
+          "region": "OH",
+          "country": "US"
+        },
+        "customers": 4000,
+        "confidence": 0.75,
+        "evidence": [
+          "left nearly 4,000 people near the Dayton Mall without power Sunday afternoon",
+          "reported around 3,620 outages at the peak of the reports"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/untimely-squirrel-causes-outage-miamisburg-011000107.html",
+            "title": "‘Untimely squirrel’ causes outage in Miamisburg-Centerville area, crews working to restore power",
+            "publisher": "Yahoo News",
+            "published": "2021-07-19T01:10:00Z",
+            "read": true
+          },
+          {
+            "url": "https://www.daytondailynews.com/local/over-3600-without-power-in-miamisburg-centerville-area/RBVV3QAXXVA77I6RPRWIGRHAXU/",
+            "title": "Over 3,600 without power in Miamisburg-Centerville area",
+            "publisher": "Dayton Daily News",
+            "published": "2021-07-18",
+            "read": false
+          }
+        ],
+        "rank_note": "nearly 4,000 people (peak 3,620 outages on the AES Ohio map) near Dayton Mall; Kamloops bird outage, 3,662 customers on 14 Jul, is next. Count is people, not customers.",
+        "unreadable": [
+          {
+            "url": "https://www.daytondailynews.com/local/over-3600-without-power-in-miamisburg-centerville-area/RBVV3QAXXVA77I6RPRWIGRHAXU/",
+            "reason": "HTTP 429 (earlier agent); title taken from URL slug"
+          }
+        ],
+        "runners_up": [
+          {
+            "date": "2021-07-14",
+            "place": "Kamloops, BC, CA",
+            "animal": "bird",
+            "customers": 3662,
+            "url": "https://cfjctoday.com/2021/07/14/thousands-without-power-in-kamloops/",
+            "title": "Power restored after large outage in Kamloops."
+          }
+        ]
+      }
+    },
+    "2021-W29": {
+      "pick": {
+        "date_basis": "text",
+        "fire": false,
+        "cause_suspected": false,
+        "targets": [],
+        "duration_min": null,
+        "customers_unit": "customers",
+        "date": "2021-07-19",
+        "agent": "unidentified",
+        "animal_text": "animal",
+        "place": {
+          "city": "New Orleans",
+          "region": "LA",
+          "country": "US"
+        },
+        "customers": 8000,
+        "confidence": 0.85,
+        "evidence": [
+          "an animal got into the Derbigny substation, causing the outage",
+          "At its highest, more than 8,000 customers were without power."
+        ],
+        "articles": [
+          {
+            "url": "https://www.wdsu.com/article/more-than-8000-people-without-power-in-multiple-neighborhoods-across-new-orleans/37065893",
+            "title": "Majority of power restored to New Orleans Entergy customers after animal entered Derbigny substation",
+            "publisher": "WDSU",
+            "published": "2021-07-19T14:08:00Z",
+            "read": true
+          },
+          {
+            "url": "https://www.fox8live.com/2021/07/19/6700-entergy-customers-without-power-after-animal-came-into-contact-with-equipment/",
+            "title": "Majority of power restored after animal came into contact with equipment",
+            "publisher": "FOX 8 WVUE",
+            "published": "2021-07-19",
+            "read": true
+          },
+          {
+            "url": "https://wrno.iheart.com/content/2021-07-19-entergy-new-orleans-says-monday-power-outage-due-to-animal-in-substation/",
+            "title": "Entergy New Orleans Says Monday Power Outage Due To Animal In Substation",
+            "publisher": "News Talk 99.5 WRNO",
+            "published": "2021-07-19T20:29:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "more than 8,000 Entergy customers at peak, mid-morning, Derbigny substation; only outage found for the week. Animal unnamed in the stories read (WWL reportedly said bird, not read).",
+        "runners_up": []
+      }
+    },
+    "2021-W30": {
+      "pick": null,
+      "why_empty": "no leads; about 10 searches (squirrel, bird, raccoon, snake, extended with dates, Canada/UK/AU) found no animal outage dated 26 Jul to 1 Aug 2021"
+    }
+  }
+}

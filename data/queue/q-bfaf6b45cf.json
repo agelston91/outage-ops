@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.abc.net.au/news/2021-02-25/colony-of-fruit-bats-cause-power-outages-in-adelaide/13190954",
+      "published": "2021-02-24T23:52:59+00:00",
+      "publisher": "ABC News",
+      "title": "Growing colony of fruit bats causing more power outages in Adelaide",
+      "url": "https://www.abc.net.au/news/2021-02-25/colony-of-fruit-bats-cause-power-outages-in-adelaide/13190954",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bat",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": 2000,
+    "date": "2021-02-25",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "nearly 2,000 homes at Klemzig were without power",
+      "about 25 hour or two-hour long outages"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Klemzig",
+      "country": "AU",
+      "region": "SA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "AU",
+        "geonames_id": 6621338,
+        "lat": -34.87928,
+        "lon": 138.63562,
+        "name": "Klemzig",
+        "population": 6018,
+        "region": "South Australia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6621338,
+      "lat": -34.87928,
+      "lon": 138.63562,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bfaf6b45cf"
+}

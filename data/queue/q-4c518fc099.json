@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.waff.com/2026/07/03/decatur-utilities-investigating-major-power-outage-impacting-over-10000-customers",
+      "published": "2026-07-03T02:44:34.525Z",
+      "publisher": "WAFF",
+      "title": "Snake blamed for Decatur power outage affecting 10,000+ customers, DU working to restore service",
+      "url": "https://www.waff.com/2026/07/03/decatur-utilities-investigating-major-power-outage-impacting-over-10000-customers/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/us/articles/snake-causes-major-power-outage-120451189.html",
+      "published": "2026-07-03T12:04:51Z",
+      "publisher": "Yahoo News",
+      "title": "Snake causes major power outage affecting more than 10,000 customers in Decatur",
+      "url": "https://www.yahoo.com/news/us/articles/snake-causes-major-power-outage-120451189.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.thecooldown.com?p=808787",
+      "publisher": "The Cool Down",
+      "title": "In Alabama, a snake reaches live substation equipment, and 10,000 customers lose power",
+      "url": "https://www.thecooldown.com/?p=808787",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 10000,
+    "date": "2026-07-02",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "impacted more than 10,000 customers across a large portion of the city",
+      "a large snake that infiltrated the substation and came into contact with energized equipment"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Decatur",
+      "country": "US",
+      "region": "AL"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4058553,
+        "lat": 34.60593,
+        "lon": -86.98334,
+        "name": "Decatur",
+        "population": 55437,
+        "region": "Alabama"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4058553,
+      "lat": 34.60593,
+      "lon": -86.98334,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4c518fc099"
+}

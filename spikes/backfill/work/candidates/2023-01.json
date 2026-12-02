@@ -1,0 +1,75 @@
+{
+  "unit": "2023-01",
+  "candidates": [
+    {
+      "week": "2023-W01",
+      "date": "2023-01-06",
+      "place": "Toronto, ON, CA",
+      "animal": "unidentified",
+      "customers": 40000,
+      "duration_min": 30,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/toronto/article/animal-contact-at-scarborough-transmission-station-caused-outages-hydro-one/",
+      "title": "Animal contact at Scarborough transmission station caused outages: Hydro One",
+      "status": "pick",
+      "note": "read; animal not named by Hydro One (raccoon only per a vendor blog)"
+    },
+    {
+      "week": "2023-W01",
+      "date": "2023-01-07",
+      "place": "Palo Alto, CA, US",
+      "animal": "bird",
+      "customers": 106,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://padailypost.com/2023/01/08/bird-may-be-to-blame-for-power-outage/",
+      "title": "Another power outage, this time in north Palo Alto",
+      "status": "runner_up",
+      "note": "read; city said possibly a bird"
+    },
+    {
+      "week": "2023-W01",
+      "date": "2023-01-07",
+      "place": "Kennewick, WA, US",
+      "animal": "unidentified",
+      "customers": 3461,
+      "duration_min": 90,
+      "targets": [],
+      "fire": false,
+      "url": "https://97rockonline.com/ixp/1130/p/animal-causes-thousands-to-lose-power-in-benton-pud/",
+      "title": "Animal Causes Thousands to Lose Power in Benton PUD",
+      "status": "other",
+      "note": "not read (search snippet only); weekend of 7-8 Jan, ~3,500 customers; smaller than Toronto"
+    },
+    {
+      "week": "2023-W02",
+      "date": "2023-01-14",
+      "place": "North Vancouver, BC, CA",
+      "animal": "squirrel",
+      "customers": 9000,
+      "duration_min": 85,
+      "targets": [],
+      "fire": false,
+      "url": "https://dailyhive.com/vancouver/squirrel-power-outage-north-vancouver-hydro",
+      "title": "Squirrel behind power outage that affected 9,000 North Vancouver customers",
+      "status": "pick",
+      "note": "read (Daily Hive); North Shore News blocked 403"
+    },
+    {
+      "week": "2023-W02",
+      "date": "2023-01-15",
+      "place": "Hudson, WI, US",
+      "animal": "bird",
+      "customers": 2700,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.mysuncoast.com/2023/01/17/officials-bald-eagle-flies-into-power-lines-causes-outages-hundreds/",
+      "title": "Officials: Bald eagle flies into power lines, causes outages for hundreds",
+      "status": "runner_up",
+      "note": "read; 2,700 for about a minute, then 860 for 2.5 h"
+    }
+  ]
+}

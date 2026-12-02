@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cfjctoday.com/2023/07/31/major-power-outage-hits-downtown-kamloops-monday",
+      "published": "2023-07-31T19:02:06+00:00",
+      "publisher": "CFJC Today Kamloops",
+      "title": "UPDATE: Two power outages affect thousands in downtown Kamloops",
+      "url": "https://cfjctoday.com/2023/07/31/major-power-outage-hits-downtown-kamloops-monday/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": 1910,
+    "date": "2023-07-31",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "is the result of a bird contacting BC Hydro’s wires",
+      "and encompasses 1,910 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kamloops",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5989045,
+        "lat": 50.66648,
+        "lon": -120.3192,
+        "name": "Kamloops",
+        "population": 104460,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5989045,
+      "lat": 50.66648,
+      "lon": -120.3192,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1190bf38b5"
+}

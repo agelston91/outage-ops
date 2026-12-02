@@ -1,0 +1,197 @@
+{
+  "unit": "2025-06",
+  "searches": 7,
+  "weeks": {
+    "2025-W23": {
+      "pick": {
+        "date": "2025-06-03",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Helena",
+          "region": "MT",
+          "country": "US"
+        },
+        "customers": 14500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.92,
+        "evidence": [
+          "a squirrel was the culprit",
+          "knocking out power around 7:05 a.m.",
+          "about 14,500 customers in the Helena area lost power Tuesday morning"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kxlh.com/news/helena-news/power-outage-in-helena-caused-by-squirrel",
+            "title": "Power outage in Helena caused by squirrel",
+            "publisher": "KXLH News Helena",
+            "published": "2025-06-03",
+            "read": true
+          },
+          {
+            "url": "https://www.kpax.com/news/montana-news/squirrel-knocks-out-power-to-thousands-in-helena-tuesday-morning",
+            "title": "Squirrel knocks out power to thousands in Helena Tuesday morning",
+            "publisher": "KPAX",
+            "published": "2025-06-03",
+            "read": true
+          }
+        ],
+        "rank_note": "14,500 customers, all back by 8 a.m.; next best Emerald Isle NC squirrel 5,000",
+        "runners_up": [
+          {
+            "date": "2025-06-07",
+            "place": "Emerald Isle, NC, US",
+            "animal": "squirrel",
+            "customers": 5000,
+            "url": "https://www.wbtv.com/2025/06/09/squirrel-caused-5000-customers-lose-power-north-carolina-co-op-says/",
+            "title": "Squirrel caused 5,000 customers to lose power in North Carolina, co-op says"
+          },
+          {
+            "date": "2025-06-07",
+            "place": "Lindenhurst, NY, US",
+            "animal": "bird",
+            "customers": 800,
+            "url": "https://patch.com/new-york/deerpark-northbabylon/birds-nest-blaze-causes-hundreds-lost-power-li",
+            "title": "Bird's Nest Blaze Causes Hundreds To Lose Power On LI"
+          }
+        ]
+      }
+    },
+    "2025-W24": {
+      "pick": {
+        "date": "2025-06-13",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Youngsville",
+          "region": "LA",
+          "country": "US"
+        },
+        "customers": 3553,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a bird made contact with energized equipment in the substation",
+          "outage affects 3,553 out of 119,787 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/power-mostly-restored-slemco-outage-013032394.html",
+            "title": "Power mostly restored after Slemco outage in Lafayette Parish",
+            "publisher": "Yahoo News (KLFY)",
+            "published": "2025-06-14T01:30:32Z",
+            "read": true
+          }
+        ],
+        "rank_note": "3,553 Slemco customers (Neuville substation, two feeders); other leads (Ejisu snake, Hixson snakes) give no counts",
+        "runners_up": [
+          {
+            "date": "2025-06-13",
+            "place": "Hixson, TN, US",
+            "animal": "snake",
+            "customers": null,
+            "url": "https://www.timesfreepress.com/news/2025/jun/18/snakes-caused-two-chattanooga-power-outages-epb/",
+            "title": "Snakes caused two power outages, EPB tells customers"
+          },
+          {
+            "date": "2025-06-11",
+            "place": "Ejisu, GH",
+            "animal": "snake",
+            "customers": null,
+            "url": "https://www.citinewsroom.com/2025/06/a-r-snake-causes-power-outage-at-ejisu/",
+            "title": "A/R: Snake causes power outage at Ejisu"
+          }
+        ]
+      }
+    },
+    "2025-W25": {
+      "pick": {
+        "date": "2025-06-18",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Harlan",
+          "region": "KY",
+          "country": "US"
+        },
+        "customers": 6600,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": true,
+        "confidence": 0.8,
+        "evidence": [
+          "We did find a dead squirrel that possibly could be to blame",
+          "triggering outages for approximately 6,600 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wymt.com/2025/06/19/unusual-cause-suspected-harlan-transformer-fire/",
+            "title": "Unusual cause suspected in Harlan transformer fire",
+            "publisher": "WYMT",
+            "published": "2025-06-19T22:25:36.642Z",
+            "read": true
+          }
+        ],
+        "rank_note": "6,600 customers, substation transformer fire, utility says the squirrel is the likely cause (investigation ongoing); next best Bellingham 4,600 with squirrel confirmed",
+        "runners_up": [
+          {
+            "date": "2025-06-21",
+            "place": "Bellingham, WA, US",
+            "animal": "squirrel",
+            "customers": 4600,
+            "url": "https://www.cascadiadaily.com/2025/jun/25/puget-sound-energy-outage-oops-it-was-actually-a-squirrel/",
+            "title": "Puget Sound Energy outage: Oops, it was actually a squirrel"
+          }
+        ]
+      }
+    },
+    "2025-W26": {
+      "pick": {
+        "date": "2025-06-24",
+        "date_basis": "published",
+        "agent": "unidentified",
+        "animal_text": "an animal",
+        "place": {
+          "city": "North Liberty",
+          "region": "IA",
+          "country": "US"
+        },
+        "customers": 2500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "caused by an animal at a substation, resulting in damage to breakers",
+          "affecting approximately 2,500 members in the North Liberty and Coralville area"
+        ],
+        "articles": [
+          {
+            "url": "https://cbs2iowa.com/news/local/animal-causes-power-outage-in-north-liberty-and-coralville-affecting-2500-members-subsation-the-linn-county-rural-electric-cooperative-damage-to-breakers-rerouted-breif-interruption-repairs",
+            "title": "Animal causes power outage in North Liberty and Coralville, affecting 2,500 members",
+            "publisher": "KGAN (CBS 2 Iowa)",
+            "published": "2025-06-24T14:19:20.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "About 2,500 Linn County REC members; the only animal outage found for 23-29 Jun after about 10 searches. Date is the publication date (outage in progress that morning); count is co-op members, unit set to customers; animal unnamed",
+        "runners_up": []
+      }
+    }
+  }
+}

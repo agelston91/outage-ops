@@ -1,0 +1,151 @@
+{
+  "unit": "2024-06",
+  "candidates": [
+    {
+      "week": "2024-W23",
+      "date": "2024-06-06",
+      "place": "Coeur d'Alene, ID, US",
+      "animal": "marmot",
+      "customers": 8500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.kxly.com/news/coeur-dalene-power-outage-caused-by-animal/article_1f44e5f8-2444-11ef-bed6-43ce08263ac3.html",
+      "title": "Coeur d'Alene power outage caused by animal",
+      "status": "pick",
+      "note": "Avista: marmot in Appleway substation; story also says cause under investigation"
+    },
+    {
+      "week": "2024-W23",
+      "date": "2024-06-09",
+      "place": "West Tanfield, ENG, GB",
+      "animal": "bird",
+      "customers": 340,
+      "duration_min": null,
+      "targets": [],
+      "fire": true,
+      "url": "https://thestrayferret.co.uk/news/latest/fire-near-ripon-after-geese-fly-into-power-lines",
+      "title": "Fire near Ripon after geese fly into power lines",
+      "status": "runner_up",
+      "note": "340 customers, field fire"
+    },
+    {
+      "week": "2024-W24",
+      "date": "2024-06-14",
+      "place": "Truro, NS, CA",
+      "animal": "bird",
+      "customers": 11000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/power-outage-truro-crow-transmission-line-1.7235541",
+      "title": "Crow causes power outage in Truro area",
+      "status": "pick",
+      "note": "11,000 homes and businesses, brief"
+    },
+    {
+      "week": "2024-W24",
+      "date": "2024-06-13",
+      "place": "Sault Ste. Marie, ON, CA",
+      "animal": "unidentified",
+      "customers": 3070,
+      "duration_min": 53,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.sootoday.com/local-news/thousands-with-no-power-after-major-outage-in-east-end-9080453",
+      "title": "UPDATE: 'Wildlife' caused major power outage in east end",
+      "status": "other",
+      "note": "3,070 customers for under an hour; Thursday 13 June is in 2024-W24; smaller than the Truro pick"
+    },
+    {
+      "week": "2024-W25",
+      "date": "2024-06-19",
+      "place": "North Lebanon Township, PA, US",
+      "animal": "bird",
+      "customers": 4700,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wgal.com/article/turkey-vulture-blamed-power-outage-lebanon-county-pennsylvania/61180260",
+      "title": "'This isn't something we see every day': Turkey vulture blamed for power outage",
+      "status": "pick",
+      "note": "Met-Ed substation breaker, vulture carrying squirrel"
+    },
+    {
+      "week": "2024-W25",
+      "date": "2024-06-23",
+      "place": "Portland, ME, US",
+      "animal": "squirrel",
+      "customers": 650,
+      "duration_min": 60,
+      "targets": [
+        "airport"
+      ],
+      "fire": false,
+      "url": "https://www.wmtw.com/article/power-outage-reported-portland-jetport/61223717",
+      "title": "Squirrel causes power outage at Portland Jetport",
+      "status": "runner_up",
+      "note": "650 customers, about an hour"
+    },
+    {
+      "week": "2024-W25",
+      "date": "2024-06-20",
+      "place": "Beaverton, OR, US",
+      "animal": "bird",
+      "customers": 3000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.koin.com/local/washington-county/pge-power-outage-beaverton/",
+      "title": "PGE reveals animal that caused massive power outage in Beaverton",
+      "status": "other",
+      "note": "snippet only, over 3,000; 20 June is in W25"
+    },
+    {
+      "week": "2024-W26",
+      "date": "2024-06-26",
+      "place": "Oak Bluffs, MA, US",
+      "animal": "bird",
+      "customers": 2443,
+      "duration_min": null,
+      "targets": [
+        "business"
+      ],
+      "fire": false,
+      "url": "https://www.mvtimes.com/2024/06/26/2000-people-lose-power-oak-bluffs/",
+      "title": "Osprey nest blamed for Oak Bluffs power outage",
+      "status": "pick",
+      "note": "osprey nest on pole; MEMA total 2,443"
+    },
+    {
+      "week": "2024-W26",
+      "date": "2024-06-27",
+      "place": "Capitol Hill, Seattle, WA, US",
+      "animal": "bird",
+      "customers": 1817,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.kiro7.com/news/local/almost-2000-without-power-seattles-capitol-hill-neighborhood-due-birdanimal-contact/XGHELLCWM5HCVB22LB6ABFCNFA",
+      "title": "Almost 2,000 without power in Seattle's Capitol Hill neighborhood due to \"Bird/Animal Contact\"",
+      "status": "runner_up",
+      "note": "Seattle City Light cause code"
+    },
+    {
+      "week": "2024-W26",
+      "date": "2024-06-25",
+      "place": "Hyderabad, Telangana, IN",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://telanganatoday.com/hyderabad-after-lizard-squirrel-becomes-villain-of-power-cut-saga",
+      "title": "Hyderabad: After lizard, squirrel becomes villain of power cut saga",
+      "status": "runner_up",
+      "note": "one 11 kV feeder, no count"
+    }
+  ]
+}

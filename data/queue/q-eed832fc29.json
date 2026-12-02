@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.mpu.org/power-outage-april-30-2025",
+      "published": "2025-04-30T14:40:34+00:00",
+      "publisher": "Manitowoc Public Utilities",
+      "title": "Power Outage April 30, 2025",
+      "url": "https://www.mpu.org/power-outage-april-30-2025/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.seehafernews.com/2025/04/30/mpu-says-animal-causes-temporary-power-outage",
+      "published": "2025-04-30T13:30:24+00:00",
+      "publisher": "Seehafer News",
+      "title": "MPU Says Animal Causes Temporary Power Outage",
+      "url": "https://www.seehafernews.com/2025/04/30/mpu-says-animal-causes-temporary-power-outage/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 4500,
+    "date": "2025-04-29",
+    "date_basis": "text",
+    "duration_min": 90,
+    "evidence": [
+      "A raccoon got into a substation causing the transmission breakers to open",
+      "approximately 4,500 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Manitowoc",
+      "country": "US",
+      "region": "WI"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5261585,
+        "lat": 44.08861,
+        "lon": -87.65758,
+        "name": "Manitowoc",
+        "population": 33010,
+        "region": "Wisconsin"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5261585,
+      "lat": 44.08861,
+      "lon": -87.65758,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-eed832fc29"
+}

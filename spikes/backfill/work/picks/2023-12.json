@@ -1,0 +1,132 @@
+{
+  "unit": "2023-12",
+  "searches": 8,
+  "weeks": {
+    "2023-W49": {
+      "pick": {
+        "date": "2023-12-04",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "pigeon",
+        "place": {
+          "city": "Oak Bluffs",
+          "region": "MA",
+          "country": "US"
+        },
+        "customers": 4620,
+        "customers_unit": "customers",
+        "customers_summed": true,
+        "duration_min": 45,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a pigeon had come into contact with a piece of electric equipment",
+          "all remaining customers were restored at 1:15 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.mvtimes.com/2023/12/04/thousands-hit-island-power-outage/",
+            "title": "Pigeon causes large power outage",
+            "publisher": "The Martha's Vineyard Times",
+            "published": "2023-12-04T19:30:46+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "4,620 customers (MEMA town figures summed: 3,969 + 643 + 8; Eversource said about 3,600), 45 minutes; next best Wildwood NJ 30",
+        "runners_up": [
+          {
+            "date": "2023-12-04",
+            "place": "Wildwood, NJ, US",
+            "animal": "squirrel",
+            "customers": 30,
+            "url": "https://wobm.com/ixp/399/p/squirrel-is-cause-of-wildwood-new-jerseys-latest-power-outage/",
+            "title": "Another Squirrel Causes A Power Outage In New Jersey"
+          }
+        ]
+      }
+    },
+    "2023-W50": {
+      "pick": {
+        "date": "2023-12-14",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Owensboro",
+          "region": "KY",
+          "country": "US"
+        },
+        "customers": 2500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "by causing nearly 2,500 customers to temporarily lose service",
+          "was caused by a squirrel"
+        ],
+        "articles": [
+          {
+            "url": "https://www.owensborotimes.com/news/2023/12/squirrel-helps-omu-test-new-outage-alert-service/",
+            "title": "Squirrel helps OMU test new outage alert service",
+            "publisher": "The Owensboro Times",
+            "published": "2023-12-15T06:08:00+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Found by search (no leads): about 2,400-2,500 customers, early Thursday 14 Dec, restored temporarily; nothing else readable for the week",
+        "runners_up": []
+      }
+    },
+    "2023-W51": {
+      "pick": {
+        "date": "2023-12-24",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "wild turkey",
+        "place": {
+          "city": "Sacramento",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": 4248,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A wild turkey made a fatal connection with a power line Sunday afternoon",
+          "briefly cutting power to more than 4,000 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.spokesman.com/stories/2023/dec/24/turkey-shorts-power-line-cutting-electricity-for-4/",
+            "title": "Turkey shorts power line, cutting electricity for 4,000 homes in Sacramento, utility district says",
+            "publisher": "The Spokesman-Review",
+            "published": "2023-12-24T14:40:00-08:00",
+            "read": true
+          },
+          {
+            "url": "https://www.newsweek.com/wild-turkey-cuts-power-thousands-homes-christmas-eve-1855320",
+            "title": "Wild turkey cuts power to thousands of homes on Christmas Eve",
+            "publisher": "Newsweek",
+            "published": "2023-12-25",
+            "read": false
+          }
+        ],
+        "rank_note": "4,248 homes and businesses from about 12:15 p.m. (most back by 1:20 p.m., an upper bound); only lead",
+        "runners_up": []
+      }
+    },
+    "2023-W52": {
+      "pick": null,
+      "why_empty": "no leads; 3 searches (squirrel, bird/raccoon, extended 25-31 Dec) found nothing dated 25-31 Dec 2023"
+    }
+  }
+}

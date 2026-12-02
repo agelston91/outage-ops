@@ -1,0 +1,78 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nbc26.com/news/local-news/we-energies-reporting-thousands-of-power-outages",
+      "published": "2021-09-10",
+      "publisher": "NBC 26 Green Bay",
+      "title": "Raccoon causes thousands of We Energies power outages",
+      "url": "https://www.nbc26.com/news/local-news/we-energies-reporting-thousands-of-power-outages",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.tmj4.com/news/local-news/raccoon-causes-thousands-of-we-energies-power-outages-in-northeast-wisconsin",
+      "published": "2021-09-10",
+      "publisher": "TMJ4 News",
+      "title": "Raccoon causes thousands of We Energies power outages in northeast Wisconsin",
+      "url": "https://www.tmj4.com/news/local-news/raccoon-causes-thousands-of-we-energies-power-outages-in-northeast-wisconsin",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.wbay.com/2021/09/10/we-energies-reports-thousands-customers-without-power",
+      "published": "2021-09-10T10:20:03.828Z",
+      "publisher": "WBAY",
+      "title": "Raccoon responsible for power outage in Outagamie County",
+      "url": "https://www.wbay.com/2021/09/10/we-energies-reports-thousands-customers-without-power/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 10000,
+    "date": "2021-09-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "caused by a raccoon that got into some equipment at a substation",
+      "nearly 10,000 customers are out of service"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Outagamie County",
+      "country": "US",
+      "region": "WI"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "flags": [
+    "geocode_from_named_town"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5257002,
+        "lat": 44.3347,
+        "lon": -88.63816,
+        "name": "Hortonville",
+        "population": 2712,
+        "region": "Wisconsin"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5257002,
+      "lat": 44.3347,
+      "lon": -88.63816,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-614d727106"
+}

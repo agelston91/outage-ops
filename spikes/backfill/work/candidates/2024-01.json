@@ -1,0 +1,77 @@
+{
+  "unit": "2024-01",
+  "candidates": [
+    {
+      "week": "2024-W01",
+      "date": "2024-01-06",
+      "place": "West Seattle, WA, US",
+      "animal": "bird",
+      "customers": 145,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.fox13seattle.com/news/bald-eagle-electrocuted-in-west-seattle-knocking-out-power-in-neighborhood",
+      "title": "Bald eagle electrocuted in West Seattle, knocking out power in neighborhood",
+      "status": "pick",
+      "note": "read; eagle cross-phased line, 145 customers"
+    },
+    {
+      "week": "2024-W01",
+      "date": "2024-01-04",
+      "place": "Wyndham, VIC, AU",
+      "animal": "possum",
+      "customers": 17500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wyndhamtv.com.au/possum-triggered-electrical-explosion-plunges-17500-homes-into-darkness/",
+      "title": "Possum-Triggered Electrical Explosion Plunges 17,500 Homes into Darkness",
+      "status": "unreadable",
+      "note": "found by search; Powercor blamed a possum, about 9:50 pm 4 Jan, restored by 3:30 am; wyndhamtv 502, starweekly 403; bigger than the pick, reviewer may prefer"
+    },
+    {
+      "week": "2024-W01",
+      "date": "2024-01-06",
+      "place": "Siquijor, PH",
+      "animal": "snake",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://mirror.pia.gov.ph/news/2024/01/19/siquijor-takes-action-to-address-power-outages-caused-by-a-snake",
+      "title": "Siquijor takes action to address power outages caused by a snake",
+      "status": "unreadable",
+      "note": "PIA page unreadable; a search summary dates the snake outage 6 Jan; no count"
+    },
+    {
+      "week": "2024-W04",
+      "date": "2024-01-24",
+      "place": "Santa Rosa, CA, US",
+      "animal": "squirrel",
+      "customers": 2965,
+      "duration_min": 467,
+      "targets": [
+        "retail"
+      ],
+      "fire": false,
+      "url": "https://www.pressdemocrat.com/2024/01/25/squirrel-causes-hourslong-power-failure-at-coddingtown-mall-in-santa-rosa/",
+      "title": "Squirrel causes hourslong power failure at Coddingtown Mall in Santa Rosa",
+      "status": "pick",
+      "note": "read; PG&E; last customers restored 9:37 pm"
+    },
+    {
+      "week": "2024-W04",
+      "date": "2024-01-26",
+      "place": "Webster County, KY, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.14news.com/2024/01/26/caught-cam-squirrel-causes-blast-webster-co-substation/",
+      "title": "Caught on Cam: Squirrel causes blast at Webster Co. substation",
+      "status": "runner_up",
+      "note": "read; Kenergy Dixon substation blast, some customers briefly out, no count, day not stated"
+    }
+  ]
+}

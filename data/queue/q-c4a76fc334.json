@@ -1,0 +1,57 @@
+{
+  "articles": [
+    {
+      "canonical": "https://kafe.com/news/297792-breaking-power-outage-reported-in-bellingham",
+      "publisher": "KAFE 104.1",
+      "title": "UPDATE: Squirrel named cause of power outage in Bellingham over the weekend",
+      "url": "https://kafe.com/news/297792-breaking-power-outage-reported-in-bellingham/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 4000,
+    "date": "2026-06-13",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel came into contact with the equipment connecting the substation",
+      "Over 4,000 customers were impacted by the power outage"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bellingham",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5786899,
+        "lat": 48.75955,
+        "lon": -122.48822,
+        "name": "Bellingham",
+        "population": 85146,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5786899,
+      "lat": 48.75955,
+      "lon": -122.48822,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c4a76fc334"
+}

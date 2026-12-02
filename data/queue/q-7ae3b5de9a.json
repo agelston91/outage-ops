@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wbtv.com/2021/11/25/squirrel-temporarily-knocks-out-power-over-900-gastonia",
+      "published": "2021-11-25T15:20:41.036Z",
+      "publisher": "WBTV",
+      "title": "Squirrel temporarily knocks out power to over 900 in Gastonia",
+      "url": "https://www.wbtv.com/2021/11/25/squirrel-temporarily-knocks-out-power-over-900-gastonia/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 911,
+    "date": "2021-11-25",
+    "date_basis": "text",
+    "duration_min": 73,
+    "evidence": [
+      "The outage was due to a squirrel, according to the city.",
+      "impacting approximately 911 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Gastonia",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4467732,
+        "lat": 35.26208,
+        "lon": -81.1873,
+        "name": "Gastonia",
+        "population": 74543,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4467732,
+      "lat": 35.26208,
+      "lon": -81.1873,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7ae3b5de9a"
+}

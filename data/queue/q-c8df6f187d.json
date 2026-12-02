@@ -1,0 +1,80 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.rnz.co.nz/news/national/492908/cat-that-caused-power-cut-got-into-worst-possible-substation-site-transpower-says",
+      "published": "2023-06-30T09:14:08+12:00",
+      "publisher": "RNZ",
+      "title": "Cat that caused power cut got into 'worst possible' substation site, Transpower says",
+      "url": "https://www.rnz.co.nz/news/national/492908/cat-that-caused-power-cut-got-into-worst-possible-substation-site-transpower-says",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.nzherald.co.nz/hawkes-bay-today/news/napier-power-cut-it-was-the-cats-volt/CR6BYPT7ABA4DIWYR3VZ2GRDPM",
+      "published": "2023-06-29T03:33:56.984Z",
+      "publisher": "NZ Herald",
+      "title": "Wednesday night blackout: It was the cat’s volt",
+      "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/napier-power-cut-it-was-the-cats-volt/CR6BYPT7ABA4DIWYR3VZ2GRDPM",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.nzherald.co.nz/hawkes-bay-today/news/over-6000-homes-without-power-in-napier/PL7IWSF5TVDELAGMY5IKGZLU4A",
+      "publisher": "NZ Herald",
+      "title": "Over 6000 homes without power in Napier",
+      "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/over-6000-homes-without-power-in-napier/PL7IWSF5TVDELAGMY5IKGZLU4A/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.odt.co.nz/news/national/cat-thought-cause-major-power-cut",
+      "publisher": "Otago Daily Times",
+      "title": "Cat thought cause of major power cut",
+      "url": "https://www.odt.co.nz/news/national/cat-thought-cause-major-power-cut",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "cat",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 50000,
+    "date": "2023-06-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "knocking out electricity to 50,000 properties",
+      "electricity cut out for about 45 minutes before 7pm"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Napier",
+      "country": "NZ",
+      "region": "Hawke's Bay"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NZ",
+        "geonames_id": 2186313,
+        "lat": -39.4926,
+        "lon": 176.91233,
+        "name": "Napier",
+        "population": 66400,
+        "region": "Hawke's Bay Region"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2186313,
+      "lat": -39.4926,
+      "lon": 176.91233,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c8df6f187d"
+}

@@ -1,0 +1,119 @@
+{
+  "unit": "2026-04",
+  "candidates": [
+    {
+      "week": "2026-W14",
+      "date": "2026-04-05",
+      "place": "Petersfield, ENG, GB",
+      "animal": "squirrel",
+      "customers": 1500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.liphookherald.com/news/what-a-shock-as-squirrel-blamed-for-power-cut-in-petersfield-and-liss-area-896365",
+      "title": "What a shock as squirrel blamed for power cut in Petersfield and Liss area",
+      "status": "pick",
+      "note": "SSEN says one squirrel cut power to ~1,500 homes and businesses on Easter Day; the only readable story (Auburn CA squirrel/pole fire, no count, is paywalled on Ground News)"
+    },
+    {
+      "week": "2026-W15",
+      "date": "2026-04-09",
+      "place": "Daliao, Kaohsiung, TW",
+      "animal": "squirrel",
+      "customers": 752,
+      "duration_min": null,
+      "targets": [],
+      "fire": true,
+      "url": "https://udn.com/news/story/7327/9431694",
+      "title": "又是松鼠惹禍！誤觸電線桿釀火警 造成高雄大寮752戶停電",
+      "status": "pick",
+      "note": "Only lead for the week; Taipower says a squirrel on a pole arrester tripped the line; 752 households (count includes a 20-minute planned repair cut); a fire call came in at the same time"
+    },
+    {
+      "week": "2026-W16",
+      "date": "2026-04-15",
+      "place": "Pickerington, OH, US",
+      "animal": "bird",
+      "customers": 5000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio",
+      "title": "Spring is peak season for osprey-related power outages in central Ohio",
+      "status": "pick",
+      "note": "Only readable candidate for the week (several searches found nothing else); a feature story, so date is uncertain: WOSU says the nest was lost on April 15 and the outage was \"earlier this month\" (it also mentions \"last winter\" for platform work); town (Pickerington Ponds area) from the story; no duration"
+    },
+    {
+      "week": "2026-W17",
+      "date": "2026-04-21",
+      "place": "Sumner, WA, US",
+      "animal": "raccoon",
+      "customers": 6472,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://ca.news.yahoo.com/thousands-east-pierce-lost-power-151647924.html",
+      "title": "Thousands in East Pierce lost power after raccoon gets into transmission line",
+      "status": "pick",
+      "note": "6,472 customers (PSE via KIRO) across Sumner, Bonney Lake, Puyallup, PSE spokesperson blamed a raccoon; back by ~9 a.m.; next best Ohio osprey 5,000 (April 15)"
+    },
+    {
+      "week": "2026-W18",
+      "date": "2026-05-01",
+      "place": "LC",
+      "animal": "rodent",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "title": "Rodent causes islandwide electricity blackout in St Lucia",
+      "status": "pick",
+      "note": "Island-wide blackout of Saint Lucia confirmed by LUCELEC as rodent-initiated (no count; restoration began within an hour); next best 81 customers (Taiwan squirrel)"
+    },
+    {
+      "week": "2026-W14",
+      "date": "2026-04-05",
+      "place": "Auburn, CA, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://ground.news/article/squirrel-damages-pg-and-e-pole-causing-widespread-outages-fire-in-auburn",
+      "title": "Squirrel damages PG&E pole, causing widespread outages, fire in Auburn",
+      "status": "unreadable",
+      "note": "Ground News paywalled/no text; no count; no other outlet found"
+    },
+    {
+      "week": "2026-W14",
+      "date": "2026-04-02",
+      "place": "Flower Mound, TX, US",
+      "animal": "squirrel",
+      "customers": 1400,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.crosstimbersgazette.com/?p=5975",
+      "title": "Cross Timbers Gazette item",
+      "status": "other",
+      "note": "1,400 customers; seen only in a search snippet, date unclear; smaller than Petersfield anyway"
+    },
+    {
+      "week": "2026-W18",
+      "date": "2026-04-27",
+      "place": "Fengshan, Kaohsiung, TW",
+      "animal": "squirrel",
+      "customers": 81,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://udn.com/news/story/7327/9466429",
+      "title": "Squirrel Causes Power Outage Near Army Academy in Kaohsiung",
+      "status": "runner_up",
+      "note": "from dossier, 05:23-06:52"
+    }
+  ]
+}

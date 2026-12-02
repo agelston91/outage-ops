@@ -1,0 +1,105 @@
+{
+  "unit": "2021-09",
+  "candidates": [
+    {
+      "week": "2021-W36",
+      "date": "2021-09-10",
+      "place": "Outagamie County, WI, US",
+      "animal": "raccoon",
+      "customers": 10000,
+      "duration_min": null,
+      "targets": [
+        "school"
+      ],
+      "fire": false,
+      "url": "https://www.nbc26.com/news/local-news/we-energies-reporting-thousands-of-power-outages",
+      "title": "Raccoon causes thousands of We Energies power outages",
+      "status": "pick",
+      "note": "nearly 10,000 We Energies customers (WBAY: about 7,000 Outagamie plus 2,500 Waupaca), two school districts delayed; next best Ben Lomond CA squirrels, about 3,000"
+    },
+    {
+      "week": "2021-W36",
+      "date": "2021-09-10",
+      "place": "Ben Lomond, CA, US",
+      "animal": "squirrel",
+      "customers": 3000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://lookout.co/pge-ben-lomond-power-outages-squirrels-customers-without-power/story",
+      "title": "PG&E sheds light on Ben Lomond power outage, what was tripping the ‘fast trip’ tech: It was squirrels",
+      "status": "runner_up",
+      "note": "not a pick for the week"
+    },
+    {
+      "week": "2021-W37",
+      "date": "2021-09-15",
+      "place": "Denton, NC, US",
+      "animal": "snake",
+      "customers": 1400,
+      "duration_min": null,
+      "targets": [],
+      "fire": true,
+      "url": "https://www.newsweek.com/entire-town-nearly-left-without-power-after-snake-started-electrical-fire-1629986",
+      "title": "Entire Town Nearly Left Without Power After Snake Started Electrical Fire",
+      "status": "pick",
+      "note": "about 1,400 Duke customers, nearly the whole town, substation fire; no other qualifying outage found for the week"
+    },
+    {
+      "week": "2021-W38",
+      "date": "2021-09-22",
+      "place": "Ottawa, ON, CA",
+      "animal": "squirrel",
+      "customers": 4050,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://hydroottawa.com/en/blog/top-5-noteworthy-outage-incidents-2021",
+      "title": "Top 5 noteworthy outage incidents of 2021",
+      "status": "pick",
+      "note": "4,050 Hydro Ottawa customers per the utility year-in-review; next best Baton Rouge LA animal, 2,400. Only source is the utility blog (no news story found, no duration; page shows no publication date, 2022-01-01 is a placeholder)"
+    },
+    {
+      "week": "2021-W38",
+      "date": "2021-09-25",
+      "place": "Baton Rouge, LA, US",
+      "animal": "unidentified",
+      "customers": 2400,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wafb.com/2021/09/25/power-restored-mid-city-garden-district-after-animal-caused-damage-equipment/",
+      "title": "Power restored in Mid City, Garden District after animal caused damage to equipment",
+      "status": "runner_up",
+      "note": "not a pick for the week"
+    },
+    {
+      "week": "2021-W36",
+      "date": "2021-09-07",
+      "place": "Wheeling, WV, US",
+      "animal": "squirrel",
+      "customers": 2000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.theintelligencer.net/news/top-headlines/2021/09/animal-causes-power-outage-affecting-customers-in-south-wheeling-center-wheeling-and-benwood/",
+      "title": "Animal Causes Power Outage Affecting Customers In South Wheeling, Center Wheeling and Benwood",
+      "status": "other",
+      "note": "Appalachian Power, about 2,000 customers on a Tuesday in Sept 2021; story and the squirrel follow-up carry no date (search snippet suggests 7 Sep); below the week count anyway"
+    },
+    {
+      "week": "2021-W36",
+      "date": "2022-09-07",
+      "place": "Virginia Beach, VA, US",
+      "animal": "squirrel",
+      "customers": 10000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://news.yahoo.com/squirrel-causes-over-10-000-190654254.html",
+      "title": "Squirrel causes over 10,000 people to lose power in Virginia",
+      "status": "rejected",
+      "note": "dated 2022-09-08"
+    }
+  ]
+}

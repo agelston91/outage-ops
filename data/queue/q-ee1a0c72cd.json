@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.mvtimes.com/2023/12/04/thousands-hit-island-power-outage",
+      "published": "2023-12-04T19:30:46+00:00",
+      "publisher": "The Martha's Vineyard Times",
+      "title": "Pigeon causes large power outage",
+      "url": "https://www.mvtimes.com/2023/12/04/thousands-hit-island-power-outage/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 4620,
+    "date": "2023-12-04",
+    "date_basis": "text",
+    "duration_min": 45,
+    "evidence": [
+      "a pigeon had come into contact with a piece of electric equipment",
+      "all remaining customers were restored at 1:15 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Oak Bluffs",
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_summed"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4946056,
+        "lat": 41.45554,
+        "lon": -70.56781,
+        "name": "Oak Bluffs",
+        "population": 3778,
+        "region": "Massachusetts"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4946056,
+      "lat": 41.45554,
+      "lon": -70.56781,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ee1a0c72cd"
+}

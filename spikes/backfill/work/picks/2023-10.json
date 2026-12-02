@@ -1,0 +1,197 @@
+{
+  "unit": "2023-10",
+  "searches": 8,
+  "weeks": {
+    "2023-W40": {
+      "pick": {
+        "date": "2023-10-02",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Murfreesboro",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 58,
+        "customers_unit": "homes",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.7,
+        "evidence": [
+          "it was probably caused by a squirrel",
+          "the power was restored at 8:46AM"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wgnsradio.com/article/83464/squirrel-cut-power-to-58-boro-homes-monday-am",
+            "title": "Squirrel Cut Power To 58 'Boro Homes Monday AM",
+            "publisher": "WGNS Radio",
+            "published": "2023-10-02",
+            "read": true
+          }
+        ],
+        "rank_note": "Only readable outage found for the week: 58 homes, utility says \"probably\" a squirrel; extra searches found nothing larger",
+        "runners_up": []
+      }
+    },
+    "2023-W41": {
+      "pick": {
+        "date": "2023-10-12",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bend",
+          "region": "OR",
+          "country": "US"
+        },
+        "customers": 18000,
+        "customers_unit": "customers",
+        "duration_min": 200,
+        "targets": [
+          "school",
+          "traffic_signals",
+          "courthouse",
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.9,
+        "evidence": [
+          "A squirrel at the downtown Bend Pacific Power substation caused a large power outage",
+          "affecting more than 18,000 customers, some for several hours"
+        ],
+        "articles": [
+          {
+            "url": "https://ktvz.com/news/accidents-crashes/2023/10/12/squirrel-in-bend-substation-causes-power-outage-that-affected-18000-pacific-power-customers-many-for-hours/",
+            "title": "Squirrel in Bend substation causes power outage that affected 18,000 Pacific Power customers, many for hours",
+            "publisher": "KTVZ",
+            "published": "2023-10-12T16:48:10+00:00",
+            "read": true
+          },
+          {
+            "url": "https://bendbulletin.com/?p=495331",
+            "title": "Squirrel causes Pacific Power outage throughout Bend",
+            "publisher": "The Bulletin",
+            "read": false
+          }
+        ],
+        "rank_note": "18,000 customers, about 8:40 a.m. to just after noon (duration approximate); only lead for the week",
+        "runners_up": []
+      }
+    },
+    "2023-W42": {
+      "pick": {
+        "date": "2023-10-19",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal contact",
+        "place": {
+          "city": "East Providence",
+          "region": "RI",
+          "country": "US"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "Rhode Island Energy said that a substation went down because of \"animal contact.\"",
+          "power was restored before noon."
+        ],
+        "articles": [
+          {
+            "url": "https://turnto10.com/news/local/widespread-power-outage-in-east-providence-rhode-island-city-hall-schools-homes-businesses-broadway-warren-avenue-kent-heights-october-19-2023",
+            "title": "Power restored to thousands of homes, businesses in East Providence",
+            "publisher": "WJAR (NBC 10)",
+            "published": "2023-10-19T15:15:20.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.abc6.com/?p=2956621",
+            "title": "An animal is to blame for citywide power outages in East Providence",
+            "publisher": "WLNE ABC6",
+            "read": false
+          },
+          {
+            "url": "https://www.wpri.com/news/local-news/providence/14000-lose-power-in-east-providence/",
+            "title": "RI Energy: Animal caused East Providence power outage",
+            "publisher": "WPRI 12 News",
+            "read": false
+          }
+        ],
+        "rank_note": "Thousands of homes and businesses in a citywide substation outage (an unread ABC6 snippet said almost 14,000, not used as a count); next best Camden ME 2,600",
+        "runners_up": [
+          {
+            "date": "2023-10-22",
+            "place": "Camden, ME, US",
+            "animal": "squirrel",
+            "customers": 2600,
+            "url": "https://www.newscentermaine.com/article/news/local/squirrel-knocks-out-power-for-some-camden-area-residents-maine-utilities-central-maine-power-cmp/97-93d65796-656b-40d2-9701-420f127e9871",
+            "title": "Squirrel causes power outage for some Camden-area residents"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.wpri.com/news/local-news/providence/14000-lose-power-in-east-providence/",
+            "reason": "BLOCKED 403"
+          },
+          {
+            "url": "https://www.abc6.com/?p=2956621",
+            "reason": "NO_TEXT (script-only page); the older abc6 link gave HTTP 404"
+          }
+        ]
+      }
+    },
+    "2023-W43": {
+      "pick": {
+        "date": "2023-10-23",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Wood River",
+          "region": "IL",
+          "country": "US"
+        },
+        "customers": 2800,
+        "customers_unit": "customers",
+        "duration_min": 180,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "A squirrel chewed through wires at a Ameren substation in Illinois Monday",
+          "The power outage for West Alton and Woodriver residents lasted for three hours"
+        ],
+        "articles": [
+          {
+            "url": "https://www.audacy.com/kmox/news/local/illinois-power-outage-cause-by-squirrel-chewing-through-wire",
+            "title": "Illinois residents experience power outage Monday morning after squirrel chewed through wires at Ameren substation",
+            "publisher": "KMOX (Audacy)",
+            "published": "2023-10-23T17:51:40+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "2,800 customers for 3 hours, Ameren confirmed; ties Milwaukee beaver (2,800, about 2 hours)",
+        "runners_up": [
+          {
+            "date": "2023-10-23",
+            "place": "Milwaukee, WI, US",
+            "animal": "beaver",
+            "customers": 2800,
+            "url": "https://www.tmj4.com/news/local-news/beaver-to-blame-for-tree-falling-causing-power-outage-in-milwaukee",
+            "title": "Beaver to blame for tree falling, causing power outage in Milwaukee"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,157 @@
+{
+  "unit": "2025-04",
+  "searches": 20,
+  "weeks": {
+    "2025-W14": {
+      "pick": null,
+      "why_empty": "One lead only (Broadview Senior Living, Purchase NY: a squirrel damaged the facility's own transfer switch, not a utility/grid outage); about 9 searches found no other animal outage dated 31 Mar-6 Apr 2025"
+    },
+    "2025-W15": {
+      "pick": {
+        "date": "2025-04-09",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "ringtail cat",
+        "place": {
+          "city": "Kerrville",
+          "region": "TX",
+          "country": "US"
+        },
+        "customers": 3819,
+        "customers_unit": "customers",
+        "duration_min": 115,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "after a ringtail cat made contact with equipment",
+          "Service was fully restored by 2:24 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.hccommunityjournal.com/article_e487e16d-032a-4abd-aaab-097ef99ac8aa.html",
+            "title": "KPUB responds to animal-related power outage",
+            "publisher": "Hill Country Community Journal",
+            "published": "2025-04-09T12:18:00-05:00",
+            "read": true
+          },
+          {
+            "url": "https://1025kiss.com/ixp/154/p/animal-in-texas-casues-major-outage/",
+            "title": "Ringtail Causes Major Power Outage for 3,800 in Central Texas",
+            "publisher": "102.5 KISS FM",
+            "published": "2025-04-10T13:27:16.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "3,819 customers (about 16% of KPUB) for under 2 hours; next best 1,050 (raven suspected, Yellowknife). Ringtail is not a true cat, so agent set to unidentified",
+        "runners_up": [
+          {
+            "date": "2025-04-13",
+            "place": "Yellowknife, NT, CA",
+            "animal": "raven",
+            "customers": 1050,
+            "url": "https://www.mynorthnow.com/76900/featured/wildlife-likely-the-culprit-behind-sunday-power-outage/",
+            "title": "Wildlife likely the culprit behind Sunday power outage"
+          },
+          {
+            "date": "2025-04-08",
+            "place": "Invercargill, NZ",
+            "animal": "duck",
+            "customers": null,
+            "url": "https://www.odt.co.nz/news/southland/what-the-duck-bird-blamed-for-major-power-cut-rschl3jp",
+            "title": "What the duck? Bird blamed for major power cut"
+          }
+        ]
+      }
+    },
+    "2025-W16": {
+      "pick": {
+        "date": "2025-04-14",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "osprey",
+        "place": {
+          "city": "Innisfil",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 8500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "Around 8,500 InnPower customers in Innisfil experienced an unexpected power outage",
+          "An osprey attempting to nest on a key supply circuit"
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/barrie/article/unexpected-visitor-causes-innisfil-power-outage/",
+            "title": "Unexpected visitor causes Innisfil power outage",
+            "publisher": "CTV News",
+            "published": "2025-04-15T21:40:37.29Z",
+            "read": true
+          }
+        ],
+        "rank_note": "8,500 InnPower customers, Monday morning. Puerto Rico's 16 April island-wide blackout was started by a tree branch; rodents only disabled a protection cable, so it doesn't count as animal-caused.",
+        "runners_up": [
+          {
+            "date": "2025-04-16",
+            "place": "Puerto Rico",
+            "animal": "rodent (contributing)",
+            "customers": 1400000,
+            "url": "https://www.primerahora.com/noticias/puerto-rico/notas/una-rama-de-un-arbol-y-ratones-fueron-los-responsables-del-apagon-de-semana-santa-de-2025/",
+            "title": "Puerto Rico Holy Week blackout"
+          }
+        ]
+      }
+    },
+    "2025-W17": {
+      "pick": {
+        "date": "2025-04-21",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Heron Lake",
+          "region": "MN",
+          "country": "US"
+        },
+        "customers": 617,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "A bird landed on the substation equipment, which caused a large arc",
+          "About 617 Federated Rural Electric members"
+        ],
+        "articles": [
+          {
+            "url": "https://www.myradioworks.net/post/federated-restores-power-after-monday-outage-in-some-areas",
+            "title": "Federated restores power after Monday outage in some areas",
+            "publisher": "Radio Works",
+            "published": "2025-04-22T18:51:49.457Z",
+            "read": true
+          }
+        ],
+        "rank_note": "617 co-op members out about 2.5 hours (plus Dundee wholesale service); only dated animal outage with a count found; next: turkey vulture Adrian MI, no count",
+        "runners_up": [
+          {
+            "date": "2025-04-25",
+            "place": "Adrian, MI, US",
+            "animal": "bird",
+            "customers": null,
+            "url": "https://www.wlen.com/2025/04/28/turkey-vulture-blamed-for-outage/",
+            "title": "Turkey Vulture Blamed for Friday Power Outage"
+          }
+        ]
+      }
+    }
+  }
+}

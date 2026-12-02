@@ -1,0 +1,169 @@
+{
+  "unit": "2022-07",
+  "searches": 6,
+  "weeks": {
+    "2022-W27": {
+      "pick": {
+        "date": "2022-07-06",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal",
+        "place": {
+          "city": "Odessa",
+          "region": "MO",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": 1227,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "an animal got into a substation owned by the city",
+          "outage began impacting Odessa at around 1 a.m. Wednesday",
+          "All circuits have been re-energized."
+        ],
+        "articles": [
+          {
+            "url": "https://www.kctv5.com/2022/07/07/odessa-spends-wednesday-without-power-after-animal-gets-into-substation/",
+            "title": "Odessa spends Wednesday without power after animal gets into substation",
+            "publisher": "KCTV5",
+            "published": "2022-07-07T01:38:17.171Z",
+            "read": true
+          },
+          {
+            "url": "https://790waeb.iheart.com/content/2022-07-07-animal-gets-into-power-substation-knocks-out-electricity-for-entire-city",
+            "title": "Animal Gets Into Power Substation, Knocks Out Electricity For Entire City",
+            "publisher": "iHeart (790 WAEB)",
+            "read": false
+          }
+        ],
+        "rank_note": "Whole city of Odessa dark for about 20 hours, with a transmission-line fire; only lead for the week. No customer count given.",
+        "runners_up": []
+      }
+    },
+    "2022-W28": {
+      "pick": {
+        "date": "2022-07-12",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Victoria",
+          "region": "BC",
+          "country": "CA"
+        },
+        "customers": 1800,
+        "customers_unit": "customers",
+        "duration_min": 60,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "BC Hydro says a bird strike was the cause",
+          "More than 1,800 customers lost power in downtown Victoria for about an hour"
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/vancouver/vancouver-island/article/bird-crashing-into-wires-caused-power-outage-in-downtown-victoria/",
+            "title": "Bird crashing into wires caused power outage in downtown Victoria",
+            "publisher": "CTV News Vancouver Island",
+            "published": "2022-07-12T21:38:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "1,800 customers for about an hour; only readable lead for the week (extra searches found nothing larger).",
+        "runners_up": []
+      }
+    },
+    "2022-W29": {
+      "pick": {
+        "date": "2022-07-24",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "an animal similar in size to a squirrel",
+        "place": {
+          "city": "Germantown",
+          "region": "MD",
+          "country": "US"
+        },
+        "customers": 6500,
+        "customers_unit": "residents",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals",
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "an animal that came into contact with electrical equipment caused the outage",
+          "More than 6,500 residents have power once again after an outage"
+        ],
+        "articles": [
+          {
+            "url": "https://www.nbcwashington.com/weather/weather-stories/6500-residents-without-power-in-montgomery-county-after-outage-caused-by-animal-contact/3115021/",
+            "title": "Power Restored to 6,500 Residents in Montgomery County",
+            "publisher": "NBC4 Washington",
+            "published": "2022-07-24T17:54:43-04:00",
+            "read": true
+          },
+          {
+            "url": "https://mocoshow.com/2022/07/25/power-restored-for-6000-germantown-residents/",
+            "title": "Power Restored For 6,000+ Germantown Residents",
+            "publisher": "The MoCo Show",
+            "published": "2022-07-25T12:04:42+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "6,500 residents on the hottest day of the year, signals out and a two-car crash; only lead for the week. Animal type not confirmed by the utility.",
+        "runners_up": []
+      }
+    },
+    "2022-W30": {
+      "pick": {
+        "date": "2022-07-28",
+        "date_basis": "published",
+        "agent": "cat",
+        "animal_text": "cat",
+        "place": {
+          "city": "Nukhab",
+          "country": "SA"
+        },
+        "geocode_city": "Taif",
+        "customers": null,
+        "duration_min": 60,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "experienced a one-hour outage after the cat entered into the transformer at dawn"
+        ],
+        "articles": [
+          {
+            "url": "https://gulfnews.com/world/gulf/saudi/cat-blamed-for-power-cut-in-saudi-district-1.89573318",
+            "title": "Cat blamed for power cut in Saudi district",
+            "publisher": "Gulf News",
+            "published": "2022-07-28T20:02:13+04:00",
+            "read": true
+          }
+        ],
+        "rank_note": "One-hour district outage, no count; the other lead (Ellesmere squirrel, Jul 31, no count) is unreadable. Event day inferred from publication date (second-hand via Sabq).",
+        "runners_up": [
+          {
+            "date": "2022-07-31",
+            "place": "Ellesmere, ENG, GB",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://www.shropshirestar.com/news/local-hubs/oswestry/ellesmere/2022/07/31/householders-left-without-power-after-curious-squirrel-explores-electrical-box",
+            "title": "Householders left without power after curious squirrel explores electrical box"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.manilatimes.net/2024/03/05/regions/cat-causes-blackout-in-palawan/1935389",
+      "published": "2024-03-05T00:05:00+08:00",
+      "publisher": "The Manila Times",
+      "title": "Cat causes blackout in Palawan",
+      "url": "https://www.manilatimes.net/2024/03/05/regions/cat-causes-blackout-in-palawan/1935389",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.pna.gov.ph/articles/1220061",
+      "publisher": "Philippine News Agency",
+      "title": "Cat causes blackout in parts of Palawan",
+      "url": "https://www.pna.gov.ph/articles/1220061",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "cat",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2024-03-04",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a stray cat got electrocuted inside a major power plant",
+      "causing a blackout in this city and seven other municipalities"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Puerto Princesa",
+      "country": "PH",
+      "region": "Palawan"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "PH",
+        "geonames_id": 1692685,
+        "lat": 9.73917,
+        "lon": 118.73528,
+        "name": "Puerto Princesa",
+        "population": 222673,
+        "region": "Mimaropa"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1692685,
+      "lat": 9.73917,
+      "lon": 118.73528,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b29ab77a9b"
+}

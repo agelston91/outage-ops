@@ -1,0 +1,124 @@
+{
+  "unit": "2023-11",
+  "searches": 20,
+  "weeks": {
+    "2023-W44": {
+      "pick": {
+        "date": "2023-10-30",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "electrocuted bird",
+        "place": {
+          "city": "Lapu-Lapu City",
+          "region": "Cebu",
+          "country": "PH"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": 20,
+        "targets": [
+          "school",
+          "elections"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "AN ELECTROCUTED bird became the reason for a 20-minute power interruption",
+          "the interruption was caused by an electrocuted bird on one of the electrical posts"
+        ],
+        "articles": [
+          {
+            "url": "https://www.sunstar.com.ph/cebu/power-outage-disrupts-polls",
+            "title": "Power outage disrupts polls",
+            "publisher": "SunStar Cebu",
+            "published": "2023-10-30T22:00:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Only lead for the week and extra searches found nothing better; no count, 20 minutes, hit a polling place during barangay elections",
+        "runners_up": []
+      }
+    },
+    "2023-W45": {
+      "pick": {
+        "date": "2023-11-07",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Raymore",
+          "region": "MO",
+          "country": "US"
+        },
+        "customers": 3185,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "after a squirrel interfered with Evergy equipment",
+          "the 3,185 Evergy customers that were impacted at the height of the outage"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kshb.com/news/local-news/3-400-evergy-customers-without-power-tuesday-morning-in-raymore",
+            "title": "Over 3,100 Evergy customers lost power Tuesday morning in Raymore after squirrel interfered with equipment",
+            "publisher": "KSHB 41",
+            "published": "2023-11-07",
+            "read": true
+          }
+        ],
+        "rank_note": "3,185 customers at peak, restored by 10:15 a.m. (upper bound); only lead",
+        "runners_up": []
+      }
+    },
+    "2023-W46": {
+      "pick": {
+        "date": "2023-11-16",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Moses Lake",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.65,
+        "evidence": [
+          "A bird touched an energized component in the (Wheeler substation)",
+          "lasted about two hours Thursday morning"
+        ],
+        "articles": [
+          {
+            "url": "https://columbiabasinherald.com/news/2023/nov/16/bird-likely-cause-of-moses-lake-outage",
+            "title": "Bird likely cause of Moses Lake outage",
+            "publisher": "Columbia Basin Herald",
+            "published": "2023-11-16",
+            "read": true
+          }
+        ],
+        "rank_note": "Weak: no customer count; the PUD named a bird. Statesville NC (11-13, 4,171 customers per a search snippet of the city notice) is bigger but its page was BLOCKED, so unreadable and not picked",
+        "runners_up": []
+      }
+    },
+    "2023-W47": {
+      "pick": null,
+      "why_empty": "no leads; about 7 searches (squirrel, raccoon, bird, Thanksgiving week, date-specific) found no readable animal outage dated 20-26 Nov 2023; a We Energies Thanksgiving squirrel story (1,700) had no year and a dead link"
+    },
+    "2023-W48": {
+      "pick": null,
+      "why_empty": "no leads; 4 searches (squirrel, raccoon/bird, Black Friday/Cyber Monday, 28 Nov-2 Dec dates) found nothing dated 27 Nov-3 Dec 2023"
+    }
+  }
+}

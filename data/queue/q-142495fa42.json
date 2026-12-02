@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.elnuevodia.com/noticias/locales/notas/luma-energy-dice-que-la-averia-en-subestacion-en-corozal-fue-provocada-por-una-iguana",
+      "published": "2022-09-02T18:55:48.866Z",
+      "publisher": "El Nuevo Día",
+      "title": "LUMA Energy dice que la avería en subestación en Corozal fue provocada por una iguana",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/luma-energy-dice-que-la-averia-en-subestacion-en-corozal-fue-provocada-por-una-iguana/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "iguana",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 7000,
+    "date": "2022-09-02",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Una iguana verde (también conocida como gallina de palo) habría sido la causante",
+      "dejó a casi 7,000 clientes sin luz entre ese pueblo y Morovis"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Corozal",
+      "country": "PR"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "PR",
+        "geonames_id": 4564003,
+        "lat": 18.34106,
+        "lon": -66.31684,
+        "name": "Corozal",
+        "population": 11297,
+        "region": "Corozal"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4564003,
+      "lat": 18.34106,
+      "lon": -66.31684,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-142495fa42"
+}

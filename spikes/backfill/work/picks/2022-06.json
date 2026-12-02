@@ -1,0 +1,291 @@
+{
+  "unit": "2022-06",
+  "searches": 11,
+  "weeks": {
+    "2022-W22": {
+      "pick": {
+        "date": "2022-06-05",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Prior Lake",
+          "region": "MN",
+          "country": "US"
+        },
+        "customers": 4000,
+        "customers_unit": "people",
+        "duration_min": 60,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a squirrel \"in contact with the substation equipment\" caused the power outage",
+          "About 4,000 people were affected."
+        ],
+        "articles": [
+          {
+            "url": "https://www.cbsnews.com/minnesota/news/squirrel-causes-power-outage-prior-lake/",
+            "title": "Squirrel causes brief power outage in Prior Lake",
+            "publisher": "CBS News Minnesota",
+            "published": "2022-06-05T08:00:00-05:00",
+            "read": true
+          },
+          {
+            "url": "https://www.fox9.com/news/squirrel-knocks-out-power-for-thousands-of-prior-lake-residents",
+            "title": "Squirrel knocks out power for thousands of Prior Lake residents",
+            "publisher": "FOX 9",
+            "published": "2022-06-05T16:48:08-05:00",
+            "read": false
+          },
+          {
+            "url": "https://www.upi.com/Odd_News/2022/06/06/4000-lose-power-due-to-squirrel-Minnesota/6261654550309",
+            "title": "Nearly 4,000 lose power in Minnesota due to squirrel",
+            "publisher": "UPI",
+            "read": false
+          }
+        ],
+        "rank_note": "Minnesota Valley Electric Cooperative: about 4,000 people, around 7 to 8 a.m.; the other lead (Lipa City frog) has no count or date",
+        "runners_up": [
+          {
+            "date": "2022-06-01",
+            "place": "Lipa City, Batangas, PH",
+            "animal": "frog",
+            "customers": null,
+            "url": "https://www.gmanetwork.com/news/lifestyle/content/833619/how-did-a-frog-cause-power-outage-in-more-than-20-barangays-in-batangas/story/",
+            "title": "How did a frog cause power outage in more than 20 barangays in Batangas?"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.upi.com/Odd_News/2022/06/06/4000-lose-power-due-to-squirrel-Minnesota/6261654550309",
+            "reason": "BLOCKED (403)"
+          }
+        ]
+      }
+    },
+    "2022-W23": {
+      "pick": {
+        "date": "2022-06-07",
+        "date_basis": "text",
+        "agent": "possum",
+        "animal_text": "possum",
+        "place": {
+          "city": "Wingatui",
+          "region": "Otago",
+          "country": "NZ"
+        },
+        "customers": null,
+        "duration_min": 65,
+        "targets": [
+          "rail"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "a possum had become caught in live wires",
+          "power in the area was out from about 11.50pm to 12.55am"
+        ],
+        "articles": [
+          {
+            "url": "https://www.odt.co.nz/news/dunedin/power-outage-caused-by-possum-p8c6z35b",
+            "title": "Power outage caused by possum",
+            "publisher": "Otago Daily Times",
+            "published": "2022-06-07T23:07:22Z",
+            "read": true
+          }
+        ],
+        "rank_note": "No count for the possum outage near Mosgiel (about an hour, train signals on a diesel generator); the beaver outage near Topley BC hit 21 BC Hydro customers per an unread snippet and was mostly a phone/internet outage",
+        "runners_up": [
+          {
+            "date": "2022-06-07",
+            "place": "Topley and Houston, BC, CA",
+            "animal": "beaver",
+            "customers": 21,
+            "url": "https://www.cbc.ca/lite/story/1.6483965",
+            "title": "For the second year in a row, a beaver is to blame for phone and internet outages in northern B.C."
+          }
+        ]
+      }
+    },
+    "2022-W24": {
+      "pick": {
+        "date": "2022-06-15",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "small animal",
+        "place": {
+          "city": "La Crosse",
+          "region": "WI",
+          "country": "US"
+        },
+        "customers": 9300,
+        "customers_unit": "customers",
+        "duration_min": 180,
+        "targets": [
+          "traffic_signals",
+          "prison"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a small animal got inside a substation and caused the outage",
+          "It affected more than 9,300 customers in the city",
+          "The outage affected several traffic lights and even the jail."
+        ],
+        "articles": [
+          {
+            "url": "https://www.wxow.com/news/power-outage-affecting-more-than-9-000-customers-in-la-crosse/article_ee5de658-ec9e-11ec-b2e0-872217283cfa.html",
+            "title": "UPDATE: Power mostly restored after affecting more than 9,000 in La Crosse",
+            "publisher": "WXOW",
+            "published": "2022-06-15T06:33:00-05:00",
+            "read": true
+          },
+          {
+            "url": "https://www.news8000.com/news/local-news/la-crosse/update-power-restored-to-9-300-la-crosse-xcel-customers-wednesday-morning/article_4dc054ed-89e1-5a9e-8ff6-4f60159408d9.html",
+            "title": "UPDATE: Power restored to 9,300 La Crosse Xcel customers Wednesday morning",
+            "publisher": "News8000.com",
+            "published": "2022-06-15T07:38:02-05:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Found by my own search (the dossier had only the 7 June beaver outage, which belongs to W23): Xcel Energy, 9,300 customers for about three hours, traffic lights and jail affected. Species not named.",
+        "runners_up": []
+      }
+    },
+    "2022-W25": {
+      "pick": {
+        "date": "2022-06-22",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Asheville",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": 3000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "government",
+          "business",
+          "elections"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a squirrel had gotten into some wiring and caused the outage",
+          "impacted more than 3,000 customers in the downtown area"
+        ],
+        "articles": [
+          {
+            "url": "https://cbs6albany.com/news/offbeat/squirrel-cuts-the-power-for-more-than-3000-in-one-north-carolina-city-downtown-asheville-duke-energy-register-of-deeds-planning-tax-collections-the-health-department-government-administration-family-justice-center-election-services-economic-services",
+            "title": "Squirrel cuts power for more than 3,000 people in one city",
+            "publisher": "WRGB",
+            "published": "2022-06-23T14:53:12.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.upi.com/Odd_News/2022/06/23/Asheville-North-Carolina-power-outage-squirrel/1751656005188/",
+            "title": "Squirrel knocks out power to 3,000 in downtown Asheville, N.C.",
+            "publisher": "UPI",
+            "read": false
+          }
+        ],
+        "rank_note": "Duke Energy: more than 3,000 customers downtown, county offices opened late; next best Mississauga 14 homes",
+        "runners_up": [
+          {
+            "date": "2022-06-22",
+            "place": "Mississauga, ON, CA",
+            "animal": "squirrel",
+            "customers": 14,
+            "url": "https://www.insauga.com/squirrel-to-blame-for-a-large-boom-before-power-goes-out-in-mississauga/",
+            "title": "Squirrel to blame for 'a large boom' before power goes out in Mississauga"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.upi.com/Odd_News/2022/06/23/Asheville-North-Carolina-power-outage-squirrel/1751656005188/",
+            "reason": "BLOCKED (403)"
+          }
+        ]
+      }
+    },
+    "2022-W26": {
+      "pick": {
+        "date": "2022-06-29",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Koriyama",
+          "region": "Fukushima",
+          "country": "JP"
+        },
+        "customers": 10000,
+        "customers_unit": "homes",
+        "duration_min": 60,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a snake entering the substation premises and coming into contact with electrical equipment",
+          "restored to 10,000 homes and businesses"
+        ],
+        "articles": [
+          {
+            "url": "https://www.newsweek.com/snake-cuts-power-city-japan-1721846",
+            "title": "Snake Dies as It Cuts Power for 10,000 Homes in Japan",
+            "publisher": "Newsweek",
+            "published": "2022-07-05",
+            "read": true
+          },
+          {
+            "url": "https://japantoday.com/category/national/snake-sparks-power-outage-for-nearly-10-000-homes-in-fukushima",
+            "title": "Snake sparks power outage for nearly 10,000 homes in Fukushima",
+            "publisher": "Japan Today",
+            "read": false
+          },
+          {
+            "url": "https://soranews24.com/2022/07/02/single-snake-sparks-power-outage-for-nearly-10-000-homes-in-fukushima/",
+            "title": "Single snake sparks power outage for nearly 10,000 homes in Fukushima",
+            "publisher": "SoraNews24",
+            "published": "2022-07-02",
+            "read": false
+          }
+        ],
+        "rank_note": "Tohoku Electric: about 10,000 homes and businesses for about an hour from 2:10 p.m.; next best Greenwood IN 7,500 (WRTV headline) and Bellingham WA 7,200 (squirrels)",
+        "runners_up": [
+          {
+            "date": "2022-06-28",
+            "place": "Greenwood, IN, US",
+            "animal": "squirrel",
+            "customers": 7500,
+            "url": "https://www.wrtv.com/news/more-than-7-500-lose-power-in-greenwood-because-of-squirrel/",
+            "title": "More than 7,500 lose power in Greenwood because of squirrel"
+          },
+          {
+            "date": "2022-06-27",
+            "place": "Bellingham, WA, US",
+            "animal": "squirrel",
+            "customers": 7200,
+            "url": "https://www.aol.com/caused-power-outage-large-portion-192350352.html",
+            "title": "Heres what caused a power outage to a large portion of eastern Bellingham Monday evening"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://japantoday.com/category/national/snake-sparks-power-outage-for-nearly-10-000-homes-in-fukushima",
+            "reason": "NO_TEXT"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "unit": "2020-12",
+  "candidates": [
+    {
+      "week": "2020-W49",
+      "date": "2020-12-06",
+      "place": "Sandpoint, ID, US",
+      "animal": "bird",
+      "customers": 7508,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://bonnercountydailybee.com/news/2020/dec/08/bird-causes-sunday-power-outage/",
+      "title": "Bird causes Sunday power outage",
+      "status": "pick",
+      "note": "Avista; bird in substation"
+    },
+    {
+      "week": "2020-W50",
+      "date": "2020-12-11",
+      "place": null,
+      "animal": null,
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": null,
+      "title": "Orwell's Animal Farm is a gorgeous adventure game that explores power and corruption, out now",
+      "status": "rejected",
+      "note": "video game, not an outage"
+    },
+    {
+      "week": "2020-W51",
+      "date": "2020-12-17",
+      "place": "Airth, Falkirk, SCT, GB",
+      "animal": "bird",
+      "customers": 50,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.itv.com/news/2020-12-17/roosting-starlings-behind-mysterious-power-cuts-in-scottish-village",
+      "title": "Roosting starlings behind mysterious power cuts in Scottish village",
+      "status": "pick",
+      "note": "starlings; about 50 homes"
+    },
+    {
+      "week": "2020-W51",
+      "date": "2020-12-14",
+      "place": null,
+      "animal": null,
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": null,
+      "title": "Orwell's Animal Farm Review - Absolute Power Corrupts Absolutely",
+      "status": "rejected",
+      "note": "video game review"
+    },
+    {
+      "week": "2020-W51",
+      "date": "2020-12-16",
+      "place": "Airth, Falkirk, SCT, GB",
+      "animal": "bird",
+      "customers": 50,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": null,
+      "title": "Starlings' aerial antics behind mystery of Scots' power outages",
+      "status": "other",
+      "note": "Guardian story, same outage as the pick; link not found"
+    }
+  ]
+}

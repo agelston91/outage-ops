@@ -1,0 +1,85 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.pressherald.com/2021/01/28/large-power-outage-closes-schools-in-south-portland",
+      "published": "2021-01-28T13:24:43+00:00",
+      "publisher": "Portland Press Herald",
+      "title": "Squirrel causes large power outage, closing South Portland, Peaks Island schools",
+      "url": "https://www.pressherald.com/2021/01/28/large-power-outage-closes-schools-in-south-portland/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.bangordailynews.com/2021/01/28/portland/squirrel-left-thousands-without-power-in-southern-maine",
+      "published": "2021-01-28T17:49:00+00:00",
+      "publisher": "Bangor Daily News",
+      "title": "Squirrel left thousands without power in southern Maine",
+      "url": "https://www.bangordailynews.com/2021/01/28/portland/squirrel-left-thousands-without-power-in-southern-maine/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.newscentermaine.com/article/news/local/squirrel-singlehandedly-knocks-out-power-for-thousands-in-south-portland-peaks-island/97-46947e34-c15f-4c96-b604-b1d10743765c",
+      "published": "2021-01-28",
+      "publisher": "NEWS CENTER Maine",
+      "title": "Squirrel singlehandedly knocks out power for thousands in South Portland, Peaks Island",
+      "url": "https://www.newscentermaine.com/article/news/local/squirrel-singlehandedly-knocks-out-power-for-thousands-in-south-portland-peaks-island/97-46947e34-c15f-4c96-b604-b1d10743765c",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.wmtw.com/article/power-outage-closes-schools-in-south-portland/35348056",
+      "published": "2021-01-28",
+      "publisher": "WMTW",
+      "title": "Power outage closes schools in South Portland",
+      "url": "https://www.wmtw.com/article/power-outage-closes-schools-in-south-portland/35348056",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.95,
+    "customers": 7000,
+    "date": "2021-01-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel caused the disruption inside the substation",
+      "more than 5,300 customers in South Portland",
+      "knocking out power to more than 7,000 Central Maine Power customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "South Portland",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4979244,
+        "lat": 43.64147,
+        "lon": -70.24088,
+        "name": "South Portland",
+        "population": 25556,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4979244,
+      "lat": 43.64147,
+      "lon": -70.24088,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-006de984cd"
+}

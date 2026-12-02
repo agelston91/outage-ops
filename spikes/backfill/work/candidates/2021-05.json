@@ -1,0 +1,79 @@
+{
+  "unit": "2021-05",
+  "candidates": [
+    {
+      "week": "2021-W17",
+      "date": "2021-04-30",
+      "place": "Verona, WI, US",
+      "animal": "raccoon",
+      "customers": 11500,
+      "duration_min": null,
+      "targets": [
+        "business"
+      ],
+      "fire": false,
+      "url": "https://www.veronapress.com/news/friday-power-outage-caused-by-raccoon/article_94093b40-78a6-5c42-9d24-eb3d40b066c4.html",
+      "title": "Friday power outage caused by raccoon",
+      "status": "out_of_unit",
+      "note": "Outage began 30 April = 2021-W17; picked there (unit 2021-04)"
+    },
+    {
+      "week": "2021-W19",
+      "date": "2021-05-10",
+      "place": "Matu and Daro, Sarawak, MY",
+      "animal": "monkey",
+      "customers": null,
+      "duration_min": 91,
+      "targets": [],
+      "fire": false,
+      "url": "https://dayakdaily.com/monkey-causes-power-outage-in-matu-and-daro-long-rural-power-lines-vulnerable-to-wildlife-disturbance/",
+      "title": "Monkey causes power outage in Matu and Daro, long rural power lines vulnerable to wildlife disturbance",
+      "status": "pick",
+      "note": "no count"
+    },
+    {
+      "week": "2021-W20",
+      "date": "2021-05-21",
+      "place": "Pawleys Island, SC, US",
+      "animal": "squirrel",
+      "customers": 3200,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wmbfnews.com/2021/05/21/widespread-power-outage-reported-pawleys-island-area/",
+      "title": "Squirrel getting into substation causes widespread power outage in Pawleys Island area",
+      "status": "pick",
+      "note": ""
+    },
+    {
+      "week": "2021-W21",
+      "date": "2021-05-25",
+      "place": "Wareham, MA, US",
+      "animal": "bird",
+      "customers": 1506,
+      "duration_min": 200,
+      "targets": [
+        "internet"
+      ],
+      "fire": true,
+      "url": "https://wareham.theweektoday.com/node/53204",
+      "title": "Downed lines result in power, internet outages across town",
+      "status": "pick",
+      "note": "osprey nest-building"
+    },
+    {
+      "week": "2021-W21",
+      "date": "2021-05-30",
+      "place": "Montrose, Glendale, CA, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": true,
+      "url": "https://www.crescentavalleyweekly.com/news/06/03/2021/errant-squirrel-causes-havoc-along-honolulu/",
+      "title": "Errant Squirrel Causes Havoc along Honolulu",
+      "status": "runner_up",
+      "note": "no count; transformer explosion, fire call, local outage to after 11 pm"
+    }
+  ]
+}

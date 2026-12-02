@@ -1,0 +1,64 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kmxt.org/news/2024-02-23/kodiak-eagles-disrupting-citys-electrical-grid-potentially-caused-recent-power-outages-in-town",
+      "published": "2024-02-23",
+      "publisher": "KMXT",
+      "title": "Kodiak eagles disrupting city’s electrical grid, potentially caused recent power outages in town",
+      "url": "https://www.kmxt.org/news/2024-02-23/kodiak-eagles-disrupting-citys-electrical-grid-potentially-caused-recent-power-outages-in-town",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": 2000,
+    "date": "2024-02-22",
+    "date_basis": "text",
+    "duration_min": 60,
+    "evidence": [
+      "It could have been an eagle. We do not have one identified.",
+      "At least 2,000 Kodiak residents lost electricity around 3:30 p.m. Thursday"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kodiak",
+      "country": "US",
+      "region": "AK"
+    },
+    "targets": [
+      "retail",
+      "industry"
+    ]
+  },
+  "flags": [
+    "cause_suspected",
+    "customers_are_people"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5866583,
+        "lat": 57.78852,
+        "lon": -152.40533,
+        "name": "Kodiak",
+        "population": 6253,
+        "region": "Alaska"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5866583,
+      "lat": 57.78852,
+      "lon": -152.40533,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-47a49a65c6"
+}

@@ -1,0 +1,232 @@
+{
+  "unit": "2026-10",
+  "searches": 40,
+  "weeks": {
+    "2026-W40": {
+      "pick": {
+        "date": "2026-10-02",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Lexington",
+          "region": "NE",
+          "country": "US"
+        },
+        "customers": 484,
+        "customers_unit": "customers",
+        "duration_min": 152,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "Nebraska Public Power District says approximately 484 customers were impacted",
+          "according to NPPD, was caused by a squirrel"
+        ],
+        "articles": [
+          {
+            "url": "https://ruralradio.com/krvn/news/squirrel-causes-power-outage-in-lexington-friday-morning/",
+            "title": "Squirrel causes power outage in Lexington Friday morning",
+            "publisher": "KRVN",
+            "published": "2026-10-02T17:11:56+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "484 customers for about 2.5 hours (8:20 to 10:52 a.m.); next best 318 (animal contact, Barrie ON)",
+        "runners_up": [
+          {
+            "date": "2026-10-04",
+            "place": "Barrie, ON, CA",
+            "animal": "unidentified",
+            "customers": 318,
+            "url": "https://www.ctvnews.ca/barrie/article/power-outage-affecting-south-barrie-sunday-morning/",
+            "title": "Power restored in south Barrie Sunday morning following brief outage"
+          }
+        ]
+      }
+    },
+    "2026-W41": {
+      "pick": null,
+      "why_empty": "no leads; about 6 searches (squirrel, bird, raccoon, snake, week dates) found only out-of-week or out-of-year items"
+    },
+    "2026-W42": {
+      "pick": {
+        "date": "2026-10-12",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "hewan liar (wild animal)",
+        "place": {
+          "city": "Batam",
+          "region": "Kepulauan Riau",
+          "country": "ID"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals",
+          "airport",
+          "water_plant"
+        ],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.55,
+        "evidence": [
+          "diduga dipicu masuknya hewan liar ke area Gardu Induk Sungai Harapan",
+          "disrupting traffic, airport operations, public services and clean water supplies"
+        ],
+        "articles": [
+          {
+            "url": "https://ekonomi.republika.co.id/berita/tmtuc1522/mati-listrik-di-batam-pln-batam-ada-hewan-liar-masuk-gardu-induk",
+            "title": "Mati Listrik di Batam, PLN Batam: Ada Hewan Liar Masuk Gardu Induk",
+            "publisher": "Republika Online",
+            "published": "2026-10-13T10:43:13+07:00",
+            "read": true
+          },
+          {
+            "url": "https://www.thejakartapost.com/indonesia/2026/10/13/widespread-blackout-hits-batam-disrupts-public-services",
+            "title": "Widespread blackout hits Batam, disrupts public services",
+            "publisher": "The Jakarta Post",
+            "published": "2026-10-12T17:28:26+07:00",
+            "read": true
+          },
+          {
+            "url": "https://jawapos.com/berita-daerah/2610130118/pemadaman-listrik-di-batam-pln-duga-hewan-liar-ganggu-gardu-induk",
+            "title": "Pemadaman Listrik di Batam, PLN Duga Hewan Liar Ganggu Gardu Induk",
+            "publisher": "JawaPos.com",
+            "published": "2026-10-13T09:35:25+07:00",
+            "read": true
+          },
+          {
+            "url": "https://katadata.co.id/berita/energi/6acd9303ac955/pln-sistem-kelistrikan-batam-sudah-pulih",
+            "title": "PLN: Sistem Kelistrikan Batam sudah Pulih",
+            "publisher": "Katadata",
+            "published": "2026-10-13",
+            "read": true
+          },
+          {
+            "url": "https://afu.id/nasional/pln-batam-ungkap-penyebab-blackout-bantah-isu-pusat-data-temukan-hewan-liar-hingga-cctv-bergeser",
+            "title": "PLN Batam Ungkap Penyebab Blackout: Bantah Isu Pusat Data, Temukan Hewan Liar hingga CCTV Bergeser",
+            "publisher": "AFU.id",
+            "published": "2026-10-18T22:35:02+07:00",
+            "read": true
+          },
+          {
+            "url": "https://www.rctiplus.com/news/detail/ekonomi/5496389/6-fakta-blackout-di-batam-imbas-kelelawar-hingga-danantara-ambil-alih-pln-batam",
+            "title": "6 Fakta Blackout di Batam Imbas Kelelawar hingga Danantara Ambil Alih PLN Batam",
+            "publisher": "RCTI+",
+            "published": "2026-10-18T07:05:47+07:00",
+            "read": false
+          },
+          {
+            "url": "https://www.thejakartapost.com/indonesia/2026/10/21/bareskrim-names-five-suspects-in-batam-blackout-losses-reach-rp-57-3b",
+            "title": "Bareskrim names five suspects in Batam blackout, losses reach Rp 57.3b",
+            "publisher": "The Jakarta Post",
+            "published": "2026-10-20T19:24:39+07:00",
+            "read": false
+          }
+        ],
+        "rank_note": "island-wide blackout across Batam and Bintan, airport, traffic lights and water plants hit; no customer count; other leads are hundreds",
+        "runners_up": []
+      }
+    },
+    "2026-W43": {
+      "pick": {
+        "date": "2026-10-19",
+        "date_basis": "text",
+        "agent": "beaver",
+        "animal_text": "beaver",
+        "place": {
+          "city": "Outing",
+          "region": "MN",
+          "country": "US"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.6,
+        "evidence": [
+          "A beaver took it upon itself to chew through a power pole,",
+          "The area around Outing in Cass County was briefly without power on Monday"
+        ],
+        "articles": [
+          {
+            "url": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage/",
+            "title": "Beaver Chews Through Power Pole Near Outing, Crow Wing Power Responds With Replacement",
+            "publisher": "98.1 Minnesota's New Country",
+            "published": "2026-10-20T11:18:50.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "brief outage around Outing, no count; only other lead is Frankfort IN squirrel (also no count, some residents)",
+        "runners_up": [
+          {
+            "date": "2026-10-21",
+            "place": "Frankfort, IN, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://clintoncountydailynews.com/squirrel-causes-power-outage-on-west-side-of-frankfort/",
+            "title": "Squirrel Causes Power Outage on West Side of Frankfort"
+          }
+        ]
+      }
+    },
+    "2026-W44": {
+      "pick": {
+        "date": "2026-10-27",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Norfolk",
+          "region": "VA",
+          "country": "US"
+        },
+        "customers": 4000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "university"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.92,
+        "evidence": [
+          "A raccoon caused over 4,000 Dominion Energy customers in Norfolk to lose power",
+          "The outage began around 6 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/articles/morning-power-outage-affecting-thousands-104252811.html",
+            "title": "Raccoon causes thousands to lose power across Norfolk",
+            "publisher": "WAVY (via Yahoo News)",
+            "published": "2026-10-27T10:42:52Z",
+            "read": true
+          },
+          {
+            "url": "https://www.yahoo.com/news/articles/raccoon-triggers-norfolk-power-outage-234900291.html",
+            "title": "Raccoon triggers Norfolk power outage affecting 4,000 customers",
+            "publisher": "The Virginian-Pilot (via Yahoo News)",
+            "published": "2026-10-28T23:49:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "about 4,000 customers, 6 a.m. to roughly 8:30 a.m.; next best a squirrel at Baylor (no count). Second story wrongly says Monday; first says Tuesday (27 Oct)",
+        "runners_up": [
+          {
+            "date": "2026-10-27",
+            "place": "Waco, TX, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://baylorlariat.com/2026/10/27/squirrel-to-blame-for-tuesdays-power-outage/",
+            "title": "Squirrel to blame for Tuesday’s power outage"
+          }
+        ]
+      }
+    }
+  }
+}

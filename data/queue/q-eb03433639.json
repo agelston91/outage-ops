@@ -1,0 +1,57 @@
+{
+  "articles": [
+    {
+      "canonical": "https://pasadenanow.com/main/wildlife-causes-power-outage-in-pasadena-affecting-3000-customers",
+      "publisher": "Pasadena Now",
+      "title": "Wildlife Causes Power Outage in Pasadena, Affecting 3,000 Customers",
+      "url": "https://pasadenanow.com/main/wildlife-causes-power-outage-in-pasadena-affecting-3000-customers",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": 3000,
+    "date": "2023-07-30",
+    "date_basis": "text",
+    "duration_min": 44,
+    "evidence": [
+      "The cause of the outage was wildlife",
+      "started at 7:40 p.m. and ended at 8:24 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Pasadena",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5381396,
+        "lat": 34.14778,
+        "lon": -118.14452,
+        "name": "Pasadena",
+        "population": 142250,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5381396,
+      "lat": 34.14778,
+      "lon": -118.14452,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-eb03433639"
+}

@@ -1,0 +1,63 @@
+{
+  "unit": "2025-02",
+  "candidates": [
+    {
+      "week": "2025-W06",
+      "date": "2025-02-09",
+      "place": "Panadura, LK",
+      "animal": "monkey",
+      "customers": 22000000,
+      "duration_min": 660,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.dailymirror.lk/breaking-news/Even-a-monkey-can-cause-an-islandwide-blackout-to-Sri-Lanka-s-outdated-grid/108-302042",
+      "title": "Even a monkey can cause an islandwide blackout to Sri Lanka's outdated grid",
+      "status": "pick",
+      "note": "Nationwide blackout; minister blamed monkey"
+    },
+    {
+      "week": "2025-W06",
+      "date": "2025-02-05",
+      "place": "Toronto, ON, CA",
+      "animal": "squirrel",
+      "customers": 5000,
+      "duration_min": 180,
+      "targets": [
+        "broadcast"
+      ],
+      "fire": false,
+      "url": "https://www.cbc.ca/news/canada/toronto/power-outage-part-of-downtown-toronto-1.7451413",
+      "title": "Squirrel to blame for power outage in part of downtown Toronto, Hydro One says",
+      "status": "runner_up",
+      "note": "Hydro One John Transmission Station; up to 5,000 customers, about 3 h; theatre show cancelled, CBC centre lost power"
+    },
+    {
+      "week": "2025-W08",
+      "date": "2025-02-23",
+      "place": "Mayfield, NSW, AU",
+      "animal": "possum",
+      "customers": 2000,
+      "duration_min": 45,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.newcastleherald.com.au/story/8899704/possum-causes-early-morning-power-outage-in-mayfield/",
+      "title": "Possum puts out power for thousands in Mayfield",
+      "status": "pick",
+      "note": "Ausgrid; 2000 homes 4.15-5 a.m."
+    },
+    {
+      "week": "2025-W09",
+      "date": "2025-02-25",
+      "place": "Harborcreek, PA, US",
+      "animal": "squirrel",
+      "customers": 3900,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/nearly-4k-penelec-customers-without-215210187.html",
+      "title": "Nearly 4K Penelec customers without power due to squirrel-related incident",
+      "status": "pick",
+      "note": "Penelec substation"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "unit": "2026-02",
+  "candidates": [
+    {
+      "week": "2026-W07",
+      "date": "2026-02-11",
+      "place": "Puyallup, WA, US",
+      "animal": "bird",
+      "customers": 23000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://switchgear-magazine.com/news/technology/bird-causes-puyallup-power-outage/",
+      "title": "Bird causes Puyallup power outage",
+      "status": "pick",
+      "note": "bird struck transmission line during maintenance; trade magazine only"
+    },
+    {
+      "week": "2026-W07",
+      "date": "2026-02-15",
+      "place": "Lower Sackville, NS, CA",
+      "animal": "raccoon",
+      "customers": 6700,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://thelaker.ca/raccoon-equipment-failure-spark-separate-lower-sackville-power-outages/",
+      "title": "Raccoon, equipment failure spark separate Lower Sackville power outages",
+      "status": "runner_up",
+      "note": "about 4 h"
+    },
+    {
+      "week": "2026-W07",
+      "date": "2026-02-11",
+      "place": "Sixmilebridge, IE",
+      "animal": "woodpecker",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.rte.ie/news/regional/2026/0211/1557876-woodpeckers/",
+      "title": "Woodpeckers knock out power in Sixmilebridge, Co Clare",
+      "status": "runner_up",
+      "note": "series of outages, not one event"
+    },
+    {
+      "week": "2026-W08",
+      "date": "2026-02-19",
+      "place": "East Lyme, CT, US",
+      "animal": "squirrel",
+      "customers": 1206,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/articles/more-1-200-ct-power-154429532.html",
+      "title": "Squirrel causes more than 1,200 CT outages after damaging equipment, officials say",
+      "status": "pick",
+      "note": "Eversource"
+    },
+    {
+      "week": "2026-W07",
+      "date": "2026-02-12",
+      "place": "BC, CA",
+      "animal": "bird",
+      "customers": 14200,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.accio-ai.com/blog/bc-hydro-outage-costs-600k-bird-strike-exposes-grid-risks",
+      "title": "bc hydro outage costs 600k bird strike exposes grid risks",
+      "status": "unreadable",
+      "note": "content-marketing blog (404 on fetch), uncorroborated by any news or BC Hydro source"
+    },
+    {
+      "week": "2026-W08",
+      "date": "2026-02-21",
+      "place": "Des Moines, IA, US",
+      "animal": "unidentified",
+      "customers": 7500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://who13.com/news/metro-news/midamerican-energy-reports-power-outage-in-des-moines-southside/",
+      "title": "Power restored to thousands after outage in Des Moines southside",
+      "status": "unreadable",
+      "note": "HTTP 403; year not established from search snippet"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://newschannel9.com/news/local/utc-investigating-campus-power-outage",
+      "published": "2021-08-22T15:47:09.000Z",
+      "publisher": "WTVC NewsChannel 9",
+      "title": "Squirrel causes power outage at UTC",
+      "url": "https://newschannel9.com/news/local/utc-investigating-campus-power-outage",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2021-08-22",
+    "date_basis": "text",
+    "duration_min": 161,
+    "evidence": [
+      "a squirrel is to blame for a power outage on campus",
+      "the outage happened around 8:40 am",
+      "power was restored at 11:21 am"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Chattanooga",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": [
+      "university"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4612862,
+        "lat": 35.04563,
+        "lon": -85.30968,
+        "name": "Chattanooga",
+        "population": 181099,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4612862,
+      "lat": 35.04563,
+      "lon": -85.30968,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7a9598b808"
+}

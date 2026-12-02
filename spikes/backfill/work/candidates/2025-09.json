@@ -1,0 +1,33 @@
+{
+  "unit": "2025-09",
+  "candidates": [
+    {
+      "week": "2025-W36",
+      "date": "2025-09-05",
+      "place": "Avondale, Auckland, NZ",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.rnz.co.nz/news/business/572148/power-cut-for-some-auckland-households",
+      "title": "Power cut for some Auckland households",
+      "status": "pick",
+      "note": "Vector; read"
+    },
+    {
+      "week": "2025-W39",
+      "date": "2025-09-22",
+      "place": "Chillicothe, MO, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": 45,
+      "targets": [],
+      "fire": false,
+      "url": "https://kchi.com/latest-news/power-outage-caused-by-squirrel/",
+      "title": "Power Outage Caused By Squirrel",
+      "status": "pick",
+      "note": "CMU; about 45 minutes; no count; read"
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "unit": "2024-10",
+  "searches": 18,
+  "weeks": {
+    "2024-W40": {
+      "pick": {
+        "date": "2024-10-01",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal or bird",
+        "place": {
+          "city": "Southgate",
+          "region": "MI",
+          "country": "US"
+        },
+        "customers": 8200,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "an estimated 8,200 DTE customers were without power",
+          "The DTE outage map says an animal or bird damaged DTE equipment"
+        ],
+        "articles": [
+          {
+            "url": "https://www.audacy.com/wwjnewsradio/news/local/animal-causes-power-outage-for-thousands-of-people-downriver",
+            "title": "Downriver power outage caused by animal leaves thousands in the dark, forces some businesses to close",
+            "publisher": "Audacy (WWJ)",
+            "published": "2024-10-01T18:29:04+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.clickondetroit.com/news/local/2024/10/01/thousands-of-downriver-residents-without-power/",
+            "title": "Thousands of Downriver residents without power",
+            "publisher": "WDIV",
+            "published": "2024-10-01T17:32:01.214Z",
+            "read": true
+          }
+        ],
+        "rank_note": "8,200 DTE customers (animal intrusion, restoration hoped by 4 p.m.); next best West Plains WA squirrel with no count",
+        "runners_up": [
+          {
+            "date": "2024-10-05",
+            "place": "West Plains, WA, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://spokesman.com/stories/2024/oct/05/squirrel-was-culprit-in-west-plains-power-outage",
+            "title": "Squirrel was culprit in West Plains power outage"
+          }
+        ]
+      }
+    },
+    "2024-W41": {
+      "pick": null,
+      "why_empty": "no leads; about 10 searches (standard and extended, several animals, countries and dates) found nothing readable and dated. Only a Wake Forest NC squirrel outage (~60 customers, town page undated, believed 9 Oct) and a Dublin CA outage of 12 Oct with unclear cause"
+    },
+    "2024-W42": {
+      "pick": {
+        "date": "2024-10-17",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Howell Township",
+          "region": "NJ",
+          "country": "US"
+        },
+        "customers": 13000,
+        "customers_unit": "customers",
+        "duration_min": 240,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.92,
+        "evidence": [
+          "About 13,000 customers were left in the dark on Thursday in Monmouth County",
+          "the squirrel left a blown insulator and a damaged disc"
+        ],
+        "articles": [
+          {
+            "url": "https://newjersey.news12.com/jcpl-squirrel-causes-power-outage-in-monmouth-county-for-2nd-time-in-as-many-months",
+            "title": "JCP&L: Squirrel causes power outage in Monmouth County for 2nd time in as many months",
+            "publisher": "News 12 New Jersey",
+            "read": true
+          },
+          {
+            "url": "https://www.businessinsurance.com/curious-squirrel-culprit-in-latest-power-outage-again/",
+            "title": "Curious squirrel culprit in latest power outage, again",
+            "publisher": "Business Insurance",
+            "published": "2024-10-18T16:41:12+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "13,000 customers for 4 hours (9:30 a.m. to 1:30 p.m.); next best Bend OR 5,576 and Lincoln NE 3,400",
+        "runners_up": [
+          {
+            "date": "2024-10-18",
+            "place": "Bend, OR, US",
+            "animal": "squirrel",
+            "customers": 5576,
+            "url": "https://ktvz.com/news/accidents-crashes/2024/10/18/power-outage-hits-downtown-bend-for-over-an-hour-with-familiar-cause-a-wayward-squirrels-substation-intrusion",
+            "title": "Power outage hits downtown Bend for over an hour, with a familiar cause: a wayward squirrel's substation intrusion"
+          },
+          {
+            "date": "2024-10-15",
+            "place": "Lincoln, NE, US",
+            "animal": "squirrel",
+            "customers": 3400,
+            "url": "https://www.klkntv.com/lfr-squirrel-goes-into-transformer-causes-power-outage-at-unl/",
+            "title": "LFR: Squirrel went into transformer, caused power outage at UNL"
+          }
+        ]
+      }
+    },
+    "2024-W43": {
+      "pick": {
+        "date": "2024-10-23",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "birds",
+        "place": {
+          "city": "Dublin",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.5,
+        "evidence": [
+          "animal contact or suspected animal contact with our lines"
+        ],
+        "articles": [
+          {
+            "url": "https://www.livermorevine.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin/",
+            "title": "Birds to blame for recent power outages in Dublin",
+            "publisher": "Livermore Vine",
+            "published": "2024-11-06T01:15:55+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.danvillesanramon.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin/",
+            "title": "Birds to blame for recent power outages in Dublin",
+            "publisher": "Danville San Ramon",
+            "published": "2024-11-06T01:15:55+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Weak pick, only qualifying outage found for the week: PG&E blamed (suspected) bird contact for the 23 Oct outage in eastern Dublin; no per-outage count (the city's ~7,000 figure covers a series). Reviewer may drop",
+        "runners_up": []
+      }
+    },
+    "2024-W44": {
+      "pick": null,
+      "why_empty": "no leads; about 6 searches (standard and extended, Halloween dates, several animals and regions) found no animal outage for 28 Oct to 3 Nov 2024 (hits were other years)"
+    }
+  }
+}

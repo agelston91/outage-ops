@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fox13now.com/news/local-news/northern-utah/power-outage-affects-over-4-700-customers-in-salt-lake-city-cause-under-investigation",
+      "published": "2024-12-01",
+      "publisher": "FOX 13 News Utah",
+      "title": "Squirrel causes Salt Lake City power outage, over 4,600 customers affected",
+      "url": "https://www.fox13now.com/news/local-news/northern-utah/power-outage-affects-over-4-700-customers-in-salt-lake-city-cause-under-investigation",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 4600,
+    "date": "2024-11-30",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A squirrel caused a power outage Saturday afternoon in Salt Lake City",
+      "affecting over 4,600 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Salt Lake City",
+      "country": "US",
+      "region": "UT"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5780993,
+        "lat": 40.76078,
+        "lon": -111.89105,
+        "name": "Salt Lake City",
+        "population": 215548,
+        "region": "Utah"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5780993,
+      "lat": 40.76078,
+      "lon": -111.89105,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-331df80e40"
+}

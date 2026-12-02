@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.bangordailynews.com/2022/10/09/bangor/squirrel-bangor-power-outage",
+      "published": "2022-10-09T15:16:00+00:00",
+      "publisher": "Bangor Daily News",
+      "title": "Squirrel leaves thousands without power in Bangor",
+      "url": "https://www.bangordailynews.com/2022/10/09/bangor/squirrel-bangor-power-outage/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://wgme.com/news/local/squirrel-leaves-thousands-without-power-in-bangor",
+      "published": "2022-10-09T19:32:50.000Z",
+      "publisher": "WGME",
+      "title": "Squirrel leaves thousands without power in Bangor",
+      "url": "https://wgme.com/news/local/squirrel-leaves-thousands-without-power-in-bangor",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 7500,
+    "date": "2022-10-09",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A squirrel left much of Bangor without power Sunday morning.",
+      "About 7,500 Versant Power customers in the city were without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bangor",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4957280,
+        "lat": 44.79884,
+        "lon": -68.77265,
+        "name": "Bangor",
+        "population": 32391,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4957280,
+      "lat": 44.79884,
+      "lon": -68.77265,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2b318d26b3"
+}

@@ -1,0 +1,61 @@
+{
+  "unit": "2023-03",
+  "candidates": [
+    {
+      "week": "2023-W09",
+      "date": "2023-02-28",
+      "place": "Summerhill, TAS, AU",
+      "animal": "possum",
+      "customers": 1900,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.examiner.com.au/story/8104887/inquisitive-possum-sparks-power-outage/",
+      "title": "Inquisitive possum sparks power outage",
+      "status": "pick",
+      "note": "read; TasNetworks confirmed"
+    },
+    {
+      "week": "2023-W10",
+      "date": "2023-03-10",
+      "place": "Alexandria, VA, US",
+      "animal": "bird",
+      "customers": 11853,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.alxnow.com/2023/03/10/lynhaven-and-parts-of-del-ray-hit-with-power-outage/",
+      "title": "Wayward crow behind Potomac and Del Ray power outage this morning",
+      "status": "pick",
+      "note": "read; Dominion Energy spokesperson"
+    },
+    {
+      "week": "2023-W11",
+      "date": null,
+      "place": "Adelaide, SA, AU",
+      "animal": "bat",
+      "customers": 30000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.sapowernetworks.com.au/data/314641/bats-again-on-the-move-and-proving-a-challenge-to-power-reliability/",
+      "title": "Bats again on the move and proving a challenge to power reliability",
+      "status": "unreadable",
+      "note": "search snippet only: 30,000+ customers across bat outages on a March 2023 weekend; page 404, no date, aggregate of several outages"
+    },
+    {
+      "week": "2023-W13",
+      "date": "2023-03-30",
+      "place": "Hatfield, PA, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://hatfieldborough.com/resources/news/article/?id=3868",
+      "title": "Power Outage- March 30, 2023",
+      "status": "pick",
+      "note": "read; borough notice, no count, no publication date"
+    }
+  ]
+}

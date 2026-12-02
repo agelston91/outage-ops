@@ -1,0 +1,206 @@
+{
+  "unit": "2024-09",
+  "searches": 6,
+  "weeks": {
+    "2024-W36": {
+      "pick": {
+        "date": "2024-09-05",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Vancouver",
+          "region": "BC",
+          "country": "CA"
+        },
+        "customers": 17363,
+        "customers_unit": "customers",
+        "duration_min": 150,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "It was caused by the bird",
+          "impacted 17,363 customers in parts of Vancouver and Burnaby",
+          "the power was out between 5:30 p.m. and 8 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.vancouverisawesome.com/local-news/vancouver-power-outage-bc-hydro-bird-2024-9487139",
+            "title": "A bird caused a power outage affecting 17,000 BC Hydro customers in Metro Vancouver",
+            "publisher": "Vancouver Is Awesome",
+            "published": "2024-09-06T22:25:00Z",
+            "read": true
+          },
+          {
+            "url": "https://burnabynow.com/highlights/vancouver-power-outage-bc-hydro-bird-2024-9487139",
+            "title": "A bird caused a power outage affecting 17,000 BC Hydro customers in Metro Vancouver",
+            "publisher": "Burnaby Now",
+            "published": "2024-09-06T22:25:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "17,363 BC Hydro customers for 2.5 hours (Mainwaring substation); next best 3,800 (squirrel, Karns TN)",
+        "runners_up": [
+          {
+            "date": "2024-09-06",
+            "place": "Karns, TN, US",
+            "animal": "squirrel",
+            "customers": 3800,
+            "url": "https://wbir.com/article/news/local/karns-power-outage-squirrel-lcub/51-dd02a203-59e0-462a-b124-e42c4c9d452a",
+            "title": "Squirrel knocks out power for thousands in Karns area, LCUB rep says"
+          }
+        ]
+      }
+    },
+    "2024-W37": {
+      "pick": {
+        "date": "2024-09-12",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "wildlife",
+        "place": {
+          "city": "Cornwall",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 9000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "due to wildlife in one of Cornwall Electric’s critical system components",
+          "impacting over 9,000 customers on the east end of Cornwall",
+          "All power was restored within 18 minutes."
+        ],
+        "articles": [
+          {
+            "url": "https://www.cornwallelectric.com/about-us/customer-news-media/unplanned-power-outage-september-12-2024",
+            "title": "Unplanned Power Outage - September 12, 2024",
+            "publisher": "Cornwall Electric",
+            "published": "2024-09-12T12:00:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Over 9,000 customers for up to 18 minutes (utility's own notice, found by search; no news story seen); next best 900 (bird, Moses Lake WA)",
+        "runners_up": [
+          {
+            "date": "2024-09-09",
+            "place": "Moses Lake, WA, US",
+            "animal": "bird",
+            "customers": 900,
+            "url": "https://columbiabasinherald.com/news/2024/sep/11/bird-knocks-out-power-in-s-moses-lake-monday",
+            "title": "Bird knocks out power in S. Moses Lake Monday"
+          }
+        ]
+      }
+    },
+    "2024-W38": {
+      "pick": {
+        "date": "2024-09-20",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Memphis",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 10519,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A squirrel took out a circuit breaker at one of our substations this morning",
+          "A total of 10,519 customers were left in the dark"
+        ],
+        "articles": [
+          {
+            "url": "https://digital-release.wreg.com/news/local/mlgw-customers-left-without-power-near-poplar-corridor/",
+            "title": "Squirrel causes over 10K customers to lose power: MLGW",
+            "publisher": "WREG.com",
+            "published": "2024-09-20T13:25:28+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.actionnews5.com/2024/09/20/squirrel-causes-10k-mlgw-customers-lose-power/",
+            "title": "Squirrel causes 10k MLGW customers to lose power",
+            "publisher": "Action News 5",
+            "published": "2024-09-20T16:26:12.772Z",
+            "read": true
+          },
+          {
+            "url": "https://localmemphis.com/article/news/local/mlgw-power-outage-memphis-squirrel-blamed/522-4be020e8-10d1-46b4-a862-cdb617fa6742",
+            "title": "MLGW power outage Memphis squirrel blamed",
+            "publisher": "Local Memphis",
+            "read": false
+          }
+        ],
+        "rank_note": "10,519 MLGW customers, 95% back within 10 minutes; Petersburg AK heron and Tuscumbia AL squirrel gave no counts",
+        "runners_up": [
+          {
+            "date": "2024-09-20",
+            "place": "Petersburg, AK, US",
+            "animal": "bird",
+            "customers": null,
+            "url": "https://www.petersburgpilot.com/story/2024/09/26/news/night-darkens-due-to-blue-heron/14386.html",
+            "title": "Night darkens due to Blue Heron"
+          }
+        ]
+      }
+    },
+    "2024-W39": {
+      "pick": {
+        "date": "2024-09-24",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Beaumont",
+          "region": "TX",
+          "country": "US"
+        },
+        "customers": 2940,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A squirrel at an Entergy substation caused the outage",
+          "2,940 remained without power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.12newsnow.com/article/news/local/downed-transmission-line-leaves-several-thousand-without-power-in-beaumont-tuesday-morning/502-0d3df93c-ebba-45c7-9ddb-cc01bb2361b7",
+            "title": "2 BISD campuses dismiss early after squirrel causes power outage that left several thousand without power in Beaumont Tuesday morning",
+            "publisher": "12News Beaumont",
+            "published": "2024-09-24T13:15:50Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,940 Entergy customers still out at 10:45 a.m., two schools dismissed; next best 501 (squirrel, Bangor ME)",
+        "runners_up": [
+          {
+            "date": "2024-09-25",
+            "place": "Bangor, ME, US",
+            "animal": "squirrel",
+            "customers": 501,
+            "url": "https://www.bangordailynews.com/2024/09/26/bangor/bangor-business/downtown-bangor-maine-power-outage-cause-squirrel/",
+            "title": "Squirrel caused downtown Bangor power outage"
+          }
+        ]
+      }
+    }
+  }
+}

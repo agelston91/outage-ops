@@ -1,0 +1,105 @@
+{
+  "unit": "2021-02",
+  "candidates": [
+    {
+      "week": "2021-W05",
+      "date": "2021-02-07",
+      "place": "Ashland, OR, US",
+      "animal": "squirrel",
+      "customers": 890,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://ktvl.com/news/local/power-outage-affects-hundreds-of-resident-in-ashland-on-super-bowl-sunday",
+      "title": "Mischievous squirrel causes power outages to hundreds within hours of Super Bowl",
+      "status": "pick",
+      "note": "Pacific Power spokesman; restored by 12:20 pm; start time not given."
+    },
+    {
+      "week": "2021-W06",
+      "date": "2021-02-08",
+      "place": "Santa Rosa, CA, US",
+      "animal": "rodent",
+      "customers": 10000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.cbsnews.com/sanfrancisco/news/blown-transformer-likely-caused-by-unfortunate-rodent-10k-left-without-power-in-santa-rosa/",
+      "title": "Blown Transformer Likely Caused By Unfortunate Rodent, 10K Left Without Power In Santa Rosa",
+      "status": "pick",
+      "note": "Weak: cause is \"may have been\" per the fire department, not the utility; people, not customers. A reviewer may prefer to leave W06 empty."
+    },
+    {
+      "week": "2021-W06",
+      "date": "2021-02-08",
+      "place": "Roundup, MT, US",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNTUZVdy11RnVtN2pjQVppQzRkVEp1Mm5YVzEwSzZqWW9Xb0tVSmttTmxMUUV4RDhIV3RrTVFtNHVmSy0yMkw0eWUwQ09fMkpqQm1QdEhKbHlpbVpBQ1dCWGJIZG4xeXBnVERtcFFZUWxELV9TZ21mUE9PTmVfWXM5NS1pRjN5QXg3Q1NYNG5qMXFDNGw0T3FNTElRRk9hQTN2UW5UVWtTV3JkSVl6UGlzbnJ2Rm94aDBNRTN5RkZzVXhEWlNaYVRDRmJicE1WQkh2YUVCMFhsdXRJaE43MjlPRQ?oc=5",
+      "title": "Droppings from thousands of roosting ravens cause power outages near Roundup",
+      "status": "unreadable",
+      "note": "Headline only (Great Falls Tribune not searchable); background suggests a years-long raven-roost problem on NorthWestern Energy lines, not one dated outage."
+    },
+    {
+      "week": "2021-W07",
+      "date": "2021-02-19",
+      "place": "Angola, IN, US",
+      "animal": "raccoon",
+      "customers": 4800,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://wtvbam.com/2021/02/19/103902/",
+      "title": "Raccoons blamed for Angola power outage leaving 4,800 without lights",
+      "status": "pick",
+      "note": "NIPSCO Broad Street substation; mid-afternoon to about 10 p.m."
+    },
+    {
+      "week": "2021-W07",
+      "date": "2021-02-17",
+      "place": "San Antonio, TX, US",
+      "animal": "monkey",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.nbcnews.com/",
+      "title": "Chimpanzee, monkeys and lemurs die after Texas sanctuary loses power",
+      "status": "rejected",
+      "note": "Animals harmed by a storm outage; not an animal-caused outage (headline only)."
+    },
+    {
+      "week": "2021-W08",
+      "date": "2021-02-25",
+      "place": "Klemzig, SA, AU",
+      "animal": "bat",
+      "customers": 2000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.abc.net.au/news/2021-02-25/colony-of-fruit-bats-cause-power-outages-in-adelaide/13190954",
+      "title": "Growing colony of fruit bats causing more power outages in Adelaide",
+      "status": "pick",
+      "note": "SA Power Networks; about 25 bat outages in recent weeks; day of Klemzig outage not given."
+    },
+    {
+      "week": "2021-W08",
+      "date": "2021-02-28",
+      "place": "Murfreesboro, TN, US",
+      "animal": "bird",
+      "customers": 8800,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wkrn.com/news/bird-causes-thousands-to-be-without-power-in-murfreesboro/",
+      "title": "Bird causes thousands to be without power in Murfreesboro",
+      "status": "unreadable",
+      "note": "WKRN answered 403; two searches found no other outlet carrying it. Would outrank the pick if confirmed."
+    }
+  ]
+}

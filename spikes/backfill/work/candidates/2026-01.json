@@ -1,0 +1,47 @@
+{
+  "unit": "2026-01",
+  "candidates": [
+    {
+      "week": "2026-W02",
+      "date": "2026-01-07",
+      "place": "Bradford on Tone, ENG, GB",
+      "animal": "swan",
+      "customers": 2400,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+      "title": "Swan killed by overhead power lines cuts electricity supplies in Wellington area",
+      "status": "pick",
+      "note": "swan killed on lines"
+    },
+    {
+      "week": "2026-W04",
+      "date": "2026-01-22",
+      "place": "Arlington County, VA, US",
+      "animal": "squirrel",
+      "customers": 2800,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html",
+      "title": "Squirrel causes power outage in Arlington County for thousands of customers",
+      "status": "pick",
+      "note": "Dominion substation"
+    },
+    {
+      "week": "2026-W04",
+      "date": "2026-01-23",
+      "place": "Nuy, ZA",
+      "animal": "leopard",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://iol.co.za/capetimes/news/2026-01-27-leopard-electrocuted-on-eskom-power-line-near-worcester/",
+      "title": "Leopard electrocuted on Eskom power line near Worcester",
+      "status": "runner_up",
+      "note": "small rural outage"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://abc57.com/news/indiana-michigan-power-reports-massive-power-outage-in-parts-of-south-bend",
+      "published": "2020-11-21",
+      "publisher": "ABC57",
+      "title": "Indiana Michigan Power reports massive power outage in parts of South Bend",
+      "url": "https://abc57.com/news/indiana-michigan-power-reports-massive-power-outage-in-parts-of-south-bend",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.45,
+    "customers": 1811,
+    "date": "2020-11-21",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "the reason for the outage was \"animal contact\"",
+      "a peak of 1,811 customers affected"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "South Bend",
+      "country": "US",
+      "region": "IN"
+    },
+    "targets": []
+  },
+  "flags": [
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4926563,
+        "lat": 41.68338,
+        "lon": -86.25001,
+        "name": "South Bend",
+        "population": 101516,
+        "region": "Indiana"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4926563,
+      "lat": 41.68338,
+      "lon": -86.25001,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4e694af4b8"
+}

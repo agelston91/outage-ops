@@ -1,0 +1,197 @@
+{
+  "unit": "2026-09",
+  "searches": 1,
+  "weeks": {
+    "2026-W36": {
+      "pick": {
+        "fire": false,
+        "cause_suspected": false,
+        "date_basis": "text",
+        "duration_min": 4,
+        "targets": [],
+        "date": "2026-09-06",
+        "agent": "marten",
+        "animal_text": "Marder",
+        "place": {
+          "city": "Frastanz",
+          "region": "Vorarlberg",
+          "country": "AT"
+        },
+        "customers": 8000,
+        "customers_unit": "households",
+        "confidence": 0.85,
+        "evidence": [
+          "löste ein Marder einen knapp vierminütigen Stromausfall in Vorarlberg aus",
+          "saßen rund 8.000 Haushalte zwischen Frastanz und Nenzing"
+        ],
+        "articles": [
+          {
+            "url": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom/",
+            "title": "Marder löst Kurzschluss aus: 8.000 Haushalte im Ländle ohne Strom",
+            "publisher": "5 Minuten",
+            "published": "2026-09-07T15:44:46+02:00",
+            "read": true
+          }
+        ],
+        "rank_note": "about 8,000 households for 3 min 40 s; the week had no other lead. Began about 23:50 on Sun 6 Sep (night to Monday)",
+        "runners_up": []
+      }
+    },
+    "2026-W37": {
+      "pick": {
+        "fire": false,
+        "cause_suspected": false,
+        "date_basis": "text",
+        "duration_min": 133,
+        "targets": [],
+        "date": "2026-09-07",
+        "agent": "rat",
+        "animal_text": "rat",
+        "place": {
+          "city": "Bluffdale",
+          "region": "UT",
+          "country": "US"
+        },
+        "customers": 3400,
+        "customers_unit": "customers",
+        "confidence": 0.9,
+        "evidence": [
+          "More than 3,400 customers lost power in Salt Lake County early Monday morning",
+          "after a rat came into contact with electrical equipment at a substation"
+        ],
+        "articles": [
+          {
+            "url": "https://kutv.com/news/local/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation",
+            "title": "Thousands lose power in Bluffdale after rat causes electrical issue at substation",
+            "publisher": "KUTV",
+            "published": "2026-09-07T15:01:08.000Z",
+            "read": true
+          },
+          {
+            "url": "https://kutv.com/news/local/rat-causes-power-outage-for-thousands-in-bluffdale",
+            "title": "Rat causes power outage for thousands in Bluffdale",
+            "publisher": "KUTV",
+            "read": false
+          }
+        ],
+        "rank_note": "3,400+ customers from 3:35 to 5:48 a.m. (133 min); others had no count (Pfullendorf DE marten, whole town; St Vincent wildlife)",
+        "runners_up": [
+          {
+            "date": "2026-09-07",
+            "place": "Pfullendorf, Baden-Württemberg, DE",
+            "animal": "marten",
+            "customers": null,
+            "url": "https://www.kettner-edelmetalle.de/news/ein-marder-legt-ganz-pfullendorf-lahm-110000-volt-ein-knall-blackout-15-09-2026",
+            "title": "Ein Marder legt ganz Pfullendorf lahm: 110.000 Volt, ein Knall, Blackout"
+          },
+          {
+            "date": "2026-09-07",
+            "place": "Mainland St. Vincent, VC",
+            "animal": "unidentified",
+            "customers": null,
+            "url": "https://onenewsstvincent.com/2026/09/07/wildlife-blamed-for-second-major-power-disruption-in-under-three-months/",
+            "title": "Wildlife blamed for second major power disruption in under three months"
+          }
+        ]
+      }
+    },
+    "2026-W38": {
+      "pick": {
+        "fire": false,
+        "cause_suspected": false,
+        "date_basis": "text",
+        "duration_min": null,
+        "targets": [],
+        "date": "2026-09-19",
+        "agent": "unidentified",
+        "animal_text": "an animal",
+        "place": {
+          "city": "Bristol",
+          "region": "RI",
+          "country": "US"
+        },
+        "customers": 14000,
+        "customers_unit": "customers",
+        "confidence": 0.8,
+        "evidence": [
+          "more than 14,000 Rhode Island Energy customers",
+          "after an animal came in contact with the equipment"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/articles/animal-blamed-large-power-outage-120011875.html",
+            "title": "Animal blamed for large power outage in the East Bay",
+            "publisher": "Yahoo News (WPRI)",
+            "published": "2026-09-21T12:00:11Z",
+            "read": true
+          },
+          {
+            "url": "https://www.wpri.com/news/local-news/east-bay/animal-blamed-for-large-power-outage-in-the-east-bay/",
+            "title": "Animal blamed for large power outage in the East Bay",
+            "publisher": "WPRI 12 News",
+            "read": false
+          },
+          {
+            "url": "https://turnto10.com/news/local/widespread-power-outage-affects-east-bay-towns",
+            "title": "Widespread power outage affects East Bay towns",
+            "publisher": "WJAR",
+            "read": false
+          }
+        ],
+        "rank_note": "14,000+ customers in Bristol, Warren, Barrington (most back in under an hour); next best 4,400 (squirrel, Castle Rock CO). Animal not identified; Yahoo copy of WPRI read (WPRI blocked)",
+        "runners_up": [
+          {
+            "date": "2026-09-15",
+            "place": "Castle Rock, CO, US",
+            "animal": "squirrel",
+            "customers": 4400,
+            "url": "https://www.kptv.com/2026/09/21/squirrel-blamed-knocking-out-power-entire-town/",
+            "title": "Squirrel blamed for knocking out power to entire town"
+          },
+          {
+            "date": "2026-09-19",
+            "place": "Nashville, TN, US",
+            "animal": "bird",
+            "customers": 3000,
+            "url": "https://www.wsmv.com/2026/09/19/nes-says-this-animal-was-cause-thousands-outages-south-nashville/",
+            "title": "NES says this animal was the cause of thousands of outages in South Nashville"
+          }
+        ]
+      }
+    },
+    "2026-W39": {
+      "pick": {
+        "fire": false,
+        "cause_suspected": false,
+        "date_basis": "text",
+        "duration_min": null,
+        "targets": [],
+        "date": "2026-09-21",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Clarksville",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "confidence": 0.75,
+        "evidence": [
+          "CEMC later said a squirrel got into equipment at a substation, causing the outage"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wsmv.com/2026/09/21/squirrel-blamed-another-power-outage-middle-tennessee-power-company-says/",
+            "title": "Squirrel blamed for another power outage in Middle Tennessee, power company says",
+            "publisher": "WSMV",
+            "published": "2026-09-21T18:28:45.136Z",
+            "read": true
+          }
+        ],
+        "rank_note": "only qualifying outage found: large outage in Shady Grove, Montgomery County, no count; 1 more search found nothing else for 21-27 Sep",
+        "runners_up": []
+      }
+    }
+  }
+}

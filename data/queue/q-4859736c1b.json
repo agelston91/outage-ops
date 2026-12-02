@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.primerahora.com/noticias/gobierno-politica/notas/luma-energy-alega-que-una-culebra-causo-el-apagon-que-afecto-a-mas-de-30000-clientes",
+      "published": "2025-08-12T19:23:08.928Z",
+      "publisher": "Primera Hora",
+      "title": "LUMA Energy alega que una culebra causó el apagón que afectó a más de 30,000 clientes",
+      "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/luma-energy-alega-que-una-culebra-causo-el-apagon-que-afecto-a-mas-de-30000-clientes/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.metro.pr/noticias/2025/08/11/otra-vez-culebra-fue-la-causante-de-averia-que-dejo-a-miles-sin-luz-en-el-fin-de-semana",
+      "published": "2025-08-11T17:26:15.854Z",
+      "publisher": "Metro Puerto Rico",
+      "title": "¡Otra vez! Culebra fue la causante de avería que dejó a miles sin luz en el fin de semana",
+      "url": "https://www.metro.pr/noticias/2025/08/11/otra-vez-culebra-fue-la-causante-de-averia-que-dejo-a-miles-sin-luz-en-el-fin-de-semana/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 30000,
+    "date": "2025-08-09",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "una culebra fue la causa del apagón",
+      "por más de 24 horas"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Dorado",
+      "country": "PR",
+      "region": "Vega Alta, Toa Alta"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "PR",
+        "geonames_id": 4564133,
+        "lat": 18.45883,
+        "lon": -66.26767,
+        "name": "Dorado",
+        "population": 13117,
+        "region": "Dorado"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4564133,
+      "lat": 18.45883,
+      "lon": -66.26767,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4859736c1b"
+}

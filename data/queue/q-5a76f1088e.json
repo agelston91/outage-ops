@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wsoctv.com/news/local/over-4000-customers-lost-power-because-snake-statesville/MJFG2UGAS5FR5M3UTDL4AHNIP4",
+      "published": "2026-06-08T00:23:28.136Z",
+      "publisher": "WSOC TV",
+      "title": "Power restored after snake causes outage for over 4,000 customers in Statesville",
+      "url": "https://www.wsoctv.com/news/local/over-4000-customers-lost-power-because-snake-statesville/MJFG2UGAS5FR5M3UTDL4AHNIP4/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.thecooldown.com?p=727872",
+      "publisher": "The Cool Down",
+      "title": "Snake knocks out power to 4,500 in North Carolina after slithering into substation",
+      "url": "https://www.thecooldown.com/?p=727872",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 4500,
+    "date": "2026-06-07",
+    "date_basis": "published",
+    "duration_min": 90,
+    "evidence": [
+      "4,500 customers lost power because of a snake",
+      "a snake came into contact with equipment at a substation"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Statesville",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4493316,
+        "lat": 35.78264,
+        "lon": -80.8873,
+        "name": "Statesville",
+        "population": 26221,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4493316,
+      "lat": 35.78264,
+      "lon": -80.8873,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5a76f1088e"
+}

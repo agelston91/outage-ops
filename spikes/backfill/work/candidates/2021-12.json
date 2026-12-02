@@ -1,0 +1,77 @@
+{
+  "unit": "2021-12",
+  "candidates": [
+    {
+      "week": "2021-W48",
+      "date": "2021-12-02",
+      "place": "Abilene, TX, US",
+      "animal": "squirrel",
+      "customers": 2560,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://news.yahoo.com/aep-reports-power-outages-west-152115680.html",
+      "title": "AEP reports power outages in west Abilene Thursday",
+      "status": "pick",
+      "note": "AEP Texas"
+    },
+    {
+      "week": "2021-W48",
+      "date": "2021-12-01",
+      "place": "Belpre, OH, US",
+      "animal": "squirrel",
+      "customers": 501,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.newsandsentinel.com/news/local-news/2021/12/aep-ohio-belpre-power-outage-caused-by-squirrel",
+      "title": "AEP Ohio: Belpre power outage caused by squirrel",
+      "status": "runner_up",
+      "note": "day unverified (a Wednesday in Dec)"
+    },
+    {
+      "week": "2021-W49",
+      "date": "2021-12-09",
+      "place": "Bend, OR, US",
+      "animal": "squirrel",
+      "customers": 1800,
+      "duration_min": 50,
+      "targets": [],
+      "fire": false,
+      "url": "https://ktvz.com/news/top-stories/2021/12/09/squirrel-causes-outage-1800-cec-customers-in-se-bend-lose-power-for-nearly-an-hour/",
+      "title": "Squirrel causes outage: 1,800 CEC customers in SE Bend lose power for nearly an hour",
+      "status": "pick",
+      "note": "found via search"
+    },
+    {
+      "week": "2021-W49",
+      "date": "2021-12-12",
+      "place": "Chester, NJ, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": 150,
+      "targets": [],
+      "fire": false,
+      "url": "https://patch.com/new-jersey/mendham-chester/jolted-squirrel-takes-down-chester-main-street-power-line",
+      "title": "Jolted Squirrel Takes Down Chester Main Street Power Line",
+      "status": "runner_up",
+      "note": "no count, \"a large number of customers\""
+    },
+    {
+      "week": "2021-W51",
+      "date": "2021-12-22",
+      "place": "Newport, RI, US",
+      "animal": "squirrel",
+      "customers": 4000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://patch.com/rhode-island/newport/squirrel-briefly-knocks-out-power-4-000-newport",
+      "title": "Squirrel Briefly Knocks Out Power To 4,000 In Newport",
+      "status": "pick",
+      "note": "National Grid"
+    }
+  ]
+}

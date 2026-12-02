@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kxly.com/news/coeur-dalene-power-outage-caused-by-animal/article_1f44e5f8-2444-11ef-bed6-43ce08263ac3.html",
+      "published": "2024-06-06T13:34:00-07:00",
+      "publisher": "KXLY",
+      "title": "Coeur d'Alene power outage caused by animal",
+      "url": "https://www.kxly.com/news/coeur-dalene-power-outage-caused-by-animal/article_1f44e5f8-2444-11ef-bed6-43ce08263ac3.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "marmot",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 8500,
+    "date": "2024-06-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a Marmot entered the Appleway substation on June 6, causing the power outage",
+      "Over 8,500 Avista customers were without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Coeur d'Alene",
+      "country": "US",
+      "region": "ID"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5589173,
+        "lat": 47.67768,
+        "lon": -116.78047,
+        "name": "Coeur d'Alene",
+        "population": 49122,
+        "region": "Idaho"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5589173,
+      "lat": 47.67768,
+      "lon": -116.78047,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f9052fd9fa"
+}

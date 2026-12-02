@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://wcyb.com/news/local/over-11-thousand-customers-without-power-in-elizabethton",
+      "published": "2026-05-10T18:00:23.000Z",
+      "publisher": "WCYB",
+      "title": "Wildlife activity causes early afternoon power outage in Elizabethton",
+      "url": "https://wcyb.com/news/local/over-11-thousand-customers-without-power-in-elizabethton",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": 11000,
+    "date": "2026-05-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "lost power due to wildlife activity",
+      "approximately 11,000 customers were impacted according to the city"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Elizabethton",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4620634,
+        "lat": 36.34872,
+        "lon": -82.21069,
+        "name": "Elizabethton",
+        "population": 13772,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4620634,
+      "lat": 36.34872,
+      "lon": -82.21069,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f07756a744"
+}

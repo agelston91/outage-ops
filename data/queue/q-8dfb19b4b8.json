@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.dailymirror.lk/breaking-news/Even-a-monkey-can-cause-an-islandwide-blackout-to-Sri-Lanka-s-outdated-grid/108-302042",
+      "published": "2025-02-10",
+      "publisher": "Daily Mirror (Sri Lanka)",
+      "title": "Even a monkey can cause an islandwide blackout to Sri Lanka's outdated grid",
+      "url": "https://www.dailymirror.lk/breaking-news/Even-a-monkey-can-cause-an-islandwide-blackout-to-Sri-Lanka-s-outdated-grid/108-302042",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.popsci.com/environment/sri-lanka-monkey-blackout",
+      "published": "2025-02-10T13:57:01-05:00",
+      "publisher": "Popular Science",
+      "title": "Fighting monkeys cause nationwide blackout in Sri Lanka",
+      "url": "https://www.popsci.com/environment/sri-lanka-monkey-blackout/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.aa.com.tr/en/energy/general/monkey-triggers-nationwide-power-outage-in-sri-lanka/47407",
+      "publisher": "Anadolu Agency",
+      "title": "Monkey triggers nationwide power outage in Sri Lanka",
+      "url": "https://www.aa.com.tr/en/energy/general/monkey-triggers-nationwide-power-outage-in-sri-lanka/47407",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.upi.com/Odd_News/2025/02/10/srilanka-blackout-monkey-Colombo-Sri-Lanka/5501739212048",
+      "published": "2025-02-10",
+      "publisher": "UPI",
+      "title": "Sri Lanka blackout blamed on monkey",
+      "url": "https://www.upi.com/Odd_News/2025/02/10/srilanka-blackout-monkey-Colombo-Sri-Lanka/5501739212048/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "monkey",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 22000000,
+    "date": "2025-02-09",
+    "date_basis": "text",
+    "duration_min": 660,
+    "evidence": [
+      "A monkey has come into contact with our grid transformer",
+      "an islandwide power outage hit the districts at around 10.45 am",
+      "fully restored power by 9.45 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Panadura",
+      "country": "LK"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "LK",
+        "geonames_id": 1231410,
+        "lat": 6.7132,
+        "lon": 79.9026,
+        "name": "Panadura",
+        "population": 33735,
+        "region": "Western Province"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1231410,
+      "lat": 6.7132,
+      "lon": 79.9026,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8dfb19b4b8"
+}
