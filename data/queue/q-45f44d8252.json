@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ktvz.com/news/accidents-crashes/2024/08/06/more-than-10000-pacific-power-customers-in-southern-bend-lose-power-all-but-2000-restored",
+      "published": "2024-08-06T16:22:55+00:00",
+      "publisher": "KTVZ",
+      "title": "Squirrel in substation knocks out power to more than 10,000 Pacific Power customers in southern Bend; all restored",
+      "url": "https://ktvz.com/news/accidents-crashes/2024/08/06/more-than-10000-pacific-power-customers-in-southern-bend-lose-power-all-but-2000-restored/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 10606,
+    "date": "2024-08-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A squirrel got into our substation serving the area",
+      "a number that rose to 10,606 by 9:15 a.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bend",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5713587,
+        "lat": 44.05817,
+        "lon": -121.31531,
+        "name": "Bend",
+        "population": 87014,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5713587,
+      "lat": 44.05817,
+      "lon": -121.31531,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-45f44d8252"
+}

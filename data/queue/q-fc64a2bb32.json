@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.clickorlando.com/news/local/2023/02/16/squirrel-sparks-power-outage-for-thousands-in-lake-mary",
+      "published": "2023-02-16T01:03:00.022Z",
+      "publisher": "WKMG",
+      "title": "Squirrel sparks power outage for thousands in Lake Mary",
+      "url": "https://www.clickorlando.com/news/local/2023/02/16/squirrel-sparks-power-outage-for-thousands-in-lake-mary/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 3864,
+    "date": "2023-02-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the squirrel came into contact with a line near the Rinehart Road substation",
+      "3,864 customers were left without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Lake Mary",
+      "country": "US",
+      "region": "FL"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4161373,
+        "lat": 28.75888,
+        "lon": -81.31784,
+        "name": "Lake Mary",
+        "population": 16021,
+        "region": "Florida"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4161373,
+      "lat": 28.75888,
+      "lon": -81.31784,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fc64a2bb32"
+}

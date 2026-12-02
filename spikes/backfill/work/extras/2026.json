@@ -1,0 +1,449 @@
+{
+  "year": "2026",
+  "needed": 12,
+  "extras": [
+    {
+      "unit": "2026-06",
+      "reason": "runner-up in 2026-W27 (week has no pick); 7,000 customers, snake",
+      "pick": {
+        "date": "2026-06-29",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Nashville",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 7000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "NES said the animal in question that caused the outage was a snake",
+          "Over 7,000 customers were briefly without power in Metro Nashville"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wsmv.com/2026/06/30/nes-says-animal-caused-outage-affecting-7000-customers/",
+            "title": "NES says animal caused outage affecting 7,000 customers",
+            "publisher": "WSMV",
+            "published": "2026-06-30T10:07:30.834Z",
+            "read": true
+          }
+        ],
+        "rank_note": "over 7,000 customers, brief; week 2026-W27 has no pick"
+      }
+    },
+    {
+      "unit": "2026-02",
+      "reason": "runner-up in 2026-W07 (pick: 23,000 bird, Puyallup WA); 6,700 customers, raccoon",
+      "pick": {
+        "date": "2026-02-15",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Lower Sackville",
+          "region": "NS",
+          "country": "CA"
+        },
+        "customers": 6700,
+        "customers_unit": "customers",
+        "duration_min": 240,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a raccoon that crawled onto equipment inside a local substation",
+          "Approximately 6,700 customers were affected."
+        ],
+        "articles": [
+          {
+            "url": "https://thelaker.ca/raccoon-equipment-failure-spark-separate-lower-sackville-power-outages/",
+            "title": "Raccoon, equipment failure spark separate Lower Sackville power outages",
+            "publisher": "The Laker",
+            "published": "2026-02-22T19:56:58-04:00",
+            "read": true
+          }
+        ],
+        "rank_note": "6,700 customers, 9:30 p.m. to about 1:30 a.m."
+      }
+    },
+    {
+      "unit": "2026-07",
+      "reason": "runner-up in 2026-W27 (pick: 10,000 snake, Decatur AL); 6,500 customers, snake",
+      "pick": {
+        "date": "2026-07-01",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Shenandoah Valley",
+          "region": "VA",
+          "country": "US"
+        },
+        "customers": 6500,
+        "customers_unit": "customers",
+        "duration_min": 135,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A snake was responsible for a power outage that left about 6,500 customers",
+          "the outage lasted about two hours and 15 minutes"
+        ],
+        "articles": [
+          {
+            "url": "https://www.whsv.com/2026/07/03/snake-causes-power-outage-that-left-6500-people-dark/",
+            "title": "Snake causes power outage that left 6,500 people in the dark",
+            "publisher": "WHSV",
+            "published": "2026-07-03T22:23:10.742Z",
+            "read": true
+          }
+        ],
+        "rank_note": "about 6,500 customers for 2h15; Dominion says snake at substation",
+        "geocode_city": "Harrisonburg"
+      }
+    },
+    {
+      "unit": "2026-06",
+      "reason": "runner-up in 2026-W25 (pick: 5,000 unidentified, Scarborough ME); 3,200 people, squirrel",
+      "pick": {
+        "date": "2026-06-16",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Myrtle Beach",
+          "region": "SC",
+          "country": "US"
+        },
+        "customers": 3200,
+        "customers_unit": "people",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a squirrel in the electrical substation had been the culprit",
+          "left more than 3,200 people without power Tuesday morning"
+        ],
+        "articles": [
+          {
+            "url": "https://ca.news.yahoo.com/squirrel-causes-myrtle-beach-power-134658333.html",
+            "title": "Update: Squirrel causes Myrtle Beach power outage, leaving thousands in the dark",
+            "publisher": "Yahoo News Canada",
+            "published": "2026-06-16T13:46:58Z",
+            "read": true
+          }
+        ],
+        "rank_note": "more than 3,200 people; Santee Cooper says squirrel"
+      }
+    },
+    {
+      "unit": "2026-09",
+      "reason": "runner-up in 2026-W38 (pick: 14,000 unidentified, Bristol RI); 3,000 customers, crow",
+      "pick": {
+        "date": "2026-09-19",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "crow",
+        "place": {
+          "city": "Nashville",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 3000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "caused by a crow getting into a local substation",
+          "over 3,000 customers were without power in South Nashville"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wsmv.com/2026/09/19/nes-says-this-animal-was-cause-thousands-outages-south-nashville/",
+            "title": "NES says this animal was the cause of thousands of outages in South Nashville",
+            "publisher": "WSMV",
+            "published": "2026-09-19T17:45:21.59Z",
+            "read": true
+          }
+        ],
+        "rank_note": "over 3,000 customers, briefly; NES says crow"
+      }
+    },
+    {
+      "unit": "2026-07",
+      "reason": "runner-up in 2026-W28 (pick: 3,000 unidentified, Edmonton AB); 2,596 customers, snake",
+      "pick": {
+        "date": "2026-07-10",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Red Hill",
+          "region": "SC",
+          "country": "US"
+        },
+        "customers": 2596,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a snake at the Red Hill substation caused the outage",
+          "reportedly affecting 2,596 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wmbfnews.com/2026/07/10/power-restored-after-snake-causes-outage-red-hill-area/",
+            "title": "Power restored after snake causes outage in Red Hill area",
+            "publisher": "WMBF",
+            "published": "2026-07-10T10:41:37.491Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,596 customers, Horry Electric Cooperative; restored 6:50 a.m."
+      }
+    },
+    {
+      "unit": "2026-07",
+      "reason": "runner-up in 2026-W28; about 1,000 people at peak, unnamed small animal",
+      "pick": {
+        "date": "2026-07-10",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "small animal",
+        "place": {
+          "city": "Raleigh",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": 1000,
+        "customers_unit": "people",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "caused by a small animal damaging equipment, according to Duke Energy",
+          "close to 1,000 people without power during the peak"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wral.com/news/local/raleigh-power-outage-edwards-mill-road-july-2026/",
+            "title": "Hundreds lose power in Raleigh after small animal reportedly damaged equipment",
+            "publisher": "WRAL",
+            "published": "2026-07-10T09:09:06Z",
+            "read": true
+          }
+        ],
+        "rank_note": "close to 1,000 people at peak; Duke Energy says small animal"
+      }
+    },
+    {
+      "unit": "2026-09",
+      "reason": "runner-up in 2026-W38; whole-town outage, squirrel; count not stated, date inferred (Tuesday 15 Sept)",
+      "pick": {
+        "date": "2026-09-15",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Castle Rock",
+          "region": "CO",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "a squirrel caused an explosion at a Core Electric Cooperative substation",
+          "knocked out power for thousands of customers in the area"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kptv.com/2026/09/21/squirrel-blamed-knocking-out-power-entire-town/",
+            "title": "Squirrel blamed for knocking out power to entire town",
+            "publisher": "KPTV",
+            "published": "2026-09-21T16:42:44.302Z",
+            "read": true
+          }
+        ],
+        "rank_note": "whole town of Castle Rock, 'thousands' of customers (no figure stated); date from 'Tuesday' in a story posted 21 Sept"
+      }
+    },
+    {
+      "unit": "2026-09",
+      "reason": "runner-up in 2026-W37 (pick: 3,400 rat, Bluffdale UT); whole-town outage, marten; odd outlet, reviewer should check",
+      "pick": {
+        "date": "2026-09-07",
+        "date_basis": "text",
+        "agent": "marten",
+        "animal_text": "Marder",
+        "place": {
+          "city": "Pfullendorf",
+          "country": "DE"
+        },
+        "customers": null,
+        "duration_min": 30,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "kletterte kurz vor 22 Uhr ein Marder im Umspannwerk Hesselbühl",
+          "Dunkelheit im gesamten Stadtgebiet"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kettner-edelmetalle.de/news/ein-marder-legt-ganz-pfullendorf-lahm-110000-volt-ein-knall-blackout-15-09-2026",
+            "title": "Ein Marder legt ganz Pfullendorf lahm: 110.000 Volt, ein Knall, Blackout",
+            "publisher": "Kettner Edelmetalle",
+            "published": "2026-09-15T07:30:25+02:00",
+            "read": true
+          }
+        ],
+        "rank_note": "whole town dark for about 30 minutes; source is a precious-metals firm's news page citing the Stadtwerke"
+      }
+    },
+    {
+      "unit": "2026-06",
+      "reason": "runner-up in 2026-W26 (pick: 6,000 snake, Florida); widespread outage, wildlife, ~4.6 hours",
+      "pick": {
+        "date": "2026-06-24",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "wildlife",
+        "place": {
+          "city": "Mainland St. Vincent",
+          "region": "St. Vincent",
+          "country": "VC"
+        },
+        "customers": null,
+        "duration_min": 276,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "wildlife coming into contact with energised electrical equipment",
+          "with full service returning by 5:51 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://onenewsstvincent.com/2026/06/24/unexpected-line-fault-caused-power-outage-vinlec-says/",
+            "title": "Wildlife Contact Triggers Early-Morning Power Disruption Across St. Vincent",
+            "publisher": "One News SVG",
+            "published": "2026-06-24T14:12:14+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "widespread outage across mainland St. Vincent, 1:15 to 5:51 a.m.; no count"
+      }
+    },
+    {
+      "unit": "2026-09",
+      "reason": "runner-up in 2026-W37; multi-community outage, wildlife, ~2.2 hours; second such incident in under three months",
+      "pick": {
+        "date": "2026-09-07",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "wildlife",
+        "place": {
+          "city": "Mainland St. Vincent",
+          "region": "St. Vincent",
+          "country": "VC"
+        },
+        "customers": null,
+        "duration_min": 134,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "Wildlife coming into contact with energised electrical equipment has once again been identified",
+          "Full service was restored at approximately 2:23 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://onenewsstvincent.com/2026/09/07/wildlife-blamed-for-second-major-power-disruption-in-under-three-months/",
+            "title": "Wildlife blamed for second major power disruption in under three months",
+            "publisher": "One News SVG",
+            "published": "2026-09-07T22:06:03+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "several communities on mainland St. Vincent, 12:09 to 2:23 a.m.; no count"
+      }
+    },
+    {
+      "unit": "2026-03",
+      "reason": "runner-up in 2026-W11 (pick: 3,600 squirrel, Nashville); campus outage of almost 5 hours, lizard, no count",
+      "pick": {
+        "date": "2026-03-10",
+        "date_basis": "text",
+        "agent": "lizard",
+        "animal_text": "lizard",
+        "place": {
+          "city": "Stillwater",
+          "region": "OK",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": 292,
+        "targets": [
+          "university"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a lizard in the power distribution switch at Animal Science caused the outage",
+          "all power has been restored as of 7:22 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.newson6.com/tulsa-oklahoma-news/osu-lizard-in-power-distribution-switch-causes-power-outage",
+            "title": "OSU: Lizard in power distribution switch causes power outage",
+            "publisher": "NewsOn6",
+            "published": "2026-03-10",
+            "read": true
+          }
+        ],
+        "rank_note": "Oklahoma State campus areas out 2:30 to 7:22 p.m.; no count"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "url": "https://www.crosstimbersgazette.com/?p=5975",
+      "why": "story is from 2014, not 2026"
+    },
+    {
+      "url": "https://ground.news/article/squirrel-damages-pg-and-e-pole-causing-widespread-outages-fire-in-auburn",
+      "why": "paywalled, no text"
+    },
+    {
+      "url": "https://www.kelownanow.com/watercooler/news/news/Kelowna/Thousands_without_power_in_Kelowna_due_to_early_morning_outage/",
+      "why": "blocked (403)"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.bangordailynews.com/2022/09/01/bangor/brewer-squirrel-power-outage",
+      "published": "2022-09-01T11:22:00+00:00",
+      "publisher": "Bangor Daily News",
+      "title": "Squirrel leaves thousands without power in Brewer",
+      "url": "https://www.bangordailynews.com/2022/09/01/bangor/brewer-squirrel-power-outage/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 3500,
+    "date": "2022-09-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "More than 3,500 people were left without power in Brewer on Thursday morning."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Brewer",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4959233,
+        "lat": 44.79674,
+        "lon": -68.76142,
+        "name": "Brewer",
+        "population": 9232,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4959233,
+      "lat": 44.79674,
+      "lon": -68.76142,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c903b8274d"
+}

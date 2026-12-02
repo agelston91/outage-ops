@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/over-3k-duke-energy-customers-163324907.html",
+      "published": "2022-06-28T23:29:58Z",
+      "publisher": "Yahoo News",
+      "title": "Power restored to Greenwood Duke Energy customers after squirrel accessed substation",
+      "url": "https://www.yahoo.com/news/over-3k-duke-energy-customers-163324907.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.wrtv.com/news/more-than-7-500-lose-power-in-greenwood-because-of-squirrel",
+      "published": "2022-06-28T20:05:29+00:00",
+      "publisher": "WRTV",
+      "title": "More than 7,500 lose power in Greenwood because of squirrel",
+      "url": "https://www.wrtv.com/news/more-than-7-500-lose-power-in-greenwood-because-of-squirrel/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 3200,
+    "date": "2022-06-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The power outage was caused by a squirrel getting into a substation",
+      "over 3,200 Duke Energy customers in the Greenwood area were without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Greenwood",
+      "country": "US",
+      "region": "IN"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4258313,
+        "lat": 39.61366,
+        "lon": -86.10665,
+        "name": "Greenwood",
+        "population": 55586,
+        "region": "Indiana"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4258313,
+      "lat": 39.61366,
+      "lon": -86.10665,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5ad44996f6"
+}

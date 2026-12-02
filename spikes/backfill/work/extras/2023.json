@@ -1,0 +1,451 @@
+{
+  "year": "2023",
+  "needed": 12,
+  "extras": [
+    {
+      "unit": "2023-09",
+      "reason": "runner-up in 2023-W37 (pick: Missoula MT squirrels 15,000); stated count 10000",
+      "pick": {
+        "date": "2023-09-15",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal contact",
+        "place": {
+          "city": "Portland",
+          "region": "OR",
+          "country": "US"
+        },
+        "customers": 10000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals",
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "The outage affected more than 10,000 customers at its peak.",
+          "the incident was caused by \"animal contact\""
+        ],
+        "articles": [
+          {
+            "url": "https://www.kgw.com/article/news/local/power-outage-northwest-portland-impacts-thousands-pge-customers/283-a013c79e-d55c-4ed9-aa49-54fe5451ac8a",
+            "title": "Power restored after outage impacts thousands in Northwest Portland Friday night",
+            "publisher": "KGW",
+            "published": "2023-09-16T05:46:01Z",
+            "read": true
+          }
+        ],
+        "rank_note": "10,000+ customers for nearly six hours, PGE blamed animal contact; biggest 2023 runner-up read"
+      }
+    },
+    {
+      "unit": "2023-09",
+      "reason": "runner-up in 2023-W37 (pick: Missoula MT squirrels 15,000); stated count 6723",
+      "pick": {
+        "date": "2023-09-13",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "large bird",
+        "place": {
+          "city": "Centerville",
+          "region": "OH",
+          "country": "US"
+        },
+        "customers": 6723,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "At 9:24 a.m., 6,723 customers were without power",
+          "The outage cause was due to a large bird in our Yankee Street substation."
+        ],
+        "articles": [
+          {
+            "url": "https://www.whio.com/news/local/nearly-7000-without-power-montgomery-county/GB2TEYZL2NGPLK6JHCOO2KCKME/",
+            "title": "UPDATE: ‘Large bird’ causes thousands to be without power in Montgomery County",
+            "publisher": "WHIO",
+            "published": "2023-09-13T14:35:33.567Z",
+            "read": true
+          }
+        ],
+        "rank_note": "6,723 customers, bird in substation per AES Ohio; second-biggest read 2023 runner-up"
+      }
+    },
+    {
+      "unit": "2023-02",
+      "reason": "runner-up in 2023-W07 (pick: Hilliard OH squirrel 4,000); stated count 3864",
+      "pick": {
+        "date": "2023-02-15",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Lake Mary",
+          "region": "FL",
+          "country": "US"
+        },
+        "customers": 3864,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "the squirrel came into contact with a line near the Rinehart Road substation",
+          "3,864 customers were left without power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.clickorlando.com/news/local/2023/02/16/squirrel-sparks-power-outage-for-thousands-in-lake-mary/",
+            "title": "Squirrel sparks power outage for thousands in Lake Mary",
+            "publisher": "WKMG",
+            "published": "2023-02-16T01:03:00.022Z",
+            "read": true
+          }
+        ],
+        "rank_note": "3,864 customers at peak, Duke Energy blamed a squirrel"
+      }
+    },
+    {
+      "unit": "2023-01",
+      "reason": "runner-up in 2023-W01 (pick: Toronto ON 40,000); stated count 3461",
+      "pick": {
+        "date": "2023-01-07",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "an animal",
+        "place": {
+          "city": "Kennewick",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": 3461,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "due to the activity of an animal in the Ely substation",
+          "the utility says 3,461 customers did not have service"
+        ],
+        "articles": [
+          {
+            "url": "https://97rockonline.com/ixp/1130/p/animal-causes-thousands-to-lose-power-in-benton-pud/",
+            "title": "Animal Causes Thousands to Lose Power in Benton PUD",
+            "publisher": "97 Rock",
+            "published": "2023-01-09T18:42:36.522Z",
+            "read": true
+          }
+        ],
+        "rank_note": "3,461 customers; Benton PUD blamed an animal at the Ely substation"
+      }
+    },
+    {
+      "unit": "2023-06",
+      "reason": "runner-up in 2023-W26 (pick: Napier NZ cat 50,000); stated count 2982",
+      "pick": {
+        "date": "2023-06-27",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Madison Heights",
+          "region": "VA",
+          "country": "US"
+        },
+        "customers": 2982,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "the outage was caused by a squirrel that came in contact with electrical equipment",
+          "three separate outages resulted in 2,982 customers losing power"
+        ],
+        "articles": [
+          {
+            "url": "https://wset.com/news/local/3000-without-power-in-madison-heights-june-2023",
+            "title": "A squirrel was behind the outage that left 3,000 without power in Madison Heights",
+            "publisher": "WSET",
+            "published": "2023-06-27T13:04:50.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,982 customers across three outages, AEP blamed a squirrel"
+      }
+    },
+    {
+      "unit": "2023-01",
+      "reason": "runner-up in 2023-W02 (pick: North Vancouver BC squirrel 9,000); stated count 2700",
+      "pick": {
+        "date": "2023-01-15",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bald eagle",
+        "place": {
+          "city": "Hudson",
+          "region": "WI",
+          "country": "US"
+        },
+        "customers": 2700,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "the bird made contact with equipment at a power substation",
+          "about 2,700 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.mysuncoast.com/2023/01/17/officials-bald-eagle-flies-into-power-lines-causes-outages-hundreds/",
+            "title": "Officials: Bald eagle flies into power lines, causes outages for hundreds",
+            "publisher": "WEAU/Gray News (mysuncoast.com)",
+            "published": "2023-01-17T18:46:26.763Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,700 customers briefly, then 860 for 2.5 hours; Xcel blamed a bird"
+      }
+    },
+    {
+      "unit": "2023-10",
+      "reason": "runner-up in 2023-W43 (pick: Wood River IL squirrel 2,800); stated count 2800",
+      "pick": {
+        "date": "2023-10-23",
+        "date_basis": "text",
+        "agent": "beaver",
+        "animal_text": "beaver",
+        "place": {
+          "city": "Milwaukee",
+          "region": "WI",
+          "country": "US"
+        },
+        "customers": 2800,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "the critter gnawed on a tree, causing it to fall on utility equipment",
+          "affected 2,800 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.tmj4.com/news/local-news/beaver-to-blame-for-tree-falling-causing-power-outage-in-milwaukee",
+            "title": "Beaver to blame for tree falling, causing power outage in Milwaukee",
+            "publisher": "TMJ4",
+            "published": "2023-10-24",
+            "read": true
+          }
+        ],
+        "rank_note": "2,800 customers for about 2 hours; We Energies blamed a beaver gnawing a tree"
+      }
+    },
+    {
+      "unit": "2023-10",
+      "reason": "runner-up in 2023-W42 (pick: East Providence RI unidentified); stated count 2600",
+      "pick": {
+        "date": "2023-10-22",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Camden",
+          "region": "ME",
+          "country": "US"
+        },
+        "customers": 2600,
+        "customers_unit": "people",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a squirrel got into the Camden substation and knocked out power",
+          "affected about 2,600 people in Camden and Rockport"
+        ],
+        "articles": [
+          {
+            "url": "https://www.newscentermaine.com/article/news/local/squirrel-knocks-out-power-for-some-camden-area-residents-maine-utilities-central-maine-power-cmp/97-93d65796-656b-40d2-9701-420f127e9871",
+            "title": "Squirrel causes power outage for some Camden-area residents",
+            "publisher": "NEWS CENTER Maine",
+            "published": "2023-10-22T21:03:38Z",
+            "read": true
+          }
+        ],
+        "rank_note": "About 2,600 people for about 2.5 hours, CMP blamed a squirrel"
+      }
+    },
+    {
+      "unit": "2023-06",
+      "reason": "runner-up in 2023-W23 (pick: Port Macquarie NSW bird 7,800); stated count 2598",
+      "pick": {
+        "date": "2023-06-08",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal contact",
+        "place": {
+          "city": "Hamilton",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 2598,
+        "customers_unit": "homes",
+        "duration_min": 520,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "The cause for this disruption was due to animal contact.",
+          "impacted 2,598 homes and businesses according to Alectra Utilities"
+        ],
+        "articles": [
+          {
+            "url": "https://hamilton.insauga.com/over-2500-business-and-homes-face-power-outage-in-hamilton/",
+            "title": "Update: Over 2500 businesses and homes face power outage in Hamilton",
+            "publisher": "INthehammer",
+            "published": "2023-06-09T00:30:45+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "2,598 homes and businesses from 7:50 pm to 4:30 am; animal contact per update"
+      }
+    },
+    {
+      "unit": "2023-05",
+      "reason": "runner-up in 2023-W19 (pick: Virginia Beach VA snake 5,800); stated count 2000",
+      "pick": {
+        "date": "2023-05-13",
+        "date_basis": "published",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Hampton",
+          "region": "NH",
+          "country": "US"
+        },
+        "customers": 2000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a raccoon \"made contact in a substation.\"",
+          "restore power to the 2,000 impacted customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wmur.com/article/raccoon-causes-customers-hampton-nh-lose-power/43882176",
+            "title": "Raccoon causes thousands of customers in New Hampshire town to lose power",
+            "publisher": "WMUR",
+            "published": "2023-05-13T14:21:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,000 customers overnight; Unitil blamed a raccoon in a substation; 'overnight Saturday' so the day is approximate"
+      }
+    },
+    {
+      "unit": "2023-07",
+      "reason": "runner-up in 2023-W30 (pick: Pasadena CA unidentified 3,000); stated count 1500",
+      "pick": {
+        "date": "2023-07-24",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "an animal",
+        "place": {
+          "city": "Lockwood",
+          "region": "MT",
+          "country": "US"
+        },
+        "customers": 1500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.65,
+        "evidence": [
+          "More than 1,500 NorthWestern Energy customers are experiencing a power outage",
+          "damage of a substation caused by an animal"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kulr8.com/news/more-than-1-500-experiencing-power-outage-in-lockwood/article_6555fc30-2a5d-11ee-bce5-2bf3a768c7fe.html",
+            "title": "Power outage caused by an animal",
+            "publisher": "KULR-8 (NonStop Local Billings)",
+            "published": "2023-07-24T15:13:00-06:00",
+            "read": true
+          }
+        ],
+        "rank_note": "1,500 customers first, about 1,000 later; story looks paywalled, only shown text read"
+      }
+    },
+    {
+      "unit": "2023-07",
+      "reason": "runner-up in 2023-W30 (pick: Pasadena CA unidentified 3,000); stated count 1536",
+      "pick": {
+        "date": "2023-07-28",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "birds",
+        "place": {
+          "city": "Minden",
+          "region": "NV",
+          "country": "US"
+        },
+        "customers": 1536,
+        "customers_unit": "customers",
+        "duration_min": 45,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": true,
+        "confidence": 0.7,
+        "evidence": [
+          "Electricity went out to 1,536 customers at 12:42 p.m. Friday",
+          "it appeared to be another bird-related incident"
+        ],
+        "articles": [
+          {
+            "url": "https://www.recordcourier.com/news/2023/jul/28/birds-cited-in-second-outage-fire-in-three-days/",
+            "title": "Birds cited in second outage, fire in three days",
+            "publisher": "Record-Courier",
+            "published": "2023-07-28",
+            "read": true
+          }
+        ],
+        "rank_note": "1,536 customers for 45 min with a small brush fire; NV Energy spokeswoman said it appeared bird-related"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "url": "https://hydroottawa.com/en/blog/closer-look-most-impactful-outages-2023",
+      "why": "utility year-end roundup blog; no outage story found (search found none)"
+    },
+    {
+      "url": "https://www.cbsnews.com/newyork/news/bird-dropped-fish-on-transformer-sayreveille-new-jersey-power-outage/",
+      "why": "story gives no customer count (list's 2,100 not in story)"
+    }
+  ]
+}
