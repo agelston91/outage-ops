@@ -35,3 +35,34 @@ jobs:
           name: playwright-results
           path: packages/site/test-results
           if-no-files-found: ignore
+
+  lighthouse:
+    # The real build, served with gzip like GitHub Pages, so a pull request shows its Lighthouse scores before
+    # it deploys (lighthouserc.json holds the thresholds). The deploy checks the live site again.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+        env:
+          SITE_URL: http://127.0.0.1:4340/outage-ops/
+      - name: Lighthouse
+        run: |
+          status=0
+          npx lhci autorun \
+            --collect.startServerCommand="node scripts/serve-static.mjs packages/site/dist --port 4340 --base /outage-ops/" \
+            --collect.startServerReadyPattern="Serving" \
+            --collect.url=http://127.0.0.1:4340/outage-ops/ \
+            --collect.url=http://127.0.0.1:4340/outage-ops/scoreboard/ || status=$?
+          node scripts/lighthouse-summary.mjs
+          exit $status
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: lighthouse-reports
+          path: .lighthouseci/reports
+          if-no-files-found: ignore

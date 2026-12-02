@@ -7,8 +7,25 @@ const lone = JSON.parse(readFileSync(new URL("../fixtures/data/incidents/2012/11
 
 async function mapReady(page: Page) {
   await page.goto("./");
+  // The map starts when a reader moves the pointer, touches, scrolls or types: do what a reader does.
+  await page.mouse.move(20, 20);
   await expect(page.locator("#oo-map")).toHaveAttribute("data-ready", "true", { timeout: 30_000 });
 }
+
+test("the map waits for a reader before it starts, then starts on the first move", { tag: "@fixture" }, async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("body")).toHaveAttribute("data-explorer", "ready");
+  await page.waitForTimeout(1000);
+  await expect(page.locator("#oo-map .map-loading")).toHaveText("Loading the map…");
+  await expect(page.locator("#oo-map canvas")).toHaveCount(0);
+  await page.mouse.move(40, 40);
+  await expect(page.locator("#oo-map canvas")).toBeVisible({ timeout: 30_000 });
+});
+
+test("with nobody touching anything, the map still starts after a few seconds", { tag: "@fixture" }, async ({ page }) => {
+  await page.goto("./");
+  await expect(page.locator("#oo-map")).toHaveAttribute("data-ready", "true", { timeout: 40_000 });
+});
 
 test("the map canvas appears", { tag: "@smoke" }, async ({ page }) => {
   await mapReady(page);

@@ -61,6 +61,14 @@ export class IncidentList {
     this.render();
   }
 
+  /** Takes over the first page the build wrote into the HTML, without redrawing it (the same rows, already there). */
+  adopt(features: IncidentFeature[]): void {
+    this.items = features.map((f) => f.properties).sort(newestFirst);
+    this.page = 0;
+    this.newer.disabled = true;
+    this.older.disabled = this.pages() <= 1;
+  }
+
   private turn(by: number): void {
     this.page = Math.min(Math.max(0, this.page + by), this.pages() - 1);
     this.render();

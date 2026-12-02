@@ -9,7 +9,7 @@ const causes = CAUSE_INFO.filter((c) => stats.byCause[c.cause] > 0);
 ---
 
 <section class="map-section" aria-label="Map of outages">
-  <div id="oo-map" class="oo-map"></div>
+  <div id="oo-map" class="oo-map"><p class="map-loading">Loading the map…</p></div>
   <ul class="map-legend" aria-label="Map key">
     {
       causes.map((c) => (

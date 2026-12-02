@@ -300,6 +300,14 @@ th.count {
   background: #e6e9e6;
 }
 
+.map-loading {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
 .map-error {
   margin: 0;
   padding: 3rem var(--gutter);
@@ -483,9 +491,11 @@ th.count {
   cursor: default;
 }
 
-/* The list under the map */
+/* The list under the map. Below the fold, so the browser lays it out only when it comes near the screen. */
 .incident-list {
   padding: 1.5rem var(--gutter) 0;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 3200px;
 }
 
 .list-head {

@@ -35,6 +35,8 @@ export async function startMap(
   config: MapConfig,
   data: { all: IncidentCollection; visible: IncidentCollection },
 ): Promise<MapHandle> {
+  // MapLibre needs an empty container: take out the "Loading the map" line.
+  el.replaceChildren();
   const map = createMap(el, { styleUrl: config.styleUrl, center: [-20, 30], zoom: worldZoom(el) });
   // The points need the style (for its fonts), not the basemap tiles, so don't wait for the full "load".
   await new Promise<void>((resolve) => (map.isStyleLoaded() ? resolve() : map.once("style.load", () => resolve())));

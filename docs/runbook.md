@@ -30,6 +30,10 @@ The **check** job runs after each deploy:
 
 A failed check doesn't take the site down. It means the live site needs a look.
 
+Pull requests get the same Lighthouse run before they deploy: CI's `lighthouse` job builds the site and serves it with gzip, as Pages does (`scripts/serve-static.mjs`). Its scores show as notes on the run.
+
+The map starts when a reader first moves the pointer, touches, scrolls or types, or after 8 seconds, and at once on a `?focus=` link. MapLibre's start-up blocks the page for a moment (in Lighthouse's software rendering, for seconds), and the count, filters and list work without it. Lighthouse's map-page score therefore measures the page before the map starts.
+
 To run the same checks on your own computer:
 
 ```sh
