@@ -1,6 +1,25 @@
-# Handoff: Phase 2 done, Phase 3 next
+# Handoff: Phase 3 under way (T3.1 and T3.2 done, T3.3 next)
 
-Written 1 December 2026 at the end of the session that built cards T2.1–T2.7, and updated on 2 December with the first spot-check, zod 4 and the owner's plan for Phases 3 to 5. Read `AGENTS.md`, `docs/DESIGN.md` and `docs/PLAN.md` first; this note covers what those don't. The Phase 1 handoff is in git history (`git show 051b1ea:docs/HANDOFF.md`).
+Written 1 December 2026 at the end of the session that built cards T2.1–T2.7. Updated on 2 December with the first spot-check, zod 4, the owner's plan for Phases 3 to 5, and then T3.1 and T3.2. Read `AGENTS.md`, `docs/DESIGN.md` and `docs/PLAN.md` first; this note covers what those don't. The Phase 1 handoff is in git history (`git show 051b1ea:docs/HANDOFF.md`).
+
+## Phase 3 so far
+
+- **Branch `phase-3/intake`**, pushed, not merged yet (the owner merges; get T3.1–T3.5 merged before T3.6). T3.1 is 35610c5 and T3.2 is f7c7db1. Each card went through a three-angle review in which a skeptic reproduced every finding: 20 for T3.1, 24 for T3.2, all fixed and pinned by tests (the commit messages list them).
+- **GDELT refuses this machine.** Since the morning of 2 December, api.gdeltproject.org answers 429, even to one request after a long pause, and holds connections for 10–13 seconds first. T3.1's live sources check got 2 Canadian articles once, before the block. T3.2's done-when (a day of live results, filtered as a quick read says it should be) is still to run: `npm run intake -- --since 24h --dry-run --list`. Production intake runs on GitHub's runners (T3.6), which this block doesn't touch; a workflow run is also a way to do these checks.
+- **The pre-filter's safety net:** `packages/pipeline/test/fixtures/prefilter-headlines.json`, 165 headlines, and a test that no published archive title is dropped. Any rule change must keep both green.
+- **T3.3's groundwork**, in `spikes/extraction/` (throwaway, as the card says):
+  - `LABELING.md`, the gold-label guide;
+  - `prompts/v1.md` (the card's rules) and `prompts/v2.md` (adds the agent list, the non-outage cases and worked examples);
+  - `collect.ts`, which gathers a week of GDELT articles through the real T3.1–T3.2 code and caches each article's text outside the repo.
+  Still to do: collect (needs GDELT); label 60 with agents (two each, a third settles disagreements); write the runner and score; write REPORT.md. Then stop for the owner's checkpoint.
+- **For the spike's API calls** (from the Claude API reference, December 2026):
+  - Forced `tool_choice` returns a 400 on Claude Sonnet 5.5, so extraction uses structured outputs (`client.messages.parse` with `output_config.format: zodOutputFormat(ExtractionSchema)`), not the card's "tool use, the schema as the tool's input schema". Record that change in T3.4.
+  - Send no `temperature`: non-default values return a 400 on Sonnet 5.5 and Haiku 5.5.
+  - Use `output_config.effort: "low"` for extraction.
+  - The models are `claude-haiku-5-5` ($0.10/$0.50 per million tokens) and `claude-sonnet-5-5` ($2/$10). The whole spike should cost a few dollars.
+  - It needs `@anthropic-ai/sdk`, `@mozilla/readability` and `linkedom`, which T3.4 names; install them first.
+  - `ANTHROPIC_API_KEY` was not set yet on 2 December.
+- **Another session** works in this folder's sibling worktree, `outage-ops-backfill` (branch `backfill/animal-2020-2026`): "Backfill animal outages, Nov 2020–Dec 2026, for review". Leave its worktree alone. If it also calls GDELT, both sessions share GDELT's per-machine limit.
 
 ## Start here: the owner's plan for Phases 3 to 5
 
