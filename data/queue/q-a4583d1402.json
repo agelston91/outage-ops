@@ -1,0 +1,48 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ndtvprofit.com/world/southern-california-storms-floods-17-000-without-power-la-mayor-issues-advisory-check-weather-forecast-12405571",
+      "published": "2026-12-02T12:18:19Z",
+      "publisher": "ndtvprofit.com",
+      "title": "Southern California Storms, Floods: 17000 Without Power, LA Mayor Issues Advisory",
+      "url": "https://www.ndtvprofit.com/world/southern-california-storms-floods-17-000-without-power-la-mayor-issues-advisory-check-weather-forecast-12405571",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-02T19:41:06Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": 17000,
+    "date": "2026-12-02",
+    "date_basis": "published",
+    "evidence": [
+      "Southern California Storms, Floods: 17000 Without Power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5368361,
+      "lat": 34.05223,
+      "lon": -118.24368,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a4583d1402"
+}

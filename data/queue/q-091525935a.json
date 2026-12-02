@@ -1,0 +1,78 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.2news.com/news/local/transformer-fire-forces-evacuation-of-courthouse-more-than-3-000-without-power-in-reno/article_54b22b94-197b-4c9e-8917-92ca45a4577f.html",
+      "published": "2026-12-02T01:41:11Z",
+      "publisher": "2news.com",
+      "title": "Transformer fire forces evacuation of courthouse, more than 3,000 without power in Reno",
+      "url": "https://www.2news.com/news/local/transformer-fire-forces-evacuation-of-courthouse-more-than-3-000-without-power-in-reno/article_54b22b94-197b-4c9e-8917-92ca45a4577f.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wisevoter.com/world/us/nv/reno/2026/12/02/reno-courthouse-transformer-fire-evacuation-outages",
+      "published": "2026-12-02T02:43:31Z",
+      "publisher": "wisevoter.com",
+      "title": "Transformer Fire Forces Reno Courthouse Evacuation - Wisevoter",
+      "url": "https://wisevoter.com/world/us/nv/reno/2026/12/02/reno-courthouse-transformer-fire-evacuation-outages",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=7TVj4Pb0qKg",
+      "published": "2026-12-02T14:04:19Z",
+      "publisher": "youtube.com",
+      "title": "Transformer fire forces evacuation of courthouse, more than 3000 without power in Reno",
+      "url": "https://www.youtube.com/watch?v=7TVj4Pb0qKg",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-02T19:41:06Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": 3000,
+    "date": "2026-12-01",
+    "date_basis": "text",
+    "duration_min": 120,
+    "evidence": [
+      "NV Energy is reporting power outages affecting more than 3,000 customers on Tuesday evening.",
+      "the cause was a failure of a recloser",
+      "restored power to all affected customers within approximately two hours"
+    ],
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Reno",
+      "country": "US",
+      "region": "NV"
+    },
+    "targets": [
+      "courthouse",
+      "traffic_signals"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5511077,
+        "lat": 39.52963,
+        "lon": -119.8138,
+        "name": "Reno",
+        "population": 264165,
+        "region": "Nevada"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5511077,
+      "lat": 39.52963,
+      "lon": -119.8138,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-091525935a"
+}

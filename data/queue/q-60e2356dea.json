@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.centraloregondaily.com/news/nation-world/flooding-outages-hit-la-as-storm-sweeps-southern-california-updates/article_3d274971-b624-5369-b4ad-f2989df5f19b.html",
+      "published": "2026-12-02T04:28:03Z",
+      "publisher": "centraloregondaily.com",
+      "title": "Flooding, outages hit LA as storm sweeps Southern California. Updates | National/World",
+      "url": "https://www.centraloregondaily.com/news/nation-world/flooding-outages-hit-la-as-storm-sweeps-southern-california-updates/article_3d274971-b624-5369-b4ad-f2989df5f19b.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-02T19:41:06Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.7,
+    "customers": 6000,
+    "date": "2026-12-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Los Angeles Department of Water and Power said it was responding to more than…",
+      "largest impacts reported in the San Fernando Valley, Brentwood and East Hollywood",
+      "Crews respond to flooding, fallen trees and outages in Los Angeles"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Los Angeles",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5368361,
+        "lat": 34.05223,
+        "lon": -118.24368,
+        "name": "Los Angeles",
+        "population": 3820914,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5368361,
+      "lat": 34.05223,
+      "lon": -118.24368,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-60e2356dea"
+}

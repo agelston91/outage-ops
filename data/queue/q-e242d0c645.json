@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nbcphiladelphia.com/news/local/thousands-without-power-police-investigation-underway-in-barnegat-twp/4505865",
+      "published": "2026-12-02T10:58:47Z",
+      "publisher": "nbcphiladelphia.com",
+      "title": "Thousands without power, police investigation underway in Barnegat Twp. - NBC10 Philadelphia",
+      "url": "https://www.nbcphiladelphia.com/news/local/thousands-without-power-police-investigation-underway-in-barnegat-twp/4505865/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.nbcphiladelphia.com/video/news/local/thousands-without-power-police-investigation-underway-in-barnegat-twp/4505866",
+      "published": "2026-12-02T11:33:01Z",
+      "publisher": "nbcphiladelphia.com",
+      "title": "Thousands without power, police investigation underway in Barnegat Twp. - NBC10 Philadelphia",
+      "url": "https://www.nbcphiladelphia.com/video/news/local/thousands-without-power-police-investigation-underway-in-barnegat-twp/4505866/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-02T19:41:06Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-02",
+    "date_basis": "text",
+    "deaths": 3,
+    "duration_min": null,
+    "evidence": [
+      "Initially, thousands of homes were without power because of this crash.",
+      "JCP&L officials said power had been restored to all customers impacted by the outages.",
+      "It appeared the vehicle may have struck a utility pole in this incident."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Barnegat Township",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4500630,
+        "lat": 39.75318,
+        "lon": -74.22292,
+        "name": "Barnegat",
+        "population": 2817,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4500630,
+      "lat": 39.75318,
+      "lon": -74.22292,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e242d0c645"
+}

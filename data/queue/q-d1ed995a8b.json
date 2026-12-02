@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wbkb11.com/news/power-outage-planned-in-rogers-city-tonight/article_9c33cd9a-92f4-421d-b0a2-1a7523ee7b62.html",
+      "published": "2026-12-02T03:30:00Z",
+      "publisher": "wbkb11.com",
+      "title": "Power Outage Planned in Rogers City Tonight",
+      "url": "https://www.wbkb11.com/news/power-outage-planned-in-rogers-city-tonight/article_9c33cd9a-92f4-421d-b0a2-1a7523ee7b62.html",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-02T19:41:06Z",
+  "extraction": {
+    "agent": "maintenance",
+    "cause": "planned",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Rogers City has announced an emergency power outage for tonight, December 1st.",
+      "The outage is expected to last all night"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rogers City",
+      "country": "US",
+      "region": "MI"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5007477,
+        "lat": 45.4214,
+        "lon": -83.81833,
+        "name": "Rogers City",
+        "population": 2712,
+        "region": "Michigan"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5007477,
+      "lat": 45.4214,
+      "lon": -83.81833,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d1ed995a8b"
+}

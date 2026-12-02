@@ -1,0 +1,44 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/5-on-your-side-524539/5042191488664-we-will-do-better-ameren-ceo-sends-message-after-thousands-without-power-during-thanksgiving",
+      "published": "2026-12-02T05:34:45Z",
+      "publisher": "newsbreak.com",
+      "title": "'We will do better': Ameren CEO sends message after thousands without power during Thanksgiving",
+      "url": "https://www.newsbreak.com/5-on-your-side-524539/5042191488664-we-will-do-better-ameren-ceo-sends-message-after-thousands-without-power-during-thanksgiving",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=UKM-Db1S2UM",
+      "published": "2026-12-02T16:10:38Z",
+      "publisher": "youtube.com",
+      "title": "'We will do better': Ameren CEO sends message after thousands without power during Thanksgiving",
+      "url": "https://www.youtube.com/watch?v=UKM-Db1S2UM",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-02T19:41:06Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "date": "2026-12-02",
+    "date_basis": "published",
+    "evidence": [
+      "thousands without power during Thanksgiving"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "flags": [
+    "geocode_none",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-0d05b9d067"
+}
