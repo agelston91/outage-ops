@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.shannonside.ie/news/birdlife-collision-power-lines-electricity-175632",
+      "published": "2021-01-28T18:17:13+00:00",
+      "publisher": "Shannonside.ie",
+      "title": "Birdlife collision caused Longford electricity disruption",
+      "url": "https://www.shannonside.ie/news/birdlife-collision-power-lines-electricity-175632",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 1600,
+    "date": "2021-01-28",
+    "date_basis": "text",
+    "duration_min": 205,
+    "evidence": [
+      "caused by a bird strike on power lines between Longford and Ballinalee",
+      "The outage initially impacted on 1,600 homes, farms and businesses",
+      "tripped this afternoon at 3:35 pm"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Longford",
+      "country": "IE"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "IE",
+        "geonames_id": 2962840,
+        "lat": 53.72536,
+        "lon": -7.79823,
+        "name": "Longford",
+        "population": 10952,
+        "region": "Leinster"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2962840,
+      "lat": 53.72536,
+      "lon": -7.79823,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a1e83abd81"
+}

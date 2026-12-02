@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wsmv.com/2026/09/19/nes-says-this-animal-was-cause-thousands-outages-south-nashville",
+      "published": "2026-09-19T17:45:21.59Z",
+      "publisher": "WSMV",
+      "title": "NES says this animal was the cause of thousands of outages in South Nashville",
+      "url": "https://www.wsmv.com/2026/09/19/nes-says-this-animal-was-cause-thousands-outages-south-nashville/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 3000,
+    "date": "2026-09-19",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "caused by a crow getting into a local substation",
+      "over 3,000 customers were without power in South Nashville"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Nashville",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4644585,
+        "lat": 36.16589,
+        "lon": -86.78444,
+        "name": "Nashville",
+        "population": 689447,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4644585,
+      "lat": 36.16589,
+      "lon": -86.78444,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ec63730d97"
+}

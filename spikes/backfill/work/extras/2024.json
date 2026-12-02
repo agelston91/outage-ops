@@ -1,0 +1,315 @@
+{
+  "year": "2024",
+  "needed": 8,
+  "extras": [
+    {
+      "unit": "2024-05",
+      "reason": "runner-up in 2024-W21 (pick: Portland OR beaver 33,000); stated count 20000",
+      "pick": {
+        "date": "2024-05-21",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "an animal",
+        "place": {
+          "city": "Huntsville",
+          "region": "AL",
+          "country": "US"
+        },
+        "customers": 20000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "an animal got into a primary substation that distributes power",
+          "about 5,600 customers remain without power, down from over 20,000"
+        ],
+        "articles": [
+          {
+            "url": "https://www.waff.com/2024/05/22/huntsville-utilities-working-restore-power-after-outage/",
+            "title": "Huntsville Utilities: Animal behind large outage late Tuesday night",
+            "publisher": "WAFF",
+            "published": "2024-05-22T03:13:59.300Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Over 20,000 customers, biggest readable 2024 runner-up; earlier list guessed snake but story says only an animal"
+      }
+    },
+    {
+      "unit": "2024-08",
+      "reason": "runner-up in 2024-W32 (pick: Newport News VA snake 11,700); stated count 10606",
+      "pick": {
+        "date": "2024-08-06",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bend",
+          "region": "OR",
+          "country": "US"
+        },
+        "customers": 10606,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "A squirrel got into our substation serving the area",
+          "a number that rose to 10,606 by 9:15 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://ktvz.com/news/accidents-crashes/2024/08/06/more-than-10000-pacific-power-customers-in-southern-bend-lose-power-all-but-2000-restored/",
+            "title": "Squirrel in substation knocks out power to more than 10,000 Pacific Power customers in southern Bend; all restored",
+            "publisher": "KTVZ",
+            "published": "2024-08-06T16:22:55+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "10,606 customers peak, Pacific Power blamed a squirrel"
+      }
+    },
+    {
+      "unit": "2024-05",
+      "reason": "runner-up in 2024-W21 (pick: Portland OR beaver 33,000); stated count 7000",
+      "pick": {
+        "date": "2024-05-20",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Hendersonville",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 7000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "A bird made contact with power equipment causing the outage.",
+          "impacting about 7,000 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wsmv.com/2024/05/20/nes-working-restore-power-thousands-hendersonville/",
+            "title": "Power restored in Hendersonville after bird made contact with power equipment, NES says",
+            "publisher": "WSMV",
+            "published": "2024-05-20T23:57:29.530Z",
+            "read": true
+          }
+        ],
+        "rank_note": "About 7,000 customers, NES blamed a bird"
+      }
+    },
+    {
+      "unit": "2024-08",
+      "reason": "runner-up in 2024-W34 (pick: Ludwigsburg DE marten); stated count 6600",
+      "pick": {
+        "date": "2024-08-21",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Murrells Inlet",
+          "region": "SC",
+          "country": "US"
+        },
+        "customers": 6600,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "A squirrel got into the substation and took out the whole thing",
+          "more than 6,600 Santee Cooper customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/more-6-600-without-power-162055740.html",
+            "title": "‘Took out the whole thing’: Squirrel blamed for outage that left more than 6,600 without power in Garden City, Murrells Inlet areas",
+            "publisher": "Yahoo News (WBTW)",
+            "published": "2024-08-21T16:20:55Z",
+            "read": true
+          }
+        ],
+        "rank_note": "More than 6,600 customers, Santee Cooper blamed a squirrel"
+      }
+    },
+    {
+      "unit": "2024-09",
+      "reason": "runner-up in 2024-W35 (pick: Howell NJ squirrel 11,000); stated count 6000",
+      "pick": {
+        "date": "2024-09-01",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Houma",
+          "region": "LA",
+          "country": "US"
+        },
+        "customers": 6000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "we found a raccoon, unfortunately, the second raccoon in about two weeks",
+          "after 6,000 customers, including his own family, lost electricity"
+        ],
+        "articles": [
+          {
+            "url": "https://wwltv.com/article/news/local/lafourche-terrebonne/unlikely-culprit-causes-power-outages-in-terrebonne-parish/289-4cd8e036-be3e-4db1-8492-1e22fc0364b6",
+            "title": "Trash bandits blamed for blackouts on the bayou",
+            "publisher": "WWL-TV",
+            "published": "2024-09-02T23:36:20Z",
+            "read": true
+          }
+        ],
+        "rank_note": "6,000 customers; parish president found a raccoon at the Eddison substation"
+      }
+    },
+    {
+      "unit": "2024-10",
+      "reason": "runner-up in 2024-W42 (pick: Howell Township NJ squirrel 13,000); stated count 5576",
+      "pick": {
+        "date": "2024-10-18",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bend",
+          "region": "OR",
+          "country": "US"
+        },
+        "customers": 5576,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals",
+          "courthouse",
+          "government",
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "found a squirrel",
+          "The power went out for 5,576 customers around 12:37 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://ktvz.com/news/accidents-crashes/2024/10/18/power-outage-hits-downtown-bend-for-over-an-hour-with-familiar-cause-a-wayward-squirrels-substation-intrusion",
+            "title": "Power outage hits downtown Bend for over an hour, with a familiar cause: a wayward squirrel's substation intrusion",
+            "publisher": "KTVZ",
+            "published": "2024-10-18T20:36:21+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "5,576 customers, traffic signals and courthouse; Pacific Power blamed a squirrel"
+      }
+    },
+    {
+      "unit": "2024-08",
+      "reason": "runner-up in 2024-W34 (pick: Ludwigsburg DE marten); stated count 4300",
+      "pick": {
+        "date": "2024-08-22",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Nashville",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 4300,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "the outage was caused by a squirrel that came into contact with electrical equipment",
+          "more than 4,300 customers were without electricity"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wsmv.com/2024/08/22/nes-outage-affected-more-than-4000-west-nashville/",
+            "title": "NES outage affected more than 4,000 in West Nashville",
+            "publisher": "WSMV",
+            "published": "2024-08-22T12:44:32.686Z",
+            "read": true
+          }
+        ],
+        "rank_note": "More than 4,300 customers, NES blamed a squirrel"
+      }
+    },
+    {
+      "unit": "2024-09",
+      "reason": "runner-up in 2024-W36 (pick: Vancouver BC bird 17,363); stated count 3800",
+      "pick": {
+        "date": "2024-09-06",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Karns",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 3800,
+        "customers_unit": "customers",
+        "duration_min": 30,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "it appeared to have been knocked out by a squirrel",
+          "affected at least 3,800 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://wbir.com/article/news/local/karns-power-outage-squirrel-lcub/51-dd02a203-59e0-462a-b124-e42c4c9d452a",
+            "title": "Squirrel knocks out power for thousands in Karns area, LCUB rep says",
+            "publisher": "WBIR",
+            "published": "2024-09-06T16:43:40Z",
+            "read": true
+          }
+        ],
+        "rank_note": "At least 3,800 customers incl. two schools; LCUB said it appeared a squirrel"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "url": "https://www.wyndhamtv.com.au/possum-triggered-electrical-explosion-plunges-17500-homes-into-darkness/",
+      "why": "HTTP 502; other outlet (starweekly) BLOCKED; unread"
+    },
+    {
+      "url": "https://ashland.news/squirrel-slipped-in-to-ashland-power-station-triggering-outage-again/",
+      "why": "article body not extractable; rv-times story does not name the animal"
+    },
+    {
+      "url": "https://www.aol.com/raccoon-caused-major-power-outage-143341853.html",
+      "why": "404, unreadable"
+    }
+  ]
+}

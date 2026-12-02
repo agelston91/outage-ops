@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newscentermaine.com/article/news/local/squirrel-knocks-out-power-for-some-camden-area-residents-maine-utilities-central-maine-power-cmp/97-93d65796-656b-40d2-9701-420f127e9871",
+      "published": "2023-10-22T21:03:38Z",
+      "publisher": "NEWS CENTER Maine",
+      "title": "Squirrel causes power outage for some Camden-area residents",
+      "url": "https://www.newscentermaine.com/article/news/local/squirrel-knocks-out-power-for-some-camden-area-residents-maine-utilities-central-maine-power-cmp/97-93d65796-656b-40d2-9701-420f127e9871",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 2600,
+    "date": "2023-10-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel got into the Camden substation and knocked out power",
+      "affected about 2,600 people in Camden and Rockport"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Camden",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4959908,
+        "lat": 44.2098,
+        "lon": -69.06476,
+        "name": "Camden",
+        "population": 3570,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4959908,
+      "lat": 44.2098,
+      "lon": -69.06476,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bf556b862f"
+}

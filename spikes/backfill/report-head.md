@@ -1,13 +1,12 @@
 # Backfill: animal-caused outages, 18 November 2020 to 1 December 2026
 
-The CyberSquirrel1 archive ends on 17 November 2020, so the map showed nothing after it. This backfill looked for the most significant animal-caused power outage of every ISO week from 18 November 2020 to 1 December 2026 (316 weeks) and wrote each pick as a review-queue item in `data/queue/` (224 items). Nothing is published: the review desk (Phase 4) will approve, merge or reject the items one by one.
+The CyberSquirrel1 archive ends on 17 November 2020, so the map showed nothing after it. This backfill looked for the most significant animal-caused power outage of every ISO week from 18 November 2020 to 1 December 2026 (316 weeks) and wrote each pick as a review-queue item in `data/queue/` (291 items: 224 weekly picks and 67 runners-up). Nothing is published: the review desk (Phase 4) will approve, merge or reject the items one by one.
 
 ## Summary
 
-- **224 queue items, one per ISO week, in 224 of the 316 weeks.** No year reaches the 48 to 53 aimed for: 36, 34, 36, 40, 39 and 36 a year for 2021 to 2026 (2026 runs to 1 December), and 3 in the partial 2020.
-- **No runners-up were added.** The brief allows the strongest runner-up from a neighbouring week when a year falls below 48, which is every year. Runners-up weren't read, though, and verifying them would have taken another round of agents under a shared usage limit. They are listed, unread, in each pick's `runners_up` and in `spikes/backfill/work/candidates/`; adding the strongest few per year is a follow-up.
+- **291 queue items: 224 weekly picks, in 224 of the 316 weeks, and 67 runners-up.** The weekly picks alone came to 36, 34, 36, 40, 39 and 36 a year for 2021 to 2026, below the 48 to 53 aimed for. So each of those years was brought up to exactly 48 with its strongest runners-up: outages that lost their own week to a bigger one, read and checked like the picks (step 7 below). 2020 runs only from 18 November and keeps its 3 picks. 2026 runs to 1 December.
 - **The empty weeks are search gaps, not quiet weeks.** Animal outages happen every week, but web search can't be asked for a week's stories. Weeks without a pick are those where nothing could be found and read.
-- **73 items carry flags** for the reviewer (listed below). Every pick was read in at least one story, and its fields come from what that story says.
+- **132 items carry flags**, including the 67 `runner_up` items, for the reviewer (listed below). Every pick was read in at least one story, and its fields come from what that story says.
 
 ## Method
 
@@ -24,18 +23,19 @@ All helper code is in `spikes/backfill/` and runs on Node with no new dependenci
      - Puerto Rico's April 2025 island-wide blackout, which a tree started (rodents only disabled a protection cable), by the Innisfil osprey outage;
      - an Incheon crow outage known only from a paragraph in a story about another outage, by the Suffolk squirrel outage.
    - **Corrected:** a snippet-only count was cleared, two guessed publication dates were removed, and a roundup story listed under two outages was kept under one.
-7. **Queue files.** `build-queue.mjs` turns the picks into `QueueItemSchema` items:
+7. **Runners-up.** `list-runners-up.mjs` lists every runner-up and leftover candidate not used in a pick, biggest stated count first, into `work/runners-up.json`. Three agents (`EXTRAS_BRIEF.md`), two years each, worked down each year's list and read each story. They kept an outage only if it qualified, was readable and wasn't the same outage as its week's pick, and stopped at the number the year needed. Their files in `work/extras/` are checked by `check-extras.mjs` with the same field rules as the picks (`pick-rules.mjs`) and merged into `work/extras.json`. Rejected on the way: car-crash or 2014 stories, a utility's year-end blog with no news story, counts only in a headline, and pages that were blocked, paywalled or gone. A Wheeling story that gave only "Tuesday" was dropped for Longford, and Greenwood's count is the 3,200 in the story read, not the 7,500 in an unread headline. A runner-up keeps its own date, so it shares its ISO week with that week's pick and is flagged `runner_up`.
+8. **Queue files.** `build-queue.mjs` turns the picks into `QueueItemSchema` items:
    - canonical links as PLAN T3.1 defines them, and qid `q-` plus 10 hex of sha1(first canonical);
    - `via: "lead"`, and `created` 2026-12-02T12:00Z for every item;
    - offline geocoding with the repo's gazetteer and overrides;
    - published animal incidents within 50 km and 2 days as `possible_duplicates` (none: the archive ends before the period);
    - flags, and the repo's file format.
 
-   `validate-queue.mjs` re-checks every file against `QueueItemSchema` and the reference lists: the agent is an animal key, the targets are known, the country is in `countries.json` and GeoNames, the qid and canonical links recompute, the evidence is under 15 words, the date is in the period, there's one item per ISO week, no article sits in two items, and the format matches.
+   `validate-queue.mjs` re-checks every file against `QueueItemSchema` and the reference lists: the agent is an animal key, the targets are known, the country is in `countries.json` and GeoNames, the qid and canonical links recompute, the evidence is under 15 words, the date is in the period, there's one item per ISO week apart from runners-up, no article sits in two items, and the format matches.
 
 ## Reference data changed
 
-`data/reference/countries.json` gains Malaysia (MY), Saint Lucia (LC) and Saudi Arabia (SA), which picks needed; the review desk's schema check would reject them otherwise. No agents or targets were added: animals not in `agents.json` (otter, ringtail and others) are `unidentified` with an `agent_unlisted:<animal>` flag, as PLAN T3.4 says.
+`data/reference/countries.json` gains Malaysia (MY), Saint Lucia (LC), Saudi Arabia (SA) and Saint Vincent and the Grenadines (VC), which picks needed; the review desk's schema check would reject them otherwise. No agents or targets were added: animals not in `agents.json` (otter, ringtail and others) are `unidentified` with an `agent_unlisted:<animal>` flag, as PLAN T3.4 says.
 
 ## Limits
 

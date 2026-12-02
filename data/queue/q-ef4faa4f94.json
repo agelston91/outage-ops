@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.tmj4.com/news/local-news/beaver-to-blame-for-tree-falling-causing-power-outage-in-milwaukee",
+      "published": "2023-10-24",
+      "publisher": "TMJ4",
+      "title": "Beaver to blame for tree falling, causing power outage in Milwaukee",
+      "url": "https://www.tmj4.com/news/local-news/beaver-to-blame-for-tree-falling-causing-power-outage-in-milwaukee",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "beaver",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": 2800,
+    "date": "2023-10-23",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the critter gnawed on a tree, causing it to fall on utility equipment",
+      "affected 2,800 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Milwaukee",
+      "country": "US",
+      "region": "WI"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5263045,
+        "lat": 43.0389,
+        "lon": -87.90647,
+        "name": "Milwaukee",
+        "population": 563531,
+        "region": "Wisconsin"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5263045,
+      "lat": 43.0389,
+      "lon": -87.90647,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ef4faa4f94"
+}

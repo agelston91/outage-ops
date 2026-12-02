@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.recordcourier.com/news/2023/jul/28/birds-cited-in-second-outage-fire-in-three-days",
+      "published": "2023-07-28",
+      "publisher": "Record-Courier",
+      "title": "Birds cited in second outage, fire in three days",
+      "url": "https://www.recordcourier.com/news/2023/jul/28/birds-cited-in-second-outage-fire-in-three-days/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": 1536,
+    "date": "2023-07-28",
+    "date_basis": "text",
+    "duration_min": 45,
+    "evidence": [
+      "Electricity went out to 1,536 customers at 12:42 p.m. Friday",
+      "it appeared to be another bird-related incident"
+    ],
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Minden",
+      "country": "US",
+      "region": "NV"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5508379,
+        "lat": 38.95407,
+        "lon": -119.76573,
+        "name": "Minden",
+        "population": 3001,
+        "region": "Nevada"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5508379,
+      "lat": 38.95407,
+      "lon": -119.76573,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f54e428242"
+}

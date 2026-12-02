@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.foxnews.com/us/minnesota-squirrel-causes-power-outage-more-than-9000-residents",
+      "published": "2022-09-13T01:19:51-04:00",
+      "publisher": "Fox News",
+      "title": "Minnesota squirrel causes power outage for more than 9,000 residents",
+      "url": "https://www.foxnews.com/us/minnesota-squirrel-causes-power-outage-more-than-9000-residents",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 9500,
+    "date": "2022-09-11",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A squirrel in Minneapolis, Minnesota, disrupted a power transmission on Sunday",
+      "leaving around 9,500 people in the dark"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Minneapolis",
+      "country": "US",
+      "region": "MN"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5037649,
+        "lat": 44.97997,
+        "lon": -93.26384,
+        "name": "Minneapolis",
+        "population": 410939,
+        "region": "Minnesota"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5037649,
+      "lat": 44.97997,
+      "lon": -93.26384,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fcb61365a6"
+}

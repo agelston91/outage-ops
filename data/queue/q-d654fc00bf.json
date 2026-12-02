@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wsmv.com/2024/08/22/nes-outage-affected-more-than-4000-west-nashville",
+      "published": "2024-08-22T12:44:32.686Z",
+      "publisher": "WSMV",
+      "title": "NES outage affected more than 4,000 in West Nashville",
+      "url": "https://www.wsmv.com/2024/08/22/nes-outage-affected-more-than-4000-west-nashville/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 4300,
+    "date": "2024-08-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the outage was caused by a squirrel that came into contact with electrical equipment",
+      "more than 4,300 customers were without electricity"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Nashville",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4644585,
+        "lat": 36.16589,
+        "lon": -86.78444,
+        "name": "Nashville",
+        "population": 689447,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4644585,
+      "lat": 36.16589,
+      "lon": -86.78444,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d654fc00bf"
+}

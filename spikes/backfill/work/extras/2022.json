@@ -1,0 +1,538 @@
+{
+ "year": "2022",
+ "needed": 14,
+ "extras": [
+  {
+   "unit": "2022-09",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-09-11",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Minneapolis",
+     "region": "MN",
+     "country": "US"
+    },
+    "customers": 9500,
+    "customers_unit": "people",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "A squirrel in Minneapolis, Minnesota, disrupted a power transmission on Sunday",
+     "leaving around 9,500 people in the dark"
+    ],
+    "articles": [
+     {
+      "url": "https://www.foxnews.com/us/minnesota-squirrel-causes-power-outage-more-than-9000-residents",
+      "title": "Minnesota squirrel causes power outage for more than 9,000 residents",
+      "publisher": "Fox News",
+      "published": "2022-09-13T01:19:51-04:00",
+      "read": true
+     }
+    ],
+    "rank_note": "about 9,500 people, most restored in about an hour; biggest 2022 runner-up read; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-04",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-04-18",
+    "date_basis": "text",
+    "agent": "bird",
+    "animal_text": "birds",
+    "place": {
+     "city": "Calgary",
+     "region": "AB",
+     "country": "CA"
+    },
+    "customers": 9040,
+    "customers_unit": "customers",
+    "duration_min": 75,
+    "targets": [],
+    "fire": true,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "a couple of birds made contact with a high voltage wire",
+     "Approximately 9,040 customers in New Brighton, Copperfield, and Mahogany were affected"
+    ],
+    "articles": [
+     {
+      "url": "https://www.ctvnews.ca/calgary/article/power-restored-in-3-calgary-neighbourhoods-after-brief-outage/",
+      "title": "Power restored in 3 Calgary neighbourhoods after brief outage",
+      "publisher": "CTVNews",
+      "published": "2022-04-19T04:01:00Z",
+      "read": true
+     }
+    ],
+    "rank_note": "9,040 customers for 75 min (8:15 to 9:30 p.m.) with a small grass fire; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-08",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-08-27",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrels",
+    "place": {
+     "city": "Kaohsiung",
+     "country": "TW"
+    },
+    "customers": 8416,
+    "customers_unit": "homes",
+    "duration_min": 76,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "left 8,416 residences without electricity for 76 minutes"
+    ],
+    "articles": [
+     {
+      "url": "https://focustaiwan.tw/society/202208270005",
+      "title": "Power outage in Kaohsiung attributed to squirrels: Taipower",
+      "publisher": "Focus Taiwan",
+      "published": "2022-08-27T12:34:00+08:00",
+      "read": true
+     }
+    ],
+    "rank_note": "8,416 residences for 76 min, squirrels blamed by Taipower; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-06",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-06-28",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Greenwood",
+     "region": "IN",
+     "country": "US"
+    },
+    "customers": 3200,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "The power outage was caused by a squirrel getting into a substation",
+     "over 3,200 Duke Energy customers in the Greenwood area were without power"
+    ],
+    "articles": [
+     {
+      "url": "https://www.yahoo.com/news/over-3k-duke-energy-customers-163324907.html",
+      "title": "Power restored to Greenwood Duke Energy customers after squirrel accessed substation",
+      "publisher": "Yahoo News",
+      "published": "2022-06-28T23:29:58Z",
+      "read": true
+     },
+     {
+      "url": "https://www.wrtv.com/news/more-than-7-500-lose-power-in-greenwood-because-of-squirrel/",
+      "title": "More than 7,500 lose power in Greenwood because of squirrel",
+      "publisher": "WRTV",
+      "published": "2022-06-28T20:05:29+00:00",
+      "read": false
+     }
+    ],
+    "rank_note": "over 3,200 Duke Energy customers in the story read (WRTV headline says 7,500, unread); among the year strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-03",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-03-23",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Salt Lake City",
+     "region": "UT",
+     "country": "US"
+    },
+    "customers": 6136,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [
+     "school"
+    ],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "a squirrel got into a circuit breaker device and set it off",
+     "aware of a power outage affecting 6,136 customers"
+    ],
+    "articles": [
+     {
+      "url": "https://my995fm.iheart.com/content/2022-03-23-squirrel-causes-power-outage-affecting-over-6000-salt-lake-city-residents/",
+      "title": "Squirrel Causes Power Outage Affecting Over 6,000 Salt Lake City Residents",
+      "publisher": "My 99.5",
+      "published": "2022-03-23",
+      "read": true
+     }
+    ],
+    "rank_note": "6,136 customers, five schools on backup generators; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-10",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-10-08",
+    "date_basis": "text",
+    "agent": "unidentified",
+    "animal_text": "unknown animal, possibly a bird",
+    "place": {
+     "city": "Clinton Township",
+     "region": "MI",
+     "country": "US"
+    },
+    "customers": 6000,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": true,
+    "confidence": 0.75,
+    "evidence": [
+     "roughly 6,000 customers are in the dark after an unknown animal"
+    ],
+    "articles": [
+     {
+      "url": "https://www.audacy.com/wwjnewsradio/news/local/6k-dte-customers-w-out-power-in-clinton-twp-due-to-animals",
+      "title": "6,000 DTE customers without power in Clinton Twp. due to damage by animals, company says",
+      "publisher": "Audacy",
+      "published": "2022-10-08T19:05:25+00:00",
+      "read": true
+     }
+    ],
+    "rank_note": "about 6,000 customers (10,000 at first); DTE blames an animal, species unknown; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-04",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-04-18",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Flour Bluff",
+     "region": "TX",
+     "country": "US"
+    },
+    "customers": 4600,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "4,600 residents were affected in central and south Flour Bluff",
+     "a squirrel tripped a circuit switcher"
+    ],
+    "articles": [
+     {
+      "url": "https://www.kristv.com/news/local-news/squirrels-drive-flour-bluff-residents-nuts",
+      "title": "Flour Bluff residents powerless against squirrels",
+      "publisher": "KRIS 6 News Corpus Christi",
+      "published": "2022-04-18",
+      "read": true
+     }
+    ],
+    "rank_note": "4,600 residents, restored within about an hour; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-10",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-10-11",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Kettering",
+     "region": "OH",
+     "country": "US"
+    },
+    "customers": 4289,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "A squirrel that came in contact with a switcher gets the blame",
+     "approximately 4,289 AES Ohio customers in the Kettering area"
+    ],
+    "articles": [
+     {
+      "url": "https://www.whio.com/news/local/power-outage-affectin-chunk-kettering-this-evening-traced-squirrel-aes-ohio-official-says/WERRVZBLDJHRNDAMY3QK6JPSNE/",
+      "title": "UPDATE: Electric service restored to large portion of Kettering to end outage caused by squirrel",
+      "publisher": "WHIO TV 7 and WHIO Radio",
+      "published": "2022-10-12T04:00:00.408Z",
+      "read": true
+     }
+    ],
+    "rank_note": "4,289 customers from 5:20 p.m. until late evening; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-09",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-09-08",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Warren",
+     "region": "MI",
+     "country": "US"
+    },
+    "customers": 4000,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "About 4,000 DTE Energy customers were left in the dark for a few hours",
+     "a squirrel had gotten caught in the power lines"
+    ],
+    "articles": [
+     {
+      "url": "https://www.audacy.com/wwjnewsradio/news/local/squirrel-apparently-caused-large-power-outage-in-warren",
+      "title": "Why did thousands lose power in Warren on Thursday? Apparently, a squirrel is to blame",
+      "publisher": "Audacy",
+      "published": "2022-09-11T17:50:32+00:00",
+      "read": true
+     }
+    ],
+    "rank_note": "about 4,000 customers for a few hours; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-03",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-03-02",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Marquette",
+     "region": "MI",
+     "country": "US"
+    },
+    "customers": 3600,
+    "customers_unit": "customers",
+    "duration_min": 90,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "Officials say a squirrel got into an electrical distribution substation.",
+     "Roughly 3,600 customers were without electricity for 1.5 hours."
+    ],
+    "articles": [
+     {
+      "url": "https://www.wnmufm.org/infrastructure/2022-03-04/squirrel-caused-wednesday-night-power-outage-mblp-says",
+      "title": "Squirrel caused Wednesday night power outage, MBLP says",
+      "publisher": "WNMU-FM",
+      "published": "2022-03-04",
+      "read": true
+     }
+    ],
+    "rank_note": "3,600 customers for 90 min; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-09",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-09-01",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Brewer",
+     "region": "ME",
+     "country": "US"
+    },
+    "customers": 3500,
+    "customers_unit": "people",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "More than 3,500 people were left without power in Brewer on Thursday morning."
+    ],
+    "articles": [
+     {
+      "url": "https://www.bangordailynews.com/2022/09/01/bangor/brewer-squirrel-power-outage/",
+      "title": "Squirrel leaves thousands without power in Brewer",
+      "publisher": "Bangor Daily News",
+      "published": "2022-09-01T11:22:00+00:00",
+      "read": true
+     }
+    ],
+    "rank_note": "3,500 people, restored in about an hour; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-03",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-03-18",
+    "date_basis": "published",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Colorado Springs",
+     "region": "CO",
+     "country": "US"
+    },
+    "customers": 3300,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [
+     "traffic_signals"
+    ],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "a squirrel came in contact with their equipment",
+     "restored power to 3,300+ customers"
+    ],
+    "articles": [
+     {
+      "url": "https://www.koaa.com/news/covering-colorado/colorado-springs-utilities-working-to-restore-power-to-3-300-customers",
+      "title": "Colorado Springs Utilities restores power after squirrel disrupts power",
+      "publisher": "KOAA News 5",
+      "published": "2022-03-18",
+      "read": true
+     }
+    ],
+    "rank_note": "3,300 customers; dark intersections noted; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-04",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-04-24",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Kent",
+     "region": "OH",
+     "country": "US"
+    },
+    "customers": 3000,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.8,
+    "evidence": [
+     "A massive Sunday morning power outage in Kent was caused by a squirrel."
+    ],
+    "articles": [
+     {
+      "url": "https://theportager.com/a-squirrel-zapped-itself-and-shut-down-power-for-3000-in-kent",
+      "title": "A squirrel zapped itself and shut down power for 3,000 in Kent",
+      "publisher": "The Portager",
+      "published": "2022-04-27",
+      "read": true
+     }
+    ],
+    "rank_note": "3,000 per headline (body text shown was short); squirrel in transformer; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2022-04",
+   "reason": "runner-up in its ISO week; 2022 weekly picks fall short of 48",
+   "pick": {
+    "date": "2022-04-12",
+    "date_basis": "text",
+    "agent": "bird",
+    "animal_text": "osprey",
+    "place": {
+     "city": "Wareham",
+     "region": "MA",
+     "country": "US"
+    },
+    "customers": 2500,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "took out power for about 2,500 customers this afternoon",
+     "an osprey that was trying to build its nest"
+    ],
+    "articles": [
+     {
+      "url": "https://wareham.theweektoday.com/node/57508",
+      "title": "Osprey drops sticks on power lines, disrupts power for 2,500",
+      "publisher": "Wareham",
+      "published": "2022-04-12T16:00:00Z",
+      "read": true
+     }
+    ],
+    "rank_note": "2,500 customers, mostly back within an hour; among the year's strongest runners-up"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "url": "https://www.paloaltoonline.com/news/2022/09/12/car-crash-leads-to-power-outage-for-more-than-3k-palo-alto-utilities-customers/",
+   "why": "headline says a car crash caused it; not animal"
+  },
+  {
+   "url": "https://www.aol.com/caused-power-outage-large-portion-192350352.html",
+   "why": "Bellingham 7,200 (squirrel): page 404, no readable story; skipped"
+  },
+  {
+   "url": "https://www.newmarkettoday.ca/local-news/squirrel-gets-the-blame-for-massive-newmarket-power-outage-5831000",
+   "why": "Newmarket 5,000 (squirrel): BLOCKED, no other readable outlet; skipped"
+  },
+  {
+   "url": "https://www.ctvnews.ca/vancouver/article/nesting-birds-to-blame-for-days-of-power-outages-impacting-thousands-of-british-columbians/",
+   "why": "Lake Country osprey nests qualifies but count is only thousands (null); left out for counted ones"
+  },
+  {
+   "url": "https://www.salemreporter.com/2022/10/18/squirrel-causes-large-power-outage-in-east-salem-tuesday/",
+   "why": "qualifies (1,953) but paywalled and not needed"
+  }
+ ]
+}

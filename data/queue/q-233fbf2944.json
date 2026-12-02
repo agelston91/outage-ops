@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://patch.com/new-jersey/longbranch/power-outage-impacted-2-900-long-branch-residents-tuesday",
+      "published": "2021-10-19T20:25:26Z",
+      "publisher": "Long Branch-Eatontown, NJ Patch",
+      "title": "Power Outage Impacted 2,900 Long Branch Residents Tuesday",
+      "url": "https://patch.com/new-jersey/longbranch/power-outage-impacted-2-900-long-branch-residents-tuesday",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 2900,
+    "date": "2021-10-19",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "an animal coming in contact with live equipment",
+      "Close to 3,000 residents in Long Branch were without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Long Branch",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5100619,
+        "lat": 40.30428,
+        "lon": -73.99236,
+        "name": "Long Branch",
+        "population": 30941,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5100619,
+      "lat": 40.30428,
+      "lon": -73.99236,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-233fbf2944"
+}
