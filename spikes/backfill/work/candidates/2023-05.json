@@ -1,0 +1,110 @@
+{
+  "unit": "2023-05",
+  "candidates": [
+    {
+      "week": "2023-W18",
+      "date": "2023-05-01",
+      "place": "Prince William County, VA, US",
+      "animal": "snake",
+      "customers": null,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.foxnews.com/us/large-snake-causes-power-outage-virginia-intersection-morning-rush-hour",
+      "title": "‘Large’ snake causes power outage at Virginia intersection during morning rush hour",
+      "status": "pick",
+      "note": "Snake tripped breakers for one intersection's signals; weak"
+    },
+    {
+      "week": "2023-W19",
+      "date": "2023-05-08",
+      "place": "Virginia Beach, VA, US",
+      "animal": "snake",
+      "customers": 5800,
+      "duration_min": null,
+      "targets": [
+        "school"
+      ],
+      "fire": false,
+      "url": "https://www.wtkr.com/news/in-the-community/virginia-beach/snake-causes-more-than-5-000-customers-in-virginia-beach-to-lose-power",
+      "title": "Snake causes more than 5,000 customers in Virginia Beach to lose power",
+      "status": "pick",
+      "note": "Dominion; about an hour"
+    },
+    {
+      "week": "2023-W19",
+      "date": "2023-05-13",
+      "place": "Hampton, NH, US",
+      "animal": "raccoon",
+      "customers": 2000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wmur.com/article/raccoon-causes-customers-hampton-nh-lose-power/43882176",
+      "title": "Raccoon causes thousands of customers in New Hampshire town to lose power",
+      "status": "runner_up",
+      "note": "Unitil substation"
+    },
+    {
+      "week": "2023-W19",
+      "date": "2023-05-10",
+      "place": "Comox, BC, CA",
+      "animal": "eagle",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://cheknews.ca/eagle-hits-powerline-and-falls-to-the-ground-in-comox-stunning-onlookers-1152608/",
+      "title": "Eagle hits powerline and falls to the ground in Comox, stunning onlookers",
+      "status": "other",
+      "note": "Not re-read; earlier agent: no count"
+    },
+    {
+      "week": "2023-W20",
+      "date": "2023-05-16",
+      "place": "Austin, TX, US",
+      "animal": "snake",
+      "customers": 16000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://komonews.com/news/offbeat/austin-energy-texas-power-company-says-snake-cut-power-for-thousands-of-customers-service-disruption-utility-electricity",
+      "title": "Texas power company says snake cut power for thousands of customers",
+      "status": "pick",
+      "note": "Austin Energy; all restored within about 1.5 hours"
+    },
+    {
+      "week": "2023-W20",
+      "date": "2023-05-17",
+      "place": "Ottawa, ON, CA",
+      "animal": "raccoon",
+      "customers": 14530,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://hydroottawa.com/en/blog/closer-look-most-impactful-outages-2023",
+      "title": "A closer look at the most impactful outages of 2023",
+      "status": "runner_up",
+      "note": "Utility blog; raccoon tripped Hydro One transformer"
+    },
+    {
+      "week": "2023-W21",
+      "date": "2023-05-24",
+      "place": "Binghamton, NY, US",
+      "animal": "squirrel",
+      "customers": 535,
+      "duration_min": 150,
+      "targets": [
+        "traffic_signals",
+        "retail"
+      ],
+      "fire": true,
+      "url": "https://wnbf.com/errant-squirrel-knocks-out-binghamton-power/",
+      "title": "\"Errant Squirrel\" Knocks Out Power to Hundreds in Binghamton",
+      "status": "pick",
+      "note": "NYSEG; 7:30 to about 10 am; pole fire"
+    }
+  ]
+}

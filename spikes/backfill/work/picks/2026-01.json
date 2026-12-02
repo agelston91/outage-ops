@@ -1,0 +1,97 @@
+{
+  "unit": "2026-01",
+  "searches": 12,
+  "weeks": {
+    "2026-W01": {
+      "pick": null,
+      "why_empty": "no leads; searches across animals and regions for the month found nothing dated in this week"
+    },
+    "2026-W02": {
+      "pick": {
+        "date": "2026-01-07",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "swan",
+        "place": {
+          "city": "Bradford on Tone",
+          "region": "ENG",
+          "country": "GB"
+        },
+        "customers": 2400,
+        "customers_unit": "properties",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a swan flew into high voltage overhead cables and was killed",
+          "taking out electricity supplies to more than 2,400 homes and businesses"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+            "title": "Swan killed by overhead power lines cuts electricity supplies in Wellington area",
+            "publisher": "Wellington Weekly News",
+            "published": "2026-01-07T14:52:26.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,400 homes and businesses, most back within an hour; the only qualifying outage found for the week",
+        "runners_up": []
+      }
+    },
+    "2026-W03": {
+      "pick": null,
+      "why_empty": "no leads; searches across animals and regions for the month found nothing dated in this week"
+    },
+    "2026-W04": {
+      "pick": {
+        "date": "2026-01-22",
+        "date_basis": "published",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Arlington County",
+          "region": "VA",
+          "country": "US"
+        },
+        "customers": 2800,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a squirrel got into the equipment",
+          "more than 2,800 customers were impacted"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html",
+            "title": "Squirrel causes power outage in Arlington County for thousands of customers",
+            "publisher": "DC News Now (via Yahoo News)",
+            "published": "2026-01-22T17:45:05Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,800 customers at the start, about 1,300 still out at 12:28 p.m.; next best a leopard on an Eskom line (rural, no count)",
+        "runners_up": [
+          {
+            "date": "2026-01-23",
+            "place": "Nuy, Western Cape, ZA",
+            "animal": "leopard",
+            "customers": null,
+            "url": "https://iol.co.za/capetimes/news/2026-01-27-leopard-electrocuted-on-eskom-power-line-near-worcester/",
+            "title": "Leopard electrocuted on Eskom power line near Worcester"
+          }
+        ]
+      }
+    },
+    "2026-W05": {
+      "pick": null,
+      "why_empty": "no leads; searches across animals and regions for the month found nothing dated in this week"
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "unit": "2022-01",
+  "searches": 47,
+  "weeks": {
+    "2022-W01": {
+      "pick": null,
+      "why_empty": "no leads; month-specific searches (squirrel, bird, raccoon, snake, possum, bat, monkey; US, Canada, Australia, UK, Germany, Latin America, Japan, Taiwan) found no readable animal-caused outage dated this week"
+    },
+    "2022-W02": {
+      "pick": null,
+      "why_empty": "no leads; many searches across animals and regions found nothing dated this week (Mooroopna bird, Wyndham possum and Bowral bat stories turned up were other years)"
+    },
+    "2022-W03": {
+      "pick": null,
+      "why_empty": "no leads; searches, including an extended one naming 17-23 Jan, found nothing"
+    },
+    "2022-W04": {
+      "pick": null,
+      "why_empty": "one lead (Iligan City, PH, snake, 26 Jan, 61,000 clients per ILPI) looks real, but MindaNews and Inquirer both returned 403 to the reader and no other outlet carried it; not picked because no story could be read. A reviewer may want to add it using the search-snippet facts"
+    }
+  }
+}

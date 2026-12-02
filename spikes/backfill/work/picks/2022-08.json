@@ -1,0 +1,156 @@
+{
+  "unit": "2022-08",
+  "searches": 14,
+  "weeks": {
+    "2022-W31": {
+      "pick": null,
+      "why_empty": "Only lead was Roodepan (Kimberley, ZA): the days-long outage began with a contractor-damaged cable and the animal short-circuit came later, date not stated, probably the week before; not safe to pick. About 6 searches (standard and extended) found no other animal outage that week (the Bend, OR squirrel outage turned up was 2024)."
+    },
+    "2022-W32": {
+      "pick": {
+        "date": "2022-08-08",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Palo Alto",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": 60,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "A bird in a transformer knocked out power to 60 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://padailypost.com/2022/09/07/mistake-leads-to-blackout-in-palo-alto/",
+            "title": "Mistake leads to blackout in Palo Alto",
+            "publisher": "Palo Alto Daily Post",
+            "published": "2022-09-08T09:41:15-07:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Small (60 customers) but the only readable animal outage found for the week; known only from a one-line roundup in another story. A Horry Electric (SC) snake outage of about 3,000 customers on Aug 11 was mentioned by a vendor blog only, no news story found.",
+        "runners_up": []
+      }
+    },
+    "2022-W33": {
+      "pick": {
+        "date": "2022-08-15",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Fairhaven",
+          "region": "MA",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": null,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "Eversource reported a squirrel shorted out two phases at a switch location",
+          "Eversource quickly restored power to Fairhaven in less than 10 minutes"
+        ],
+        "articles": [
+          {
+            "url": "https://fairhavenneighborhoodnews.com/power-outage-caused-by-squirrel/",
+            "title": "Power outage caused by squirrel",
+            "publisher": "Fairhaven Neighborhood News",
+            "published": "2022-08-17T23:55:24+00:00",
+            "read": true
+          },
+          {
+            "url": "https://fun107.com/fairhaven-explosion-squirrel-fire-power-outage/",
+            "title": "Fairhaven Explosion Causes Fire, Power Outage",
+            "publisher": "FUN 107",
+            "read": false
+          }
+        ],
+        "rank_note": "Town-wide outage with a brush fire, under 10 minutes; found by search (no dossier leads). No count given.",
+        "runners_up": []
+      }
+    },
+    "2022-W34": {
+      "pick": {
+        "date": "2022-08-24",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "San Diego",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": 14000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A bird that struck a piece of San Diego Gas & Electric equipment",
+          "more than 14,000 homes and businesses temporarily without power Wednesday morning"
+        ],
+        "articles": [
+          {
+            "url": "https://www.nbcsandiego.com/news/local/more-than-14k-without-power-in-east-county/3030760/",
+            "title": "Bird Caused Power Outage That Left 14K SDG&E Customers Without Power in Eastern San Diego County",
+            "publisher": "NBC 7 San Diego",
+            "published": "2022-08-24T09:19:04-07:00",
+            "read": true
+          },
+          {
+            "url": "https://www.10news.com/news/local-news/power-outage-leaves-thousands-in-east-san-diego-parts-of-east-county-in-dark-082422",
+            "title": "SDG&E: Bird responsible for power outage in east San Diego, parts of East County",
+            "publisher": "ABC 10 News San Diego KGTV",
+            "published": "2022-08-24",
+            "read": true
+          },
+          {
+            "url": "https://www.upi.com/Odd_News/2022/08/25/bird-knocks-out-power-San-Diego-County-California/4941661449769/",
+            "title": "Power outage affecting more than 14,000 blamed on bird",
+            "publisher": "UPI",
+            "published": "2022-08-25",
+            "read": false
+          }
+        ],
+        "rank_note": "14,000+ customers, 8:40 to about 10-11:30 a.m. (stories differ, so no duration); next best Kaohsiung squirrels 8,416.",
+        "runners_up": [
+          {
+            "date": "2022-08-27",
+            "place": "Kaohsiung, TW",
+            "animal": "squirrel",
+            "customers": 8416,
+            "url": "https://focustaiwan.tw/society/202208270005",
+            "title": "Power outage in Kaohsiung attributed to squirrels: Taipower"
+          },
+          {
+            "date": "2022-08-28",
+            "place": "Newmarket, ON, CA",
+            "animal": "squirrel",
+            "customers": 5000,
+            "url": "https://www.newmarkettoday.ca/local-news/squirrel-gets-the-blame-for-massive-newmarket-power-outage-5831000",
+            "title": "Squirrel gets the blame for massive Newmarket power outage"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.upi.com/Odd_News/2022/08/25/bird-knocks-out-power-San-Diego-County-California/4941661449769/",
+            "reason": "BLOCKED 403"
+          }
+        ]
+      }
+    }
+  }
+}

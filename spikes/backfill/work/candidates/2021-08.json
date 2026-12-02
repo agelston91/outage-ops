@@ -1,0 +1,135 @@
+{
+  "unit": "2021-08",
+  "candidates": [
+    {
+      "week": "2021-W31",
+      "date": "2021-08-02",
+      "place": "Adrian, MI, US",
+      "animal": "squirrel",
+      "customers": 2100,
+      "duration_min": 295,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wlen.com/2021/08/03/squirrel-damaged-equipment-at-substation-leaving-over-2100-consumers-energy-customers-without-power-monday/",
+      "title": "Squirrel Damaged Equipment at Substation, Leaving Over 2,100 Consumers Energy Customers Without Power Monday",
+      "status": "pick",
+      "note": "2,100 Consumers Energy customers 9:10 a.m. to 2:05 p.m. (about 830 back by 11:50); next best Martensville SK bird, 1,791 for 75 minutes"
+    },
+    {
+      "week": "2021-W31",
+      "date": "2021-08-03",
+      "place": "Martensville, SK, CA",
+      "animal": "bird",
+      "customers": 1791,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.cjme.com/2021/08/04/nearly-4000-customers-left-without-power-due-to-transmission-damage-birds/",
+      "title": "Nearly 4,000 customers left without power due to transmission damage, birds",
+      "status": "runner_up",
+      "note": "not a pick for the week"
+    },
+    {
+      "week": "2021-W32",
+      "date": "2021-08-11",
+      "place": "Portola Valley, CA, US",
+      "animal": "squirrel",
+      "customers": 644,
+      "duration_min": null,
+      "targets": [
+        "library"
+      ],
+      "fire": false,
+      "url": "https://www.almanacnews.com/news/2021/08/11/squirrel-knocks-out-power-for-more-than-600-portola-valley-households-this-morning/",
+      "title": "Squirrel knocks out power for more than 600 Portola Valley households this morning",
+      "status": "pick",
+      "note": "644 households from 8:11 a.m. to at least 1 p.m. (restoration estimated 6 p.m.), library affected; cause given by the town manager while PG&E was still assessing. Only qualifying outage found after about 8 searches"
+    },
+    {
+      "week": "2021-W33",
+      "date": "2021-08-22",
+      "place": "Chattanooga, TN, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": 161,
+      "targets": [
+        "university"
+      ],
+      "fire": false,
+      "url": "https://newschannel9.com/news/local/utc-investigating-campus-power-outage",
+      "title": "Squirrel causes power outage at UTC",
+      "status": "pick",
+      "note": "UTC campus out 8:40 to 11:21 a.m. (no count given); the other lead, Shrewsbury UK, was 6 properties and unreadable"
+    },
+    {
+      "week": "2021-W33",
+      "date": "2021-08-21",
+      "place": "Shrewsbury, ENG, GB",
+      "animal": "squirrel",
+      "customers": 6,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.shropshirestar.com/news/local-hubs/shrewsbury/2021/08/21/power-cut-at-same-time-as-shrewsbury-transformer-fire",
+      "title": "Power cut at same time as Shrewsbury transformer fire",
+      "status": "runner_up",
+      "note": "not a pick for the week"
+    },
+    {
+      "week": "2021-W34",
+      "date": "2021-08-29",
+      "place": "Johnson City, NY, US",
+      "animal": "raccoon",
+      "customers": 10000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://wnbf.com/update-interloper-cause-of-brome-power-outage-puzzle/",
+      "title": "UPDATE: Interloper Cause of Broome Power Outage Puzzle",
+      "status": "pick",
+      "note": "some 10,000 NYSEG customers, most back in about an hour; next best North Royalton OH, animal, about 8,000 people. Raccoon cause is reported (\"apparently\"), not stated by NYSEG."
+    },
+    {
+      "week": "2021-W34",
+      "date": "2021-08-24",
+      "place": "North Royalton, OH, US",
+      "animal": "unidentified",
+      "customers": 8000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wkyc.com/article/news/local/cuyahoga-county/8000-customers-without-power-cuyahoga-county-scorching-heat/95-0fbd9f93-7437-4a6c-a0a4-8aebd8e36e17",
+      "title": "Thousands lose power in North Royalton area after animal makes contact with substation",
+      "status": "runner_up",
+      "note": "not a pick for the week"
+    },
+    {
+      "week": "2021-W32",
+      "date": "2021-08-12",
+      "place": "Sayreville, NJ, US",
+      "animal": "bird",
+      "customers": 2100,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.cbsnews.com/newyork/news/bird-dropped-fish-on-transformer-sayreveille-new-jersey-power-outage",
+      "title": "Officials suspect bird dropped fish on transformer, causing Sayreville, New Jersey power outage",
+      "status": "rejected",
+      "note": "story is August 2023, not 2021"
+    },
+    {
+      "week": "2021-W34",
+      "date": "2022-08-28",
+      "place": "Newmarket, ON, CA",
+      "animal": "squirrel",
+      "customers": 5000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.newmarkettoday.ca/local-news/squirrel-gets-the-blame-for-massive-newmarket-power-outage-5831000",
+      "title": "Squirrel gets the blame for massive Newmarket power outage",
+      "status": "rejected",
+      "note": "year not shown, article id and Sunday weekday point to 2022; page blocked"
+    }
+  ]
+}

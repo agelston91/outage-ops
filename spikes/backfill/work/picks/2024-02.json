@@ -1,0 +1,114 @@
+{
+  "unit": "2024-02",
+  "searches": 12,
+  "weeks": {
+    "2024-W05": {
+      "pick": {
+        "date": "2024-02-01",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Toronto",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 7000,
+        "customers_unit": "customers",
+        "duration_min": 170,
+        "targets": [
+          "rail"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.95,
+        "evidence": [
+          "A raccoon was behind the massive power outage",
+          "knocked out electricity to some 7,000 customers in downtown Toronto"
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/toronto/article/how-did-a-raccoon-knock-out-power-for-large-swaths-of-downtown-toronto-last-night/",
+            "title": "How did a raccoon knock out power for large swaths of downtown Toronto last night?",
+            "publisher": "CTV News Toronto",
+            "published": "2024-02-02T01:52:00Z",
+            "read": true
+          },
+          {
+            "url": "https://www.cbc.ca/lite/story/1.7102645",
+            "title": "Raccoon blamed for outage that left thousands without power in Toronto",
+            "publisher": "CBC News",
+            "published": "2024-02-02",
+            "read": true
+          },
+          {
+            "url": "https://www.theglobeandmail.com/canada/article-raccoon-perished-after-knocking-out-power-to-thousands-in-toronto/",
+            "title": "Raccoon ‘perished’ after knocking out power to thousands in Toronto, Hydro One says",
+            "publisher": "The Globe and Mail",
+            "published": "2024-02-02T14:26:47-05:00",
+            "read": false
+          },
+          {
+            "url": "https://www.cbc.ca/news/canada/toronto/raccoon-hydro-one-update-1.7103453",
+            "title": "Raccoon responsible for knocking out power was dead when crews arrived, Hydro One says",
+            "publisher": "CBC News",
+            "published": "2024-02-02T20:01:19.843Z",
+            "read": false
+          }
+        ],
+        "rank_note": "7,000 customers for about 2h50 (7:40 to 10:30 pm), subway Line 1 hit, 7 elevator rescues; only strong lead in the week",
+        "runners_up": []
+      }
+    },
+    "2024-W06": {
+      "pick": null,
+      "why_empty": "no leads; about 6 searches (squirrel, bird, raccoon, snake, monkey, extended with dates) found nothing readable dated 5-11 Feb 2024"
+    },
+    "2024-W07": {
+      "pick": null,
+      "why_empty": "one real lead: a Kodiak AK eagle outage on 16 Feb (about an hour, no count) that the only readable story mentions in passing; that story is the week 8 pick and cannot be used twice. About 6 other searches found nothing"
+    },
+    "2024-W08": {
+      "pick": {
+        "date": "2024-02-22",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "eagle",
+        "place": {
+          "city": "Kodiak",
+          "region": "AK",
+          "country": "US"
+        },
+        "customers": 2000,
+        "customers_unit": "residents",
+        "duration_min": 60,
+        "targets": [
+          "retail",
+          "industry"
+        ],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.7,
+        "evidence": [
+          "It could have been an eagle. We do not have one identified.",
+          "At least 2,000 Kodiak residents lost electricity around 3:30 p.m. Thursday"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kmxt.org/news/2024-02-23/kodiak-eagles-disrupting-citys-electrical-grid-potentially-caused-recent-power-outages-in-town",
+            "title": "Kodiak eagles disrupting city’s electrical grid, potentially caused recent power outages in town",
+            "publisher": "KMXT",
+            "published": "2024-02-23",
+            "read": true
+          }
+        ],
+        "rank_note": "At least 2,000 residents for about an hour; Safeway, Walmart and fish processors lost power. Cause only suspected by the utility CEO. Only candidate found for the week.",
+        "runners_up": []
+      }
+    },
+    "2024-W09": {
+      "pick": null,
+      "why_empty": "no leads; about 6 searches (squirrel, animal contact, extended with dates 26 Feb-3 Mar) found nothing readable; a Wake Forest NC town notice blamed an animal in a switch (about 300 customers) but shows no date"
+    }
+  }
+}

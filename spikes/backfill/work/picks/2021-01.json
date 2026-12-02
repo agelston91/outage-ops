@@ -1,0 +1,86 @@
+{
+  "unit": "2021-01",
+  "searches": 16,
+  "weeks": {
+    "2021-W01": {
+      "pick": null,
+      "why_empty": "No leads; 6 searches (2 extended) found no animal-caused outage dated 4-10 Jan 2021 (the Penticton owl outage was 2 Jan, ISO 2020-W53)"
+    },
+    "2021-W02": {
+      "pick": null,
+      "why_empty": "Two headline-only leads were not outages (a Guam snake study, an unrelated listicle); searches found nothing dated 11-17 Jan 2021 (a Mooroopna bird outage and a Bradford on Tone swan outage turned out to be 2025 and 2026)"
+    },
+    "2021-W03": {
+      "pick": null,
+      "why_empty": "The lead was a 3G/4G telecom outage caused by rodents, not electric; searches found no animal-caused power outage dated 18-24 Jan 2021"
+    },
+    "2021-W04": {
+      "pick": {
+        "date": "2021-01-28",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "South Portland",
+          "region": "ME",
+          "country": "US"
+        },
+        "customers": 7000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.95,
+        "evidence": [
+          "a squirrel caused the disruption inside the substation",
+          "more than 5,300 customers in South Portland",
+          "knocking out power to more than 7,000 Central Maine Power customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.pressherald.com/2021/01/28/large-power-outage-closes-schools-in-south-portland/",
+            "title": "Squirrel causes large power outage, closing South Portland, Peaks Island schools",
+            "publisher": "Portland Press Herald",
+            "published": "2021-01-28T13:24:43+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.bangordailynews.com/2021/01/28/portland/squirrel-left-thousands-without-power-in-southern-maine/",
+            "title": "Squirrel left thousands without power in southern Maine",
+            "publisher": "Bangor Daily News",
+            "published": "2021-01-28T17:49:00+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.newscentermaine.com/article/news/local/squirrel-singlehandedly-knocks-out-power-for-thousands-in-south-portland-peaks-island/97-46947e34-c15f-4c96-b604-b1d10743765c",
+            "title": "Squirrel singlehandedly knocks out power for thousands in South Portland, Peaks Island",
+            "publisher": "NEWS CENTER Maine",
+            "published": "2021-01-28",
+            "read": false
+          },
+          {
+            "url": "https://www.wmtw.com/article/power-outage-closes-schools-in-south-portland/35348056",
+            "title": "Power outage closes schools in South Portland",
+            "publisher": "WMTW",
+            "published": "2021-01-28",
+            "read": false
+          }
+        ],
+        "rank_note": "About 7,000 CMP customers (5,300 South Portland + 1,400 Portland + 200 Cape Elizabeth) from early morning to about 11 a.m.; all South Portland schools closed; next best 1,600 (bird, Longford, Ireland)",
+        "runners_up": [
+          {
+            "date": "2021-01-28",
+            "place": "Longford, IE",
+            "animal": "bird",
+            "customers": 1600,
+            "url": "https://www.shannonside.ie/news/birdlife-collision-power-lines-electricity-175632",
+            "title": "Birdlife collision caused Longford electricity disruption"
+          }
+        ]
+      }
+    }
+  }
+}

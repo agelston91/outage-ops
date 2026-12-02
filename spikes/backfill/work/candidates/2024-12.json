@@ -1,0 +1,61 @@
+{
+  "unit": "2024-12",
+  "candidates": [
+    {
+      "week": "2024-W49",
+      "date": "2024-12-08",
+      "place": "Woody Point, QLD, AU",
+      "animal": "possum",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.moretondaily.com.au/news/cause-of-power-outages-revealed",
+      "title": "Cause of power outages revealed",
+      "status": "pick",
+      "note": "Energex: possum on overhead network; no count"
+    },
+    {
+      "week": "2024-W50",
+      "date": "2024-12-10",
+      "place": "Bunbury, WA, AU",
+      "animal": "possum",
+      "customers": 12000,
+      "duration_min": 90,
+      "targets": [],
+      "fire": false,
+      "url": "https://thenightly.com.au/australia/western-australia/possum-knocks-out-power-and-plunges-bunbury-into-darkness-c-17047127",
+      "title": "Possum knocks out power and plunges Bunbury into darkness",
+      "status": "pick",
+      "note": "Western Power: animal interference, believed a possum"
+    },
+    {
+      "week": "2024-W50",
+      "date": "2024-12-11",
+      "place": "Lawrenceville, NJ, US",
+      "animal": "rat",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://theridernews.com/rat-sparked-power-outage-that-delayed-finals-admin-says/",
+      "title": "Rat sparked power outage that delayed finals, admin says",
+      "status": "runner_up",
+      "note": "campus-wide outage, no count; seen in search summary, not read"
+    },
+    {
+      "week": "2024-W50",
+      "date": "2024-12-15",
+      "place": "Bountiful, UT, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.ksl.com/article/51211388/squirrels-behind-recent-power-outages-in-bountiful",
+      "title": "Squirrels behind recent power outages in Bountiful",
+      "status": "runner_up",
+      "note": "short outages, no count; not read in full"
+    }
+  ]
+}

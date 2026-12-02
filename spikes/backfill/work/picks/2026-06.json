@@ -1,0 +1,185 @@
+{
+  "unit": "2026-06",
+  "searches": 2,
+  "weeks": {
+    "2026-W23": {
+      "pick": {
+        "date": "2026-06-07",
+        "date_basis": "published",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Statesville",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": 4500,
+        "customers_unit": "customers",
+        "duration_min": 90,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "4,500 customers lost power because of a snake",
+          "a snake came into contact with equipment at a substation"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wsoctv.com/news/local/over-4000-customers-lost-power-because-snake-statesville/MJFG2UGAS5FR5M3UTDL4AHNIP4/",
+            "title": "Power restored after snake causes outage for over 4,000 customers in Statesville",
+            "publisher": "WSOC TV",
+            "published": "2026-06-08T00:23:28.136Z",
+            "read": true
+          },
+          {
+            "url": "https://www.thecooldown.com/?p=727872",
+            "title": "Snake knocks out power to 4,500 in North Carolina after slithering into substation",
+            "publisher": "The Cool Down",
+            "read": false
+          }
+        ],
+        "rank_note": "Statesville Public Power: 4,500 customers for about 90 minutes; only lead for the week; date taken from the story timestamp (evening of 7 June, local)",
+        "runners_up": []
+      }
+    },
+    "2026-W24": {
+      "pick": {
+        "date": "2026-06-13",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bellingham",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": 4000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a squirrel came into contact with the equipment connecting the substation",
+          "Over 4,000 customers were impacted by the power outage"
+        ],
+        "articles": [
+          {
+            "url": "https://kafe.com/news/297792-breaking-power-outage-reported-in-bellingham/",
+            "title": "UPDATE: Squirrel named cause of power outage in Bellingham over the weekend",
+            "publisher": "KAFE 104.1",
+            "read": true
+          }
+        ],
+        "rank_note": "PSE says a squirrel tripped State Street Substation, 4,000+ customers from 8:47 a.m., most back near noon; next best 2 industrial customers (Taiwan)",
+        "runners_up": [
+          {
+            "date": "2026-06-14",
+            "place": "Xiaogang, Kaohsiung, TW",
+            "animal": "squirrel",
+            "customers": 2,
+            "url": "https://udn.com/news/story/7320/9565185",
+            "title": "又是小松鼠惹禍！輸電線路爆炸跳脫 釀高雄3知名鋼鐵公司瞬間停電"
+          }
+        ]
+      }
+    },
+    "2026-W25": {
+      "pick": {
+        "date": "2026-06-15",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal contact",
+        "place": {
+          "city": "Scarborough",
+          "region": "ME",
+          "country": "US"
+        },
+        "customers": 5000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "an animal contact issue",
+          "At one point, CMP reported more than 5,000 customers without power."
+        ],
+        "articles": [
+          {
+            "url": "https://www.wmtw.com/article/thousands-customers-lose-power-animal-contact-maine-substation/71593613",
+            "title": "Thousands of customers lose power due to animal contact at Scarborough substation",
+            "publisher": "WMTW",
+            "published": "2026-06-15T19:33:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "CMP blamed animal contact at a Scarborough substation, 5,000+ customers (3,500 still out at 3:20 pm), stalled elevators; a grass fire from a downed line was reported (link to the animal not explicit); next best Myrtle Beach squirrel 3,200",
+        "runners_up": [
+          {
+            "date": "2026-06-16",
+            "place": "Myrtle Beach, SC, US",
+            "animal": "squirrel",
+            "customers": 3200,
+            "url": "https://ca.news.yahoo.com/squirrel-causes-myrtle-beach-power-134658333.html",
+            "title": "Update: Squirrel causes Myrtle Beach power outage, leaving thousands in the dark"
+          },
+          {
+            "date": "2026-06-17",
+            "place": "Daya, Taichung, TW",
+            "animal": "squirrel",
+            "customers": 130,
+            "url": "https://udn.com/news/story/7320/9571666",
+            "title": "台中大雅傳出超大爆炸聲後130戶停電 台電查出肇事松鼠當場死亡"
+          }
+        ]
+      }
+    },
+    "2026-W26": {
+      "pick": {
+        "date": "2026-06-23",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "culebra",
+        "place": {
+          "city": "Florida",
+          "country": "PR"
+        },
+        "customers": 6000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "había una culebra en un poste, casi encima de un transformador",
+          "dejó sin luz a entre 5 o 6 mil abonados de LUMA Energy"
+        ],
+        "articles": [
+          {
+            "url": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida/",
+            "title": "Culebra provoca tremenda explosión y deja miles sin luz en Florida",
+            "publisher": "Primera Hora",
+            "published": "2026-06-24T19:51:34.33Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Snake arc on a 38 kV line cut 5,000-6,000 LUMA customers in Florida PR for 12+ hours (mayor and emergency office, not LUMA); the outage began ~5:30 pm with the cause of that first cut unstated, snake explosion at 11:15 pm; next best St Vincent wildlife fault (no count)",
+        "runners_up": [
+          {
+            "date": "2026-06-24",
+            "place": "Mainland St. Vincent, VC",
+            "animal": "unidentified",
+            "customers": null,
+            "url": "https://onenewsstvincent.com/2026/06/24/unexpected-line-fault-caused-power-outage-vinlec-says/",
+            "title": "Wildlife Contact Triggers Early-Morning Power Disruption Across St. Vincent"
+          }
+        ]
+      }
+    }
+  }
+}

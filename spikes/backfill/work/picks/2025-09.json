@@ -1,0 +1,81 @@
+{
+  "unit": "2025-09",
+  "searches": 6,
+  "weeks": {
+    "2025-W36": {
+      "pick": {
+        "date": "2025-09-05",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Avondale",
+          "region": "Auckland",
+          "country": "NZ"
+        },
+        "customers": null,
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "attributed to damage to power lines caused by a bird"
+        ],
+        "articles": [
+          {
+            "url": "https://www.rnz.co.nz/news/business/572148/power-cut-for-some-auckland-households",
+            "title": "Power cut for some Auckland households",
+            "publisher": "RNZ",
+            "read": true,
+            "published": "2025-09-05T12:56:19+12:00"
+          }
+        ],
+        "rank_note": "Only qualifying outage found for the week; no count, reported just after 6.15 a.m.",
+        "runners_up": []
+      }
+    },
+    "2025-W37": {
+      "pick": null,
+      "why_empty": "No leads; about 6 searches (squirrel, raccoon, snake, bird, possum; US, Canada, NZ/AU) found nothing dated in the week"
+    },
+    "2025-W38": {
+      "pick": null,
+      "why_empty": "No leads; about 6 searches found nothing dated in the week (a Castle Rock CO squirrel outage is a 2026 story)"
+    },
+    "2025-W39": {
+      "pick": {
+        "date": "2025-09-22",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Chillicothe",
+          "region": "MO",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": 45,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "the outage was caused by a squirrel",
+          "Power was out for about 45 minutes"
+        ],
+        "articles": [
+          {
+            "url": "https://kchi.com/latest-news/power-outage-caused-by-squirrel/",
+            "title": "Power Outage Caused By Squirrel",
+            "publisher": "KCHI",
+            "read": true,
+            "published": "2025-09-22T14:10:51-05:00"
+          }
+        ],
+        "rank_note": "Only qualifying outage found for the week: part of Chillicothe, Monday morning, about 45 minutes; no count (city utility CMU)",
+        "runners_up": []
+      }
+    }
+  }
+}

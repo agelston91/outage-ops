@@ -1,0 +1,129 @@
+{
+  "unit": "2021-03",
+  "searches": 20,
+  "weeks": {
+    "2021-W09": {
+      "pick": {
+        "date": "2021-03-06",
+        "date_basis": "text",
+        "agent": "possum",
+        "animal_text": "possum",
+        "place": {
+          "city": "Pātea",
+          "region": "Taranaki",
+          "country": "NZ"
+        },
+        "customers": 1298,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.7,
+        "evidence": [
+          "it was believed a rogue possum sparked the failure",
+          "the largest power cut affected 1,298 customers on Saturday, March 6",
+          "all customers had their power restored by 4.13am on Sunday"
+        ],
+        "articles": [
+          {
+            "url": "https://www.nzherald.co.nz/whanganui-chronicle/news/eleven-power-cuts-in-two-weeks-sparks-anger-from-patea-residents/4LSA4FYQSBT5MAQV3IYZOHTRV4",
+            "title": "Eleven power cuts in two weeks sparks anger from Pateā residents",
+            "publisher": "Whanganui Chronicle (NZ Herald)",
+            "published": "2021-03-12T05:00:00Z",
+            "read": true
+          },
+          {
+            "url": "https://www.stuff.co.nz/taranaki-daily-news/news/300252647/possum-one-of-the-reasons-for-11-power-cuts-in-two-weeks-at-ptea",
+            "title": "Possum one of the reasons for 11 power cuts in two weeks at Pātea",
+            "publisher": "Stuff (Taranaki Daily News)",
+            "published": "2021-03-15T18:17:18+13:00",
+            "read": false
+          }
+        ],
+        "rank_note": "1,298 Powerco customers at the Livingstone substation until 4.13am next day, possum suspected by the utility; next best 150 households for 30 minutes (bird nest, Seoul)",
+        "runners_up": [
+          {
+            "date": "2021-03-01",
+            "place": "Songpa-gu, Seoul, KR",
+            "animal": "bird",
+            "customers": 150,
+            "url": "https://www.asiae.co.kr/en/article/2021030114071391843",
+            "title": "'Bird Nest on Transformer'... 150 Households in Songpa-gu, Seoul Experience 30-Minute Power Outage"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.stuff.co.nz/taranaki-daily-news/news/300252647/possum-one-of-the-reasons-for-11-power-cuts-in-two-weeks-at-ptea",
+            "reason": "NO_TEXT (script-only page)"
+          }
+        ]
+      }
+    },
+    "2021-W10": {
+      "pick": null,
+      "why_empty": "Two non-outage leads; about 8 searches (1 extended) found no animal-caused outage dated 8-14 Mar 2021 (the 10 Mar Pātea cut was equipment failure; a New Orleans bird outage was 2022)"
+    },
+    "2021-W11": {
+      "pick": {
+        "date": "2021-03-18",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "goose",
+        "place": {
+          "city": "East Providence",
+          "region": "RI",
+          "country": "US"
+        },
+        "customers": 6000,
+        "customers_unit": "residents",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "A goose caused over 6,000 East Providence residents to lose power",
+          "goose reportedly flew into a transformer"
+        ],
+        "articles": [
+          {
+            "url": "https://patch.com/rhode-island/eastprovidence/goose-causes-power-outages-east-providence",
+            "title": "Goose Causes Power Outages In East Providence",
+            "publisher": "East Providence Patch",
+            "published": "2021-03-19T16:11:32Z",
+            "read": true
+          },
+          {
+            "url": "https://www.abc6.com/?p=445505",
+            "title": "Goose causes nearly 6,000 to lose power in East Providence",
+            "publisher": "ABC6",
+            "published": "2021-03-19",
+            "read": false
+          }
+        ],
+        "rank_note": "Over 6,000 residents at about 6:45 p.m. Thursday, some out several hours; cause per police and fire, not the utility; next best 3,200 customers (Sarnia, animal contact)",
+        "runners_up": [
+          {
+            "date": "2021-03-21",
+            "place": "Sarnia, ON, CA",
+            "animal": "unidentified",
+            "customers": 3200,
+            "url": "https://sarnianewstoday.ca/sarnia/news/2021/03/21/21large-power-outage-north-sarnia-brights-grove",
+            "title": "UPDATE: Power restored in north Sarnia, Bright's Grove"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.abc6.com/?p=445505",
+            "reason": "NO_TEXT (redirected to home page)"
+          }
+        ]
+      }
+    },
+    "2021-W12": {
+      "pick": null,
+      "why_empty": "No leads; about 8 searches (1 extended) found no animal-caused outage dated 22-28 Mar 2021 (Palo Alto 27 Mar was a substation problem)"
+    }
+  }
+}

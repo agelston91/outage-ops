@@ -1,0 +1,105 @@
+{
+  "unit": "2021-01",
+  "candidates": [
+    {
+      "week": "2021-W04",
+      "date": "2021-01-28",
+      "place": "South Portland, ME, US",
+      "animal": "squirrel",
+      "customers": 7000,
+      "duration_min": null,
+      "targets": [
+        "school"
+      ],
+      "fire": false,
+      "url": "https://www.pressherald.com/2021/01/28/large-power-outage-closes-schools-in-south-portland/",
+      "title": "Squirrel causes large power outage, closing South Portland, Peaks Island schools",
+      "status": "pick",
+      "note": "CMP substation on Highland Ave; Press Herald gives 5,300+200+1,400 (6,900); Bangor Daily News says more than 7,000."
+    },
+    {
+      "week": "2021-W04",
+      "date": "2021-01-28",
+      "place": "Longford, IE",
+      "animal": "bird",
+      "customers": 1600,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.shannonside.ie/news/birdlife-collision-power-lines-electricity-175632",
+      "title": "Birdlife collision caused Longford electricity disruption",
+      "status": "runner_up",
+      "note": "ESB Networks; read by an earlier agent; most back within the hour."
+    },
+    {
+      "week": "2021-W02",
+      "date": "2021-01-14",
+      "place": null,
+      "animal": "snake",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.postguam.com/",
+      "title": "Study: Snakes' unique climbing tactic contributes to outages, birds' demise",
+      "status": "rejected",
+      "note": "Headline only: a research story about Guam snakes, not a dated outage."
+    },
+    {
+      "week": "2021-W03",
+      "date": "2021-01-22",
+      "place": null,
+      "animal": "rodent",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.abc.net.au/",
+      "title": "Five-day 3G, 4G outage in remote town caused by rodents sparks call for better service",
+      "status": "rejected",
+      "note": "Telecom outage, not electric power (headline only)."
+    },
+    {
+      "week": "2021-W02",
+      "date": "2025-01-12",
+      "place": "Mooroopna, VIC, AU",
+      "animal": "bird",
+      "customers": 2700,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.sheppnews.com.au/news/power-outage-affects-over-2700-homes-in-mooroopna-and-kialla/",
+      "title": "Power outage affects over 2700 homes in Mooroopna and Kialla",
+      "status": "rejected",
+      "note": "Read: published January 2025, wrong year."
+    },
+    {
+      "week": "2021-W02",
+      "date": "2026-01-07",
+      "place": "Bradford on Tone, ENG, GB",
+      "animal": "bird",
+      "customers": 2400,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+      "title": "Swan killed by overhead power lines cuts electricity supplies in Wellington area",
+      "status": "rejected",
+      "note": "Read: published January 2026, wrong year."
+    },
+    {
+      "week": "2021-W01",
+      "date": "2021-01-02",
+      "place": "Penticton, BC, CA",
+      "animal": "bird",
+      "customers": 5451,
+      "duration_min": 30,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.pentictonwesternnews.com/news/power-owl-tage-after-bird-flies-into-penticton-substation-3605672",
+      "title": "Power owl-tage after bird flies into Penticton substation",
+      "status": "out_of_unit",
+      "note": "Owl outage on 2 Jan 2021 (Saturday, ISO 2020-W53); search snippet only, page 404."
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "unit": "2024-12",
+  "searches": 13,
+  "weeks": {
+    "2024-W49": {
+      "pick": {
+        "date": "2024-12-08",
+        "date_basis": "text",
+        "agent": "possum",
+        "animal_text": "possum",
+        "place": {
+          "city": "Woody Point",
+          "region": "QLD",
+          "country": "AU"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.6,
+        "evidence": [
+          "Energex has revealed the cause of three power outages on the Redcliffe Peninsula",
+          "a possum on the overhead network"
+        ],
+        "articles": [
+          {
+            "url": "https://www.moretondaily.com.au/news/cause-of-power-outages-revealed",
+            "title": "Cause of power outages revealed",
+            "publisher": "Moreton Daily",
+            "published": "2025-01-09T15:21:23+10:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only qualifying outage found for the week; Energex blamed a possum for the 8 Dec outage but no count, times or duration are given",
+        "runners_up": []
+      }
+    },
+    "2024-W50": {
+      "pick": {
+        "date": "2024-12-10",
+        "date_basis": "text",
+        "agent": "possum",
+        "animal_text": "possum",
+        "place": {
+          "city": "Bunbury",
+          "region": "WA",
+          "country": "AU"
+        },
+        "customers": 12000,
+        "customers_unit": "properties",
+        "duration_min": 90,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.85,
+        "evidence": [
+          "the blackout was caused by “animal interference” in the network",
+          "went dark from 9.30pm",
+          "power not restored until 11pm"
+        ],
+        "articles": [
+          {
+            "url": "https://thenightly.com.au/australia/western-australia/possum-knocks-out-power-and-plunges-bunbury-into-darkness-c-17047127",
+            "title": "Possum knocks out power and plunges Bunbury into darkness",
+            "publisher": "The Nightly",
+            "published": "2024-12-11T18:00:00.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.albanyadvertiser.com.au/news/south-western-times/possum-knocks-out-the-power-in-bunbury-c-17047127",
+            "title": "Possum knocks out the power in Bunbury",
+            "publisher": "Albany Advertiser",
+            "read": false
+          }
+        ],
+        "rank_note": "About 12,000 homes and businesses for 90 minutes (9:30 to 11 p.m.); Western Power said 'animal interference', 'I believe it was a possum' (suspected). Other December leads had no counts",
+        "runners_up": [
+          {
+            "date": "2024-12-11",
+            "place": "Lawrenceville, NJ, US",
+            "animal": "rat",
+            "customers": null,
+            "url": "https://theridernews.com/rat-sparked-power-outage-that-delayed-finals-admin-says/",
+            "title": "Rat sparked power outage that delayed finals, admin says"
+          },
+          {
+            "date": "2024-12-15",
+            "place": "Bountiful, UT, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://www.ksl.com/article/51211388/squirrels-behind-recent-power-outages-in-bountiful",
+            "title": "Squirrels behind recent power outages in Bountiful"
+          }
+        ]
+      }
+    },
+    "2024-W51": {
+      "pick": null,
+      "why_empty": "no leads; about 5 searches (standard and extended, 16-22 Dec dates, several animals) found nothing for the week"
+    },
+    "2024-W52": {
+      "pick": null,
+      "why_empty": "no leads; about 5 searches (standard and extended, 23-29 Dec dates, Christmas, several animals) found nothing for the week (the Sacramento turkey and West Plains MO Christmas squirrel results were other years)"
+    }
+  }
+}

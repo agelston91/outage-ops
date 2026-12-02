@@ -1,0 +1,54 @@
+{
+  "unit": "2024-04",
+  "searches": 15,
+  "weeks": {
+    "2024-W14": {
+      "pick": {
+        "date": "2024-04-07", "date_basis": "text", "agent": "snake", "animal_text": "seven-foot-long snake",
+        "place": { "city": "Sibu", "region": "Sarawak", "country": "MY" },
+        "customers": null, "duration_min": null, "targets": [], "fire": false,
+        "cause_suspected": false, "confidence": 0.8,
+        "evidence": ["a seven-foot-long snake had intruded onto the switchgear at the Oya 275kV Substation"],
+        "articles": [
+          { "url": "https://dayakdaily.com/sarawak-energy-power-outage-in-sibu-caused-by-intrusion-of-7-foot-long-snake-at-oya-substation/", "title": "Sarawak Energy: Power outage in Sibu caused by intrusion of 7-foot-long snake at Oya substation", "publisher": "DayakDaily", "published": "2024-04-08T06:15:52+00:00", "read": true },
+          { "url": "https://www.sarawakenergy.com/media-info/media-releases/2024/sibu-outage-caused-by-intrusion-of-seven-foot-long-snake-at-substation", "title": "Sibu Outage Caused by Intrusion of Seven-Foot-Long Snake at Substation", "publisher": "Sarawak Energy", "read": true },
+          { "url": "https://www.theborneopost.com/2024/04/08/swak-energy-sibu-power-outage-caused-by-seven-foot-long-snake-intrusion-at-oya-substation/", "title": "Sarawak Energy: Sibu power outage caused by seven-foot-long snake intrusion at Oya substation", "publisher": "The Borneo Post", "read": false }
+        ],
+        "rank_note": "Only readable animal outage found for the week: 02:21 on 7 April, Oya, Salim and Deshon areas, supply restored by 04:43 (an upper bound, so no duration); no customer count given",
+        "runners_up": [],
+        "unreadable": [{ "url": "https://www.theborneopost.com/2024/04/08/swak-energy-sibu-power-outage-caused-by-seven-foot-long-snake-intrusion-at-oya-substation/", "reason": "BLOCKED 403" }]
+      }
+    },
+    "2024-W15": { "pick": null, "why_empty": "Only lead is a resident's letter in the Jamaica Observer (published Aug 2026) quoting a JPS letter that blames a bird; its 12 April 2024 date is the writer's and conflicts with 'almost two months', no place or count. About 9 searches (US, Canada, Australia, UK, India, Asia) found nothing in 8-14 April 2024; a Kerrville TX ringtail outage shown for 9 April was 2025" },
+    "2024-W16": {
+      "pick": {
+        "date": "2024-04-20", "date_basis": "text", "agent": "raccoon", "animal_text": "raccoon",
+        "place": { "city": "Oak Creek", "region": "WI", "country": "US" },
+        "customers": 16000, "customers_unit": "customers", "duration_min": null, "targets": [], "fire": false,
+        "cause_suspected": false, "confidence": 0.95,
+        "evidence": ["a raccoon got into some equipment and caused an outage", "around 16,000 people"],
+        "articles": [
+          { "url": "https://www.fox6now.com/news/we-energies-power-outage-oak-creek-raccoon", "title": "Oak Creek power outage, We Energies says raccoon to blame", "publisher": "FOX6 News Milwaukee", "published": "2024-04-20T22:00:24-05:00", "read": true },
+          { "url": "https://www.wisn.com/article/raccoon-causes-power-outages-in-oak-creek-and-south-milwaukee/60557403", "title": "Raccoon causes power outages in Oak Creek and South Milwaukee", "publisher": "WISN", "published": "2024-04-21T03:48:00Z", "read": true },
+          { "url": "https://www.cbs58.com/news/we-energies-outage-map-shows-around-15-000-outages-in-milwaukee-county", "title": "We Energies: Raccoon gets into equipment, causes power outage for around 16,000 people", "publisher": "CBS58", "read": true }
+        ],
+        "rank_note": "16,000 customers from about 9 p.m. until about midnight (We Energies substation, Oak Creek and South Milwaukee); next best 7,000 (raccoon, Appleton WI, 19 April, unread)",
+        "runners_up": [{ "date": "2024-04-21", "place": "Hancock County, ME, US", "animal": "bird", "customers": null, "url": "https://www.newscentermaine.com/video/news/osprey-causes-power-outage-for-thousands-in-hancock-county-cmp-says/97-d2e6f5c1-7789-49c4-a123-3d91c0a27622", "title": "Osprey causes power outage for thousands in Hancock County, CMP says" }]
+      }
+    },
+    "2024-W17": {
+      "pick": {
+        "date": "2024-04-25", "date_basis": "text", "agent": "unidentified", "animal_text": "animal contact",
+        "place": { "city": "Sioux Falls", "region": "SD", "country": "US" },
+        "customers": 8483, "customers_unit": "customers", "duration_min": 39, "targets": [], "fire": false,
+        "cause_suspected": false, "confidence": 0.8,
+        "evidence": ["the cause of the outage was an animal contact getting into electrical equipment", "8,483 customers were affected"],
+        "articles": [
+          { "url": "https://www.dakotanewsnow.com/2024/04/25/power-outages-reported-southeastern-south-dakota/", "title": "Update: Power outages in southeastern South Dakota caused by animal contact", "publisher": "Dakota News Now", "published": "2024-04-25T12:26:38.456Z", "read": true }
+        ],
+        "rank_note": "8,483 Xcel Energy customers for 39 minutes (6:59 to 7:38 a.m.); the only other lead is a single squirrel on one 11 kV feeder in Indore, no count",
+        "runners_up": [{ "date": "2024-04-23", "place": "Indore, Madhya Pradesh, IN", "animal": "squirrel", "customers": null, "url": "https://www.freepressjournal.in/indore/indore-squirrels-and-birds-disrupt-power-supply-posing-challenges-or-repair-crews", "title": "Indore: Squirrels And Birds Disrupt Power Supply, Posing Challenges Or Repair Crews" }]
+      }
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "unit": "2021-11",
+  "candidates": [
+    {
+      "week": "2021-W45",
+      "date": "2021-11-09",
+      "place": "Charleston, SC, US",
+      "animal": "squirrel",
+      "customers": 1078,
+      "duration_min": 120,
+      "targets": [
+        "business"
+      ],
+      "fire": false,
+      "url": "https://www.postandcourier.com/news/squirrel-knocks-out-power-to-hundreds-in-downtown-charleston/article_5fc58dc4-416d-11ec-bd96-f705662ed9db.html",
+      "title": "Squirrel knocks out power to hundreds in downtown Charleston",
+      "status": "pick",
+      "note": "Dominion Energy; Post and Courier now readable"
+    },
+    {
+      "week": "2021-W47",
+      "date": "2021-11-25",
+      "place": "Gastonia, NC, US",
+      "animal": "squirrel",
+      "customers": 911,
+      "duration_min": 73,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wbtv.com/2021/11/25/squirrel-temporarily-knocks-out-power-over-900-gastonia/",
+      "title": "Squirrel temporarily knocks out power to over 900 in Gastonia",
+      "status": "pick",
+      "note": "City of Gastonia electric"
+    },
+    {
+      "week": "2021-W47",
+      "date": "2021-11-25",
+      "place": "Charlevoix, MI, US",
+      "animal": "squirrel",
+      "customers": 200,
+      "duration_min": 120,
+      "targets": [],
+      "fire": false,
+      "url": "https://news.yahoo.com/thanksgiving-day-power-outage-thanks-110031786.html",
+      "title": "Thanksgiving day power outage thanks to a squirrel",
+      "status": "runner_up",
+      "note": "about 200 households"
+    },
+    {
+      "week": "2021-W47",
+      "date": "2021-11-25",
+      "place": "Parkersburg, WV, US",
+      "animal": "squirrel",
+      "customers": 2500,
+      "duration_min": null,
+      "targets": [
+        "hospital"
+      ],
+      "fire": false,
+      "url": "https://transgardsolutions.com/news-release-the-worst-animal-caused-outages-of-2021/",
+      "title": "NEWS RELEASE: THE WORST ANIMAL-CAUSED OUTAGES OF 2021",
+      "status": "unreadable",
+      "note": "vendor release only (\"late November\"); no news story found; exact date unknown (W47 or W48)"
+    }
+  ]
+}

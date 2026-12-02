@@ -1,0 +1,158 @@
+{
+  "unit": "2023-05",
+  "searches": 13,
+  "weeks": {
+    "2023-W18": {
+      "pick": null,
+      "why_empty": "Only lead was a snake that cut power to one intersection's traffic lights (Prince William County, VA); not a customer outage."
+    },
+    "2023-W19": {
+      "pick": {
+        "date": "2023-05-08",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Virginia Beach",
+          "region": "VA",
+          "country": "US"
+        },
+        "customers": 5800,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "outage caused when a snake got into some of our equipment",
+          "Dominion Energy crews restored service in about an hour"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wtkr.com/news/in-the-community/virginia-beach/snake-causes-more-than-5-000-customers-in-virginia-beach-to-lose-power",
+            "title": "Snake causes more than 5,000 customers in Virginia Beach to lose power",
+            "publisher": "News 3 WTKR",
+            "published": "2023-05-09",
+            "read": true
+          }
+        ],
+        "rank_note": "5,800 customers for about an hour, three elementary schools; next best Hampton NH raccoon 2,000",
+        "runners_up": [
+          {
+            "date": "2023-05-13",
+            "place": "Hampton, NH, US",
+            "animal": "raccoon",
+            "customers": 2000,
+            "url": "https://www.wmur.com/article/raccoon-causes-customers-hampton-nh-lose-power/43882176",
+            "title": "Raccoon causes thousands of customers in New Hampshire town to lose power"
+          }
+        ]
+      }
+    },
+    "2023-W20": {
+      "pick": {
+        "date": "2023-05-16",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Austin",
+          "region": "TX",
+          "country": "US"
+        },
+        "customers": 16000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "At the peak, approximately 16,000 customers were without power.",
+          "a snake that slithered into a substation and contacted an electrified circuit"
+        ],
+        "articles": [
+          {
+            "url": "https://komonews.com/news/offbeat/austin-energy-texas-power-company-says-snake-cut-power-for-thousands-of-customers-service-disruption-utility-electricity",
+            "title": "Texas power company says snake cut power for thousands of customers",
+            "publisher": "KOMO",
+            "published": "2023-05-17T12:38:24.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.upi.com/Odd_News/2023/05/17/snake-substation-Austin-Energy-outage-Texas/6801684341717/",
+            "title": "Snake slithers into Texas substation, knocks out power for 16,000",
+            "publisher": "UPI",
+            "published": "2023-05-17",
+            "read": false
+          },
+          {
+            "url": "https://cbsaustin.com/news/local/austin-energy-says-a-snake-resulted-in-thousands-of-power-outages-for-customers",
+            "title": "Austin Energy says a snake resulted in thousands of power outages for customers",
+            "publisher": "CBS Austin",
+            "read": false
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.upi.com/Odd_News/2023/05/17/snake-substation-Austin-Energy-outage-Texas/6801684341717/",
+            "reason": "BLOCKED 403"
+          }
+        ],
+        "rank_note": "16,000 customers at peak, all back within about 1.5 hours; next best Ottawa raccoon 14,530 (Hydro Ottawa)",
+        "runners_up": [
+          {
+            "date": "2023-05-17",
+            "place": "Ottawa, ON, CA",
+            "animal": "raccoon",
+            "customers": 14530,
+            "url": "https://hydroottawa.com/en/blog/closer-look-most-impactful-outages-2023",
+            "title": "A closer look at the most impactful outages of 2023"
+          }
+        ]
+      }
+    },
+    "2023-W21": {
+      "pick": {
+        "date": "2023-05-24",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Binghamton",
+          "region": "NY",
+          "country": "US"
+        },
+        "customers": 535,
+        "customers_unit": "customers",
+        "duration_min": 150,
+        "targets": [
+          "traffic_signals",
+          "retail"
+        ],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "The outage started around 7:30 a.m. Wednesday.",
+          "About 535 customers were affected by the outage.",
+          "The body of a squirrel who had come into contact with electrical equipment"
+        ],
+        "articles": [
+          {
+            "url": "https://wnbf.com/errant-squirrel-knocks-out-binghamton-power/",
+            "title": "\"Errant Squirrel\" Knocks Out Power to Hundreds in Binghamton",
+            "publisher": "WNBF News Radio",
+            "published": "2023-05-24T17:22:33.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "535 customers for about 2.5 hours with a pole fire and signals out; only lead for the week, a search for others found none",
+        "runners_up": []
+      }
+    }
+  }
+}

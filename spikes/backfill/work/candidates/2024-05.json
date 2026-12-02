@@ -1,0 +1,135 @@
+{
+  "unit": "2024-05",
+  "candidates": [
+    {
+      "week": "2024-W19",
+      "date": "2024-05-06",
+      "place": "Greenwich, NY, US",
+      "animal": "unidentified",
+      "customers": 4800,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.timesunion.com/news/article/power-outages-reported-saratoga-county-19441165.php",
+      "title": "Animal in substation likely caused outages in Saratoga, Washington counties",
+      "status": "pick",
+      "note": "utility spokesman: animal the likely culprit; story partly paywalled, shown text used"
+    },
+    {
+      "week": "2024-W19",
+      "date": "2024-05-06",
+      "place": "West Shore, BC, CA",
+      "animal": "bird",
+      "customers": 1560,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://cheknews.ca/bird-hitting-power-lines-knocks-out-power-traffic-lights-for-some-in-west-shore-1200780/",
+      "title": "Power restored to most after earlier outage due to bird hitting wires: BC Hydro",
+      "status": "runner_up",
+      "note": "1,560 customers, under 2 hours"
+    },
+    {
+      "week": "2024-W20",
+      "date": "2024-05-15",
+      "place": "Toronto, ON, CA",
+      "animal": "squirrel",
+      "customers": 6500,
+      "duration_min": 187,
+      "targets": [],
+      "fire": false,
+      "url": "https://cfjctoday.com/2024/05/15/power-restored-after-squirrel-causes-outage-affecting-thousands-toronto-hydro/",
+      "title": "Power restored after squirrel causes outage affecting thousands: Toronto Hydro",
+      "status": "pick",
+      "note": "6,500 customers; 10:23 a.m. to 1:30 p.m."
+    },
+    {
+      "week": "2024-W21",
+      "date": "2024-05-22",
+      "place": "Portland, OR, US",
+      "animal": "beaver",
+      "customers": 33000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/pacific-power-reports-outage-impacting-233533968.html",
+      "title": "Pacific Power outage that impacted 33K customers caused by beaver chewing through tree",
+      "status": "pick",
+      "note": "33,000 people; beaver felled tree onto transmission line"
+    },
+    {
+      "week": "2024-W21",
+      "date": "2024-05-21",
+      "place": "Huntsville, AL, US",
+      "animal": "snake",
+      "customers": 20000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.waff.com/2024/05/22/huntsville-utilities-working-restore-power-after-outage/",
+      "title": "Huntsville Utilities: Animal behind large outage late Tuesday night",
+      "status": "runner_up",
+      "note": "over 20,000 per WAFF; the 33,000 snippet figure is unverified"
+    },
+    {
+      "week": "2024-W21",
+      "date": "2024-05-20",
+      "place": "Hendersonville, TN, US",
+      "animal": "bird",
+      "customers": 7000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wsmv.com/2024/05/20/nes-working-restore-power-thousands-hendersonville/",
+      "title": "Power restored in Hendersonville after bird made contact with power equipment, NES says",
+      "status": "other",
+      "note": "7,000 customers (dossier, not re-read)"
+    },
+    {
+      "week": "2024-W21",
+      "date": "2024-05-24",
+      "place": "Dobin am See, DE",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.heise.de/en/news/Fischadler-sorgt-mit-Horst-fuer-Stromausfall-9731564.html",
+      "title": "Osprey causes power outage with eyrie",
+      "status": "other",
+      "note": "no count; date is the publication date"
+    },
+    {
+      "week": "2024-W21",
+      "date": "2024-05-20",
+      "place": "Franklin, TN, US",
+      "animal": "snake",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wkrn.com/news/local-news/snakes-cause-unprecedented-power-outages-for-franklin-neighborhoods/amp/",
+      "title": "Snakes cause 'unprecedented' power outages for Franklin neighborhoods",
+      "status": "other",
+      "note": "four outages over eight days, dates and counts not given"
+    },
+    {
+      "week": "2024-W22",
+      "date": "2024-06-01",
+      "place": "Douglas County, NV, US",
+      "animal": "bird",
+      "customers": 14384,
+      "duration_min": 191,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.recordcourier.com/news/2024/jun/02/power-restored-to-most-of-douglas-after-saturday-night-outage",
+      "title": "Bird believed to have caused Saturday night outage that affected half of Douglas",
+      "status": "pick",
+      "note": "utility spokeswoman said it appears a bird"
+    }
+  ]
+}

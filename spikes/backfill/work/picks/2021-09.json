@@ -1,0 +1,177 @@
+{
+  "unit": "2021-09",
+  "searches": 39,
+  "weeks": {
+    "2021-W35": {
+      "pick": null,
+      "why_empty": "no leads; about 8 searches (Labor Day, 30 Aug to 4 Sep, squirrel/raccoon/bird/snake, extended with dates) found nothing dated that week"
+    },
+    "2021-W36": {
+      "pick": {
+        "date_basis": "text",
+        "fire": false,
+        "cause_suspected": false,
+        "targets": [
+          "school"
+        ],
+        "duration_min": null,
+        "customers_unit": "customers",
+        "date": "2021-09-10",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Outagamie County",
+          "region": "WI",
+          "country": "US"
+        },
+        "geocode_city": "Hortonville",
+        "customers": 10000,
+        "confidence": 0.9,
+        "evidence": [
+          "caused by a raccoon that got into some equipment at a substation",
+          "nearly 10,000 customers are out of service"
+        ],
+        "articles": [
+          {
+            "url": "https://www.nbc26.com/news/local-news/we-energies-reporting-thousands-of-power-outages",
+            "title": "Raccoon causes thousands of We Energies power outages",
+            "publisher": "NBC 26 Green Bay",
+            "published": "2021-09-10",
+            "read": true
+          },
+          {
+            "url": "https://www.tmj4.com/news/local-news/raccoon-causes-thousands-of-we-energies-power-outages-in-northeast-wisconsin",
+            "title": "Raccoon causes thousands of We Energies power outages in northeast Wisconsin",
+            "publisher": "TMJ4 News",
+            "published": "2021-09-10",
+            "read": true
+          },
+          {
+            "url": "https://www.wbay.com/2021/09/10/we-energies-reports-thousands-customers-without-power/",
+            "title": "Raccoon responsible for power outage in Outagamie County",
+            "publisher": "WBAY",
+            "published": "2021-09-10T10:20:03.828Z",
+            "read": true
+          }
+        ],
+        "rank_note": "nearly 10,000 We Energies customers (WBAY: about 7,000 Outagamie plus 2,500 Waupaca), two school districts delayed; next best Ben Lomond CA squirrels, about 3,000",
+        "runners_up": [
+          {
+            "date": "2021-09-10",
+            "place": "Ben Lomond, CA, US",
+            "animal": "squirrel",
+            "customers": 3000,
+            "url": "https://lookout.co/pge-ben-lomond-power-outages-squirrels-customers-without-power/story",
+            "title": "PG&E sheds light on Ben Lomond power outage, what was tripping the ‘fast trip’ tech: It was squirrels"
+          }
+        ]
+      }
+    },
+    "2021-W37": {
+      "pick": {
+        "date_basis": "text",
+        "fire": true,
+        "cause_suspected": false,
+        "targets": [],
+        "duration_min": null,
+        "customers_unit": "customers",
+        "date": "2021-09-15",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Denton",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": 1400,
+        "confidence": 0.85,
+        "evidence": [
+          "approximately 1,400 Duke Energy customers lost power at around 10:00 am Wednesday",
+          "Fire at the Duke Substation has been extinguished"
+        ],
+        "articles": [
+          {
+            "url": "https://www.newsweek.com/entire-town-nearly-left-without-power-after-snake-started-electrical-fire-1629986",
+            "title": "Entire Town Nearly Left Without Power After Snake Started Electrical Fire",
+            "publisher": "Newsweek",
+            "published": "2021-09-16",
+            "read": true
+          },
+          {
+            "url": "https://www.upi.com/Odd_News/2021/09/16/substation-snake-Duke-Energy-Denton-North-Carolina/5881631810630/",
+            "title": "Snake knocks out power for entire North Carolina town",
+            "publisher": "UPI",
+            "published": "2021-09-16",
+            "read": false
+          },
+          {
+            "url": "https://www.wnct.com/news/north-carolina/snake-knocks-out-power-for-more-than-1000-people-in-denton/",
+            "title": "Snake knocks out power for more than 1,000 people in Denton",
+            "publisher": "WNCT",
+            "published": "2021-09-15",
+            "read": false
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.upi.com/Odd_News/2021/09/16/substation-snake-Duke-Energy-Denton-North-Carolina/5881631810630/",
+            "reason": "blocked"
+          },
+          {
+            "url": "https://www.wnct.com/news/north-carolina/snake-knocks-out-power-for-more-than-1000-people-in-denton/",
+            "reason": "blocked"
+          }
+        ],
+        "rank_note": "about 1,400 Duke customers, nearly the whole town, substation fire; no other qualifying outage found for the week",
+        "runners_up": []
+      }
+    },
+    "2021-W38": {
+      "pick": {
+        "date_basis": "text",
+        "fire": false,
+        "cause_suspected": false,
+        "targets": [],
+        "duration_min": null,
+        "customers_unit": "customers",
+        "date": "2021-09-22",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Ottawa",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 4050,
+        "confidence": 0.7,
+        "evidence": [
+          "On September 22, 4,050 customers in the Somerset ward were affected",
+          "outage caused by a love-struck squirrel"
+        ],
+        "articles": [
+          {
+            "url": "https://hydroottawa.com/en/blog/top-5-noteworthy-outage-incidents-2021",
+            "title": "Top 5 noteworthy outage incidents of 2021",
+            "publisher": "Hydro Ottawa",
+            "read": true
+          }
+        ],
+        "rank_note": "4,050 Hydro Ottawa customers per the utility year-in-review; next best Baton Rouge LA animal, 2,400. Only source is the utility blog (no news story found, no duration; page shows no publication date, 2022-01-01 is a placeholder)",
+        "runners_up": [
+          {
+            "date": "2021-09-25",
+            "place": "Baton Rouge, LA, US",
+            "animal": "unidentified",
+            "customers": 2400,
+            "url": "https://www.wafb.com/2021/09/25/power-restored-mid-city-garden-district-after-animal-caused-damage-equipment/",
+            "title": "Power restored in Mid City, Garden District after animal caused damage to equipment"
+          }
+        ]
+      }
+    },
+    "2021-W39": {
+      "pick": null,
+      "why_empty": "no leads; about 6 searches (27 Sep to 3 Oct, squirrel/raccoon/bird, extended with dates) found nothing dated that week"
+    }
+  }
+}

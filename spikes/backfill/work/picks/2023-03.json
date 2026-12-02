@@ -1,0 +1,117 @@
+{
+  "unit": "2023-03",
+  "searches": 10,
+  "weeks": {
+    "2023-W09": {
+      "pick": {
+        "date": "2023-02-28",
+        "date_basis": "text",
+        "agent": "possum",
+        "animal_text": "possum",
+        "place": {
+          "city": "Summerhill",
+          "region": "TAS",
+          "country": "AU"
+        },
+        "customers": 1900,
+        "customers_unit": "homes",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "TasNetworks confirmed a possum had strayed across electrical equipment",
+          "a momentary outage for about 1900 homes"
+        ],
+        "articles": [
+          {
+            "url": "https://www.examiner.com.au/story/8104887/inquisitive-possum-sparks-power-outage/",
+            "title": "Inquisitive possum sparks power outage",
+            "publisher": "The Examiner",
+            "published": "2023-03-01T04:00:00+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "1,900 homes (momentary), about 600 out for hours; only lead for the week",
+        "runners_up": []
+      }
+    },
+    "2023-W10": {
+      "pick": {
+        "date": "2023-03-10",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "crow",
+        "place": {
+          "city": "Alexandria",
+          "region": "VA",
+          "country": "US"
+        },
+        "customers": 11853,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "an investigation found a crow flew into a critical power line",
+          "A crow that flew into a line affected 11,853 customers this morning"
+        ],
+        "articles": [
+          {
+            "url": "https://www.alxnow.com/2023/03/10/lynhaven-and-parts-of-del-ray-hit-with-power-outage/",
+            "title": "Wayward crow behind Potomac and Del Ray power outage this morning",
+            "publisher": "ALXnow",
+            "published": "2023-03-10T14:25:30+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "11,853 customers, all restored within 58 minutes (upper bound); only lead for the week",
+        "runners_up": []
+      }
+    },
+    "2023-W11": {
+      "pick": null,
+      "why_empty": "no leads; about 5 searches (squirrel/raccoon/bird/animal, mid-March 2023, US/AU/UK) found nothing dated in the week. An SA Power Networks page mentions bat outages of 30,000+ customers on a March 2023 weekend, but it could not be read and has no date"
+    },
+    "2023-W12": {
+      "pick": null,
+      "why_empty": "no leads; searches for 20-26 March 2023 animal outages found nothing dated in the week"
+    },
+    "2023-W13": {
+      "pick": {
+        "date": "2023-03-30",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Hatfield",
+          "region": "PA",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "caused by a squirrel making contact at our utility connection with PPL",
+          "damage was done to wires and other distribution equipment throughout the Borough"
+        ],
+        "articles": [
+          {
+            "url": "https://hatfieldborough.com/resources/news/article/?id=3868",
+            "title": "Power Outage- March 30, 2023",
+            "publisher": "Hatfield Borough",
+            "read": true
+          }
+        ],
+        "rank_note": "borough-wide outage, restored in 3h15-3h30 (upper bound); no count given. Weak pick: only qualifying outage found for the week, municipal notice only",
+        "runners_up": []
+      }
+    }
+  }
+}

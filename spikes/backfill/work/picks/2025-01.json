@@ -1,0 +1,114 @@
+{
+  "unit": "2025-01",
+  "searches": 22,
+  "weeks": {
+    "2025-W01": {
+      "pick": {
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2025-01-02",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Redding",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": 2758,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "confidence": 0.9,
+        "evidence": [
+          "a squirrel entered the high-voltage area at their Waldon Street Substation",
+          "four recorded power outages affecting a total of 2,758 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://krcrtv.com/news/local/redding-power-outage-reu-update-breaking-news-redding-electric-utility-map-outage-center-update",
+            "title": "Squirrel causes thousands to lose power in Redding on Thursday",
+            "publisher": "KRCR",
+            "published": "2025-01-02T21:06:24.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.yahoo.com/news/more-2-700-reu-customers-220610768.html",
+            "title": "Squirrel knocks out power to more than 2,700 REU customers on Thursday",
+            "publisher": "Yahoo News (Redding Record Searchlight)",
+            "published": "2025-01-03T16:27:27Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,758 customers of Redding Electric Utility for under 2 hours; only readable animal outage found for the week",
+        "runners_up": []
+      }
+    },
+    "2025-W02": {
+      "pick": null,
+      "why_empty": "Only lead was a Woody Point (QLD) possum outage named in the same Moreton Daily story as the 8 Dec 2024 one, which is the 2024-W49 pick; no other story, no count."
+    },
+    "2025-W03": {
+      "pick": null,
+      "why_empty": "No lead on the list. Searches found one outage (SLEMCO, St. Landry Parish LA, 13 Jan, nearly 3,000 customers, small animal/bird at Grand Prairie substation) but both stories (KATC, KADN) returned 404/no text, so it is not picked"
+    },
+    "2025-W04": {
+      "pick": {
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2025-01-26",
+        "date_basis": "text",
+        "agent": "rat",
+        "animal_text": "rat",
+        "place": {
+          "city": "Puyallup",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": 2800,
+        "customers_unit": "residents",
+        "duration_min": 290,
+        "confidence": 0.85,
+        "evidence": [
+          "One rat caused nearly 3,000 residents to lose power Sunday in Puyallup",
+          "The rest had their power restored about 7:20 p.m. Sunday."
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/why-did-nearly-3-000-213955191.html",
+            "title": "Why did nearly 3,000 Puyallup residents lose power Sunday? Here’s what we found out",
+            "publisher": "Yahoo News (The News Tribune)",
+            "published": "2025-01-27T21:39:55Z",
+            "read": true
+          }
+        ],
+        "rank_note": "More than 2,800 residents for about 5 hours (start ~2:30 p.m., last 123 back 7:20 p.m.); Whanganui bird strike was 619 properties. Found by search, not on the list. Traffic signals on Meridian Ave 'appeared' affected; the hospital kept power",
+        "runners_up": [
+          {
+            "date": "2025-01-26",
+            "place": "Whanganui, NZ",
+            "animal": "bird",
+            "customers": 619,
+            "url": "https://www.nzherald.co.nz/whanganui-chronicle/news/power-cuts-hit-1100-whanganui-properties-disrupt-businesses/BGXNDUR4DRDNFJEI2KGTLTV5UY",
+            "title": "Power cuts hit 1100 Whanganui properties, disrupt businesses"
+          },
+          {
+            "date": "2025-01-21",
+            "place": "San Antonio, TX, US",
+            "animal": "bird",
+            "customers": 2800,
+            "url": "https://www.mysanantonio.com/news/weather/article/cps-energy-outage-20040551.php",
+            "title": "CPS Energy restores power to thousands after animal causes outage"
+          }
+        ]
+      }
+    },
+    "2025-W05": {
+      "pick": null,
+      "why_empty": "No lead on the list; month-specific searches across squirrel, raccoon, bird, possum and snake found nothing dated 27 Jan-2 Feb 2025"
+    }
+  }
+}

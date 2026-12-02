@@ -1,0 +1,150 @@
+{
+  "unit": "2025-02",
+  "searches": 14,
+  "weeks": {
+    "2025-W06": {
+      "pick": {
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2025-02-09",
+        "date_basis": "text",
+        "agent": "monkey",
+        "animal_text": "monkey",
+        "place": {
+          "city": "Panadura",
+          "country": "LK"
+        },
+        "customers": 22000000,
+        "customers_unit": "residents",
+        "duration_min": 660,
+        "confidence": 0.85,
+        "evidence": [
+          "A monkey has come into contact with our grid transformer",
+          "an islandwide power outage hit the districts at around 10.45 am",
+          "fully restored power by 9.45 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.dailymirror.lk/breaking-news/Even-a-monkey-can-cause-an-islandwide-blackout-to-Sri-Lanka-s-outdated-grid/108-302042",
+            "title": "Even a monkey can cause an islandwide blackout to Sri Lanka's outdated grid",
+            "publisher": "Daily Mirror (Sri Lanka)",
+            "published": "2025-02-10",
+            "read": true
+          },
+          {
+            "url": "https://www.popsci.com/environment/sri-lanka-monkey-blackout/",
+            "title": "Fighting monkeys cause nationwide blackout in Sri Lanka",
+            "publisher": "Popular Science",
+            "published": "2025-02-10T13:57:01-05:00",
+            "read": true
+          },
+          {
+            "url": "https://www.aa.com.tr/en/energy/general/monkey-triggers-nationwide-power-outage-in-sri-lanka/47407",
+            "title": "Monkey triggers nationwide power outage in Sri Lanka",
+            "publisher": "Anadolu Agency",
+            "read": true
+          },
+          {
+            "url": "https://www.upi.com/Odd_News/2025/02/10/srilanka-blackout-monkey-Colombo-Sri-Lanka/5501739212048/",
+            "title": "Sri Lanka blackout blamed on monkey",
+            "publisher": "UPI",
+            "published": "2025-02-10",
+            "read": false
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.upi.com/Odd_News/2025/02/10/srilanka-blackout-monkey-Colombo-Sri-Lanka/5501739212048/",
+            "reason": "BLOCKED (403)"
+          }
+        ],
+        "rank_note": "Nationwide blackout, 22 million residents, about 11 hours to full restoration; next best Toronto squirrel, up to 5,000 customers. The Energy Minister blamed the monkey; Daily Mirror notes a plant guard and residents doubted it (they heard an explosion). Duration = 10.45 a.m. start (Daily Mirror; Popsci says 11:00) to 9.45 p.m. full restoration (Anadolu)",
+        "runners_up": [
+          {
+            "date": "2025-02-05",
+            "place": "Toronto, ON, CA",
+            "animal": "squirrel",
+            "customers": 5000,
+            "url": "https://www.cbc.ca/news/canada/toronto/power-outage-part-of-downtown-toronto-1.7451413",
+            "title": "Squirrel to blame for power outage in part of downtown Toronto, Hydro One says"
+          }
+        ]
+      }
+    },
+    "2025-W07": {
+      "pick": null,
+      "why_empty": "No lead on the list; searches (squirrel, raccoon, bird, possum, snake, UK/IE/AU/NZ) found nothing dated 10-16 Feb 2025"
+    },
+    "2025-W08": {
+      "pick": {
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2025-02-23",
+        "date_basis": "text",
+        "agent": "possum",
+        "animal_text": "possum",
+        "place": {
+          "city": "Mayfield",
+          "region": "NSW",
+          "country": "AU"
+        },
+        "customers": 2000,
+        "customers_unit": "homes",
+        "duration_min": 45,
+        "confidence": 0.9,
+        "evidence": [
+          "a possum had hit the wires on Macquarie and Fitzroy streets",
+          "Ausgrid worked to restore power to 2000 homes"
+        ],
+        "articles": [
+          {
+            "url": "https://www.newcastleherald.com.au/story/8899704/possum-causes-early-morning-power-outage-in-mayfield/",
+            "title": "Possum puts out power for thousands in Mayfield",
+            "publisher": "Newcastle Herald",
+            "published": "2025-02-23T03:16:00+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "2,000 homes for 45 minutes (4.15-5 a.m.); only lead for the week. Story is partly paywalled; facts above were in the readable text",
+        "runners_up": []
+      }
+    },
+    "2025-W09": {
+      "pick": {
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2025-02-25",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Harborcreek",
+          "region": "PA",
+          "country": "US"
+        },
+        "customers": 3900,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "confidence": 0.85,
+        "evidence": [
+          "a squirrel got into equipment at a substation",
+          "3,900 customers in the Harborcreek, Wesleyville and east Erie area did not have power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/nearly-4k-penelec-customers-without-215210187.html",
+            "title": "Nearly 4K Penelec customers without power due to squirrel-related incident",
+            "publisher": "Yahoo News",
+            "published": "2025-02-25T21:52:10Z",
+            "read": true
+          }
+        ],
+        "rank_note": "3,900 Penelec customers from about 7:40 a.m., restoration time not stated; only lead for the week. Yahoo copy of an Erie TV story; original not found",
+        "runners_up": []
+      }
+    }
+  }
+}

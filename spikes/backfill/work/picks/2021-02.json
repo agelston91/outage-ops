@@ -1,0 +1,128 @@
+{
+  "unit": "2021-02",
+  "searches": 12,
+  "weeks": {
+    "2021-W05": {
+      "pick": {
+        "date": "2021-02-07",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Ashland",
+          "region": "OR",
+          "country": "US"
+        },
+        "customers": 890,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a squirrel got into some of the equipment",
+          "as many as 890 customers",
+          "power was restored by 12:20 pm"
+        ],
+        "articles": [
+          {
+            "url": "https://ktvl.com/news/local/power-outage-affects-hundreds-of-resident-in-ashland-on-super-bowl-sunday",
+            "title": "Mischievous squirrel causes power outages to hundreds within hours of Super Bowl",
+            "publisher": "KTVL",
+            "published": "2021-02-07T19:48:42.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Only animal outage found for the week: up to 890 Pacific Power customers on Super Bowl Sunday morning; no runner-up found",
+        "runners_up": []
+      }
+    },
+    "2021-W06": {
+      "pick": null,
+      "why_empty": "Only lead (Santa Rosa, 8 Feb) was a rodent named as a possible cause by the fire department, not the utility; doesn't qualify."
+    },
+    "2021-W07": {
+      "pick": {
+        "date": "2021-02-19",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoons",
+        "place": {
+          "city": "Angola",
+          "region": "IN",
+          "country": "US"
+        },
+        "customers": 4800,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "Two raccoons that caused extensive damage to a substation",
+          "Over 4,800 NIPSCO customers lost their power",
+          "power was restored at around 10:00 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://wtvbam.com/2021/02/19/103902/",
+            "title": "Raccoons blamed for Angola power outage leaving 4,800 without lights",
+            "publisher": "WTVB",
+            "published": "2021-02-20T00:49:43+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "4,800 NIPSCO customers from mid-afternoon to about 10 p.m. in freezing weather, traffic lights out; the other W07 leads were Texas storm stories (animals harmed, not causing outages)",
+        "runners_up": []
+      }
+    },
+    "2021-W08": {
+      "pick": {
+        "date": "2021-02-25",
+        "date_basis": "published",
+        "agent": "bat",
+        "animal_text": "grey-headed flying fox",
+        "place": {
+          "city": "Klemzig",
+          "region": "SA",
+          "country": "AU"
+        },
+        "customers": 2000,
+        "customers_unit": "homes",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "nearly 2,000 homes at Klemzig were without power",
+          "about 25 hour or two-hour long outages"
+        ],
+        "articles": [
+          {
+            "url": "https://www.abc.net.au/news/2021-02-25/colony-of-fruit-bats-cause-power-outages-in-adelaide/13190954",
+            "title": "Growing colony of fruit bats causing more power outages in Adelaide",
+            "publisher": "ABC News",
+            "published": "2021-02-24T23:52:59+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Nearly 2,000 homes at Klemzig (SA Power Networks, bat tangled in lines); day not given, so dated by the story. A bigger lead (Murfreesboro bird, about 8,800) could not be read",
+        "runners_up": [
+          {
+            "date": "2021-02-28",
+            "place": "Murfreesboro, TN, US",
+            "animal": "bird",
+            "customers": 8800,
+            "url": "https://www.wkrn.com/news/bird-causes-thousands-to-be-without-power-in-murfreesboro/",
+            "title": "Bird causes thousands to be without power in Murfreesboro"
+          }
+        ]
+      }
+    }
+  }
+}

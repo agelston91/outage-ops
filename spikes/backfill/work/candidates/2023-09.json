@@ -1,0 +1,126 @@
+{
+  "unit": "2023-09",
+  "candidates": [
+    {
+      "week": "2023-W36",
+      "date": "2023-09-04",
+      "place": "Mason, OH, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": 25,
+      "targets": [
+        "business"
+      ],
+      "fire": false,
+      "url": "https://www.fox19.com/2023/09/04/kings-island-briefly-loses-power/",
+      "title": "Squirrel behind brief power outage at Kings Island",
+      "status": "pick",
+      "note": "no count"
+    },
+    {
+      "week": "2023-W36",
+      "date": "2023-09-10",
+      "place": "Oakdale, NY, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.suffolkcountynews.net/stories/doomed-squirrel-allegedly-causes-two-hour-power-outage,93410",
+      "title": "Doomed squirrel allegedly causes two-hour power outage",
+      "status": "other",
+      "note": "paywalled; small neighbourhood"
+    },
+    {
+      "week": "2023-W37",
+      "date": "2023-09-16",
+      "place": "Missoula, MT, US",
+      "animal": "squirrel",
+      "customers": 15000,
+      "duration_min": 45,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.mtpr.org/montana-news/2023-09-18/squirrels-take-out-thousands-of-missoula-residents-electricity",
+      "title": "Squirrels take out thousands of Missoula residents’ electricity",
+      "status": "pick",
+      "note": "three outages 16-17 Sep"
+    },
+    {
+      "week": "2023-W37",
+      "date": "2023-09-15",
+      "place": "Northwest Portland, OR, US",
+      "animal": "unidentified",
+      "customers": 10000,
+      "duration_min": 360,
+      "targets": [
+        "traffic_signals",
+        "retail"
+      ],
+      "fire": false,
+      "url": "https://www.kgw.com/article/news/local/power-outage-northwest-portland-impacts-thousands-pge-customers/283-a013c79e-d55c-4ed9-aa49-54fe5451ac8a",
+      "title": "Power restored after outage impacts thousands in Northwest Portland Friday night",
+      "status": "runner_up",
+      "note": "PGE said animal contact"
+    },
+    {
+      "week": "2023-W37",
+      "date": "2023-09-13",
+      "place": "Centerville, OH, US",
+      "animal": "bird",
+      "customers": 6723,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.whio.com/news/local/nearly-7000-without-power-montgomery-county/GB2TEYZL2NGPLK6JHCOO2KCKME/",
+      "title": "UPDATE: ‘Large bird’ causes thousands to be without power in Montgomery County",
+      "status": "runner_up",
+      "note": "AES Ohio large bird at Yankee Street substation; seen in search only"
+    },
+    {
+      "week": "2023-W39",
+      "date": "2023-09-30",
+      "place": "Seoul, KR",
+      "animal": "bird",
+      "customers": 483,
+      "duration_min": 240,
+      "targets": [],
+      "fire": false,
+      "url": "https://view.asiae.co.kr/en/article/2023093020390657515",
+      "title": "483 Households in Seoul Suddenly Lose Power... What About the Crow, the Main Cause of the Outage?",
+      "status": "pick",
+      "note": "households"
+    },
+    {
+      "week": "2023-W39",
+      "date": "2023-09-26",
+      "place": "Kirksville, MO, US",
+      "animal": "bird",
+      "customers": 1000,
+      "duration_min": 80,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://ktvo.com/news/local/power-outage-causes-businesses-households-traffic-lights-to-lose-power",
+      "title": "Unexpected bird incident causes power outage for over 1,000 Kirksville residents",
+      "status": "unreadable",
+      "note": "KTVO returned 404 to the reader; details from search snippet only; Ameren said bird in substation"
+    },
+    {
+      "week": "2023-W39",
+      "date": "2023-09-28",
+      "place": "New Westminster, BC, CA",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://newwestanchor.com/p/squirrel-power-outage-thursday-september-28-2023",
+      "title": "Squirrel to blame for outages in multiple New West neighbourhoods",
+      "status": "runner_up",
+      "note": "no count; city said squirrel at BC Hydro substation"
+    }
+  ]
+}

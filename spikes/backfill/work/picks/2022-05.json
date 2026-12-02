@@ -1,0 +1,144 @@
+{
+  "unit": "2022-05",
+  "searches": 9,
+  "weeks": {
+    "2022-W18": {
+      "pick": {
+        "date": "2022-05-05",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal, possibly a squirrel",
+        "place": {
+          "city": "Salt Lake City",
+          "region": "UT",
+          "country": "US"
+        },
+        "customers": 5000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "an animal, possibly a squirrel, got into the electrical equipment",
+          "RMP reported the issue was due to \"animal interference.\"",
+          "The outage affected over 5,000 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.fox13now.com/news/local-news/large-power-outage-in-salt-lake-city-south-salt-lake-causing-traffic-issues",
+            "title": "Animal causes large power outage in Salt Lake City, South Salt Lake",
+            "publisher": "FOX 13 News Utah",
+            "published": "2022-05-05",
+            "read": true
+          },
+          {
+            "url": "https://kutv.com/news/local/south-salt-lake-power-outage-affecting-thousands",
+            "title": "South Salt Lake power back on after 'animal interference'",
+            "publisher": "KUTV",
+            "published": "2022-05-05T17:02:47.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Rocky Mountain Power: over 5,000 customers, about 9:30 to 11 a.m., traffic signals out; Lake Country BC osprey outages same week gave only \"thousands\" (3,500 in an unreadable headline). A Davis County UT \"animal interference\" outage of just over 5,000 (4 May, per KUTV) was not read. Species is a guess (squirrel); the utility said \"animal interference\".",
+        "runners_up": [
+          {
+            "date": "2022-05-06",
+            "place": "Lake Country, BC, CA",
+            "animal": "bird",
+            "customers": 3500,
+            "url": "https://www.ctvnews.ca/vancouver/article/nesting-birds-to-blame-for-days-of-power-outages-impacting-thousands-of-british-columbians/",
+            "title": "Nesting birds to blame for days of power outages impacting thousands of British Columbians"
+          },
+          {
+            "date": "2022-05-05",
+            "place": "Ithaca, NY, US",
+            "animal": "squirrel",
+            "customers": 662,
+            "url": "https://ithacavoice.org/2022/05/power-outages-throughout-city-of-ithaca-nyseg-responding/",
+            "title": "Update: Squirrel's meddling causes Ithaca power outage"
+          }
+        ]
+      }
+    },
+    "2022-W19": {
+      "pick": {
+        "date": "2022-05-12",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "osprey",
+        "place": {
+          "city": "Lake Country",
+          "region": "BC",
+          "country": "CA"
+        },
+        "customers": 3500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "business"
+        ],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "More than 3,500 BC Hydro customers were without power on Thursday",
+          "The osprey have been dropping debris and sticks onto the cross arm"
+        ],
+        "articles": [
+          {
+            "url": "https://globalnews.ca/news/8832001/fourth-power-outage-10-days-lake-country-osprey-nesting",
+            "title": "Fourth Lake Country power outage within 10 days due to osprey nesting",
+            "publisher": "Global News",
+            "published": "2022-05-12T21:10:08-04:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only lead for the week: more than 3,500 BC Hydro customers on Thursday 12 May, fourth osprey outage in 10 days; shops closed; pole fires mentioned.",
+        "runners_up": []
+      }
+    },
+    "2022-W20": {
+      "pick": null,
+      "why_empty": "No leads; about 7 searches (animal contact, squirrel, raccoon, birds) found no dated animal outage in 16-22 May 2022; a Watertown WI raccoon outage (5,200) had no year and was seen only on a 2026 page"
+    },
+    "2022-W21": {
+      "pick": {
+        "date": "2022-05-27",
+        "date_basis": "text",
+        "agent": "rat",
+        "animal_text": "rat",
+        "place": {
+          "city": "Hilo",
+          "region": "HI",
+          "country": "US"
+        },
+        "customers": 2709,
+        "customers_unit": "customers",
+        "duration_min": 185,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "Okinaka said a rat caught in equipment was to blame.",
+          "affected 2,709 electric customers"
+        ],
+        "articles": [
+          {
+            "url": "https://bigislandnow.com/2022/05/27/early-morning-power-outage-in-hilo-affects-2700-customers/",
+            "title": "Early Morning Power Outage in Hilo Affects 2,700 Customers",
+            "publisher": "Big Island Now",
+            "published": "2022-05-27T16:38:27-10:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only lead for the week: 2,709 Hawaiian Electric customers, 12:49 a.m. to 3:54 a.m.",
+        "runners_up": []
+      }
+    }
+  }
+}

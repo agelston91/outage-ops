@@ -1,0 +1,79 @@
+{
+  "unit": "2023-04",
+  "candidates": [
+    {
+      "week": "2023-W14",
+      "date": "2023-04-06",
+      "place": "Landis, NC, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [
+        "government"
+      ],
+      "fire": false,
+      "url": "https://salisburypost.com/?p=598775",
+      "title": "Landis experiences power outages",
+      "status": "pick",
+      "note": "Duke Energy: squirrel got into the substation feeding Landis; no count"
+    },
+    {
+      "week": "2023-W14",
+      "date": "2023-04-06",
+      "place": "Wake Forest, NC, US",
+      "animal": "squirrel",
+      "customers": 1200,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wakeforestnc.gov/node/5042",
+      "title": "Wake Forest Power responding to significant power outage",
+      "status": "rejected",
+      "note": "Town page has no date; search summary says 6 April 2023 but unverified"
+    },
+    {
+      "week": "2023-W14",
+      "date": "2023-04-06",
+      "place": "Waukesha, WI, US",
+      "animal": "bird",
+      "customers": 1437,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.fox6now.com/news/bird-flew-into-power-line-knocking-out-power-to-more-than-1000-in-waukesha.amp",
+      "title": "Bird flew into power line, knocking out power to more than 1,000 in Waukesha",
+      "status": "rejected",
+      "note": "Published 2016, not 2023"
+    },
+    {
+      "week": "2023-W16",
+      "date": "2023-04-17",
+      "place": "Vancouver, BC, CA",
+      "animal": "eagle",
+      "customers": 1600,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://dailyhive.com/vancouver/eagle-bc-hydro-power-outage",
+      "title": "An eagle knocked out power to some hydro customers in Vancouver",
+      "status": "pick",
+      "note": "BC Hydro; just after 8 am to after 1 pm"
+    },
+    {
+      "week": "2023-W16",
+      "date": "2023-04-18",
+      "place": "Greater Sudbury, ON, CA",
+      "animal": "squirrel",
+      "customers": 1575,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.sudbury.com/local-news/more-than-2000-area-hydro-one-customers-without-power-this-morning-3642826",
+      "title": "Updated: Power now restored to all area Hydro One customers; outage caused by squirrel",
+      "status": "rejected",
+      "note": "Published 2021, not 2023"
+    }
+  ]
+}

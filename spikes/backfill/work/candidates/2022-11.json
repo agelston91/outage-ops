@@ -1,0 +1,49 @@
+{
+  "unit": "2022-11",
+  "candidates": [
+    {
+      "week": "2022-W44",
+      "date": "2022-11-02",
+      "place": "Floyd County, IN, US",
+      "animal": "squirrel",
+      "customers": 9500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.whas11.com/article/news/local/indiana/power-floyd-county-duke-energy-indiana/417-87e7afc4-8c24-4842-9cf1-d658b9b65971",
+      "title": "Indiana customers have energy again, Duke Energy says",
+      "status": "pick",
+      "note": "Duke Energy; restored later that day"
+    },
+    {
+      "week": "2022-W45",
+      "date": "2022-11-10",
+      "place": "Pulaski County, KY, US",
+      "animal": "squirrel",
+      "customers": 2100,
+      "duration_min": 150,
+      "targets": [],
+      "fire": false,
+      "url": "https://news.yahoo.com/squirrel-caused-thursday-power-problems-232600309.html",
+      "title": "Squirrel caused Thursday power problems for some Pulaskians",
+      "status": "pick",
+      "note": "South Kentucky RECC; 2.5 hours; members counted"
+    },
+    {
+      "week": "2022-W45",
+      "date": "2022-11-13",
+      "place": "Falmouth, ME, US",
+      "animal": "squirrel",
+      "customers": 880,
+      "duration_min": 80,
+      "targets": [
+        "business"
+      ],
+      "fire": false,
+      "url": "https://www.pressherald.com/2022/11/13/power-outage-restored-in-falmouth/",
+      "title": "Squirrel blamed for power outage in Falmouth Sunday morning",
+      "status": "runner_up",
+      "note": "CMP; 9:40 to about 11 a.m."
+    }
+  ]
+}

@@ -1,0 +1,105 @@
+{
+  "unit": "2025-11",
+  "candidates": [
+    {
+      "week": "2025-W45",
+      "date": "2025-11-06",
+      "place": "Sandbach, ENG, GB",
+      "animal": "wildlife",
+      "customers": null,
+      "duration_min": 97,
+      "targets": [],
+      "fire": false,
+      "url": "https://sandbach.nub.news/news/local-news/wildlife-has-been-blamed-for-a-power-cut-involving-thousands-of-homes-in-sandbach-278039",
+      "title": "Wildlife has been blamed for a power cut involving thousands of homes in Sandbach",
+      "status": "pick",
+      "note": "\"Thousands of homes\" in CW1/CW11 with no exact count (SP Energy Networks blamed wildlife); the only other lead is a Milpitas outage from an electrocuted eagle with no count. Fault 13:08, last customers back 14:45 (most within 2 minutes)"
+    },
+    {
+      "week": "2025-W45",
+      "date": "2025-11-03",
+      "place": "Milpitas, CA, US",
+      "animal": "bald eagle",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.aol.com/news/beloved-eagle-school-mascot-electrocuted-110000868.html",
+      "title": "Beloved eagle, a school mascot, electrocuted on power lines above Bay Area elementary school",
+      "status": "runner_up",
+      "note": "Read; PG&E outage about 9pm caused by eagle, no count"
+    },
+    {
+      "week": "2025-W46",
+      "date": "2025-11-12",
+      "place": "Esslingen am Neckar, Baden-Württemberg, DE",
+      "animal": "Marder",
+      "customers": 17000,
+      "duration_min": 7,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.stuttgarter-zeitung.de/lokales/esslingen/17000-haushalte-stromausfall-marder-esslingen-ostfildern-denkendorf-78878743.html",
+      "title": "Tier legt ganzes Stromnetz lahm",
+      "status": "pick",
+      "note": "About 17,000 households (Netze BW estimate), 00:58 to 01:05; the only lead for the week. Date: the story (18 Nov) says Wednesday, resolved to 12 Nov; reviewer may want to confirm"
+    },
+    {
+      "week": "2025-W47",
+      "date": "2025-11-18",
+      "place": "Omaha, NE, US",
+      "animal": "animal",
+      "customers": 1000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://whoradio.iheart.com/content/2025-11-18-omaha-power-outage-update/",
+      "title": "Omaha Power Outage Update",
+      "status": "pick",
+      "note": "About 1,000 OPPD customers (animal unnamed); the other lead, a squirrel at a Vestal NY mall, was a 2.5-hour brownout for a few tenants"
+    },
+    {
+      "week": "2025-W47",
+      "date": "2025-11-23",
+      "place": "Vestal, NY, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wbng.com/2025/11/25/squirrel-causes-electrical-brownout-town-square-mall/",
+      "title": "Squirrel causes electrical brownout at Town Square Mall",
+      "status": "runner_up",
+      "note": "Read; minor brownout for mall tenants"
+    },
+    {
+      "week": "2025-W48",
+      "date": "2025-11-30",
+      "place": "Bangor, ME, US",
+      "animal": "squirrel",
+      "customers": 3251,
+      "duration_min": null,
+      "targets": [
+        "airport"
+      ],
+      "fire": false,
+      "url": "https://www.bangordailynews.com/2025/11/30/bangor/more-than-3200-without-electricity-bangor/",
+      "title": "Squirrel triggers Bangor outage that left 3,200 without power",
+      "status": "pick",
+      "note": "3,251 Versant customers incl. Bangor International Airport; next best 1,777 (We Energies, Thanksgiving)"
+    },
+    {
+      "week": "2025-W48",
+      "date": "2025-11-27",
+      "place": "Wisconsin, US",
+      "animal": "squirrel",
+      "customers": 1777,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/articles/3-300-energies-customers-st-204956633.html",
+      "title": "Squirrel causes power outage for 1,700 We Energies customers on Thanksgiving",
+      "status": "other",
+      "note": "Found in search, not read; Thanksgiving, We Energies"
+    }
+  ]
+}

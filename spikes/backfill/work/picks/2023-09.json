@@ -1,0 +1,143 @@
+{
+  "unit": "2023-09",
+  "searches": 0,
+  "weeks": {
+    "2023-W36": {
+      "pick": {
+        "date": "2023-09-04",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Kings Island",
+          "region": "OH",
+          "country": "US"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": 25,
+        "targets": [
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "the outage was caused by a squirrel that got into their substation",
+          "power was restored at 9:55 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.fox19.com/2023/09/04/kings-island-briefly-loses-power/",
+            "title": "Squirrel behind brief power outage at Kings Island",
+            "publisher": "FOX19",
+            "published": "2023-09-04T14:26:10.831Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Only readable lead; no count; Kings Island amusement park (Warren County) lost power about 9:30 to 9:55 a.m.; an Oakdale NY squirrel outage on 10 Sep is paywalled with no count",
+        "runners_up": []
+      }
+    },
+    "2023-W37": {
+      "pick": {
+        "date": "2023-09-16",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrels",
+        "place": {
+          "city": "Missoula",
+          "region": "MT",
+          "country": "US"
+        },
+        "customers": 15000,
+        "customers_unit": "customers",
+        "duration_min": 45,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "after a squirrel damaged a local substation",
+          "nearly 15,000 NorthWestern Energy customers lost power for roughly 45 minutes"
+        ],
+        "articles": [
+          {
+            "url": "https://www.mtpr.org/montana-news/2023-09-18/squirrels-take-out-thousands-of-missoula-residents-electricity",
+            "title": "Squirrels take out thousands of Missoula residents’ electricity",
+            "publisher": "Montana Public Radio",
+            "published": "2023-09-18",
+            "read": true
+          }
+        ],
+        "rank_note": "Nearly 15,000 customers for about 45 min at one point; three squirrel outages 16-17 Sep and the story does not say which day had the peak (dated the first, Sat 16 Sep); next best Portland OR animal contact 10,000+ for about 6 hours",
+        "runners_up": [
+          {
+            "date": "2023-09-15",
+            "place": "Northwest Portland, OR, US",
+            "animal": "unidentified",
+            "customers": 10000,
+            "url": "https://www.kgw.com/article/news/local/power-outage-northwest-portland-impacts-thousands-pge-customers/283-a013c79e-d55c-4ed9-aa49-54fe5451ac8a",
+            "title": "Power restored after outage impacts thousands in Northwest Portland Friday night"
+          },
+          {
+            "date": "2023-09-13",
+            "place": "Centerville, OH, US",
+            "animal": "bird",
+            "customers": 6723,
+            "url": "https://www.whio.com/news/local/nearly-7000-without-power-montgomery-county/GB2TEYZL2NGPLK6JHCOO2KCKME/",
+            "title": "UPDATE: ‘Large bird’ causes thousands to be without power in Montgomery County"
+          }
+        ]
+      }
+    },
+    "2023-W38": {
+      "pick": null,
+      "why_empty": "No leads. About 8 searches (squirrel, bird, raccoon, Canada, 18-24 Sep) found nothing in the week; Dayton (13 Sep) and Missoula/Portland (15-17 Sep) are W37, Kirksville (26 Sep) and New Westminster (28 Sep) are W39"
+    },
+    "2023-W39": {
+      "pick": {
+        "date": "2023-09-30",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "crow",
+        "place": {
+          "city": "Seoul",
+          "region": "Seoul",
+          "country": "KR"
+        },
+        "customers": 483,
+        "customers_unit": "households",
+        "duration_min": 240,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "A crow perched on a utility pole and touched the power lines",
+          "483 households in the Oryu-dong area of Guro-gu, Seoul"
+        ],
+        "articles": [
+          {
+            "url": "https://view.asiae.co.kr/en/article/2023093020390657515",
+            "title": "483 Households in Seoul Suddenly Lose Power... What About the Crow, the Main Cause of the Outage?",
+            "publisher": "The Asia Business Daily",
+            "published": "2023-09-30T20:49:45+09:00",
+            "read": true
+          }
+        ],
+        "rank_note": "483 households for about 4 hours (12:30 to 16:30), KEPCO blames a crow. Kirksville MO bird at substation, 1,000+ customers (26 Sep, W39) could not be read (KTVO 404) so not picked; New Westminster BC squirrel 28 Sep has no count",
+        "runners_up": [
+          {
+            "date": "2023-09-28",
+            "place": "New Westminster, BC, CA",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://newwestanchor.com/p/squirrel-power-outage-thursday-september-28-2023",
+            "title": "Squirrel to blame for outages in multiple New West neighbourhoods"
+          }
+        ]
+      }
+    }
+  }
+}

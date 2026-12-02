@@ -1,0 +1,202 @@
+{
+  "unit": "2024-03",
+  "searches": 8,
+  "weeks": {
+    "2024-W10": {
+      "pick": {
+        "date": "2024-03-04",
+        "date_basis": "text",
+        "agent": "cat",
+        "animal_text": "stray cat",
+        "place": {
+          "city": "Puerto Princesa",
+          "region": "Palawan",
+          "country": "PH"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a stray cat got electrocuted inside a major power plant",
+          "causing a blackout in this city and seven other municipalities"
+        ],
+        "articles": [
+          {
+            "url": "https://www.manilatimes.net/2024/03/05/regions/cat-causes-blackout-in-palawan/1935389",
+            "title": "Cat causes blackout in Palawan",
+            "publisher": "The Manila Times",
+            "published": "2024-03-05T00:05:00+08:00",
+            "read": true
+          },
+          {
+            "url": "https://www.pna.gov.ph/articles/1220061",
+            "title": "Cat causes blackout in parts of Palawan",
+            "publisher": "Philippine News Agency",
+            "read": false
+          }
+        ],
+        "rank_note": "Blackout of Puerto Princesa City and 7 other municipalities from about 4:46 am (cascade trip of 5 plants); no count. Next best Innisfil raccoon was a planned shutoff.",
+        "runners_up": [
+          {
+            "date": "2024-03-05",
+            "place": "Innisfil, ON, CA",
+            "animal": "raccoon",
+            "customers": null,
+            "url": "https://www.upi.com/Odd_News/2024/03/05/caanada-Innisfil-Ontario-raccoon-pole/2221709659557/",
+            "title": "Watch: Stranded raccoon rescued from atop utility pole after two days"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.pna.gov.ph/articles/1220061",
+            "reason": "HTTP 404"
+          },
+          {
+            "url": "https://palawan-news.com/cat-triggers-total-blackout-in-puerto-princesa-city-7-palawan-towns/",
+            "reason": "BLOCKED 403"
+          }
+        ]
+      }
+    },
+    "2024-W11": {
+      "pick": {
+        "date": "2024-03-15",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Elmira",
+          "region": "NY",
+          "country": "US"
+        },
+        "customers": 800,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a squirrel had chewed through the wires at the substation",
+          "left downtown and around 800 customers in the dark Friday morning"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/squirrel-causes-elmira-power-outage-154153394.html",
+            "title": "Squirrel causes Elmira power outage on Friday",
+            "publisher": "WETM (via Yahoo News)",
+            "published": "2024-03-15T15:41:53Z",
+            "read": true
+          },
+          {
+            "url": "https://www.mytwintiers.com/news-cat/local-news/squirrel-causes-elmira-power-outage-on-friday/",
+            "title": "Squirrel causes Elmira power outage on Friday",
+            "publisher": "WETM 18 News",
+            "read": false
+          }
+        ],
+        "rank_note": "About 800 customers plus downtown signals out; only lead for the week",
+        "runners_up": [],
+        "unreadable": [
+          {
+            "url": "https://www.mytwintiers.com/news-cat/local-news/squirrel-causes-elmira-power-outage-on-friday/",
+            "reason": "BLOCKED 403 (read Yahoo copy)"
+          }
+        ]
+      }
+    },
+    "2024-W12": {
+      "pick": {
+        "date": "2024-03-21",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Sault Ste. Marie",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 10000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.95,
+        "evidence": [
+          "A raccoon managed to get into the station and climbed on top",
+          "impacted almost 10,000 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.sootoday.com/local-news/how-one-raccoon-shut-down-the-power-and-why-new-smart-grid-couldnt-do-much-about-it-8496173",
+            "title": "How one raccoon shut down the power — and why new smart grid couldn’t do much about it",
+            "publisher": "SooToday",
+            "published": "2024-03-22T18:43:11Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Almost 10,000 customers (30% of the city), restored within an hour; only lead for the week",
+        "runners_up": []
+      }
+    },
+    "2024-W13": {
+      "pick": {
+        "date": "2024-03-29",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "an animal",
+        "place": {
+          "city": "Summit County",
+          "region": "OH",
+          "country": "US"
+        },
+        "customers": 8770,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "caused by an animal coming into contact with substation equipment",
+          "working to restore the remaining 8,770 customers by 5:30 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://spectrumnews1.com/oh/columbus/news/2024/03/29/summit-county-power-outage-animal",
+            "title": "FirstEnergy working to restore Summit County power outage",
+            "publisher": "Spectrum News 1 Ohio",
+            "published": "2024-03-29T15:02:00.000-04:00",
+            "read": true
+          }
+        ],
+        "rank_note": "At least 8,770 customers still out mid-afternoon (peak higher, thousands already restored); next best Boise 3,481 (goose) and Page County VA 1,543 (squirrel). Found by search, not on the dossier; animal unnamed.",
+        "runners_up": [
+          {
+            "date": "2024-03-30",
+            "place": "Boise, ID, US",
+            "animal": "bird",
+            "customers": 3481,
+            "url": "https://ca.news.yahoo.com/boise-area-power-outage-affects-153324625.html",
+            "title": "Power restored after Boise-area outage. Here’s the animal that caused the problem"
+          },
+          {
+            "date": "2024-03-27",
+            "place": "Page County, VA, US",
+            "animal": "squirrel",
+            "customers": 1543,
+            "url": "https://www.whsv.com/2024/03/27/over-1000-without-power-page-county-wednesday-afternoon/",
+            "title": "Over 1,000 without power in Page County Wednesday afternoon"
+          }
+        ]
+      }
+    }
+  }
+}

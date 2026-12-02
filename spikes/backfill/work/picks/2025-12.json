@@ -1,0 +1,102 @@
+{
+  "unit": "2025-12",
+  "searches": 8,
+  "weeks": {
+    "2025-W49": {
+      "pick": null,
+      "why_empty": "Dossier had no leads; about 5 searches (squirrel, raccoon, animal contact, wildlife, Australia/UK operators) found nothing dated to 1-7 Dec 2025."
+    },
+    "2025-W50": {
+      "pick": {
+        "date": "2025-12-10",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Twin Falls",
+          "region": "ID",
+          "country": "US"
+        },
+        "customers": 8381,
+        "customers_unit": "customers",
+        "duration_min": 60,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "One of our friendly woodland creatures got inside a substation",
+          "More than 8,300 Twin Falls businesses and homes experienced a power outage Wednesday"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kmvt.com/news/2025/12/11/squirrel-causes-power-outage-more-than-8300-twin-falls-residents",
+            "title": "Squirrel causes power outage for more than 8,300 Twin Falls residents",
+            "publisher": "KMVT",
+            "published": "2025-12-11",
+            "read": true
+          },
+          {
+            "url": "https://kool965.com/twin-falls-power-outage-december-10/",
+            "title": "Twin Falls Power Outage Affecting 8,300 Homes and Businesses. When Will It Be Back?",
+            "publisher": "KOOL 96.5",
+            "published": "2025-12-10T17:03:49.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "8,381 homes and businesses for about an hour, Idaho Power spokesperson named the squirrel; the only qualifying outage found for the week. Count 8,381 is the outage-map figure in KOOL; KMVT says more than 8,300",
+        "runners_up": []
+      }
+    },
+    "2025-W51": {
+      "pick": null,
+      "why_empty": "One lead (Danbury, CT, 16 Dec, about 3,000 customers): Eversource map briefly said animal contact, then final cause Equipment Damage at a substation, so the animal is not established as the cause. About 4 more searches found nothing else dated 15-21 Dec. A reviewer may want to look at Danbury."
+    },
+    "2025-W52": {
+      "pick": {
+        "date": "2025-12-27",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Williams",
+          "region": "AZ",
+          "country": "US"
+        },
+        "customers": 1200,
+        "customers_unit": "people",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "Officials say the bird came into contact with the equipment.",
+          "APS reported an outage impacting over 1,200 people in Williams."
+        ],
+        "articles": [
+          {
+            "url": "https://www.azfamily.com/2025/12/27/power-restored-after-bird-caused-power-outage-northern-arizona/",
+            "title": "Power restored after bird causes power outage in northern Arizona",
+            "publisher": "AZFamily",
+            "published": "2025-12-27T18:58:12.947Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Over 1,200 people, from just after 7:30 a.m. to just before 1 p.m. in winter; the Tullamore, Ireland lead (4,400) could not be read and its year looks wrong",
+        "runners_up": [
+          {
+            "date": "2025-12-25",
+            "place": "Tullamore, Offaly, IE",
+            "animal": "bird",
+            "customers": 4400,
+            "url": "https://www.offalyexpress.ie/news/home/1386983/bird-strike-confirmed-as-reason-thousands-of-offaly-homes-were-left-without-power.html",
+            "title": "Bird strike confirmed as reason thousands of Offaly homes were left without power"
+          }
+        ]
+      }
+    }
+  }
+}

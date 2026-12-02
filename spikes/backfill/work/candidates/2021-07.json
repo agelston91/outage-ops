@@ -1,0 +1,91 @@
+{
+  "unit": "2021-07",
+  "candidates": [
+    {
+      "week": "2021-W26",
+      "date": "2021-06-28",
+      "place": "St. Albert, AB, CA",
+      "animal": "bird",
+      "customers": 9010,
+      "duration_min": 170,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/edmonton/article/raven-causes-power-outage-for-thousands-in-st-albert-northwest-edmonton/",
+      "title": "Raven causes power outage for thousands in St. Albert, northwest Edmonton",
+      "status": "pick",
+      "note": "9,010 FortisAlberta customers from 2:20 to 5:10 p.m. (plus 363 EPCOR customers in NW Edmonton); the only lead for the week"
+    },
+    {
+      "week": "2021-W27",
+      "date": "2021-07-07",
+      "place": "Bangor, ME, US",
+      "animal": "squirrel",
+      "customers": 7226,
+      "duration_min": 33,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.bangordailynews.com/2021/07/08/bangor/a-squirrel-is-to-blame-for-last-nights-downtown-bangor-power-outage/",
+      "title": "A squirrel is to blame for last night’s downtown Bangor power outage",
+      "status": "pick",
+      "note": "7,226 customers for 33 minutes (6:34 to 7:07 p.m.), downtown traffic signals out; only lead"
+    },
+    {
+      "week": "2021-W28",
+      "date": "2021-07-18",
+      "place": "Miamisburg, OH, US",
+      "animal": "squirrel",
+      "customers": 4000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/untimely-squirrel-causes-outage-miamisburg-011000107.html",
+      "title": "‘Untimely squirrel’ causes outage in Miamisburg-Centerville area, crews working to restore power",
+      "status": "pick",
+      "note": "nearly 4,000 people (peak 3,620 outages on the AES Ohio map) near Dayton Mall; Kamloops bird outage, 3,662 customers on 14 Jul, is next. Count is people, not customers."
+    },
+    {
+      "week": "2021-W28",
+      "date": "2021-07-14",
+      "place": "Kamloops, BC, CA",
+      "animal": "bird",
+      "customers": 3662,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://cfjctoday.com/2021/07/14/thousands-without-power-in-kamloops/",
+      "title": "Power restored after large outage in Kamloops.",
+      "status": "runner_up",
+      "note": "not a pick for the week"
+    },
+    {
+      "week": "2021-W29",
+      "date": "2021-07-19",
+      "place": "New Orleans, LA, US",
+      "animal": "unidentified",
+      "customers": 8000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wdsu.com/article/more-than-8000-people-without-power-in-multiple-neighborhoods-across-new-orleans/37065893",
+      "title": "Majority of power restored to New Orleans Entergy customers after animal entered Derbigny substation",
+      "status": "pick",
+      "note": "more than 8,000 Entergy customers at peak, mid-morning, Derbigny substation; only outage found for the week. Animal unnamed in the stories read (WWL reportedly said bird, not read)."
+    },
+    {
+      "week": "2021-W28",
+      "date": "2021-07-08",
+      "place": "Oak Ridge, TN, US",
+      "animal": "snake",
+      "customers": 1400,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "",
+      "title": "Two snakes in Oak Ridge substation (search snippet only)",
+      "status": "other",
+      "note": "about 1,400 customers 8 Jul 2021; not read; Bangor higher"
+    }
+  ]
+}

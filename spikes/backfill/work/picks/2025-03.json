@@ -1,0 +1,165 @@
+{
+  "unit": "2025-03",
+  "searches": 14,
+  "weeks": {
+    "2025-W10": {
+      "pick": null,
+      "why_empty": "No lead on the list; searches (squirrel, raccoon, snake, bat, bird, 4-8 March) found nothing dated 3-9 Mar 2025"
+    },
+    "2025-W11": {
+      "pick": {
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2025-03-16",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "raven",
+        "place": {
+          "city": "Yellowknife",
+          "region": "NT",
+          "country": "CA"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": 80,
+        "confidence": 0.75,
+        "evidence": [
+          "the power corporation said a raven had been involved",
+          "All customers had electricity back by 6:30pm"
+        ],
+        "articles": [
+          {
+            "url": "https://cabinradio.ca/228274/news/yellowknife/yellowknife-behchok%c7%ab-lose-power-in-lengthy-sunday-outage/",
+            "title": "‘Raven interference’ blamed for Yellowknife, Behchokǫ̀ outage",
+            "publisher": "Cabin Radio",
+            "published": "2025-03-16T23:49:02+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Neighbourhoods across the NWT capital plus Behchokǫ̀, 5:10-6:30 p.m., no count; Sarawak snake outage (MJC township, 8.31-10.45 p.m., no count) is smaller. NWT Power said a raven 'had been involved' (not hedged as a suspicion)",
+        "runners_up": [
+          {
+            "date": "2025-03-11",
+            "place": "Batu Kawa and MJC, Kuching, Sarawak, MY",
+            "animal": "snake",
+            "customers": null,
+            "url": "https://www.sarawakenergy.com/media-info/media-releases/2025/snake-intrusion-causes-power-outage-in-batu-kawa-and-mjc",
+            "title": "Snake intrusion causes power outage in Batu Kawa and MJC"
+          }
+        ]
+      }
+    },
+    "2025-W12": {
+      "pick": {
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2025-03-21",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal interaction",
+        "place": {
+          "city": "Northwest Washington County",
+          "region": "IA",
+          "country": "US"
+        },
+        "geocode_city": "Washington",
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": 85,
+        "confidence": 0.6,
+        "evidence": [
+          "The cause of the outage was described as an animal interaction.",
+          "the outage lasted one hour and 25 minutes"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kciiradio.com/2025/03/22/power-outage-affects-southeast-iowa-friday/",
+            "title": "Power Outage Affects Southeast Iowa Friday",
+            "publisher": "KCII Radio",
+            "published": "2025-03-22T11:15:10-05:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Alliant Energy outage of 1 h 25 min across northwest Washington County towns (Kalona, Keota, Riverside, Washington, Wellman); no count and animal unnamed. The Fort Erie, ON raccoon outage (5,575 customers, 20 Mar) could not be read, so it was not picked",
+        "runners_up": [
+          {
+            "date": "2025-03-20",
+            "place": "Fort Erie, ON, CA",
+            "animal": "raccoon",
+            "customers": 5575,
+            "url": "https://forterieradio.ca/raccoon-causes-power-outage-affecting-more-than-5000-customers/",
+            "title": "Raccoon causes power outage affecting more than 5,000 customers"
+          }
+        ]
+      }
+    },
+    "2025-W13": {
+      "pick": {
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2025-03-26",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Rochester",
+          "region": "MN",
+          "country": "US"
+        },
+        "customers": 4000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "confidence": 0.9,
+        "evidence": [
+          "A raccoon on a transformer caused the outage, according to RPU.",
+          "Over 4,000 customers are affected by a power outage in Rochester"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kaaltv.com/news/power-outage-affects-thousands-in-rochester-wednesday-morning-according-to-rpu/",
+            "title": "UPDATE: RPU says raccoon that caused early morning Rochester power outage survived",
+            "publisher": "ABC 6 News (KAAL)",
+            "published": "2025-03-26T08:05:02+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.cbsnews.com/minnesota/news/raccoon-causes-minnesota-rochester-power-outage/",
+            "title": "Raccoon knocks power out for thousands of Minnesota residents, utility officials say",
+            "publisher": "CBS News Minnesota",
+            "published": "2025-03-27T09:56:00-05:00",
+            "read": true
+          },
+          {
+            "url": "https://www.yahoo.com/news/raccoon-survives-causing-power-outage-172220375.html",
+            "title": "Raccoon survives after causing power outage in Rochester",
+            "publisher": "Yahoo News",
+            "published": "2025-03-27T17:22:20Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Over 4,000 customers per RPU's outage map (CBS/Yahoo say more than 2,000), restored within an hour from ~3 a.m. The Tasmania possum outage (about 9,000 customers, 29 Mar) is bigger but its only story is gone (404), so not picked",
+        "runners_up": [
+          {
+            "date": "2025-03-29",
+            "place": "Ulverstone, Penguin and Gawler, TAS, AU",
+            "animal": "possum",
+            "customers": 9000,
+            "url": "https://pulsetasmania.com.au/news/possum-knocks-out-power-to-thousands-in-north-west-tasmania",
+            "title": "Possum knocks out power to thousands in north-west Tasmania"
+          },
+          {
+            "date": "2025-03-26",
+            "place": "Memphis, TN, US",
+            "animal": "raccoon",
+            "customers": 2500,
+            "url": "https://www.fox13memphis.com/news/sneaky-raccoon-causes-2-500-midtown-residents-to-lose-power-company-says/article_90eec2f5-54e4-4247-9d78-f53364b6a7eb.html",
+            "title": "'Sneaky' raccoon causes 2.5K Midtown residents to lose power"
+          }
+        ]
+      }
+    }
+  }
+}

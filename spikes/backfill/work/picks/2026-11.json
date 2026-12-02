@@ -1,0 +1,143 @@
+{
+  "unit": "2026-11",
+  "searches": 10,
+  "weeks": {
+    "2026-W45": {
+      "pick": {
+        "date": "2026-11-07",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "birds",
+        "place": {
+          "city": "Minster",
+          "region": "ENG",
+          "country": "GB"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "retail"
+        ],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.5,
+        "evidence": [
+          "which it believes may have been caused by birds colliding with overhead power lines",
+          "two brief interruptions occurred at 9.43am and 10.38am on Saturday, November 7"
+        ],
+        "articles": [
+          {
+            "url": "https://britbrief.co.uk/business/energy/birds-blamed-for-power-cuts-in-minster.html",
+            "title": "Birds blamed for power cuts causing outages in Minster, Isle of Sheppey",
+            "publisher": "Brit Brief",
+            "published": "2026-11-19T08:42:18+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "two brief interruptions in Minster, utility says birds possibly; no count; the only lead found for the week",
+        "runners_up": []
+      }
+    },
+    "2026-W46": {
+      "pick": null,
+      "why_empty": "no leads; about 6 searches (squirrel, raccoon, bird, dates 9 to 15 Nov) found nothing in the week"
+    },
+    "2026-W47": {
+      "pick": {
+        "date": "2026-11-20",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Beaufort",
+          "region": "SC",
+          "country": "US"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.5,
+        "evidence": [
+          "after a squirrel chewed through a power line",
+          "caused an outage throughout the building"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-beaufort-053505852.html",
+            "title": "Squirrel Causes Power Outage at Beaufort Middle School, Students Dismissed Early",
+            "publisher": "Yahoo News (via Parade)",
+            "published": "2026-11-23T05:35:05Z",
+            "read": true
+          },
+          {
+            "url": "https://parade.com/news/a-south-carolina-middle-school-lost-power-after-a-squirrel-chewed-through-a-line",
+            "title": "A South Carolina Middle School Lost Power After a Squirrel Chewed Through a Line",
+            "publisher": "Parade",
+            "published": "2026-11-23",
+            "read": false
+          }
+        ],
+        "rank_note": "one school lost power, students sent home; no count; only qualifying lead found, weak",
+        "runners_up": [],
+        "unreadable": [
+          {
+            "url": "https://parade.com/news/a-south-carolina-middle-school-lost-power-after-a-squirrel-chewed-through-a-line",
+            "reason": "BLOCKED 403"
+          }
+        ]
+      }
+    },
+    "2026-W48": {
+      "pick": {
+        "date": "2026-11-28",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "turkey",
+        "place": {
+          "city": "Pend Oreille County",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": 39,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "a turkey flew into \"a piece of equipment\" at the Box Canyon Substation",
+          "caused a short circuit that temporarily disabled service for 39 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html",
+            "title": "Pend Oreille power outage caused by turkey",
+            "publisher": "Yahoo News (KHQ)",
+            "published": "2026-11-29T03:59:42Z",
+            "read": true
+          },
+          {
+            "url": "https://hyperlocalloop.com/pend-oreille-pud-restores-power-after-turkey-disrupts-box-canyon-substation/",
+            "title": "Pend Oreille PUD restores power after turkey disrupts Box Canyon substation",
+            "publisher": "Hyperlocal Loop",
+            "published": "2026-11-29T01:42:44+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "39 customers for about 3 hours (4:30 to 7:25 p.m. per Yahoo; the other story says a few homes stayed out later); only qualifying lead",
+        "runners_up": []
+      }
+    },
+    "2026-W49": {
+      "pick": null,
+      "why_empty": "no leads; about 4 searches for 30 Nov and 1 Dec found only storm and equipment outages"
+    }
+  }
+}

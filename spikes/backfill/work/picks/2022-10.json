@@ -1,0 +1,165 @@
+{
+  "unit": "2022-10",
+  "searches": 32,
+  "weeks": {
+    "2022-W40": {
+      "pick": {
+        "date": "2022-10-09",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bangor",
+          "region": "ME",
+          "country": "US"
+        },
+        "customers": 7500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A squirrel left much of Bangor without power Sunday morning.",
+          "About 7,500 Versant Power customers in the city were without power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.bangordailynews.com/2022/10/09/bangor/squirrel-bangor-power-outage/",
+            "title": "Squirrel leaves thousands without power in Bangor",
+            "publisher": "Bangor Daily News",
+            "published": "2022-10-09T15:16:00+00:00",
+            "read": true
+          },
+          {
+            "url": "https://wgme.com/news/local/squirrel-leaves-thousands-without-power-in-bangor",
+            "title": "Squirrel leaves thousands without power in Bangor",
+            "publisher": "WGME",
+            "published": "2022-10-09T19:32:50.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "7,500 Versant customers, nearly all back within an hour; next best DTE Clinton Twp (unknown animal, 6,000 customers / 10,000 people at peak, ~4 hours)",
+        "runners_up": [
+          {
+            "date": "2022-10-08",
+            "place": "Clinton Township, MI, US",
+            "animal": "unidentified",
+            "customers": 6000,
+            "url": "https://www.audacy.com/wwjnewsradio/news/local/6k-dte-customers-w-out-power-in-clinton-twp-due-to-animals",
+            "title": "6,000 DTE customers without power in Clinton Twp. due to damage by animals, company says"
+          }
+        ]
+      }
+    },
+    "2022-W41": {
+      "pick": {
+        "date": "2022-10-13",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird's nest",
+        "place": {
+          "city": "Tauranga",
+          "region": "Bay of Plenty",
+          "country": "NZ"
+        },
+        "customers": 35000,
+        "customers_unit": "properties",
+        "duration_min": 215,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.8,
+        "evidence": [
+          "a bird's nest fouling the correct function of an insulator",
+          "The main power connection was back by about 12am",
+          "the city's remaining customers had power by about 1.20am"
+        ],
+        "articles": [
+          {
+            "url": "https://www.nzherald.co.nz/bay-of-plenty-times/news/tauranga-power-outage-likely-caused-by-a-birds-nest/LXXGNPXOMMXXIZINEXUDI5YHBA/",
+            "title": "Fowl play: 'Culprit' for city's major power outage revealed",
+            "publisher": "NZ Herald (Bay of Plenty Times)",
+            "published": "2022-10-14T03:21:30Z",
+            "read": true
+          }
+        ],
+        "rank_note": "35,000 Tauranga properties for about 3.5 hours (9.45pm to 1.20am); Transpower said 'likely' a bird's nest; next best Kettering 4,289 (squirrel)",
+        "runners_up": [
+          {
+            "date": "2022-10-11",
+            "place": "Kettering, OH, US",
+            "animal": "squirrel",
+            "customers": 4289,
+            "url": "https://www.whio.com/news/local/power-outage-affectin-chunk-kettering-this-evening-traced-squirrel-aes-ohio-official-says/WERRVZBLDJHRNDAMY3QK6JPSNE/",
+            "title": "UPDATE: Electric service restored to large portion of Kettering to end outage caused by squirrel"
+          }
+        ]
+      }
+    },
+    "2022-W42": {
+      "pick": {
+        "date": "2022-10-19",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal",
+        "place": {
+          "city": "Englewood",
+          "region": "OH",
+          "country": "US"
+        },
+        "customers": 5311,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "caused by an “animal” at a substation in Englewood",
+          "5,311 customers are without power as of 9:30 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.whio.com/news/local/over-5000-without-power-montgomery-county/4ZIAHBBRIVCWZPVLZAFQ5OPKR4/",
+            "title": "UPDATE: Power restored to AES Ohio customers after ‘animal’ causes outages",
+            "publisher": "WHIO",
+            "published": "2022-10-19T14:44:29.560Z",
+            "read": true
+          },
+          {
+            "url": "https://news.yahoo.com/over-5-000-without-power-133431529.html",
+            "title": "UPDATE: Power restored to AES Ohio customers after ‘animal’ causes outages",
+            "publisher": "Yahoo News (WHIO)",
+            "published": "2022-10-19T14:42:46Z",
+            "read": true
+          }
+        ],
+        "rank_note": "5,311 AES Ohio customers at 9:30 a.m. (kind of animal unknown); next best Salem OR squirrel 1,953; Toronto animal contact had no count",
+        "runners_up": [
+          {
+            "date": "2022-10-18",
+            "place": "Salem, OR, US",
+            "animal": "squirrel",
+            "customers": 1953,
+            "url": "https://www.salemreporter.com/2022/10/18/squirrel-causes-large-power-outage-in-east-salem-tuesday/",
+            "title": "Squirrel causes large power outage in east Salem Tuesday"
+          },
+          {
+            "date": "2022-10-17",
+            "place": "Toronto, ON, CA",
+            "animal": "unidentified",
+            "customers": null,
+            "url": "https://globalnews.ca/news/9204837/toronto-power-outage-east-end",
+            "title": "Animal causes large power outage in Toronto’s east end"
+          }
+        ]
+      }
+    },
+    "2022-W43": {
+      "pick": null,
+      "why_empty": "Only lead was CenterPoint's buzzards causing repeated momentary interruptions in Cypress TX (no count, no single outage, start date unknown); 9 searches (standard and extended, several animals and regions) found no other animal outage in the week"
+    }
+  }
+}

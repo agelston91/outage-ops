@@ -1,0 +1,218 @@
+{
+  "unit": "2023-06",
+  "searches": 13,
+  "weeks": {
+    "2023-W22": {
+      "pick": {
+        "date": "2023-05-29",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrels",
+        "place": {
+          "city": "Santa Clara",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": 3840,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "squirrels chewed through an electric cable",
+          "impacting approximately 3,840 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://santaclaranews.org/2023/05/30/santa-clara-power-outage-caused-by-squirrels/",
+            "title": "Santa Clara Power Outage Caused by Squirrels",
+            "publisher": "Santa Clara News Online",
+            "published": "2023-05-30T12:08:00+00:00",
+            "read": true
+          },
+          {
+            "url": "https://boingboing.net/2023/05/30/squirrels-cause-electricity-outage-in-silicon-valley-city.html",
+            "title": "Squirrels cause electricity outage in Silicon Valley city",
+            "publisher": "Boing Boing",
+            "published": "2023-05-30",
+            "read": false
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://boingboing.net/2023/05/30/squirrels-cause-electricity-outage-in-silicon-valley-city.html",
+            "reason": "BLOCKED 403"
+          }
+        ],
+        "rank_note": "About 3,840 customers on Memorial Day, 143 still out by midday; found by search (not in the lead list). The Bohol snake lead (6 towns, no count) was unreadable",
+        "runners_up": [
+          {
+            "date": "2023-06-01",
+            "place": "Corella, Bohol, PH",
+            "animal": "snake",
+            "customers": null,
+            "url": "https://newsinfo.inquirer.net/1778183/snake-at-ngcp-switchyard-in-bohol-town-causes-outage-in-6-towns",
+            "title": "Snake at NGCP switchyard in Bohol town causes outage in 6 towns"
+          }
+        ]
+      }
+    },
+    "2023-W23": {
+      "pick": {
+        "date": "2023-06-05",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Port Macquarie",
+          "region": "NSW",
+          "country": "AU"
+        },
+        "customers": 7800,
+        "customers_unit": "customers",
+        "duration_min": 150,
+        "targets": [
+          "retail"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "The outage was caused after a bird flew into wires at the substation.",
+          "Power has now been restored to over 7800 customers in Port Macquarie"
+        ],
+        "articles": [
+          {
+            "url": "https://portnews.com.au/story/8222680/bird-to-blame-for-blackout-power-now-restored-to-customers",
+            "title": "Bird to blame for blackout; power now restored to customers",
+            "publisher": "Port Macquarie News",
+            "published": "2023-06-05T06:11:00+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Over 7,800 customers, about 11 am to 1:30 pm (duration approximate, 'just after 11am'); found by search. Next best Hamilton ON 2,598",
+        "runners_up": [
+          {
+            "date": "2023-06-08",
+            "place": "Hamilton, ON, CA",
+            "animal": "unidentified",
+            "customers": 2598,
+            "url": "https://hamilton.insauga.com/over-2500-business-and-homes-face-power-outage-in-hamilton/",
+            "title": "Update: Over 2500 businesses and homes face power outage in Hamilton"
+          },
+          {
+            "date": "2023-06-11",
+            "place": "Trinidad, Bohol, PH",
+            "animal": "rat",
+            "customers": null,
+            "url": "https://newsinfo.inquirer.net/1787015/rat-causes-power-outage-in-bohol-towns",
+            "title": "Rat causes power outage in Bohol towns"
+          }
+        ]
+      }
+    },
+    "2023-W24": {
+      "pick": {
+        "date": "2023-06-15",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "bird nests, snakes and rodents",
+        "place": {
+          "city": "Lamar",
+          "region": "CO",
+          "country": "US"
+        },
+        "customers": 1200,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.4,
+        "evidence": [
+          "The outages at the LAMSO substation were caused by bird nests, snakes and rodents.",
+          "1,200 Lamar Light and Power (LLP) customers in southern Lamar lost power"
+        ],
+        "articles": [
+          {
+            "url": "https://theprowersjournal.com/2023/06/lamar-light-and-power-battles-animal-induced-outages/",
+            "title": "Lamar Light and Power Battles Animal-Induced Outages",
+            "publisher": "The Prowers Journal",
+            "read": true
+          }
+        ],
+        "rank_note": "Weak: city press release blames animals for outages on 11 and 15 June (1,200 customers) without saying which animal caused which; only candidate found for the week. Publication date not shown on the page. 19 June outage was a relay failure",
+        "runners_up": []
+      }
+    },
+    "2023-W25": {
+      "pick": null,
+      "why_empty": "No leads; searches for 19-25 June 2023 across animals and regions found nothing (Lamar CO 19 June was a relay failure; a Utah 20 June bird outage is from 2024)"
+    },
+    "2023-W26": {
+      "pick": {
+        "date": "2023-06-28",
+        "date_basis": "text",
+        "agent": "cat",
+        "animal_text": "cat",
+        "place": {
+          "city": "Napier",
+          "region": "Hawke's Bay",
+          "country": "NZ"
+        },
+        "customers": 50000,
+        "customers_unit": "properties",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "knocking out electricity to 50,000 properties",
+          "electricity cut out for about 45 minutes before 7pm"
+        ],
+        "articles": [
+          {
+            "url": "https://www.rnz.co.nz/news/national/492908/cat-that-caused-power-cut-got-into-worst-possible-substation-site-transpower-says",
+            "title": "Cat that caused power cut got into 'worst possible' substation site, Transpower says",
+            "publisher": "RNZ",
+            "published": "2023-06-30T09:14:08+12:00",
+            "read": true
+          },
+          {
+            "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/napier-power-cut-it-was-the-cats-volt/CR6BYPT7ABA4DIWYR3VZ2GRDPM",
+            "title": "Wednesday night blackout: It was the cat’s volt",
+            "publisher": "NZ Herald",
+            "published": "2023-06-29T03:33:56.984Z",
+            "read": true
+          },
+          {
+            "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/over-6000-homes-without-power-in-napier/PL7IWSF5TVDELAGMY5IKGZLU4A/",
+            "title": "Over 6000 homes without power in Napier",
+            "publisher": "NZ Herald",
+            "read": false
+          },
+          {
+            "url": "https://www.odt.co.nz/news/national/cat-thought-cause-major-power-cut",
+            "title": "Cat thought cause of major power cut",
+            "publisher": "Otago Daily Times",
+            "read": false
+          }
+        ],
+        "rank_note": "RNZ says 50,000 properties (NZ Herald says up to 25,000), out about 45 minutes; next best Madison Heights VA squirrel 2,982",
+        "runners_up": [
+          {
+            "date": "2023-06-27",
+            "place": "Madison Heights, VA, US",
+            "animal": "squirrel",
+            "customers": 2982,
+            "url": "https://wset.com/news/local/3000-without-power-in-madison-heights-june-2023",
+            "title": "A squirrel was behind the outage that left 3,000 without power in Madison Heights"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "unit": "2022-12",
+  "searches": 32,
+  "weeks": {
+    "2022-W48": {
+      "pick": {
+        "date": "2022-12-04",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Reno",
+          "region": "NV",
+          "country": "US"
+        },
+        "customers": 6000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "a bird sat on a power line, causing it to spark",
+          "More than 6,000 NV Energy customers were affected by the outage."
+        ],
+        "articles": [
+          {
+            "url": "https://www.2news.com/news/most-power-restored-after-transformer-explosion-in-midtown/article_1a8fb2a6-740d-11ed-a239-03619c4bff1e.html",
+            "title": "Most power restored after Transformer Explosion in Midtown",
+            "publisher": "2 News Nevada (KTVN)",
+            "published": "2022-12-04T11:51:00-08:00",
+            "read": true
+          },
+          {
+            "url": "https://www.2news.com/news/power-outage-in-midtown-reno-caused-by-bird-officials-say/video_5f2e562a-ad49-59a6-9e3d-d67a74e5dd20.html",
+            "title": "Power Outage In Midtown Reno Caused By Bird, Officials Say",
+            "publisher": "2 News Nevada (KTVN)",
+            "published": "2022-12-04T17:16:00-08:00",
+            "read": true
+          },
+          {
+            "url": "https://thenevadaglobe.com/775times/power-outage-in-midtown-caused-by-an-electric-transformer-explosion",
+            "title": "Power Outage in Midtown Caused by an Electric Transformer Explosion",
+            "publisher": "Nevada Globe",
+            "published": "2022-12-04T23:43:50+00:00",
+            "read": false
+          }
+        ],
+        "rank_note": "More than 6,000 NV Energy customers; next best Dickson TN squirrel (nearly a third of the system, no count). Bird cause comes from Reno Fire, not NV Energy",
+        "runners_up": [
+          {
+            "date": "2022-11-29",
+            "place": "Dickson, TN, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://www.wsmv.com/2022/11/29/squirrel-causes-power-outage-dickson/",
+            "title": "Squirrel causes power outage in Dickson"
+          }
+        ]
+      }
+    },
+    "2022-W49": {
+      "pick": {
+        "date": "2022-12-07",
+        "date_basis": "text",
+        "agent": "iguana",
+        "animal_text": "iguana",
+        "place": {
+          "city": "Lake Worth Beach",
+          "region": "FL",
+          "country": "US"
+        },
+        "customers": 1431,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "an iguana caused a large-scale outage Wednesday",
+          "The outage impacted 1,431 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wptv.com/news/region-c-palm-beach-county/lake-worth/iguana-causes-large-scale-power-outage-in-lake-worth-beach-city-says",
+            "title": "Iguana causes 'large-scale' power outage in Lake Worth Beach, city says",
+            "publisher": "WPTV",
+            "published": "2022-12-07",
+            "read": true
+          },
+          {
+            "url": "https://clickorlando.com/news/local/2022/12/07/iguana-causes-power-outage-in-south-florida-officials-say",
+            "title": "Iguana causes power outage in South Florida, officials say",
+            "publisher": "WKMG News 6",
+            "published": "2022-12-07T23:07:58.287Z",
+            "read": true
+          },
+          {
+            "url": "https://www.cnn.com/2022/12/18/us/florida-iguana-power-outage-trnd/",
+            "title": "‘It’s a nightmare:’ Iguana causes power outage in Florida town for third time this year",
+            "publisher": "CNN",
+            "published": "2022-12-18T19:06:08Z",
+            "read": true
+          },
+          {
+            "url": "https://www.upi.com/Odd_News/2022/12/08/iguana-causes-power-outage-Lake-Worth-Beach-Florida/4371670535417/",
+            "title": "Iguana causes power outage in Lake Worth Beach, Florida",
+            "publisher": "UPI",
+            "published": "2022-12-08",
+            "read": false
+          }
+        ],
+        "rank_note": "1,431 city-utility customers, restored within 35 minutes; only readable lead (Sundre AB squirrel, 996 customers, unreadable and smaller)",
+        "runners_up": [
+          {
+            "date": "2022-12-08",
+            "place": "Sundre, AB, CA",
+            "animal": "squirrel",
+            "customers": 996,
+            "url": "https://www.thealbertan.com/sundre-news/small-critter-causes-brief-power-outage-in-sundre-6226506",
+            "title": "Small critter causes brief power outage in Sundre"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.upi.com/Odd_News/2022/12/08/iguana-causes-power-outage-Lake-Worth-Beach-Florida/4371670535417/",
+            "reason": "BLOCKED 403"
+          }
+        ]
+      }
+    },
+    "2022-W50": {
+      "pick": null,
+      "why_empty": "No leads; about 6 standard and extended searches (squirrel, raccoon, bird, co-ops, Canada) found no animal outage dated 12-18 Dec 2022"
+    },
+    "2022-W51": {
+      "pick": {
+        "date": "2022-12-22",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "San Diego",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": 6758,
+        "customers_unit": "customers",
+        "duration_min": 60,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A squirrel caused a power outage Thursday",
+          "affecting 6,758 customers in Normal Heights, North Park and University Heights"
+        ],
+        "articles": [
+          {
+            "url": "https://timesofsandiego.com/?p=216956",
+            "title": "Squirrel Causes Brief Power Outage for Thousands of City Residents",
+            "publisher": "Times of San Diego",
+            "published": "2022-12-23T07:15:55+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.nbcsandiego.com/news/local/squirrel-knocks-out-power-for-thousands-in-san-diego-sdge/3127628/",
+            "title": "Squirrel Knocks Out Power For Thousands in San Diego: SDG&E",
+            "publisher": "NBC 7 San Diego",
+            "published": "2022-12-22T11:44:06-08:00",
+            "read": true
+          },
+          {
+            "url": "https://www.10news.com/news/local-news/san-diego-news/squirrel-knocks-out-power-to-thousands-of-sdg-e-customers",
+            "title": "Squirrel knocks out power to thousands of SDG&E customers",
+            "publisher": "10News",
+            "read": true
+          }
+        ],
+        "rank_note": "6,758 SDG&E customers for about an hour (just after 11 a.m. to about noon); only lead for the week",
+        "runners_up": []
+      }
+    },
+    "2022-W52": {
+      "pick": null,
+      "why_empty": "No leads; about 6 standard and extended searches (Christmas week, several animals) found only deliberate substation attacks and storms"
+    }
+  }
+}

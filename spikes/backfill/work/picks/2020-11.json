@@ -1,0 +1,45 @@
+{
+  "unit": "2020-11",
+  "searches": 9,
+  "weeks": {
+    "2020-W47": {
+      "pick": {
+        "date": "2020-11-21",
+        "date_basis": "published",
+        "agent": "unidentified",
+        "animal_text": "animal contact",
+        "place": {
+          "city": "South Bend",
+          "region": "IN",
+          "country": "US"
+        },
+        "customers": 1811,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.45,
+        "evidence": [
+          "the reason for the outage was \"animal contact\"",
+          "a peak of 1,811 customers affected"
+        ],
+        "articles": [
+          {
+            "url": "https://abc57.com/news/indiana-michigan-power-reports-massive-power-outage-in-parts-of-south-bend",
+            "title": "Indiana Michigan Power reports massive power outage in parts of South Bend",
+            "publisher": "ABC57",
+            "published": "2020-11-21",
+            "read": true
+          }
+        ],
+        "rank_note": "Only readable animal-attributed outage found for the week: 1,811 customers peak, began just before 11 a.m.; the page prints no date, so 21 Nov 2020 comes from search-result metadata and should be confirmed.",
+        "runners_up": []
+      }
+    },
+    "2020-W48": {
+      "pick": null,
+      "why_empty": "1 lead (not an outage); 9 searches across animals and regions found nothing qualifying dated 23-29 Nov 2020"
+    }
+  }
+}
