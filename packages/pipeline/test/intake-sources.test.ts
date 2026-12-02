@@ -124,6 +124,29 @@ test("fetchFeed reads a Google Alerts feed: links unwrapped, <b> tags removed, e
   assert.equal(articles[2]?.title, "Apagón deja sin luz a 500.000 usuarios");
 });
 
+test("fetchFeed reads a real Google Alerts capture the same way (one of the owner's alerts, 2 December 2026)", async () => {
+  const articles = await fetchFeed("https://www.google.com/alerts/feeds/13195271030761917268/15467997094797055409", async () => new Response(fixture("google-alert-real.xml")));
+  assert.deepEqual(articles, [
+    {
+      url: "https://kmph.com/news/local/copper-wire-theft-leaves-assemblymember-david-tangipas-office-without-power",
+      canonical: "https://kmph.com/news/local/copper-wire-theft-leaves-assemblymember-david-tangipas-office-without-power",
+      title: "Copper wire theft leaves Assemblymember David Tangipa's office without power - KMPH",
+      published: "2026-12-02T13:09:45Z",
+      domain: "kmph.com",
+      snippet: "Snippet replaced for this fixture: no article text is kept in the repository.",
+      via: "rss",
+    },
+  ]);
+});
+
+test("the intake config lists the owner's Google Alerts feeds, each once and by a name of its own", () => {
+  const { feeds } = loadIntakeConfig();
+  assert.ok(feeds.length >= 20, `${feeds.length} feeds`);
+  for (const f of feeds) assert.match(f.url, /^https:\/\/www\.google\.com\/alerts\/feeds\/\d+\/\d+$/, f.name);
+  assert.equal(new Set(feeds.map((f) => f.name)).size, feeds.length, "names are unique");
+  assert.equal(new Set(feeds.map((f) => f.url)).size, feeds.length, "links are unique");
+});
+
 test("fetchFeed reads plain RSS too: CDATA, a pubDate and a description", async () => {
   const rss = `<?xml version="1.0"?><rss version="2.0"><channel><title>News</title>
     <item><title><![CDATA[Crews restore power &amp; traffic lights]]></title><link>https://news.example/a/?utm_source=rss</link>

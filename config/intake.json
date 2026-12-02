@@ -15,7 +15,88 @@
       }
     ]
   },
-  "feeds": [],
+  "feeds": [
+    {
+      "name": "animal-squirrel",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/17986105174603270320"
+    },
+    {
+      "name": "animal-bird",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/9906505758018099012"
+    },
+    {
+      "name": "animal-bird-species",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/14254303276431050484"
+    },
+    {
+      "name": "animal-snake",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/881035617646710729"
+    },
+    {
+      "name": "animal-raccoon",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/2943094879073650318"
+    },
+    {
+      "name": "animal-other",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/2943094879073649534"
+    },
+    {
+      "name": "animal-any",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/3824142538123157250"
+    },
+    {
+      "name": "animal-de",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/14653101303973716266"
+    },
+    {
+      "name": "animal-es",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/12110556807072073172"
+    },
+    {
+      "name": "animal-fr",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/15325911457360949494"
+    },
+    {
+      "name": "cyberattack",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/15325911457360951841"
+    },
+    {
+      "name": "us-vehicle",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/5587032198008995951"
+    },
+    {
+      "name": "us-equipment",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/15988562028786382030"
+    },
+    {
+      "name": "us-attack-theft",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/15467997094797055409"
+    },
+    {
+      "name": "us-balloon",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/14994652320581224678"
+    },
+    {
+      "name": "us-weather",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/16462541436686469234"
+    },
+    {
+      "name": "us-big-outage",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/16462541436686469911"
+    },
+    {
+      "name": "ca-en",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/16543966291337249475"
+    },
+    {
+      "name": "ca-fr",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/14922637675540815334"
+    },
+    {
+      "name": "squirrel-original",
+      "url": "https://www.google.com/alerts/feeds/13195271030761917268/8347927397547028508"
+    }
+  ],
   "extraction": {
     "model": "claude-sonnet-5-5",
     "effort": "low",

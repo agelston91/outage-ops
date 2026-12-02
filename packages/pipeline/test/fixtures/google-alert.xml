@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Built by hand to Google Alerts' Atom format ("Deliver to: RSS feed"), not a real capture: no alert feed is configured yet (docs/HANDOFF.md). The links, ids and stories are made up. -->
+<!-- Built by hand to Google Alerts' Atom format ("Deliver to: RSS feed") before any alert existed; google-alert-real.xml, a real capture from 2 December 2026, has the same shape. The links, ids and stories are made up. -->
 <feed xmlns="http://www.w3.org/2005/Atom" xmlns:idx="urn:atom-extension:indexing">
 <id>tag:google.com,2005:reader/user/00000000000000000000/state/com.google/alerts/0000000000000000000</id>
 <title>Google Alert - power outage</title>
