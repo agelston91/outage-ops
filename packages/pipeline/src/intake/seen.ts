@@ -23,7 +23,11 @@ function parse(file: string, text: string): unknown {
   }
 }
 
-/** Canonical links from the incidents' sources, the queue items' articles and the rejected logs. */
+/**
+ * Canonical links from the incidents' sources, the queue items' articles and the rejected logs. A queue item's or
+ * rejected line's own link counts as well as its stored canonical, so an item whose canonical was written by an
+ * older rule (the backfill's leads) is still met again.
+ */
 export async function loadSeen(dataDir: string): Promise<Set<string>> {
   const seen = new Set<string>();
   const add = (url: unknown) => {
@@ -39,13 +43,19 @@ export async function loadSeen(dataDir: string): Promise<Set<string>> {
     for (const source of incident.sources ?? []) add(source.url);
   }
   for (const file of await filesIn(join(dataDir, "queue"), ".json")) {
-    const item = parse(file, await readFile(file, "utf8")) as { articles?: { canonical?: unknown }[] };
-    for (const article of item.articles ?? []) add(article.canonical);
+    const item = parse(file, await readFile(file, "utf8")) as { articles?: { canonical?: unknown; url?: unknown }[] };
+    for (const article of item.articles ?? []) {
+      add(article.canonical);
+      add(article.url);
+    }
   }
   for (const file of await filesIn(join(dataDir, "rejected"), ".jsonl")) {
     const lines = (await readFile(file, "utf8")).split("\n");
     lines.forEach((line, i) => {
-      if (line.trim()) add((parse(`${file}:${i + 1}`, line) as { canonical?: unknown }).canonical);
+      if (!line.trim()) return;
+      const rejected = parse(`${file}:${i + 1}`, line) as { canonical?: unknown; url?: unknown };
+      add(rejected.canonical);
+      add(rejected.url);
     });
   }
   return seen;

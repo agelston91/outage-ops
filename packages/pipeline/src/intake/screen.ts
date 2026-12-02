@@ -36,7 +36,7 @@ export function screen(found: Article[], seen: Set<string>, rules: IntakeRules):
   return { articles: unique.size, fresh: fresh.length, drops, groups: preclusterByTitle(kept) };
 }
 
-/** One line of data/runs/<YYYY-MM>.jsonl. T3.5 adds what extraction and the queue did. */
+/** One line of data/runs/<YYYY-MM>.jsonl: the screening's counts and drops, then what reading and the queue did (T3.5). */
 export type RunLine = {
   at: string;
   since: string;
@@ -47,14 +47,26 @@ export type RunLine = {
   prefiltered: number;
   groups: number;
   drops: Drop[];
+  /** Stories the model read, of them not outages, and story groups left unread by maxArticlesPerRun. */
+  extracted?: number;
+  notOutage?: number;
+  capped?: number;
+  /** Queue items written new, and open ones that gained articles. */
+  queued?: number;
+  updated?: number;
+  errors?: { url: string; message: string }[];
+  tokens?: { input: number; output: number; cacheRead: number; cacheWrite: number };
+  model?: string;
+  /** Why reading stopped early (a bad key, no access). */
+  stopped?: string;
 };
 
 /**
- * Appends the run's line to data/runs/<YYYY-MM>.jsonl (by the run's own time) and returns the file. The line is
- * one write; after a line an earlier run left cut off, it starts on a line of its own.
+ * Appends values to a .jsonl file, one line each, creating the file and its folder. The lines are one write; after
+ * a line an earlier run left cut off, they start on a line of their own.
  */
-export async function appendRunLine(dataDir: string, line: RunLine): Promise<string> {
-  const file = join(dataDir, "runs", `${line.at.slice(0, 7)}.jsonl`);
+export async function appendJsonLines(file: string, values: unknown[]): Promise<void> {
+  if (values.length === 0) return;
   await mkdir(dirname(file), { recursive: true });
   const handle = await open(file, "a+");
   try {
@@ -65,11 +77,17 @@ export async function appendRunLine(dataDir: string, line: RunLine): Promise<str
       await handle.read(last, 0, 1, size - 1);
       if (last[0] !== 0x0a) lead = "\n";
     }
-    const bytes = Buffer.from(`${lead}${JSON.stringify(line)}\n`);
+    const bytes = Buffer.from(`${lead}${values.map((v) => JSON.stringify(v)).join("\n")}\n`);
     const { bytesWritten } = await handle.write(bytes, 0, bytes.length, null);
     if (bytesWritten !== bytes.length) throw new Error(`${file}: wrote ${bytesWritten} of ${bytes.length} bytes`);
   } finally {
     await handle.close();
   }
+}
+
+/** Appends the run's line to data/runs/<YYYY-MM>.jsonl (by the run's own time) and returns the file. */
+export async function appendRunLine(dataDir: string, line: RunLine): Promise<string> {
+  const file = join(dataDir, "runs", `${line.at.slice(0, 7)}.jsonl`);
+  await appendJsonLines(file, [line]);
   return file;
 }

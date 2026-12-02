@@ -4,11 +4,14 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
+import { loadReference } from "@oo/schema";
 import { canonicalUrl, domainOf } from "../src/intake/canonical.ts";
 import type { IntakeConfig } from "../src/intake/config.ts";
 import { preclusterByTitle, titleWords } from "../src/intake/precluster.ts";
+import { FakeLlm } from "../src/intake/llm.ts";
 import { loadIntakeRules, parseIntakeRules, prefilter } from "../src/intake/prefilter.ts";
 import { intake, screenSources } from "../src/intake/run.ts";
+import type { IntakeDeps } from "../src/intake/run.ts";
 import { appendRunLine, screen } from "../src/intake/screen.ts";
 import { tidyTitle } from "../src/intake/text.ts";
 import type { Article, HttpGet } from "../src/intake/types.ts";
@@ -315,14 +318,34 @@ test("screenSources builds the run's line, failures and warnings included, and w
   assert.equal(existsSync(join(dataDir, "runs")), false);
 });
 
+/** The model's reading of a story that isn't an outage: the CLI test needs no place for it. */
+const notAnOutage = {
+  is_power_outage: false,
+  cause: "unknown",
+  date_basis: "none",
+  place: {},
+  targets: [],
+  fire: false,
+  confidence: 0.8,
+  evidence: [],
+};
+
 test("the CLI: --dry-run writes nothing, a plain run logs one line, and a failed source still logs but exits 1", async () => {
-  const deps = (caFails: boolean, dataDir: string, printed: string[]) => ({
+  const deps = (caFails: boolean, dataDir: string, printed: string[]): IntakeDeps => ({
     dataDir,
     config,
     rules,
     now: new Date("2026-12-01T18:00:05Z"),
     print: (l: string) => printed.push(l),
     http: { gdelt: fakeGdelt(caFails), feeds: async () => new Response("") },
+    // The two story groups (the Topeka copies, the Apagón headline), read as non-outages.
+    llm: new FakeLlm([notAnOutage, notAnOutage]),
+    ref: loadReference(fileURLToPath(new URL("../../../data/reference/", import.meta.url))),
+    gazetteer: () => {
+      throw new Error("no story here needs placing");
+    },
+    overrides: [],
+    fetchText: async () => undefined,
   });
   const dry = dataDirWithSeen();
   const printed: string[] = [];

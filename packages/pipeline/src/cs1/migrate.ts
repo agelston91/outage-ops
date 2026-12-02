@@ -16,6 +16,7 @@ import { cs1RowToDraft } from "./normalize.ts";
 import type { Issue, PlaceReading } from "./normalize.ts";
 import { parseCs1Csv } from "./parse.ts";
 import { renderReport } from "./report.ts";
+import { stableJson } from "../json.ts";
 import { isMainModule } from "../main.ts";
 
 export type MigrationSummary = {
@@ -50,19 +51,7 @@ export type Placed = {
   fix?: string;
 };
 
-const sortKeys = (value: unknown): unknown => {
-  if (Array.isArray(value)) return value.map(sortKeys);
-  if (value && typeof value === "object") {
-    return Object.fromEntries(
-      Object.keys(value)
-        .sort()
-        .map((k) => [k, sortKeys((value as Record<string, unknown>)[k])]),
-    );
-  }
-  return value;
-};
-/** Sorted keys, two-space indent, trailing newline: the same input always gives the same bytes. */
-export const stableJson = (value: unknown) => `${JSON.stringify(sortKeys(value), null, 2)}\n`;
+export { stableJson };
 
 const label = (p: Place) => `${p.country}/${p.region ?? "-"}`;
 const isCity = (r: GeoResult) => r.geo?.precision === "city" || r.geo?.precision === "point";
