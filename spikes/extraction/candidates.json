@@ -1,0 +1,2793 @@
+{
+  "since": "2026-11-22T16:38:03.021Z",
+  "until": "2026-12-02T16:38:03.021Z",
+  "counts": {
+    "gdelt-us": "failed: api.gdeltproject.org: fetch failed (UND_ERR_CONNECT_TIMEOUT) after 5 tries",
+    "gdelt-ca": 27,
+    "gdelt-us-spanish": 16,
+    "gdelt-ca-french": 5,
+    "gdelt-us 2026-11-22": 8,
+    "gdelt-us 2026-11-23": 28,
+    "gdelt-us 2026-11-24": "failed: GDELT: HTTP 429: Please limit requests to one every 5 seconds or contact GDELT for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the",
+    "gdelt-us 2026-11-25": "failed: GDELT: HTTP 429: Please limit requests to one every 5 seconds or contact GDELT for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the",
+    "gdelt-us 2026-11-26": "failed: api.gdeltproject.org: fetch failed (UND_ERR_CONNECT_TIMEOUT) after 5 tries",
+    "gdelt-us 2026-11-27": "failed: api.gdeltproject.org: fetch failed (UND_ERR_CONNECT_TIMEOUT) after 5 tries",
+    "gdelt-us 2026-11-28": 60,
+    "gdelt-us 2026-11-29": "failed: GDELT: HTTP 429: Please limit requests to one every 5 seconds or contact GDELT for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the",
+    "gdelt-us 2026-11-30": 13,
+    "gdelt-us 2026-12-01": "failed: api.gdeltproject.org: fetch failed (UND_ERR_CONNECT_TIMEOUT) after 5 tries"
+  },
+  "unique": 152,
+  "dropped": [
+    {
+      "canonical": "https://www.ksat.com/news/local/2026/11/24/authorities-warn-against-drinking-and-driving-ahead-of-blackout-wednesday",
+      "title": "Authorities warn against drinking and driving ahead of Blackout Wednesday",
+      "reason": "Blackout Wednesday, the night before Thanksgiving"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "000f5d6ae5bd",
+      "url": "https://cbs4local.com/newsletter-daily/el-paso-police-report-67-dwi-related-arrests-during-thanksgiving-holiday-weekend",
+      "canonical": "https://cbs4local.com/newsletter-daily/el-paso-police-report-67-dwi-related-arrests-during-thanksgiving-holiday-weekend",
+      "title": "El Paso police report 67 DWI - related arrests during Thanksgiving holiday weekend",
+      "published": "2026-12-01T02:30:00Z",
+      "domain": "cbs4local.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1105,
+        "from": "https://cbs4local.com/newsletter-daily/el-paso-police-report-67-dwi-related-arrests-during-thanksgiving-holiday-weekend"
+      }
+    },
+    {
+      "id": "0492c627b0f1",
+      "url": "https://ekonomi.republika.co.id/berita/tmtuc1522/mati-listrik-di-batam-pln-batam-ada-hewan-liar-masuk-gardu-induk",
+      "canonical": "https://ekonomi.republika.co.id/berita/tmtuc1522/mati-listrik-di-batam-pln-batam-ada-hewan-liar-masuk-gardu-induk",
+      "title": "Mati Listrik di Batam, PLN Batam: Ada Hewan Liar Masuk Gardu Induk",
+      "published": "2026-10-13T10:43:13+07:00",
+      "domain": "ekonomi.republika.co.id",
+      "queries": [
+        "backfill q-0492c627b0"
+      ],
+      "copies": [
+        {
+          "url": "https://www.thejakartapost.com/indonesia/2026/10/13/widespread-blackout-hits-batam-disrupts-public-services",
+          "canonical": "https://www.thejakartapost.com/indonesia/2026/10/13/widespread-blackout-hits-batam-disrupts-public-services",
+          "title": "Widespread blackout hits Batam, disrupts public services",
+          "published": "2026-10-12T17:28:26+07:00",
+          "domain": "thejakartapost.com"
+        },
+        {
+          "url": "https://jawapos.com/berita-daerah/2610130118/pemadaman-listrik-di-batam-pln-duga-hewan-liar-ganggu-gardu-induk",
+          "canonical": "https://jawapos.com/berita-daerah/2610130118/pemadaman-listrik-di-batam-pln-duga-hewan-liar-ganggu-gardu-induk",
+          "title": "Pemadaman Listrik di Batam, PLN Duga Hewan Liar Ganggu Gardu Induk",
+          "published": "2026-10-13T09:35:25+07:00",
+          "domain": "jawapos.com"
+        },
+        {
+          "url": "https://katadata.co.id/berita/energi/6acd9303ac955/pln-sistem-kelistrikan-batam-sudah-pulih",
+          "canonical": "https://katadata.co.id/berita/energi/6acd9303ac955/pln-sistem-kelistrikan-batam-sudah-pulih",
+          "title": "PLN: Sistem Kelistrikan Batam sudah Pulih",
+          "published": "2026-10-13",
+          "domain": "katadata.co.id"
+        },
+        {
+          "url": "https://afu.id/nasional/pln-batam-ungkap-penyebab-blackout-bantah-isu-pusat-data-temukan-hewan-liar-hingga-cctv-bergeser",
+          "canonical": "https://afu.id/nasional/pln-batam-ungkap-penyebab-blackout-bantah-isu-pusat-data-temukan-hewan-liar-hingga-cctv-bergeser",
+          "title": "PLN Batam Ungkap Penyebab Blackout: Bantah Isu Pusat Data, Temukan Hewan Liar hingga CCTV Bergeser",
+          "published": "2026-10-18T22:35:02+07:00",
+          "domain": "afu.id"
+        },
+        {
+          "url": "https://www.rctiplus.com/news/detail/ekonomi/5496389/6-fakta-blackout-di-batam-imbas-kelelawar-hingga-danantara-ambil-alih-pln-batam",
+          "canonical": "https://www.rctiplus.com/news/detail/ekonomi/5496389/6-fakta-blackout-di-batam-imbas-kelelawar-hingga-danantara-ambil-alih-pln-batam",
+          "title": "6 Fakta Blackout di Batam Imbas Kelelawar hingga Danantara Ambil Alih PLN Batam",
+          "published": "2026-10-18T07:05:47+07:00",
+          "domain": "rctiplus.com"
+        },
+        {
+          "url": "https://www.thejakartapost.com/indonesia/2026/10/21/bareskrim-names-five-suspects-in-batam-blackout-losses-reach-rp-57-3b",
+          "canonical": "https://www.thejakartapost.com/indonesia/2026/10/21/bareskrim-names-five-suspects-in-batam-blackout-losses-reach-rp-57-3b",
+          "title": "Bareskrim names five suspects in Batam blackout, losses reach Rp 57.3b",
+          "published": "2026-10-20T19:24:39+07:00",
+          "domain": "thejakartapost.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1930,
+        "from": "https://ekonomi.republika.co.id/berita/tmtuc1522/mati-listrik-di-batam-pln-batam-ada-hewan-liar-masuk-gardu-induk"
+      },
+      "language": "Indonesian"
+    },
+    {
+      "id": "04eeae60101c",
+      "url": "https://gr.euronews.com/2026/11/28/ispania-antistrofh-metrhsh-gia-tis-prowres-ekloges-me-to-vox-se-rolo-pithanoy-rythmisth",
+      "canonical": "https://gr.euronews.com/2026/11/28/ispania-antistrofh-metrhsh-gia-tis-prowres-ekloges-me-to-vox-se-rolo-pithanoy-rythmisth",
+      "title": "Ισπανία: Αντίστροφη μέτρηση για τις πρόωρες εκλογές με το Vox σε ρόλο πιθανού ρυθμιστή",
+      "published": "2026-11-28T17:15:00Z",
+      "domain": "gr.euronews.com",
+      "language": "Greek",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 4337,
+        "from": "https://gr.euronews.com/2026/11/28/ispania-antistrofh-metrhsh-gia-tis-prowres-ekloges-me-to-vox-se-rolo-pithanoy-rythmisth"
+      }
+    },
+    {
+      "id": "057af2c85c25",
+      "url": "https://www.diariolasamericas.com/eeuu/que-se-descifra-del-historico-dialogo-eeuu-china-y-rusia-n5405877",
+      "canonical": "https://www.diariolasamericas.com/eeuu/que-se-descifra-del-historico-dialogo-eeuu-china-y-rusia-n5405877",
+      "title": "¿ Qué se descifra del histórico diálogo entre EEUU, China y Rusia?",
+      "published": "2026-11-28T17:45:00Z",
+      "domain": "diariolasamericas.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 11185,
+        "from": "https://www.diariolasamericas.com/eeuu/que-se-descifra-del-historico-dialogo-eeuu-china-y-rusia-n5405877"
+      }
+    },
+    {
+      "id": "0b6eaafa3486",
+      "url": "https://de.euronews.com/2026/11/29/spanien-wahlt-erstmals-nach-diktatur-rechtsextreme-partei-in-regierung",
+      "canonical": "https://de.euronews.com/2026/11/29/spanien-wahlt-erstmals-nach-diktatur-rechtsextreme-partei-in-regierung",
+      "title": "Spanien wählt: Erstmals nach Diktatur rechtsextreme Partei in Regierung?",
+      "published": "2026-11-29T14:45:00Z",
+      "domain": "de.euronews.com",
+      "language": "German",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3727,
+        "from": "https://de.euronews.com/2026/11/29/spanien-wahlt-erstmals-nach-diktatur-rechtsextreme-partei-in-regierung"
+      }
+    },
+    {
+      "id": "0cdc899f3943",
+      "url": "https://www.lehighvalleylive.com/shopping/2026/11/walmarts-black-friday-deal-on-this-4400w-powersmart-generator-is-cheap-security-in-a-power-outage.html",
+      "canonical": "https://www.lehighvalleylive.com/shopping/2026/11/walmarts-black-friday-deal-on-this-4400w-powersmart-generator-is-cheap-security-in-a-power-outage.html",
+      "title": "Walmart Black Friday sale slashes the price of this 4400W PowerSmart generator",
+      "published": "2026-11-29T14:30:00Z",
+      "domain": "lehighvalleylive.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 403",
+        "chars": 0
+      }
+    },
+    {
+      "id": "0dd6f61a058e",
+      "url": "http://www.idahostatejournal.com/news/local/idahos-managed-care-program-delayed-amid-legal-challenges/article_30c5784a-795a-5261-b8c1-bc944d4b27f0.html",
+      "canonical": "http://www.idahostatejournal.com/news/local/idahos-managed-care-program-delayed-amid-legal-challenges/article_30c5784a-795a-5261-b8c1-bc944d4b27f0.html",
+      "title": "Medicaid managed care program in Idaho delayed until 2030",
+      "published": "2026-11-24T03:15:00Z",
+      "domain": "idahostatejournal.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5719,
+        "from": "http://www.idahostatejournal.com/news/local/idahos-managed-care-program-delayed-amid-legal-challenges/article_30c5784a-795a-5261-b8c1-bc944d4b27f0.html"
+      }
+    },
+    {
+      "id": "0e0a1de2878a",
+      "url": "https://www.motorward.com/BL-De-15W-Base-G13-Repuesto-Para-L-mparas-Hal-genas-Y-874005",
+      "canonical": "https://www.motorward.com/BL-De-15W-Base-G13-Repuesto-Para-L-mparas-Hal-genas-Y-874005",
+      "title": "F15T8 BL Luz Negra 15W G13 T8 Lámpara Halógena Bombilla UV - A F15T8 / BL De 15W – Base G13, Repuesto Para Lámparas Halógenas Y Sistemas De Luz Negra",
+      "published": "2026-11-30T04:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 404",
+        "chars": 0
+      }
+    },
+    {
+      "id": "0e443c271cd3",
+      "url": "https://www.dailymail.com/news/article-16330489/Ricky-Gervais-net-worth-netflix-live-tour.html",
+      "canonical": "https://www.dailymail.com/news/article-16330489/Ricky-Gervais-net-worth-netflix-live-tour.html",
+      "title": "Ricky Gervais wealth balloons by more than £24million in one year",
+      "published": "2026-11-29T14:15:00Z",
+      "domain": "dailymail.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 403",
+        "chars": 0
+      }
+    },
+    {
+      "id": "0eb46eb7ac26",
+      "url": "https://komonews.com/news/local/high-winds-leave-nearly-4000-without-power-in-puget-sound-outage",
+      "canonical": "https://komonews.com/news/local/high-winds-leave-nearly-4000-without-power-in-puget-sound-outage",
+      "title": "High winds leave more than 16, 000 without power in Puget Sound",
+      "published": "2026-12-01T02:30:00Z",
+      "domain": "komonews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 961,
+        "from": "https://komonews.com/news/local/high-winds-leave-nearly-4000-without-power-in-puget-sound-outage"
+      }
+    },
+    {
+      "id": "1016cf5458d8",
+      "url": "https://www.sanjuanjournal.com/2026/12/01/talk-to-your-neighbors-before-disaster-strikes/",
+      "canonical": "https://www.sanjuanjournal.com/2026/12/01/talk-to-your-neighbors-before-disaster-strikes",
+      "title": "Talk to your neighbors before disaster strikes | The Journal of the San Juan Islands",
+      "published": "2026-12-01T11:30:00Z",
+      "domain": "sanjuanjournal.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5872,
+        "from": "https://www.sanjuanjournal.com/2026/12/01/talk-to-your-neighbors-before-disaster-strikes"
+      }
+    },
+    {
+      "id": "103d40c1aa35",
+      "url": "https://www.motorward.com/Correa-AVX10-Trapezoidal-Cl-sica-Para-Coche-Ancho-10-Mm-908694",
+      "canonical": "https://www.motorward.com/Correa-AVX10-Trapezoidal-Cl-sica-Para-Coche-Ancho-10-Mm-908694",
+      "title": "Correa AVX10 PIX Automóvil Correa AVX10 – Trapezoidal Clásica Para Coche, Ancho 10 Mm, Alto 8 Mm, De PIX",
+      "published": "2026-11-24T01:30:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 404",
+        "chars": 0
+      }
+    },
+    {
+      "id": "110e6033bec5",
+      "url": "https://www.behindthesteelcurtain.com/post/kIASytNqqUvw",
+      "canonical": "https://www.behindthesteelcurtain.com/post/kIASytNqqUvw",
+      "title": "Power Outage: Content Is Coming ASAP | Behind the Steel Curtain",
+      "published": "2026-11-28T19:45:00Z",
+      "domain": "behindthesteelcurtain.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 691,
+        "from": "https://www.behindthesteelcurtain.com/post/kIASytNqqUvw"
+      }
+    },
+    {
+      "id": "11accd35c01f",
+      "url": "https://hu.euronews.com/2026/11/29/sorsdonto-valasztasok-spanyolorszagban-kormanyfo-marad-e-sanchez-vagy-feijoo-gyoz",
+      "canonical": "https://hu.euronews.com/2026/11/29/sorsdonto-valasztasok-spanyolorszagban-kormanyfo-marad-e-sanchez-vagy-feijoo-gyoz",
+      "title": "Sorsdöntő választások Spanyolországban: kormányfő marad - e Sánchez, vagy Feijóo győz?",
+      "published": "2026-11-29T14:30:00Z",
+      "domain": "hu.euronews.com",
+      "language": "Hungarian",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3685,
+        "from": "https://hu.euronews.com/2026/11/29/sorsdonto-valasztasok-spanyolorszagban-kormanyfo-marad-e-sanchez-vagy-feijoo-gyoz"
+      }
+    },
+    {
+      "id": "125f73b7c241",
+      "url": "https://comicbook.com/comics/list/dc-comics-is-sitting-on-5-great-characters-from-the-90s-who-deserve-more-attention/",
+      "canonical": "https://comicbook.com/comics/list/dc-comics-is-sitting-on-5-great-characters-from-the-90s-who-deserve-more-attention",
+      "title": "DC Comics Is Sitting on 5 Great Characters From the 90s Who Deserve More Attention",
+      "published": "2026-11-28T17:45:00Z",
+      "domain": "comicbook.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 8922,
+        "from": "https://comicbook.com/comics/list/dc-comics-is-sitting-on-5-great-characters-from-the-90s-who-deserve-more-attention"
+      }
+    },
+    {
+      "id": "12b206df5e58",
+      "url": "https://www.rustourismnews.com/2026/11/29/qatar-airways-25-black-friday-business-class-sale-ends-today-in-the-us/",
+      "canonical": "https://www.rustourismnews.com/2026/11/29/qatar-airways-25-black-friday-business-class-sale-ends-today-in-the-us",
+      "title": "Qatar Airway 25% Black Friday Business Class Sale Ends Today in the US",
+      "published": "2026-11-29T16:15:00Z",
+      "domain": "rustourismnews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 4547,
+        "from": "https://www.rustourismnews.com/2026/11/29/qatar-airways-25-black-friday-business-class-sale-ends-today-in-the-us"
+      }
+    },
+    {
+      "id": "14be90c65179",
+      "url": "https://www.times-standard.com/2026/11/23/national-outages-emergency-alerts-become-fodder-for-doomsday-conspiracies/",
+      "canonical": "https://www.times-standard.com/2026/11/23/national-outages-emergency-alerts-become-fodder-for-doomsday-conspiracies",
+      "title": "National outages, emergency alerts become fodder for doomsday conspiracies",
+      "published": "2026-11-23T21:30:00Z",
+      "domain": "times-standard.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [
+        {
+          "url": "https://www.reporterherald.com/2026/11/23/national-outages-emergency-alerts-become-fodder-for-doomsday-conspiracies/",
+          "canonical": "https://www.reporterherald.com/2026/11/23/national-outages-emergency-alerts-become-fodder-for-doomsday-conspiracies",
+          "title": "National outages, emergency alerts become fodder for doomsday conspiracies",
+          "published": "2026-11-23T21:30:00Z",
+          "domain": "reporterherald.com"
+        },
+        {
+          "url": "https://www.spokesman.com/stories/2026/nov/23/national-outages-emergency-alerts-become-fodder-fo/",
+          "canonical": "https://www.spokesman.com/stories/2026/nov/23/national-outages-emergency-alerts-become-fodder-fo",
+          "title": "National outages, emergency alerts become fodder for doomsday conspiracies",
+          "published": "2026-11-24T00:30:00Z",
+          "domain": "spokesman.com"
+        },
+        {
+          "url": "https://www.news-herald.com/2026/11/23/national-outages-emergency-alerts-become-fodder-for-doomsday-conspiracies/",
+          "canonical": "https://www.news-herald.com/2026/11/23/national-outages-emergency-alerts-become-fodder-for-doomsday-conspiracies",
+          "title": "National outages, emergency alerts become fodder for doomsday conspiracies",
+          "published": "2026-11-24T01:15:00Z",
+          "domain": "news-herald.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 11288,
+        "from": "https://www.times-standard.com/2026/11/23/national-outages-emergency-alerts-become-fodder-for-doomsday-conspiracies"
+      }
+    },
+    {
+      "id": "18428c64bc31",
+      "url": "https://www.komando.com/tips/lifestyle/the-powers-out-and-your-phone-is-all-youve-got-heres-how-to-make-it-last-all-night-plus-the-settings-to-flip-before-the-next-storm/",
+      "canonical": "https://www.komando.com/tips/lifestyle/the-powers-out-and-your-phone-is-all-youve-got-heres-how-to-make-it-last-all-night-plus-the-settings-to-flip-before-the-next-storm",
+      "title": "The power out, and your phone is all youve got. Here how to make it last all night, plus the settings to flip before the next storm.",
+      "published": "2026-12-01T11:30:00Z",
+      "domain": "komando.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3533,
+        "from": "https://www.komando.com/tips/lifestyle/the-powers-out-and-your-phone-is-all-youve-got-heres-how-to-make-it-last-all-night-plus-the-settings-to-flip-before-the-next-storm"
+      }
+    },
+    {
+      "id": "1a32ffd60845",
+      "url": "https://www.rustourismnews.com/2026/11/22/australia-faces-tsunami-monitoring-gap-after-macquarie-island-evacuation/",
+      "canonical": "https://www.rustourismnews.com/2026/11/22/australia-faces-tsunami-monitoring-gap-after-macquarie-island-evacuation",
+      "title": "Australia Faces Tsunami Monitoring Gap After Macquarie Island Evacuation",
+      "published": "2026-11-22T22:30:00Z",
+      "domain": "rustourismnews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3803,
+        "from": "https://www.rustourismnews.com/2026/11/22/australia-faces-tsunami-monitoring-gap-after-macquarie-island-evacuation"
+      }
+    },
+    {
+      "id": "1e784c42ebc9",
+      "url": "https://cowichanvalleycitizen.com/2026/11/28/lake-cowichan-kraken-playing-through-tough-november/",
+      "canonical": "https://cowichanvalleycitizen.com/2026/11/28/lake-cowichan-kraken-playing-through-tough-november",
+      "title": "Lake Cowichan Kraken playing through tough November | Cowichan Valley Citizen",
+      "published": "2026-11-28T18:30:00Z",
+      "domain": "cowichanvalleycitizen.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2440,
+        "from": "https://cowichanvalleycitizen.com/2026/11/28/lake-cowichan-kraken-playing-through-tough-november"
+      }
+    },
+    {
+      "id": "1e963d2b4c82",
+      "url": "https://www.prnewswire.com/news-releases/pseg-restores-power-to-all-customers-affected-by-thanksgiving-storm-302952055.html",
+      "canonical": "https://www.prnewswire.com/news-releases/pseg-restores-power-to-all-customers-affected-by-thanksgiving-storm-302952055.html",
+      "title": "PSE & G Restores Power to All Customers Affected by Thanksgiving Storm",
+      "published": "2026-11-28T19:30:00Z",
+      "domain": "prnewswire.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 4360,
+        "from": "https://www.prnewswire.com/news-releases/pseg-restores-power-to-all-customers-affected-by-thanksgiving-storm-302952055.html"
+      }
+    },
+    {
+      "id": "24f123c9d290",
+      "url": "https://www.adn.com/nation-world/2026/11/28/iran-used-elon-musks-starlink-to-help-wage-attacks-against-us/",
+      "canonical": "https://www.adn.com/nation-world/2026/11/28/iran-used-elon-musks-starlink-to-help-wage-attacks-against-us",
+      "title": "Iran used Elon Musk Starlink to help wage attacks against US",
+      "published": "2026-11-28T22:15:00Z",
+      "domain": "adn.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 13828,
+        "from": "https://www.adn.com/nation-world/2026/11/28/iran-used-elon-musks-starlink-to-help-wage-attacks-against-us"
+      }
+    },
+    {
+      "id": "29494d587db0",
+      "url": "https://komonews.com/news/local/utility-crews-prepare-for-possible-outages-as-gusty-winds-move-in-ahead-of-thanksgiving-seattle-city-light-puget-sound-energy-scl-pse-rich-johnson-customers-outages",
+      "canonical": "https://komonews.com/news/local/utility-crews-prepare-for-possible-outages-as-gusty-winds-move-in-ahead-of-thanksgiving-seattle-city-light-puget-sound-energy-scl-pse-rich-johnson-customers-outages",
+      "title": "Utility crews prepare for possible outages as gusty winds move in ahead of Thanksgiving",
+      "published": "2026-11-24T06:30:00Z",
+      "domain": "komonews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1888,
+        "from": "https://komonews.com/news/local/utility-crews-prepare-for-possible-outages-as-gusty-winds-move-in-ahead-of-thanksgiving-seattle-city-light-puget-sound-energy-scl-pse-rich-johnson-customers-outages"
+      }
+    },
+    {
+      "id": "29900232228e",
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/pub-greenlights-806m-for-150-megawatt-combustion-turbine-plant-in-holyrood-9.7440971",
+      "canonical": "https://www.cbc.ca/news/canada/newfoundland-labrador/pub-greenlights-806m-for-150-megawatt-combustion-turbine-plant-in-holyrood-9.7440971",
+      "title": "PUB greenlights $806M for 150 - megawatt combustion turbine plant in Holyrood",
+      "published": "2026-11-29T19:30:00Z",
+      "domain": "cbc.ca",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "failed: www.cbc.ca: fetch failed (ERR_HTTP2_STREAM_ERROR) after 2 tries",
+        "chars": 0
+      }
+    },
+    {
+      "id": "2d38a2e12870",
+      "url": "https://nbc16.com/news/local/driver-arrested-after-crash-that-knocked-out-power-in-south-woodburn",
+      "canonical": "https://nbc16.com/news/local/driver-arrested-after-crash-that-knocked-out-power-in-south-woodburn",
+      "title": "Driver arrested after crash that knocked out power in south Woodburn",
+      "published": "2026-11-29T01:15:00Z",
+      "domain": "nbc16.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 979,
+        "from": "https://nbc16.com/news/local/driver-arrested-after-crash-that-knocked-out-power-in-south-woodburn"
+      }
+    },
+    {
+      "id": "3258656862a3",
+      "url": "https://www.slashgear.com/2324994/3d-printer-tips-how-save-interrupted-print-project/",
+      "canonical": "https://www.slashgear.com/2324994/3d-printer-tips-how-save-interrupted-print-project",
+      "title": "5 Ways To Save A 3D Print Project That Been Interrupted",
+      "published": "2026-11-28T19:45:00Z",
+      "domain": "slashgear.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 6740,
+        "from": "https://www.slashgear.com/2324994/3d-printer-tips-how-save-interrupted-print-project"
+      }
+    },
+    {
+      "id": "34f657908969",
+      "url": "https://wtop.com/maryland/2026/11/its-frustrating-resident-on-5th-day-without-power-at-arrive-wheaton-apartments/",
+      "canonical": "https://wtop.com/maryland/2026/11/its-frustrating-resident-on-5th-day-without-power-at-arrive-wheaton-apartments",
+      "title": "It frustrating: Resident on 5th day without power at Arrive Wheaton apartments – WTOP News",
+      "published": "2026-12-01T03:30:00Z",
+      "domain": "wtop.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3106,
+        "from": "https://wtop.com/maryland/2026/11/its-frustrating-resident-on-5th-day-without-power-at-arrive-wheaton-apartments"
+      }
+    },
+    {
+      "id": "34fc20aacab8",
+      "url": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom/",
+      "canonical": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom",
+      "title": "Marder löst Kurzschluss aus: 8.000 Haushalte im Ländle ohne Strom",
+      "published": "2026-09-07T15:44:46+02:00",
+      "domain": "5min.at",
+      "queries": [
+        "backfill q-34fc20aaca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1443,
+        "from": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom"
+      },
+      "language": "German"
+    },
+    {
+      "id": "35564317ac00",
+      "url": "https://ottawasun.com/entertainment/music/taylor-swift-alleged-bully-vanity-fair-hatchet-article",
+      "canonical": "https://ottawasun.com/entertainment/music/taylor-swift-alleged-bully-vanity-fair-hatchet-article",
+      "title": "Taylor Swift outed as bully in Vanity Fair hatchet piece",
+      "published": "2026-11-24T20:15:00Z",
+      "domain": "ottawasun.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 10020,
+        "from": "https://ottawasun.com/entertainment/music/taylor-swift-alleged-bully-vanity-fair-hatchet-article"
+      }
+    },
+    {
+      "id": "35dbc8b8e73c",
+      "url": "https://gizmodo.com/ecoflows-delta-3-classic-keeps-the-fridge-running-in-a-blackout-and-the-lights-on-in-a-van-and-amazons-price-is-wild-2000846492",
+      "canonical": "https://gizmodo.com/ecoflows-delta-3-classic-keeps-the-fridge-running-in-a-blackout-and-the-lights-on-in-a-van-and-amazons-price-is-wild-2000846492",
+      "title": "EcoFlow Delta 3 Classic Keeps the Fridge Running in a Blackout and the Lights On in a Van, and Amazon Price Is Wild",
+      "published": "2026-11-29T13:15:00Z",
+      "domain": "gizmodo.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2135,
+        "from": "https://gizmodo.com/ecoflows-delta-3-classic-keeps-the-fridge-running-in-a-blackout-and-the-lights-on-in-a-van-and-amazons-price-is-wild-2000846492"
+      }
+    },
+    {
+      "id": "37b082225142",
+      "url": "http://www.stardem.com/ap/world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_e529ad14-f454-51c2-8276-192d3bac0b24.html",
+      "canonical": "http://www.stardem.com/ap/world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_e529ad14-f454-51c2-8276-192d3bac0b24.html",
+      "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains",
+      "published": "2026-11-29T07:15:00Z",
+      "domain": "stardem.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [
+        {
+          "url": "http://www.rockymounttelegram.com/news/world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_5461f58e-f59f-5869-a126-7bdd262d28ce.html",
+          "canonical": "http://www.rockymounttelegram.com/news/world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_5461f58e-f59f-5869-a126-7bdd262d28ce.html",
+          "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains",
+          "published": "2026-11-29T07:15:00Z",
+          "domain": "rockymounttelegram.com"
+        },
+        {
+          "url": "https://kdhnews.com/news/world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_b61384c6-561a-52e4-b248-3e65949f8297.html",
+          "canonical": "https://kdhnews.com/news/world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_b61384c6-561a-52e4-b248-3e65949f8297.html",
+          "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains",
+          "published": "2026-11-29T10:15:00Z",
+          "domain": "kdhnews.com"
+        },
+        {
+          "url": "https://www.newsday.com/news/nation/spain-election-sanchez-abascal-feijoo-vox-pp-o14902",
+          "canonical": "https://www.newsday.com/news/nation/spain-election-sanchez-abascal-feijoo-vox-pp-o14902",
+          "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains",
+          "published": "2026-11-29T10:30:00Z",
+          "domain": "newsday.com"
+        },
+        {
+          "url": "https://www.ktbs.com/news/national-world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_18e99a9b-0a48-5c79-8631-392c1662c341.html",
+          "canonical": "https://www.ktbs.com/news/national-world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_18e99a9b-0a48-5c79-8631-392c1662c341.html",
+          "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains",
+          "published": "2026-11-29T12:30:00Z",
+          "domain": "ktbs.com"
+        },
+        {
+          "url": "https://www.aol.com/articles/spaniards-vote-election-dominated-housing-204022000.html",
+          "canonical": "https://www.aol.com/articles/spaniards-vote-election-dominated-housing-204022000.html",
+          "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains",
+          "published": "2026-11-29T14:30:00Z",
+          "domain": "aol.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 6922,
+        "from": "http://www.stardem.com/ap/world/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_e529ad14-f454-51c2-8276-192d3bac0b24.html"
+      }
+    },
+    {
+      "id": "3db1bf1e568d",
+      "url": "https://capebretonpost.com/news/high-winds-expected-cause-of-power-outages-in-cape-breton-dec-1-2026/",
+      "canonical": "https://capebretonpost.com/news/high-winds-expected-cause-of-power-outages-in-cape-breton-dec-1-2026",
+      "title": "High winds expected cause of power outages in Cape Breton: Dec. 1, 2026",
+      "published": "2026-12-02T03:30:00Z",
+      "domain": "capebretonpost.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1705,
+        "from": "https://capebretonpost.com/news/high-winds-expected-cause-of-power-outages-in-cape-breton-dec-1-2026"
+      }
+    },
+    {
+      "id": "3dec4e853096",
+      "url": "https://www.motorward.com/n-Gast-K205-Para-Motor-Neum-tico-Repuesto-Original-De-F-brica-627171",
+      "canonical": "https://www.motorward.com/n-Gast-K205-Para-Motor-Neum-tico-Repuesto-Original-De-F-brica-627171",
+      "title": "Kit De Reparación Gast K205 Para Motor Neumático, Repuesto Original De Fábrica Kit Reparación Motor Neumático",
+      "published": "2026-11-28T19:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 404",
+        "chars": 0
+      }
+    },
+    {
+      "id": "3dee2201923b",
+      "url": "https://listindiario.com/el-deporte/formula-1/20261127/regreso-f1-qatar-tension-ferrari-rivalidad-verstappen-russell_931754.html",
+      "canonical": "https://listindiario.com/el-deporte/formula-1/20261127/regreso-f1-qatar-tension-ferrari-rivalidad-verstappen-russell_931754.html",
+      "title": "El regreso de la F1 a Qatar: entre tensión en Ferrari y la rivalidad Verstappen - Russell",
+      "published": "2026-11-28T05:15:00Z",
+      "domain": "listindiario.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5503,
+        "from": "https://listindiario.com/el-deporte/formula-1/20261127/regreso-f1-qatar-tension-ferrari-rivalidad-verstappen-russell_931754.html"
+      }
+    },
+    {
+      "id": "406a8d2d751c",
+      "url": "https://yukon-news.com/2026/11/29/editorial-ready-for-the-next-digital-blackout-yukon/",
+      "canonical": "https://yukon-news.com/2026/11/29/editorial-ready-for-the-next-digital-blackout-yukon",
+      "title": "EDITORIAL: Ready for the next digital blackout, Yukon?",
+      "published": "2026-11-29T14:30:00Z",
+      "domain": "yukon-news.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3309,
+        "from": "https://yukon-news.com/2026/11/29/editorial-ready-for-the-next-digital-blackout-yukon"
+      }
+    },
+    {
+      "id": "4117e06325c8",
+      "url": "https://www.andhrajyothy.com/2026/andhra-pradesh/ap-mayors-and-councillors-take-oath-amid-political-disputes-1579208.html",
+      "canonical": "https://www.andhrajyothy.com/2026/andhra-pradesh/ap-mayors-and-councillors-take-oath-amid-political-disputes-1579208.html",
+      "title": "కొలువుదీరిన పుర పాలకులు | AP Mayors and Councillors Take Oath Amid Political Disputes",
+      "published": "2026-11-23T21:30:00Z",
+      "domain": "andhrajyothy.com",
+      "language": "Telugu",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5556,
+        "from": "https://www.andhrajyothy.com/2026/andhra-pradesh/ap-mayors-and-councillors-take-oath-amid-political-disputes-1579208.html"
+      }
+    },
+    {
+      "id": "417d1dac3fbd",
+      "url": "https://udn.com/news/story/7327/9431694",
+      "canonical": "https://udn.com/news/story/7327/9431694",
+      "title": "又是松鼠惹禍！誤觸電線桿釀火警 造成高雄大寮752戶停電",
+      "published": "2026-04-09T15:55:37+08:00",
+      "domain": "udn.com",
+      "queries": [
+        "backfill q-417d1dac3f"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1964,
+        "from": "https://udn.com/news/story/7327/9431694"
+      },
+      "language": "Chinese"
+    },
+    {
+      "id": "44efa2d1ebd9",
+      "url": "https://www.spokesman.com/stories/2026/nov/22/man-sentenced-to-at-least-40-years-in-prison-for-s/",
+      "canonical": "https://www.spokesman.com/stories/2026/nov/22/man-sentenced-to-at-least-40-years-in-prison-for-s",
+      "title": "Man sentenced to at least 40 years in prison for sexually abusing 11 - year - old girl in North Idaho",
+      "published": "2026-11-24T00:30:00Z",
+      "domain": "spokesman.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1775,
+        "from": "https://www.spokesman.com/stories/2026/nov/22/man-sentenced-to-at-least-40-years-in-prison-for-s"
+      }
+    },
+    {
+      "id": "46f94a449f41",
+      "url": "https://www.myozarksonline.com/laclede-electric-intercounty-electric-co-ops-help-crawford-county-co-op-restore-power/",
+      "canonical": "https://www.myozarksonline.com/laclede-electric-intercounty-electric-co-ops-help-crawford-county-co-op-restore-power",
+      "title": "Laclede Electric & InterCounty Electric Co - Ops Help Crawford County Co - Op Restore Power",
+      "published": "2026-11-30T21:45:00Z",
+      "domain": "myozarksonline.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 622,
+        "from": "https://www.myozarksonline.com/laclede-electric-intercounty-electric-co-ops-help-crawford-county-co-op-restore-power"
+      }
+    },
+    {
+      "id": "46fd6b2a6014",
+      "url": "https://wkjc.com/national/6c87df677c055c965125c9cffc1c6fe3",
+      "canonical": "https://wkjc.com/national/6c87df677c055c965125c9cffc1c6fe3",
+      "title": "National - Carroll Broadcasting Inc.",
+      "published": "2026-11-28T19:30:00Z",
+      "domain": "wkjc.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1934,
+        "from": "https://wkjc.com/national/6c87df677c055c965125c9cffc1c6fe3"
+      }
+    },
+    {
+      "id": "48889ad473ee",
+      "url": "https://www.pasadenastarnews.com/2026/11/29/the-real-threat-of-ai-isnt-the-apocalypse-its-lack-of-accountability/",
+      "canonical": "https://www.pasadenastarnews.com/2026/11/29/the-real-threat-of-ai-isnt-the-apocalypse-its-lack-of-accountability",
+      "title": "The real threat of AI isnt the apocalypse. It lack of accountability. – Pasadena Star News",
+      "published": "2026-11-29T14:30:00Z",
+      "domain": "pasadenastarnews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [
+        {
+          "url": "https://www.sbsun.com/2026/11/29/the-real-threat-of-ai-isnt-the-apocalypse-its-lack-of-accountability/",
+          "canonical": "https://www.sbsun.com/2026/11/29/the-real-threat-of-ai-isnt-the-apocalypse-its-lack-of-accountability",
+          "title": "The real threat of AI isnt the apocalypse. It lack of accountability. – San Bernardino Sun",
+          "published": "2026-11-29T14:30:00Z",
+          "domain": "sbsun.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 8034,
+        "from": "https://www.pasadenastarnews.com/2026/11/29/the-real-threat-of-ai-isnt-the-apocalypse-its-lack-of-accountability"
+      }
+    },
+    {
+      "id": "4a0f219b2223",
+      "url": "https://grenadachronicle.com/as-tech-outages-mount-some-new-yorkers-prepare-for-the-worst/",
+      "canonical": "https://grenadachronicle.com/as-tech-outages-mount-some-new-yorkers-prepare-for-the-worst",
+      "title": "As tech outages mount, some New Yorkers prepare for the worst - Grenada Chronicle – Daily Grenada And Caribbean News",
+      "published": "2026-11-24T00:30:00Z",
+      "domain": "grenadachronicle.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 6928,
+        "from": "https://grenadachronicle.com/as-tech-outages-mount-some-new-yorkers-prepare-for-the-worst"
+      }
+    },
+    {
+      "id": "4a717e842a5b",
+      "url": "https://www.miragenews.com/ukraine-winter-looms-as-energy-shipping-attacks-1782555/",
+      "canonical": "https://www.miragenews.com/ukraine-winter-looms-as-energy-shipping-attacks-1782555",
+      "title": "Ukraine Winter Looms as Energy, Shipping Attacks Rattle World, UN Told",
+      "published": "2026-11-24T03:15:00Z",
+      "domain": "miragenews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 7994,
+        "from": "https://www.miragenews.com/ukraine-winter-looms-as-energy-shipping-attacks-1782555"
+      }
+    },
+    {
+      "id": "55c60ba64f12",
+      "url": "https://www.simcoereformer.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+      "canonical": "https://www.simcoereformer.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+      "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+      "published": "2026-11-29T20:30:00Z",
+      "domain": "simcoereformer.ca",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [
+        {
+          "url": "https://www.theobserver.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.theobserver.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-29T20:30:00Z",
+          "domain": "theobserver.ca"
+        },
+        {
+          "url": "https://www.northernnews.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.northernnews.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-29T20:30:00Z",
+          "domain": "northernnews.ca"
+        },
+        {
+          "url": "https://www.timminspress.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.timminspress.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-29T21:15:00Z",
+          "domain": "timminspress.com"
+        },
+        {
+          "url": "https://www.standard-freeholder.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.standard-freeholder.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-30T00:30:00Z",
+          "domain": "standard-freeholder.com"
+        },
+        {
+          "url": "https://www.thewhig.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions/",
+          "canonical": "https://www.thewhig.com/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions",
+          "title": "Thrillwater Launches Event Venue Hire Inside a Surrey Theme Park for Birthday Parties, Corporate Events and Wedding Receptions",
+          "published": "2026-11-30T00:45:00Z",
+          "domain": "thewhig.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 7800,
+        "from": "https://www.simcoereformer.ca/press-releases/newsfile/thrillwater-launches-event-venue-hire-inside-a-surrey-theme-park-for-birthday-parties-corporate-events-and-wedding-receptions"
+      }
+    },
+    {
+      "id": "573708e6ee56",
+      "url": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says/",
+      "canonical": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says",
+      "title": "Raven causes daylong power outage in Girdwood, Chugach Electric says",
+      "published": "2026-08-01T21:48:47.256Z",
+      "domain": "adn.com",
+      "queries": [
+        "backfill q-573708e6ee"
+      ],
+      "copies": [
+        {
+          "url": "https://alaskapublic.org/news/anchorage/2026-07-31/raven-knocks-out-power-in-girdwood-utility-says",
+          "canonical": "https://alaskapublic.org/news/anchorage/2026-07-31/raven-knocks-out-power-in-girdwood-utility-says",
+          "title": "Raven knocks out power in Girdwood, utility says",
+          "published": "2026-07-31",
+          "domain": "alaskapublic.org"
+        },
+        {
+          "url": "https://www.alaskasnewssource.com/2026/07/31/raven-causes-major-power-outage-girdwood/",
+          "canonical": "https://www.alaskasnewssource.com/2026/07/31/raven-causes-major-power-outage-girdwood",
+          "title": "Raven causes major power outage in Girdwood",
+          "domain": "alaskasnewssource.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1847,
+        "from": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says"
+      },
+      "language": "English"
+    },
+    {
+      "id": "59179bb6d8a7",
+      "url": "https://kutv.com/news/local/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation",
+      "canonical": "https://kutv.com/news/local/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation",
+      "title": "Thousands lose power in Bluffdale after rat causes electrical issue at substation",
+      "published": "2026-09-07T15:01:08.000Z",
+      "domain": "kutv.com",
+      "queries": [
+        "backfill q-59179bb6d8"
+      ],
+      "copies": [
+        {
+          "url": "https://kutv.com/news/local/rat-causes-power-outage-for-thousands-in-bluffdale",
+          "canonical": "https://kutv.com/news/local/rat-causes-power-outage-for-thousands-in-bluffdale",
+          "title": "Rat causes power outage for thousands in Bluffdale",
+          "domain": "kutv.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1227,
+        "from": "https://kutv.com/news/local/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation"
+      },
+      "language": "English"
+    },
+    {
+      "id": "5aa09c410578",
+      "url": "https://news3lv.com/news/local/tech-outages-spur-surge-in-prepper-supplies-at-north-las-vegas-survival-store",
+      "canonical": "https://news3lv.com/news/local/tech-outages-spur-surge-in-prepper-supplies-at-north-las-vegas-survival-store",
+      "title": "Tech outages spur surge in prepper supplies at North Las Vegas survival store",
+      "published": "2026-11-24T03:30:00Z",
+      "domain": "news3lv.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2789,
+        "from": "https://news3lv.com/news/local/tech-outages-spur-surge-in-prepper-supplies-at-north-las-vegas-survival-store"
+      }
+    },
+    {
+      "id": "5c38b52a0d9e",
+      "url": "https://www.motorward.com/LP-Compatible-Con-Ingersoll-Rand-7100-Env-o-Desde-Chicago-EE-543625",
+      "canonical": "https://www.motorward.com/LP-Compatible-Con-Ingersoll-Rand-7100-Env-o-Desde-Chicago-EE-543625",
+      "title": "Pistón Para Compresor Ingersoll Rand Pistón LP Compatible Con Ingersoll Rand 7100, Envío Desde Chicago, EE. UU.",
+      "published": "2026-11-28T08:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 404",
+        "chars": 0
+      }
+    },
+    {
+      "id": "5d45c7c00a86",
+      "url": "https://www.wyff4.com/article/spartanburg-water-officials-investigate-outage-power-blip-sc/74512618",
+      "canonical": "https://www.wyff4.com/article/spartanburg-water-officials-investigate-outage-power-blip-sc/74512618",
+      "title": "Spartanburg water officials investigate outage caused by power blip",
+      "published": "2026-11-24T02:15:00Z",
+      "domain": "wyff4.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3528,
+        "from": "https://www.wyff4.com/article/spartanburg-water-officials-investigate-outage-power-blip-sc/74512618"
+      }
+    },
+    {
+      "id": "60cfb3d99a30",
+      "url": "http://www.zerohedge.com/political/spains-far-right-one-vote-power-and-socialist-sanchez-betting-it-all-women",
+      "canonical": "http://www.zerohedge.com/political/spains-far-right-one-vote-power-and-socialist-sanchez-betting-it-all-women",
+      "title": "Spain Far Right Is One Vote From Power, And Socialist Sanchez Is Betting It All On Women",
+      "published": "2026-11-28T22:30:00Z",
+      "domain": "zerohedge.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 11981,
+        "from": "http://www.zerohedge.com/political/spains-far-right-one-vote-power-and-socialist-sanchez-betting-it-all-women"
+      }
+    },
+    {
+      "id": "61288e3aa8a3",
+      "url": "https://www.motorward.com/Correa-En-V-Toro-OEM-86-1960-1-2-X-162-De-Allwyn-413306",
+      "canonical": "https://www.motorward.com/Correa-En-V-Toro-OEM-86-1960-1-2-X-162-De-Allwyn-413306",
+      "title": "Correa En V Toro OEM 86 - 1960 – 1 / 2 ″ X 162 ″ De Allwyn, Fabricada En India, Repuesto Original Correa De Repuesto",
+      "published": "2026-11-26T05:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 404",
+        "chars": 0
+      }
+    },
+    {
+      "id": "62d7a813bbc9",
+      "url": "https://peakoil.com/publicpolicy/three-days-in-the-dark-how-prepared-are-we-for-the-lights-to-go-out",
+      "canonical": "https://peakoil.com/publicpolicy/three-days-in-the-dark-how-prepared-are-we-for-the-lights-to-go-out",
+      "title": "Three days in the dark: How prepared are we for the lights to go out? | Peak Oil News and Message Boards",
+      "published": "2026-11-29T03:30:00Z",
+      "domain": "peakoil.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 6526,
+        "from": "https://peakoil.com/publicpolicy/three-days-in-the-dark-how-prepared-are-we-for-the-lights-to-go-out"
+      }
+    },
+    {
+      "id": "6408d0b092e1",
+      "url": "https://whdh.com/news/bruins-players-try-their-hand-at-goalball-with-students-from-perkins-school-for-the-blind/",
+      "canonical": "https://whdh.com/news/bruins-players-try-their-hand-at-goalball-with-students-from-perkins-school-for-the-blind",
+      "title": "Bruins players try their hand at goalball with students from Perkins School for the Blind - Boston News, Weather, Sports",
+      "published": "2026-11-23T03:30:00Z",
+      "domain": "whdh.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1200,
+        "from": "https://whdh.com/news/bruins-players-try-their-hand-at-goalball-with-students-from-perkins-school-for-the-blind"
+      }
+    },
+    {
+      "id": "66195c1db8cb",
+      "url": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html",
+      "canonical": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html",
+      "title": "Pend Oreille power outage caused by turkey",
+      "published": "2026-11-29T03:59:42Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-66195c1db8"
+      ],
+      "copies": [
+        {
+          "url": "https://hyperlocalloop.com/pend-oreille-pud-restores-power-after-turkey-disrupts-box-canyon-substation/",
+          "canonical": "https://hyperlocalloop.com/pend-oreille-pud-restores-power-after-turkey-disrupts-box-canyon-substation",
+          "title": "Pend Oreille PUD restores power after turkey disrupts Box Canyon substation",
+          "published": "2026-11-29T01:42:44+00:00",
+          "domain": "hyperlocalloop.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 381,
+        "from": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html"
+      },
+      "language": "English"
+    },
+    {
+      "id": "6d980a00cdcd",
+      "url": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "canonical": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "title": "Rodent causes islandwide electricity blackout in St Lucia",
+      "published": "2026-05-04T13:14:54-04:00",
+      "domain": "jamaica-gleaner.com",
+      "queries": [
+        "backfill q-6d980a00cd"
+      ],
+      "copies": [
+        {
+          "url": "https://www.jamaicaobserver.com/2026/05/04/rodent-causes-islandwide-electricity-blackout-st-lucia/",
+          "canonical": "https://www.jamaicaobserver.com/2026/05/04/rodent-causes-islandwide-electricity-blackout-st-lucia",
+          "title": "Rodent causes islandwide electricity blackout in St Lucia",
+          "domain": "jamaicaobserver.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1942,
+        "from": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia"
+      },
+      "language": "English"
+    },
+    {
+      "id": "7530bf8f0e9b",
+      "url": "https://www.sherbrookerecord.com/power-outage-what-should-you-do-when-traffic-lights-are-not-working/",
+      "canonical": "https://www.sherbrookerecord.com/power-outage-what-should-you-do-when-traffic-lights-are-not-working",
+      "title": "Power outage: What should you do when traffic lights are not working?",
+      "published": "2026-11-26T22:45:00Z",
+      "domain": "sherbrookerecord.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1246,
+        "from": "https://www.sherbrookerecord.com/power-outage-what-should-you-do-when-traffic-lights-are-not-working"
+      }
+    },
+    {
+      "id": "7567eaea3f38",
+      "url": "https://wobm.com/ixp/392/p/nj-linemen/",
+      "canonical": "https://wobm.com/ixp/392/p/nj-linemen",
+      "title": "NJ Linemen Missed Thanksgiving to Get Your Power Back On",
+      "published": "2026-12-01T03:30:00Z",
+      "domain": "wobm.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2046,
+        "from": "https://wobm.com/ixp/392/p/nj-linemen"
+      }
+    },
+    {
+      "id": "75be55745df9",
+      "url": "https://13wham.com/news/local/josh-allen-teams-up-with-oscar-winning-director-to-produce-documentary",
+      "canonical": "https://13wham.com/news/local/josh-allen-teams-up-with-oscar-winning-director-to-produce-documentary",
+      "title": "Josh Allen teams up with Oscar - winning director to produce documentary",
+      "published": "2026-11-28T22:15:00Z",
+      "domain": "13wham.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5764,
+        "from": "https://13wham.com/news/local/josh-allen-teams-up-with-oscar-winning-director-to-produce-documentary"
+      }
+    },
+    {
+      "id": "76ac7750de3d",
+      "url": "https://deadline.com/print-article/1237232264/",
+      "canonical": "https://deadline.com/print-article/1237232264",
+      "title": "Deadline",
+      "published": "2026-11-24T04:45:00Z",
+      "domain": "deadline.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1556,
+        "from": "https://deadline.com/print-article/1237232264"
+      }
+    },
+    {
+      "id": "77bb7f920200",
+      "url": "http://www.heraldglobe.com/news/279449444/no-12-arizona-to-open-maui-invitational-against-colorado-state",
+      "canonical": "http://www.heraldglobe.com/news/279449444/no-12-arizona-to-open-maui-invitational-against-colorado-state",
+      "title": "No. 12 Arizona to open Maui Invitational against Colorado State",
+      "published": "2026-11-23T02:30:00Z",
+      "domain": "heraldglobe.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [
+        {
+          "url": "http://www.coloradostar.com/news/279449444/no-12-arizona-to-open-maui-invitational-against-colorado-state",
+          "canonical": "http://www.coloradostar.com/news/279449444/no-12-arizona-to-open-maui-invitational-against-colorado-state",
+          "title": "No. 12 Arizona to open Maui Invitational against Colorado State",
+          "published": "2026-11-23T02:30:00Z",
+          "domain": "coloradostar.com"
+        }
+      ],
+      "text": {
+        "status": "http 403",
+        "chars": 0
+      }
+    },
+    {
+      "id": "796028887849",
+      "url": "https://wwmt.com/news/state/consumers-energy-crews-travel-to-new-jersey-to-help-restore-power-after-major-storm",
+      "canonical": "https://wwmt.com/news/state/consumers-energy-crews-travel-to-new-jersey-to-help-restore-power-after-major-storm",
+      "title": "Consumers Energy crews travel to New Jersey to help restore power after major storm",
+      "published": "2026-11-28T22:15:00Z",
+      "domain": "wwmt.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1195,
+        "from": "https://wwmt.com/news/state/consumers-energy-crews-travel-to-new-jersey-to-help-restore-power-after-major-storm"
+      }
+    },
+    {
+      "id": "7c2164cb626d",
+      "url": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida/",
+      "canonical": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida",
+      "title": "Culebra provoca tremenda explosión y deja miles sin luz en Florida",
+      "published": "2026-06-24T19:51:34.33Z",
+      "domain": "primerahora.com",
+      "queries": [
+        "backfill q-7c2164cb62"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3143,
+        "from": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida"
+      },
+      "language": "Spanish"
+    },
+    {
+      "id": "7d4a1e46286f",
+      "url": "https://www.aljazeera.com/news/2026/11/29/spain-votes-as-far-right-eyes-first-government-role-in-half-a-century",
+      "canonical": "https://www.aljazeera.com/news/2026/11/29/spain-votes-as-far-right-eyes-first-government-role-in-half-a-century",
+      "title": "Spain votes as far right eyes first government role in half a century",
+      "published": "2026-11-29T07:15:00Z",
+      "domain": "aljazeera.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3281,
+        "from": "https://www.aljazeera.com/news/2026/11/29/spain-votes-as-far-right-eyes-first-government-role-in-half-a-century"
+      }
+    },
+    {
+      "id": "7df22e916ed1",
+      "url": "https://mashable.com/tech/cyber-monday-best-power-station-deals-2026",
+      "canonical": "https://mashable.com/tech/cyber-monday-best-power-station-deals-2026",
+      "title": "Black Friday power station deals: Anker, DJI, EcoFlow, and more",
+      "published": "2026-11-29T10:15:00Z",
+      "domain": "mashable.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 9894,
+        "from": "https://mashable.com/tech/cyber-monday-best-power-station-deals-2026"
+      }
+    },
+    {
+      "id": "8182c7c35953",
+      "url": "https://abcnews.com/US/wireStory/polls-open-spanish-elections-conservatives-unseat-pedro-snchez-138510637",
+      "canonical": "https://abcnews.com/US/wireStory/polls-open-spanish-elections-conservatives-unseat-pedro-snchez-138510637",
+      "title": "Polls open in Spanish elections that could see conservatives and far right unseat Pedro Sánchez",
+      "published": "2026-11-29T12:30:00Z",
+      "domain": "abcnews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 6720,
+        "from": "https://abcnews.com/US/wireStory/polls-open-spanish-elections-conservatives-unseat-pedro-snchez-138510637"
+      }
+    },
+    {
+      "id": "834a1055ec1e",
+      "url": "https://www.spokesman.com/stories/2026/nov/28/iran-used-elon-musks-starlink-to-help-wage-attacks/",
+      "canonical": "https://www.spokesman.com/stories/2026/nov/28/iran-used-elon-musks-starlink-to-help-wage-attacks",
+      "title": "Iran used Elon Musk Starlink to help wage attacks against U. S.",
+      "published": "2026-11-29T04:15:00Z",
+      "domain": "spokesman.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 13241,
+        "from": "https://www.spokesman.com/stories/2026/nov/28/iran-used-elon-musks-starlink-to-help-wage-attacks"
+      }
+    },
+    {
+      "id": "861f15bedcdf",
+      "url": "https://www.ledevoir.com/monde/europe/1027838/espagne-jeunesse-quete-radicalite-rallie-extreme-droite",
+      "canonical": "https://www.ledevoir.com/monde/europe/1027838/espagne-jeunesse-quete-radicalite-rallie-extreme-droite",
+      "title": "Législatives en Espagne: Vox, parti dextrême droite, en tête des intentions de vote chez les jeunes",
+      "published": "2026-11-26T05:15:00Z",
+      "domain": "ledevoir.com",
+      "language": "French",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca",
+        "gdelt-ca-french"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 6131,
+        "from": "https://www.ledevoir.com/monde/europe/1027838/espagne-jeunesse-quete-radicalite-rallie-extreme-droite"
+      }
+    },
+    {
+      "id": "88878ab976e9",
+      "url": "https://pasoroblesdailynews.com/watch-downtown-paso-robles-lights-up-for-the-holidays/227369/",
+      "canonical": "https://pasoroblesdailynews.com/watch-downtown-paso-robles-lights-up-for-the-holidays/227369",
+      "title": "Watch: Downtown Paso Robles lights up for the holidays",
+      "published": "2026-11-28T17:15:00Z",
+      "domain": "pasoroblesdailynews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 841,
+        "from": "https://pasoroblesdailynews.com/watch-downtown-paso-robles-lights-up-for-the-holidays/227369"
+      }
+    },
+    {
+      "id": "89da88783106",
+      "url": "https://www.liveinsurancenews.com/new-yorks-macys-parade-has-never-been-postponed-in-100-years-this-thanksgiving-storm/8578121/",
+      "canonical": "https://www.liveinsurancenews.com/new-yorks-macys-parade-has-never-been-postponed-in-100-years-this-thanksgiving-storm/8578121",
+      "title": "New York Macy Parade Has Never Been Postponed in 100 Years. This Thanksgiving Storm Just Made History and Left Millions of Travelers Holding the Bill » Live Insurance News",
+      "published": "2026-11-28T19:15:00Z",
+      "domain": "liveinsurancenews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 8875,
+        "from": "https://www.liveinsurancenews.com/new-yorks-macys-parade-has-never-been-postponed-in-100-years-this-thanksgiving-storm/8578121"
+      }
+    },
+    {
+      "id": "8b08f55b177c",
+      "url": "https://www.newsweek.com/doomsday-fears-outages-bunkers-for-sale-12737466",
+      "canonical": "https://www.newsweek.com/doomsday-fears-outages-bunkers-for-sale-12737466",
+      "title": "Demand Spikes for Homes With Bunkers Amid Outages",
+      "published": "2026-11-22T21:30:00Z",
+      "domain": "newsweek.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 6941,
+        "from": "https://www.newsweek.com/doomsday-fears-outages-bunkers-for-sale-12737466"
+      }
+    },
+    {
+      "id": "8bb49ebe4cd0",
+      "url": "https://www.pilotonline.com/2026/11/28/james-city-county-services-without-power/",
+      "canonical": "https://www.pilotonline.com/2026/11/28/james-city-county-services-without-power",
+      "title": "Buildings in James City County are open for residents without power",
+      "published": "2026-11-28T21:15:00Z",
+      "domain": "pilotonline.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1681,
+        "from": "https://www.pilotonline.com/2026/11/28/james-city-county-services-without-power"
+      }
+    },
+    {
+      "id": "8c3457d02578",
+      "url": "http://www.idahostatejournal.com/opinion/letters-to-the-editor/opinion-what-will-happen-next/article_cb227add-c599-4b13-a18a-753478ea9b7d.html",
+      "canonical": "http://www.idahostatejournal.com/opinion/letters-to-the-editor/opinion-what-will-happen-next/article_cb227add-c599-4b13-a18a-753478ea9b7d.html",
+      "title": "Opinion: What will happen next?",
+      "published": "2026-11-23T22:30:00Z",
+      "domain": "idahostatejournal.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 949,
+        "from": "http://www.idahostatejournal.com/opinion/letters-to-the-editor/opinion-what-will-happen-next/article_cb227add-c599-4b13-a18a-753478ea9b7d.html"
+      }
+    },
+    {
+      "id": "8d8c7b044364",
+      "url": "https://www.motorward.com/Husqvarna-40-45-49-Y-Jonsered-2041-2045-360745",
+      "canonical": "https://www.motorward.com/Husqvarna-40-45-49-Y-Jonsered-2041-2045-360745",
+      "title": "Filtro De Aire Para Motosierra Husqvarna 40, 45, 49 Y Jonsered 2041, 2045, 2050 Filtro Aire Husqvarna 40",
+      "published": "2026-11-24T02:30:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 404",
+        "chars": 0
+      }
+    },
+    {
+      "id": "8d8eace49528",
+      "url": "https://mashable.com/travel/best-cyber-monday-travel-deals-2026",
+      "canonical": "https://mashable.com/travel/best-cyber-monday-travel-deals-2026",
+      "title": "56 best Cyber Monday travel deals: Hotels, flights, luggage",
+      "published": "2026-12-01T01:30:00Z",
+      "domain": "mashable.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 16786,
+        "from": "https://mashable.com/travel/best-cyber-monday-travel-deals-2026"
+      }
+    },
+    {
+      "id": "8f11750bc705",
+      "url": "https://www.bgr.com/2318030/quirky-gadgets-that-make-great-holiday-gifts/",
+      "canonical": "https://www.bgr.com/2318030/quirky-gadgets-that-make-great-holiday-gifts",
+      "title": "10 Quirky Gadgets That Make Great Holiday Gifts",
+      "published": "2026-11-22T22:30:00Z",
+      "domain": "bgr.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 9581,
+        "from": "https://www.bgr.com/2318030/quirky-gadgets-that-make-great-holiday-gifts"
+      }
+    },
+    {
+      "id": "909e37251632",
+      "url": "https://www.aol.com/articles/ubs-spots-golden-buying-opportunity-233700000.html",
+      "canonical": "https://www.aol.com/articles/ubs-spots-golden-buying-opportunity-233700000.html",
+      "title": "UBS spots golden buying opportunity in an energy stock down 50%",
+      "published": "2026-12-01T04:30:00Z",
+      "domain": "aol.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5090,
+        "from": "https://www.aol.com/articles/ubs-spots-golden-buying-opportunity-233700000.html"
+      }
+    },
+    {
+      "id": "910a1fc1a275",
+      "url": "https://www.motorward.com/5-F150-Para-Pistolas-L-ser-SUP21-SUP21T-SUP21TF-SUP23T-656574",
+      "canonical": "https://www.motorward.com/5-F150-Para-Pistolas-L-ser-SUP21-SUP21T-SUP21TF-SUP23T-656574",
+      "title": "Lente Focal Láser D20T4. 5 Lente Focal D20T4. 5 F150 Para Pistolas Láser SUP21, SUP21T, SUP21TF, SUP23T",
+      "published": "2026-11-25T03:30:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 404",
+        "chars": 0
+      }
+    },
+    {
+      "id": "9113ddee9b4b",
+      "url": "https://www.travelerstoday.com/articles/61538/20261130/frontiers-399-gowild-pass-adds-dec-7-bonus-flights-can-cost-more-one-cent.htm",
+      "canonical": "https://www.travelerstoday.com/articles/61538/20261130/frontiers-399-gowild-pass-adds-dec-7-bonus-flights-can-cost-more-one-cent.htm",
+      "title": "Frontier $399 GoWild Pass Adds a Dec. 7 Bonus, but Flights Can Cost More Than One Cent",
+      "published": "2026-12-01T06:30:00Z",
+      "domain": "travelerstoday.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "failed: www.travelerstoday.com: fetch failed (ERR_SSL_WRONG_VERSION_NUMBER) after 2 trie",
+        "chars": 0
+      }
+    },
+    {
+      "id": "94077f0e314b",
+      "url": "https://scvnews.com/whitesides-gottheimer-seek-to-defend-infrastructure-against-ai-driven-cyberattacks/",
+      "canonical": "https://scvnews.com/whitesides-gottheimer-seek-to-defend-infrastructure-against-ai-driven-cyberattacks",
+      "title": "SCVNews. com | Whitesides, Gottheimer Seek To Defend Infrastructure Against AI - Driven Cyberattacks",
+      "published": "2026-11-24T01:45:00Z",
+      "domain": "scvnews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 4408,
+        "from": "https://scvnews.com/whitesides-gottheimer-seek-to-defend-infrastructure-against-ai-driven-cyberattacks"
+      }
+    },
+    {
+      "id": "993baca42073",
+      "url": "https://eurweb.com/frontier-airlines-gowild-passes/",
+      "canonical": "https://eurweb.com/frontier-airlines-gowild-passes",
+      "title": "Frontier Airlines Offers Four GoWild Unlimited Passes",
+      "published": "2026-11-24T01:30:00Z",
+      "domain": "eurweb.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3133,
+        "from": "https://eurweb.com/frontier-airlines-gowild-passes"
+      }
+    },
+    {
+      "id": "9dbb1a4c5771",
+      "url": "https://fr.euronews.com/2026/11/29/espagne-un-scrutin-sur-la-crise-du-logement-la-droite-en-tete",
+      "canonical": "https://fr.euronews.com/2026/11/29/espagne-un-scrutin-sur-la-crise-du-logement-la-droite-en-tete",
+      "title": "Espagne: législatives dominées par les questions du logement, les conservateurs favoris des sondages",
+      "published": "2026-11-29T13:45:00Z",
+      "domain": "fr.euronews.com",
+      "language": "French",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3976,
+        "from": "https://fr.euronews.com/2026/11/29/espagne-un-scrutin-sur-la-crise-du-logement-la-droite-en-tete"
+      }
+    },
+    {
+      "id": "9e93709d7762",
+      "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html",
+      "canonical": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html",
+      "title": "Squirrel causes power outage in Arlington County for thousands of customers",
+      "published": "2026-01-22T17:45:05Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-9e93709d77"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 989,
+        "from": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html"
+      },
+      "language": "English"
+    },
+    {
+      "id": "a12931d6f1ed",
+      "url": "https://robbreport.com/style/watch-collector/lists/best-watches-released-2026-november-1238871530/",
+      "canonical": "https://robbreport.com/style/watch-collector/lists/best-watches-released-2026-november-1238871530",
+      "title": "The Coolest New Watches That Dropped in November 2026",
+      "published": "2026-11-30T22:30:00Z",
+      "domain": "robbreport.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 15162,
+        "from": "https://robbreport.com/style/watch-collector/lists/best-watches-released-2026-november-1238871530"
+      }
+    },
+    {
+      "id": "a2084fc6beba",
+      "url": "https://news3lv.com/news/local/nearly-3-years-after-shyayn-bass-was-killed-family-warns-against-impaired-driving",
+      "canonical": "https://news3lv.com/news/local/nearly-3-years-after-shyayn-bass-was-killed-family-warns-against-impaired-driving",
+      "title": "Nearly 3 years after Shyayn Bass was killed, family warns against impaired driving",
+      "published": "2026-11-24T03:30:00Z",
+      "domain": "news3lv.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 4316,
+        "from": "https://news3lv.com/news/local/nearly-3-years-after-shyayn-bass-was-killed-family-warns-against-impaired-driving"
+      }
+    },
+    {
+      "id": "a560a05f60b8",
+      "url": "https://www.pressdemocrat.com/2026/11/23/latest-updates-monday-tidal-surge-and-flood-watch-begins/",
+      "canonical": "https://www.pressdemocrat.com/2026/11/23/latest-updates-monday-tidal-surge-and-flood-watch-begins",
+      "title": "Latest Marin County updates: Monday tidal surge and flood watch begins",
+      "published": "2026-11-23T22:30:00Z",
+      "domain": "pressdemocrat.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5716,
+        "from": "https://www.pressdemocrat.com/2026/11/23/latest-updates-monday-tidal-surge-and-flood-watch-begins"
+      }
+    },
+    {
+      "id": "a6e174ebe9e7",
+      "url": "https://v1019.com/2026/11/23/flo-rida-shaggy-ginuwine-lil-jon-and-soulja-boy-headline-seaworld-orlandos-29-concert-2027-seven-seas-food-festival-lineup/",
+      "canonical": "https://v1019.com/2026/11/23/flo-rida-shaggy-ginuwine-lil-jon-and-soulja-boy-headline-seaworld-orlandos-29-concert-2027-seven-seas-food-festival-lineup",
+      "title": "Flo Rida, Shaggy, Ginuwine, Lil Jon, and Soulja Boy Headline SeaWorld Orlando 29 - Concert 2027 Seven Seas Food Festival Lineup",
+      "published": "2026-11-24T02:30:00Z",
+      "domain": "v1019.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2808,
+        "from": "https://v1019.com/2026/11/23/flo-rida-shaggy-ginuwine-lil-jon-and-soulja-boy-headline-seaworld-orlandos-29-concert-2027-seven-seas-food-festival-lineup"
+      }
+    },
+    {
+      "id": "a75f30036aac",
+      "url": "https://www.latintimes.com/noreaster-east-coast-power-outages-parade-postponed-601927",
+      "canonical": "https://www.latintimes.com/noreaster-east-coast-power-outages-parade-postponed-601927",
+      "title": "Worst Thanksgiving Storm in Decades Leaves Nearly a Million Without Power on the East Coast",
+      "published": "2026-11-28T18:30:00Z",
+      "domain": "latintimes.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5050,
+        "from": "https://www.latintimes.com/noreaster-east-coast-power-outages-parade-postponed-601927"
+      }
+    },
+    {
+      "id": "a853c429e25b",
+      "url": "https://www.fox29.com/news/new-jersey-lifts-state-emergency-storm-cleanup-continues-after-thanksgiving-noreaster",
+      "canonical": "https://www.fox29.com/news/new-jersey-lifts-state-emergency-storm-cleanup-continues-after-thanksgiving-noreaster",
+      "title": "New Jersey lifts state of emergency as storm cleanup continues after Thanksgiving noreaster",
+      "published": "2026-11-28T21:15:00Z",
+      "domain": "fox29.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1993,
+        "from": "https://www.fox29.com/news/new-jersey-lifts-state-emergency-storm-cleanup-continues-after-thanksgiving-noreaster"
+      }
+    },
+    {
+      "id": "a85df0959749",
+      "url": "https://www.nhpr.org/show/cosmically-curious/2026-11-29/cosmically-curious-could-a-carrington-level-solar-storm-knock-out-power-for-weeks",
+      "canonical": "https://www.nhpr.org/show/cosmically-curious/2026-11-29/cosmically-curious-could-a-carrington-level-solar-storm-knock-out-power-for-weeks",
+      "title": "Cosmically Curious: Could a Carrington - level solar storm knock out power for weeks?",
+      "published": "2026-11-29T13:30:00Z",
+      "domain": "nhpr.org",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2613,
+        "from": "https://www.nhpr.org/show/cosmically-curious/2026-11-29/cosmically-curious-could-a-carrington-level-solar-storm-knock-out-power-for-weeks"
+      }
+    },
+    {
+      "id": "b3c335d03a5f",
+      "url": "https://www.nbcconnecticut.com/news/national-international/left-without-power-families-celebrated-thanksgiving-dark/3800224/",
+      "canonical": "https://www.nbcconnecticut.com/news/national-international/left-without-power-families-celebrated-thanksgiving-dark/3800224",
+      "title": "Left without power, these families celebrated Thanksgiving in the dark – NBC Connecticut",
+      "published": "2026-11-28T17:15:00Z",
+      "domain": "nbcconnecticut.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [
+        {
+          "url": "https://www.nbcphiladelphia.com/news/national-international/left-without-power-families-celebrated-thanksgiving-dark/4504188/",
+          "canonical": "https://www.nbcphiladelphia.com/news/national-international/left-without-power-families-celebrated-thanksgiving-dark/4504188",
+          "title": "Left without power, these families celebrated Thanksgiving in the dark – NBC10 Philadelphia",
+          "published": "2026-11-28T17:30:00Z",
+          "domain": "nbcphiladelphia.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 3696,
+        "from": "https://www.nbcconnecticut.com/news/national-international/left-without-power-families-celebrated-thanksgiving-dark/3800224"
+      }
+    },
+    {
+      "id": "b46ebc6688e6",
+      "url": "https://listindiario.com/las-mundiales/20261125/amnistia-acusa-israel-imponer-medidas-obstaculizan-nacimientos-gaza_931466.html",
+      "canonical": "https://listindiario.com/las-mundiales/20261125/amnistia-acusa-israel-imponer-medidas-obstaculizan-nacimientos-gaza_931466.html",
+      "title": "Amnistía acusa a Israel de imponer medidas que obstaculizan los nacimientos en Gaza",
+      "published": "2026-11-26T05:15:00Z",
+      "domain": "listindiario.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 4368,
+        "from": "https://listindiario.com/las-mundiales/20261125/amnistia-acusa-israel-imponer-medidas-obstaculizan-nacimientos-gaza_931466.html"
+      }
+    },
+    {
+      "id": "b4c39ffb0a82",
+      "url": "https://www.simcoereformer.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan/",
+      "canonical": "https://www.simcoereformer.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan",
+      "title": "WildBrain Enters into New Automatic Share Purchase Plan",
+      "published": "2026-12-01T00:30:00Z",
+      "domain": "simcoereformer.ca",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [
+        {
+          "url": "https://www.recorder.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan/",
+          "canonical": "https://www.recorder.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan",
+          "title": "WildBrain Enters into New Automatic Share Purchase Plan",
+          "published": "2026-12-01T00:30:00Z",
+          "domain": "recorder.ca"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 6190,
+        "from": "https://www.simcoereformer.ca/press-releases/newsfile/wildbrain-enters-into-new-automatic-share-purchase-plan"
+      }
+    },
+    {
+      "id": "b505f6b89043",
+      "url": "https://www.winnipegfreepress.com/business/2026/11/29/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains",
+      "canonical": "https://www.winnipegfreepress.com/business/2026/11/29/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains",
+      "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains – Winnipeg Free Press",
+      "published": "2026-11-29T05:45:00Z",
+      "domain": "winnipegfreepress.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [
+        {
+          "url": "https://www.niagarafallsreview.ca/business/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_1aa8f371-f2cf-5621-8c10-dd616c2f2239.html",
+          "canonical": "https://www.niagarafallsreview.ca/business/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains/article_1aa8f371-f2cf-5621-8c10-dd616c2f2239.html",
+          "title": "Spaniards vote in an election dominated by housing issues and potential far - right gains",
+          "published": "2026-11-29T09:45:00Z",
+          "domain": "niagarafallsreview.ca"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 8747,
+        "from": "https://www.winnipegfreepress.com/business/2026/11/29/spaniards-vote-in-an-election-dominated-by-housing-issues-and-potential-far-right-gains"
+      }
+    },
+    {
+      "id": "b5e33b3cdb61",
+      "url": "https://afr.net/podcasts/a-disciples-view-with-todd-herman/2026/november/prepare-before-the-storm-lessons-in-faith-food-and-neighborly-love/",
+      "canonical": "https://afr.net/podcasts/a-disciples-view-with-todd-herman/2026/november/prepare-before-the-storm-lessons-in-faith-food-and-neighborly-love",
+      "title": "Prepare Before the Storm: Lessons in Faith, Food, and Neighborly Love",
+      "published": "2026-11-22T20:30:00Z",
+      "domain": "afr.net",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 815,
+        "from": "https://afr.net/podcasts/a-disciples-view-with-todd-herman/2026/november/prepare-before-the-storm-lessons-in-faith-food-and-neighborly-love"
+      }
+    },
+    {
+      "id": "b6d8b32e2644",
+      "url": "https://www.ecoportal.net/en/diver-floated-face-french-pool-eleven/47907/",
+      "canonical": "https://www.ecoportal.net/en/diver-floated-face-french-pool-eleven/47907",
+      "title": "A diver floated face down in a French pool for eleven minutes and thirty five seconds, holding his breath on ordinary air alone",
+      "published": "2026-11-28T19:15:00Z",
+      "domain": "ecoportal.net",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5395,
+        "from": "https://www.ecoportal.net/en/diver-floated-face-french-pool-eleven/47907"
+      }
+    },
+    {
+      "id": "b7c0a386aac3",
+      "url": "https://www.brandonsun.com/local/2026/11/24/kinew-touts-gains-in-health-care-affordability",
+      "canonical": "https://www.brandonsun.com/local/2026/11/24/kinew-touts-gains-in-health-care-affordability",
+      "title": "Kinew touts gains in health care, affordability – Brandon Sun",
+      "published": "2026-11-25T03:45:00Z",
+      "domain": "brandonsun.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5388,
+        "from": "https://www.brandonsun.com/local/2026/11/24/kinew-touts-gains-in-health-care-affordability"
+      }
+    },
+    {
+      "id": "b7cf3be7ea1a",
+      "url": "https://www.teletica.com/politica/tras-aval-a-recortes-poder-judicial-recuerda-a-laura-fernandez-compromiso-que-ella-asumio_422015",
+      "canonical": "https://www.teletica.com/politica/tras-aval-a-recortes-poder-judicial-recuerda-a-laura-fernandez-compromiso-que-ella-asumio_422015",
+      "title": "Tras aval a recortes, Poder Judicial recuerda a Laura Fernández compromiso que ella asumió",
+      "published": "2026-11-28T17:45:00Z",
+      "domain": "teletica.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2980,
+        "from": "https://www.teletica.com/politica/tras-aval-a-recortes-poder-judicial-recuerda-a-laura-fernandez-compromiso-que-ella-asumio_422015"
+      }
+    },
+    {
+      "id": "bfaa0e78c626",
+      "url": "https://www.mv-voice.com/blogs/a-new-shade-of-green/2026/11/28/blog-the-promise-of-using-your-ev-to-ride-out-a-power-outage/",
+      "canonical": "https://www.mv-voice.com/blogs/a-new-shade-of-green/2026/11/28/blog-the-promise-of-using-your-ev-to-ride-out-a-power-outage",
+      "title": "Blog: The promise of using your EV to ride out a power outage",
+      "published": "2026-11-28T19:45:00Z",
+      "domain": "mv-voice.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 10388,
+        "from": "https://www.mv-voice.com/blogs/a-new-shade-of-green/2026/11/28/blog-the-promise-of-using-your-ev-to-ride-out-a-power-outage"
+      }
+    },
+    {
+      "id": "bfdfaf41562e",
+      "url": "https://midutahradio.com/news/national-news/millions-clean-up-after-massive-thanksgiving-storms-flood-streets-knock-out-power/",
+      "canonical": "https://midutahradio.com/news/national-news/millions-clean-up-after-massive-thanksgiving-storms-flood-streets-knock-out-power",
+      "title": "Millions clean up after massive Thanksgiving storms flood streets, knock out power",
+      "published": "2026-11-28T17:45:00Z",
+      "domain": "midutahradio.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [
+        {
+          "url": "https://www.theboneonline.com/news/national/millions-clean-up-after-massive-thanksgiving-storms-flood-streets-knock-out-power/BTNWOY5HJMY5NETGJ23NQE3YLI/",
+          "canonical": "https://www.theboneonline.com/news/national/millions-clean-up-after-massive-thanksgiving-storms-flood-streets-knock-out-power/BTNWOY5HJMY5NETGJ23NQE3YLI",
+          "title": "Millions clean up after massive Thanksgiving storms flood streets, knock out power",
+          "published": "2026-11-28T19:30:00Z",
+          "domain": "theboneonline.com"
+        },
+        {
+          "url": "https://ktbb.com/post/?p=1565050",
+          "canonical": "https://ktbb.com/post?p=1565050",
+          "title": "Millions clean up after massive Thanksgiving storms flood streets, knock out power – KTBB News, Weather, Talk",
+          "published": "2026-11-28T19:45:00Z",
+          "domain": "ktbb.com"
+        },
+        {
+          "url": "https://www.connectradio.fm/abc-national/millions-clean-up-after-massive-thanksgiving-storms-flood-streets-knock-out-power/",
+          "canonical": "https://www.connectradio.fm/abc-national/millions-clean-up-after-massive-thanksgiving-storms-flood-streets-knock-out-power",
+          "title": "Millions clean up after massive Thanksgiving storms flood streets, knock out power - Connect FM | Local News Radio",
+          "published": "2026-11-28T21:15:00Z",
+          "domain": "connectradio.fm"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1959,
+        "from": "https://midutahradio.com/news/national-news/millions-clean-up-after-massive-thanksgiving-storms-flood-streets-knock-out-power"
+      }
+    },
+    {
+      "id": "c0bb47d1aacb",
+      "url": "https://www.kxii.com/2026/11/24/grayson-county-officials-explain-risks-blackout-wednesday-urge-residents-make-plan/",
+      "canonical": "https://www.kxii.com/2026/11/24/grayson-county-officials-explain-risks-blackout-wednesday-urge-residents-make-plan",
+      "title": "Grayson County officials explain risks of Blackout Wednesday, urge residents to make a plan",
+      "published": "2026-11-24T02:45:00Z",
+      "domain": "kxii.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1847,
+        "from": "https://www.kxii.com/2026/11/24/grayson-county-officials-explain-risks-blackout-wednesday-urge-residents-make-plan"
+      }
+    },
+    {
+      "id": "c1c38024f213",
+      "url": "https://www.wabi.tv:443/2026/11/29/periods-sun-sunday-rain-monday-with-first-alerts-monday-pm-into-tuesday-am/",
+      "canonical": "https://www.wabi.tv/2026/11/29/periods-sun-sunday-rain-monday-with-first-alerts-monday-pm-into-tuesday-am",
+      "title": "Periods Of Sun Sunday. Rain Monday With FIRST ALERT Monday PM Into Tuesday AM",
+      "published": "2026-11-29T13:15:00Z",
+      "domain": "wabi.tv",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2674,
+        "from": "https://www.wabi.tv/2026/11/29/periods-sun-sunday-rain-monday-with-first-alerts-monday-pm-into-tuesday-am"
+      }
+    },
+    {
+      "id": "c4235b35c631",
+      "url": "https://www.krgv.com/news/mcallen-fire-chief-urges-residents-to-check-heaters-as-temperatures-drop",
+      "canonical": "https://www.krgv.com/news/mcallen-fire-chief-urges-residents-to-check-heaters-as-temperatures-drop",
+      "title": "McAllen fire chief urges residents to check heaters as temperatures drop",
+      "published": "2026-11-24T01:45:00Z",
+      "domain": "krgv.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2421,
+        "from": "https://www.krgv.com/news/mcallen-fire-chief-urges-residents-to-check-heaters-as-temperatures-drop"
+      }
+    },
+    {
+      "id": "c954d80d1b23",
+      "url": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+      "canonical": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+      "title": "Swan killed by overhead power lines cuts electricity supplies in Wellington area",
+      "published": "2026-01-07T14:52:26.000Z",
+      "domain": "wellington-today.co.uk",
+      "queries": [
+        "backfill q-c954d80d1b"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 933,
+        "from": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578"
+      },
+      "language": "English"
+    },
+    {
+      "id": "ca30b6492095",
+      "url": "https://www.cbc.ca/news/canada/ottawa/strawberry-blonde-bakery-closes-kanata-location-after-summer-transformer-explosion-9.7443562",
+      "canonical": "https://www.cbc.ca/news/canada/ottawa/strawberry-blonde-bakery-closes-kanata-location-after-summer-transformer-explosion-9.7443562",
+      "title": "Strawberry Blonde Bakery closes Kanata location after transformer explosion left business without power",
+      "published": "2026-12-02T02:45:00Z",
+      "domain": "cbc.ca",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "failed: www.cbc.ca: fetch failed (ERR_HTTP2_STREAM_ERROR) after 2 tries",
+        "chars": 0
+      }
+    },
+    {
+      "id": "cc23e1e367f9",
+      "url": "https://xtra99.com/abc-national-news/37b6d2febd00423003f28bb76cd87b7a",
+      "canonical": "https://xtra99.com/abc-national-news/37b6d2febd00423003f28bb76cd87b7a",
+      "title": "ABC - National News - Xtra 99. 1 FM - Today Hits and Yesterday Favorites",
+      "published": "2026-11-28T19:00:00Z",
+      "domain": "xtra99.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1934,
+        "from": "https://xtra99.com/abc-national-news/37b6d2febd00423003f28bb76cd87b7a"
+      }
+    },
+    {
+      "id": "d0c73617af03",
+      "url": "https://www.diariolibre.com/actualidad/justicia/2026/11/24/aplazan-apelacion-del-caso-de-los-hermanos-medina-sanchez/3730540",
+      "canonical": "https://www.diariolibre.com/actualidad/justicia/2026/11/24/aplazan-apelacion-del-caso-de-los-hermanos-medina-sanchez/3730540",
+      "title": "Aplazan apelación del caso de los hermanos Medina Sánchez",
+      "published": "2026-11-25T00:45:00Z",
+      "domain": "diariolibre.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2169,
+        "from": "https://www.diariolibre.com/actualidad/justicia/2026/11/24/aplazan-apelacion-del-caso-de-los-hermanos-medina-sanchez/3730540"
+      }
+    },
+    {
+      "id": "d0cf107be2ee",
+      "url": "https://laist.com/news/education/los-angeles-county-school-closures-el-nino-december-2026-storm",
+      "canonical": "https://laist.com/news/education/los-angeles-county-school-closures-el-nino-december-2026-storm",
+      "title": "How do parents decide whether it safe to send their children to school during big storms?",
+      "published": "2026-12-01T01:30:00Z",
+      "domain": "laist.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 11386,
+        "from": "https://laist.com/news/education/los-angeles-county-school-closures-el-nino-december-2026-storm"
+      }
+    },
+    {
+      "id": "d4c48661a11b",
+      "url": "https://www.nbcnews.com/news/us-news/thanksgiving-travelers-face-weather-delays-150000-remain-power-rcna611675",
+      "canonical": "https://www.nbcnews.com/news/us-news/thanksgiving-travelers-face-weather-delays-150000-remain-power-rcna611675",
+      "title": "Thanksgiving travelers could face weather delays as over 150, 000 remain without power",
+      "published": "2026-11-28T19:30:00Z",
+      "domain": "nbcnews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1866,
+        "from": "https://www.nbcnews.com/news/us-news/thanksgiving-travelers-face-weather-delays-150000-remain-power-rcna611675"
+      }
+    },
+    {
+      "id": "d52d673f4274",
+      "url": "https://dominicanrepublicpost.com/congreso-acepta-pe-aumente-deficit-publico-en-rd85000-millones-para-usarlos-en-menos-de-dos-meses/",
+      "canonical": "https://dominicanrepublicpost.com/congreso-acepta-pe-aumente-deficit-publico-en-rd85000-millones-para-usarlos-en-menos-de-dos-meses",
+      "title": "Congreso acepta PE aumente deficit publico en RD$85, 000 millones para usarlos en menos de dos meses - Dominican Republic Post – Caribbean News, Business, Travel & Culture",
+      "published": "2026-11-25T04:45:00Z",
+      "domain": "dominicanrepublicpost.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5475,
+        "from": "https://dominicanrepublicpost.com/congreso-acepta-pe-aumente-deficit-publico-en-rd85000-millones-para-usarlos-en-menos-de-dos-meses"
+      }
+    },
+    {
+      "id": "d834929fee4e",
+      "url": "https://www.nbcconnecticut.com/news/national-international/thanksgiving-travelers-weather-delays-without-power/3800275/",
+      "canonical": "https://www.nbcconnecticut.com/news/national-international/thanksgiving-travelers-weather-delays-without-power/3800275",
+      "title": "Thanksgiving travelers could face weather delays – NBC Connecticut",
+      "published": "2026-11-28T22:15:00Z",
+      "domain": "nbcconnecticut.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1557,
+        "from": "https://www.nbcconnecticut.com/news/national-international/thanksgiving-travelers-weather-delays-without-power/3800275"
+      }
+    },
+    {
+      "id": "da39831833a0",
+      "url": "https://www.hometownstation.com/santa-clarita-news/politics/whitesides-introduces-bill-to-strengthen-cybersecurity-for-critical-infrastructure-619895",
+      "canonical": "https://www.hometownstation.com/santa-clarita-news/politics/whitesides-introduces-bill-to-strengthen-cybersecurity-for-critical-infrastructure-619895",
+      "title": "Whitesides Introduces Bill To Strengthen Cybersecurity For Critical Infrastructure",
+      "published": "2026-11-24T01:30:00Z",
+      "domain": "hometownstation.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 6545,
+        "from": "https://www.hometownstation.com/santa-clarita-news/politics/whitesides-introduces-bill-to-strengthen-cybersecurity-for-critical-infrastructure-619895"
+      }
+    },
+    {
+      "id": "dadbccbfdaaa",
+      "url": "https://www.straight.com/music/cumberlands-woodstove-festival-highlights-some-of-bcs-best-musicians",
+      "canonical": "https://www.straight.com/music/cumberlands-woodstove-festival-highlights-some-of-bcs-best-musicians",
+      "title": "Cumberland Woodstove Festival highlights some of B. C. best musicians",
+      "published": "2026-11-24T01:30:00Z",
+      "domain": "straight.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 5373,
+        "from": "https://www.straight.com/music/cumberlands-woodstove-festival-highlights-some-of-bcs-best-musicians"
+      }
+    },
+    {
+      "id": "de2da1bac032",
+      "url": "https://www.jalopnik.com/2326157/toyota-models-grmn-treatment-reader-answers/",
+      "canonical": "https://www.jalopnik.com/2326157/toyota-models-grmn-treatment-reader-answers",
+      "title": "Jalopnik Readers Think These Toyota Models Deserve A GRMN Model",
+      "published": "2026-11-28T22:45:00Z",
+      "domain": "jalopnik.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 8538,
+        "from": "https://www.jalopnik.com/2326157/toyota-models-grmn-treatment-reader-answers"
+      }
+    },
+    {
+      "id": "e2306de7e126",
+      "url": "http://www.zerohedge.com/geopolitical/watch-zelensky-wants-putins-crimean-bridge-demolished-completely-russia-warns-nuclear",
+      "canonical": "http://www.zerohedge.com/geopolitical/watch-zelensky-wants-putins-crimean-bridge-demolished-completely-russia-warns-nuclear",
+      "title": "Watch: Zelensky Calls Putin A Killer... Wants Crimea Bridge Demolished Completely As Russia Warns Nuclear War Inching Closer",
+      "published": "2026-11-28T22:30:00Z",
+      "domain": "zerohedge.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 11883,
+        "from": "http://www.zerohedge.com/geopolitical/watch-zelensky-wants-putins-crimean-bridge-demolished-completely-russia-warns-nuclear"
+      }
+    },
+    {
+      "id": "e2453758d07d",
+      "url": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec/",
+      "canonical": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec",
+      "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+      "published": "2026-03-30T14:47:31.256Z",
+      "domain": "ctvnews.ca",
+      "queries": [
+        "backfill q-e2453758d0"
+      ],
+      "copies": [
+        {
+          "url": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec/",
+          "canonical": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec",
+          "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+          "domain": "cp24.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 640,
+        "from": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec"
+      },
+      "language": "English"
+    },
+    {
+      "id": "e29e6c4427bd",
+      "url": "https://cbs4local.com/newsletter-daily/el-paso-deputies-to-patrol-red-sands-after-thanksgiving-to-curb-off-road-crashes",
+      "canonical": "https://cbs4local.com/newsletter-daily/el-paso-deputies-to-patrol-red-sands-after-thanksgiving-to-curb-off-road-crashes",
+      "title": "El Paso deputies to patrol Red Sands after Thanksgiving to curb off - road crashes",
+      "published": "2026-11-24T02:30:00Z",
+      "domain": "cbs4local.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [
+        {
+          "url": "https://kfoxtv.com/news/local/el-paso-deputies-to-patrol-red-sands-after-thanksgiving-to-curb-off-road-crashes",
+          "canonical": "https://kfoxtv.com/news/local/el-paso-deputies-to-patrol-red-sands-after-thanksgiving-to-curb-off-road-crashes",
+          "title": "El Paso deputies to patrol Red Sands after Thanksgiving to curb off - road crashes",
+          "published": "2026-11-24T03:30:00Z",
+          "domain": "kfoxtv.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1516,
+        "from": "https://cbs4local.com/newsletter-daily/el-paso-deputies-to-patrol-red-sands-after-thanksgiving-to-curb-off-road-crashes"
+      }
+    },
+    {
+      "id": "e398065808e4",
+      "url": "https://www.polygon.com/perfect-thriller-books-that-hook-you-in-the-first-10-pages/",
+      "canonical": "https://www.polygon.com/perfect-thriller-books-that-hook-you-in-the-first-10-pages",
+      "title": "8 Perfect Thriller Books That Hook You in the First 10 Pages",
+      "published": "2026-11-29T07:30:00Z",
+      "domain": "polygon.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 9728,
+        "from": "https://www.polygon.com/perfect-thriller-books-that-hook-you-in-the-first-10-pages"
+      }
+    },
+    {
+      "id": "e4de3e13ee0d",
+      "url": "https://www.makeuseof.com/the-map-id-bookmark-before-the-next-snowstorm/",
+      "canonical": "https://www.makeuseof.com/the-map-id-bookmark-before-the-next-snowstorm",
+      "title": "The map Id bookmark before the next snowstorm isnt Google Maps",
+      "published": "2026-11-29T16:30:00Z",
+      "domain": "makeuseof.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 7684,
+        "from": "https://www.makeuseof.com/the-map-id-bookmark-before-the-next-snowstorm"
+      }
+    },
+    {
+      "id": "ea706d1b96cd",
+      "url": "https://www.channelnewsasia.com/world/spain-election-far-right-pedro-sanchez-6590151",
+      "canonical": "https://www.channelnewsasia.com/world/spain-election-far-right-pedro-sanchez-6590151",
+      "title": "Spain heads to polls with far right in sight of power",
+      "published": "2026-11-29T01:15:00Z",
+      "domain": "channelnewsasia.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [
+        {
+          "url": "https://www.gdnonline.com:443/Details/1414311",
+          "canonical": "https://www.gdnonline.com/Details/1414311",
+          "title": "World News: Spain heads to polls with far right in sight of power",
+          "published": "2026-11-29T13:15:00Z",
+          "domain": "gdnonline.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 5831,
+        "from": "https://www.channelnewsasia.com/world/spain-election-far-right-pedro-sanchez-6590151"
+      }
+    },
+    {
+      "id": "eb89c68de965",
+      "url": "https://www.lecourriersud.com/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada/",
+      "canonical": "https://www.lecourriersud.com/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada",
+      "title": "Nissan Rogue hybride 2027: les premières unités arrivent au Canada",
+      "published": "2026-11-23T03:30:00Z",
+      "domain": "lecourriersud.com",
+      "language": "French",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca",
+        "gdelt-ca-french"
+      ],
+      "copies": [
+        {
+          "url": "https://www.lechodemaskinonge.com/actualites-automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada/",
+          "canonical": "https://www.lechodemaskinonge.com/actualites-automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada",
+          "title": "Nissan Rogue hybride 2027: les premières unités arrivent au Canada",
+          "published": "2026-11-23T03:30:00Z",
+          "domain": "lechodemaskinonge.com"
+        },
+        {
+          "url": "https://www.lanouvelle.net/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada/",
+          "canonical": "https://www.lanouvelle.net/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada",
+          "title": "Nissan Rogue hybride 2027: les premières unités arrivent au Canada - La Nouvelle Union et LAvenir de l Érable",
+          "published": "2026-11-23T03:30:00Z",
+          "domain": "lanouvelle.net"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 3735,
+        "from": "https://www.lecourriersud.com/automobile/nissan-rogue-hybride-2027-les-premieres-unites-arrivent-au-canada"
+      }
+    },
+    {
+      "id": "ee4371cbb066",
+      "url": "https://www.motorward.com/450V-AC-De-Aluminio-Para-Arranque-Y-Marcha-Marca-JCM-460198",
+      "canonical": "https://www.motorward.com/450V-AC-De-Aluminio-Para-Arranque-Y-Marcha-Marca-JCM-460198",
+      "title": "Condensador CBB60 18uF Condensador De Motor CBB60 De 18µF 450V AC, De Aluminio, Para Arranque Y Marcha, Marca JCM",
+      "published": "2026-11-26T05:15:00Z",
+      "domain": "motorward.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 404",
+        "chars": 0
+      }
+    },
+    {
+      "id": "efe975b09c20",
+      "url": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage/",
+      "canonical": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage",
+      "title": "Beaver Chews Through Power Pole Near Outing, Crow Wing Power Responds With Replacement",
+      "published": "2026-10-20T11:18:50.000Z",
+      "domain": "minnesotasnewcountry.com",
+      "queries": [
+        "backfill q-efe975b09c"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3457,
+        "from": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage"
+      },
+      "language": "English"
+    },
+    {
+      "id": "f486ba1482c9",
+      "url": "https://www.hngn.com/articles/273991/20261129/zelensky-backs-front-line-ceasefire-542-drones-target-moscow.htm",
+      "canonical": "https://www.hngn.com/articles/273991/20261129/zelensky-backs-front-line-ceasefire-542-drones-target-moscow.htm",
+      "title": "Zelensky Backs Front - Line Ceasefire as 542 Drones Target Moscow",
+      "published": "2026-11-29T16:45:00Z",
+      "domain": "hngn.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 22170,
+        "from": "https://www.hngn.com/articles/273991/20261129/zelensky-backs-front-line-ceasefire-542-drones-target-moscow.htm"
+      }
+    },
+    {
+      "id": "f509ba7f9a38",
+      "url": "https://www.liveinsurancenews.com/today-marks-the-end-of-the-strangest-hurricane-season-on-record/8578181/",
+      "canonical": "https://www.liveinsurancenews.com/today-marks-the-end-of-the-strangest-hurricane-season-on-record/8578181",
+      "title": "Today Marks the End of the Strangest Hurricane Season on Record » Live Insurance News",
+      "published": "2026-11-30T22:30:00Z",
+      "domain": "liveinsurancenews.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 8310,
+        "from": "https://www.liveinsurancenews.com/today-marks-the-end-of-the-strangest-hurricane-season-on-record/8578181"
+      }
+    },
+    {
+      "id": "f5bbe357d28b",
+      "url": "https://www.saultstar.com/press-releases/newsfile/product-air-issues-a-winter-backup-power-guide-for-western-washington-homeowners/",
+      "canonical": "https://www.saultstar.com/press-releases/newsfile/product-air-issues-a-winter-backup-power-guide-for-western-washington-homeowners",
+      "title": "Product Air Issues a Winter Backup Power Guide for Western Washington Homeowners",
+      "published": "2026-11-27T20:30:00Z",
+      "domain": "saultstar.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1916,
+        "from": "https://www.saultstar.com/press-releases/newsfile/product-air-issues-a-winter-backup-power-guide-for-western-washington-homeowners"
+      }
+    },
+    {
+      "id": "f8565310b6d3",
+      "url": "https://www.simcoe.com/opinion/columnists/the-great-blackout-did-not-happen-on-tuesday-but-it-might-in-the-future/article_dc2ec843-d5bd-5e2d-ac7f-450b84c5346e.html",
+      "canonical": "https://www.simcoe.com/opinion/columnists/the-great-blackout-did-not-happen-on-tuesday-but-it-might-in-the-future/article_dc2ec843-d5bd-5e2d-ac7f-450b84c5346e.html",
+      "title": "The Great Blackout hasnt happened yet but it still could",
+      "published": "2026-11-27T02:15:00Z",
+      "domain": "simcoe.com",
+      "language": "English",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca"
+      ],
+      "copies": [
+        {
+          "url": "https://www.caledonenterprise.com/opinion/columnists/the-great-blackout-did-not-happen-on-tuesday-but-it-might-in-the-future/article_30784fdd-e130-5355-9833-13cb2f8a9995.html",
+          "canonical": "https://www.caledonenterprise.com/opinion/columnists/the-great-blackout-did-not-happen-on-tuesday-but-it-might-in-the-future/article_30784fdd-e130-5355-9833-13cb2f8a9995.html",
+          "title": "The Great Blackout hasnt happened yet but it still could",
+          "published": "2026-11-28T02:30:00Z",
+          "domain": "caledonenterprise.com"
+        }
+      ],
+      "text": {
+        "status": "too short (29)",
+        "chars": 0
+      }
+    },
+    {
+      "id": "fc0bbee2c269",
+      "url": "https://laopinion.com/2026/12/01/inmigrante-guatemalteco-es-acusado-de-presuntamente-morder-en-el-muslo-a-un-agente-del-ice/",
+      "canonical": "https://laopinion.com/2026/12/01/inmigrante-guatemalteco-es-acusado-de-presuntamente-morder-en-el-muslo-a-un-agente-del-ice",
+      "title": "Inmigrante guatemalteco es acusado de presuntamente morder en el muslo a un agente del ICE",
+      "published": "2026-12-02T03:00:00Z",
+      "domain": "laopinion.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3132,
+        "from": "https://laopinion.com/2026/12/01/inmigrante-guatemalteco-es-acusado-de-presuntamente-morder-en-el-muslo-a-un-agente-del-ice"
+      }
+    },
+    {
+      "id": "fcbbaeef54d8",
+      "url": "https://www.lesaffaires.com/communique-de-presse/fermeture-de-la-scierie-st-michel-apres-la-scierie-lassurance-emploi-leur-ferme-la-porte/",
+      "canonical": "https://www.lesaffaires.com/communique-de-presse/fermeture-de-la-scierie-st-michel-apres-la-scierie-lassurance-emploi-leur-ferme-la-porte",
+      "title": "Fermeture de la Scierie St - Michel - Après la scierie, lassurance - emploi leur ferme la porte",
+      "published": "2026-11-28T19:00:00Z",
+      "domain": "lesaffaires.com",
+      "language": "French",
+      "sourceCountry": "Canada",
+      "queries": [
+        "gdelt-ca",
+        "gdelt-ca-french"
+      ],
+      "copies": [],
+      "text": {
+        "status": "http 403",
+        "chars": 0
+      }
+    },
+    {
+      "id": "fe3bf1a2133d",
+      "url": "https://www.bmwblog.com/2026/11/22/black-friday-2026-deals-camera-gear-car-enthusiasts/",
+      "canonical": "https://www.bmwblog.com/2026/11/22/black-friday-2026-deals-camera-gear-car-enthusiasts",
+      "title": "Black Friday 2026 Deals On The Camera And Travel Gear We Use",
+      "published": "2026-11-23T02:30:00Z",
+      "domain": "bmwblog.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 9535,
+        "from": "https://www.bmwblog.com/2026/11/22/black-friday-2026-deals-camera-gear-car-enthusiasts"
+      }
+    },
+    {
+      "id": "fe7b212515e3",
+      "url": "https://www.deperu.com/tv/DNdwMZkAZC8.fuerte-temblor-en-junin-sismo-de-6-7-provoca-apagones-y-alarma-en-la-zona-de-chanchamayo-correo.UC_r8BVAjEb2cTfTPowQKAjg.html",
+      "canonical": "https://www.deperu.com/tv/DNdwMZkAZC8.fuerte-temblor-en-junin-sismo-de-6-7-provoca-apagones-y-alarma-en-la-zona-de-chanchamayo-correo.UC_r8BVAjEb2cTfTPowQKAjg.html",
+      "title": "Video: ¡ FUERTE TEMBLOR EN JUNÍN! Sismo de 6. 7 provoca apagones y alarma en la zona de Chanchamayo Correo por Diario Correo",
+      "published": "2026-11-24T22:30:00Z",
+      "domain": "deperu.com",
+      "language": "Spanish",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us-spanish"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1612,
+        "from": "https://www.deperu.com/tv/DNdwMZkAZC8.fuerte-temblor-en-junin-sismo-de-6-7-provoca-apagones-y-alarma-en-la-zona-de-chanchamayo-correo.UC_r8BVAjEb2cTfTPowQKAjg.html"
+      }
+    },
+    {
+      "id": "fecc5fe5e051",
+      "url": "https://wtov9.com/news/local/blackout-wednesday-crash-risk-rises-belmont-county-urges-sober-rides-and-patience-blackout-wednesdaybelmont-county-sheriffs-officedrunk-drivingimpaired-drivingthanksgiving-travelride-sharingtraffic-safetydistracted-driving",
+      "canonical": "https://wtov9.com/news/local/blackout-wednesday-crash-risk-rises-belmont-county-urges-sober-rides-and-patience-blackout-wednesdaybelmont-county-sheriffs-officedrunk-drivingimpaired-drivingthanksgiving-travelride-sharingtraffic-safetydistracted-driving",
+      "title": "Blackout Wednesday crash risk rises; Belmont County urges sober rides and patience",
+      "published": "2026-11-23T21:30:00Z",
+      "domain": "wtov9.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2166,
+        "from": "https://wtov9.com/news/local/blackout-wednesday-crash-risk-rises-belmont-county-urges-sober-rides-and-patience-blackout-wednesdaybelmont-county-sheriffs-officedrunk-drivingimpaired-drivingthanksgiving-travelride-sharingtraffic-safetydistracted-driving"
+      }
+    },
+    {
+      "id": "fee561c8aae9",
+      "url": "https://www.thedailynewsonline.com/news/update-more-than-350-remain-without-power-in-glow-region-saturday-morning/article_9696427a-ddaa-40da-a3e7-90331501e777.html",
+      "canonical": "https://www.thedailynewsonline.com/news/update-more-than-350-remain-without-power-in-glow-region-saturday-morning/article_9696427a-ddaa-40da-a3e7-90331501e777.html",
+      "title": "UPDATE: More than 350 remain without power in GLOW region Saturday morning",
+      "published": "2026-11-28T18:30:00Z",
+      "domain": "thedailynewsonline.com",
+      "language": "English",
+      "sourceCountry": "United States",
+      "queries": [
+        "gdelt-us"
+      ],
+      "copies": [],
+      "text": {
+        "status": "too short (26)",
+        "chars": 0
+      }
+    }
+  ]
+}

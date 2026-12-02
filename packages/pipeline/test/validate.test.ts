@@ -4,7 +4,9 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { validateIncidents } from "../src/validate.ts";
+import { qidFor } from "../src/intake/queue.ts";
+import { stableJson } from "../src/json.ts";
+import { validateIncidents, validateQueue } from "../src/validate.ts";
 
 const refDir = fileURLToPath(new URL("../../../data/reference/", import.meta.url));
 const valid = JSON.parse(
@@ -37,4 +39,59 @@ test("valid files pass and every kind of problem is reported with its file", () 
   assert.match(errors.join("\n"), /cs1-0020: merged_into cs1-0099 does not exist/);
   assert.match(errors.join("\n"), /cs1-0021\.json: agent: agent "squirrel" belongs to cause "animal"/);
   assert.match(errors.join("\n"), /cs1-0022\.json: not valid JSON/);
+});
+
+const queueItem = (canonical: string, extraction: Record<string, unknown> = {}) => ({
+  qid: qidFor(canonical),
+  created: "2026-12-02T12:00:00Z",
+  articles: [{ url: canonical, canonical, title: "Squirrel knocks out power in Topeka", via: "gdelt" }],
+  extraction: {
+    is_power_outage: true,
+    cause: "animal",
+    agent: "squirrel",
+    date: "2026-12-01",
+    date_basis: "text",
+    place: { city: "Topeka", region: "KS", country: "US" },
+    customers: 3000,
+    targets: ["school"],
+    fire: false,
+    confidence: 0.9,
+    evidence: ["a squirrel got into the substation"],
+    ...extraction,
+  },
+  geocode: { confidence: "high", candidates: [] },
+  possible_duplicates: [],
+  flags: [],
+});
+
+test("queue files are checked too: valid ones pass, and each problem is reported with its file", () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "oo-validate-"));
+  assert.deepEqual(validateQueue(dataDir, refDir), { count: 0, errors: [] });
+  const ok = queueItem("https://news.example/squirrel");
+  put(dataDir, `queue/${ok.qid}.json`, stableJson(ok));
+  assert.deepEqual(validateQueue(dataDir, refDir), { count: 1, errors: [] });
+
+  put(dataDir, "queue/q-0000000000.json", stableJson({ ...ok, qid: "q-0000000000" }));
+  const bad = {
+    ...queueItem("https://news.example/other", {
+      agent: "wind",
+      targets: ["moon"],
+      evidence: ["one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen"],
+    }),
+    possible_duplicates: ["cs1-9999"],
+  };
+  put(dataDir, "queue/q-misnamed.json", JSON.stringify(bad));
+  put(dataDir, "queue/q-broken.json", stableJson({ ...ok, qid: "q-broken", extraction: { cause: "animal" } }));
+  const { count, errors } = validateQueue(dataDir, refDir);
+  const all = errors.join("\n");
+  assert.equal(count, 4);
+  assert.match(all, /queue\/q-0000000000\.json: qid should be q-[0-9a-f]{10}/);
+  assert.match(all, /queue\/q-[0-9a-f]{10}\.json: https:\/\/news\.example\/squirrel is also in queue\/q-[0-9a-f]{10}\.json/);
+  assert.match(all, /queue\/q-misnamed\.json: file name should be q-[0-9a-f]{10}\.json/);
+  assert.match(all, /queue\/q-misnamed\.json: not in the repo's format/);
+  assert.match(all, /queue\/q-misnamed\.json: extraction\.agent: "wind" is not an agent of cause "animal"/);
+  assert.match(all, /queue\/q-misnamed\.json: extraction\.targets: unknown target "moon"/);
+  assert.match(all, /queue\/q-misnamed\.json: extraction\.evidence: a quote of 15 words or more/);
+  assert.match(all, /queue\/q-misnamed\.json: possible_duplicates: cs1-9999 is not an incident/);
+  assert.match(all, /queue\/q-broken\.json: extraction\.is_power_outage/);
 });

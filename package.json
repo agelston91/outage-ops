@@ -27,7 +27,8 @@
     "test:e2e": "npm run test:e2e -w @oo/site",
     "spot-check": "node scripts/spot-check.mjs",
     "review": "node -e \"console.error('Not built yet: the review desk arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\"",
-    "intake": "node -e \"console.error('Not built yet: news intake arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\""
+    "intake": "node packages/pipeline/src/intake/run.ts",
+    "eval:extract": "node packages/pipeline/src/eval/extract-eval.ts"
   },
   "devDependencies": {
     "@lhci/cli": "^0.16.1",

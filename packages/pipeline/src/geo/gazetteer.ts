@@ -12,6 +12,8 @@ export type GazPlace = {
   admin1: string;
   population: number;
   feature: string;
+  /** The IANA time zone GeoNames gives the place ("America/Chicago"), or "" when it gives none. */
+  timeZone: string;
 };
 
 /** Built by loadGazetteer; callers pass it to geocode() and don't look inside. */
@@ -57,6 +59,14 @@ export function loadGazetteer(dir: string, regions: Reference["regions"]): Gazet
   const topByRegion = new Map<string, GazPlace>();
   const topByCountry = new Map<string, GazPlace>();
   const pplc = new Map<string, GazPlace>();
+  // A few hundred zones shared by every place: one string each.
+  const zones = new Map<string, string>();
+  const zone = (z: string) => {
+    const kept = zones.get(z);
+    if (kept !== undefined) return kept;
+    zones.set(z, z);
+    return z;
+  };
 
   for (const f of lines(readFileSync(join(dir, "cities500.txt"), "utf8"))) {
     const lat = Number(f[4]);
@@ -71,6 +81,7 @@ export function loadGazetteer(dir: string, regions: Reference["regions"]): Gazet
       admin1: f[10] ?? "",
       population: Number(f[14]) || 0,
       feature: f[7] ?? "",
+      timeZone: zone(f[17] ?? ""),
     };
     const keys = new Set([normalizeName(place.name), normalizeName(f[2] ?? "")].filter(Boolean));
     for (const key of keys) push(primary, key, place);

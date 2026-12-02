@@ -1,9 +1,11 @@
-// npm run validate — checks every incident file against the schema and the reference lists.
+// npm run validate — checks every incident file and queue item against the schema and the reference lists.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { join, relative, sep } from "node:path";
+import { basename, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
+import { QueueItemSchema, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident } from "@oo/schema";
+import { qidFor } from "./intake/queue.ts";
+import { stableJson } from "./json.ts";
 import { isMainModule } from "./main.ts";
 
 export type ValidationResult = { count: number; errors: string[] };
@@ -51,14 +53,65 @@ export function validateIncidents(dataDir: string, refDir: string): ValidationRe
   return { count: files.length, errors };
 }
 
+/**
+ * Every queue item in <dataDir>/queue: the schema; its qid (from the first link) and file name; an agent of its
+ * cause, known targets and country; evidence quotes under 15 words; possible duplicates that exist; the repo's JSON
+ * format; and no article in two items.
+ */
+export function validateQueue(dataDir: string, refDir: string): ValidationResult {
+  const ref = loadReference(refDir);
+  const incidentIds = new Set(listJsonFiles(join(dataDir, "incidents")).map((f) => basename(f, ".json")));
+  const files = listJsonFiles(join(dataDir, "queue"));
+  const errors: string[] = [];
+  const holder = new Map<string, string>();
+  for (const file of files) {
+    const rel = relative(dataDir, file).split(sep).join("/");
+    const problem = (message: string) => errors.push(`${rel}: ${message}`);
+    const text = readFileSync(file, "utf8");
+    let raw: unknown;
+    try {
+      raw = JSON.parse(text);
+    } catch (error) {
+      problem(`not valid JSON (${(error as Error).message})`);
+      continue;
+    }
+    if (text !== stableJson(raw)) problem("not in the repo's format (sorted keys, 2-space indent, trailing newline)");
+    const parsed = QueueItemSchema.safeParse(raw);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues) problem(`${issue.path.join(".") || "(file)"}: ${issue.message}`);
+      continue;
+    }
+    const q = parsed.data;
+    const x = q.extraction;
+    const expected = qidFor((q.articles[0] as { canonical: string }).canonical);
+    if (q.qid !== expected) problem(`qid should be ${expected}`);
+    if (basename(file) !== `${q.qid}.json`) problem(`file name should be ${q.qid}.json`);
+    if (x.agent !== undefined && ref.agents[x.agent]?.cause !== x.cause) problem(`extraction.agent: "${x.agent}" is not an agent of cause "${x.cause}"`);
+    for (const t of x.targets) if (!ref.targets[t]) problem(`extraction.targets: unknown target "${t}"`);
+    if (x.place.country !== undefined && !ref.countries[x.place.country]) problem(`extraction.place.country: unknown country "${x.place.country}"`);
+    if (x.evidence.some((quote) => quote.trim().split(/\s+/).length >= 15)) problem("extraction.evidence: a quote of 15 words or more");
+    for (const id of q.possible_duplicates) if (!incidentIds.has(id)) problem(`possible_duplicates: ${id} is not an incident`);
+    for (const a of q.articles) {
+      const other = holder.get(a.canonical);
+      if (other && other !== rel) problem(`${a.canonical} is also in ${other}`);
+      else holder.set(a.canonical, rel);
+    }
+  }
+  return { count: files.length, errors };
+}
+
 if (isMainModule(import.meta.url)) {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
-  const { count, errors } = validateIncidents(join(root, "data"), join(root, "data", "reference"));
+  const [dataDir, refDir] = [join(root, "data"), join(root, "data", "reference")];
+  const incidents = validateIncidents(dataDir, refDir);
+  const queue = validateQueue(dataDir, refDir);
+  const errors = [...incidents.errors, ...queue.errors];
   if (errors.length > 0) {
     for (const line of errors.slice(0, 100)) console.error(line);
     if (errors.length > 100) console.error(`… and ${errors.length - 100} more`);
-    console.error(`${errors.length} problem(s) in ${count} incident file(s).`);
+    console.error(`${errors.length} problem(s) in ${incidents.count} incident file(s) and ${queue.count} queue item(s).`);
     process.exit(1);
   }
-  console.log(`${count} incident file(s) valid.`);
+  console.log(`${incidents.count} incident file(s) valid.`);
+  console.log(`${queue.count} queue item(s) valid.`);
 }

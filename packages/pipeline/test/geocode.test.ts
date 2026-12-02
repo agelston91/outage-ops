@@ -41,6 +41,13 @@ test("Columbia, SC, US → 34.00, -81.03, city precision, high", () => {
   assert.equal(r.confidence, "high");
 });
 
+test("a place comes with its time zone, for the local date of a story about it", () => {
+  assert.equal(geocode({ city: "Omaha", region: "NE", country: "US" }, gz, []).timeZone, "America/Chicago");
+  assert.equal(geocode({ region: "ON", country: "CA" }, gz, []).timeZone, "America/Toronto", "a region gives its largest place's zone");
+  assert.equal(geocode({ country: "US" }, gz, []).timeZone, "America/New_York", "a country gives its capital's zone");
+  assert.equal(geocode({ city: "Nowhere", country: "ZZ" }, gz, []).timeZone, undefined);
+});
+
 test("Omaha, NE, US → 41.26, -95.94", () => {
   near(geocode({ city: "Omaha", region: "NE", country: "US" }, gz, []).geo, 41.26, -95.94);
 });

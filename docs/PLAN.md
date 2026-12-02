@@ -361,8 +361,9 @@ Also: `popupHtml` keeps a Cyrillic and emoji title intact; only `<`, `>`, `&` an
 
 - `type Article = { url: string; canonical: string; title: string; published?: string; domain: string; language?: string; sourceCountry?: string; snippet?: string; via: 'gdelt' | 'rss' | 'tip' | 'lead' }`
 - `type HttpGet = (url: string, init?: RequestInit) => Promise<Response>`; every request sends `User-Agent: OutageOps/0.1 (+<site URL>/about/)`
-- `fetchGdelt(query: string, start: Date, end: Date, http?: HttpGet): Promise<Article[]>`, calling `https://api.gdeltproject.org/api/v2/doc/doc` with `mode=ArtList`, `format=json`, `maxrecords=250` and the start and end date-times. A window that returns 250 is split in half until each part returns fewer or is 15 minutes long.
-- `fetchFeed(url: string, http?: HttpGet): Promise<Article[]>` for RSS or Atom, unwrapping Google Alerts links
+- `fetchGdelt(query: string, start: Date, end: Date, http: HttpGet, warn?: (message: string) => void): Promise<Article[]>`, calling `https://api.gdeltproject.org/api/v2/doc/doc` with `mode=ArtList`, `format=json`, `maxrecords=250` and the start and end date-times. A window that returns 250 is split in half until each part returns fewer or is 15 minutes long. A part that fails, or a 15-minute window still full, goes to `warn`; only total failure throws.
+- `fetchFeed(url: string, http: HttpGet): Promise<Article[]>` for RSS or Atom, unwrapping Google Alerts links
+- `http` is required (built in T3.1, not optional as first planned): it comes from `makeHttp`, which sends the User-Agent, keeps GDELT to one request every 5 seconds and retries politely, so no request can skip those
 - `canonicalUrl(raw: string): string`: unwraps `google.com/url?…&url=`, lower-cases scheme and host, and drops the fragment, `utm_*`, `fbclid`, `gclid`, `ocid` and a trailing slash
 - `loadSeen(dataDir: string): Promise<Set<string>>`: canonical links from incidents' sources, queue items and rejected logs
 
@@ -388,7 +389,7 @@ Also: `popupHtml` keeps a Cyrillic and emoji title intact; only `<`, `>`, `&` an
 - `prefilter(a: Article, rules: IntakeRules): { keep: boolean; reason?: string }`
 - `preclusterByTitle(articles: Article[]): Article[][]`: titles compared as word sets, lower-cased, without punctuation or outlet names; Jaccard similarity of at least 0.8 within 48 hours makes one group, earliest first
 
-**Types:** `IntakeRules = { drop: { pattern: string; reason: string }[] }`: case-insensitive regular expressions tested against the title.
+**Types:** `IntakeRules = { words?: Record<string, string>; drop: { pattern: string; reason: string }[] }`: case-insensitive regular expressions tested against the title. `words` (added in T3.2) are named word lists a pattern uses as `{{name}}`, so each rule's guard, the outage words that keep a headline whatever else it says, is written once.
 
 **Rules:** drop only clear non-matches, because the model makes the real call. CS1's false friends (Squirrel Hill, Squirrel Girl, squirrel-named teams and breweries); TV and sports blackouts ("blackout rule", "blackout dates", "media blackout"); figurative power outages in sports; app and website outages with no electric cause; blackout curtains. Keep every non-English title for the model to judge.
 

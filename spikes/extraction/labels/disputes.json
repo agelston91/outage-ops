@@ -1,0 +1,324 @@
+[
+  {
+    "id": "3db1bf1e568d",
+    "fields": [
+      "city",
+      "customers"
+    ],
+    "a": {
+      "id": "3db1bf1e568d",
+      "is_power_outage": true,
+      "cause": "weather",
+      "agent": "wind",
+      "date": "2026-12-01",
+      "city": "Bay Saint Lawrence",
+      "region": "NS",
+      "country": "CA",
+      "customers": "115",
+      "duration_min": "-",
+      "notes": "A passing weather system is the believed cause and the headline singles out wind, so weather/wind. Of four island outages I took the largest, Bay Saint Lawrence to Meat Cove at 115 customers, as the main place (the 136 total covers all of Nova Scotia); Tuesday is Dec. 1 local, and only estimated restoration times are given, so no duration."
+    },
+    "b": {
+      "id": "3db1bf1e568d",
+      "is_power_outage": true,
+      "cause": "weather",
+      "agent": "wind",
+      "date": "2026-12-01",
+      "city": "Cape Breton",
+      "region": "NS",
+      "country": "CA",
+      "customers": "136",
+      "duration_min": "-",
+      "notes": "Low-pressure system with strong winds blamed. Provincial total of 136 customers is the only overall count; the island's four listed outages add up to a similar figure. Restorations ran into the next day but the start time is not given."
+    }
+  },
+  {
+    "id": "ca30b6492095",
+    "fields": [
+      "is_power_outage"
+    ],
+    "a": {
+      "id": "ca30b6492095",
+      "is_power_outage": false,
+      "cause": "",
+      "agent": "",
+      "date": "",
+      "city": "",
+      "region": "",
+      "country": "",
+      "customers": "",
+      "duration_min": "",
+      "notes": "Headline only. The news is the bakery closing a location, and the transformer explosion that cut its power is an earlier, undated event given as the reason, so I treated it as a story about something else, like the lawsuit example; if counted, it would be equipment/transformer in Kanata, ON."
+    },
+    "b": {
+      "id": "ca30b6492095",
+      "is_power_outage": true,
+      "cause": "equipment",
+      "agent": "transformer",
+      "date": "2026-12-01",
+      "city": "Kanata",
+      "region": "ON",
+      "country": "CA",
+      "customers": "-",
+      "duration_min": "-",
+      "notes": "Headline only. The outage was a transformer explosion that left a bakery without power at some earlier, unstated time; the story is about the closure, so the date is just the local publication date, not the true start."
+    }
+  },
+  {
+    "id": "46f94a449f41",
+    "fields": [
+      "date"
+    ],
+    "a": {
+      "id": "46f94a449f41",
+      "is_power_outage": true,
+      "cause": "unknown",
+      "agent": "",
+      "date": "2026-11-26",
+      "city": "",
+      "region": "MO",
+      "country": "US",
+      "customers": "3000",
+      "duration_min": "-",
+      "notes": "Co-op peaked near 3,000 out over the holiday weekend and was fully restored by Saturday morning; no cause and no start day are given, so I used Thanksgiving Day as the start of that weekend (the publication date falls after the restoration). County only, no town."
+    },
+    "b": {
+      "id": "46f94a449f41",
+      "is_power_outage": true,
+      "cause": "unknown",
+      "agent": "",
+      "date": "2026-11-30",
+      "city": "",
+      "region": "MO",
+      "country": "US",
+      "customers": "3000",
+      "duration_min": "-",
+      "notes": "A co-op in Crawford County had close to 3,000 members out over the holiday weekend and mutual-aid crews helped. The text gives no cause and no start day, so the date falls back to the local publication date; the real start was probably earlier."
+    }
+  },
+  {
+    "id": "5d45c7c00a86",
+    "fields": [
+      "duration_min"
+    ],
+    "a": {
+      "id": "5d45c7c00a86",
+      "is_power_outage": true,
+      "cause": "unknown",
+      "agent": "",
+      "date": "2026-11-18",
+      "city": "",
+      "region": "SC",
+      "country": "US",
+      "customers": "-",
+      "duration_min": "0",
+      "notes": "A power blip of about ten seconds at the water utility early on the Wednesday before this Monday story caused a pressure surge and days of water outages; its cause is still under investigation. Ten seconds rounds to 0 minutes; the dateline names only Spartanburg County."
+    },
+    "b": {
+      "id": "5d45c7c00a86",
+      "is_power_outage": true,
+      "cause": "unknown",
+      "agent": "",
+      "date": "2026-11-18",
+      "city": "",
+      "region": "SC",
+      "country": "US",
+      "customers": "-",
+      "duration_min": "-",
+      "notes": "A power loss of roughly ten seconds hit both of Spartanburg Water's main distribution lines, which led to pipe damage and a boil advisory; the cause of the blip is still being investigated. Borderline because the story is mostly about the water system. The date comes from the 'last Wednesday' in a piece written on Monday Nov 23. The duration is only seconds, so I used a dash."
+    }
+  },
+  {
+    "id": "1e963d2b4c82",
+    "fields": [
+      "customers"
+    ],
+    "a": {
+      "id": "1e963d2b4c82",
+      "is_power_outage": true,
+      "cause": "weather",
+      "agent": "storm",
+      "date": "2026-11-26",
+      "city": "",
+      "region": "NJ",
+      "country": "US",
+      "customers": "-",
+      "duration_min": "-",
+      "notes": "PSE&G release on the Thanksgiving Day storm; its 127,495 figure is a cumulative count of customers restored over the storm, not a peak at once, so customers is not reported. Fully restored by Saturday morning but no start time, so no duration."
+    },
+    "b": {
+      "id": "1e963d2b4c82",
+      "is_power_outage": true,
+      "cause": "weather",
+      "agent": "storm",
+      "date": "2026-11-26",
+      "city": "",
+      "region": "NJ",
+      "country": "US",
+      "customers": "127495",
+      "duration_min": "-",
+      "notes": "Utility press release saying all Thanksgiving-storm outages in its service area are restored. The only count is the total restored over the whole storm, which I used as the best available figure. A coastal storm with wind, rain and flooding, so storm rather than a single wind or flood agent."
+    }
+  },
+  {
+    "id": "7567eaea3f38",
+    "fields": [
+      "date"
+    ],
+    "a": {
+      "id": "7567eaea3f38",
+      "is_power_outage": true,
+      "cause": "weather",
+      "agent": "storm",
+      "date": "2026-11-25",
+      "city": "",
+      "region": "NJ",
+      "country": "US",
+      "customers": "35000",
+      "duration_min": "-",
+      "notes": "Radio column thanking linemen; roughly 35,000 homes out in Ocean County during the nor'easter. The text has the storm hitting from the Wednesday before Thanksgiving into Thursday, so I dated it Wednesday; Thursday is also defensible."
+    },
+    "b": {
+      "id": "7567eaea3f38",
+      "is_power_outage": true,
+      "cause": "weather",
+      "agent": "storm",
+      "date": "2026-11-26",
+      "city": "",
+      "region": "NJ",
+      "country": "US",
+      "customers": "35000",
+      "duration_min": "-",
+      "notes": "Opinion-style thank-you to linemen. Centres on Ocean County in New Jersey and gives a rough count of homes out during the Thanksgiving nor'easter; I put the county in the region only, since city must be a town."
+    }
+  },
+  {
+    "id": "4a717e842a5b",
+    "fields": [
+      "is_power_outage"
+    ],
+    "a": {
+      "id": "4a717e842a5b",
+      "is_power_outage": false,
+      "cause": "",
+      "agent": "",
+      "date": "",
+      "city": "",
+      "region": "",
+      "country": "",
+      "customers": "",
+      "duration_min": "",
+      "notes": "Summary of a UN Security Council debate on Ukraine; strikes on the grid and a November figure of people left in the dark come up only in speeches, with no specific outage reported."
+    },
+    "b": {
+      "id": "4a717e842a5b",
+      "is_power_outage": true,
+      "cause": "vandalism",
+      "agent": "",
+      "date": "2026-11-23",
+      "city": "",
+      "region": "",
+      "country": "UA",
+      "customers": "850000",
+      "duration_min": "-",
+      "notes": "Hard call: a UN Security Council summary where Ukraine's representative says strikes on three thermal plants in November left over 850,000 people without power. No specific day and the figure counts people, which is the only number given. I filed military strikes under vandalism and attacks with no agent key; the date falls back to the local meeting date."
+    }
+  },
+  {
+    "id": "417d1dac3fbd",
+    "fields": [
+      "city",
+      "region"
+    ],
+    "a": {
+      "id": "417d1dac3fbd",
+      "is_power_outage": true,
+      "cause": "animal",
+      "agent": "squirrel",
+      "date": "2026-04-09",
+      "city": "Daliao",
+      "region": "Kaohsiung",
+      "country": "TW",
+      "customers": "752",
+      "duration_min": "120",
+      "notes": "Chinese text; place romanized as Daliao District, with Kaohsiung City as region. Duration is the stated two hours of repairs (report 6:33, done 8:42), but the trip auto-restored at once and the 752 households were then off only for a 12-minute repair window, so 12 is arguable."
+    },
+    "b": {
+      "id": "417d1dac3fbd",
+      "is_power_outage": true,
+      "cause": "animal",
+      "agent": "squirrel",
+      "date": "2026-04-09",
+      "city": "Kaohsiung",
+      "region": "",
+      "country": "TW",
+      "customers": "752",
+      "duration_min": "120",
+      "notes": "A squirrel touched a pole arrester in Daliao district; power tripped and came back at once, then a short planned cut to remove the arrester. Two hours is the repair time stated; the actual dark period may be shorter."
+    }
+  },
+  {
+    "id": "7c2164cb626d",
+    "fields": [
+      "customers"
+    ],
+    "a": {
+      "id": "7c2164cb626d",
+      "is_power_outage": true,
+      "cause": "animal",
+      "agent": "snake",
+      "date": "2026-06-23",
+      "city": "Florida",
+      "region": "",
+      "country": "PR",
+      "customers": "5000",
+      "duration_min": "720",
+      "notes": "Spanish text; Florida is a Puerto Rico municipality, so country PR with no region. The snake blast came around 11:15 pm the night before the Wednesday story, just after power returned from an earlier evening outage; 5 to 6 thousand subscribers taken as 5000, and the more-than-12-hours length as 720 though power was still off mid-afternoon."
+    },
+    "b": {
+      "id": "7c2164cb626d",
+      "is_power_outage": true,
+      "cause": "animal",
+      "agent": "snake",
+      "date": "2026-06-23",
+      "city": "Florida",
+      "region": "",
+      "country": "PR",
+      "customers": "6000",
+      "duration_min": "720",
+      "notes": "Town is Florida in Puerto Rico. The snake caused an arc and explosion after power was briefly restored, ending in a dark spell of over 12 hours; the earlier evening outage appears separate (downed lines). Customer count is a range of 5,000 to 6,000, took the upper figure."
+    }
+  },
+  {
+    "id": "9e93709d7762",
+    "fields": [
+      "city"
+    ],
+    "a": {
+      "id": "9e93709d7762",
+      "is_power_outage": true,
+      "cause": "animal",
+      "agent": "squirrel",
+      "date": "2026-01-22",
+      "city": "",
+      "region": "VA",
+      "country": "US",
+      "customers": "2800",
+      "duration_min": "-",
+      "notes": "Arlington County is a county and no town is named, so city is blank. Peak is the initial figure of more than 2,800 (about 1,300 still out at midday); no day in the text, so the local publication date."
+    },
+    "b": {
+      "id": "9e93709d7762",
+      "is_power_outage": true,
+      "cause": "animal",
+      "agent": "squirrel",
+      "date": "2026-01-22",
+      "city": "Arlington",
+      "region": "VA",
+      "country": "US",
+      "customers": "2800",
+      "duration_min": "-",
+      "notes": "Squirrel on equipment at the Bailey Crossroads substation. Peak of more than 2,800, with about 1,300 still out later; developing story, no restoration time."
+    }
+  }
+]

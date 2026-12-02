@@ -1,0 +1,809 @@
+{
+  "since": "",
+  "until": "",
+  "counts": {},
+  "unique": 36,
+  "dropped": [],
+  "candidates": [
+    {
+      "id": "c954d80d1b23",
+      "url": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+      "canonical": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+      "title": "Swan killed by overhead power lines cuts electricity supplies in Wellington area",
+      "published": "2026-01-07T14:52:26.000Z",
+      "domain": "wellington-today.co.uk",
+      "queries": [
+        "backfill q-c954d80d1b"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 933,
+        "from": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578"
+      }
+    },
+    {
+      "id": "9e93709d7762",
+      "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html",
+      "canonical": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html",
+      "title": "Squirrel causes power outage in Arlington County for thousands of customers",
+      "published": "2026-01-22T17:45:05Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-9e93709d77"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 989,
+        "from": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html"
+      }
+    },
+    {
+      "id": "03a753eebeb8",
+      "url": "https://switchgear-magazine.com/news/technology/bird-causes-puyallup-power-outage/",
+      "canonical": "https://switchgear-magazine.com/news/technology/bird-causes-puyallup-power-outage",
+      "title": "Bird causes Puyallup power outage",
+      "published": "2026-02-12T10:06:51+01:00",
+      "domain": "switchgear-magazine.com",
+      "queries": [
+        "backfill q-03a753eebe"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1122,
+        "from": "https://switchgear-magazine.com/news/technology/bird-causes-puyallup-power-outage"
+      }
+    },
+    {
+      "id": "86ee4b9a3549",
+      "url": "https://www.yahoo.com/news/articles/more-1-200-ct-power-154429532.html",
+      "canonical": "https://www.yahoo.com/news/articles/more-1-200-ct-power-154429532.html",
+      "title": "Squirrel causes more than 1,200 CT outages after damaging equipment, officials say",
+      "published": "2026-02-19T15:44:29Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-86ee4b9a35"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1094,
+        "from": "https://www.yahoo.com/news/articles/more-1-200-ct-power-154429532.html"
+      }
+    },
+    {
+      "id": "5ebf5b87453d",
+      "url": "https://www.wsmv.com/2026/03/09/squirrel-caused-power-outage-that-impacted-thousands-nashville/",
+      "canonical": "https://www.wsmv.com/2026/03/09/squirrel-caused-power-outage-that-impacted-thousands-nashville",
+      "title": "Squirrel caused power outage that impacted thousands in Nashville",
+      "published": "2026-03-09T17:24:53.34Z",
+      "domain": "wsmv.com",
+      "queries": [
+        "backfill q-5ebf5b8745"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1369,
+        "from": "https://www.wsmv.com/2026/03/09/squirrel-caused-power-outage-that-impacted-thousands-nashville"
+      }
+    },
+    {
+      "id": "e2453758d07d",
+      "url": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec/",
+      "canonical": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec",
+      "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+      "published": "2026-03-30T14:47:31.256Z",
+      "domain": "ctvnews.ca",
+      "queries": [
+        "backfill q-e2453758d0"
+      ],
+      "copies": [
+        {
+          "url": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec/",
+          "canonical": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec",
+          "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+          "domain": "cp24.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 640,
+        "from": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec"
+      }
+    },
+    {
+      "id": "07170ac90ad8",
+      "url": "https://www.liphookherald.com/news/what-a-shock-as-squirrel-blamed-for-power-cut-in-petersfield-and-liss-area-896365",
+      "canonical": "https://www.liphookherald.com/news/what-a-shock-as-squirrel-blamed-for-power-cut-in-petersfield-and-liss-area-896365",
+      "title": "What a shock as squirrel blamed for power cut in Petersfield and Liss area",
+      "published": "2026-04-12T12:31:23.000Z",
+      "domain": "liphookherald.com",
+      "queries": [
+        "backfill q-07170ac90a"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2087,
+        "from": "https://www.liphookherald.com/news/what-a-shock-as-squirrel-blamed-for-power-cut-in-petersfield-and-liss-area-896365"
+      }
+    },
+    {
+      "id": "417d1dac3fbd",
+      "url": "https://udn.com/news/story/7327/9431694",
+      "canonical": "https://udn.com/news/story/7327/9431694",
+      "title": "又是松鼠惹禍！誤觸電線桿釀火警 造成高雄大寮752戶停電",
+      "published": "2026-04-09T15:55:37+08:00",
+      "domain": "udn.com",
+      "queries": [
+        "backfill q-417d1dac3f"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1964,
+        "from": "https://udn.com/news/story/7327/9431694"
+      }
+    },
+    {
+      "id": "cd8802f044f7",
+      "url": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio",
+      "canonical": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio",
+      "title": "Spring is peak season for osprey-related power outages in central Ohio",
+      "published": "2026-04-22",
+      "domain": "wosu.org",
+      "queries": [
+        "backfill q-cd8802f044"
+      ],
+      "copies": [
+        {
+          "url": "https://spectrumnews1.com/oh/columbus/news/2026/05/11/aep-keeping-lights-on-and-ospreys-safe",
+          "canonical": "https://spectrumnews1.com/oh/columbus/news/2026/05/11/aep-keeping-lights-on-and-ospreys-safe",
+          "title": "AEP keeping lights on and ospreys safe",
+          "published": "2026-05-11T18:58:00.000-04:00",
+          "domain": "spectrumnews1.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 2068,
+        "from": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio"
+      }
+    },
+    {
+      "id": "5d10b4c1d1a2",
+      "url": "https://ca.news.yahoo.com/thousands-east-pierce-lost-power-151647924.html",
+      "canonical": "https://ca.news.yahoo.com/thousands-east-pierce-lost-power-151647924.html",
+      "title": "Thousands in East Pierce lost power after raccoon gets into transmission line",
+      "published": "2026-04-21T15:16:47Z",
+      "domain": "ca.news.yahoo.com",
+      "queries": [
+        "backfill q-5d10b4c1d1"
+      ],
+      "copies": [
+        {
+          "url": "https://www.kiro7.com/news/local/more-than-6000-customers-lose-power-across-sumner-bonney-lake-puyallup/UA54ZEYYENG2TPEJEISFEIC5LM/",
+          "canonical": "https://www.kiro7.com/news/local/more-than-6000-customers-lose-power-across-sumner-bonney-lake-puyallup/UA54ZEYYENG2TPEJEISFEIC5LM",
+          "title": "More than 6,000 customers lose power across Sumner, Bonney Lake, Puyallup",
+          "published": "2026-04-21T13:23:44.376Z",
+          "domain": "kiro7.com"
+        },
+        {
+          "url": "https://mynorthwest.com/local/power-outage-sumner-bonney-lake/4230384",
+          "canonical": "https://mynorthwest.com/local/power-outage-sumner-bonney-lake/4230384",
+          "title": "Raccoons cause power outage affecting more than 6,000 customers across Sumner, Bonney Lake, Puyallup",
+          "domain": "mynorthwest.com"
+        },
+        {
+          "url": "https://ground.news/article/raccoons-cause-power-outage-affecting-more-than-6-000-customers-across-sumner-bonney-lake-puyallup",
+          "canonical": "https://ground.news/article/raccoons-cause-power-outage-affecting-more-than-6-000-customers-across-sumner-bonney-lake-puyallup",
+          "title": "Raccoons cause power outage affecting more than 6,000 customers across Sumner, Bonney Lake, Puyallup",
+          "published": "2026-04-21T13:13:48.000Z",
+          "domain": "ground.news"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1213,
+        "from": "https://ca.news.yahoo.com/thousands-east-pierce-lost-power-151647924.html"
+      }
+    },
+    {
+      "id": "6d980a00cdcd",
+      "url": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "canonical": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "title": "Rodent causes islandwide electricity blackout in St Lucia",
+      "published": "2026-05-04T13:14:54-04:00",
+      "domain": "jamaica-gleaner.com",
+      "queries": [
+        "backfill q-6d980a00cd"
+      ],
+      "copies": [
+        {
+          "url": "https://www.jamaicaobserver.com/2026/05/04/rodent-causes-islandwide-electricity-blackout-st-lucia/",
+          "canonical": "https://www.jamaicaobserver.com/2026/05/04/rodent-causes-islandwide-electricity-blackout-st-lucia",
+          "title": "Rodent causes islandwide electricity blackout in St Lucia",
+          "domain": "jamaicaobserver.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1942,
+        "from": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia"
+      }
+    },
+    {
+      "id": "f07756a744f1",
+      "url": "https://wcyb.com/news/local/over-11-thousand-customers-without-power-in-elizabethton",
+      "canonical": "https://wcyb.com/news/local/over-11-thousand-customers-without-power-in-elizabethton",
+      "title": "Wildlife activity causes early afternoon power outage in Elizabethton",
+      "published": "2026-05-10T18:00:23.000Z",
+      "domain": "wcyb.com",
+      "queries": [
+        "backfill q-f07756a744"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1143,
+        "from": "https://wcyb.com/news/local/over-11-thousand-customers-without-power-in-elizabethton"
+      }
+    },
+    {
+      "id": "4bfdd9607fa1",
+      "url": "https://www.el-balad.com/17011601",
+      "canonical": "https://www.el-balad.com/17011601",
+      "title": "Hydro One Outage Hits 25,000 in Kingston After Animal Contact",
+      "published": "2026-05-18T21:22:01-04:00",
+      "domain": "el-balad.com",
+      "queries": [
+        "backfill q-4bfdd9607f"
+      ],
+      "copies": [
+        {
+          "url": "https://www.kingstondaily.ca/news/the-kingston-top-3/large-power-outage-across-kingston/",
+          "canonical": "https://www.kingstondaily.ca/news/the-kingston-top-3/large-power-outage-across-kingston",
+          "title": "UPDATE: Large power outage across Kingston",
+          "published": "2026-05-16T09:30:00+00:00",
+          "domain": "kingstondaily.ca"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1766,
+        "from": "https://www.el-balad.com/17011601"
+      }
+    },
+    {
+      "id": "a19feb138e98",
+      "url": "https://www.yahoo.com/news/articles/squirrel-zapped-substation-causes-blackout-222000032.html",
+      "canonical": "https://www.yahoo.com/news/articles/squirrel-zapped-substation-causes-blackout-222000032.html",
+      "title": "Squirrel zapped by substation causes blackout, and schools lose internet all day",
+      "published": "2026-05-20T22:20:00Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-a19feb138e"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 2520,
+        "from": "https://www.yahoo.com/news/articles/squirrel-zapped-substation-causes-blackout-222000032.html"
+      }
+    },
+    {
+      "id": "e73bb7dd2460",
+      "url": "https://www.wsmv.com/2026/05/29/snake-caused-power-outage-that-affected-about-3k-gallatin/",
+      "canonical": "https://www.wsmv.com/2026/05/29/snake-caused-power-outage-that-affected-about-3k-gallatin",
+      "title": "Snake caused power outage that affected about 3K in Gallatin",
+      "published": "2026-05-29T02:16:35.357Z",
+      "domain": "wsmv.com",
+      "queries": [
+        "backfill q-e73bb7dd24"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 750,
+        "from": "https://www.wsmv.com/2026/05/29/snake-caused-power-outage-that-affected-about-3k-gallatin"
+      }
+    },
+    {
+      "id": "5a76f1088e18",
+      "url": "https://www.wsoctv.com/news/local/over-4000-customers-lost-power-because-snake-statesville/MJFG2UGAS5FR5M3UTDL4AHNIP4/",
+      "canonical": "https://www.wsoctv.com/news/local/over-4000-customers-lost-power-because-snake-statesville/MJFG2UGAS5FR5M3UTDL4AHNIP4",
+      "title": "Power restored after snake causes outage for over 4,000 customers in Statesville",
+      "published": "2026-06-08T00:23:28.136Z",
+      "domain": "wsoctv.com",
+      "queries": [
+        "backfill q-5a76f1088e"
+      ],
+      "copies": [
+        {
+          "url": "https://www.thecooldown.com/?p=727872",
+          "canonical": "https://www.thecooldown.com?p=727872",
+          "title": "Snake knocks out power to 4,500 in North Carolina after slithering into substation",
+          "domain": "thecooldown.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 518,
+        "from": "https://www.wsoctv.com/news/local/over-4000-customers-lost-power-because-snake-statesville/MJFG2UGAS5FR5M3UTDL4AHNIP4"
+      }
+    },
+    {
+      "id": "c4a76fc3343e",
+      "url": "https://kafe.com/news/297792-breaking-power-outage-reported-in-bellingham/",
+      "canonical": "https://kafe.com/news/297792-breaking-power-outage-reported-in-bellingham",
+      "title": "UPDATE: Squirrel named cause of power outage in Bellingham over the weekend",
+      "domain": "kafe.com",
+      "queries": [
+        "backfill q-c4a76fc334"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1100,
+        "from": "https://kafe.com/news/297792-breaking-power-outage-reported-in-bellingham"
+      }
+    },
+    {
+      "id": "fbe96416169c",
+      "url": "https://www.wmtw.com/article/thousands-customers-lose-power-animal-contact-maine-substation/71593613",
+      "canonical": "https://www.wmtw.com/article/thousands-customers-lose-power-animal-contact-maine-substation/71593613",
+      "title": "Thousands of customers lose power due to animal contact at Scarborough substation",
+      "published": "2026-06-15T19:33:00Z",
+      "domain": "wmtw.com",
+      "queries": [
+        "backfill q-fbe9641616"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1475,
+        "from": "https://www.wmtw.com/article/thousands-customers-lose-power-animal-contact-maine-substation/71593613"
+      }
+    },
+    {
+      "id": "7c2164cb626d",
+      "url": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida/",
+      "canonical": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida",
+      "title": "Culebra provoca tremenda explosión y deja miles sin luz en Florida",
+      "published": "2026-06-24T19:51:34.33Z",
+      "domain": "primerahora.com",
+      "queries": [
+        "backfill q-7c2164cb62"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3143,
+        "from": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida"
+      }
+    },
+    {
+      "id": "4c518fc09954",
+      "url": "https://www.waff.com/2026/07/03/decatur-utilities-investigating-major-power-outage-impacting-over-10000-customers/",
+      "canonical": "https://www.waff.com/2026/07/03/decatur-utilities-investigating-major-power-outage-impacting-over-10000-customers",
+      "title": "Snake blamed for Decatur power outage affecting 10,000+ customers, DU working to restore service",
+      "published": "2026-07-03T02:44:34.525Z",
+      "domain": "waff.com",
+      "queries": [
+        "backfill q-4c518fc099"
+      ],
+      "copies": [
+        {
+          "url": "https://www.yahoo.com/news/us/articles/snake-causes-major-power-outage-120451189.html",
+          "canonical": "https://www.yahoo.com/news/us/articles/snake-causes-major-power-outage-120451189.html",
+          "title": "Snake causes major power outage affecting more than 10,000 customers in Decatur",
+          "published": "2026-07-03T12:04:51Z",
+          "domain": "yahoo.com"
+        },
+        {
+          "url": "https://www.thecooldown.com/?p=808787",
+          "canonical": "https://www.thecooldown.com?p=808787",
+          "title": "In Alabama, a snake reaches live substation equipment, and 10,000 customers lose power",
+          "domain": "thecooldown.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1083,
+        "from": "https://www.waff.com/2026/07/03/decatur-utilities-investigating-major-power-outage-impacting-over-10000-customers"
+      }
+    },
+    {
+      "id": "626952ecfeab",
+      "url": "https://www.ctvnews.ca/edmonton/article/animal-interference-results-in-3k-edmontonians-without-power-epcor/",
+      "canonical": "https://www.ctvnews.ca/edmonton/article/animal-interference-results-in-3k-edmontonians-without-power-epcor",
+      "title": "Animal interference results in 3K Edmontonians without power: Epcor",
+      "published": "2026-07-09T21:05:44.403Z",
+      "domain": "ctvnews.ca",
+      "queries": [
+        "backfill q-626952ecfe"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 640,
+        "from": "https://www.ctvnews.ca/edmonton/article/animal-interference-results-in-3k-edmontonians-without-power-epcor"
+      }
+    },
+    {
+      "id": "a33a2e5041da",
+      "url": "https://www.witn.com/2026/07/16/power-out-thousands-guc-customers-pitt-county/",
+      "canonical": "https://www.witn.com/2026/07/16/power-out-thousands-guc-customers-pitt-county",
+      "title": "Squirrel causes thousands of GUC customers in Pitt County to lose power",
+      "published": "2026-07-16T13:58:49.236Z",
+      "domain": "witn.com",
+      "queries": [
+        "backfill q-a33a2e5041"
+      ],
+      "copies": [
+        {
+          "url": "https://www.aol.com/articles/squirrel-causes-brief-power-outage-160916000.html",
+          "canonical": "https://www.aol.com/articles/squirrel-causes-brief-power-outage-160916000.html",
+          "title": "Squirrel causes brief power outage in Pitt County area",
+          "published": "2026-07-16T16:09:16+00:00",
+          "domain": "aol.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 691,
+        "from": "https://www.witn.com/2026/07/16/power-out-thousands-guc-customers-pitt-county"
+      }
+    },
+    {
+      "id": "573708e6ee56",
+      "url": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says/",
+      "canonical": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says",
+      "title": "Raven causes daylong power outage in Girdwood, Chugach Electric says",
+      "published": "2026-08-01T21:48:47.256Z",
+      "domain": "adn.com",
+      "queries": [
+        "backfill q-573708e6ee"
+      ],
+      "copies": [
+        {
+          "url": "https://alaskapublic.org/news/anchorage/2026-07-31/raven-knocks-out-power-in-girdwood-utility-says",
+          "canonical": "https://alaskapublic.org/news/anchorage/2026-07-31/raven-knocks-out-power-in-girdwood-utility-says",
+          "title": "Raven knocks out power in Girdwood, utility says",
+          "published": "2026-07-31",
+          "domain": "alaskapublic.org"
+        },
+        {
+          "url": "https://www.alaskasnewssource.com/2026/07/31/raven-causes-major-power-outage-girdwood/",
+          "canonical": "https://www.alaskasnewssource.com/2026/07/31/raven-causes-major-power-outage-girdwood",
+          "title": "Raven causes major power outage in Girdwood",
+          "domain": "alaskasnewssource.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1847,
+        "from": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says"
+      }
+    },
+    {
+      "id": "527c322f3f07",
+      "url": "https://ntv.ca/news/west-coast-power-outage-enters-second-day-restoration-delayed-until-midnight/",
+      "canonical": "https://ntv.ca/news/west-coast-power-outage-enters-second-day-restoration-delayed-until-midnight",
+      "title": "West coast power outage enters second day, restoration delayed until midnight",
+      "published": "2026-08-11T14:02:20+00:00",
+      "domain": "ntv.ca",
+      "queries": [
+        "backfill q-527c322f3f"
+      ],
+      "copies": [
+        {
+          "url": "https://ntv.ca/news/power-restored-in-norris-point-and-rocky-harbour-after-nearly-48-hours/",
+          "canonical": "https://ntv.ca/news/power-restored-in-norris-point-and-rocky-harbour-after-nearly-48-hours",
+          "title": "Power restored in Norris Point and Rocky Harbour after nearly 48 hours",
+          "published": "2026-08-12T11:00:36+00:00",
+          "domain": "ntv.ca"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1063,
+        "from": "https://ntv.ca/news/west-coast-power-outage-enters-second-day-restoration-delayed-until-midnight"
+      }
+    },
+    {
+      "id": "716a7e4b6ba3",
+      "url": "https://www.shetnews.co.uk/2026/08/18/geese-hitting-power-line-may/",
+      "canonical": "https://www.shetnews.co.uk/2026/08/18/geese-hitting-power-line-may",
+      "title": "Geese hitting power line may have caused major outage",
+      "published": "2026-08-18T15:50:09Z",
+      "domain": "shetnews.co.uk",
+      "queries": [
+        "backfill q-716a7e4b6b"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1471,
+        "from": "https://www.shetnews.co.uk/2026/08/18/geese-hitting-power-line-may"
+      }
+    },
+    {
+      "id": "34fc20aacab8",
+      "url": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom/",
+      "canonical": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom",
+      "title": "Marder löst Kurzschluss aus: 8.000 Haushalte im Ländle ohne Strom",
+      "published": "2026-09-07T15:44:46+02:00",
+      "domain": "5min.at",
+      "queries": [
+        "backfill q-34fc20aaca"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1443,
+        "from": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom"
+      }
+    },
+    {
+      "id": "59179bb6d8a7",
+      "url": "https://kutv.com/news/local/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation",
+      "canonical": "https://kutv.com/news/local/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation",
+      "title": "Thousands lose power in Bluffdale after rat causes electrical issue at substation",
+      "published": "2026-09-07T15:01:08.000Z",
+      "domain": "kutv.com",
+      "queries": [
+        "backfill q-59179bb6d8"
+      ],
+      "copies": [
+        {
+          "url": "https://kutv.com/news/local/rat-causes-power-outage-for-thousands-in-bluffdale",
+          "canonical": "https://kutv.com/news/local/rat-causes-power-outage-for-thousands-in-bluffdale",
+          "title": "Rat causes power outage for thousands in Bluffdale",
+          "domain": "kutv.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1227,
+        "from": "https://kutv.com/news/local/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation"
+      }
+    },
+    {
+      "id": "192a84fa5511",
+      "url": "https://www.yahoo.com/news/articles/animal-blamed-large-power-outage-120011875.html",
+      "canonical": "https://www.yahoo.com/news/articles/animal-blamed-large-power-outage-120011875.html",
+      "title": "Animal blamed for large power outage in the East Bay",
+      "published": "2026-09-21T12:00:11Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-192a84fa55"
+      ],
+      "copies": [
+        {
+          "url": "https://www.wpri.com/news/local-news/east-bay/animal-blamed-for-large-power-outage-in-the-east-bay/",
+          "canonical": "https://www.wpri.com/news/local-news/east-bay/animal-blamed-for-large-power-outage-in-the-east-bay",
+          "title": "Animal blamed for large power outage in the East Bay",
+          "domain": "wpri.com"
+        },
+        {
+          "url": "https://turnto10.com/news/local/widespread-power-outage-affects-east-bay-towns",
+          "canonical": "https://turnto10.com/news/local/widespread-power-outage-affects-east-bay-towns",
+          "title": "Widespread power outage affects East Bay towns",
+          "domain": "turnto10.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1007,
+        "from": "https://www.yahoo.com/news/articles/animal-blamed-large-power-outage-120011875.html"
+      }
+    },
+    {
+      "id": "578b5053a1be",
+      "url": "https://www.wsmv.com/2026/09/21/squirrel-blamed-another-power-outage-middle-tennessee-power-company-says/",
+      "canonical": "https://www.wsmv.com/2026/09/21/squirrel-blamed-another-power-outage-middle-tennessee-power-company-says",
+      "title": "Squirrel blamed for another power outage in Middle Tennessee, power company says",
+      "published": "2026-09-21T18:28:45.136Z",
+      "domain": "wsmv.com",
+      "queries": [
+        "backfill q-578b5053a1"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 1261,
+        "from": "https://www.wsmv.com/2026/09/21/squirrel-blamed-another-power-outage-middle-tennessee-power-company-says"
+      }
+    },
+    {
+      "id": "2d2c4ef6541f",
+      "url": "https://ruralradio.com/krvn/news/squirrel-causes-power-outage-in-lexington-friday-morning/",
+      "canonical": "https://ruralradio.com/krvn/news/squirrel-causes-power-outage-in-lexington-friday-morning",
+      "title": "Squirrel causes power outage in Lexington Friday morning",
+      "published": "2026-10-02T17:11:56+00:00",
+      "domain": "ruralradio.com",
+      "queries": [
+        "backfill q-2d2c4ef654"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 664,
+        "from": "https://ruralradio.com/krvn/news/squirrel-causes-power-outage-in-lexington-friday-morning"
+      }
+    },
+    {
+      "id": "0492c627b0f1",
+      "url": "https://ekonomi.republika.co.id/berita/tmtuc1522/mati-listrik-di-batam-pln-batam-ada-hewan-liar-masuk-gardu-induk",
+      "canonical": "https://ekonomi.republika.co.id/berita/tmtuc1522/mati-listrik-di-batam-pln-batam-ada-hewan-liar-masuk-gardu-induk",
+      "title": "Mati Listrik di Batam, PLN Batam: Ada Hewan Liar Masuk Gardu Induk",
+      "published": "2026-10-13T10:43:13+07:00",
+      "domain": "ekonomi.republika.co.id",
+      "queries": [
+        "backfill q-0492c627b0"
+      ],
+      "copies": [
+        {
+          "url": "https://www.thejakartapost.com/indonesia/2026/10/13/widespread-blackout-hits-batam-disrupts-public-services",
+          "canonical": "https://www.thejakartapost.com/indonesia/2026/10/13/widespread-blackout-hits-batam-disrupts-public-services",
+          "title": "Widespread blackout hits Batam, disrupts public services",
+          "published": "2026-10-12T17:28:26+07:00",
+          "domain": "thejakartapost.com"
+        },
+        {
+          "url": "https://jawapos.com/berita-daerah/2610130118/pemadaman-listrik-di-batam-pln-duga-hewan-liar-ganggu-gardu-induk",
+          "canonical": "https://jawapos.com/berita-daerah/2610130118/pemadaman-listrik-di-batam-pln-duga-hewan-liar-ganggu-gardu-induk",
+          "title": "Pemadaman Listrik di Batam, PLN Duga Hewan Liar Ganggu Gardu Induk",
+          "published": "2026-10-13T09:35:25+07:00",
+          "domain": "jawapos.com"
+        },
+        {
+          "url": "https://katadata.co.id/berita/energi/6acd9303ac955/pln-sistem-kelistrikan-batam-sudah-pulih",
+          "canonical": "https://katadata.co.id/berita/energi/6acd9303ac955/pln-sistem-kelistrikan-batam-sudah-pulih",
+          "title": "PLN: Sistem Kelistrikan Batam sudah Pulih",
+          "published": "2026-10-13",
+          "domain": "katadata.co.id"
+        },
+        {
+          "url": "https://afu.id/nasional/pln-batam-ungkap-penyebab-blackout-bantah-isu-pusat-data-temukan-hewan-liar-hingga-cctv-bergeser",
+          "canonical": "https://afu.id/nasional/pln-batam-ungkap-penyebab-blackout-bantah-isu-pusat-data-temukan-hewan-liar-hingga-cctv-bergeser",
+          "title": "PLN Batam Ungkap Penyebab Blackout: Bantah Isu Pusat Data, Temukan Hewan Liar hingga CCTV Bergeser",
+          "published": "2026-10-18T22:35:02+07:00",
+          "domain": "afu.id"
+        },
+        {
+          "url": "https://www.rctiplus.com/news/detail/ekonomi/5496389/6-fakta-blackout-di-batam-imbas-kelelawar-hingga-danantara-ambil-alih-pln-batam",
+          "canonical": "https://www.rctiplus.com/news/detail/ekonomi/5496389/6-fakta-blackout-di-batam-imbas-kelelawar-hingga-danantara-ambil-alih-pln-batam",
+          "title": "6 Fakta Blackout di Batam Imbas Kelelawar hingga Danantara Ambil Alih PLN Batam",
+          "published": "2026-10-18T07:05:47+07:00",
+          "domain": "rctiplus.com"
+        },
+        {
+          "url": "https://www.thejakartapost.com/indonesia/2026/10/21/bareskrim-names-five-suspects-in-batam-blackout-losses-reach-rp-57-3b",
+          "canonical": "https://www.thejakartapost.com/indonesia/2026/10/21/bareskrim-names-five-suspects-in-batam-blackout-losses-reach-rp-57-3b",
+          "title": "Bareskrim names five suspects in Batam blackout, losses reach Rp 57.3b",
+          "published": "2026-10-20T19:24:39+07:00",
+          "domain": "thejakartapost.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1930,
+        "from": "https://ekonomi.republika.co.id/berita/tmtuc1522/mati-listrik-di-batam-pln-batam-ada-hewan-liar-masuk-gardu-induk"
+      }
+    },
+    {
+      "id": "efe975b09c20",
+      "url": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage/",
+      "canonical": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage",
+      "title": "Beaver Chews Through Power Pole Near Outing, Crow Wing Power Responds With Replacement",
+      "published": "2026-10-20T11:18:50.000Z",
+      "domain": "minnesotasnewcountry.com",
+      "queries": [
+        "backfill q-efe975b09c"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3457,
+        "from": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage"
+      }
+    },
+    {
+      "id": "298a63bfe338",
+      "url": "https://www.yahoo.com/news/articles/morning-power-outage-affecting-thousands-104252811.html",
+      "canonical": "https://www.yahoo.com/news/articles/morning-power-outage-affecting-thousands-104252811.html",
+      "title": "Raccoon causes thousands to lose power across Norfolk",
+      "published": "2026-10-27T10:42:52Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-298a63bfe3"
+      ],
+      "copies": [
+        {
+          "url": "https://www.yahoo.com/news/articles/raccoon-triggers-norfolk-power-outage-234900291.html",
+          "canonical": "https://www.yahoo.com/news/articles/raccoon-triggers-norfolk-power-outage-234900291.html",
+          "title": "Raccoon triggers Norfolk power outage affecting 4,000 customers",
+          "published": "2026-10-28T23:49:00Z",
+          "domain": "yahoo.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1074,
+        "from": "https://www.yahoo.com/news/articles/morning-power-outage-affecting-thousands-104252811.html"
+      }
+    },
+    {
+      "id": "1db4d6912184",
+      "url": "https://britbrief.co.uk/business/energy/birds-blamed-for-power-cuts-in-minster.html",
+      "canonical": "https://britbrief.co.uk/business/energy/birds-blamed-for-power-cuts-in-minster.html",
+      "title": "Birds blamed for power cuts causing outages in Minster, Isle of Sheppey",
+      "published": "2026-11-19T08:42:18+00:00",
+      "domain": "britbrief.co.uk",
+      "queries": [
+        "backfill q-1db4d69121"
+      ],
+      "copies": [],
+      "text": {
+        "status": "ok",
+        "chars": 3455,
+        "from": "https://britbrief.co.uk/business/energy/birds-blamed-for-power-cuts-in-minster.html"
+      }
+    },
+    {
+      "id": "b21f2a0fe325",
+      "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-beaufort-053505852.html",
+      "canonical": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-beaufort-053505852.html",
+      "title": "Squirrel Causes Power Outage at Beaufort Middle School, Students Dismissed Early",
+      "published": "2026-11-23T05:35:05Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-b21f2a0fe3"
+      ],
+      "copies": [
+        {
+          "url": "https://parade.com/news/a-south-carolina-middle-school-lost-power-after-a-squirrel-chewed-through-a-line",
+          "canonical": "https://parade.com/news/a-south-carolina-middle-school-lost-power-after-a-squirrel-chewed-through-a-line",
+          "title": "A South Carolina Middle School Lost Power After a Squirrel Chewed Through a Line",
+          "published": "2026-11-23",
+          "domain": "parade.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 1169,
+        "from": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-beaufort-053505852.html"
+      }
+    },
+    {
+      "id": "66195c1db8cb",
+      "url": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html",
+      "canonical": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html",
+      "title": "Pend Oreille power outage caused by turkey",
+      "published": "2026-11-29T03:59:42Z",
+      "domain": "yahoo.com",
+      "queries": [
+        "backfill q-66195c1db8"
+      ],
+      "copies": [
+        {
+          "url": "https://hyperlocalloop.com/pend-oreille-pud-restores-power-after-turkey-disrupts-box-canyon-substation/",
+          "canonical": "https://hyperlocalloop.com/pend-oreille-pud-restores-power-after-turkey-disrupts-box-canyon-substation",
+          "title": "Pend Oreille PUD restores power after turkey disrupts Box Canyon substation",
+          "published": "2026-11-29T01:42:44+00:00",
+          "domain": "hyperlocalloop.com"
+        }
+      ],
+      "text": {
+        "status": "ok",
+        "chars": 381,
+        "from": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html"
+      }
+    }
+  ]
+}

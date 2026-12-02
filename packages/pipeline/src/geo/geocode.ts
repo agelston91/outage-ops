@@ -7,7 +7,8 @@ import type { GazPlace, Gazetteer } from "./gazetteer.ts";
 import { normalizeName, normalizeRegionName } from "./names.ts";
 
 export type PlaceQuery = { city?: string; region?: string; country: string };
-export type GeoResult = { geo?: Geo; confidence: Confidence; candidates: Candidate[]; reason: string };
+/** `timeZone` is the IANA zone of the place the point was taken from, when GeoNames gives one. */
+export type GeoResult = { geo?: Geo; confidence: Confidence; candidates: Candidate[]; reason: string; timeZone?: string };
 /** One row of data/overrides/geocode.csv. */
 export type Override = {
   city: string;
@@ -71,6 +72,7 @@ export function resolveRegion(gz: Gazetteer, country: string, region: string | u
   return gz.admin1ByName.get(`${country}|${normalizeRegionName(region)}`);
 }
 
+const zoneOf = (p: GazPlace) => (p.timeZone ? { timeZone: p.timeZone } : {});
 const geoOf = (p: GazPlace, precision: Precision): Geo => ({
   lat: p.lat,
   lon: p.lon,
@@ -129,6 +131,7 @@ export function geocode(q: PlaceQuery, gz: Gazetteer, overrides: Override[]): Ge
         confidence: many ? "medium" : "high",
         candidates: inRegion.slice(0, 5).map((p) => candidate(gz, p)),
         reason: many ? `${inRegion.length} places match; chose the most populous` : "one place matches",
+        ...zoneOf(best),
       };
     }
     elsewhere = found.slice(0, 5).map((p) => candidate(gz, p));
@@ -143,6 +146,7 @@ export function geocode(q: PlaceQuery, gz: Gazetteer, overrides: Override[]): Ge
         confidence: "low",
         candidates: elsewhere,
         reason: `${why}; placed at the region's most populous place, ${top.name}`,
+        ...zoneOf(top),
       };
     }
   }
@@ -155,6 +159,7 @@ export function geocode(q: PlaceQuery, gz: Gazetteer, overrides: Override[]): Ge
         confidence: "low",
         candidates: elsewhere,
         reason: `${why}; placed at ${asPlace.name}, named in the region column`,
+        ...zoneOf(asPlace),
       };
     }
   }
@@ -165,6 +170,7 @@ export function geocode(q: PlaceQuery, gz: Gazetteer, overrides: Override[]): Ge
       confidence: "low",
       candidates: elsewhere,
       reason: `${why}; placed at the capital, ${capital.name}`,
+      ...zoneOf(capital),
     };
   }
   return { confidence: "none", candidates: elsewhere, reason: `${why}; no place known in ${country}` };
