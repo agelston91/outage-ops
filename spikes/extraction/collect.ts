@@ -1,6 +1,6 @@
 // Throwaway (T3.3). Collects recent articles that pass the pre-filter, for the extraction spike's gold set.
 //
-//   node spikes/extraction/collect.ts --links [--days 10]
+//   node spikes/extraction/collect.ts --links [--days 10] [--query <name>] [--window-days <n>] [--candidates <file>]
 //     Asks GDELT (on a GitHub runner: GDELT refuses this machine) and writes spikes/extraction/candidates.json:
 //     one article per copy group, with its copies, links and headlines only. Never any article text.
 //   node spikes/extraction/collect.ts --texts <cache-dir> [--only <file of ids>]
@@ -58,12 +58,25 @@ async function links(days: number): Promise<void> {
   const until = new Date();
   const since = new Date(until.getTime() - days * 86_400_000);
   const words = '("power outage" OR blackout OR "without power" OR "power cut" OR "lost power")';
-  const queries = [
+  const all = [
     ...config.gdelt.queries,
     // The gold set needs titles in other languages; GDELT matches English words in translated articles too.
     { name: "gdelt-us-spanish", query: `${words} sourcecountry:US sourcelang:spanish` },
     { name: "gdelt-ca-french", query: `${words} sourcecountry:CA sourcelang:french` },
   ];
+  // --query <name> asks only that one; --window-days <n> asks n days at a time, so one failed request loses one window.
+  const only = option("--query");
+  const step = Number(option("--window-days") ?? days) * 86_400_000;
+  const queries = all
+    .filter((q) => !only || q.name === only)
+    .flatMap((q) => {
+      const parts = [];
+      for (let from = since.getTime(); from < until.getTime(); from += step) {
+        const to = Math.min(from + step, until.getTime());
+        parts.push({ name: step < days * 86_400_000 ? `${q.name} ${new Date(from).toISOString().slice(0, 10)}` : q.name, query: q.query, from: new Date(from), to: new Date(to) });
+      }
+      return parts;
+    });
   const found: Article[] = [];
   const foundBy = new Map<string, Set<string>>();
   const counts: Record<string, number | string> = {};
@@ -91,12 +104,12 @@ async function links(days: number): Promise<void> {
   for (const q of queries) {
     const started = Date.now();
     try {
-      const articles = await fetchGdelt(q.query, since, until, gdelt, (m) => console.log(`${q.name}: ${m}`));
+      const articles = await fetchGdelt(q.query, q.from, q.to, gdelt, (m) => console.log(`${q.name}: ${m}`));
       counts[q.name] = articles.length;
       for (const a of articles) {
         found.push(a);
         const names = foundBy.get(a.canonical) ?? new Set<string>();
-        names.add(q.name);
+        names.add(q.name.split(" ")[0] as string);
         foundBy.set(a.canonical, names);
       }
     } catch (error) {
