@@ -1,0 +1,355 @@
+{
+  "year": "2025",
+  "needed": 9,
+  "extras": [
+    {
+      "unit": "2025-08",
+      "reason": "runner-up in 2025-W32 (pick: 30,000 snake, Dorado PR); 27,000 customers, osprey",
+      "pick": {
+        "date": "2025-08-05",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "osprey",
+        "place": {
+          "city": "Prince and Queens counties",
+          "region": "PE",
+          "country": "CA"
+        },
+        "customers": 27000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.95,
+        "evidence": [
+          "an osprey is responsible for knocking out power to 27,000 customers Tuesday evening",
+          "made contact with a transmission line in the Sherbrooke Substation"
+        ],
+        "articles": [
+          {
+            "url": "https://www.cbc.ca/news/canada/prince-edward-island/power-outage-customers-western-pei-1.7601927",
+            "title": "Osprey responsible for power outage in parts of central, western P.E.I.",
+            "publisher": "CBC",
+            "published": "2025-08-05T23:49:20.438Z",
+            "read": true
+          }
+        ],
+        "rank_note": "27,000 customers across western and central PEI; biggest readable runner-up of 2025",
+        "geocode_city": "Summerside"
+      }
+    },
+    {
+      "unit": "2025-09",
+      "reason": "runner-up in 2025-W40 (week has no pick); 16,000 people, utility says bird or wildlife likely. Date uncertain (published 2025-09-30)",
+      "pick": {
+        "date": "2025-09-30",
+        "date_basis": "published",
+        "agent": "bird",
+        "animal_text": "bird or other wildlife",
+        "place": {
+          "city": "Harton",
+          "region": "ENG",
+          "country": "GB"
+        },
+        "customers": 16000,
+        "customers_unit": "people",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.55,
+        "evidence": [
+          "Power bosses have blamed a bird or other wildlife for an outage",
+          "cut electricity to 16,000 people across a broad swathe of South Tyneside"
+        ],
+        "articles": [
+          {
+            "url": "https://www.magzter.com/nl/stories/newspaper/Shields-Gazette/WILDLIFE-IS-BELIEVED-TO-HAVE-CAUSED-MAJOR-POWER-OUTAGE",
+            "title": "Wildlife is believed to have caused major power outage",
+            "publisher": "Shields Gazette",
+            "published": "2025-09-30",
+            "read": true
+          }
+        ],
+        "rank_note": "16,000 people for under 40 minutes; utility only believes a bird or other wildlife; date is the publication date (story says 'recent incident')"
+      }
+    },
+    {
+      "unit": "2025-05",
+      "reason": "runner-up in 2025-W19 (pick: 10,000 snake, Durham NC); 10,000 households, marten",
+      "pick": {
+        "date": "2025-05-08",
+        "date_basis": "text",
+        "agent": "marten",
+        "animal_text": "marten",
+        "place": {
+          "city": "Wuppertal",
+          "country": "DE"
+        },
+        "customers": 10000,
+        "customers_unit": "households",
+        "duration_min": 90,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "when a marten entered an electrical substation and contacted live components",
+          "affected 10,000 households in Wuppertal's Barmen and Elberfeld districts"
+        ],
+        "articles": [
+          {
+            "url": "https://particlenews.pages.dev/story/power-restored-after-marten-causes-major-outage-in-wuppertal",
+            "title": "Power Restored After Marten Causes Major Outage in Wuppertal",
+            "publisher": "Particle News",
+            "published": "2025-05-09T11:49:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "10,000 households for 90 minutes (21:30-23:00); aggregator story"
+      }
+    },
+    {
+      "unit": "2025-05",
+      "reason": "runner-up in 2025-W20 (pick: 18,000 squirrel, Seacoast NH); 7,000 customers, unnamed animal",
+      "pick": {
+        "date": "2025-05-14",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "wayward animal",
+        "place": {
+          "city": "Carbondale",
+          "region": "IL",
+          "country": "US"
+        },
+        "customers": 7000,
+        "customers_unit": "customers",
+        "duration_min": 31,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a wayward animal caused the power outage that affected almost 7,000 customers",
+          "the animal made electrical contact inside a substation early on May 14"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kfvs12.com/2025/05/14/thousands-without-power-jackson-county/",
+            "title": "Ameren: Animal causes thousands to lose power temporarily",
+            "publisher": "KFVS12",
+            "published": "2025-05-14T09:50:45.058Z",
+            "read": true
+          }
+        ],
+        "rank_note": "almost 7,000 customers for 31 minutes; traffic lights out"
+      }
+    },
+    {
+      "unit": "2025-07",
+      "reason": "runner-up in 2025-W30 (pick: 8,000 snake, Manati PR); 6,700 customers, raccoon",
+      "pick": {
+        "date": "2025-07-27",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Sussex County",
+          "region": "NJ",
+          "country": "US"
+        },
+        "customers": 6700,
+        "customers_unit": "customers",
+        "duration_min": 205,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A curious raccoon is to blame for a power outage that affected thousands",
+          "knocked out power to about 6,700 customers including 167 in Orange County"
+        ],
+        "articles": [
+          {
+            "url": "https://westchester.news12.com/2025/07/30/raccoon-causes-multistate-power-outage/1YBFQAEkwBuob8fPNEM0NR",
+            "title": "Raccoon causes multistate power outage",
+            "publisher": "News 12 - Westchester",
+            "published": "2025-07-30",
+            "read": true
+          }
+        ],
+        "rank_note": "6,700 customers (NJ and NY), 4:45 to 8:10 a.m.; publication date taken from the link"
+      }
+    },
+    {
+      "unit": "2025-02",
+      "reason": "runner-up in 2025-W06 (pick: 22 million monkey, Sri Lanka); up to 5,000 customers, squirrel",
+      "pick": {
+        "date": "2025-02-05",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Toronto",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 5000,
+        "customers_unit": "customers",
+        "duration_min": 180,
+        "targets": [
+          "university",
+          "media"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "caused by a squirrel making contact with a transformer",
+          "Up to 5,000 customers may have been affected"
+        ],
+        "articles": [
+          {
+            "url": "https://www.cbc.ca/news/canada/toronto/power-outage-part-of-downtown-toronto-1.7451413",
+            "title": "Squirrel to blame for power outage in part of downtown Toronto, Hydro One says",
+            "publisher": "CBC",
+            "published": "2025-02-05T19:43:28.893Z",
+            "read": true
+          }
+        ],
+        "rank_note": "up to 5,000 customers for about 3 hours; theatre show cancelled, CBC and OCAD affected"
+      }
+    },
+    {
+      "unit": "2025-06",
+      "reason": "runner-up in 2025-W23 (pick: 14,500 squirrel, Helena MT); 5,000 customers, squirrel",
+      "pick": {
+        "date": "2025-06-07",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Emerald Isle",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": 5000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "A wayward squirrel caused thousands of people to lose power",
+          "power had been restored to all 5,000 customers affected"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wbtv.com/2025/06/09/squirrel-caused-5000-customers-lose-power-north-carolina-co-op-says/",
+            "title": "Squirrel caused 5,000 customers to lose power in North Carolina, co-op says",
+            "publisher": "WBTV",
+            "published": "2025-06-09T18:54:34.637Z",
+            "read": true
+          }
+        ],
+        "rank_note": "5,000 customers, restored within about 90 minutes of crews responding"
+      }
+    },
+    {
+      "unit": "2025-06",
+      "reason": "runner-up in 2025-W25 (pick: 6,600 squirrel, Harlan); 4,600 customers, squirrel",
+      "pick": {
+        "date": "2025-06-21",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bellingham",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": 4600,
+        "customers_unit": "customers",
+        "duration_min": 190,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "crews found a squirrel in PSE equipment that caused the outage",
+          "impacted more than 4,600 customers around 9:30 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.cascadiadaily.com/2025/jun/25/puget-sound-energy-outage-oops-it-was-actually-a-squirrel/",
+            "title": "Puget Sound Energy outage: Oops, it was actually a squirrel",
+            "publisher": "Cascadia Daily News",
+            "published": "2025-06-25",
+            "read": true
+          }
+        ],
+        "rank_note": "more than 4,600 customers, 9:30 a.m. to 12:40 p.m."
+      }
+    },
+    {
+      "unit": "2025-07",
+      "reason": "runner-up in 2025-W28 (pick: 4,500 squirrel, Taylorsville); 3,000 customers, bird",
+      "pick": {
+        "date": "2025-07-08",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Bangor",
+          "region": "ME",
+          "country": "US"
+        },
+        "customers": 3000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "caused by a bird getting into a piece of substation equipment",
+          "Over 3,000 Versant customers in Penobscot and Hancock counties"
+        ],
+        "articles": [
+          {
+            "url": "https://i95rocks.com/versant-outage-bangor-area/",
+            "title": "Lights Out In Bangor As Over 3,000 Residents Faced An Unexpected Blackout",
+            "publisher": "I-95 FM",
+            "published": "2025-07-09T10:46:41.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "over 3,000 customers, street and traffic lights out; Versant says bird"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "url": "https://www.primerahora.com/noticias/puerto-rico/notas/una-rama-de-un-arbol-y-ratones-fueron-los-responsables-del-apagon-de-semana-santa-de-2025/",
+      "why": "skipped per instructions: a tree started it"
+    },
+    {
+      "url": "https://pulsetasmania.com.au/news/possum-knocks-out-power-to-thousands-in-north-west-tasmania",
+      "why": "unreadable (404); search snippet also cites a car hitting a pole"
+    },
+    {
+      "url": "https://forterieradio.ca/raccoon-causes-power-outage-affecting-more-than-5000-customers/",
+      "why": "unreadable (fetch failed)"
+    },
+    {
+      "url": "https://ground.news/article/small-animal-causes-more-than-5-000-residents-in-wayne-county-to-lose-power-duke-energy-says",
+      "why": "paywalled, no text"
+    }
+  ]
+}

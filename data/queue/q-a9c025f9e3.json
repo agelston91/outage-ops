@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cjme.com/2021/08/04/nearly-4000-customers-left-without-power-due-to-transmission-damage-birds",
+      "published": "2021-08-04T16:30:04+00:00",
+      "publisher": "980 CJME",
+      "title": "Nearly 4,000 customers left without power due to transmission damage, birds",
+      "url": "https://www.cjme.com/2021/08/04/nearly-4000-customers-left-without-power-due-to-transmission-damage-birds/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 1791,
+    "date": "2021-08-03",
+    "date_basis": "text",
+    "duration_min": 75,
+    "evidence": [
+      "a bird got into the equipment at the Martensville substation",
+      "A total of 1,791 customers in the northern portions of Saskatoon"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Martensville",
+      "country": "CA",
+      "region": "SK"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6067033,
+        "lat": 52.28339,
+        "lon": -106.66792,
+        "name": "Martensville",
+        "population": 9645,
+        "region": "Saskatchewan"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6067033,
+      "lat": 52.28339,
+      "lon": -106.66792,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a9c025f9e3"
+}

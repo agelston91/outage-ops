@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.columbian.com/news/2021/may/01/power-outage-affects-more-than-4000-customers-in-salmon-creek",
+      "published": "2021-05-01T11:30:19-07:00",
+      "publisher": "The Columbian",
+      "title": "Power outage affects nearly 7,000 utility customers in Salmon Creek",
+      "url": "https://www.columbian.com/news/2021/may/01/power-outage-affects-more-than-4000-customers-in-salmon-creek/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 6971,
+    "date": "2021-05-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A bird that blundered into a power substation knocked out power",
+      "The outage affected 6,971 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Salmon Creek",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5809333,
+        "lat": 45.71067,
+        "lon": -122.64899,
+        "name": "Salmon Creek",
+        "population": 19686,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5809333,
+      "lat": 45.71067,
+      "lon": -122.64899,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f7cbf85987"
+}

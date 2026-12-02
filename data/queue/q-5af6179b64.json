@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kfvs12.com/2025/05/14/thousands-without-power-jackson-county",
+      "published": "2025-05-14T09:50:45.058Z",
+      "publisher": "KFVS12",
+      "title": "Ameren: Animal causes thousands to lose power temporarily",
+      "url": "https://www.kfvs12.com/2025/05/14/thousands-without-power-jackson-county/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 7000,
+    "date": "2025-05-14",
+    "date_basis": "text",
+    "duration_min": 31,
+    "evidence": [
+      "a wayward animal caused the power outage that affected almost 7,000 customers",
+      "the animal made electrical contact inside a substation early on May 14"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Carbondale",
+      "country": "US",
+      "region": "IL"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4235193,
+        "lat": 37.72727,
+        "lon": -89.21675,
+        "name": "Carbondale",
+        "population": 26399,
+        "region": "Illinois"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4235193,
+      "lat": 37.72727,
+      "lon": -89.21675,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5af6179b64"
+}

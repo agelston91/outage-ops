@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wsmv.com/2026/06/30/nes-says-animal-caused-outage-affecting-7000-customers",
+      "published": "2026-06-30T10:07:30.834Z",
+      "publisher": "WSMV",
+      "title": "NES says animal caused outage affecting 7,000 customers",
+      "url": "https://www.wsmv.com/2026/06/30/nes-says-animal-caused-outage-affecting-7000-customers/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 7000,
+    "date": "2026-06-29",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "NES said the animal in question that caused the outage was a snake",
+      "Over 7,000 customers were briefly without power in Metro Nashville"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Nashville",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4644585,
+        "lat": 36.16589,
+        "lon": -86.78444,
+        "name": "Nashville",
+        "population": 689447,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4644585,
+      "lat": 36.16589,
+      "lon": -86.78444,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2c3ed29624"
+}

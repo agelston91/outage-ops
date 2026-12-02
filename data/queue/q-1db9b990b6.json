@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wkyc.com/article/news/local/cuyahoga-county/8000-customers-without-power-cuyahoga-county-scorching-heat/95-0fbd9f93-7437-4a6c-a0a4-8aebd8e36e17",
+      "published": "2021-08-24T10:59:09Z",
+      "publisher": "wkyc.com",
+      "title": "Thousands lose power in North Royalton area after animal makes contact with substation",
+      "url": "https://www.wkyc.com/article/news/local/cuyahoga-county/8000-customers-without-power-cuyahoga-county-scorching-heat/95-0fbd9f93-7437-4a6c-a0a4-8aebd8e36e17",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 8000,
+    "date": "2021-08-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "an animal that made \"contact\" with a nearby substation",
+      "Just under 8,000 people in the county were without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "North Royalton",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5164916,
+        "lat": 41.31366,
+        "lon": -81.72457,
+        "name": "North Royalton",
+        "population": 30311,
+        "region": "Ohio"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5164916,
+      "lat": 41.31366,
+      "lon": -81.72457,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1db9b990b6"
+}

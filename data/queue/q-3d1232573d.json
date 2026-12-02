@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wbtv.com/2025/06/09/squirrel-caused-5000-customers-lose-power-north-carolina-co-op-says",
+      "published": "2025-06-09T18:54:34.637Z",
+      "publisher": "WBTV",
+      "title": "Squirrel caused 5,000 customers to lose power in North Carolina, co-op says",
+      "url": "https://www.wbtv.com/2025/06/09/squirrel-caused-5000-customers-lose-power-north-carolina-co-op-says/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 5000,
+    "date": "2025-06-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A wayward squirrel caused thousands of people to lose power",
+      "power had been restored to all 5,000 customers affected"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Emerald Isle",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4465303,
+        "lat": 34.67794,
+        "lon": -76.95078,
+        "name": "Emerald Isle",
+        "population": 3720,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4465303,
+      "lat": 34.67794,
+      "lon": -76.95078,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3d1232573d"
+}

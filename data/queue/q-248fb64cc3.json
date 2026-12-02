@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cfjctoday.com/2021/07/14/thousands-without-power-in-kamloops",
+      "published": "2021-07-14T22:34:29+00:00",
+      "publisher": "CFJC Today Kamloops",
+      "title": "Power restored after large outage in Kamloops.",
+      "url": "https://cfjctoday.com/2021/07/14/thousands-without-power-in-kamloops/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 3662,
+    "date": "2021-07-14",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "affects 3,662 customers. It was caused by a bird contacting power lines."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kamloops",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5989045,
+        "lat": 50.66648,
+        "lon": -120.3192,
+        "name": "Kamloops",
+        "population": 104460,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5989045,
+      "lat": 50.66648,
+      "lon": -120.3192,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-248fb64cc3"
+}

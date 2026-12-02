@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.waff.com/2024/05/22/huntsville-utilities-working-restore-power-after-outage",
+      "published": "2024-05-22T03:13:59.300Z",
+      "publisher": "WAFF",
+      "title": "Huntsville Utilities: Animal behind large outage late Tuesday night",
+      "url": "https://www.waff.com/2024/05/22/huntsville-utilities-working-restore-power-after-outage/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 20000,
+    "date": "2024-05-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "an animal got into a primary substation that distributes power",
+      "about 5,600 customers remain without power, down from over 20,000"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Huntsville",
+      "country": "US",
+      "region": "AL"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4068590,
+        "lat": 34.7304,
+        "lon": -86.58594,
+        "name": "Huntsville",
+        "population": 215006,
+        "region": "Alabama"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4068590,
+      "lat": 34.7304,
+      "lon": -86.58594,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-36c4ede983"
+}

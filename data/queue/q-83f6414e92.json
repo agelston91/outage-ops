@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/more-6-600-without-power-162055740.html",
+      "published": "2024-08-21T16:20:55Z",
+      "publisher": "Yahoo News (WBTW)",
+      "title": "‘Took out the whole thing’: Squirrel blamed for outage that left more than 6,600 without power in Garden City, Murrells Inlet areas",
+      "url": "https://www.yahoo.com/news/more-6-600-without-power-162055740.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 6600,
+    "date": "2024-08-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A squirrel got into the substation and took out the whole thing",
+      "more than 6,600 Santee Cooper customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Murrells Inlet",
+      "country": "US",
+      "region": "SC"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4588682,
+        "lat": 33.551,
+        "lon": -79.04143,
+        "name": "Murrells Inlet",
+        "population": 7547,
+        "region": "South Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4588682,
+      "lat": 33.551,
+      "lon": -79.04143,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-83f6414e92"
+}

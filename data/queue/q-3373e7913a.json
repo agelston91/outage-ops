@@ -1,0 +1,54 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.magzter.com/nl/stories/newspaper/Shields-Gazette/WILDLIFE-IS-BELIEVED-TO-HAVE-CAUSED-MAJOR-POWER-OUTAGE",
+      "published": "2025-09-30",
+      "publisher": "Shields Gazette",
+      "title": "Wildlife is believed to have caused major power outage",
+      "url": "https://www.magzter.com/nl/stories/newspaper/Shields-Gazette/WILDLIFE-IS-BELIEVED-TO-HAVE-CAUSED-MAJOR-POWER-OUTAGE",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.55,
+    "customers": 16000,
+    "date": "2025-09-30",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power bosses have blamed a bird or other wildlife for an outage",
+      "cut electricity to 16,000 people across a broad swathe of South Tyneside"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Harton",
+      "country": "GB",
+      "region": "ENG"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected",
+    "customers_are_people",
+    "geocode_low",
+    "low_confidence",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 2643743,
+      "lat": 51.50853,
+      "lon": -0.12574,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3373e7913a"
+}

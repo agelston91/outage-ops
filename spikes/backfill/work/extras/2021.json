@@ -1,0 +1,451 @@
+{
+ "year": "2021",
+ "needed": 12,
+ "extras": [
+  {
+   "unit": "2021-08",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-08-24",
+    "date_basis": "text",
+    "agent": "unidentified",
+    "animal_text": "animal",
+    "place": {
+     "city": "North Royalton",
+     "region": "OH",
+     "country": "US"
+    },
+    "customers": 8000,
+    "customers_unit": "people",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "an animal that made \"contact\" with a nearby substation",
+     "Just under 8,000 people in the county were without power"
+    ],
+    "articles": [
+     {
+      "url": "https://www.wkyc.com/article/news/local/cuyahoga-county/8000-customers-without-power-cuyahoga-county-scorching-heat/95-0fbd9f93-7437-4a6c-a0a4-8aebd8e36e17",
+      "title": "Thousands lose power in North Royalton area after animal makes contact with substation",
+      "publisher": "wkyc.com",
+      "published": "2021-08-24T10:59:09Z",
+      "read": true
+     }
+    ],
+    "rank_note": "about 8,000 people (North Royalton and Broadview Heights), FirstEnergy blames an animal; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-05",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-05-01",
+    "date_basis": "text",
+    "agent": "bird",
+    "animal_text": "bird",
+    "place": {
+     "city": "Salmon Creek",
+     "region": "WA",
+     "country": "US"
+    },
+    "customers": 6971,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "A bird that blundered into a power substation knocked out power",
+     "The outage affected 6,971 customers"
+    ],
+    "articles": [
+     {
+      "url": "https://www.columbian.com/news/2021/may/01/power-outage-affects-more-than-4000-customers-in-salmon-creek/",
+      "title": "Power outage affects nearly 7,000 utility customers in Salmon Creek",
+      "publisher": "The Columbian",
+      "published": "2021-05-01T11:30:19-07:00",
+      "read": true
+     }
+    ],
+    "rank_note": "6,971 customers, about two hours; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-06",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-06-12",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrel",
+    "place": {
+     "city": "Milwaukee",
+     "region": "WI",
+     "country": "US"
+    },
+    "customers": 4000,
+    "customers_unit": "people",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": true,
+    "confidence": 0.7,
+    "evidence": [
+     "Responding crews found a squirrel on the power line that may be the culprit"
+    ],
+    "articles": [
+     {
+      "url": "https://cbs58.com/news/power-outage-temporarily-strikes-four-different-outage-locations-in-milwaukee-saturday-night",
+      "title": "Power outage temporarily hits parts of Milwaukee's East Side Saturday night",
+      "publisher": "CBS58",
+      "read": true
+     }
+    ],
+    "rank_note": "about 4,000 people potentially affected per the outage map; squirrel only a likely culprit; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-07",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-07-14",
+    "date_basis": "published",
+    "agent": "bird",
+    "animal_text": "bird",
+    "place": {
+     "city": "Kamloops",
+     "region": "BC",
+     "country": "CA"
+    },
+    "customers": 3662,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "affects 3,662 customers. It was caused by a bird contacting power lines."
+    ],
+    "articles": [
+     {
+      "url": "https://cfjctoday.com/2021/07/14/thousands-without-power-in-kamloops/",
+      "title": "Power restored after large outage in Kamloops.",
+      "publisher": "CFJC Today Kamloops",
+      "published": "2021-07-14T22:34:29+00:00",
+      "read": true
+     }
+    ],
+    "rank_note": "3,662 customers per BC Hydro's outage map; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-03",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-03-21",
+    "date_basis": "text",
+    "agent": "unidentified",
+    "animal_text": "animal contact",
+    "place": {
+     "city": "Sarnia",
+     "region": "ON",
+     "country": "CA"
+    },
+    "customers": 3200,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "The utility says the cause was animal contact.",
+     "Over 3,200 Bluewater Power customers in north Sarnia and Bright's Grove"
+    ],
+    "articles": [
+     {
+      "url": "https://sarnianewstoday.ca/sarnia/news/2021/03/21/21large-power-outage-north-sarnia-brights-grove",
+      "title": "UPDATE: Power restored in north Sarnia, Bright's Grove",
+      "publisher": "Sarnia News Today",
+      "published": "2021-03-21T14:06:30Z",
+      "read": true
+     }
+    ],
+    "rank_note": "3,200 customers, about two hours; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-09",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-09-10",
+    "date_basis": "text",
+    "agent": "squirrel",
+    "animal_text": "squirrels",
+    "place": {
+     "city": "Ben Lomond",
+     "region": "CA",
+     "country": "US"
+    },
+    "customers": 3000,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.8,
+    "evidence": [
+     "squirrels biting or touching a line triggered the new “fast trip” mechanism",
+     "Over 3,000 customers in the San Lorenzo Valley had no power"
+    ],
+    "articles": [
+     {
+      "url": "https://lookout.co/pge-ben-lomond-power-outages-squirrels-customers-without-power/story",
+      "title": "PG&E sheds light on Ben Lomond power outage, what was tripping the ‘fast trip’ tech: It was squirrels",
+      "publisher": "Lookout Santa Cruz",
+      "published": "2021-09-13T04:48:00+00:00",
+      "read": true
+     }
+    ],
+    "rank_note": "over 3,000 customers, repeated outages Fri-Mon; PG&E blames squirrels; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-10",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-10-19",
+    "date_basis": "text",
+    "agent": "unidentified",
+    "animal_text": "animal",
+    "place": {
+     "city": "Long Branch",
+     "region": "NJ",
+     "country": "US"
+    },
+    "customers": 2900,
+    "customers_unit": "residents",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "an animal coming in contact with live equipment",
+     "Close to 3,000 residents in Long Branch were without power"
+    ],
+    "articles": [
+     {
+      "url": "https://patch.com/new-jersey/longbranch/power-outage-impacted-2-900-long-branch-residents-tuesday",
+      "title": "Power Outage Impacted 2,900 Long Branch Residents Tuesday",
+      "publisher": "Long Branch-Eatontown, NJ Patch",
+      "published": "2021-10-19T20:25:26Z",
+      "read": true
+     }
+    ],
+    "rank_note": "about 2,900 residents for a few hours; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-06",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-06-03",
+    "date_basis": "text",
+    "agent": "bird",
+    "animal_text": "bird",
+    "place": {
+     "city": "Prineville",
+     "region": "OR",
+     "country": "US"
+    },
+    "customers": 2757,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": true,
+    "confidence": 0.75,
+    "evidence": [
+     "officials said a bird likely was the cause",
+     "affected 2,757 customers"
+    ],
+    "articles": [
+     {
+      "url": "https://ktvz.com/news/prineville/2021/06/03/prineville-hit-by-power-outage-nearly-3000-pacific-power-customers-affected/",
+      "title": "Prineville power outage over; was likely caused by bird",
+      "publisher": "KTVZ",
+      "published": "2021-06-03T23:57:15+00:00",
+      "read": true
+     }
+    ],
+    "rank_note": "2,757 customers for about an hour; bird likely cause per officials; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-09",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-09-25",
+    "date_basis": "text",
+    "agent": "unidentified",
+    "animal_text": "animal",
+    "place": {
+     "city": "Baton Rouge",
+     "region": "LA",
+     "country": "US"
+    },
+    "customers": 2400,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "Crews determined an animal caused damage to substation equipment",
+     "restored to over 2,400 Entergy customers Saturday"
+    ],
+    "articles": [
+     {
+      "url": "https://www.wafb.com/2021/09/25/power-restored-mid-city-garden-district-after-animal-caused-damage-equipment/",
+      "title": "Power restored in Mid City, Garden District after animal caused damage to equipment",
+      "publisher": "WAFB",
+      "published": "2021-09-25T13:52:53.198Z",
+      "read": true
+     }
+    ],
+    "rank_note": "over 2,400 customers, Mid City and Garden District; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-08",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-08-03",
+    "date_basis": "text",
+    "agent": "bird",
+    "animal_text": "bird",
+    "place": {
+     "city": "Martensville",
+     "region": "SK",
+     "country": "CA"
+    },
+    "customers": 1791,
+    "customers_unit": "customers",
+    "duration_min": 75,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.9,
+    "evidence": [
+     "a bird got into the equipment at the Martensville substation",
+     "A total of 1,791 customers in the northern portions of Saskatoon"
+    ],
+    "articles": [
+     {
+      "url": "https://www.cjme.com/2021/08/04/nearly-4000-customers-left-without-power-due-to-transmission-damage-birds/",
+      "title": "Nearly 4,000 customers left without power due to transmission damage, birds",
+      "publisher": "980 CJME",
+      "published": "2021-08-04T16:30:04+00:00",
+      "read": true
+     }
+    ],
+    "rank_note": "1,791 customers 4:30 to 5:45 p.m.; the story's other outage that evening was a pole, not a bird; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-06",
+   "reason": "runner-up in its ISO week; 2021 weekly picks fall short of 48",
+   "pick": {
+    "date": "2021-06-13",
+    "date_basis": "text",
+    "agent": "bird",
+    "animal_text": "crow",
+    "place": {
+     "city": "Neepawa",
+     "region": "MB",
+     "country": "CA"
+    },
+    "customers": 1630,
+    "customers_unit": "customers",
+    "duration_min": null,
+    "targets": [],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "A crow is being blamed for a power outage in southwestern Manitoba Sunday night.",
+     "At its peak, about 1,630 customers were impacted."
+    ],
+    "articles": [
+     {
+      "url": "https://www.ctvnews.ca/winnipeg/article/crow-causes-power-outage-in-southwestern-manitoba/",
+      "title": "Crow causes power outage in southwestern Manitoba",
+      "publisher": "CTVNews",
+      "published": "2021-06-14T03:35:12Z",
+      "read": true
+     }
+    ],
+    "rank_note": "1,630 customers at peak in Neepawa and Minnedosa areas; among the year's strongest runners-up"
+   }
+  },
+  {
+   "unit": "2021-01",
+   "reason": "runner-up in 2021-W04 (pick: 7,000, South Portland); 2021 has 36 weekly picks",
+   "pick": {
+    "date": "2021-01-28",
+    "date_basis": "text",
+    "agent": "bird",
+    "animal_text": "birdlife",
+    "place": {
+     "city": "Longford",
+     "country": "IE"
+    },
+    "customers": 1600,
+    "customers_unit": "properties",
+    "duration_min": 205,
+    "targets": [
+     "business"
+    ],
+    "fire": false,
+    "cause_suspected": false,
+    "confidence": 0.85,
+    "evidence": [
+     "caused by a bird strike on power lines between Longford and Ballinalee",
+     "The outage initially impacted on 1,600 homes, farms and businesses",
+     "tripped this afternoon at 3:35 pm"
+    ],
+    "articles": [
+     {
+      "url": "https://www.shannonside.ie/news/birdlife-collision-power-lines-electricity-175632",
+      "title": "Birdlife collision caused Longford electricity disruption",
+      "publisher": "Shannonside.ie",
+      "published": "2021-01-28T18:17:13+00:00",
+      "read": true
+     }
+    ],
+    "rank_note": "1,600 homes, farms and businesses from 3:35 pm, the last back by 7 pm (ESB Networks); next 2021 runner-up after Wheeling was dropped"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "url": "https://www.wkrn.com/news/bird-causes-thousands-to-be-without-power-in-murfreesboro/",
+   "why": "Murfreesboro 8,800 bird: BLOCKED (403); one search found no other outlet"
+  },
+  {
+   "url": "https://www.katc.com/news/st-landry-parish/outage-wednesday-in-opelousas-caused-by-squirrel",
+   "why": "Opelousas 2,682 squirrel: HTTP 404; search snippet only, skipped"
+  },
+  {
+   "url": "https://www.theintelligencer.net/news/top-headlines/2021/09/animal-causes-power-outage-affecting-customers-in-south-wheeling-center-wheeling-and-benwood/",
+   "why": "story says only \"Tuesday\" and has no publication date; the day of month was a guess (checked by the lead session)"
+  }
+ ]
+}

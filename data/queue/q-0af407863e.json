@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cbs58.com/news/power-outage-temporarily-strikes-four-different-outage-locations-in-milwaukee-saturday-night",
+      "publisher": "CBS58",
+      "title": "Power outage temporarily hits parts of Milwaukee's East Side Saturday night",
+      "url": "https://cbs58.com/news/power-outage-temporarily-strikes-four-different-outage-locations-in-milwaukee-saturday-night",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": 4000,
+    "date": "2021-06-12",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Responding crews found a squirrel on the power line that may be the culprit"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Milwaukee",
+      "country": "US",
+      "region": "WI"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected",
+    "customers_are_people",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5263045,
+        "lat": 43.0389,
+        "lon": -87.90647,
+        "name": "Milwaukee",
+        "population": 563531,
+        "region": "Wisconsin"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5263045,
+      "lat": 43.0389,
+      "lon": -87.90647,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0af407863e"
+}

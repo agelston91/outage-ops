@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://thelaker.ca/raccoon-equipment-failure-spark-separate-lower-sackville-power-outages",
+      "published": "2026-02-22T19:56:58-04:00",
+      "publisher": "The Laker",
+      "title": "Raccoon, equipment failure spark separate Lower Sackville power outages",
+      "url": "https://thelaker.ca/raccoon-equipment-failure-spark-separate-lower-sackville-power-outages/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 6700,
+    "date": "2026-02-15",
+    "date_basis": "text",
+    "duration_min": 240,
+    "evidence": [
+      "a raccoon that crawled onto equipment inside a local substation",
+      "Approximately 6,700 customers were affected."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Lower Sackville",
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 10287505,
+        "lat": 44.77599,
+        "lon": -63.67865,
+        "name": "Lower Sackville",
+        "population": 51749,
+        "region": "Nova Scotia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 10287505,
+      "lat": 44.77599,
+      "lon": -63.67865,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-36cea9c7ee"
+}

@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.mysuncoast.com/2023/01/17/officials-bald-eagle-flies-into-power-lines-causes-outages-hundreds",
+      "published": "2023-01-17T18:46:26.763Z",
+      "publisher": "WEAU/Gray News (mysuncoast.com)",
+      "title": "Officials: Bald eagle flies into power lines, causes outages for hundreds",
+      "url": "https://www.mysuncoast.com/2023/01/17/officials-bald-eagle-flies-into-power-lines-causes-outages-hundreds/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 2700,
+    "date": "2023-01-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the bird made contact with equipment at a power substation",
+      "about 2,700 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Hudson",
+      "country": "US",
+      "region": "WI"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5257080,
+        "lat": 44.97469,
+        "lon": -92.75687,
+        "name": "Hudson",
+        "population": 13566,
+        "region": "Wisconsin"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5257080,
+      "lat": 44.97469,
+      "lon": -92.75687,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5eaffd7810"
+}

@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://theportager.com/a-squirrel-zapped-itself-and-shut-down-power-for-3000-in-kent",
+      "published": "2022-04-27",
+      "publisher": "The Portager",
+      "title": "A squirrel zapped itself and shut down power for 3,000 in Kent",
+      "url": "https://theportager.com/a-squirrel-zapped-itself-and-shut-down-power-for-3000-in-kent",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 3000,
+    "date": "2022-04-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A massive Sunday morning power outage in Kent was caused by a squirrel."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kent",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": []
+  },
+  "flags": [
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5159537,
+        "lat": 41.15367,
+        "lon": -81.35789,
+        "name": "Kent",
+        "population": 29810,
+        "region": "Ohio"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5159537,
+      "lat": 41.15367,
+      "lon": -81.35789,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bb1ae193c8"
+}

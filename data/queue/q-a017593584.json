@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ktvz.com/news/prineville/2021/06/03/prineville-hit-by-power-outage-nearly-3000-pacific-power-customers-affected",
+      "published": "2021-06-03T23:57:15+00:00",
+      "publisher": "KTVZ",
+      "title": "Prineville power outage over; was likely caused by bird",
+      "url": "https://ktvz.com/news/prineville/2021/06/03/prineville-hit-by-power-outage-nearly-3000-pacific-power-customers-affected/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": 2757,
+    "date": "2021-06-03",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "officials said a bird likely was the cause",
+      "affected 2,757 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Prineville",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected",
+    "runner_up"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5746901,
+        "lat": 44.29985,
+        "lon": -120.83447,
+        "name": "Prineville",
+        "population": 9530,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5746901,
+      "lat": 44.29985,
+      "lon": -120.83447,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a017593584"
+}
