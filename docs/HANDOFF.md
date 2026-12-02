@@ -44,7 +44,6 @@ OO_E2E=archive npm run test:e2e   # browser tests on dist/
 ## Known issues
 
 - The 2015 cyber records have customers and duration `null`: CISA gives about 225,000 customers across three companies, with no figure for each. Someone should read the cited articles and fill in the per-company figures and headlines.
-- zod 3 has a high-severity advisory (GHSA-mrhx-c7xc-m3w5, memory use on oversized collections), fixed only in zod 4. It matters once untrusted input arrives (Phase 3 extraction). Upgrading to zod 4 is its own task.
 - On Windows a deep checkout needs `git config core.longpaths true` (README).
 - `docs/DESIGN.md`'s data model doesn't list `holiday` or headline-only sources yet (carried over from Phase 1).
 

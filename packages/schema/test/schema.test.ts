@@ -75,9 +75,24 @@ test("at least one source, each with a url or a title, and a title of at most 30
   assert.equal(schema.safeParse(changed({ title: "x".repeat(300) })).success, true);
 });
 
+test("a source link is checked as written: it must parse and start with http:// or https://", () => {
+  rejects(changed({ sources: [{ url: "https://exa mple.com/a" }] }), /"url"/);
+  rejects(changed({ sources: [{ url: "ftp://example.com/a" }] }), /http\(s\) link/);
+  // zod 4's own URL check trims the value before later checks see it; these must still fail.
+  rejects(changed({ sources: [{ url: " https://example.com/a" }] }), /http\(s\) link/);
+  rejects(changed({ sources: [{ url: "\nhttps://example.com/a" }] }), /http\(s\) link/);
+});
+
 test("unknown fields and bad dates are rejected", () => {
   rejects(changed({ custmers: 5 }), /custmers/);
   rejects(changed({ date: "2019-02-30" }), /date/);
+});
+
+test("unknown fields are rejected inside place, geo, a source and its archive copy too", () => {
+  rejects(changed({ place: { ...valid.place, zip: "04401" } }), /zip/);
+  rejects(changed({ geo: { ...valid.geo, alt: 30 } }), /alt/);
+  rejects(changed({ sources: [{ ...valid.sources[0], via: "rss" }] }), /via/);
+  rejects(changed({ sources: [{ ...valid.sources[0], archive: { status: "Y", note: "x" } }] }), /note/);
 });
 
 test("cs1Id, incidentId and incidentPath", () => {
