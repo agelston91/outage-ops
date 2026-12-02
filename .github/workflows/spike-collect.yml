@@ -3,8 +3,8 @@ name: Spike collect (T3.3, throwaway)
 # Lives only on the branch spike/extraction-collect. GDELT answers 429 to the owner's machine since 2 December 2026,
 # so the live checks run here. Everything committed back is links, headlines and counts; no article text. Each
 # step's results are committed as soon as it ends, whatever happened: GDELT is slow and drops connections from here
-# too. This third run asks only the US query, one day at a time (it timed out on connecting in the second run), and
-# takes a second sample of T3.2's live check.
+# too. The US query goes first, one day at a time (it timed out on connecting in the second run), then T3.2's live
+# check, then the recall checks.
 on:
   push:
     branches: [spike/extraction-collect]
@@ -14,12 +14,13 @@ permissions:
 
 concurrency:
   group: spike-collect
-  cancel-in-progress: false
+  # The US articles come first: a newer push stops an older run, whose save steps still keep what it found.
+  cancel-in-progress: true
 
 jobs:
   collect:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -44,10 +45,17 @@ jobs:
       - name: Save the US candidates
         if: always()
         run: bash /tmp/save.sh "US candidates, a day at a time"
-      - name: T3.2 live check, a second day of GDELT (dry run)
+      - name: T3.2 live check, a day of GDELT (dry run)
         timeout-minutes: 25
         continue-on-error: true
         run: npm run --silent intake -- --since 24h --dry-run --list > spikes/extraction/live/intake-24h-b.txt 2>&1; tail -5 spikes/extraction/live/intake-24h-b.txt
       - name: Save the live check
         if: always()
-        run: bash /tmp/save.sh "T3.2 live check, second sample"
+        run: bash /tmp/save.sh "T3.2 live check"
+      - name: GDELT recall checks
+        timeout-minutes: 45
+        continue-on-error: true
+        run: node spikes/extraction/recall.ts > spikes/extraction/live/recall-b.md 2>&1; head -40 spikes/extraction/live/recall-b.md
+      - name: Save the recall checks
+        if: always()
+        run: bash /tmp/save.sh "GDELT recall checks"
