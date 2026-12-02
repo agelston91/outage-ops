@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.sunstar.com.ph/cebu/power-outage-disrupts-polls",
+      "published": "2023-10-30T22:00:00Z",
+      "publisher": "SunStar Cebu",
+      "title": "Power outage disrupts polls",
+      "url": "https://www.sunstar.com.ph/cebu/power-outage-disrupts-polls",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2023-10-30",
+    "date_basis": "text",
+    "duration_min": 20,
+    "evidence": [
+      "AN ELECTROCUTED bird became the reason for a 20-minute power interruption",
+      "the interruption was caused by an electrocuted bird on one of the electrical posts"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Lapu-Lapu City",
+      "country": "PH",
+      "region": "Cebu"
+    },
+    "targets": [
+      "school",
+      "elections"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "PH",
+        "geonames_id": 1707267,
+        "lat": 10.31028,
+        "lon": 123.94944,
+        "name": "Lapu-Lapu City",
+        "population": 497813,
+        "region": "Central Visayas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1707267,
+      "lat": 10.31028,
+      "lon": 123.94944,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fc1611fd03"
+}

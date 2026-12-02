@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://wnbf.com/errant-squirrel-knocks-out-binghamton-power",
+      "published": "2023-05-24T17:22:33.000Z",
+      "publisher": "WNBF News Radio",
+      "title": "\"Errant Squirrel\" Knocks Out Power to Hundreds in Binghamton",
+      "url": "https://wnbf.com/errant-squirrel-knocks-out-binghamton-power/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 535,
+    "date": "2023-05-24",
+    "date_basis": "text",
+    "duration_min": 150,
+    "evidence": [
+      "The outage started around 7:30 a.m. Wednesday.",
+      "About 535 customers were affected by the outage.",
+      "The body of a squirrel who had come into contact with electrical equipment"
+    ],
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Binghamton",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": [
+      "traffic_signals",
+      "retail"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5109177,
+        "lat": 42.09869,
+        "lon": -75.91797,
+        "name": "Binghamton",
+        "population": 46032,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5109177,
+      "lat": 42.09869,
+      "lon": -75.91797,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-33a7753a1f"
+}

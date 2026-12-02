@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://santaclaranews.org/2023/05/30/santa-clara-power-outage-caused-by-squirrels",
+      "published": "2023-05-30T12:08:00+00:00",
+      "publisher": "Santa Clara News Online",
+      "title": "Santa Clara Power Outage Caused by Squirrels",
+      "url": "https://santaclaranews.org/2023/05/30/santa-clara-power-outage-caused-by-squirrels/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://boingboing.net/2023/05/30/squirrels-cause-electricity-outage-in-silicon-valley-city.html",
+      "published": "2023-05-30",
+      "publisher": "Boing Boing",
+      "title": "Squirrels cause electricity outage in Silicon Valley city",
+      "url": "https://boingboing.net/2023/05/30/squirrels-cause-electricity-outage-in-silicon-valley-city.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 3840,
+    "date": "2023-05-29",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "squirrels chewed through an electric cable",
+      "impacting approximately 3,840 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Santa Clara",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5393015,
+        "lat": 37.35411,
+        "lon": -121.95524,
+        "name": "Santa Clara",
+        "population": 126215,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5393015,
+      "lat": 37.35411,
+      "lon": -121.95524,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-6568f96aee"
+}

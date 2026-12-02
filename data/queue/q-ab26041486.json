@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ktvz.com/news/local-news/2023/08/15/animals-cause-2-c-o-pacific-power-outages-sensitive-line-settings-to-reduce-fire-risk-raise-blackout-potential",
+      "published": "2023-08-15T22:01:45+00:00",
+      "publisher": "KTVZ",
+      "title": "Animals cause 2 C.O. Pacific Power outages; ‘sensitive’ line settings to reduce fire risk raise blackout potential",
+      "url": "https://ktvz.com/news/local-news/2023/08/15/animals-cause-2-c-o-pacific-power-outages-sensitive-line-settings-to-reduce-fire-risk-raise-blackout-potential/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 2554,
+    "date": "2023-08-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "believed to be an animal or bird interfering with our equipment",
+      "2,554 customers were affected"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bend",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "flags": [
+    "agent_unlisted:animal or bird",
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5713587,
+        "lat": 44.05817,
+        "lon": -121.31531,
+        "name": "Bend",
+        "population": 87014,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5713587,
+      "lat": 44.05817,
+      "lon": -121.31531,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ab26041486"
+}

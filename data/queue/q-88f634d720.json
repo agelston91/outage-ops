@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ktvz.com/news/accidents-crashes/2023/10/12/squirrel-in-bend-substation-causes-power-outage-that-affected-18000-pacific-power-customers-many-for-hours",
+      "published": "2023-10-12T16:48:10+00:00",
+      "publisher": "KTVZ",
+      "title": "Squirrel in Bend substation causes power outage that affected 18,000 Pacific Power customers, many for hours",
+      "url": "https://ktvz.com/news/accidents-crashes/2023/10/12/squirrel-in-bend-substation-causes-power-outage-that-affected-18000-pacific-power-customers-many-for-hours/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://bendbulletin.com?p=495331",
+      "publisher": "The Bulletin",
+      "title": "Squirrel causes Pacific Power outage throughout Bend",
+      "url": "https://bendbulletin.com/?p=495331",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 18000,
+    "date": "2023-10-12",
+    "date_basis": "text",
+    "duration_min": 200,
+    "evidence": [
+      "A squirrel at the downtown Bend Pacific Power substation caused a large power outage",
+      "affecting more than 18,000 customers, some for several hours"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bend",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": [
+      "school",
+      "traffic_signals",
+      "courthouse",
+      "business"
+    ]
+  },
+  "flags": [
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5713587,
+        "lat": 44.05817,
+        "lon": -121.31531,
+        "name": "Bend",
+        "population": 87014,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5713587,
+      "lat": 44.05817,
+      "lon": -121.31531,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-88f634d720"
+}

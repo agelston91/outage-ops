@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/slithering-snake-blamed-thousands-lose-202638506.html",
+      "published": "2023-07-06T20:26:38Z",
+      "publisher": "Yahoo News",
+      "title": "Slithering snake is blamed after thousands lose power in Alabama. What happened?",
+      "url": "https://www.yahoo.com/news/slithering-snake-blamed-thousands-lose-202638506.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://weisradio.com/2023/07/06/power-outage-wednesday-caused-by-snake",
+      "published": "2023-07-06T13:31:15+00:00",
+      "publisher": "WEIS",
+      "title": "Power Outage Wednesday Caused by Snake",
+      "url": "https://weisradio.com/2023/07/06/power-outage-wednesday-caused-by-snake/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://kpel965.com/ixp/33/p/power-company-offers-unique-explanation-why-19000-lost-service",
+      "published": "2023-07-06T08:40:33.631Z",
+      "publisher": "KPEL 96.5",
+      "title": "Power Company Offers ‘Unique’ Explanation Why 19,000 Lost Service",
+      "url": "https://kpel965.com/ixp/33/p/power-company-offers-unique-explanation-why-19000-lost-service/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 11567,
+    "date": "2023-07-05",
+    "date_basis": "text",
+    "duration_min": 30,
+    "evidence": [
+      "A snake made his way into the Albertville Primary Substation",
+      "about half of its system - 11,567 customers",
+      "Power was restored after about 30 minutes"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Albertville",
+      "country": "US",
+      "region": "AL"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4829791,
+        "lat": 34.26783,
+        "lon": -86.20878,
+        "name": "Albertville",
+        "population": 21462,
+        "region": "Alabama"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4829791,
+      "lat": 34.26783,
+      "lon": -86.20878,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-eff035e20c"
+}

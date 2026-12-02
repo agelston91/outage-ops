@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.audacy.com/kmox/news/local/illinois-power-outage-cause-by-squirrel-chewing-through-wire",
+      "published": "2023-10-23T17:51:40+00:00",
+      "publisher": "KMOX (Audacy)",
+      "title": "Illinois residents experience power outage Monday morning after squirrel chewed through wires at Ameren substation",
+      "url": "https://www.audacy.com/kmox/news/local/illinois-power-outage-cause-by-squirrel-chewing-through-wire",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 2800,
+    "date": "2023-10-23",
+    "date_basis": "text",
+    "duration_min": 180,
+    "evidence": [
+      "A squirrel chewed through wires at a Ameren substation in Illinois Monday",
+      "The power outage for West Alton and Woodriver residents lasted for three hours"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Wood River",
+      "country": "US",
+      "region": "IL"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4253387,
+        "lat": 38.86116,
+        "lon": -90.09761,
+        "name": "Wood River",
+        "population": 10294,
+        "region": "Illinois"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4253387,
+      "lat": 38.86116,
+      "lon": -90.09761,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f1f5b61a7e"
+}
