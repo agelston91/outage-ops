@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-beaufort-053505852.html",
+      "published": "2026-11-23T05:35:05Z",
+      "publisher": "Yahoo News (via Parade)",
+      "title": "Squirrel Causes Power Outage at Beaufort Middle School, Students Dismissed Early",
+      "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-beaufort-053505852.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://parade.com/news/a-south-carolina-middle-school-lost-power-after-a-squirrel-chewed-through-a-line",
+      "published": "2026-11-23",
+      "publisher": "Parade",
+      "title": "A South Carolina Middle School Lost Power After a Squirrel Chewed Through a Line",
+      "url": "https://parade.com/news/a-south-carolina-middle-school-lost-power-after-a-squirrel-chewed-through-a-line",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.5,
+    "customers": null,
+    "date": "2026-11-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "after a squirrel chewed through a power line",
+      "caused an outage throughout the building"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Beaufort",
+      "country": "US",
+      "region": "SC"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "flags": [
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4570284,
+        "lat": 32.4317,
+        "lon": -80.66993,
+        "name": "Beaufort",
+        "population": 13306,
+        "region": "South Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4570284,
+      "lat": 32.4317,
+      "lon": -80.66993,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b21f2a0fe3"
+}

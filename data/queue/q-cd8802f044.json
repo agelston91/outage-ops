@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio",
+      "published": "2026-04-22",
+      "publisher": "WOSU Public Media",
+      "title": "Spring is peak season for osprey-related power outages in central Ohio",
+      "url": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://spectrumnews1.com/oh/columbus/news/2026/05/11/aep-keeping-lights-on-and-ospreys-safe",
+      "published": "2026-05-11T18:58:00.000-04:00",
+      "publisher": "Spectrum News 1 Ohio",
+      "title": "AEP keeping lights on and ospreys safe",
+      "url": "https://spectrumnews1.com/oh/columbus/news/2026/05/11/aep-keeping-lights-on-and-ospreys-safe",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.55,
+    "customers": 5000,
+    "date": "2026-04-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "nest on a nearby power line fell onto circuits",
+      "about 5,000 nearby AEP Ohio customers lost power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Pickerington",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": []
+  },
+  "flags": [
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4521209,
+        "lat": 39.88423,
+        "lon": -82.7535,
+        "name": "Pickerington",
+        "population": 19745,
+        "region": "Ohio"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4521209,
+      "lat": 39.88423,
+      "lon": -82.7535,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cd8802f044"
+}

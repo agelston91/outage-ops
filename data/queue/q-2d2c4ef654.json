@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ruralradio.com/krvn/news/squirrel-causes-power-outage-in-lexington-friday-morning",
+      "published": "2026-10-02T17:11:56+00:00",
+      "publisher": "KRVN",
+      "title": "Squirrel causes power outage in Lexington Friday morning",
+      "url": "https://ruralradio.com/krvn/news/squirrel-causes-power-outage-in-lexington-friday-morning/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 484,
+    "date": "2026-10-02",
+    "date_basis": "text",
+    "duration_min": 152,
+    "evidence": [
+      "Nebraska Public Power District says approximately 484 customers were impacted",
+      "according to NPPD, was caused by a squirrel"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Lexington",
+      "country": "US",
+      "region": "NE"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5071934,
+        "lat": 40.78084,
+        "lon": -99.7415,
+        "name": "Lexington",
+        "population": 10075,
+        "region": "Nebraska"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5071934,
+      "lat": 40.78084,
+      "lon": -99.7415,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2d2c4ef654"
+}

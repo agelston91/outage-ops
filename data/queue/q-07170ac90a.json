@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.liphookherald.com/news/what-a-shock-as-squirrel-blamed-for-power-cut-in-petersfield-and-liss-area-896365",
+      "published": "2026-04-12T12:31:23.000Z",
+      "publisher": "Liphook Herald",
+      "title": "What a shock as squirrel blamed for power cut in Petersfield and Liss area",
+      "url": "https://www.liphookherald.com/news/what-a-shock-as-squirrel-blamed-for-power-cut-in-petersfield-and-liss-area-896365",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 1500,
+    "date": "2026-04-05",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a single squirrel was to blame for the incident",
+      "cut power to around 1,500 homes and businesses"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Petersfield",
+      "country": "GB",
+      "region": "ENG"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "GB",
+        "geonames_id": 2640348,
+        "lat": 51.00495,
+        "lon": -0.93375,
+        "name": "Petersfield",
+        "population": 14974,
+        "region": "England"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2640348,
+      "lat": 51.00495,
+      "lon": -0.93375,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-07170ac90a"
+}

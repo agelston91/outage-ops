@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec",
+      "published": "2026-03-30T14:47:31.256Z",
+      "publisher": "CTV News Ottawa",
+      "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+      "url": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec",
+      "publisher": "CP24",
+      "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+      "url": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 10700,
+    "date": "2026-03-29",
+    "date_basis": "text",
+    "duration_min": 645,
+    "evidence": [
+      "a raccoon entered a substation and triggered an outage",
+      "impacted around 10,700 customers",
+      "fully restored by 1:45 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Gatineau",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5959974,
+        "lat": 45.47723,
+        "lon": -75.70164,
+        "name": "Gatineau",
+        "population": 300045,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5959974,
+      "lat": 45.47723,
+      "lon": -75.70164,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e2453758d0"
+}

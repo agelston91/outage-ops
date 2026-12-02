@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wmtw.com/article/thousands-customers-lose-power-animal-contact-maine-substation/71593613",
+      "published": "2026-06-15T19:33:00Z",
+      "publisher": "WMTW",
+      "title": "Thousands of customers lose power due to animal contact at Scarborough substation",
+      "url": "https://www.wmtw.com/article/thousands-customers-lose-power-animal-contact-maine-substation/71593613",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 5000,
+    "date": "2026-06-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "an animal contact issue",
+      "At one point, CMP reported more than 5,000 customers without power."
+    ],
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Scarborough",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "flags": [
+    "agent_unlisted:animal contact"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4977882,
+        "lat": 43.57814,
+        "lon": -70.32172,
+        "name": "Scarborough",
+        "population": 4403,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4977882,
+      "lat": 43.57814,
+      "lon": -70.32172,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fbe9641616"
+}

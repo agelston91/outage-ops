@@ -1,0 +1,50 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+      "published": "2026-01-07T14:52:26.000Z",
+      "publisher": "Wellington Weekly News",
+      "title": "Swan killed by overhead power lines cuts electricity supplies in Wellington area",
+      "url": "https://www.wellington-today.co.uk/news/swan-killed-by-overhead-power-lines-cuts-electricity-supplies-in-wellington-area-867578",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 2400,
+    "date": "2026-01-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a swan flew into high voltage overhead cables and was killed",
+      "taking out electricity supplies to more than 2,400 homes and businesses"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bradford on Tone",
+      "country": "GB",
+      "region": "ENG"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 2643743,
+      "lat": 51.50853,
+      "lon": -0.12574,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c954d80d1b"
+}

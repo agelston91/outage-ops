@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says",
+      "published": "2026-08-01T21:48:47.256Z",
+      "publisher": "Anchorage Daily News",
+      "title": "Raven causes daylong power outage in Girdwood, Chugach Electric says",
+      "url": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://alaskapublic.org/news/anchorage/2026-07-31/raven-knocks-out-power-in-girdwood-utility-says",
+      "published": "2026-07-31",
+      "publisher": "Alaska Public Media",
+      "title": "Raven knocks out power in Girdwood, utility says",
+      "url": "https://alaskapublic.org/news/anchorage/2026-07-31/raven-knocks-out-power-in-girdwood-utility-says",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.alaskasnewssource.com/2026/07/31/raven-causes-major-power-outage-girdwood",
+      "publisher": "Alaska's News Source",
+      "title": "Raven causes major power outage in Girdwood",
+      "url": "https://www.alaskasnewssource.com/2026/07/31/raven-causes-major-power-outage-girdwood/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 1900,
+    "date": "2026-07-31",
+    "date_basis": "text",
+    "duration_min": 705,
+    "evidence": [
+      "A raven made contact with the wiring inside a current transformer, triggering the outage",
+      "Nearly 1,900 customers in Girdwood were without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Girdwood",
+      "country": "US",
+      "region": "AK"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5862837,
+        "lat": 60.9425,
+        "lon": -149.16639,
+        "name": "Girdwood",
+        "population": 2250,
+        "region": "Alaska"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5862837,
+      "lat": 60.9425,
+      "lon": -149.16639,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-573708e6ee"
+}

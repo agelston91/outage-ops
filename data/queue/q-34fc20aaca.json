@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom",
+      "published": "2026-09-07T15:44:46+02:00",
+      "publisher": "5 Minuten",
+      "title": "Marder löst Kurzschluss aus: 8.000 Haushalte im Ländle ohne Strom",
+      "url": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "marten",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 8000,
+    "date": "2026-09-06",
+    "date_basis": "text",
+    "duration_min": 4,
+    "evidence": [
+      "löste ein Marder einen knapp vierminütigen Stromausfall in Vorarlberg aus",
+      "saßen rund 8.000 Haushalte zwischen Frastanz und Nenzing"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Frastanz",
+      "country": "AT",
+      "region": "Vorarlberg"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "AT",
+        "geonames_id": 8411059,
+        "lat": 47.21735,
+        "lon": 9.62995,
+        "name": "Frastanz",
+        "population": 6673,
+        "region": "Vorarlberg"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 8411059,
+      "lat": 47.21735,
+      "lon": 9.62995,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-34fc20aaca"
+}
