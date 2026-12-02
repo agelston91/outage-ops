@@ -1,0 +1,8 @@
+News sources, 2026-12-01T17:40:29Z to 2026-12-02T17:40:29Z (dry run):
+  gdelt-us: failed: api.gdeltproject.org: fetch failed (UND_ERR_CONNECT_TIMEOUT) after 5 tries
+    GDELT: 20261201174029–20261202174029 failed: api.gdeltproject.org: fetch failed (UND_ERR_CONNECT_TIMEOUT) after 5 tries
+  gdelt-ca: failed: GDELT: HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the
+    GDELT: 20261201174029–20261202174029 failed: GDELT: HTTP 429: Please limit requests to one every 5 seconds or contact kalev.leetaru5@gmail.com for larger queries. All high-traffic users should switch to our ngrams dataset: https://blog.gdeltproject.org/using-the
+  feeds: none configured (Google Alerts feed links go in config/intake.json)
+0 link(s), 0 new; the pre-filter dropped 0, leaving 0 story group(s).
+Dry run: nothing written.
