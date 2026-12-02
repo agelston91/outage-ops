@@ -497,6 +497,14 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Tests** (temp data dir): approve gives a valid incident file and removes the queue file; approve with cause "squirrel" returns 400 and leaves the queue file alone; reject writes a line with reason and reviewer; approving the same qid twice gives 409 the second time.
 
+**Added for T5.2's gate** (2 December 2026, from the Phase 5 refinement; T5.2 needs four weeks of this):
+
+- **A review log:** every decision appends one line to `data/reviews/<YYYY-MM>.jsonl` (temp file, then rename), defined by a zod schema in `packages/schema` and checked by `npm run validate`. A line holds `at`, `reviewer`, `qid`, `decision` (approve, merge or reject; T4.4 adds correct and retract), `id` (the incident written or merged into), `reason` (rejects), `seconds`, `via` (the first article's), `extractor`, the extraction's `confidence`, the geocode's confidence, the number of distinct domains among the articles, the number of possible duplicates, `flags`, and `changed`: the extracted fields the reviewer changed before approving, worked out on the server by comparing the IncidentInput with the queue item (empty: approved unchanged). No evidence quotes. The log is public in the repo, like `data/rejected`, and not shown on the site.
+- **Time per item:** the client sends `seconds`, from the card being shown to the decision.
+- **Bulk reject:** X marks cards; R then 1–5 rejects every marked card with one reason (`POST /api/queue/reject` with `{ qids, reason }`). Each card still gets its own rejected and review lines.
+- **The extractor's version:** intake writes `extractor: { model, prompt }` on each queue item (optional in QueueItemSchema, so the backfill's items still validate), and the review log copies it, so the gate counts only items read by the current model and prompt.
+- **News first:** the backfill's 291 items are all leads; the list shows news (GDELT and feeds) before tips and leads, and can be narrowed to one of them. Within each, flagged items first, then newest.
+
 **Done when:** `npm run review` clears ten real queue items by keyboard alone.
 
 ### Task T4.2 · Review desk: edit, place, merge
@@ -513,6 +521,8 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - `POST /api/queue/:qid/merge` with `{ into: string }`: adds the item's articles as sources (de-duplicated by canonical link), keeps the larger customers and duration, sets `updated` and deletes the queue item
 
 **Tests:** "not reported" saves null and "not checked" saves no field; a merge adds two new sources and keeps the existing sources' archive status; `near` returns the three fixture incidents nearest first.
+
+**Added for T5.2's gate:** a merge goes in the review log (decision merge, with the id merged into); edits fill `changed`, and a dragged pin counts as a change to geo.
 
 **Done when:** a candidate in the wrong town can be fixed by dragging the pin and approved, and a duplicate can be merged in two keystrokes.
 
@@ -536,6 +546,8 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Tests** (fake http and fake timers): success gives Y and the snapshot link; `error:blocked` gives B; a 429 gives N and stops the run; captures are at least 8.6 seconds apart.
 
+**Added (DESIGN.md, Link rot: "B, E and N retried monthly"):** every try sets the source's `archive.checked`; B and E are tried again once `checked` is a month old, and N on the next run, as above.
+
 **Done when:** a published test incident's source shows status Y with a working snapshot link after the next scheduled run.
 
 ### Task T4.4 · Corrections, retractions and tips (Milestone 2)
@@ -554,6 +566,8 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 **Types:** `GitHubApi = { openIssues(label: string): Promise<Issue[]>; comment(n: number, body: string): Promise<void>; addLabel(n: number, label: string): Promise<void>; close(n: number): Promise<void> }`, backed by the REST API with the workflow's `GITHUB_TOKEN`; intake.yml gains `issues: write`.
 
 **Tests:** a retracted incident is missing from `years/*.geojson` and present in retracted.json; an issue body with a link gives one Article with that canonical link; an issue body without a link gives no Article and one comment.
+
+**Added for T5.1 and T5.2:** a retraction sets `updated` too, so the feed of published or updated incidents shows it. Corrections and retractions go in the review log (decision correct or retract, with the id and the changed fields or the reason): a fix after approval means the review missed something, and T5.2 should see it.
 
 **Done when:** a test tip filed through the form reaches the queue on the next run, and a retraction disappears from the live map and appears on the Data page.
 
