@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Built by hand to Google Alerts' Atom format ("Deliver to: RSS feed"), not a real capture: no alert feed is configured yet (docs/HANDOFF.md). The links, ids and stories are made up. -->
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:idx="urn:atom-extension:indexing">
+<id>tag:google.com,2005:reader/user/00000000000000000000/state/com.google/alerts/0000000000000000000</id>
+<title>Google Alert - power outage</title>
+<link href="https://www.google.com/alerts/feeds/00000000000000000000/0000000000000000000" rel="self"></link>
+<updated>2026-12-01T12:00:00Z</updated>
+<entry>
+<id>tag:google.com,2013:googlealerts/feed:10000000000000000001</id>
+<title type="html">Squirrel knocks out &lt;b&gt;power&lt;/b&gt; to 3,000 in Topeka</title>
+<link href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://www.wibw.com/2026/12/01/squirrel-knocks-out-power/%3Futm_source%3Dgoogle%26utm_medium%3Dalert&amp;ct=ga&amp;cd=CAIyGjAwMDAwMDAwMDAwMDAwMDA6Y29tOmVuOlVT&amp;usg=AOvVaw0000000000000000000000"></link>
+<published>2026-12-01T10:00:00Z</published>
+<updated>2026-12-01T10:00:00Z</updated>
+<content type="html">A squirrel got into equipment and cut &lt;b&gt;power&lt;/b&gt; to about 3,000 Evergy customers &amp;amp; two schools ...</content>
+<author><name></name></author>
+</entry>
+<entry>
+<id>tag:google.com,2013:googlealerts/feed:10000000000000000002</id>
+<title type="html">Storm&amp;#39;s winds leave 40,000 without &lt;b&gt;power&lt;/b&gt; in Maine</title>
+<link href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://www.pressherald.com/2026/12/01/storm-leaves-40000-without-power/&amp;ct=ga&amp;cd=CAIyGjAwMDAwMDAwMDAwMDAwMDA6Y29tOmVuOlVT&amp;usg=AOvVaw0000000000000000000001"></link>
+<published>2026-12-01T09:30:00Z</published>
+<updated>2026-12-01T09:30:00Z</updated>
+<content type="html">Central Maine &lt;b&gt;Power&lt;/b&gt; said crews were working through the night &amp;hellip;</content>
+<author><name></name></author>
+</entry>
+<entry>
+<id>tag:google.com,2013:googlealerts/feed:10000000000000000003</id>
+<title type="html">Apag&amp;#243;n deja sin &lt;b&gt;luz&lt;/b&gt; a 500.000 usuarios</title>
+<link href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://www.eluniversal.com.mx/estados/apagon-deja-sin-luz-a-500-mil-usuarios/&amp;ct=ga&amp;cd=CAIyGjAwMDAwMDAwMDAwMDAwMDA6Y29tOmVzOk1Y&amp;usg=AOvVaw0000000000000000000002"></link>
+<published>2026-12-01T08:15:00Z</published>
+<updated>2026-12-01T08:15:00Z</updated>
+<content type="html">Un apag&amp;#243;n dej&amp;#243; sin &lt;b&gt;luz&lt;/b&gt; a medio mill&amp;#243;n de usuarios ...</content>
+<author><name></name></author>
+</entry>
+</feed>

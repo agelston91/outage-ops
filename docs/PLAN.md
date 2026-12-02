@@ -361,8 +361,9 @@ Also: `popupHtml` keeps a Cyrillic and emoji title intact; only `<`, `>`, `&` an
 
 - `type Article = { url: string; canonical: string; title: string; published?: string; domain: string; language?: string; sourceCountry?: string; snippet?: string; via: 'gdelt' | 'rss' | 'tip' | 'lead' }`
 - `type HttpGet = (url: string, init?: RequestInit) => Promise<Response>`; every request sends `User-Agent: OutageOps/0.1 (+<site URL>/about/)`
-- `fetchGdelt(query: string, start: Date, end: Date, http?: HttpGet): Promise<Article[]>`, calling `https://api.gdeltproject.org/api/v2/doc/doc` with `mode=ArtList`, `format=json`, `maxrecords=250` and the start and end date-times. A window that returns 250 is split in half until each part returns fewer or is 15 minutes long.
-- `fetchFeed(url: string, http?: HttpGet): Promise<Article[]>` for RSS or Atom, unwrapping Google Alerts links
+- `fetchGdelt(query: string, start: Date, end: Date, http: HttpGet, warn?: (message: string) => void): Promise<Article[]>`, calling `https://api.gdeltproject.org/api/v2/doc/doc` with `mode=ArtList`, `format=json`, `maxrecords=250` and the start and end date-times. A window that returns 250 is split in half until each part returns fewer or is 15 minutes long. A part that fails, or a 15-minute window still full, goes to `warn`; only total failure throws.
+- `fetchFeed(url: string, http: HttpGet): Promise<Article[]>` for RSS or Atom, unwrapping Google Alerts links
+- `http` is required (built in T3.1, not optional as first planned): it comes from `makeHttp`, which sends the User-Agent, keeps GDELT to one request every 5 seconds and retries politely, so no request can skip those
 - `canonicalUrl(raw: string): string`: unwraps `google.com/url?…&url=`, lower-cases scheme and host, and drops the fragment, `utm_*`, `fbclid`, `gclid`, `ocid` and a trailing slash
 - `loadSeen(dataDir: string): Promise<Set<string>>`: canonical links from incidents' sources, queue items and rejected logs
 

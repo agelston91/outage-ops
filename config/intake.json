@@ -1,0 +1,19 @@
+{
+  "siteUrl": "https://agelston91.github.io/outage-ops/",
+  "windowOverlapHours": 1,
+  "gdelt": {
+    "minIntervalSeconds": 5,
+    "retryAfterSeconds": 20,
+    "queries": [
+      {
+        "name": "gdelt-us",
+        "query": "(\"power outage\" OR blackout OR \"without power\" OR \"power cut\" OR \"lost power\") sourcecountry:US"
+      },
+      {
+        "name": "gdelt-ca",
+        "query": "(\"power outage\" OR blackout OR \"without power\" OR \"power cut\" OR \"lost power\") sourcecountry:CA"
+      }
+    ]
+  },
+  "feeds": []
+}
