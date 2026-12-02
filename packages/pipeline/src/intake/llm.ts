@@ -32,14 +32,35 @@ export type LlmClient = { extract(args: LlmArgs): Promise<LlmAnswer> };
 /**
  * A request the model or the API refused or failed: retrying the same article won't help. `fatal` means no other
  * article will fare better either (a bad key, no access, a model that doesn't exist), so a run should stop.
+ * `declined` means the model (and any fallback) refused the article; `usage` is what the request still cost.
  */
 export class LlmError extends Error {
   override name = "LlmError";
   readonly fatal: boolean;
-  constructor(message: string, opts: { fatal?: boolean; cause?: unknown } = {}) {
+  readonly declined: boolean;
+  readonly usage: LlmUsage | undefined;
+  constructor(message: string, opts: { fatal?: boolean; declined?: boolean; usage?: LlmUsage; cause?: unknown } = {}) {
     super(message, opts.cause === undefined ? undefined : { cause: opts.cause });
     this.fatal = opts.fatal ?? false;
+    this.declined = opts.declined ?? false;
+    this.usage = opts.usage;
   }
+}
+
+/**
+ * Every input token (cached or not) and output token a reply cost. When a server-side fallback ran, the reply lists
+ * each model's attempt in `iterations`, and they are added up.
+ */
+export function usageOf(u: Anthropic.Beta.BetaUsage): LlmUsage {
+  const attempts = (u.iterations ?? []).filter((i) => i.type === "message" || i.type === "fallback_message");
+  const parts =
+    attempts.length > 1
+      ? attempts.map((i) => ({ input: i.input_tokens, output: i.output_tokens, cacheRead: i.cache_read_input_tokens ?? 0, cacheWrite: i.cache_creation_input_tokens ?? 0 }))
+      : [{ input: u.input_tokens, output: u.output_tokens, cacheRead: u.cache_read_input_tokens ?? 0, cacheWrite: u.cache_creation_input_tokens ?? 0 }];
+  return parts.reduce<LlmUsage>(
+    (sum, p) => ({ input: sum.input + p.input + p.cacheRead + p.cacheWrite, output: sum.output + p.output, cacheRead: sum.cacheRead + p.cacheRead, cacheWrite: sum.cacheWrite + p.cacheWrite }),
+    { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+  );
 }
 /** 401 bad key, 403 no access, 404 no such model: every request would fail the same way. */
 const FATAL_STATUS = new Set([401, 403, 404]);
@@ -92,7 +113,9 @@ export class AnthropicLlm implements LlmClient {
     let res: Anthropic.Beta.BetaMessage;
     try {
       // Made here, so a missing key is this request's error rather than the caller's crash.
-      this.#messages ??= new Anthropic({ maxRetries: 4 }).beta.messages;
+      // At most three tries of 90 seconds each (an answer takes a few seconds), so one stalled request can't outlast
+      // a run's time limit.
+      this.#messages ??= new Anthropic({ maxRetries: 2, timeout: 90_000 }).beta.messages;
       res = await this.#messages.create({
         model: args.model,
         max_tokens: this.#maxTokens,
@@ -103,20 +126,19 @@ export class AnthropicLlm implements LlmClient {
         output_config: { effort: this.#effort, format: { type: "json_schema", schema: args.schema as Record<string, unknown> } },
       });
     } catch (error) {
-      // The SDK has already retried what can be retried (429, 5xx, dropped connections). An SDK error that isn't
-      // an API error is the client's own set-up (no key), which no later request will fix either.
+      // The SDK has already retried what can be retried (429, 5xx, dropped connections: APIConnectionError is an
+      // APIError too). A TypeError or SyntaxError is a reply cut off or garbled while it was read: this story's bad
+      // luck. Anything else failed before reaching the API, such as the client finding no key, and no later
+      // request will fare better.
       const api = error instanceof Anthropic.APIError;
       const status = api ? error.status : undefined;
-      const fatal = (status !== undefined && FATAL_STATUS.has(status)) || (!api && error instanceof Anthropic.AnthropicError);
+      const fatal = api ? status !== undefined && FATAL_STATUS.has(status) : !(error instanceof TypeError || error instanceof SyntaxError);
       throw new LlmError(`Claude API${status ? ` ${status}` : ""}: ${(error as Error).message}`, { fatal, cause: error });
     }
+    const usage = usageOf(res.usage);
     if (res.stop_reason === "refusal") {
-      throw new LlmError(`the model declined${res.stop_details?.category ? ` (${res.stop_details.category})` : ""}`);
+      throw new LlmError(`the model declined${res.stop_details?.category ? ` (${res.stop_details.category})` : ""}`, { declined: true, usage });
     }
-    const u = res.usage;
-    const cacheRead = u.cache_read_input_tokens ?? 0;
-    const cacheWrite = u.cache_creation_input_tokens ?? 0;
-    const usage = { input: u.input_tokens + cacheRead + cacheWrite, output: u.output_tokens, cacheRead, cacheWrite };
     // Thinking blocks come first and carry no answer; the answer is the text.
     const text = res.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
     try {
@@ -129,23 +151,27 @@ export class AnthropicLlm implements LlmClient {
 
 /**
  * Hands back the answers it was given, one per call, in order: a value as the parsed answer, `undefined` as text
- * that isn't JSON, an Error thrown. Records every call.
+ * that isn't JSON, an Error thrown. With `repeat`, the last answer is given again once the others are used up.
+ * Records every call.
  */
 export class FakeLlm implements LlmClient {
   readonly calls: LlmArgs[] = [];
   readonly #answers: unknown[];
   readonly #model: string | undefined;
   readonly #usage: LlmUsage;
+  readonly #repeat: boolean;
   #next = 0;
 
-  constructor(answers: unknown[], opts: { model?: string; usage?: LlmUsage } = {}) {
+  constructor(answers: unknown[], opts: { model?: string; usage?: LlmUsage; repeat?: boolean } = {}) {
     this.#answers = answers;
     this.#model = opts.model;
     this.#usage = opts.usage ?? { input: 1000, output: 100, cacheRead: 0, cacheWrite: 0 };
+    this.#repeat = opts.repeat ?? false;
   }
 
   async extract(args: LlmArgs): Promise<LlmAnswer> {
     this.calls.push(args);
+    if (this.#repeat && this.#answers.length > 0) this.#next = Math.min(this.#next, this.#answers.length - 1);
     if (this.#next >= this.#answers.length) throw new Error(`FakeLlm: no answer left for call ${this.#next + 1}`);
     const answer = this.#answers[this.#next++];
     if (answer instanceof Error) throw answer;

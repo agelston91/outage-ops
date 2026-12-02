@@ -52,6 +52,13 @@ test.describe("scoreboard", { tag: "@smoke" }, () => {
   });
 });
 
+test("the footer says when news intake last ran, from the test data's run log", { tag: "@fixture" }, async ({ page }) => {
+  await page.goto("./");
+  const line = page.getByRole("contentinfo").getByTestId("last-intake-run");
+  await expect(line).toHaveText("Last intake run: 1 December 2026, 05:23 UTC.");
+  await expect(line.locator("time")).toHaveAttribute("datetime", "2026-12-01T05:23:07Z");
+});
+
 test("a headline that is markup shows as text and runs nothing", { tag: "@fixture" }, async ({ page }) => {
   const dialogs: string[] = [];
   page.on("dialog", async (dialog) => {

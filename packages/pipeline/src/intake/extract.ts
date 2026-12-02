@@ -39,17 +39,22 @@ export type ExtractResult = {
   hadText: boolean;
 };
 
-/** No valid reading of the article. `fatal` means no other article will fare better (a bad key, a bad request). */
+/**
+ * No valid reading of the article. `fatal` means no other article will fare better (a bad key, no access);
+ * `declined` means the model refused the article itself. `usage` is what the failed tries still cost.
+ */
 export class ExtractionError extends Error {
   override name = "ExtractionError";
   readonly url: string;
   readonly usage: LlmUsage;
   readonly fatal: boolean;
-  constructor(url: string, detail: string, opts: { usage?: LlmUsage; fatal?: boolean; cause?: unknown } = {}) {
+  readonly declined: boolean;
+  constructor(url: string, detail: string, opts: { usage?: LlmUsage; fatal?: boolean; declined?: boolean; cause?: unknown } = {}) {
     super(`${url}: ${detail}`, opts.cause === undefined ? undefined : { cause: opts.cause });
     this.url = url;
     this.usage = opts.usage ?? NO_USAGE;
     this.fatal = opts.fatal ?? false;
+    this.declined = opts.declined ?? false;
   }
 }
 
@@ -268,6 +273,15 @@ function normalizeCountry(e: Extraction, ref: Reference, flags: string[]): void 
 
 const DAY_MS = 86_400_000;
 
+/** The place's time zone; a lookup that fails (no gazetteer) leaves the date to the outlet's clock or UTC. */
+function zoneOf(timeZoneOf: ExtractOptions["timeZoneOf"], place: Extraction["place"]): string | undefined {
+  try {
+    return timeZoneOf?.(place);
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Reads one article. The text, when there is any and it is the story, is cut to 12,000 characters. An answer that
  * isn't valid gets one retry; a second failure, a refusal or an API error throws an ExtractionError naming the url.
@@ -291,8 +305,9 @@ export async function extractIncident(input: ExtractInput, llm: LlmClient, ref: 
     try {
       answer = await llm.extract(args);
     } catch (error) {
-      const fatal = error instanceof LlmError && error.fatal;
-      throw new ExtractionError(input.url, (error as Error).message, { usage, fatal, cause: error });
+      const failed = error instanceof LlmError ? error : undefined;
+      const spent = failed?.usage ? addUsage(usage, failed.usage) : usage;
+      throw new ExtractionError(input.url, (error as Error).message, { usage: spent, fatal: failed?.fatal ?? false, declined: failed?.declined ?? false, cause: error });
     }
     usage = addUsage(usage, answer.usage);
     if (answer.json === undefined) {
@@ -310,7 +325,7 @@ export async function extractIncident(input: ExtractInput, llm: LlmClient, ref: 
     normalizeTargets(e, ref, more);
     normalizeCountry(e, ref, more);
     if (input.published) {
-      const published = localDate(input.published, opts.timeZoneOf?.(e.place));
+      const published = localDate(input.published, zoneOf(opts.timeZoneOf, e.place));
       if (e.date === undefined && ExtractionSchema.shape.date.safeParse(published).success) {
         e.date = published;
         e.date_basis = "published";

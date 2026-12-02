@@ -55,3 +55,10 @@ export function canonicalUrl(raw: string): string {
 
 /** The host name of a link, lower-cased and without "www.". */
 export const domainOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+/**
+ * A link as the URL standard writes it: line breaks and tabs dropped, other control characters and spaces
+ * percent-encoded. Safe to print, in a terminal or in a GitHub Actions log, where a line starting "::" is a command.
+ * Throws on anything that isn't a URL.
+ */
+export const cleanLink = (raw: string) => new URL(raw.trim()).href;

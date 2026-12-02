@@ -26,6 +26,11 @@ export const IntakeConfigSchema = z.strictObject({
     effort: z.enum(["low", "medium", "high"]),
     /** Story groups read per run at most; the rest are left unread (not marked seen) and counted in the run line. */
     maxArticlesPerRun: z.number().int().min(1).max(1000),
+    /**
+     * Tokens (input, cached or not, plus output) this month's runs may spend, counted from data/runs/<YYYY-MM>.jsonl
+     * (T3.6). Once reached, a run reads no more stories, leaves them unseen and says why.
+     */
+    monthlyTokenBudget: z.number().int().min(0),
   }),
 });
 export type IntakeConfig = z.infer<typeof IntakeConfigSchema>;

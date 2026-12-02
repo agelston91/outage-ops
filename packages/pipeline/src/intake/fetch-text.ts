@@ -33,11 +33,64 @@ function decode(bytes: Uint8Array, contentType: string): string {
 /** schema.org's subscription markup: a page that says it isn't free is behind a paywall, so it isn't read. */
 const PAYWALLED = /"isAccessibleForFree"\s*:\s*"?false"?/i;
 
-/** The readable text of an HTML page, or undefined when there is too little of it or the page is paywalled. */
+/** Deeper than this, a page isn't an article, and the parser's recursion could overflow the stack on it. */
+export const MAX_DEPTH = 800;
+const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"]);
+const isLetter = (c: number) => (c >= 65 && c <= 90) || (c >= 97 && c <= 122);
+const isNameChar = (c: number) => isLetter(c) || (c >= 48 && c <= 57) || c === 45;
+
+/**
+ * How deeply a page's elements nest, roughly: one linear pass over its tags, passing over comments, scripts and
+ * styles, with void and self-closing elements not counted.
+ */
+export function nestingDepth(html: string): number {
+  const lower = html.toLowerCase();
+  let depth = 0;
+  let max = 0;
+  for (let i = 0; i < html.length; ) {
+    const lt = html.indexOf("<", i);
+    if (lt < 0) break;
+    if (html.startsWith("!--", lt + 1)) {
+      const end = html.indexOf("-->", lt + 4);
+      i = end < 0 ? html.length : end + 3;
+      continue;
+    }
+    const gt = html.indexOf(">", lt + 1);
+    if (gt < 0) break;
+    i = gt + 1;
+    if (html.charCodeAt(lt + 1) === 47) {
+      depth = Math.max(0, depth - 1);
+      continue;
+    }
+    if (!isLetter(html.charCodeAt(lt + 1))) continue;
+    let end = lt + 1;
+    while (end < gt && isNameChar(html.charCodeAt(end))) end++;
+    const name = lower.slice(lt + 1, end);
+    if (name === "script" || name === "style") {
+      const close = lower.indexOf(`</${name}`, gt + 1);
+      i = close < 0 ? html.length : close;
+      continue;
+    }
+    if (VOID.has(name) || html.charCodeAt(gt - 1) === 47) continue;
+    depth++;
+    if (depth > max) max = depth;
+  }
+  return max;
+}
+
+/**
+ * The readable text of an HTML page, or undefined when there is too little of it, the page is paywalled, nests too
+ * deeply, or can't be parsed.
+ */
 export function readableText(html: string): string | undefined {
-  if (PAYWALLED.test(html)) return undefined;
-  const { document } = parseHTML(html);
-  const parsed = new Readability(document as unknown as ConstructorParameters<typeof Readability>[0]).parse();
+  if (PAYWALLED.test(html) || nestingDepth(html) > MAX_DEPTH) return undefined;
+  let parsed: ReturnType<Readability["parse"]>;
+  try {
+    const { document } = parseHTML(html);
+    parsed = new Readability(document as unknown as ConstructorParameters<typeof Readability>[0]).parse();
+  } catch {
+    return undefined;
+  }
   const text = (parsed?.textContent ?? "")
     .replace(/[ \t ]+/g, " ")
     .replace(/\s*\n\s*/g, "\n")

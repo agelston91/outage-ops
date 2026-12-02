@@ -16,6 +16,20 @@ jobs:
       - run: npm ci
       - run: npm run check
       - run: npm run validate
+      - name: Intake dry run on recorded sources (no network, no key)
+        run: npm run intake -- --since 1h --dry-run
+        env:
+          OO_FAKE_SOURCES: "1"
+
+  actionlint:
+    # Checks every workflow, and the shell in its run steps (shellcheck).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: actionlint
+        uses: docker://rhysd/actionlint:1.7.12
+        with:
+          args: -color
 
   e2e:
     # The browser tests, against a small test build of the site (packages/site/tests/fixtures/data).
@@ -59,7 +73,7 @@ jobs:
             --collect.url=http://127.0.0.1:4340/outage-ops/ \
             --collect.url=http://127.0.0.1:4340/outage-ops/scoreboard/ || status=$?
           node scripts/lighthouse-summary.mjs
-          exit $status
+          exit "$status"
       - uses: actions/upload-artifact@v7
         if: always()
         with:

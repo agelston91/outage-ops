@@ -10,6 +10,15 @@ export function formatDate(iso: string): string {
   return longDate.format(date);
 }
 
+const clock = new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", hourCycle: "h23", timeZone: "UTC" });
+
+/** "2026-12-02T19:23:05Z" → "2 December 2026, 19:23 UTC": when something ran, rather than where an outage was. */
+export function formatDateTime(iso: string): string {
+  const date = new Date(iso);
+  if (!/^\d{4}-\d{2}-\d{2}T/.test(iso) || Number.isNaN(date.getTime())) throw new Error(`Not an ISO 8601 time: "${iso}"`);
+  return `${longDate.format(date)}, ${clock.format(date)} UTC`;
+}
+
 const shortDate = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 
 /** "2019-01-16" → "16 Jan 2019", for tables. */

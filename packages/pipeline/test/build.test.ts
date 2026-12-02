@@ -225,6 +225,20 @@ test("two runs write identical bytes, and a re-run drops year files that no long
   ]);
 });
 
+test("index.json gives the time of the last intake run from data/runs/, and leaves it out when there is none", async () => {
+  const dataDir = tempDir("runs-data");
+  cpSync(fixture, dataDir, { recursive: true });
+  mkdirSync(join(dataDir, "runs"));
+  const line = (at: string) => `${JSON.stringify({ at, since: at, until: at, sources: [] })}\n`;
+  writeFileSync(join(dataDir, "runs", "2026-11.jsonl"), line("2026-11-30T23:23:05Z"));
+  // A line an interrupted run left cut off is passed over.
+  writeFileSync(join(dataDir, "runs", "2026-12.jsonl"), `${line("2026-12-01T05:23:04Z")}${line("2026-12-01T11:23:09Z")}{"at":"2026-12-01T17:2`);
+  const { outDir } = await build({ dataDir });
+  assert.equal(readJson(outDir, "index.json").lastIntakeRun, "2026-12-01T11:23:09Z");
+  const { outDir: none } = await build();
+  assert.equal("lastIntakeRun" in readJson(none, "index.json"), false);
+});
+
 test("an incident file placed at 0,0 makes buildSiteData throw, naming the file", async () => {
   const dataDir = tempDir("bad-data");
   cpSync(fixture, dataDir, { recursive: true });

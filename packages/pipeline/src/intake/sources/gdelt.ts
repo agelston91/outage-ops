@@ -1,6 +1,6 @@
 // GDELT DOC 2.0 API, article lists (https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/). No key; GDELT asks
 // for at most one request every 5 seconds, which the HttpGet from makeHttp keeps to.
-import { canonicalUrl, domainOf } from "../canonical.ts";
+import { canonicalUrl, cleanLink, domainOf } from "../canonical.ts";
 import { tidyTitle } from "../text.ts";
 import type { Article, HttpGet } from "../types.ts";
 
@@ -23,11 +23,13 @@ function seenAt(v: unknown): string | undefined {
 }
 
 function toArticle(row: Row): Article | undefined {
-  const url = text(row.url);
+  const raw = text(row.url);
   const rawTitle = text(row.title);
-  if (!url || !rawTitle) return undefined;
+  if (!raw || !rawTitle) return undefined;
+  let url: string;
   let canonical: string;
   try {
+    url = cleanLink(raw);
     canonical = canonicalUrl(url);
   } catch {
     return undefined;

@@ -25,6 +25,35 @@ export type BuildOptions = {
 
 export const MAX_YEAR_BYTES = 2 * 1024 * 1024;
 
+/**
+ * When news intake last ran: the latest `at` among the lines of <dataDir>/runs/*.jsonl, or undefined when there are
+ * none. A line an interrupted run left cut off is passed over.
+ */
+export function lastIntakeRun(dataDir: string): string | undefined {
+  const dir = join(dataDir, "runs");
+  let names: string[];
+  try {
+    names = readdirSync(dir).filter((n) => /^\d{4}-\d{2}\.jsonl$/.test(n));
+  } catch (error) {
+    if ((error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    throw error;
+  }
+  let last: string | undefined;
+  for (const name of names) {
+    for (const line of readFileSync(join(dir, name), "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      let at: unknown;
+      try {
+        at = (JSON.parse(line) as { at?: unknown }).at;
+      } catch {
+        continue;
+      }
+      if (typeof at === "string" && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(at) && (last === undefined || at > last)) last = at;
+    }
+  }
+  return last;
+}
+
 /** "Columbia, SC, US": the parts of a place that are known. */
 export const placeLabel = (p: Place) => [p.city, p.region, p.country].filter(Boolean).join(", ");
 
@@ -114,7 +143,8 @@ export async function buildSiteData(opts: BuildOptions): Promise<BuildSummary> {
     years.push({ year, count: incidents.length, file });
   }
 
-  const index: SiteIndex = { asOf, total: published.length, years };
+  const lastRun = lastIntakeRun(opts.dataDir);
+  const index: SiteIndex = { asOf, total: published.length, years, ...(lastRun ? { lastIntakeRun: lastRun } : {}) };
   writeFileSync(join(opts.outDir, "index.json"), pretty(index));
   writeFileSync(join(opts.outDir, "stats.json"), pretty(buildStats(published, ref, asOf)));
   writeFileSync(join(opts.outDir, "outages.csv"), incidentsCsv(published));

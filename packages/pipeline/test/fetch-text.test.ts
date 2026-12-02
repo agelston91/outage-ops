@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { MAX_HTML_BYTES, fetchArticleText } from "../src/intake/fetch-text.ts";
+import { MAX_DEPTH, MAX_HTML_BYTES, fetchArticleText, nestingDepth } from "../src/intake/fetch-text.ts";
 import type { HttpGet } from "../src/intake/types.ts";
 
 const story = [
@@ -76,4 +76,14 @@ test("fetchArticleText decodes a page in the charset it declares", async () => {
   const res = new Response(bytes, { headers: { "content-type": "text/html; charset=ISO-8859-1" } });
   const text = await fetchArticleText("https://journal.example/panne", fixed(res));
   assert.match(text ?? "", /café du coin est resté ouvert à Trois-Rivières/);
+});
+
+test("a page nested thousands of elements deep is read as no text, quickly, rather than overflowing the parser", async () => {
+  const deep = page(`${"<div>".repeat(5000)}<p>${story.join("")}</p>${"</div>".repeat(5000)}`);
+  assert.ok(nestingDepth(deep) > MAX_DEPTH);
+  const started = Date.now();
+  assert.equal(await fetchArticleText("https://odd.example/deep", fixed(html(deep))), undefined);
+  assert.ok(Date.now() - started < 2_000);
+  const normal = page(`<article><h1>Squirrel cuts power</h1>${story.join("")}</article><img src="x.png"><br><script>var s = "<div><div><div>";</script>`);
+  assert.ok(nestingDepth(normal) < 10, `depth ${nestingDepth(normal)}`);
 });

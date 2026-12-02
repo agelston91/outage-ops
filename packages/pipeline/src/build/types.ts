@@ -37,7 +37,7 @@ export type SiteIndex = {
   asOf: string;
   total: number;
   years: { year: number; count: number; file: string }[];
-  /** Phase 3 (T3.6): when news intake last ran. */
+  /** When news intake last ran (ISO 8601, UTC), from data/runs/; absent before the first run (T3.6). */
   lastIntakeRun?: string;
 };
 
