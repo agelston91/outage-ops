@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://mymotherlode.com/news/local/3392830/power-outages-impacting-greater-sonora-and-phoenix-lake-areas.html",
+      "published": "2024-07-17T16:04:35+00:00",
+      "publisher": "myMotherLode.com",
+      "title": "Update: Power Outages Impacted Greater Sonora And Phoenix Lake Areas",
+      "url": "https://mymotherlode.com/news/local/3392830/power-outages-impacting-greater-sonora-and-phoenix-lake-areas.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 4400,
+    "date": "2024-07-17",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "PG&E believes the cause of the outages was likely a squirrel",
+      "2,641 customers lost power in the Sonora and East Sonora areas"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sonora",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5397165,
+        "lat": 37.98409,
+        "lon": -120.38214,
+        "name": "Sonora",
+        "population": 4818,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5397165,
+      "lat": 37.98409,
+      "lon": -120.38214,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-83223e03a9"
+}

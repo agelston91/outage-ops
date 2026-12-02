@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kctv5.com/2024/07/06/snake-causes-power-outage-independence-critters-occasionally-get-curious",
+      "published": "2024-07-06T19:14:29.071Z",
+      "publisher": "KCTV5",
+      "title": "Snake causes power outage in Independence: ‘Critters occasionally get curious’",
+      "url": "https://www.kctv5.com/2024/07/06/snake-causes-power-outage-independence-critters-occasionally-get-curious/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 1400,
+    "date": "2024-07-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "it turned out the animal of interest in this case was a snake",
+      "with around 1,400 customers affected"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Independence",
+      "country": "US",
+      "region": "MO"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4391812,
+        "lat": 39.09112,
+        "lon": -94.41551,
+        "name": "Independence",
+        "population": 117255,
+        "region": "Missouri"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4391812,
+      "lat": 39.09112,
+      "lon": -94.41551,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-62f1981930"
+}

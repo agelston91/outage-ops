@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.livermorevine.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin",
+      "published": "2024-11-06T01:15:55+00:00",
+      "publisher": "Livermore Vine",
+      "title": "Birds to blame for recent power outages in Dublin",
+      "url": "https://www.livermorevine.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.danvillesanramon.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin",
+      "published": "2024-11-06T01:15:55+00:00",
+      "publisher": "Danville San Ramon",
+      "title": "Birds to blame for recent power outages in Dublin",
+      "url": "https://www.danvillesanramon.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.5,
+    "customers": null,
+    "date": "2024-10-23",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "animal contact or suspected animal contact with our lines"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Dublin",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected",
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5344157,
+        "lat": 37.70215,
+        "lon": -121.93579,
+        "name": "Dublin",
+        "population": 57721,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5344157,
+      "lat": 37.70215,
+      "lon": -121.93579,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ce51023df1"
+}

@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/vancouver/article/power-restored-after-bird-causes-outage-for-15k-customers-in-richmond",
+      "published": "2024-07-23T00:05:00Z",
+      "publisher": "CTV News Vancouver",
+      "title": "Power restored after bird causes outage for 15K customers in Richmond",
+      "url": "https://www.ctvnews.ca/vancouver/article/power-restored-after-bird-causes-outage-for-15k-customers-in-richmond/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://richmond-news.com/local-news/bird-causes-large-power-outage-in-richmond-9255573",
+      "publisher": "Richmond News",
+      "title": "Bird causes large power outage in Richmond",
+      "url": "https://richmond-news.com/local-news/bird-causes-large-power-outage-in-richmond-9255573",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 15000,
+    "date": "2024-07-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a bird making contact with our wires",
+      "Power was restored to almost everyone by 5:15 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Richmond",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6122085,
+        "lat": 49.17003,
+        "lon": -123.13683,
+        "name": "Richmond",
+        "population": 209937,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6122085,
+      "lat": 49.17003,
+      "lon": -123.13683,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2d230a96ac"
+}

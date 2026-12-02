@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://view.asiae.co.kr/en/article/2024081517583253024",
+      "published": "2024-08-15T18:01:07+09:00",
+      "publisher": "The Asia Business Daily",
+      "title": "Power Outage Hits 1,000 Apartment Units After Crow Collides with Utility Pole Amid Heatwave",
+      "url": "https://view.asiae.co.kr/en/article/2024081517583253024",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 1000,
+    "date": "2024-08-15",
+    "date_basis": "text",
+    "duration_min": 54,
+    "evidence": [
+      "a crow made contact with a utility pole near an officetel in Guro-gu",
+      "about 1,000 households in four apartment buildings in the Oryu-dong area",
+      "Power supply was restored at around 11:19 a.m. the same day"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Seoul",
+      "country": "KR",
+      "region": "Seoul"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_from_named_town"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "KR",
+        "geonames_id": 1835848,
+        "lat": 37.566,
+        "lon": 126.9784,
+        "name": "Seoul",
+        "population": 10349312,
+        "region": "Seoul"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1835848,
+      "lat": 37.566,
+      "lon": 126.9784,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8ac067f123"
+}

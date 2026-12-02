@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://newjersey.news12.com/jcpl-squirrel-causes-power-outage-in-monmouth-county-for-2nd-time-in-as-many-months",
+      "publisher": "News 12 New Jersey",
+      "title": "JCP&L: Squirrel causes power outage in Monmouth County for 2nd time in as many months",
+      "url": "https://newjersey.news12.com/jcpl-squirrel-causes-power-outage-in-monmouth-county-for-2nd-time-in-as-many-months",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.businessinsurance.com/curious-squirrel-culprit-in-latest-power-outage-again",
+      "published": "2024-10-18T16:41:12+00:00",
+      "publisher": "Business Insurance",
+      "title": "Curious squirrel culprit in latest power outage, again",
+      "url": "https://www.businessinsurance.com/curious-squirrel-culprit-in-latest-power-outage-again/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.92,
+    "customers": 13000,
+    "date": "2024-10-17",
+    "date_basis": "text",
+    "duration_min": 240,
+    "evidence": [
+      "About 13,000 customers were left in the dark on Thursday in Monmouth County",
+      "the squirrel left a blown insulator and a damaged disc"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Howell Township",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4996655,
+        "lat": 42.60726,
+        "lon": -83.9294,
+        "name": "Howell",
+        "population": 9521,
+        "region": "Michigan"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5101798,
+      "lat": 40.73566,
+      "lon": -74.17237,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-925e24a473"
+}

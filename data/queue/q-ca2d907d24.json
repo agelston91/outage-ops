@@ -1,0 +1,47 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fox13seattle.com/news/bald-eagle-electrocuted-in-west-seattle-knocking-out-power-in-neighborhood",
+      "published": "2024-01-07T16:39:16-08:00",
+      "publisher": "FOX 13 Seattle",
+      "title": "Bald eagle electrocuted in West Seattle, knocking out power in neighborhood",
+      "url": "https://www.fox13seattle.com/news/bald-eagle-electrocuted-in-west-seattle-knocking-out-power-in-neighborhood",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 145,
+    "date": "2024-01-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The collision caused a small power outage for 145 customers in the area.",
+      "the eagle cross-phased the narrow two-phase line configuration"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "West Seattle",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [],
+    "confidence": "high",
+    "geo": {
+      "lat": 47.57093,
+      "lon": -122.38652,
+      "precision": "city",
+      "source": "override"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ca2d907d24"
+}

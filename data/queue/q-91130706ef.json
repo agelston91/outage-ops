@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.accuweather.com/en/weather-news/virginia-power-outage-for-11700-customers-blamed-on-snake/1679728",
+      "published": "2024-08-13",
+      "publisher": "AccuWeather",
+      "title": "Virginia power outage for 11,700 customers blamed on snake",
+      "url": "https://www.accuweather.com/en/weather-news/virginia-power-outage-for-11700-customers-blamed-on-snake/1679728",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.upi.com/Odd_News/2024/08/12/snake-power-outage-Dominion-Energy-Newport-News-Virginia/9811723483145",
+      "published": "2024-08-12",
+      "publisher": "UPI",
+      "title": "Virginia power outage for 11,700 customers blamed on snake",
+      "url": "https://www.upi.com/Odd_News/2024/08/12/snake-power-outage-Dominion-Energy-Newport-News-Virginia/9811723483145/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 11700,
+    "date": "2024-08-10",
+    "date_basis": "text",
+    "duration_min": 90,
+    "evidence": [
+      "a snake that slithered into a high voltage area",
+      "Electricity was restored to all customers after about an hour and a half"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Newport News",
+      "country": "US",
+      "region": "VA"
+    },
+    "targets": [
+      "university"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4776024,
+        "lat": 36.98038,
+        "lon": -76.42975,
+        "name": "Newport News",
+        "population": 186247,
+        "region": "Virginia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4776024,
+      "lat": 36.98038,
+      "lon": -76.42975,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-91130706ef"
+}
