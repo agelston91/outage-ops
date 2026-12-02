@@ -1,0 +1,47 @@
+name: Spike collect (T3.3, throwaway)
+
+# Lives only on the branch spike/extraction-collect. GDELT answers 429 to the owner's machine since 2 December 2026,
+# so the live checks run here: T3.2's day of intake (dry run), GDELT recall checks, and the gold set's candidates.
+# Everything committed back is links, headlines and counts; no article text.
+on:
+  push:
+    branches: [spike/extraction-collect]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spike-collect
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: T3.2 live check, a day of GDELT (dry run)
+        run: |
+          mkdir -p spikes/extraction/live
+          npm run --silent intake -- --since 24h --dry-run --list > spikes/extraction/live/intake-24h.txt 2>&1 || echo "exit $?" >> spikes/extraction/live/intake-24h.txt
+          tail -5 spikes/extraction/live/intake-24h.txt
+      - name: Gold-set candidates, 10 days (links and headlines only)
+        run: |
+          node spikes/extraction/collect.ts --links --days 10 > spikes/extraction/live/collect.log 2>&1 || echo "exit $?" >> spikes/extraction/live/collect.log
+          tail -8 spikes/extraction/live/collect.log
+      - name: GDELT recall checks
+        run: |
+          node spikes/extraction/recall.ts > spikes/extraction/live/recall.md 2>&1 || echo "exit $?" >> spikes/extraction/live/recall.md
+          head -30 spikes/extraction/live/recall.md
+      - name: Commit the results to this branch
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add spikes/extraction/live spikes/extraction/candidates.json
+          git commit -m "Spike T3.3: live GDELT results from the runner"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 5; done

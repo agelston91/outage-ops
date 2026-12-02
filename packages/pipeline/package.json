@@ -10,8 +10,11 @@
     "./build/types": "./src/build/types.ts"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "@mozilla/readability": "^0.6.0",
     "@oo/schema": "*",
     "date-holidays": "^3.40.0",
+    "linkedom": "^0.18.15",
     "zod": "^4.6.7"
   }
 }
