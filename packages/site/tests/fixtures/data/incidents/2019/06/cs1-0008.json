@@ -1,0 +1,36 @@
+{
+  "agent": "slug",
+  "cause": "animal",
+  "cs1_row": 8,
+  "customers": null,
+  "date": "2019-06-21",
+  "date_precision": "day",
+  "duration_min": null,
+  "geo": {
+    "geonames_id": 1850147,
+    "lat": 35.6895,
+    "lon": 139.69171,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "cs1-0008",
+  "origin": "cs1",
+  "place": {
+    "country": "JP",
+    "region": "Kyushu"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "bbc.com",
+      "url": "https://www.bbc.com/news/world-asia-48729110"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "rail"
+  ],
+  "title": "Rogue slug blamed for Japanese railway chaos"
+}

@@ -1,0 +1,32 @@
+{
+  "agent": "snake",
+  "cause": "animal",
+  "cs1_row": 166,
+  "date": "2018-05-28",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4634946,
+    "lat": 35.96064,
+    "lon": -83.92074,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0166",
+  "origin": "cs1",
+  "place": {
+    "city": "Knoxville",
+    "country": "US",
+    "region": "TN"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "wate.com",
+      "url": "http://www.wate.com/news/local-news/snake-causes-over-4000-in-knoxville-to-lose-power/1204292565"
+    }
+  ],
+  "status": "published",
+  "title": "Snake causes over 4000 in Knoxville to lose power"
+}

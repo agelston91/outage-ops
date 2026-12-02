@@ -1,0 +1,91 @@
+---
+// /incident/<id>/: one page per incident file. A merged id sends the reader on to the incident it was merged
+// into; a retracted id says why it was taken down. Every piece of text from a source is escaped by Astro.
+import type { GetStaticPaths } from "astro";
+import type { Incident } from "@oo/schema";
+import Base from "../../layouts/Base.astro";
+import { allIncidents, referenceLabels } from "../../lib/data.ts";
+import { incidentView } from "../../lib/incident.ts";
+import { href } from "../../lib/url.ts";
+
+export const getStaticPaths = (() =>
+  allIncidents().map((incident) => ({ params: { id: incident.id }, props: { incident } }))) satisfies GetStaticPaths;
+
+const { incident } = Astro.props as { incident: Incident };
+const labels = referenceLabels();
+const view = incidentView(incident, labels);
+const keptPath = incident.merged_into ? `incident/${incident.merged_into}/` : undefined;
+---
+
+{
+  incident.status === "merged" && keptPath ? (
+    <Base title={view.title} description={view.description} canonicalPath={keptPath} robots="noindex">
+      <meta slot="head" http-equiv="refresh" content={`0; url=${href(keptPath)}`} />
+      <div class="page prose incident">
+        <h1>{view.title}</h1>
+        <p class="lede">
+          This record is a duplicate. It was merged into <a href={href(keptPath)} data-testid="merged-into">{incident.merged_into}</a>, which
+          holds the outage and its sources.
+        </p>
+      </div>
+    </Base>
+  ) : incident.status === "retracted" ? (
+    <Base title={view.title} description={`Retracted: ${incident.retraction_reason ?? ""}`} robots="noindex">
+      <div class="page prose incident">
+        <h1>{view.title}</h1>
+        <div class="notice" role="note" data-testid="retraction">
+          <h2>Retracted</h2>
+          <p>{incident.retraction_reason}</p>
+          <p>It is no longer on the map, in the scoreboard or in the downloads.</p>
+        </div>
+      </div>
+    </Base>
+  ) : (
+    <Base title={view.title} description={view.description} ogType="article">
+      <article class="page incident">
+        <p class="incident-kicker">
+          <time datetime={incident.date}>{view.dateText}</time>, {view.placeText}
+        </p>
+        <h1>{view.title}</h1>
+        {view.titleEn && <p class="lede" lang="en">In English: {view.titleEn}</p>}
+        <p><a class="button-secondary" href={view.mapHref}>Show on map</a></p>
+
+        <dl class="facts">
+          <div><dt>Date</dt><dd><time datetime={incident.date}>{view.dateText}</time></dd></div>
+          <div><dt>Place</dt><dd>{view.placeText}<br /><span class="hint">{view.precisionText}</span></dd></div>
+          <div><dt>Cause</dt><dd>{view.causeText}</dd></div>
+          <div><dt>Customers without power</dt><dd>{view.customersText}</dd></div>
+          <div><dt>How long</dt><dd>{view.durationText}</dd></div>
+          <div><dt>Facilities hit</dt><dd>{view.facilities.length > 0 ? view.facilities.join(", ") : "None recorded"}</dd></div>
+          {view.fire && <div><dt>Fire</dt><dd>Yes</dd></div>}
+          {view.deaths !== undefined && <div><dt>Deaths</dt><dd>{view.deaths}</dd></div>}
+          {view.notes && <div><dt>Notes</dt><dd>{view.notes}</dd></div>}
+        </dl>
+
+        <section aria-labelledby="sources">
+          <h2 id="sources">Sources</h2>
+          <ol class="sources">
+            {
+              view.sources.map((s) => (
+                <li>
+                  {s.href ? <a href={s.href} rel="noopener">{s.text}</a> : <span>{s.text} <span class="hint">(the link was lost)</span></span>}
+                  <span class="source-meta">
+                    {[s.publisher, s.published].filter(Boolean).join(", ")}
+                    {s.publisher || s.published ? ". " : ""}
+                    Wayback Machine: {s.wayback.href ? <a href={s.wayback.href}>{s.wayback.label}</a> : s.wayback.label}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+
+        <p class="hint">
+          {view.cs1Row !== undefined ? <>From the CyberSquirrel1 archive, row {view.cs1Row}. </> : null}
+          {view.updatedText ? <>Last changed {view.updatedText}. </> : null}
+          Something wrong? <a href={href("about/#contact")}>Tell us</a>.
+        </p>
+      </article>
+    </Base>
+  )
+}

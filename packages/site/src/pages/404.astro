@@ -1,0 +1,15 @@
+---
+import Base from "../layouts/Base.astro";
+import { href } from "../lib/url.ts";
+---
+
+<Base title="Page not found">
+  <div class="page prose">
+    <h1>Page not found</h1>
+    <p class="lede">There is no page at this address.</p>
+    <p>
+      Try <a href={href("")}>the map</a>, <a href={href("scoreboard/")}>the scoreboard</a> or
+      <a href={href("data/")}>the data downloads</a>.
+    </p>
+  </div>
+</Base>

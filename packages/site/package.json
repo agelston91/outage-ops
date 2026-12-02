@@ -2,6 +2,22 @@
   "name": "@oo/site",
   "version": "0.1.0",
   "private": true,
-  "description": "Public static site (Phase 3, docs/PLAN.md). Empty for now.",
-  "type": "module"
+  "description": "The public static site: map, scoreboard, incident and data pages (Astro).",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.7",
+    "@oo/pipeline": "*",
+    "@oo/schema": "*",
+    "astro": "^7.4.14",
+    "maplibre-gl": "^6.20.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.2"
+  }
 }

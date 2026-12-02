@@ -21,22 +21,25 @@ export const HttpUrl = z
   .refine((u) => /^https?:\/\//.test(u), "expected an http(s) link");
 const Id = z.string().regex(ID_PATTERN, "expected cs1-NNNN or YYYYMMDD-xxxxxx");
 
+// The .describe() texts are the data dictionary on the site's Data page (npm run docs:schema).
 export const ArchiveSchema = z
   .object({
-    status: z.enum(["Y", "B", "E", "N"]),
-    url: HttpUrl.optional(),
-    checked: IsoDateOrTime.optional(),
+    status: z
+      .enum(["Y", "B", "E", "N"])
+      .describe("Wayback Machine status: Y saved, B the site blocks archiving, E excluded, N not yet saved."),
+    url: HttpUrl.optional().describe("Link to the saved copy."),
+    checked: IsoDateOrTime.optional().describe("When the status was last checked."),
   })
   .strict();
 
 /** A source needs a link or, for the few archive rows that lost theirs, at least a headline. */
 export const SourceSchema = z
   .object({
-    url: HttpUrl.optional(),
-    title: z.string().min(1).max(300).optional(),
-    publisher: z.string().min(1).optional(),
-    published: IsoDateOrTime.optional(),
-    archive: ArchiveSchema.optional(),
+    url: HttpUrl.optional().describe("Link to the article, post or report. A few archive rows lost theirs and keep only a headline."),
+    title: z.string().min(1).max(300).optional().describe("Headline as published."),
+    publisher: z.string().min(1).optional().describe("Who published it: a news outlet, utility or agency, or the site's domain."),
+    published: IsoDateOrTime.optional().describe("When it was published."),
+    archive: ArchiveSchema.optional().describe("Its copy in the Wayback Machine. Absent: not checked."),
   })
   .strict()
   .refine((s) => s.url !== undefined || s.title !== undefined, { message: "a source needs a url or a title" });
@@ -44,20 +47,27 @@ export const SourceSchema = z
 export const PRECISIONS = ["point", "city", "region", "country"] as const;
 export const GeoSchema = z
   .object({
-    lat: z.number().min(-90).max(90),
-    lon: z.number().min(-180).max(180),
-    precision: z.enum(PRECISIONS),
-    source: z.enum(["geonames", "override", "manual"]),
-    geonames_id: z.number().int().positive().optional(),
+    lat: z.number().min(-90).max(90).describe("Latitude, WGS 84."),
+    lon: z.number().min(-180).max(180).describe("Longitude, WGS 84."),
+    precision: z
+      .enum(PRECISIONS)
+      .describe("How exact the point is: point (the spot), city (the town), region (only the region is known) or country."),
+    source: z
+      .enum(["geonames", "override", "manual"])
+      .describe("Where the point came from: the GeoNames gazetteer, a reviewed correction, or placed by hand."),
+    geonames_id: z.number().int().positive().optional().describe("The GeoNames place the point was taken from."),
   })
   .strict()
   .refine((g) => !(g.lat === 0 && g.lon === 0), { message: "geo at 0,0 is not a place" });
 
 export const PlaceSchema = z
   .object({
-    city: z.string().min(1).optional(),
-    region: z.string().min(1).optional(),
-    country: z.string().regex(/^[A-Z]{2}$/, "expected an ISO 3166-1 alpha-2 country code"),
+    city: z.string().min(1).optional().describe("Town or city, as written in the source."),
+    region: z.string().min(1).optional().describe("State, province or region: a postal code (SC, ON) where one exists."),
+    country: z
+      .string()
+      .regex(/^[A-Z]{2}$/, "expected an ISO 3166-1 alpha-2 country code")
+      .describe("ISO 3166-1 alpha-2 country code. The UK's nations are GB with ENG, SCT, WLS or NIR as the region."),
   })
   .strict();
 
@@ -73,36 +83,57 @@ export const CandidateSchema = z
   })
   .strict();
 
-const IncidentObject = z
+/** The incident fields without the cross-field rules; IncidentSchema adds them. Exported for the data dictionary. */
+export const IncidentObject = z
   .object({
-    id: Id,
-    status: z.enum(["published", "merged", "retracted"]),
-    merged_into: Id.optional(),
-    retraction_reason: z.string().min(1).optional(),
-    date: IsoDate,
-    date_precision: z.enum(["day", "month", "year"]),
-    title: z.string().min(1).max(300),
-    title_en: z.string().min(1).max(300).optional(),
-    cause: z.enum(CAUSES),
-    agent: z.string().min(1).optional(),
-    species: z.string().min(1).optional(),
-    place: PlaceSchema,
-    geo: GeoSchema.optional(),
-    customers: z.number().int().nonnegative().nullable().optional(),
-    duration_min: z.number().nonnegative().nullable().optional(),
-    targets: z.array(z.string().min(1)).optional(),
-    fire: z.boolean().optional(),
-    deaths: z.number().int().nonnegative().optional(),
-    /** CS1's Holiday column: the outage fell on a holiday. */
-    holiday: z.boolean().optional(),
-    notes: z.string().min(1).optional(),
-    sources: z.array(SourceSchema).min(1, "an incident needs at least one source"),
-    origin: z.enum(["cs1", "intake", "tip", "lead", "manual"]),
-    cs1_row: z.number().int().positive().optional(),
-    reviewed_by: z.string().min(1).optional(),
-    updated: IsoDateOrTime.optional(),
+    id: Id.describe("cs1-0001 to cs1-2578 for CyberSquirrel1 archive rows; the date and a hash of the first source for others (20151223-1aceba)."),
+    status: z
+      .enum(["published", "merged", "retracted"])
+      .describe("published; merged into another record that holds the same outage; or retracted, with a reason."),
+    merged_into: Id.optional().describe("For a merged record: the id of the record it was merged into."),
+    retraction_reason: z.string().min(1).optional().describe("For a retracted record: why it was taken down."),
+    date: IsoDate.describe("The local date where the outage began (YYYY-MM-DD)."),
+    date_precision: z.enum(["day", "month", "year"]).describe("How much of the date is known."),
+    title: z.string().min(1).max(300).describe("Headline as published (for archive rows, CyberSquirrel1's Article Title)."),
+    title_en: z.string().min(1).max(300).optional().describe("English translation of the headline, when it isn't in English."),
+    cause: z.enum(CAUSES).describe("What kind of thing cut the power. Each agent belongs to exactly one cause."),
+    agent: z
+      .string()
+      .min(1)
+      .optional()
+      .describe("What did it, within the cause: an animal for animal, otherwise wind, transformer, car, malware and so on."),
+    species: z.string().min(1).optional().describe("More detail on the agent, such as the kind of bird."),
+    place: PlaceSchema.describe("Where it happened."),
+    geo: GeoSchema.optional().describe("Where it sits on the map. Every published incident has one."),
+    customers: z
+      .number()
+      .int()
+      .nonnegative()
+      .nullable()
+      .optional()
+      .describe("Customers without power at the peak. null: looked for, not reported. Absent: not checked."),
+    duration_min: z
+      .number()
+      .nonnegative()
+      .nullable()
+      .optional()
+      .describe("How long the outage lasted, in minutes. null: looked for, not reported. Absent: not checked."),
+    targets: z.array(z.string().min(1)).optional().describe("Facilities that lost power: school, hospital, traffic_signals and so on."),
+    fire: z.boolean().optional().describe("True when a fire was reported."),
+    deaths: z.number().int().nonnegative().optional().describe("People killed."),
+    holiday: z.boolean().optional().describe("CyberSquirrel1's Holiday column: the outage fell on a US federal holiday."),
+    notes: z.string().min(1).optional().describe("Short notes in our own words."),
+    sources: z.array(SourceSchema).min(1, "an incident needs at least one source").describe("Where the outage was reported."),
+    origin: z
+      .enum(["cs1", "intake", "tip", "lead", "manual"])
+      .describe("How it got here: the CyberSquirrel1 archive, news intake, a reader's tip, a lead, or added by hand."),
+    cs1_row: z.number().int().positive().optional().describe("The row in CyberSquirrel1's spreadsheet."),
+    reviewed_by: z.string().min(1).optional().describe("Who approved it."),
+    updated: IsoDateOrTime.optional().describe("When the record last changed."),
   })
   .strict();
+
+export const INCIDENT_FIELDS = Object.keys(IncidentObject.shape) as (keyof typeof IncidentObject.shape)[];
 
 type IncidentShape = z.infer<typeof IncidentObject>;
 

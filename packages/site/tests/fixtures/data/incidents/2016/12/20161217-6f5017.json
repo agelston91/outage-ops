@@ -1,0 +1,67 @@
+{
+  "agent": "malware",
+  "cause": "cyber",
+  "customers": null,
+  "date": "2016-12-17",
+  "date_precision": "day",
+  "duration_min": 60,
+  "geo": {
+    "geonames_id": 703448,
+    "lat": 50.45466,
+    "lon": 30.5238,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20161217-6f5017",
+  "notes": "Industroyer (also called Crash Override) malware opened breakers at a transmission substation, cutting power to part of Kyiv for about an hour. CS1's Human Outages tab names it Ukrenergo's Pivnichna substation.",
+  "origin": "manual",
+  "place": {
+    "city": "Kyiv",
+    "country": "UA"
+  },
+  "sources": [
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20261119152402/https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/"
+      },
+      "published": "2017-06-12",
+      "publisher": "ESET",
+      "title": "Industroyer: Biggest threat to industrial control systems since Stuxnet",
+      "url": "https://www.welivesecurity.com/2017/06/12/industroyer-biggest-threat-industrial-control-systems-since-stuxnet/"
+    },
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20261119152402/https://www.cisa.gov/news-events/alerts/2017/06/12/crashoverride-malware"
+      },
+      "published": "2017-06-12",
+      "publisher": "CISA",
+      "title": "CrashOverride Malware",
+      "url": "https://www.cisa.gov/news-events/alerts/2017/06/12/crashoverride-malware"
+    },
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20170118201525/http://motherboard.vice.com/read/ukrainian-power-station-hacking-december-2016-report"
+      },
+      "publisher": "motherboard.vice.com",
+      "url": "http://motherboard.vice.com/read/ukrainian-power-station-hacking-december-2016-report"
+    },
+    {
+      "archive": {
+        "checked": "2026-12-01",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20261124222400/https://www.wired.com/story/crash-override-malware/"
+      },
+      "publisher": "wired.com",
+      "url": "https://www.wired.com/story/crash-override-malware"
+    }
+  ],
+  "status": "published",
+  "title": "Ukraine power transmission facility hacked, causes outage",
+  "updated": "2026-12-01"
+}

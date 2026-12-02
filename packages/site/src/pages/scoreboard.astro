@@ -1,0 +1,147 @@
+---
+import YearBars from "../components/YearBars.astro";
+import Base from "../layouts/Base.astro";
+import { CAUSE_INFO } from "../lib/causes.ts";
+import { referenceLabels, siteStats } from "../lib/data.ts";
+import { formatCount, formatDate } from "../lib/format.ts";
+import { href } from "../lib/url.ts";
+import { usStateName } from "../lib/us-states.ts";
+
+const stats = siteStats();
+const labels = referenceLabels();
+const share = (n: number) => (stats.total > 0 ? `${((100 * n) / stats.total).toFixed(1)}%` : "0%");
+const causes = CAUSE_INFO.map((c) => ({ ...c, count: stats.byCause[c.cause] }));
+const animals = stats.byAgent.filter((a) => labels.agentCause[a.agent] === "animal").slice(0, 10);
+const countries = stats.byCountry.slice(0, 10).map((c) => ({ ...c, name: labels.countries[c.country] ?? c.country }));
+const states = stats.byUsRegion.slice(0, 10).map((r) => ({ ...r, name: usStateName(r.region) }));
+---
+
+<Base
+  title="Scoreboard"
+  current="scoreboard"
+  description={`${formatCount(stats.total)} power outages counted by cause, animal, year and place, with confirmed cyberattacks next to squirrels.`}
+>
+  <div class="page scoreboard">
+    <h1>Scoreboard</h1>
+    <p class="hero-line">
+      As of <time datetime={stats.asOf}>{formatDate(stats.asOf)}</time>:
+      <strong data-testid="scoreboard-total">{formatCount(stats.total)}</strong> outages
+    </p>
+
+    <section class="ops" aria-labelledby="animal-ops">
+      <h2 id="animal-ops">Animal ops</h2>
+      <p class="section-lede">
+        CyberSquirrel1's classic table: the animals that cut the power most often, and the confirmed cyberattacks that
+        did.
+      </p>
+      <table class="ops-table">
+        <thead>
+          <tr>
+            <th scope="col">Who cut the power</th>
+            <th scope="col" class="count">Outages</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            animals.map((a) => (
+              <tr>
+                <th scope="row">{a.label}</th>
+                <td class="count">{formatCount(a.count)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+        <tbody class="ops-human">
+          <tr data-testid="human-row">
+            <th scope="row">Human (confirmed cyberattacks)</th>
+            <td class="count">{formatCount(stats.byCause.cyber)}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="by-cause">
+      <h2 id="by-cause">By cause</h2>
+      <table class="cause-table">
+        <thead>
+          <tr>
+            <th scope="col">Cause</th>
+            <th scope="col" class="count">Outages</th>
+            <th scope="col" class="count">Share</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            causes.map((c) => (
+              <tr data-cause={c.cause}>
+                <th scope="row">
+                  <span class="swatch" style={`--swatch: ${c.colour}`} aria-hidden="true"></span> {c.label}
+                </th>
+                <td class="count">{formatCount(c.count)}</td>
+                <td class="count">{share(c.count)}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+      <p class="hint">So far the map holds CyberSquirrel1's archive, which recorded animals only, plus the confirmed cyberattacks. Other causes arrive with news intake.</p>
+    </section>
+
+    <section aria-labelledby="by-year">
+      <h2 id="by-year">By year</h2>
+      <YearBars byYear={stats.byYear} />
+    </section>
+
+    <div class="two-up">
+      <section aria-labelledby="by-country">
+        <h2 id="by-country">Top 10 countries</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">Country</th><th scope="col" class="count">Outages</th></tr>
+          </thead>
+          <tbody>
+            {countries.map((c) => <tr><th scope="row">{c.name}</th><td class="count">{formatCount(c.count)}</td></tr>)}
+          </tbody>
+        </table>
+      </section>
+      <section aria-labelledby="by-state">
+        <h2 id="by-state">Top 10 US states</h2>
+        <table>
+          <thead>
+            <tr><th scope="col">State</th><th scope="col" class="count">Outages</th></tr>
+          </thead>
+          <tbody>
+            {states.map((s) => <tr><th scope="row">{s.name}</th><td class="count">{formatCount(s.count)}</td></tr>)}
+          </tbody>
+        </table>
+      </section>
+    </div>
+
+    <section aria-labelledby="facilities">
+      <h2 id="facilities">Facilities hit</h2>
+      <table>
+        <thead>
+          <tr><th scope="col">Facility</th><th scope="col" class="count">Outages</th></tr>
+        </thead>
+        <tbody>
+          {stats.targets.map((t) => <tr><th scope="row">{t.label}</th><td class="count">{formatCount(t.count)}</td></tr>)}
+        </tbody>
+      </table>
+    </section>
+
+    <section aria-labelledby="more">
+      <h2 id="more">Fires, deaths and more</h2>
+      <dl class="figures">
+        <div><dt>Outages with a fire</dt><dd>{formatCount(stats.fires)}</dd></div>
+        <div><dt>Deaths</dt><dd>{formatCount(stats.deaths)}</dd></div>
+        <div><dt>Outages on a US federal holiday</dt><dd>{formatCount(stats.usFederalHolidays)}</dd></div>
+        <div><dt>Customers affected, where reported</dt><dd>{formatCount(stats.customersTotal)}</dd></div>
+      </dl>
+    </section>
+
+    <p class="hint">
+      Every count is of published outages; merged duplicates and retractions are left out.
+      <a href={href("data/")}>Download the data</a> to count it yourself.
+    </p>
+  </div>
+</Base>

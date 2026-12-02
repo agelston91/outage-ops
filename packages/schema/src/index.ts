@@ -6,6 +6,8 @@ export {
   CandidateSchema,
   GeoSchema,
   HttpUrl,
+  INCIDENT_FIELDS,
+  IncidentObject,
   IncidentSchema,
   IsoDate,
   IsoDateOrTime,

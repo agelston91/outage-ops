@@ -1,0 +1,34 @@
+{
+  "agent": "raccoon",
+  "cause": "animal",
+  "cs1_row": 711,
+  "customers": 5000,
+  "date": "2017-03-19",
+  "date_precision": "day",
+  "duration_min": 41,
+  "geo": {
+    "geonames_id": 4302035,
+    "lat": 36.61033,
+    "lon": -88.31476,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0711",
+  "origin": "cs1",
+  "place": {
+    "city": "Murray",
+    "country": "US",
+    "region": "KY"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "murrayledger.com",
+      "url": "http://murrayledger.com/news/raccoon-caused-sunday-outage/article_dfa7781e-0df5-11e7-8a3a-6b7824ee395d.html"
+    }
+  ],
+  "status": "published",
+  "title": "Raccoon caused Sunday outage"
+}

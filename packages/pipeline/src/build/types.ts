@@ -1,0 +1,62 @@
+// Shapes of the files in packages/site/public/data/ (docs/PLAN.md T2.1). Types only, so the site can import them.
+import type { Cause, Geo, Incident, Precision } from "@oo/schema";
+
+/** A published incident, checked to have a place on the map. */
+export type Published = Incident & { status: "published"; geo: Geo };
+
+/** Properties of a point in years/<YYYY>.geojson: what the map's popups, filters and list need. */
+export type IncidentProps = {
+  id: string;
+  date: string;
+  cause: Cause;
+  agent?: string;
+  title: string;
+  /** "Columbia, SC, US": city, region and country code, leaving out the parts that aren't known. */
+  place: string;
+  /** For the country and region filters (T2.4): place can't be split back reliably ("Lisbon, PT" vs "SC, US"). */
+  country: string;
+  region?: string;
+  /** Absent: not checked. null: looked for, not reported. */
+  customers?: number | null;
+  duration_min?: number | null;
+  targets: string[];
+  fire: boolean;
+  precision: Precision;
+};
+
+export type PointFeature<P> = {
+  type: "Feature";
+  geometry: { type: "Point"; coordinates: [lon: number, lat: number] };
+  properties: P;
+};
+export type PointCollection<P> = { type: "FeatureCollection"; features: PointFeature<P>[] };
+
+/** index.json */
+export type SiteIndex = {
+  /** When the files were built (ISO 8601, UTC). */
+  asOf: string;
+  total: number;
+  years: { year: number; count: number; file: string }[];
+  /** Phase 3 (T3.6): when news intake last ran. */
+  lastIntakeRun?: string;
+};
+
+/** stats.json: everything the scoreboard shows, counted over published incidents. */
+export type SiteStats = {
+  asOf: string;
+  total: number;
+  /** Every cause, in CAUSES order, zero included. */
+  byCause: Record<Cause, number>;
+  byAgent: { agent: string; label: string; count: number }[];
+  byYear: { year: number; total: number; byCause: Record<Cause, number> }[];
+  byCountry: { country: string; count: number }[];
+  byUsRegion: { region: string; count: number }[];
+  /** Facilities hit. */
+  targets: { target: string; label: string; count: number }[];
+  fires: number;
+  deaths: number;
+  /** Sum of the customer counts that were reported. */
+  customersTotal: number;
+  /** Outages in the United States on a federal holiday or its observed day. */
+  usFederalHolidays: number;
+};

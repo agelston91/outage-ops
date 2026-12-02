@@ -1,0 +1,27 @@
+---
+// The map and its key. src/map/app.ts starts MapLibre in the browser.
+import { CAUSE_INFO } from "../lib/causes.ts";
+import { siteStats } from "../lib/data.ts";
+import { href } from "../lib/url.ts";
+
+const stats = siteStats();
+const causes = CAUSE_INFO.filter((c) => stats.byCause[c.cause] > 0);
+---
+
+<section class="map-section" aria-label="Map of outages">
+  <div id="oo-map" class="oo-map"></div>
+  <ul class="map-legend" aria-label="Map key">
+    {
+      causes.map((c) => (
+        <li>
+          <span class="swatch" style={`--swatch: ${c.colour}`} aria-hidden="true"></span>
+          {c.label}
+        </li>
+      ))
+    }
+    <li><img src={href("icons/acorn.svg")} alt="" width="18" height="18" />Squirrel</li>
+    <li><span class="swatch swatch-hollow" aria-hidden="true"></span>Approximate location</li>
+    <li><span class="swatch swatch-cluster" aria-hidden="true"></span>Several outages; select to zoom in</li>
+  </ul>
+  <p class="map-note">The <a href="#incident-list">list below the map</a> has the same outages as text.</p>
+</section>

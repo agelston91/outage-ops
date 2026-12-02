@@ -4,5 +4,7 @@
     "allowJs": true,
     "checkJs": false
   },
-  "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts", "scripts/**/*.mjs"]
+  "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts", "packages/*/scripts/**/*.ts", "scripts/**/*.mjs"],
+  // The site runs in the browser and has its own config (DOM types, Astro's module resolution).
+  "exclude": ["packages/site/**"]
 }

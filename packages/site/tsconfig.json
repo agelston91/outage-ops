@@ -1,0 +1,12 @@
+{
+  // Checked by `npm run typecheck` (tsc). .astro files aren't: @astrojs/check needs TypeScript 5 or 6, and this repo
+  // uses 7, so pages keep their logic in src/**/*.ts and the browser tests cover the templates.
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "types": ["node"],
+    "erasableSyntaxOnly": true
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts", "playwright.config.ts"],
+  "exclude": ["dist", ".e2e", ".astro"]
+}

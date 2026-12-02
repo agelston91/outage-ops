@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 1,
+  "customers": 1800,
+  "date": "2020-11-17",
+  "date_precision": "day",
+  "geo": {
+    "geonames_id": 4575352,
+    "lat": 34.00071,
+    "lon": -81.03481,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "cs1-0001",
+  "origin": "cs1",
+  "place": {
+    "city": "Columbia",
+    "country": "US",
+    "region": "SC"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "apnews.com",
+      "url": "https://apnews.com/article/matt-long-columbia-power-outages-south-carolina-55e4941922ad8f3ca621e7abcad81b9e"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrelly situation: Critter causes South Carolina outages"
+}

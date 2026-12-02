@@ -1,0 +1,915 @@
+/*
+  Outage Ops: the colours of street-level grid hardware. Pad-mount transformer green for the frame, galvanized
+  steel for rules, a cool paper ground. The cause colours (src/lib/causes.ts) are kept for data only.
+  Headings and numbers use the DIN-style signage faces the operating systems ship; body text the system face.
+*/
+:root {
+  --paper: #f5f7f4;
+  --panel: #ffffff;
+  --ink: #17231b;
+  --ink-soft: #45544a;
+  --transformer: #33493b;
+  --transformer-deep: #26382c;
+  --transformer-wash: #e3eae5;
+  --steel: #7f8a82;
+  --rule: #cfd6d0;
+  --link: #1f4d2f;
+  --focus: #17231b;
+  --focus-on-dark: #ffffff;
+  --signage: "DIN Alternate", "DIN Condensed", Bahnschrift, "Roboto Condensed", "Arial Narrow", sans-serif;
+  --text: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --measure: 66ch;
+  --gutter: clamp(1rem, 3vw, 2rem);
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: var(--text);
+  font-size: 100%;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--paper);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+}
+
+main:focus {
+  outline: none;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--signage);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--transformer-deep);
+  margin: 0 0 0.5em;
+}
+
+h1 {
+  font-size: 2.25rem;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-top: 2em;
+}
+
+h3 {
+  font-size: 1.125rem;
+  margin-top: 1.5em;
+}
+
+p,
+ul,
+ol,
+dl,
+table {
+  margin: 0 0 1rem;
+}
+
+a {
+  color: var(--link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.prose {
+  max-width: var(--measure);
+}
+
+.page {
+  padding: 2rem var(--gutter) 3rem;
+}
+
+.lede {
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+  max-width: var(--measure);
+}
+
+.numeric {
+  font-family: var(--signage);
+  font-variant-numeric: tabular-nums;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Skip link: off screen until it has focus, then the first thing on the page. */
+.skip-link {
+  position: absolute;
+  left: var(--gutter);
+  top: 0;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: translateY(0.5rem);
+}
+
+/* Header: the transformer-green band. */
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  padding: 0.75rem var(--gutter);
+  background: var(--transformer);
+  color: #ffffff;
+}
+
+.site-header a {
+  color: #ffffff;
+}
+
+.site-header :focus-visible {
+  outline-color: var(--focus-on-dark);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--signage);
+  font-size: 1.3125rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.brand img {
+  width: 2rem;
+  height: 2rem;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav a {
+  display: inline-block;
+  padding: 0.25rem 0;
+  font-family: var(--signage);
+  font-size: 1.125rem;
+  text-decoration: none;
+  border-bottom: 3px solid transparent;
+}
+
+.site-nav a:hover {
+  border-bottom-color: rgb(255 255 255 / 0.5);
+}
+
+.site-nav a[aria-current="page"] {
+  border-bottom-color: #ffffff;
+}
+
+/* Footer: the credits, one click from every page. */
+.site-footer {
+  padding: 1.5rem var(--gutter) 2rem;
+  border-top: 1px solid var(--rule);
+  background: var(--panel);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.site-footer p {
+  max-width: 90ch;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* Tables of counts. */
+table {
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.35rem 1rem 0.35rem 0;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-weight: 600;
+}
+
+td.count,
+th.count {
+  text-align: right;
+}
+
+/* The map page: intro and count, then the filters beside the map, then the list. */
+.explore {
+  --map-height: clamp(360px, 68vh, 760px);
+  padding-bottom: 2rem;
+}
+
+.map-intro {
+  padding: 1.25rem var(--gutter) 0.5rem;
+}
+
+.map-intro h1 {
+  font-size: 1.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.map-intro .lede {
+  margin: 0;
+}
+
+.count-line {
+  margin: 0;
+  padding: 0.25rem var(--gutter) 0.75rem;
+  font-family: var(--signage);
+  font-size: 1.3125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.count-line strong {
+  font-weight: 600;
+  color: var(--transformer-deep);
+}
+
+.count-line span {
+  color: var(--ink-soft);
+}
+
+.explore-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-block: 1px solid var(--rule);
+}
+
+.oo-map {
+  height: var(--map-height);
+  background: #e6e9e6;
+}
+
+.map-error {
+  margin: 0;
+  padding: 3rem var(--gutter);
+  text-align: center;
+  color: var(--ink-soft);
+}
+
+.map-note {
+  margin: 0;
+  padding: 0 var(--gutter) 0.75rem;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+/* Filters */
+.filters-wrap {
+  padding: 0.75rem var(--gutter);
+  background: var(--panel);
+  border-bottom: 1px solid var(--rule);
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  padding-top: 0.75rem;
+}
+
+.filters-toggle {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.4rem 1rem;
+  border: 1px solid var(--transformer);
+  border-radius: 3px;
+  background: var(--panel);
+  color: var(--transformer-deep);
+  cursor: pointer;
+}
+
+.filters[data-collapsed] {
+  display: none;
+}
+
+@media (min-width: 60rem) {
+  .explore-grid {
+    grid-template-columns: 19rem minmax(0, 1fr);
+  }
+
+  .filters-wrap {
+    max-height: var(--map-height);
+    overflow-y: auto;
+    border-bottom: 0;
+    border-right: 1px solid var(--rule);
+  }
+
+  .filters-toggle {
+    display: none;
+  }
+
+  .filters,
+  .filters[data-collapsed] {
+    display: flex;
+    padding-top: 0;
+  }
+}
+
+.filter-group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.filter-group legend,
+.filter-group > label {
+  display: block;
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.filter-group[hidden] {
+  display: none;
+}
+
+.filters select,
+.filters input[type="date"],
+.filters input[type="number"],
+.filters input[type="search"] {
+  width: 100%;
+  margin-bottom: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  font: inherit;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--steel);
+  border-radius: 3px;
+}
+
+.filters select:disabled {
+  color: var(--ink-soft);
+  background: var(--paper);
+}
+
+.date-range {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.15rem;
+  font-size: 0.875rem;
+}
+
+.date-range label {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: baseline;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem 0.2rem 0.45rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--panel);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.chip input {
+  margin: 0;
+  accent-color: var(--transformer);
+}
+
+.chip:has(input:checked) {
+  background: var(--transformer-wash);
+  border-color: var(--transformer);
+}
+
+.chip:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.chip-count {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.hint {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.button-secondary {
+  align-self: flex-start;
+  padding: 0.4rem 0.9rem;
+  font: inherit;
+  color: var(--transformer-deep);
+  background: var(--panel);
+  border: 1px solid var(--transformer);
+  border-radius: 3px;
+  cursor: pointer;
+}
+
+.button-secondary:hover:not(:disabled) {
+  background: var(--transformer-wash);
+}
+
+.button-secondary:disabled {
+  color: var(--ink-soft);
+  border-color: var(--rule);
+  cursor: default;
+}
+
+/* The list under the map */
+.incident-list {
+  padding: 1.5rem var(--gutter) 0;
+}
+
+.list-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.25rem;
+}
+
+.list-head h2 {
+  margin: 0;
+}
+
+.list-status {
+  margin: 0.5rem 0 0.75rem;
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.table-scroll {
+  overflow-x: auto;
+}
+
+.incident-table {
+  width: 100%;
+  font-size: 0.9375rem;
+}
+
+.incident-table th {
+  font-family: var(--signage);
+  font-size: 1rem;
+  white-space: nowrap;
+}
+
+.incident-table td:first-child,
+.incident-table td:nth-child(4),
+.incident-table td.count {
+  white-space: nowrap;
+}
+
+.incident-table td:nth-child(2) {
+  min-width: 18rem;
+  overflow-wrap: anywhere;
+}
+
+.list-pages {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 1.5rem;
+  margin: 0;
+  padding: 0.75rem var(--gutter);
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.map-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 50%;
+  background: var(--swatch, #999999);
+  border: 1.5px solid var(--ink);
+}
+
+.swatch-hollow {
+  background: #ffffff;
+  border: 2.5px solid #d55e00;
+}
+
+.swatch-cluster {
+  width: 1.1rem;
+  height: 1.1rem;
+  background: var(--transformer);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+
+/* Popups are built in the browser (src/map/popup.ts), so they're styled here rather than in a component. */
+.oo-map-popup .maplibregl-popup-content {
+  padding: 0.85rem 1rem 0.75rem;
+  border-radius: 4px;
+  font-family: var(--text);
+  color: var(--ink);
+  box-shadow: 0 2px 10px rgb(23 35 27 / 0.25);
+}
+
+.oo-map-popup .maplibregl-popup-close-button {
+  width: 2rem;
+  height: 2rem;
+  font-size: 1.25rem;
+  color: var(--ink-soft);
+}
+
+.oo-popup-title {
+  margin: 0 1.5rem 0.35rem 0;
+  font-size: 1.0625rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.oo-popup-when {
+  margin: 0 0 0.5rem;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.oo-popup-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.15rem 0.75rem;
+  margin: 0 0 0.5rem;
+  font-size: 0.875rem;
+}
+
+.oo-popup-facts dt {
+  color: var(--ink-soft);
+}
+
+.oo-popup-facts dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.oo-popup-approximate {
+  margin: 0 0 0.5rem;
+  padding-left: 0.6rem;
+  border-left: 3px solid var(--steel);
+  font-size: 0.8125rem;
+  color: var(--ink-soft);
+}
+
+.oo-popup-more {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.oo-popup-list {
+  max-height: 14rem;
+  overflow-y: auto;
+  margin: 0 0 0.5rem;
+  padding-left: 1.1rem;
+  font-size: 0.875rem;
+}
+
+.oo-popup-list li + li {
+  margin-top: 0.35rem;
+}
+
+.oo-popup-list time {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+}
+
+/* Scoreboard */
+.scoreboard section {
+  max-width: 60rem;
+}
+
+.hero-line {
+  margin: 0 0 1.5rem;
+  font-family: var(--signage);
+  font-size: 1.5rem;
+  color: var(--ink-soft);
+}
+
+.hero-line strong {
+  display: block;
+  font-size: 4.5rem;
+  line-height: 1;
+  color: var(--transformer-deep);
+}
+
+.section-lede {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+}
+
+/* CS1's classic table: the scoreboard's one loud element. */
+.ops-table {
+  min-width: min(100%, 26rem);
+  font-size: 1.125rem;
+}
+
+.ops-table th[scope="row"] {
+  font-weight: 400;
+}
+
+.ops-table td.count {
+  font-family: var(--signage);
+  font-size: 1.3125rem;
+  font-weight: 600;
+}
+
+.ops-human th,
+.ops-human td {
+  border-top: 3px solid var(--transformer);
+  border-bottom: 0;
+  padding-top: 0.6rem;
+  font-weight: 600;
+  color: var(--transformer-deep);
+}
+
+.cause-table th[scope="row"] {
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.two-up {
+  display: grid;
+  gap: 0 3rem;
+  grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+  max-width: 60rem;
+}
+
+.figures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  gap: 1rem;
+  max-width: 60rem;
+}
+
+.figures div {
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border-left: 3px solid var(--transformer);
+}
+
+.figures dt {
+  color: var(--ink-soft);
+}
+
+.figures dd {
+  margin: 0.25rem 0 0;
+  font-family: var(--signage);
+  font-size: 2rem;
+  font-weight: 600;
+  color: var(--transformer-deep);
+}
+
+/* The outages-per-year chart */
+.year-bars {
+  margin: 0;
+  padding: 1rem 1rem 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--rule);
+}
+
+.year-bars figcaption {
+  max-width: var(--measure);
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.chart-legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.chart-legend .swatch,
+.cause-table .swatch {
+  border-radius: 2px;
+  border: 0;
+}
+
+.chart-scroll {
+  overflow-x: auto;
+}
+
+.year-bars-svg {
+  display: block;
+  width: 100%;
+  min-width: 36rem;
+  height: auto;
+  margin-top: 0.5rem;
+}
+
+.year-bars-svg text {
+  font-family: var(--text);
+  font-size: 12px;
+  fill: var(--ink-soft);
+}
+
+.year-bars-svg .chart-peak {
+  font-family: var(--signage);
+  font-size: 13px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.chart-grid line {
+  stroke: #e3e8e4;
+  stroke-width: 1;
+}
+
+.chart-baseline {
+  stroke: var(--steel);
+  stroke-width: 1;
+}
+
+.chart-hit {
+  fill: transparent;
+}
+
+.chart-bar:hover .chart-hit {
+  fill: rgb(51 73 59 / 0.06);
+}
+
+.chart-table {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+}
+
+.chart-table summary {
+  cursor: pointer;
+  color: var(--link);
+}
+
+/* Incident pages */
+.incident {
+  max-width: 50rem;
+}
+
+.incident-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--ink-soft);
+  font-family: var(--signage);
+  font-size: 1.125rem;
+}
+
+.incident h1 {
+  overflow-wrap: anywhere;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: minmax(8rem, max-content) 1fr;
+  gap: 0;
+  margin: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.facts div {
+  display: contents;
+}
+
+.facts dt,
+.facts dd {
+  margin: 0;
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.facts dt {
+  color: var(--ink-soft);
+}
+
+.facts dd {
+  overflow-wrap: anywhere;
+}
+
+.sources {
+  padding-left: 1.25rem;
+}
+
+.sources li + li {
+  margin-top: 0.6rem;
+}
+
+.sources a {
+  overflow-wrap: anywhere;
+}
+
+.source-meta {
+  display: block;
+  color: var(--ink-soft);
+  font-size: 0.875rem;
+}
+
+.notice {
+  margin: 1.5rem 0;
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+  border-left: 4px solid var(--ink);
+}
+
+.notice h2 {
+  margin-top: 0;
+}
+
+a.button-secondary {
+  display: inline-block;
+  text-decoration: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

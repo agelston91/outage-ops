@@ -1,0 +1,93 @@
+---
+import FilterPanel from "../components/FilterPanel.astro";
+import { PAGE_SIZE, newestFirst, rowCells } from "../components/IncidentList.ts";
+import MapView from "../components/MapView.astro";
+import Base from "../layouts/Base.astro";
+import { allIncidentProps, referenceLabels, siteIndex } from "../lib/data.ts";
+import { formatCount } from "../lib/format.ts";
+import { href } from "../lib/url.ts";
+import { DEFAULT_STYLE } from "../map/config.ts";
+import type { ExplorerConfig } from "../map/config.ts";
+
+const { total, years } = siteIndex();
+const labels = referenceLabels();
+const config: ExplorerConfig = {
+  styleUrl: import.meta.env.PUBLIC_MAP_STYLE || DEFAULT_STYLE,
+  years: years.map((y) => y.year),
+  labels: { agents: labels.agents, targets: labels.targets },
+  agentCause: labels.agentCause,
+  otherAnimals: Object.keys(labels.agentCause).filter((a) => labels.agentCause[a] === "animal" && a !== "squirrel"),
+};
+// The first page of the list is in the HTML, so the outages read without the script; the script redraws it.
+const firstPage = allIncidentProps().sort(newestFirst).slice(0, PAGE_SIZE).map((p) => rowCells(p, config.labels));
+---
+
+<Base title="Map of power outages and their causes" current="map">
+  <div class="explore" data-config={JSON.stringify(config)}>
+    <div class="map-intro">
+      <h1>Power outages and what caused them</h1>
+      <p class="lede">
+        Outages from the news, each with its cause and sources, starting from the CyberSquirrel1 archive of outages
+        caused by animals.
+      </p>
+    </div>
+    <p class="count-line" aria-live="polite">
+      <strong id="oo-count">{formatCount(total)} outages</strong><span id="oo-count-total"></span>
+    </p>
+    <div class="explore-grid">
+      <FilterPanel />
+      <MapView />
+    </div>
+
+    <section id="incident-list" class="incident-list" aria-labelledby="list-heading">
+      <div class="list-head">
+        <h2 id="list-heading">The outages as a list</h2>
+        <button type="button" id="oo-download-csv" class="button-secondary" disabled>Download CSV of this selection</button>
+        <a href={href("data/")}>All the data</a>
+      </div>
+      <p class="list-status" data-list-status>
+        {`Showing 1 to ${formatCount(firstPage.length)} of ${formatCount(total)}`}
+      </p>
+      <div class="table-scroll">
+        <table class="incident-table">
+          <caption class="visually-hidden">Outages, newest first</caption>
+          <thead>
+            <tr>
+              <th scope="col">Date</th>
+              <th scope="col">Outage</th>
+              <th scope="col">Place</th>
+              <th scope="col">Cause</th>
+              <th scope="col" class="count">Customers</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              firstPage.map((c) => (
+                <tr>
+                  <td><time datetime={c.date}>{c.dateText}</time></td>
+                  <td><a href={c.href}>{c.title}</a></td>
+                  <td>{c.place}</td>
+                  <td>{c.cause}</td>
+                  <td class="count">{c.customers}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+      <nav class="list-pages" aria-label="Pages of the list">
+        <button type="button" class="button-secondary" data-list-newer disabled>Newer</button>
+        <button type="button" class="button-secondary" data-list-older disabled={total <= PAGE_SIZE}>Older</button>
+      </nav>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { startExplorer } from "../map/app.ts";
+
+  const root = document.querySelector<HTMLElement>("[data-config]");
+  if (root?.dataset.config) {
+    startExplorer(JSON.parse(root.dataset.config)).catch((error: unknown) => console.error("The page could not start", error));
+  }
+</script>

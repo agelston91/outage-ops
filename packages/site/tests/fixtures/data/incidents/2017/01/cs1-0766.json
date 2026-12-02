@@ -1,0 +1,33 @@
+{
+  "agent": "squirrel",
+  "cause": "animal",
+  "cs1_row": 766,
+  "customers": 9000,
+  "date": "2017-01-27",
+  "date_precision": "day",
+  "duration_min": 90,
+  "geo": {
+    "lat": 28.03947,
+    "lon": -81.9498,
+    "precision": "city",
+    "source": "override"
+  },
+  "id": "cs1-0766",
+  "origin": "cs1",
+  "place": {
+    "city": "North Lakeland",
+    "country": "US",
+    "region": "FL"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "Y"
+      },
+      "publisher": "theledger.com",
+      "url": "http://www.theledger.com/news/20170127/squirrel-causes-9000-customers-to-lose-power-in-north-lakeland"
+    }
+  ],
+  "status": "published",
+  "title": "Squirrel causes 9,000 customers to lose power in North Lakeland"
+}

@@ -1,0 +1,59 @@
+Parts of this page are adapted from CyberSquirrel1's data handbook (`CS1_Docs`, in the [CyberSquirrel1 archive](https://archive.org/details/cybersquirrel1)) by Space Rogue and Jericho, under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+## What counts as an outage
+
+An outage here is a loss of electric power that a utility, a news outlet or a government agency reported, with a date and a place. Each one has a cause from a fixed list (animals; weather and falling trees; equipment failure and human error; vehicles and digging; planned work and safety shutoffs; demand and supply shortfalls; theft, vandalism and attacks; confirmed cyberattacks; other known causes; cause not reported) and, within it, what did it: a squirrel, the wind, a transformer, a car. Each of those belongs to exactly one cause, so a squirrel is never weather.
+
+Not counted: television and sports "blackouts", a team's "power outage" on the field, app and website outages, and phone or internet outages with no power cut behind them.
+
+## Where the outages come from
+
+So far, two places:
+
+- the CyberSquirrel1 archive: 2,578 outages caused by animals, from 1937 to 2020, most of them from 2013 to 2018, collected by Space Rogue, Jericho and Mathew Harper. 2017 is its most complete year; collection tailed off during 2018.
+- confirmed cyberattacks that cut the power, from CyberSquirrel1's list of "human" outages, with each date and figure checked against official reports.
+
+Next comes a search of the news every six hours (the GDELT Project and Google Alerts). A language model reads each candidate article and suggests the fields; nothing is published until a person has approved it.
+
+## What a person checks
+
+Before an outage goes on the map, a person checks:
+
+- that the source describes a real loss of power;
+- the date, which is the local date where the outage began;
+- the place, against the map;
+- the cause, and what did it;
+- the customers affected and how long it lasted, as the source states them, or "not reported" when it doesn't say;
+- that it isn't on the map already: several articles about one outage become one outage with every source, and the biggest customer count.
+
+As CyberSquirrel1's handbook advised, vague wording is recorded as not reported rather than guessed.
+
+## How outages are placed
+
+Places come from the [GeoNames](https://www.geonames.org/) gazetteer, used offline, or from a correction a person reviewed. Nothing is placed at 0,0. Each point says how exact it is:
+
+- **town**: at the town or city the source names;
+- **region**: only the state or region is known, so the point is the region's largest town, drawn hollow on the map;
+- **country**: only the country is known, so the point is its capital, drawn hollow.
+
+Where an archive row's place was misspelt, ambiguous or filed under the wrong country, a person chose the place by hand. Those choices are listed in the project's `data/overrides/geocode.csv`.
+
+## Archiving
+
+Every source should have a copy in the Internet Archive's [Wayback Machine](https://web.archive.org/), so the outage can still be checked after the original page goes. Each source keeps CyberSquirrel1's code for its copy: saved (Y), the site blocks archiving (B), excluded at the site's request (E) or not yet saved (N). Sources not yet saved are tried again.
+
+## Corrections
+
+If something here is wrong, [tell us](../about/#contact). Corrections are made in the open: every change is a commit in the project's history. An outage that turns out not to be one is retracted, with the reason, rather than deleted, and listed on the [Data page](../data/).
+
+<h2 id="archive">Changes to the CyberSquirrel1 archive</h2>
+
+The archive is kept exactly as released, checked by its checksums. To map it, its rows were changed like this:
+
+- 59 spellings of animals became 41 animals, and every row got the cause "animals". "Unknown" and "Animal" mean an animal nobody identified, not an unknown cause.
+- 66 spellings of countries became ISO country codes. Scotland, England, Wales and Northern Ireland are the United Kingdom, with the nation as the region.
+- Regions filed under the wrong country were moved (Canadian provinces under the United States, an "NB" that meant Nebraska, Guam and Puerto Rico).
+- 8 rows that repeated another row (same link, date, animal and town) were merged into it; their pages send readers to the row they repeated.
+- Every place got coordinates: 95% of the outages are placed at their town, and 337 places were set by hand.
+- Customer counts and durations became numbers, keeping blank (not checked) and "-" (not reported) apart.
+- Fires and deaths were read from the notes.

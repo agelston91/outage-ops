@@ -1,0 +1,146 @@
+// npm run build:data [-- --data-dir <dir>] [--reference-dir <dir>] [--out-dir <dir>]
+// Builds the files the site reads (docs/DESIGN.md › Files the site reads) from data/incidents/
+// into packages/site/public/data/ (git-ignored). Same incidents and same `now`: same bytes.
+import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { join, relative, resolve, sep } from "node:path";
+import { fileURLToPath } from "node:url";
+import { loadReference } from "@oo/schema";
+import type { Incident, Place } from "@oo/schema";
+import { isMainModule } from "../main.ts";
+import { listJsonFiles, validateIncidents } from "../validate.ts";
+import { incidentsCsv } from "./csv.ts";
+import { buildStats } from "./stats.ts";
+import type { IncidentProps, PointCollection, PointFeature, Published, SiteIndex } from "./types.ts";
+
+export type BuildSummary = { total: number; years: number; warnings: string[] };
+export type BuildOptions = {
+  dataDir: string;
+  outDir: string;
+  now: Date;
+  /** Defaults to <dataDir>/reference. */
+  referenceDir?: string;
+  /** A year file bigger than this gives a warning: the map loads whole year files. */
+  maxYearBytes?: number;
+};
+
+export const MAX_YEAR_BYTES = 2 * 1024 * 1024;
+
+/** "Columbia, SC, US": the parts of a place that are known. */
+export const placeLabel = (p: Place) => [p.city, p.region, p.country].filter(Boolean).join(", ");
+
+/** Every incident under <dataDir>/incidents, after the same checks as npm run validate; throws naming the bad files. */
+export function readIncidents(dataDir: string, referenceDir = join(dataDir, "reference")): { file: string; incident: Incident }[] {
+  const { errors } = validateIncidents(dataDir, referenceDir);
+  if (errors.length > 0) {
+    const shown = errors.slice(0, 20).join("\n");
+    throw new Error(`${errors.length} problem(s) in ${join(dataDir, "incidents")}:\n${shown}${errors.length > 20 ? "\n…" : ""}`);
+  }
+  return listJsonFiles(join(dataDir, "incidents")).map((path) => ({
+    file: relative(dataDir, path).split(sep).join("/"),
+    incident: JSON.parse(readFileSync(path, "utf8")) as Incident,
+  }));
+}
+
+const byDateThenId = (a: Incident, b: Incident) =>
+  a.date < b.date ? -1 : a.date > b.date ? 1 : a.id < b.id ? -1 : a.id > b.id ? 1 : 0;
+
+/** Published incidents in date then id order; one without a usable point fails the build. */
+export function publishedIncidents(files: { file: string; incident: Incident }[]): Published[] {
+  return files
+    .filter(({ incident }) => incident.status === "published")
+    .map(({ file, incident }) => {
+      const { geo } = incident;
+      if (!geo) throw new Error(`${file}: a published incident needs geo`);
+      if (geo.lat === 0 && geo.lon === 0) throw new Error(`${file}: placed at 0,0, which is not a place`);
+      return incident as Published;
+    })
+    .sort(byDateThenId);
+}
+
+export function incidentProps(i: Published): IncidentProps {
+  return {
+    id: i.id,
+    date: i.date,
+    cause: i.cause,
+    ...(i.agent !== undefined ? { agent: i.agent } : {}),
+    title: i.title,
+    place: placeLabel(i.place),
+    country: i.place.country,
+    ...(i.place.region !== undefined ? { region: i.place.region } : {}),
+    ...(i.customers !== undefined ? { customers: i.customers } : {}),
+    ...(i.duration_min !== undefined ? { duration_min: i.duration_min } : {}),
+    targets: i.targets ?? [],
+    fire: i.fire ?? false,
+    precision: i.geo.precision,
+  };
+}
+
+const point = <P>(i: Published, properties: P): PointFeature<P> => ({
+  type: "Feature",
+  geometry: { type: "Point", coordinates: [i.geo.lon, i.geo.lat] },
+  properties,
+});
+const collection = <P>(features: PointFeature<P>[]): PointCollection<P> => ({ type: "FeatureCollection", features });
+const pretty = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
+const compact = (value: unknown) => `${JSON.stringify(value)}\n`;
+const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+
+export async function buildSiteData(opts: BuildOptions): Promise<BuildSummary> {
+  const referenceDir = opts.referenceDir ?? join(opts.dataDir, "reference");
+  const ref = loadReference(referenceDir);
+  const published = publishedIncidents(readIncidents(opts.dataDir, referenceDir));
+  const asOf = opts.now.toISOString().replace(/\.\d{3}Z$/, "Z");
+  const maxYearBytes = opts.maxYearBytes ?? MAX_YEAR_BYTES;
+  const warnings: string[] = [];
+
+  const yearsDir = join(opts.outDir, "years");
+  mkdirSync(yearsDir, { recursive: true });
+  for (const name of readdirSync(yearsDir)) if (/^\d{4}\.geojson$/.test(name)) rmSync(join(yearsDir, name));
+
+  const byYear = new Map<number, Published[]>();
+  for (const i of published) {
+    const year = Number(i.date.slice(0, 4));
+    const list = byYear.get(year);
+    if (list) list.push(i);
+    else byYear.set(year, [i]);
+  }
+  const years: SiteIndex["years"] = [];
+  for (const [year, incidents] of [...byYear].sort(([a], [b]) => a - b)) {
+    const file = `years/${year}.geojson`;
+    const text = compact(collection(incidents.map((i) => point(i, incidentProps(i)))));
+    writeFileSync(join(opts.outDir, file), text);
+    const bytes = Buffer.byteLength(text);
+    if (bytes > maxYearBytes) warnings.push(`${file} is ${mb(bytes)}, over the ${mb(maxYearBytes)} a year file should stay under (see T5.3)`);
+    years.push({ year, count: incidents.length, file });
+  }
+
+  const index: SiteIndex = { asOf, total: published.length, years };
+  writeFileSync(join(opts.outDir, "index.json"), pretty(index));
+  writeFileSync(join(opts.outDir, "stats.json"), pretty(buildStats(published, ref, asOf)));
+  writeFileSync(join(opts.outDir, "outages.csv"), incidentsCsv(published));
+  writeFileSync(join(opts.outDir, "outages.geojson"), compact(collection(published.map((i) => point(i, i)))));
+  return { total: published.length, years: years.length, warnings };
+}
+
+if (isMainModule(import.meta.url)) {
+  const root = fileURLToPath(new URL("../../../../", import.meta.url));
+  const flag = (name: string) => {
+    const k = process.argv.indexOf(name);
+    if (k < 0) return undefined;
+    const value = process.argv[k + 1];
+    if (!value || value.startsWith("--")) throw new Error(`${name} needs a folder`);
+    return resolve(value);
+  };
+  const dataDir = flag("--data-dir") ?? join(root, "data");
+  const outDir = flag("--out-dir") ?? join(root, "packages/site/public/data");
+  // SOURCE_DATE_EPOCH (seconds) pins asOf, for reproducible builds.
+  const epoch = process.env.SOURCE_DATE_EPOCH;
+  const summary = await buildSiteData({
+    dataDir,
+    outDir,
+    now: epoch ? new Date(Number(epoch) * 1000) : new Date(),
+    ...(flag("--reference-dir") ? { referenceDir: flag("--reference-dir") as string } : {}),
+  });
+  console.log(`${summary.total} published incidents in ${summary.years} year files, written to ${outDir}`);
+  for (const warning of summary.warnings) console.warn(`warning: ${warning}`);
+}

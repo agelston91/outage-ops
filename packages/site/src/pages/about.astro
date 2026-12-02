@@ -1,0 +1,45 @@
+---
+import { Content as AboutText } from "../content/pages/about.md";
+import Base from "../layouts/Base.astro";
+import { REPO_URL } from "../lib/site.ts";
+import { href } from "../lib/url.ts";
+---
+
+<Base title="About" current="about" description="Where this map comes from: the CyberSquirrel1 archive by Space Rogue, and why confirmed cyberattacks sit next to squirrels.">
+  <div class="page prose">
+    <h1>About</h1>
+    <p class="lede">An open map of power outages and what caused them, built on the CyberSquirrel1 archive.</p>
+
+    <AboutText />
+
+    <h2 id="tips">Send a tip</h2>
+    <p>
+      Seen a power outage in the news that isn't on the map, or a cyberattack that cut the power?
+      {
+        REPO_URL ? (
+          <>
+            <a href={`${REPO_URL}/issues/new`}>Open an issue</a> in the project's repository with a link to the story,
+            the date and the place. A person checks every tip before it goes on the map.
+          </>
+        ) : (
+          <>Send the link to the story, with the date and the place, through the project's repository. A person checks every tip before it goes on the map.</>
+        )
+      }
+    </p>
+
+    <h2 id="contact">Contact</h2>
+    <p>
+      {
+        REPO_URL ? (
+          <>
+            Corrections, questions and tips go to the <a href={`${REPO_URL}/issues`}>project's issues</a>. The code
+            and the data are in <a href={REPO_URL}>the same repository</a>.
+          </>
+        ) : (
+          <>Corrections, questions and tips go to the issues of the project's repository, where the code and the data are.</>
+        )
+      }
+      How corrections are made is on <a href={href("methodology/#corrections")}>How the data is made</a>.
+    </p>
+  </div>
+</Base>
