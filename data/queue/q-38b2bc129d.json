@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kens5.com/article/news/local/raccoon-causes-power-outage-in-seguin-animal-critter-texas/273-a4c26cf3-cdd2-41d2-9c69-17d26e8b570b",
+      "published": "2022-10-02T18:48:36Z",
+      "publisher": "KENS 5",
+      "title": "Raccoon causes power outage in Seguin",
+      "url": "https://www.kens5.com/article/news/local/raccoon-causes-power-outage-in-seguin-animal-critter-texas/273-a4c26cf3-cdd2-41d2-9c69-17d26e8b570b",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.ksat.com/news/local/2022/10/04/another-raccoon-knocked-out-power-to-significant-portion-of-seguin",
+      "published": "2022-10-04T13:04:12.499Z",
+      "publisher": "KSAT",
+      "title": "Another raccoon knocked out power to significant portion of Seguin",
+      "url": "https://www.ksat.com/news/local/2022/10/04/another-raccoon-knocked-out-power-to-significant-portion-of-seguin/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2022-10-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "made its way into a substation transformer resulting in the outage around midnight Saturday",
+      "Nearly half of Seguin is currently without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Seguin",
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4727756,
+        "lat": 29.56884,
+        "lon": -97.96473,
+        "name": "Seguin",
+        "population": 27864,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4727756,
+      "lat": 29.56884,
+      "lon": -97.96473,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-38b2bc129d"
+}

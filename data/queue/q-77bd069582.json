@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://digital-release.wreg.com/news/local/mlgw-customers-left-without-power-near-poplar-corridor",
+      "published": "2024-09-20T13:25:28+00:00",
+      "publisher": "WREG.com",
+      "title": "Squirrel causes over 10K customers to lose power: MLGW",
+      "url": "https://digital-release.wreg.com/news/local/mlgw-customers-left-without-power-near-poplar-corridor/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.actionnews5.com/2024/09/20/squirrel-causes-10k-mlgw-customers-lose-power",
+      "published": "2024-09-20T16:26:12.772Z",
+      "publisher": "Action News 5",
+      "title": "Squirrel causes 10k MLGW customers to lose power",
+      "url": "https://www.actionnews5.com/2024/09/20/squirrel-causes-10k-mlgw-customers-lose-power/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://localmemphis.com/article/news/local/mlgw-power-outage-memphis-squirrel-blamed/522-4be020e8-10d1-46b4-a862-cdb617fa6742",
+      "publisher": "Local Memphis",
+      "title": "MLGW power outage Memphis squirrel blamed",
+      "url": "https://localmemphis.com/article/news/local/mlgw-power-outage-memphis-squirrel-blamed/522-4be020e8-10d1-46b4-a862-cdb617fa6742",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 10519,
+    "date": "2024-09-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A squirrel took out a circuit breaker at one of our substations this morning",
+      "A total of 10,519 customers were left in the dark"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Memphis",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4641239,
+        "lat": 35.14953,
+        "lon": -90.04898,
+        "name": "Memphis",
+        "population": 633104,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4641239,
+      "lat": 35.14953,
+      "lon": -90.04898,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-77bd069582"
+}

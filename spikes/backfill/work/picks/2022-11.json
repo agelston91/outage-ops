@@ -1,0 +1,93 @@
+{
+  "unit": "2022-11",
+  "searches": 32,
+  "weeks": {
+    "2022-W44": {
+      "pick": {
+        "date": "2022-11-02",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Floyd County",
+          "region": "IN",
+          "country": "US"
+        },
+        "customers": 9500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "the cause was a squirrel in a substation",
+          "around 9,500 customers in Floyd County, Indiana didn't have power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.whas11.com/article/news/local/indiana/power-floyd-county-duke-energy-indiana/417-87e7afc4-8c24-4842-9cf1-d658b9b65971",
+            "title": "Indiana customers have energy again, Duke Energy says",
+            "publisher": "WHAS11",
+            "published": "2022-11-02T20:59:40Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Around 9,500 Duke Energy customers, restored the same day; only lead for the week",
+        "runners_up": []
+      }
+    },
+    "2022-W45": {
+      "pick": {
+        "date": "2022-11-10",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Pulaski County",
+          "region": "KY",
+          "country": "US"
+        },
+        "customers": 2100,
+        "customers_unit": "customers",
+        "duration_min": 150,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "lasted about two and a half hours and affected around 2,100 members",
+          "confirmed that a Thursday power disruption was caused by a squirrel"
+        ],
+        "articles": [
+          {
+            "url": "https://news.yahoo.com/squirrel-caused-thursday-power-problems-232600309.html",
+            "title": "Squirrel caused Thursday power problems for some Pulaskians",
+            "publisher": "Yahoo News (Commonwealth Journal)",
+            "published": "2022-11-10T23:26:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "About 2,100 South Kentucky RECC members for 2.5 hours; next best Falmouth ME 880 customers (squirrel)",
+        "runners_up": [
+          {
+            "date": "2022-11-13",
+            "place": "Falmouth, ME, US",
+            "animal": "squirrel",
+            "customers": 880,
+            "url": "https://www.pressherald.com/2022/11/13/power-outage-restored-in-falmouth/",
+            "title": "Squirrel blamed for power outage in Falmouth Sunday morning"
+          }
+        ]
+      }
+    },
+    "2022-W46": {
+      "pick": null,
+      "why_empty": "No leads; about 6 standard and extended searches (squirrel, bird, raccoon, snake, international) found no animal outage dated 14-20 Nov 2022"
+    },
+    "2022-W47": {
+      "pick": null,
+      "why_empty": "No leads; about 6 standard and extended searches (Thanksgiving week, several animals, international) found only 2021 or undated stories"
+    }
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "unit": "2024-05",
+  "searches": 15,
+  "weeks": {
+    "2024-W18": { "pick": null, "why_empty": "No leads. About 10 searches (animal, squirrel, raccoon, snake, bird, rodent; US, Canada, UK, Asia; two extended) found no readable animal-caused outage on 29 April to 5 May 2024; a Verona WI raccoon outage dated 30 April was 2021 and a 5 May NC snake outage was 2025" },
+    "2024-W19": {
+      "pick": {
+        "date": "2024-05-06", "date_basis": "text", "agent": "unidentified", "animal_text": "small animal",
+        "place": { "city": "Greenwich", "region": "NY", "country": "US" },
+        "customers": 4800, "customers_unit": "customers", "duration_min": null, "targets": [], "fire": false,
+        "cause_suspected": true, "confidence": 0.7,
+        "evidence": ["A small animal getting into a substation is to blame for damage", "the creature is the likely culprit for the trouble at the substation"],
+        "articles": [
+          { "url": "https://www.timesunion.com/news/article/power-outages-reported-saratoga-county-19441165.php", "title": "Animal in substation likely caused outages in Saratoga, Washington counties", "publisher": "Times Union", "published": "2024-05-06T09:02:59Z", "read": true }
+        ],
+        "rank_note": "4,800 National Grid customers lost power early Monday (restored 5:30 a.m.), spokesman called the animal the likely culprit; next best 1,560 (bird, West Shore BC)",
+        "runners_up": [{ "date": "2024-05-06", "place": "West Shore, BC, CA", "animal": "bird", "customers": 1560, "url": "https://cheknews.ca/bird-hitting-power-lines-knocks-out-power-traffic-lights-for-some-in-west-shore-1200780/", "title": "Power restored to most after earlier outage due to bird hitting wires: BC Hydro" }]
+      }
+    },
+    "2024-W20": {
+      "pick": {
+        "date": "2024-05-15", "date_basis": "text", "agent": "squirrel", "animal_text": "squirrel",
+        "place": { "city": "Toronto", "region": "ON", "country": "CA" },
+        "customers": 6500, "customers_unit": "customers", "duration_min": 187, "targets": [], "fire": false,
+        "cause_suspected": false, "confidence": 0.95,
+        "evidence": ["when the animal came into contact with power equipment", "about 6,500 customers were affected"],
+        "articles": [
+          { "url": "https://cfjctoday.com/2024/05/15/power-restored-after-squirrel-causes-outage-affecting-thousands-toronto-hydro/", "title": "Power restored after squirrel causes outage affecting thousands: Toronto Hydro", "publisher": "CFJC Today Kamloops", "published": "2024-05-15T18:50:47+00:00", "read": true },
+          { "url": "https://amp.cbc.ca/lite/story/1.7204934", "title": "Power restored after squirrel sparks Toronto outage", "publisher": "CBC News", "published": "2024-05-15", "read": true },
+          { "url": "https://globalnews.ca/video/10499101/power-restored-to-thousands-in-toronto-after-squirrel-knocks-out-power/", "title": "Power restored to thousands in Toronto after squirrel knocks out power", "publisher": "Global News", "read": false }
+        ],
+        "rank_note": "6,500 Toronto Hydro customers, 10:23 a.m. to 1:30 p.m.; only lead of the week (a UGA-area Athens GA squirrel outage on 19-20 May, under 2,000, was not read)",
+        "runners_up": []
+      }
+    },
+    "2024-W21": {
+      "pick": {
+        "date": "2024-05-22", "date_basis": "text", "agent": "beaver", "animal_text": "beaver",
+        "place": { "city": "Portland", "region": "OR", "country": "US" },
+        "customers": 33000, "customers_unit": "people", "duration_min": null, "targets": [], "fire": false,
+        "cause_suspected": false, "confidence": 0.85,
+        "evidence": ["The beaver chewed through a tree that made contact with a transmission line", "left more than 33,000 people without power Wednesday afternoon"],
+        "articles": [
+          { "url": "https://www.yahoo.com/news/pacific-power-reports-outage-impacting-233533968.html", "title": "Pacific Power outage that impacted 33K customers caused by beaver chewing through tree", "publisher": "Yahoo News (KOIN)", "published": "2024-05-22T23:35:33Z", "read": true },
+          { "url": "https://chronline.com/stories/beaver-causes-power-outage-in-portland-overcoming-safeguards-against-wildlife-interference,340861", "title": "Beaver causes power outage in Portland, overcoming safeguards against 'wildlife interference'", "publisher": "The Daily Chronicle", "published": "2024-05-23T17:29:47-07:00", "read": true }
+        ],
+        "rank_note": "33,000 people for a few hours (restored before 5 p.m.); next best 20,000+ customers (animal, Huntsville AL); the beaver felled a tree onto a transmission line, an indirect animal cause",
+        "runners_up": [
+          { "date": "2024-05-21", "place": "Huntsville, AL, US", "animal": "snake", "customers": 20000, "url": "https://www.waff.com/2024/05/22/huntsville-utilities-working-restore-power-after-outage/", "title": "Huntsville Utilities: Animal behind large outage late Tuesday night" },
+          { "date": "2024-05-20", "place": "Hendersonville, TN, US", "animal": "bird", "customers": 7000, "url": "https://www.wsmv.com/2024/05/20/nes-working-restore-power-thousands-hendersonville/", "title": "Power restored in Hendersonville after bird made contact with power equipment, NES says" }
+        ]
+      }
+    },
+    "2024-W22": {
+      "pick": {
+        "date": "2024-06-01", "date_basis": "text", "agent": "bird", "animal_text": "bird",
+        "place": { "city": "Douglas County", "region": "NV", "country": "US" },
+        "customers": 14384, "customers_unit": "customers", "duration_min": 191, "targets": ["traffic_signals"], "fire": false,
+        "cause_suspected": true, "confidence": 0.8,
+        "evidence": ["appears to have been caused by a bird, NV Energy spokeswoman Meghin Delaney said", "affected by the 8:06 p.m. outage was 14,384. Power was restored by 11:17 p.m."],
+        "articles": [
+          { "url": "https://www.recordcourier.com/news/2024/jun/02/power-restored-to-most-of-douglas-after-saturday-night-outage", "title": "Bird believed to have caused Saturday night outage that affected half of Douglas", "publisher": "The Record-Courier", "read": true }
+        ],
+        "rank_note": "14,384 NV Energy customers for about 3 hours 11 minutes, half of Douglas County; the only lead of the week",
+        "runners_up": []
+      }
+    }
+  }
+}

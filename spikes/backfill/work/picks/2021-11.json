@@ -1,0 +1,95 @@
+{
+  "unit": "2021-11",
+  "searches": 42,
+  "weeks": {
+    "2021-W44": {
+      "pick": null,
+      "why_empty": "no leads; about 4 searches (squirrel, bird, raccoon, general) found nothing dated 1-7 Nov 2021"
+    },
+    "2021-W45": {
+      "pick": {
+        "date_basis": "text",
+        "targets": [
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2021-11-09",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Charleston",
+          "region": "SC",
+          "country": "US"
+        },
+        "customers": 1078,
+        "customers_unit": "customers",
+        "duration_min": 120,
+        "confidence": 0.9,
+        "evidence": [
+          "In total, 1,078 customers were affected, Dominion spokesman Paul Fischer said.",
+          "The incident was caused by a squirrel that made contact"
+        ],
+        "articles": [
+          {
+            "url": "https://www.postandcourier.com/news/squirrel-knocks-out-power-to-hundreds-in-downtown-charleston/article_5fc58dc4-416d-11ec-bd96-f705662ed9db.html",
+            "title": "Squirrel knocks out power to hundreds in downtown Charleston",
+            "publisher": "The Post and Courier",
+            "published": "2021-11-09T10:25:00-05:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only lead: 1,078 customers for about 2 hours; a hotel lost power",
+        "runners_up": []
+      }
+    },
+    "2021-W46": {
+      "pick": null,
+      "why_empty": "no leads; about 4 searches (dated Nov 15-21, squirrel/bird/raccoon) found nothing"
+    },
+    "2021-W47": {
+      "pick": {
+        "date_basis": "text",
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2021-11-25",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Gastonia",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": 911,
+        "customers_unit": "customers",
+        "duration_min": 73,
+        "confidence": 0.9,
+        "evidence": [
+          "The outage was due to a squirrel, according to the city.",
+          "impacting approximately 911 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wbtv.com/2021/11/25/squirrel-temporarily-knocks-out-power-over-900-gastonia/",
+            "title": "Squirrel temporarily knocks out power to over 900 in Gastonia",
+            "publisher": "WBTV",
+            "published": "2021-11-25T15:20:41.036Z",
+            "read": true
+          }
+        ],
+        "rank_note": "911 customers for 73 minutes on Thanksgiving; next best Charlevoix MI ~200 households. Unverified bigger leads: Parkersburg WV squirrel (~2,500, late Nov) and a California bird flock (3,500), both only in a vendor press release",
+        "runners_up": [
+          {
+            "date": "2021-11-25",
+            "place": "Charlevoix, MI, US",
+            "animal": "squirrel",
+            "customers": 200,
+            "url": "https://news.yahoo.com/thanksgiving-day-power-outage-thanks-110031786.html",
+            "title": "Thanksgiving day power outage thanks to a squirrel"
+          }
+        ]
+      }
+    }
+  }
+}

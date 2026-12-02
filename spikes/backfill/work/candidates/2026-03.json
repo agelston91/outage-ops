@@ -1,0 +1,47 @@
+{
+  "unit": "2026-03",
+  "candidates": [
+    {
+      "week": "2026-W11",
+      "date": "2026-03-09",
+      "place": "Nashville, TN, US",
+      "animal": "squirrel",
+      "customers": 3600,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wsmv.com/2026/03/09/squirrel-caused-power-outage-that-impacted-thousands-nashville/",
+      "title": "Squirrel caused power outage that impacted thousands in Nashville",
+      "status": "pick",
+      "note": "NES breaker"
+    },
+    {
+      "week": "2026-W11",
+      "date": "2026-03-10",
+      "place": "Stillwater, OK, US",
+      "animal": "lizard",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.newson6.com/tulsa-oklahoma-news/osu-lizard-in-power-distribution-switch-causes-power-outage",
+      "title": "OSU: Lizard in power distribution switch causes power outage",
+      "status": "runner_up",
+      "note": "single building/campus, not read"
+    },
+    {
+      "week": "2026-W13",
+      "date": "2026-03-29",
+      "place": "Gatineau, QC, CA",
+      "animal": "raccoon",
+      "customers": 10700,
+      "duration_min": 645,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec/",
+      "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+      "status": "pick",
+      "note": "Hydro-Quebec substation"
+    }
+  ]
+}

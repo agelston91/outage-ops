@@ -1,0 +1,151 @@
+{
+  "unit": "2024-11",
+  "candidates": [
+    {
+      "week": "2024-W46",
+      "date": "2024-11-13",
+      "place": "Jenks, OK, US",
+      "animal": "squirrel",
+      "customers": 3000,
+      "duration_min": null,
+      "targets": [
+        "school"
+      ],
+      "fire": false,
+      "url": "https://www.thetendistrict.com/jenks/squirrel-causes-widespread-power-outage-in-downtown-jenks",
+      "title": "Squirrel Causes Widespread Power Outage in Downtown Jenks",
+      "status": "pick",
+      "note": "News On 6 original is 404; read The Ten District repost (dated 2025-09-09); date from News On 6 id timestamp"
+    },
+    {
+      "week": "2024-W46",
+      "date": "2024-11-16",
+      "place": "Portland, ME, US",
+      "animal": "squirrel",
+      "customers": 1500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wmtw.com/article/squirrel-causes-power-outage-in-portland/62926434",
+      "title": "Squirrel causes power outage in Portland",
+      "status": "runner_up",
+      "note": "just under 1,500; under an hour; small fire"
+    },
+    {
+      "week": "2024-W46",
+      "date": "2024-11-11",
+      "place": "New Bloomfield, MO, US",
+      "animal": "unidentified",
+      "customers": 1434,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://abc17news.com/news/callaway/2024/11/11/power-outage-centered-in-callaway-county-affects-hundreds-of-ameren-customers/",
+      "title": "Animal causes Callaway County power outage",
+      "status": "runner_up",
+      "note": "Ameren: animal in substation"
+    },
+    {
+      "week": "2024-W46",
+      "date": "2024-11-13",
+      "place": "Winchester, WA, US",
+      "animal": "cow",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://columbian.com/news/2024/nov/26/itchy-cows-to-blame-for-several-power-outages-in-washington",
+      "title": "Itchy cows to blame for several power outages in Washington",
+      "status": "other",
+      "note": "intermittent outages 13-18 Nov, no count, paywalled"
+    },
+    {
+      "week": "2024-W47",
+      "date": "2024-11-18",
+      "place": "Gretna, LA, US",
+      "animal": "unidentified",
+      "customers": 13000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.audacy.com/wwl/news/local/power-outage-on-the-westbank",
+      "title": "Power outage on the Westbank caused by \"an animal\"",
+      "status": "pick",
+      "note": "Entergy: animal electrical short; 13,000 customers (WDSU says 12,000 people)"
+    },
+    {
+      "week": "2024-W47",
+      "date": "2024-11-20",
+      "place": "Exeter Township, PA, US",
+      "animal": "squirrel",
+      "customers": 2400,
+      "duration_min": 80,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/squirrel-behaving-badly-caused-exeter-044700157.html",
+      "title": "Squirrel behaving badly caused Exeter power outage",
+      "status": "runner_up",
+      "note": "9:15 to 10:35 a.m."
+    },
+    {
+      "week": "2024-W47",
+      "date": "2024-11-24",
+      "place": "Atlantic City, NJ, US",
+      "animal": "raccoon",
+      "customers": 1500,
+      "duration_min": 1350,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/lights-atlantic-city-police-outage-154510076.html",
+      "title": "Lights out in Atlantic City? Police say outage impacting 1,500 customers, traffic signals",
+      "status": "runner_up",
+      "note": "11 p.m. Sunday to about 9:30 p.m. Monday"
+    },
+    {
+      "week": "2024-W47",
+      "date": "2024-11-20",
+      "place": "Sorell, TAS, AU",
+      "animal": "bird",
+      "customers": 1600,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://pulsetasmania.com.au/news/reported-bird-strike-causes-power-outage-for-over-1600-in-sorell/",
+      "title": "Reported bird strike causes power outage for over 1,600 in Sorell",
+      "status": "other",
+      "note": "suspected; earlier agent read it"
+    },
+    {
+      "week": "2024-W47",
+      "date": "2024-11-20",
+      "place": "Sinton, TX, US",
+      "animal": "squirrel",
+      "customers": 1400,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.kiiitv.com/article/news/local/sinton-beeville-power-outage-wednesday/503-d67dcf25-04d3-4efd-a731-0376c664815e",
+      "title": "Experience a power outage in Sinton or Beeville Wednesday afternoon? Here's why",
+      "status": "other",
+      "note": "earlier agent read it"
+    },
+    {
+      "week": "2024-W48",
+      "date": "2024-11-30",
+      "place": "Salt Lake City, UT, US",
+      "animal": "squirrel",
+      "customers": 4600,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.fox13now.com/news/local-news/northern-utah/power-outage-affects-over-4-700-customers-in-salt-lake-city-cause-under-investigation",
+      "title": "Squirrel causes Salt Lake City power outage, over 4,600 customers affected",
+      "status": "pick",
+      "note": "Rocky Mountain Power; other outlets say 4,746"
+    }
+  ]
+}

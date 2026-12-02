@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.odt.co.nz/news/southland/birds-blow-fuses-put-power-out-in-te-anau-jynrnzvh",
+      "published": "2021-03-30T22:15:21Z",
+      "publisher": "Otago Daily Times",
+      "title": "Birds blow fuses, put power out in Te Anau",
+      "url": "https://www.odt.co.nz/news/southland/birds-blow-fuses-put-power-out-in-te-anau-jynrnzvh",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.odt.co.nz/news/southland/stickybeaks-cut-electricity-bx0w4fa1",
+      "published": "2021-03-31T15:30:21Z",
+      "publisher": "Otago Daily Times",
+      "title": "Stickybeaks cut electricity",
+      "url": "https://www.odt.co.nz/news/southland/stickybeaks-cut-electricity-bx0w4fa1",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 25,
+    "date": "2021-03-31",
+    "date_basis": "text",
+    "duration_min": 60,
+    "evidence": [
+      "a pair of birds which \"tampered with\" network equipment, causing two fuses to blow",
+      "The outage affected 25 customers for about an hour."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Te Anau",
+      "country": "NZ",
+      "region": "Southland"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NZ",
+        "geonames_id": 2181625,
+        "lat": -45.41667,
+        "lon": 167.71667,
+        "name": "Te Anau",
+        "population": 2910,
+        "region": "Southland"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2181625,
+      "lat": -45.41667,
+      "lon": 167.71667,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8500d2e52c"
+}

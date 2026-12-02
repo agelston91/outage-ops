@@ -1,0 +1,75 @@
+{
+  "unit": "2022-12",
+  "candidates": [
+    {
+      "week": "2022-W48",
+      "date": "2022-12-04",
+      "place": "Reno, NV, US",
+      "animal": "bird",
+      "customers": 6000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.2news.com/news/most-power-restored-after-transformer-explosion-in-midtown/article_1a8fb2a6-740d-11ed-a239-03619c4bff1e.html",
+      "title": "Most power restored after Transformer Explosion in Midtown",
+      "status": "pick",
+      "note": "NV Energy; bird cause stated by Reno Fire officials"
+    },
+    {
+      "week": "2022-W48",
+      "date": "2022-11-29",
+      "place": "Dickson, TN, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wsmv.com/2022/11/29/squirrel-causes-power-outage-dickson/",
+      "title": "Squirrel causes power outage in Dickson",
+      "status": "runner_up",
+      "note": "nearly a third of Dickson Electric customers, brief; no count"
+    },
+    {
+      "week": "2022-W49",
+      "date": "2022-12-07",
+      "place": "Lake Worth Beach, FL, US",
+      "animal": "iguana",
+      "customers": 1431,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wptv.com/news/region-c-palm-beach-county/lake-worth/iguana-causes-large-scale-power-outage-in-lake-worth-beach-city-says",
+      "title": "Iguana causes 'large-scale' power outage in Lake Worth Beach, city says",
+      "status": "pick",
+      "note": "restored within 35 minutes"
+    },
+    {
+      "week": "2022-W49",
+      "date": "2022-12-08",
+      "place": "Sundre, AB, CA",
+      "animal": "squirrel",
+      "customers": 996,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.thealbertan.com/sundre-news/small-critter-causes-brief-power-outage-in-sundre-6226506",
+      "title": "Small critter causes brief power outage in Sundre",
+      "status": "unreadable",
+      "note": "403 on the site; details only from a search snippet"
+    },
+    {
+      "week": "2022-W51",
+      "date": "2022-12-22",
+      "place": "San Diego, CA, US",
+      "animal": "squirrel",
+      "customers": 6758,
+      "duration_min": 60,
+      "targets": [],
+      "fire": false,
+      "url": "https://timesofsandiego.com/?p=216956",
+      "title": "Squirrel Causes Brief Power Outage for Thousands of City Residents",
+      "status": "pick",
+      "note": "SDG&E; just after 11 a.m. to about noon"
+    }
+  ]
+}

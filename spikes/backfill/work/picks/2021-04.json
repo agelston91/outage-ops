@@ -1,0 +1,229 @@
+{
+  "unit": "2021-04",
+  "searches": 14,
+  "weeks": {
+    "2021-W13": {
+      "pick": {
+        "date": "2021-03-31",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "pair of birds",
+        "place": {
+          "city": "Te Anau",
+          "region": "Southland",
+          "country": "NZ"
+        },
+        "customers": 25,
+        "customers_unit": "customers",
+        "duration_min": 60,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a pair of birds which \"tampered with\" network equipment, causing two fuses to blow",
+          "The outage affected 25 customers for about an hour."
+        ],
+        "articles": [
+          {
+            "url": "https://www.odt.co.nz/news/southland/birds-blow-fuses-put-power-out-in-te-anau-jynrnzvh",
+            "title": "Birds blow fuses, put power out in Te Anau",
+            "publisher": "Otago Daily Times",
+            "published": "2021-03-30T22:15:21Z",
+            "read": true
+          },
+          {
+            "url": "https://www.odt.co.nz/news/southland/stickybeaks-cut-electricity-bx0w4fa1",
+            "title": "Stickybeaks cut electricity",
+            "publisher": "Otago Daily Times",
+            "published": "2021-03-31T15:30:21Z",
+            "read": false
+          }
+        ],
+        "rank_note": "Only readable real animal outage in the week: 25 customers for about an hour; the other lead is a headline about a snake in a home outlet",
+        "runners_up": []
+      }
+    },
+    "2021-W14": {
+      "pick": {
+        "date": "2021-04-10",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Avon",
+          "region": "CO",
+          "country": "US"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "A raccoon caused the power outage that beset the upper Eagle River Valley",
+          "Power was out for more than an hour as a result of the incident"
+        ],
+        "articles": [
+          {
+            "url": "https://www.vaildaily.com/news/vail-to-avon-power-outage-was-caused-by-a-raccoon/",
+            "title": "Vail to Avon power outage was caused by a raccoon",
+            "publisher": "Vail Daily",
+            "published": "2021-04-17",
+            "read": true
+          },
+          {
+            "url": "https://www.vaildaily.com/news/no-word-from-holy-cross-on-vail-to-avon-power-outage-saturday/",
+            "title": "No word from Holy Cross on Vail to Avon power outage Saturday",
+            "publisher": "Vail Daily",
+            "published": "2021-04-11",
+            "read": true
+          }
+        ],
+        "rank_note": "No count in the stories: a raccoon-sparked fire cut power across several towns from East Avon to West Vail (TransGard says thousands of residents) for over an hour; Bend squirrel has a firm 1,400. REVIEWER: judgement call on scale, count unverified.",
+        "runners_up": [
+          {
+            "date": "2021-04-06",
+            "place": "Bend, OR, US",
+            "animal": "squirrel",
+            "customers": 1400,
+            "url": "https://ktvz.com/news/accidents-crashes/2021/04/06/squirrels-damage-line-knock-out-power-in-downtown-bend-1400-affected/",
+            "title": "AM power outage causes downtown Bend businesses trouble; squirrel to blame"
+          },
+          {
+            "date": "2021-04-05",
+            "place": "Seattle, WA, US",
+            "animal": "bird",
+            "customers": 271,
+            "url": "https://www.newsweek.com/eagle-power-line-knocks-out-electricity-hundreds-seattle-homes-1581340",
+            "title": "Eagle Lands on Power Line, Knocks Out Electricity to Hundreds of Seattle Homes"
+          }
+        ]
+      }
+    },
+    "2021-W15": {
+      "pick": {
+        "date": "2021-04-13",
+        "date_basis": "text",
+        "agent": "iguana",
+        "animal_text": "iguana",
+        "place": {
+          "city": "Lake Worth Beach",
+          "region": "FL",
+          "country": "US"
+        },
+        "customers": 3000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "nearly 3,000 customers of Lake Worth Beach utilities lost electricity Tuesday morning",
+          "a large invasive iguana climbed onto a breaker"
+        ],
+        "articles": [
+          {
+            "url": "https://wflanews.iheart.com/alternate/amp/2021-04-13-iguana-causes-power-outage-in-lake-worth-beach/",
+            "title": "Iguana Causes Power Outage In Lake Worth Beach",
+            "publisher": "NewsRadio WFLA",
+            "published": "2021-04-13T15:58:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Nearly 3,000 customers; next best Sudbury squirrel 1,575 and Hastings possum 875",
+        "runners_up": [
+          {
+            "date": "2021-04-18",
+            "place": "Greater Sudbury, ON, CA",
+            "animal": "squirrel",
+            "customers": 1575,
+            "url": "https://www.sudbury.com/local-news/more-than-2000-area-hydro-one-customers-without-power-this-morning-3642826",
+            "title": "Updated: Power now restored to all area Hydro One customers; outage caused by squirrel"
+          },
+          {
+            "date": "2021-04-14",
+            "place": "Havelock North to Te Hauke, NZ",
+            "animal": "possum",
+            "customers": 875,
+            "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/possum-blamed-for-power-outage-near-hastings/X26WICD3J74G5VD5EGQU6EMNOQ/",
+            "title": "Possum blamed for power outage near Hastings"
+          }
+        ]
+      }
+    },
+    "2021-W16": {
+      "pick": null,
+      "why_empty": "No leads. About 9 searches (standard and extended, several animals, dates 19-25 April); results were other weeks or other years. A Toronto squirrel outage (Streeter, said to be 24 April) could not be read (404) and its year is unconfirmed."
+    },
+    "2021-W17": {
+      "pick": {
+        "date": "2021-04-30",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Verona",
+          "region": "WI",
+          "country": "US"
+        },
+        "customers": 11500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "A raccoon caused an Alliant Energy power outage Friday, April 30",
+          "The power went out for around 11,500 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.veronapress.com/news/friday-power-outage-caused-by-raccoon/article_94093b40-78a6-5c42-9d24-eb3d40b066c4.html",
+            "title": "Friday power outage caused by raccoon",
+            "publisher": "Verona Press",
+            "published": "2021-05-03T17:00:00-05:00",
+            "read": true
+          },
+          {
+            "url": "https://wiba.iheart.com/alternate/amp/2021-05-01-11500-without-power-on-madisons-west-side/",
+            "title": "11,500+ without power on Madison’s west side",
+            "publisher": "1310 WIBA",
+            "published": "2021-05-01T12:25:00Z",
+            "read": true
+          },
+          {
+            "url": "https://www.beckershospitalreview.com/ehrs/epic-campus-loses-power-after-raccoon-sparks-widespread-outage.html",
+            "title": "Epic campus loses power after raccoon sparks widespread outage",
+            "publisher": "Becker’s Hospital Review",
+            "published": "2021-05-01",
+            "read": false
+          }
+        ],
+        "rank_note": "11,500 customers for a little over two hours (Epic campus on generators); Salmon Creek bird 6,971. Found by search, not in the dossier. WIBA early report says only a blown transformer; the raccoon cause comes from the Verona Press (citing Wisconsin State Journal).",
+        "runners_up": [
+          {
+            "date": "2021-05-01",
+            "place": "Salmon Creek, WA, US",
+            "animal": "bird",
+            "customers": 6971,
+            "url": "https://www.columbian.com/news/2021/may/01/power-outage-affects-more-than-4000-customers-in-salmon-creek/",
+            "title": "Power outage affects nearly 7,000 utility customers in Salmon Creek"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.beckershospitalreview.com/ehrs/epic-campus-loses-power-after-raccoon-sparks-widespread-outage.html",
+            "reason": "BLOCKED 403"
+          }
+        ]
+      }
+    }
+  }
+}

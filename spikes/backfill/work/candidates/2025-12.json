@@ -1,0 +1,63 @@
+{
+  "unit": "2025-12",
+  "candidates": [
+    {
+      "week": "2025-W50",
+      "date": "2025-12-10",
+      "place": "Twin Falls, ID, US",
+      "animal": "squirrel",
+      "customers": 8381,
+      "duration_min": 60,
+      "targets": [
+        "school"
+      ],
+      "fire": false,
+      "url": "https://www.kmvt.com/news/2025/12/11/squirrel-causes-power-outage-more-than-8300-twin-falls-residents",
+      "title": "Squirrel causes power outage for more than 8,300 Twin Falls residents",
+      "status": "pick",
+      "note": "8,381 homes and businesses for about an hour, Idaho Power spokesperson named the squirrel; the only qualifying outage found for the week. Count 8,381 is the outage-map figure in KOOL; KMVT says more than 8,300"
+    },
+    {
+      "week": "2025-W51",
+      "date": "2025-12-16",
+      "place": "Danbury, CT, US",
+      "animal": "animal (suspected)",
+      "customers": 3000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/articles/animal-causes-hundreds-ct-power-154832031.html",
+      "title": "Power mostly restored after hundreds of outages in Danbury Tuesday",
+      "status": "rejected",
+      "note": "Read; Eversource map showed animal contact at 12:45, later Equipment Damage; substation problem; animal not established as cause"
+    },
+    {
+      "week": "2025-W52",
+      "date": "2025-12-27",
+      "place": "Williams, AZ, US",
+      "animal": "bird",
+      "customers": 1200,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.azfamily.com/2025/12/27/power-restored-after-bird-caused-power-outage-northern-arizona/",
+      "title": "Power restored after bird causes power outage in northern Arizona",
+      "status": "pick",
+      "note": "Over 1,200 people, from just after 7:30 a.m. to just before 1 p.m. in winter; the Tullamore, Ireland lead (4,400) could not be read and its year looks wrong"
+    },
+    {
+      "week": "2025-W52",
+      "date": "2025-12-25",
+      "place": "Tullamore, Offaly, IE",
+      "animal": "bird",
+      "customers": 4400,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.offalyexpress.ie/news/home/1386983/bird-strike-confirmed-as-reason-thousands-of-offaly-homes-were-left-without-power.html",
+      "title": "Bird strike confirmed as reason thousands of Offaly homes were left without power",
+      "status": "unreadable",
+      "note": "Site blocked (403); a search snippet mentions a planned outage on Thursday 18 January, which fits 2024, so the story is probably from Christmas 2023, not 2025"
+    }
+  ]
+}

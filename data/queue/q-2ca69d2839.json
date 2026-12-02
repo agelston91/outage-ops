@@ -1,0 +1,69 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nzherald.co.nz/whanganui-chronicle/news/eleven-power-cuts-in-two-weeks-sparks-anger-from-patea-residents/4LSA4FYQSBT5MAQV3IYZOHTRV4",
+      "published": "2021-03-12T05:00:00Z",
+      "publisher": "Whanganui Chronicle (NZ Herald)",
+      "title": "Eleven power cuts in two weeks sparks anger from Pateā residents",
+      "url": "https://www.nzherald.co.nz/whanganui-chronicle/news/eleven-power-cuts-in-two-weeks-sparks-anger-from-patea-residents/4LSA4FYQSBT5MAQV3IYZOHTRV4",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.stuff.co.nz/taranaki-daily-news/news/300252647/possum-one-of-the-reasons-for-11-power-cuts-in-two-weeks-at-ptea",
+      "published": "2021-03-15T18:17:18+13:00",
+      "publisher": "Stuff (Taranaki Daily News)",
+      "title": "Possum one of the reasons for 11 power cuts in two weeks at Pātea",
+      "url": "https://www.stuff.co.nz/taranaki-daily-news/news/300252647/possum-one-of-the-reasons-for-11-power-cuts-in-two-weeks-at-ptea",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "possum",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": 1298,
+    "date": "2021-03-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "it was believed a rogue possum sparked the failure",
+      "the largest power cut affected 1,298 customers on Saturday, March 6",
+      "all customers had their power restored by 4.13am on Sunday"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Pātea",
+      "country": "NZ",
+      "region": "Taranaki"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NZ",
+        "geonames_id": 2206361,
+        "lat": -39.75833,
+        "lon": 174.48333,
+        "name": "Patea",
+        "population": 1286,
+        "region": "Taranaki Region"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2206361,
+      "lat": -39.75833,
+      "lon": 174.48333,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2ca69d2839"
+}

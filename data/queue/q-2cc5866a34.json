@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.bangordailynews.com/2022/09/25/bangor/almost-6000-left-without-power-in-bangor",
+      "published": "2022-09-25T12:04:39+00:00",
+      "publisher": "Bangor Daily News",
+      "title": "Squirrel leaves thousands without power in Bangor",
+      "url": "https://www.bangordailynews.com/2022/09/25/bangor/almost-6000-left-without-power-in-bangor/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.95,
+    "customers": 5950,
+    "date": "2022-09-25",
+    "date_basis": "text",
+    "duration_min": 104,
+    "evidence": [
+      "after a squirrel caused damage to the substation on Broadway",
+      "affected about 5,950 customers, according to Versant Power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bangor",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4957280,
+        "lat": 44.79884,
+        "lon": -68.77265,
+        "name": "Bangor",
+        "population": 32391,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4957280,
+      "lat": 44.79884,
+      "lon": -68.77265,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2cc5866a34"
+}

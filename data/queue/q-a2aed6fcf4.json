@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.whio.com/news/local/over-5000-without-power-montgomery-county/4ZIAHBBRIVCWZPVLZAFQ5OPKR4",
+      "published": "2022-10-19T14:44:29.560Z",
+      "publisher": "WHIO",
+      "title": "UPDATE: Power restored to AES Ohio customers after ‘animal’ causes outages",
+      "url": "https://www.whio.com/news/local/over-5000-without-power-montgomery-county/4ZIAHBBRIVCWZPVLZAFQ5OPKR4/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://news.yahoo.com/over-5-000-without-power-133431529.html",
+      "published": "2022-10-19T14:42:46Z",
+      "publisher": "Yahoo News (WHIO)",
+      "title": "UPDATE: Power restored to AES Ohio customers after ‘animal’ causes outages",
+      "url": "https://news.yahoo.com/over-5-000-without-power-133431529.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 5311,
+    "date": "2022-10-19",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "caused by an “animal” at a substation in Englewood",
+      "5,311 customers are without power as of 9:30 a.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Englewood",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4511064,
+        "lat": 39.87756,
+        "lon": -84.30217,
+        "name": "Englewood",
+        "population": 13460,
+        "region": "Ohio"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4511064,
+      "lat": 39.87756,
+      "lon": -84.30217,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a2aed6fcf4"
+}

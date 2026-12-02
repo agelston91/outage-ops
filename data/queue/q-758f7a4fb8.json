@@ -1,0 +1,98 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.recordcourier.com/news/2024/jun/02/power-restored-to-most-of-douglas-after-saturday-night-outage",
+      "publisher": "The Record-Courier",
+      "title": "Bird believed to have caused Saturday night outage that affected half of Douglas",
+      "url": "https://www.recordcourier.com/news/2024/jun/02/power-restored-to-most-of-douglas-after-saturday-night-outage",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 14384,
+    "date": "2024-06-01",
+    "date_basis": "text",
+    "duration_min": 191,
+    "evidence": [
+      "appears to have been caused by a bird, NV Energy spokeswoman Meghin Delaney said",
+      "affected by the 8:06 p.m. outage was 14,384. Power was restored by 11:17 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Douglas County",
+      "country": "US",
+      "region": "NV"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "flags": [
+    "cause_suspected",
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4890075,
+        "lat": 41.83476,
+        "lon": -87.61811,
+        "name": "Douglas",
+        "population": 20323,
+        "region": "Illinois"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5293083,
+        "lat": 31.34455,
+        "lon": -109.54534,
+        "name": "Douglas",
+        "population": 16592,
+        "region": "Arizona"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4191916,
+        "lat": 31.50881,
+        "lon": -82.84987,
+        "name": "Douglas",
+        "population": 11718,
+        "region": "Georgia"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4934999,
+        "lat": 42.05426,
+        "lon": -71.73951,
+        "name": "Douglas",
+        "population": 7168,
+        "region": "Massachusetts"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5823516,
+        "lat": 42.75969,
+        "lon": -105.38221,
+        "name": "Douglas",
+        "population": 6531,
+        "region": "Wyoming"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5506956,
+      "lat": 36.17497,
+      "lon": -115.13722,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-758f7a4fb8"
+}

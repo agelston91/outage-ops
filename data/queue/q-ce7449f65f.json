@@ -1,0 +1,96 @@
+{
+  "articles": [
+    {
+      "canonical": "https://spectrumnews1.com/oh/columbus/news/2024/03/29/summit-county-power-outage-animal",
+      "published": "2024-03-29T15:02:00.000-04:00",
+      "publisher": "Spectrum News 1 Ohio",
+      "title": "FirstEnergy working to restore Summit County power outage",
+      "url": "https://spectrumnews1.com/oh/columbus/news/2024/03/29/summit-county-power-outage-animal",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 8770,
+    "date": "2024-03-29",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "caused by an animal coming into contact with substation equipment",
+      "working to restore the remaining 8,770 customers by 5:30 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Summit County",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5105127,
+        "lat": 40.71562,
+        "lon": -74.36468,
+        "name": "Summit",
+        "population": 22074,
+        "region": "New Jersey"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4912845,
+        "lat": 41.78809,
+        "lon": -87.81033,
+        "name": "Summit",
+        "population": 11389,
+        "region": "Illinois"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5812505,
+        "lat": 47.16177,
+        "lon": -122.35707,
+        "name": "Summit",
+        "population": 7985,
+        "region": "Washington"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5316172,
+        "lat": 32.06702,
+        "lon": -110.95148,
+        "name": "Summit",
+        "population": 5372,
+        "region": "Arizona"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4447545,
+        "lat": 31.28379,
+        "lon": -90.46843,
+        "name": "Summit",
+        "population": 1682,
+        "region": "Mississippi"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4509177,
+      "lat": 39.96118,
+      "lon": -82.99879,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ce7449f65f"
+}

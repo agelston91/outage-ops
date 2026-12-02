@@ -1,0 +1,181 @@
+{
+  "unit": "2025-11",
+  "searches": 9,
+  "weeks": {
+    "2025-W45": {
+      "pick": {
+        "date": "2025-11-06",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "wildlife",
+        "place": {
+          "city": "Sandbach",
+          "region": "ENG",
+          "country": "GB"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": 97,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "Wildlife on the overhead line network is being blamed for the power cut",
+          "power was restored to the remaining affected customers by 14.45 pm"
+        ],
+        "articles": [
+          {
+            "url": "https://sandbach.nub.news/news/local-news/wildlife-has-been-blamed-for-a-power-cut-involving-thousands-of-homes-in-sandbach-278039",
+            "title": "Wildlife has been blamed for a power cut involving thousands of homes in Sandbach",
+            "publisher": "Sandbach Nub News",
+            "published": "2025-11-06T16:00:00+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "\"Thousands of homes\" in CW1/CW11 with no exact count (SP Energy Networks blamed wildlife); the only other lead is a Milpitas outage from an electrocuted eagle with no count. Fault 13:08, last customers back 14:45 (most within 2 minutes)",
+        "runners_up": [
+          {
+            "date": "2025-11-03",
+            "place": "Milpitas, CA, US",
+            "animal": "bald eagle",
+            "customers": null,
+            "url": "https://www.aol.com/news/beloved-eagle-school-mascot-electrocuted-110000868.html",
+            "title": "Beloved eagle, a school mascot, electrocuted on power lines above Bay Area elementary school"
+          }
+        ]
+      }
+    },
+    "2025-W46": {
+      "pick": {
+        "date": "2025-11-12",
+        "date_basis": "text",
+        "agent": "marten",
+        "animal_text": "Marder",
+        "place": {
+          "city": "Esslingen am Neckar",
+          "region": "Baden-Württemberg",
+          "country": "DE"
+        },
+        "customers": 17000,
+        "customers_unit": "households",
+        "duration_min": 7,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "Verantwortlich ist den weiteren Angaben zufolge ein Marder gewesen",
+          "wir gehen aber von rund 17.000 aus"
+        ],
+        "articles": [
+          {
+            "url": "https://www.stuttgarter-zeitung.de/lokales/esslingen/17000-haushalte-stromausfall-marder-esslingen-ostfildern-denkendorf-78878743.html",
+            "title": "Tier legt ganzes Stromnetz lahm",
+            "publisher": "Stuttgarter Zeitung",
+            "published": "2025-11-18T14:46:00+01:00",
+            "read": true
+          }
+        ],
+        "rank_note": "About 17,000 households (Netze BW estimate), 00:58 to 01:05; the only lead for the week. Date: the story (18 Nov) says Wednesday, resolved to 12 Nov; reviewer may want to confirm",
+        "runners_up": []
+      }
+    },
+    "2025-W47": {
+      "pick": {
+        "date": "2025-11-18",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal",
+        "place": {
+          "city": "Omaha",
+          "region": "NE",
+          "country": "US"
+        },
+        "customers": 1000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "an animal got into some equipment causing an outage to about a thousand customers"
+        ],
+        "articles": [
+          {
+            "url": "https://whoradio.iheart.com/content/2025-11-18-omaha-power-outage-update/",
+            "title": "Omaha Power Outage Update",
+            "publisher": "NEWSRADIO 1040 WHO",
+            "published": "2025-11-18T23:06:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "About 1,000 OPPD customers (animal unnamed); the other lead, a squirrel at a Vestal NY mall, was a 2.5-hour brownout for a few tenants",
+        "runners_up": [
+          {
+            "date": "2025-11-23",
+            "place": "Vestal, NY, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://www.wbng.com/2025/11/25/squirrel-causes-electrical-brownout-town-square-mall/",
+            "title": "Squirrel causes electrical brownout at Town Square Mall"
+          }
+        ]
+      }
+    },
+    "2025-W48": {
+      "pick": {
+        "date": "2025-11-30",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bangor",
+          "region": "ME",
+          "country": "US"
+        },
+        "customers": 3251,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "airport"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "animal contact on the line",
+          "about 3,251 Versant customers without electricity Sunday morning"
+        ],
+        "articles": [
+          {
+            "url": "https://www.bangordailynews.com/2025/11/30/bangor/more-than-3200-without-electricity-bangor/",
+            "title": "Squirrel triggers Bangor outage that left 3,200 without power",
+            "publisher": "Bangor Daily News",
+            "published": "2025-11-30T15:57:06+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.themainewire.com/2025/12/just-nuts-squirrel-disrupts-post-holiday-bangor-airport-rush-trips-power-for-3000-residents/",
+            "title": "Just Nuts: Squirrel Disrupts Post-Holiday Bangor Airport Rush, Trips Power For 3,000 Residents",
+            "publisher": "The Maine Wire",
+            "published": "2025-12-01T16:02:20+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "3,251 Versant customers incl. Bangor International Airport; next best 1,777 (We Energies, Thanksgiving)",
+        "runners_up": [
+          {
+            "date": "2025-11-27",
+            "place": "Wisconsin, US",
+            "animal": "squirrel",
+            "customers": 1777,
+            "url": "https://www.yahoo.com/news/articles/3-300-energies-customers-st-204956633.html",
+            "title": "Squirrel causes power outage for 1,700 We Energies customers on Thanksgiving"
+          }
+        ]
+      }
+    }
+  }
+}

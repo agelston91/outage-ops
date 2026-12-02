@@ -1,0 +1,57 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.metro.pr/noticias/2025/07/24/miles-se-quedan-sin-luz-por-culpa-de-una-culebra-en-manati",
+      "published": "2025-07-24T14:46:18.302Z",
+      "publisher": "Metro Puerto Rico",
+      "title": "Miles se quedan sin luz por culpa de una culebra en Manatí",
+      "url": "https://www.metro.pr/noticias/2025/07/24/miles-se-quedan-sin-luz-por-culpa-de-una-culebra-en-manati/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": 8000,
+    "date": "2025-07-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "una culebra en una subestación de LUMA Energy",
+      "alrededor de ocho mil clientes se quedaron sin servicio"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Manatí",
+      "country": "PR"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "PR",
+        "geonames_id": 4566137,
+        "lat": 18.42745,
+        "lon": -66.49212,
+        "name": "Manatí",
+        "population": 16092,
+        "region": "Manatí"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4566137,
+      "lat": 18.42745,
+      "lon": -66.49212,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-93cfaf904e"
+}

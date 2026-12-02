@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://view.asiae.co.kr/en/article/2023093020390657515",
+      "published": "2023-09-30T20:49:45+09:00",
+      "publisher": "The Asia Business Daily",
+      "title": "483 Households in Seoul Suddenly Lose Power... What About the Crow, the Main Cause of the Outage?",
+      "url": "https://view.asiae.co.kr/en/article/2023093020390657515",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 483,
+    "date": "2023-09-30",
+    "date_basis": "text",
+    "duration_min": 240,
+    "evidence": [
+      "A crow perched on a utility pole and touched the power lines",
+      "483 households in the Oryu-dong area of Guro-gu, Seoul"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Seoul",
+      "country": "KR",
+      "region": "Seoul"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "KR",
+        "geonames_id": 1835848,
+        "lat": 37.566,
+        "lon": 126.9784,
+        "name": "Seoul",
+        "population": 10349312,
+        "region": "Seoul"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1835848,
+      "lat": 37.566,
+      "lon": 126.9784,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8e56794e6e"
+}

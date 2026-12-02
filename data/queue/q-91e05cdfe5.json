@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.itv.com/news/2020-12-17/roosting-starlings-behind-mysterious-power-cuts-in-scottish-village",
+      "published": "2020-12-17T22:59:00Z",
+      "publisher": "ITV News",
+      "title": "Roosting starlings behind mysterious power cuts in Scottish village",
+      "url": "https://www.itv.com/news/2020-12-17/roosting-starlings-behind-mysterious-power-cuts-in-scottish-village",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://news.stv.tv/east-central/mystery-power-cuts-caused-by-spectacular-dancing-starlings",
+      "published": "2020-12-17T13:25:51+00:00",
+      "publisher": "STV News",
+      "title": "Mystery power cuts caused by spectacular 'dancing' starlings",
+      "url": "https://news.stv.tv/east-central/mystery-power-cuts-caused-by-spectacular-dancing-starlings",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.spenergynetworks.co.uk/news/pages/move_over_starling.aspx",
+      "published": "2020-12-17",
+      "publisher": "SP Energy Networks",
+      "title": "Starling murmurings cause power trips",
+      "url": "https://www.spenergynetworks.co.uk/news/pages/move_over_starling.aspx",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 50,
+    "date": "2020-12-17",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Electricity in approximately 50 homes in Airth, near Falkirk, cut off briefly",
+      "thousands of starlings unsettling the cables"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Airth",
+      "country": "GB",
+      "region": "SCT"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "GB",
+        "geonames_id": 2657592,
+        "lat": 56.06983,
+        "lon": -3.77209,
+        "name": "Airth",
+        "population": 1760,
+        "region": "Scotland"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2657592,
+      "lat": 56.06983,
+      "lon": -3.77209,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-91e05cdfe5"
+}

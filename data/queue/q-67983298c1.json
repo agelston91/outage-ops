@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/toronto/article/how-did-a-raccoon-knock-out-power-for-large-swaths-of-downtown-toronto-last-night",
+      "published": "2024-02-02T01:52:00Z",
+      "publisher": "CTV News Toronto",
+      "title": "How did a raccoon knock out power for large swaths of downtown Toronto last night?",
+      "url": "https://www.ctvnews.ca/toronto/article/how-did-a-raccoon-knock-out-power-for-large-swaths-of-downtown-toronto-last-night/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.cbc.ca/lite/story/1.7102645",
+      "published": "2024-02-02",
+      "publisher": "CBC News",
+      "title": "Raccoon blamed for outage that left thousands without power in Toronto",
+      "url": "https://www.cbc.ca/lite/story/1.7102645",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.theglobeandmail.com/canada/article-raccoon-perished-after-knocking-out-power-to-thousands-in-toronto",
+      "published": "2024-02-02T14:26:47-05:00",
+      "publisher": "The Globe and Mail",
+      "title": "Raccoon ‘perished’ after knocking out power to thousands in Toronto, Hydro One says",
+      "url": "https://www.theglobeandmail.com/canada/article-raccoon-perished-after-knocking-out-power-to-thousands-in-toronto/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/toronto/raccoon-hydro-one-update-1.7103453",
+      "published": "2024-02-02T20:01:19.843Z",
+      "publisher": "CBC News",
+      "title": "Raccoon responsible for knocking out power was dead when crews arrived, Hydro One says",
+      "url": "https://www.cbc.ca/news/canada/toronto/raccoon-hydro-one-update-1.7103453",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.95,
+    "customers": 7000,
+    "date": "2024-02-01",
+    "date_basis": "text",
+    "duration_min": 170,
+    "evidence": [
+      "A raccoon was behind the massive power outage",
+      "knocked out electricity to some 7,000 customers in downtown Toronto"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Toronto",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": [
+      "rail"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6167865,
+        "lat": 43.65333,
+        "lon": -79.38389,
+        "name": "Toronto",
+        "population": 2794356,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6167865,
+      "lat": 43.65333,
+      "lon": -79.38389,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-67983298c1"
+}

@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/toronto/article/animal-contact-at-scarborough-transmission-station-caused-outages-hydro-one",
+      "published": "2023-01-07T00:49:00Z",
+      "publisher": "CTV News Toronto",
+      "title": "Animal contact at Scarborough transmission station caused outages: Hydro One",
+      "url": "https://www.ctvnews.ca/toronto/article/animal-contact-at-scarborough-transmission-station-caused-outages-hydro-one/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 40000,
+    "date": "2023-01-06",
+    "date_basis": "text",
+    "duration_min": 30,
+    "evidence": [
+      "At the peak of the outage, approximately 40,000 customers were without power.",
+      "Hydro One said “animal contact” with equipment at its Ellesmere transmission station"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Toronto",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6167865,
+        "lat": 43.65333,
+        "lon": -79.38389,
+        "name": "Toronto",
+        "population": 2794356,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6167865,
+      "lat": 43.65333,
+      "lon": -79.38389,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-481a2a94c4"
+}

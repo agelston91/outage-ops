@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://dayakdaily.com/monkey-causes-power-outage-in-matu-and-daro-long-rural-power-lines-vulnerable-to-wildlife-disturbance",
+      "published": "2021-05-11T14:18:20+00:00",
+      "publisher": "DayakDaily",
+      "title": "Monkey causes power outage in Matu and Daro, long rural power lines vulnerable to wildlife disturbance",
+      "url": "https://dayakdaily.com/monkey-causes-power-outage-in-matu-and-daro-long-rural-power-lines-vulnerable-to-wildlife-disturbance/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.sarawakenergy.com/media-info/media-releases/2021/monkey-cause-of-matu-and-daro-outage",
+      "published": "2021-05-11",
+      "publisher": "Sarawak Energy",
+      "title": "Monkey cause of Matu and Daro outage",
+      "url": "https://www.sarawakenergy.com/media-info/media-releases/2021/monkey-cause-of-matu-and-daro-outage",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.malaymail.com/amp/news/malaysia/2021/05/12/monkey-business-causes-outage-in-sarawaks-matu-daro-district/1973568",
+      "published": "2021-05-12",
+      "publisher": "Malay Mail",
+      "title": "Monkey business causes outage in Sarawak’s Matu Daro district",
+      "url": "https://www.malaymail.com/amp/news/malaysia/2021/05/12/monkey-business-causes-outage-in-sarawaks-matu-daro-district/1973568",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "monkey",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2021-05-10",
+    "date_basis": "text",
+    "duration_min": 91,
+    "evidence": [
+      "A monkey disrupted the electricity supply and caused a one-and-a-half hour power outage",
+      "power supply to the affected area was fully restored at 3.46pm"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Matu",
+      "country": "MY",
+      "region": "Sarawak"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "MY",
+        "geonames_id": 1736834,
+        "lat": 2.68333,
+        "lon": 111.53333,
+        "name": "Matu",
+        "population": 13327,
+        "region": "Sarawak"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1736834,
+      "lat": 2.68333,
+      "lon": 111.53333,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f1ecbeff1f"
+}

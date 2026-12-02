@@ -1,0 +1,82 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wptv.com/news/region-c-palm-beach-county/lake-worth/iguana-causes-large-scale-power-outage-in-lake-worth-beach-city-says",
+      "published": "2022-12-07",
+      "publisher": "WPTV",
+      "title": "Iguana causes 'large-scale' power outage in Lake Worth Beach, city says",
+      "url": "https://www.wptv.com/news/region-c-palm-beach-county/lake-worth/iguana-causes-large-scale-power-outage-in-lake-worth-beach-city-says",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://clickorlando.com/news/local/2022/12/07/iguana-causes-power-outage-in-south-florida-officials-say",
+      "published": "2022-12-07T23:07:58.287Z",
+      "publisher": "WKMG News 6",
+      "title": "Iguana causes power outage in South Florida, officials say",
+      "url": "https://clickorlando.com/news/local/2022/12/07/iguana-causes-power-outage-in-south-florida-officials-say",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.cnn.com/2022/12/18/us/florida-iguana-power-outage-trnd",
+      "published": "2022-12-18T19:06:08Z",
+      "publisher": "CNN",
+      "title": "‘It’s a nightmare:’ Iguana causes power outage in Florida town for third time this year",
+      "url": "https://www.cnn.com/2022/12/18/us/florida-iguana-power-outage-trnd/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.upi.com/Odd_News/2022/12/08/iguana-causes-power-outage-Lake-Worth-Beach-Florida/4371670535417",
+      "published": "2022-12-08",
+      "publisher": "UPI",
+      "title": "Iguana causes power outage in Lake Worth Beach, Florida",
+      "url": "https://www.upi.com/Odd_News/2022/12/08/iguana-causes-power-outage-Lake-Worth-Beach-Florida/4371670535417/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "iguana",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 1431,
+    "date": "2022-12-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "an iguana caused a large-scale outage Wednesday",
+      "The outage impacted 1,431 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Lake Worth Beach",
+      "country": "US",
+      "region": "FL"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4161422,
+        "lat": 26.61708,
+        "lon": -80.07231,
+        "name": "Lake Worth Beach",
+        "population": 37498,
+        "region": "Florida"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4161422,
+      "lat": 26.61708,
+      "lon": -80.07231,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5251ae8b40"
+}

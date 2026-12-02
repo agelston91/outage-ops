@@ -1,0 +1,112 @@
+{
+  "articles": [
+    {
+      "canonical": "https://local12.com/news/local/heres-what-caused-the-substation-fire-in-anderson-that-could-be-seen-for-miles-cincinnati-duke-energy-markley-dunn-power-outage-animal",
+      "published": "2023-02-01T19:03:03.000Z",
+      "publisher": "WKRC Local 12",
+      "title": "Here's what caused the substation fire in Anderson that could be seen for miles",
+      "url": "https://local12.com/news/local/heres-what-caused-the-substation-fire-in-anderson-that-could-be-seen-for-miles-cincinnati-duke-energy-markley-dunn-power-outage-animal",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/were-2-substation-outages-overnight-143313962.html",
+      "published": "2023-02-01T14:33:13Z",
+      "publisher": "Yahoo News (Cincinnati Enquirer)",
+      "title": "There were 2 substation outages overnight. Here's what caused them",
+      "url": "https://www.yahoo.com/news/were-2-substation-outages-overnight-143313962.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://sports.yahoo.com/fires-anderson-township-substation-fire-021018010.html",
+      "published": "2023-02-01T12:22:03Z",
+      "publisher": "Yahoo",
+      "title": "Power restored to thousands after Anderson Township substation fire",
+      "url": "https://sports.yahoo.com/fires-anderson-township-substation-fire-021018010.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 2300,
+    "date": "2023-01-31",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "An animal caused the substation fire that could be seen for miles",
+      "More than 2,300 customers - mostly in Anderson Township - were without power"
+    ],
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Anderson Township",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4917592,
+        "lat": 40.10532,
+        "lon": -85.68025,
+        "name": "Anderson",
+        "population": 55305,
+        "region": "Indiana"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4569298,
+        "lat": 34.50344,
+        "lon": -82.65013,
+        "name": "Anderson",
+        "population": 27335,
+        "region": "South Carolina"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5558857,
+        "lat": 40.44821,
+        "lon": -122.29778,
+        "name": "Anderson",
+        "population": 10217,
+        "region": "California"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4374798,
+        "lat": 36.65063,
+        "lon": -94.44355,
+        "name": "Anderson",
+        "population": 1982,
+        "region": "Missouri"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4670732,
+        "lat": 30.48715,
+        "lon": -95.9869,
+        "name": "Anderson",
+        "population": 229,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4509177,
+      "lat": 39.96118,
+      "lon": -82.99879,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cbfea02b43"
+}

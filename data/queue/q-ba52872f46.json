@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://archive.thunder1320.com/news/widespread-outage-causes-7000-dremc-customers-to-lose-power-sunday-evening",
+      "published": "2022-03-07T08:40:00+00:00",
+      "publisher": "Thunder Radio",
+      "title": "Widespread outage causes 7,000 DREMC customers to lose power Sunday evening",
+      "url": "https://archive.thunder1320.com/news/widespread-outage-causes-7000-dremc-customers-to-lose-power-sunday-evening/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.tullahomanews.com/news/local/animal-knocks-out-power-in-manchester/article_63c4906e-a167-11ec-a011-db159f0d4d8a.html",
+      "published": "2022-03-08",
+      "publisher": "Tullahoma News",
+      "title": "Animal knocks out power in Manchester",
+      "url": "https://www.tullahomanews.com/news/local/animal-knocks-out-power-in-manchester/article_63c4906e-a167-11ec-a011-db159f0d4d8a.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 7000,
+    "date": "2022-03-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "about 7,000 customers were without power for a little less than an hour",
+      "a substation went down due to “animal contact.”"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Manchester",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4639224,
+        "lat": 35.48174,
+        "lon": -86.0886,
+        "name": "Manchester",
+        "population": 10517,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4639224,
+      "lat": 35.48174,
+      "lon": -86.0886,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ba52872f46"
+}

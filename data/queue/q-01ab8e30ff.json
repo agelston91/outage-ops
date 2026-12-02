@@ -1,0 +1,87 @@
+{
+  "articles": [
+    {
+      "canonical": "https://news.yahoo.com/squirrel-caused-thursday-power-problems-232600309.html",
+      "published": "2022-11-10T23:26:00Z",
+      "publisher": "Yahoo News (Commonwealth Journal)",
+      "title": "Squirrel caused Thursday power problems for some Pulaskians",
+      "url": "https://news.yahoo.com/squirrel-caused-thursday-power-problems-232600309.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 2100,
+    "date": "2022-11-10",
+    "date_basis": "text",
+    "duration_min": 150,
+    "evidence": [
+      "lasted about two and a half hours and affected around 2,100 members",
+      "confirmed that a Thursday power disruption was caused by a squirrel"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Pulaski County",
+      "country": "US",
+      "region": "KY"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4780577,
+        "lat": 37.0479,
+        "lon": -80.77979,
+        "name": "Pulaski",
+        "population": 8890,
+        "region": "Virginia"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4651648,
+        "lat": 35.1998,
+        "lon": -87.03084,
+        "name": "Pulaski",
+        "population": 7617,
+        "region": "Tennessee"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5268148,
+        "lat": 44.67222,
+        "lon": -88.2426,
+        "name": "Pulaski",
+        "population": 3550,
+        "region": "Wisconsin"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5133084,
+        "lat": 43.56701,
+        "lon": -76.1277,
+        "name": "Pulaski",
+        "population": 2310,
+        "region": "New York"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4299276,
+      "lat": 38.25424,
+      "lon": -85.75941,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-01ab8e30ff"
+}

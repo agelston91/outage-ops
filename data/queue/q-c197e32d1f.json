@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ktvl.com/news/local/power-outage-affects-hundreds-of-resident-in-ashland-on-super-bowl-sunday",
+      "published": "2021-02-07T19:48:42.000Z",
+      "publisher": "KTVL",
+      "title": "Mischievous squirrel causes power outages to hundreds within hours of Super Bowl",
+      "url": "https://ktvl.com/news/local/power-outage-affects-hundreds-of-resident-in-ashland-on-super-bowl-sunday",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 890,
+    "date": "2021-02-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel got into some of the equipment",
+      "as many as 890 customers",
+      "power was restored by 12:20 pm"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Ashland",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5711789,
+        "lat": 42.19458,
+        "lon": -122.70948,
+        "name": "Ashland",
+        "population": 20861,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5711789,
+      "lat": 42.19458,
+      "lon": -122.70948,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c197e32d1f"
+}

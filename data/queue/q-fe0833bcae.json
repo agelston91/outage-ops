@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://komonews.com/news/offbeat/austin-energy-texas-power-company-says-snake-cut-power-for-thousands-of-customers-service-disruption-utility-electricity",
+      "published": "2023-05-17T12:38:24.000Z",
+      "publisher": "KOMO",
+      "title": "Texas power company says snake cut power for thousands of customers",
+      "url": "https://komonews.com/news/offbeat/austin-energy-texas-power-company-says-snake-cut-power-for-thousands-of-customers-service-disruption-utility-electricity",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.upi.com/Odd_News/2023/05/17/snake-substation-Austin-Energy-outage-Texas/6801684341717",
+      "published": "2023-05-17",
+      "publisher": "UPI",
+      "title": "Snake slithers into Texas substation, knocks out power for 16,000",
+      "url": "https://www.upi.com/Odd_News/2023/05/17/snake-substation-Austin-Energy-outage-Texas/6801684341717/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://cbsaustin.com/news/local/austin-energy-says-a-snake-resulted-in-thousands-of-power-outages-for-customers",
+      "publisher": "CBS Austin",
+      "title": "Austin Energy says a snake resulted in thousands of power outages for customers",
+      "url": "https://cbsaustin.com/news/local/austin-energy-says-a-snake-resulted-in-thousands-of-power-outages-for-customers",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 16000,
+    "date": "2023-05-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "At the peak, approximately 16,000 customers were without power.",
+      "a snake that slithered into a substation and contacted an electrified circuit"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Austin",
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4671654,
+        "lat": 30.26715,
+        "lon": -97.74306,
+        "name": "Austin",
+        "population": 974447,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4671654,
+      "lat": 30.26715,
+      "lon": -97.74306,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fe0833bcae"
+}

@@ -1,0 +1,155 @@
+{
+  "unit": "2026-10",
+  "candidates": [
+    {
+      "week": "2026-W40",
+      "date": "2026-10-02",
+      "place": "Lexington, NE, US",
+      "animal": "squirrel",
+      "customers": 484,
+      "duration_min": 152,
+      "targets": [],
+      "fire": false,
+      "url": "https://ruralradio.com/krvn/news/squirrel-causes-power-outage-in-lexington-friday-morning/",
+      "title": "Squirrel causes power outage in Lexington Friday morning",
+      "status": "pick",
+      "note": "NPPD blamed squirrel"
+    },
+    {
+      "week": "2026-W40",
+      "date": "2026-10-04",
+      "place": "Barrie, ON, CA",
+      "animal": "unidentified",
+      "customers": 318,
+      "duration_min": 124,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/barrie/article/power-outage-affecting-south-barrie-sunday-morning/",
+      "title": "Power restored in south Barrie Sunday morning following brief outage",
+      "status": "runner_up",
+      "note": "Alectra animal contact, species unknown"
+    },
+    {
+      "week": "2026-W40",
+      "date": "2025-10-08",
+      "place": "Grand Island, NE, US",
+      "animal": "squirrel",
+      "customers": 5000,
+      "duration_min": 5,
+      "targets": [],
+      "fire": false,
+      "url": "https://nebraskapublicmedia.org/en/news/news-articles/squirrels-are-the-leading-cause-of-power-outages-in-the-midwest-and-its-driving-power-companies-nuts/",
+      "title": "Squirrels are the leading cause of power outages in the Midwest",
+      "status": "rejected",
+      "note": "year is 2025 (story refers to last year as 2024), not 2026"
+    },
+    {
+      "week": "2026-W42",
+      "date": "2026-10-12",
+      "place": "Batam, Kepulauan Riau, ID",
+      "animal": "unidentified",
+      "customers": null,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals",
+        "airport",
+        "water_plant"
+      ],
+      "fire": false,
+      "url": "https://ekonomi.republika.co.id/berita/tmtuc1522/mati-listrik-di-batam-pln-batam-ada-hewan-liar-masuk-gardu-induk",
+      "title": "Mati Listrik di Batam, PLN Batam: Ada Hewan Liar Masuk Gardu Induk",
+      "status": "pick",
+      "note": "PLN Batam suspected a wild animal; later police probe found failed breaker, switched-off animal fence, moved CCTV, suspects named; cause contested"
+    },
+    {
+      "week": "2026-W42",
+      "date": "2026-07-03",
+      "place": "Decatur, AL, US",
+      "animal": "snake",
+      "customers": 10000,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.thecooldown.com/green-tech/snake-contacted-substation-causing-outage-decatur-alabama/",
+      "title": "In Alabama, a snake reaches live substation equipment, and 10,000 customers lose power",
+      "status": "out_of_unit",
+      "note": "Outage was 3 July 2026 (WAFF story dated 2026/07/03); The Cool Down republished it 14 Oct"
+    },
+    {
+      "week": "2026-W43",
+      "date": "2026-10-19",
+      "place": "Outing, MN, US",
+      "animal": "beaver",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage/",
+      "title": "Beaver Chews Through Power Pole Near Outing, Crow Wing Power Responds With Replacement",
+      "status": "pick",
+      "note": "brief outage while pole replaced; no count"
+    },
+    {
+      "week": "2026-W43",
+      "date": "2026-10-21",
+      "place": "Frankfort, IN, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://clintoncountydailynews.com/squirrel-causes-power-outage-on-west-side-of-frankfort/",
+      "title": "Squirrel Causes Power Outage on West Side of Frankfort",
+      "status": "runner_up",
+      "note": "outage or surge, some residents, no count"
+    },
+    {
+      "week": "2026-W44",
+      "date": "2026-10-27",
+      "place": "Norfolk, VA, US",
+      "animal": "raccoon",
+      "customers": 4000,
+      "duration_min": null,
+      "targets": [
+        "university"
+      ],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/articles/morning-power-outage-affecting-thousands-104252811.html",
+      "title": "Raccoon causes thousands to lose power across Norfolk",
+      "status": "pick",
+      "note": "Dominion substation"
+    },
+    {
+      "week": "2026-W44",
+      "date": "2026-10-27",
+      "place": "Waco, TX, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": 70,
+      "targets": [
+        "university"
+      ],
+      "fire": false,
+      "url": "https://baylorlariat.com/2026/10/27/squirrel-to-blame-for-tuesdays-power-outage/",
+      "title": "Squirrel to blame for Tuesday’s power outage",
+      "status": "runner_up",
+      "note": "Baylor campus buildings, 11:30 to 12:40, no count"
+    },
+    {
+      "week": "2026-W44",
+      "date": "2026-10-30",
+      "place": "Ridgeway, ON, CA",
+      "animal": "unidentified",
+      "customers": 476,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://forterieradio.ca/wildlife-knocks-out-power-to-476-ridgeway-customers/",
+      "title": "Wildlife knocks out power to 476 Ridgeway customers",
+      "status": "unreadable",
+      "note": "fetch failed; date unconfirmed (search snippet said Friday morning, early Nov)"
+    }
+  ]
+}

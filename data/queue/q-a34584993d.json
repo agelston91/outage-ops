@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cheknews.ca/nearly-2000-without-power-in-saanich-peninsula-900858",
+      "published": "2021-10-17T23:13:12+00:00",
+      "publisher": "CHEK News",
+      "title": "BC Hydro restores power to nearly 2,000 customers in Saanich Peninsula after bird hits wires",
+      "url": "https://cheknews.ca/nearly-2000-without-power-in-saanich-peninsula-900858/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 1937,
+    "date": "2021-10-17",
+    "date_basis": "text",
+    "duration_min": 115,
+    "evidence": [
+      "BC Hydro says the outage was caused after a bird struck some power lines.",
+      "a total of 1,937 customers in an area covering parts of North Saanich"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "North Saanich",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6090579,
+        "lat": 48.66634,
+        "lon": -123.41933,
+        "name": "North Saanich",
+        "population": 11089,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6090579,
+      "lat": 48.66634,
+      "lon": -123.41933,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a34584993d"
+}

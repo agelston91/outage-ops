@@ -1,0 +1,118 @@
+{
+  "unit": "2022-04",
+  "searches": 14,
+  "weeks": {
+    "2022-W14": {
+      "pick": null,
+      "why_empty": "No leads; about 8 searches (squirrel, bird, raccoon/snake/possum, monkey/bat/rat, Australia/NZ, extended) found no dated animal outage in 4-10 Apr 2022"
+    },
+    "2022-W15": {
+      "pick": {
+        "date": "2022-04-13",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Manor",
+          "region": "TX",
+          "country": "US"
+        },
+        "customers": 5100,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "Bluebonnet announced that a bird was the cause of the outage",
+          "substation serving 5,100 customers near Manor"
+        ],
+        "articles": [
+          {
+            "url": "https://www.fox7austin.com/news/texas-counties-power-outage-bird",
+            "title": "Bird causes power outage for thousands in Eastern Travis County area",
+            "publisher": "FOX 7 Austin",
+            "published": "2022-04-13T20:59:59-05:00",
+            "read": true
+          }
+        ],
+        "rank_note": "5,100 customers served by the Manor substation (Bluebonnet); next best Wareham osprey 2,500 (Eversource)",
+        "runners_up": [
+          {
+            "date": "2022-04-12",
+            "place": "Wareham, MA, US",
+            "animal": "bird",
+            "customers": 2500,
+            "url": "https://wareham.theweektoday.com/node/57508",
+            "title": "Osprey drops sticks on power lines, disrupts power for 2,500"
+          },
+          {
+            "date": "2022-04-11",
+            "place": "Red Beach, Auckland, NZ",
+            "animal": "bird",
+            "customers": null,
+            "url": "https://www.nzherald.co.nz/nz/birds-perched-on-powerlines-causes-power-outage-in-aucklands-red-beach/5D3KSU2TVDK4QZ6EDNF2YJ36XU/",
+            "title": "Birds perched on powerlines causes power outage in Auckland's Red Beach"
+          }
+        ]
+      }
+    },
+    "2022-W16": {
+      "pick": {
+        "date": "2022-04-20",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "nesting osprey",
+        "place": {
+          "city": "Wareham",
+          "region": "MA",
+          "country": "US"
+        },
+        "customers": 10000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "found damaged equipment caused by a nesting osprey that dropped a branch",
+          "About 10,000 customers were affected in total"
+        ],
+        "articles": [
+          {
+            "url": "https://wareham.theweektoday.com/node/57612",
+            "title": "Osprey knocks out power for residents (again)",
+            "publisher": "Wareham Week",
+            "published": "2022-04-20T10:15:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Eversource: 10,000 customers (all but 1,100 back in 10 min, all by 9 a.m.); next best Calgary 9,040 (birds, Enmax). The lede says \"several hundred residents\" but gives 10,000 customers as the total.",
+        "runners_up": [
+          {
+            "date": "2022-04-18",
+            "place": "Calgary, AB, CA",
+            "animal": "bird",
+            "customers": 9040,
+            "url": "https://www.ctvnews.ca/calgary/article/power-restored-in-3-calgary-neighbourhoods-after-brief-outage/",
+            "title": "Power restored in 3 Calgary neighbourhoods after brief outage"
+          },
+          {
+            "date": "2022-04-18",
+            "place": "Flour Bluff, Corpus Christi, TX, US",
+            "animal": "squirrel",
+            "customers": 4600,
+            "url": "https://www.kristv.com/news/local-news/squirrels-drive-flour-bluff-residents-nuts",
+            "title": "Flour Bluff residents powerless against squirrels"
+          }
+        ]
+      }
+    },
+    "2022-W17": {
+      "pick": null,
+      "why_empty": "No leads; about 8 searches (squirrel, osprey, bird, animal-contact, extended) found no dated animal outage in 25 Apr-1 May 2022"
+    }
+  }
+}

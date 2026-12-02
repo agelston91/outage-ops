@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsweek.com/snake-cuts-power-city-japan-1721846",
+      "published": "2022-07-05",
+      "publisher": "Newsweek",
+      "title": "Snake Dies as It Cuts Power for 10,000 Homes in Japan",
+      "url": "https://www.newsweek.com/snake-cuts-power-city-japan-1721846",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://japantoday.com/category/national/snake-sparks-power-outage-for-nearly-10-000-homes-in-fukushima",
+      "publisher": "Japan Today",
+      "title": "Snake sparks power outage for nearly 10,000 homes in Fukushima",
+      "url": "https://japantoday.com/category/national/snake-sparks-power-outage-for-nearly-10-000-homes-in-fukushima",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://soranews24.com/2022/07/02/single-snake-sparks-power-outage-for-nearly-10-000-homes-in-fukushima",
+      "published": "2022-07-02",
+      "publisher": "SoraNews24",
+      "title": "Single snake sparks power outage for nearly 10,000 homes in Fukushima",
+      "url": "https://soranews24.com/2022/07/02/single-snake-sparks-power-outage-for-nearly-10-000-homes-in-fukushima/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 10000,
+    "date": "2022-06-29",
+    "date_basis": "text",
+    "duration_min": 60,
+    "evidence": [
+      "a snake entering the substation premises and coming into contact with electrical equipment",
+      "restored to 10,000 homes and businesses"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Koriyama",
+      "country": "JP",
+      "region": "Fukushima"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "JP",
+        "geonames_id": 2112141,
+        "lat": 37.4,
+        "lon": 140.38333,
+        "name": "Kōriyama",
+        "population": 327692,
+        "region": "Fukushima"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2112141,
+      "lat": 37.4,
+      "lon": 140.38333,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2cf9b99368"
+}

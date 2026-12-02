@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fox13now.com/news/local-news/northern-utah/how-one-squirrel-caused-thousands-to-lose-power-in-taylorsville",
+      "published": "2025-07-10",
+      "publisher": "FOX 13 News Utah",
+      "title": "How one squirrel caused thousands to lose power in Taylorsville",
+      "url": "https://www.fox13now.com/news/local-news/northern-utah/how-one-squirrel-caused-thousands-to-lose-power-in-taylorsville",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/more-4-400-affected-taylorsville-133917701.html",
+      "published": "2025-07-10T13:39:17Z",
+      "publisher": "Yahoo News (ABC4)",
+      "title": "More than 4,400 affected in Taylorsville power outage",
+      "url": "https://www.yahoo.com/news/more-4-400-affected-taylorsville-133917701.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 4500,
+    "date": "2025-07-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel fried a circuit breaker causing a fuse to blow",
+      "That left around 4,500 power customers without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Taylorsville",
+      "country": "US",
+      "region": "UT"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5782476,
+        "lat": 40.66772,
+        "lon": -111.93883,
+        "name": "Taylorsville",
+        "population": 60514,
+        "region": "Utah"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5782476,
+      "lat": 40.66772,
+      "lon": -111.93883,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-51a1417a79"
+}

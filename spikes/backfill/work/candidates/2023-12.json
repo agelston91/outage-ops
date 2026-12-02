@@ -1,0 +1,61 @@
+{
+  "unit": "2023-12",
+  "candidates": [
+    {
+      "week": "2023-W49",
+      "date": "2023-12-04",
+      "place": "Oak Bluffs, MA, US",
+      "animal": "bird",
+      "customers": 4620,
+      "duration_min": 45,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.mvtimes.com/2023/12/04/thousands-hit-island-power-outage/",
+      "title": "Pigeon causes large power outage",
+      "status": "pick",
+      "note": "Eversource: pigeon; most back in 5 minutes, last at 1:15 p.m."
+    },
+    {
+      "week": "2023-W49",
+      "date": "2023-12-04",
+      "place": "Wildwood, NJ, US",
+      "animal": "squirrel",
+      "customers": 30,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://wobm.com/ixp/399/p/squirrel-is-cause-of-wildwood-new-jerseys-latest-power-outage/",
+      "title": "Another Squirrel Causes A Power Outage In New Jersey",
+      "status": "runner_up",
+      "note": "read; up to 30 customers for over an hour; minor"
+    },
+    {
+      "week": "2023-W50",
+      "date": "2023-12-14",
+      "place": "Owensboro, KY, US",
+      "animal": "squirrel",
+      "customers": 2500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.owensborotimes.com/news/2023/12/squirrel-helps-omu-test-new-outage-alert-service/",
+      "title": "Squirrel helps OMU test new outage alert service",
+      "status": "pick",
+      "note": "story says \"nearly 2,500\" in the lede and \"about 2,400\" in the body; Thursday = 14 Dec from the 15 Dec publication"
+    },
+    {
+      "week": "2023-W51",
+      "date": "2023-12-24",
+      "place": "Sacramento, CA, US",
+      "animal": "bird",
+      "customers": 4248,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.spokesman.com/stories/2023/dec/24/turkey-shorts-power-line-cutting-electricity-for-4/",
+      "title": "Turkey shorts power line, cutting electricity for 4,000 homes in Sacramento, utility district says",
+      "status": "pick",
+      "note": "SMUD spokesperson"
+    }
+  ]
+}

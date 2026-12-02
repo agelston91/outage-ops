@@ -1,0 +1,198 @@
+{
+  "unit": "2025-07",
+  "searches": 20,
+  "weeks": {
+    "2025-W27": {
+      "pick": null,
+      "why_empty": "No leads; about 9 searches (squirrel, raccoon, snake, bird, possum, monkey; US, Canada, UK, NZ) found only outages from other years or later weeks (a Shenandoah Valley snake outage turned out to be a 2026 story)"
+    },
+    "2025-W28": {
+      "pick": {
+        "date": "2025-07-10",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Taylorsville",
+          "region": "UT",
+          "country": "US"
+        },
+        "customers": 4500,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a squirrel fried a circuit breaker causing a fuse to blow",
+          "That left around 4,500 power customers without power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.fox13now.com/news/local-news/northern-utah/how-one-squirrel-caused-thousands-to-lose-power-in-taylorsville",
+            "title": "How one squirrel caused thousands to lose power in Taylorsville",
+            "publisher": "FOX 13 News Utah",
+            "read": true,
+            "published": "2025-07-10"
+          },
+          {
+            "url": "https://www.yahoo.com/news/more-4-400-affected-taylorsville-133917701.html",
+            "title": "More than 4,400 affected in Taylorsville power outage",
+            "publisher": "Yahoo News (ABC4)",
+            "read": true,
+            "published": "2025-07-10T13:39:17Z"
+          }
+        ],
+        "rank_note": "About 4,500 Rocky Mountain Power customers out from about 6:50 a.m. Thursday; next best Bangor ME bird, 3,000",
+        "runners_up": [
+          {
+            "date": "2025-07-08",
+            "place": "Bangor, ME, US",
+            "animal": "bird",
+            "customers": 3000,
+            "url": "https://i95rocks.com/versant-outage-bangor-area/",
+            "title": "Lights Out In Bangor As Over 3,000 Residents Faced An Unexpected Blackout"
+          },
+          {
+            "date": "2025-07-10",
+            "place": "Amityville, NY, US",
+            "animal": "bird",
+            "customers": 833,
+            "url": "https://patch.com/new-york/lindenhurst/birds-nest-causes-800-customers-lose-power-li",
+            "title": "Bird's Nest Causes 800+ Customers To Lose Power On LI"
+          }
+        ]
+      }
+    },
+    "2025-W29": {
+      "pick": {
+        "date": "2025-07-14",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Red Deer",
+          "region": "AB",
+          "country": "CA"
+        },
+        "customers": 3000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "caused by a bird on a power pole",
+          "About 3,000 customers were affected."
+        ],
+        "articles": [
+          {
+            "url": "https://rdnewsnow.com/2025/07/16/city-shares-cause-of-power-outage-in-north-red-deer/",
+            "title": "City shares cause of power outage in north Red Deer",
+            "publisher": "rdnewsnow.com",
+            "read": true,
+            "published": "2025-07-16T15:33:17+00:00"
+          }
+        ],
+        "rank_note": "About 3,000 customers in north Red Deer, Monday evening, cause given by the city; no other lead found for the week (one story)",
+        "runners_up": []
+      }
+    },
+    "2025-W30": {
+      "pick": {
+        "date": "2025-07-24",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "culebra (snake)",
+        "place": {
+          "city": "Manatí",
+          "country": "PR"
+        },
+        "customers": 8000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "una culebra en una subestación de LUMA Energy",
+          "alrededor de ocho mil clientes se quedaron sin servicio"
+        ],
+        "articles": [
+          {
+            "url": "https://www.metro.pr/noticias/2025/07/24/miles-se-quedan-sin-luz-por-culpa-de-una-culebra-en-manati/",
+            "title": "Miles se quedan sin luz por culpa de una culebra en Manatí",
+            "publisher": "Metro Puerto Rico",
+            "read": true,
+            "published": "2025-07-24T14:46:18.302Z"
+          }
+        ],
+        "rank_note": "About 8,000 customers (figure from an analyst platform cited by Metro; no LUMA statement quoted); next best Sussex County NJ raccoon, 6,700",
+        "runners_up": [
+          {
+            "date": "2025-07-27",
+            "place": "Sussex County, NJ, US",
+            "animal": "raccoon",
+            "customers": 6700,
+            "url": "https://westchester.news12.com/2025/07/30/raccoon-causes-multistate-power-outage/1YBFQAEkwBuob8fPNEM0NR",
+            "title": "Raccoon causes multistate power outage"
+          }
+        ]
+      }
+    },
+    "2025-W31": {
+      "pick": {
+        "date": "2025-07-28",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Grand Rapids",
+          "region": "MI",
+          "country": "US"
+        },
+        "customers": 4300,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a squirrel that got into a substation caused about 4,300 outages",
+          "a squirrel caused the issue at the Wealthy Street Substation"
+        ],
+        "articles": [
+          {
+            "url": "https://woodradio.iheart.com/alternate/amp/2025-07-28-power-outage-in-parts-of-grand-rapids-on-near-west-and-southwest-sides",
+            "title": "Widely scattered power outages in West Michigan",
+            "publisher": "Newsradio WOOD 1300 and 106.9 FM",
+            "read": true,
+            "published": "2025-07-28T14:21:00Z"
+          },
+          {
+            "url": "https://www.fox17online.com/news/local-news/grand-rapids/power-outage-affects-people-in-southwest-grand-rapids",
+            "title": "Power restored in southwest Grand Rapids",
+            "publisher": "FOX 17",
+            "read": true,
+            "published": "2025-07-28"
+          }
+        ],
+        "rank_note": "Consumers Energy: about 4,300 outages from 9:30 a.m. Monday (FOX 17 gives 1,385 + 1,871); next best Ashcroft BC osprey, village outage with fire",
+        "runners_up": [
+          {
+            "date": "2025-07-30",
+            "place": "Ashcroft, BC, CA",
+            "animal": "bird",
+            "customers": null,
+            "url": "https://www.ctvnews.ca/vancouver/article/osprey-drops-fish-onto-powerline-causing-fire-in-ashcroft-bc/",
+            "title": "Osprey drops fish onto powerline, causing fire in Ashcroft, B.C."
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "unit": "2022-05",
+  "candidates": [
+    {
+      "week": "2022-W18",
+      "date": "2022-05-05",
+      "place": "Salt Lake City, UT, US",
+      "animal": "unidentified",
+      "customers": 5000,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.fox13now.com/news/local-news/large-power-outage-in-salt-lake-city-south-salt-lake-causing-traffic-issues",
+      "title": "Animal causes large power outage in Salt Lake City, South Salt Lake",
+      "status": "pick",
+      "note": "read; RMP said animal interference"
+    },
+    {
+      "week": "2022-W18",
+      "date": "2022-05-06",
+      "place": "Lake Country, BC, CA",
+      "animal": "bird",
+      "customers": 3500,
+      "duration_min": null,
+      "targets": [],
+      "fire": true,
+      "url": "https://www.ctvnews.ca/vancouver/article/nesting-birds-to-blame-for-days-of-power-outages-impacting-thousands-of-british-columbians/",
+      "title": "Nesting birds to blame for days of power outages impacting thousands of British Columbians",
+      "status": "runner_up",
+      "note": "read; CTV gives only thousands; 3,500 only in an unreadable infotel headline"
+    },
+    {
+      "week": "2022-W18",
+      "date": "2022-05-05",
+      "place": "Ithaca, NY, US",
+      "animal": "squirrel",
+      "customers": 662,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://ithacavoice.org/2022/05/power-outages-throughout-city-of-ithaca-nyseg-responding/",
+      "title": "Update: Squirrel's meddling causes Ithaca power outage",
+      "status": "runner_up",
+      "note": "earlier agent read; smaller"
+    },
+    {
+      "week": "2022-W18",
+      "date": "2022-05-04",
+      "place": "Davis County, UT, US",
+      "animal": "unidentified",
+      "customers": 5000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://kutv.com/news/local/south-salt-lake-power-outage-affecting-thousands",
+      "title": "South Salt Lake power back on after 'animal interference'",
+      "status": "other",
+      "note": "mentioned only inside the KUTV story (just over 5,000, RMP animal interference); not read separately"
+    },
+    {
+      "week": "2022-W19",
+      "date": "2022-05-12",
+      "place": "Lake Country, BC, CA",
+      "animal": "bird",
+      "customers": 3500,
+      "duration_min": null,
+      "targets": [
+        "business"
+      ],
+      "fire": true,
+      "url": "https://globalnews.ca/news/8832001/fourth-power-outage-10-days-lake-country-osprey-nesting",
+      "title": "Fourth Lake Country power outage within 10 days due to osprey nesting",
+      "status": "pick",
+      "note": "read"
+    },
+    {
+      "week": "2022-W21",
+      "date": "2022-05-27",
+      "place": "Hilo, HI, US",
+      "animal": "rat",
+      "customers": 2709,
+      "duration_min": 185,
+      "targets": [],
+      "fire": false,
+      "url": "https://bigislandnow.com/2022/05/27/early-morning-power-outage-in-hilo-affects-2700-customers/",
+      "title": "Early Morning Power Outage in Hilo Affects 2,700 Customers",
+      "status": "pick",
+      "note": "read"
+    }
+  ]
+}

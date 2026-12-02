@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wgal.com/article/turkey-vulture-blamed-power-outage-lebanon-county-pennsylvania/61180260",
+      "published": "2024-06-20T00:10:00Z",
+      "publisher": "WGAL",
+      "title": "'This isn't something we see every day': Turkey vulture blamed for power outage",
+      "url": "https://www.wgal.com/article/turkey-vulture-blamed-power-outage-lebanon-county-pennsylvania/61180260",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://lebtown.com/2024/06/19/thousands-without-power-after-turkey-vulture-apparently-lands-on-breaker",
+      "published": "2024-06-19T20:17:40+00:00",
+      "publisher": "LebTown",
+      "title": "Thousands without power after turkey vulture apparently lands on breaker",
+      "url": "https://lebtown.com/2024/06/19/thousands-without-power-after-turkey-vulture-apparently-lands-on-breaker/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 4700,
+    "date": "2024-06-19",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A turkey vulture carrying a squirrel caused a power outage for thousands of customers",
+      "About 4,700 Met-Ed customers lost power starting around 2:12 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "North Lebanon Township",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4560349,
+      "lat": 39.95238,
+      "lon": -75.16362,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-550d001779"
+}

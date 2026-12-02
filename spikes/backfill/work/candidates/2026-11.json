@@ -1,0 +1,65 @@
+{
+  "unit": "2026-11",
+  "candidates": [
+    {
+      "week": "2026-W45",
+      "date": "2026-11-07",
+      "place": "Minster, ENG, GB",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": null,
+      "targets": [
+        "retail"
+      ],
+      "fire": false,
+      "url": "https://britbrief.co.uk/business/energy/birds-blamed-for-power-cuts-in-minster.html",
+      "title": "Birds blamed for power cuts causing outages in Minster, Isle of Sheppey",
+      "status": "pick",
+      "note": "UKPN said birds may have caused two brief interruptions"
+    },
+    {
+      "week": "2026-W47",
+      "date": "2026-11-20",
+      "place": "Beaufort, SC, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [
+        "school"
+      ],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-beaufort-053505852.html",
+      "title": "Squirrel Causes Power Outage at Beaufort Middle School, Students Dismissed Early",
+      "status": "pick",
+      "note": "one school, possibly partial outage"
+    },
+    {
+      "week": "2026-W48",
+      "date": "2026-11-28",
+      "place": "Pend Oreille County, WA, US",
+      "animal": "bird",
+      "customers": 39,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html",
+      "title": "Pend Oreille power outage caused by turkey",
+      "status": "pick",
+      "note": "turkey in Box Canyon substation"
+    },
+    {
+      "week": "2026-W46",
+      "date": "2026-05-11",
+      "place": "Boardman, OH, US",
+      "animal": "unidentified",
+      "customers": 6000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wfmj.com/news/local-news/boardman/power-restored-for-thousands-in-boardman-canfield-outage-caused-by-animal/article_0d9d84c9-1c83-4fe8-a717-c2fe1cec77b1.html",
+      "title": "Power restored for thousands in Boardman, Canfield, outage caused by animal",
+      "status": "out_of_unit",
+      "note": "story published 2026-05-11, not November"
+    }
+  ]
+}

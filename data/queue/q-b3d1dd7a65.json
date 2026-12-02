@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://portnews.com.au/story/8222680/bird-to-blame-for-blackout-power-now-restored-to-customers",
+      "published": "2023-06-05T06:11:00+00:00",
+      "publisher": "Port Macquarie News",
+      "title": "Bird to blame for blackout; power now restored to customers",
+      "url": "https://portnews.com.au/story/8222680/bird-to-blame-for-blackout-power-now-restored-to-customers",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 7800,
+    "date": "2023-06-05",
+    "date_basis": "text",
+    "duration_min": 150,
+    "evidence": [
+      "The outage was caused after a bird flew into wires at the substation.",
+      "Power has now been restored to over 7800 customers in Port Macquarie"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Port Macquarie",
+      "country": "AU",
+      "region": "NSW"
+    },
+    "targets": [
+      "retail"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "AU",
+        "geonames_id": 2152659,
+        "lat": -31.43084,
+        "lon": 152.90894,
+        "name": "Port Macquarie",
+        "population": 51965,
+        "region": "New South Wales"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2152659,
+      "lat": -31.43084,
+      "lon": 152.90894,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b3d1dd7a65"
+}

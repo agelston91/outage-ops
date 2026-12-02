@@ -1,0 +1,70 @@
+{
+  "unit": "2024-06",
+  "searches": 14,
+  "weeks": {
+    "2024-W23": {
+      "pick": {
+        "date": "2024-06-06", "date_basis": "text", "agent": "marmot", "animal_text": "Marmot",
+        "place": { "city": "Coeur d'Alene", "region": "ID", "country": "US" },
+        "customers": 8500, "customers_unit": "customers", "duration_min": null, "targets": [], "fire": false,
+        "cause_suspected": false, "confidence": 0.8,
+        "evidence": ["a Marmot entered the Appleway substation on June 6, causing the power outage", "Over 8,500 Avista customers were without power"],
+        "articles": [
+          { "url": "https://www.kxly.com/news/coeur-dalene-power-outage-caused-by-animal/article_1f44e5f8-2444-11ef-bed6-43ce08263ac3.html", "title": "Coeur d'Alene power outage caused by animal", "publisher": "KXLY", "published": "2024-06-06T13:34:00-07:00", "read": true }
+        ],
+        "rank_note": "More than 8,500 Avista customers (restoration estimated 3:15 p.m.); next best 340 (geese, West Tanfield UK). The same story also says the cause is under investigation, so a reviewer may want a second source",
+        "runners_up": [{ "date": "2024-06-09", "place": "West Tanfield, ENG, GB", "animal": "bird", "customers": 340, "url": "https://thestrayferret.co.uk/news/latest/fire-near-ripon-after-geese-fly-into-power-lines", "title": "Fire near Ripon after geese fly into power lines" }]
+      }
+    },
+    "2024-W24": {
+      "pick": {
+        "date": "2024-06-14", "date_basis": "text", "agent": "bird", "animal_text": "crow",
+        "place": { "city": "Truro", "region": "NS", "country": "CA" },
+        "customers": 11000, "customers_unit": "homes", "duration_min": null, "targets": [], "fire": false,
+        "cause_suspected": false, "confidence": 0.9,
+        "evidence": ["after a crow flew into a transmission line", "About 11,000 homes and businesses in and around Truro"],
+        "articles": [
+          { "url": "https://www.cbc.ca/news/canada/nova-scotia/power-outage-truro-crow-transmission-line-1.7235541", "title": "Crow causes power outage in Truro area", "publisher": "CBC News", "published": "2024-06-14T19:00:57.977Z", "read": true },
+          { "url": "https://www.cbc.ca/lite/story/1.7235541", "title": "Crow causes power outage in Truro area", "publisher": "CBC News", "read": false }
+        ],
+        "rank_note": "About 11,000 homes and businesses, briefly, restored by 5 p.m.; next best 3,070 customers (wildlife, Sault Ste. Marie ON, 13 June, outside the week)",
+        "runners_up": []
+      }
+    },
+    "2024-W25": {
+      "pick": {
+        "date": "2024-06-19", "date_basis": "text", "agent": "bird", "animal_text": "turkey vulture carrying a squirrel",
+        "place": { "city": "North Lebanon Township", "region": "PA", "country": "US" },
+        "customers": 4700, "customers_unit": "customers", "duration_min": null, "targets": [], "fire": false,
+        "cause_suspected": false, "confidence": 0.9,
+        "evidence": ["A turkey vulture carrying a squirrel caused a power outage for thousands of customers", "About 4,700 Met-Ed customers lost power starting around 2:12 p.m."],
+        "articles": [
+          { "url": "https://www.wgal.com/article/turkey-vulture-blamed-power-outage-lebanon-county-pennsylvania/61180260", "title": "'This isn't something we see every day': Turkey vulture blamed for power outage", "publisher": "WGAL", "published": "2024-06-20T00:10:00Z", "read": true },
+          { "url": "https://lebtown.com/2024/06/19/thousands-without-power-after-turkey-vulture-apparently-lands-on-breaker/", "title": "Thousands without power after turkey vulture apparently lands on breaker", "publisher": "LebTown", "published": "2024-06-19T20:17:40+00:00", "read": true }
+        ],
+        "rank_note": "About 4,700 Met-Ed customers for several hours (about 1,760 still out at 6:45 p.m.); next best 650 (squirrel, Portland ME jetport)",
+        "runners_up": [
+          { "date": "2024-06-23", "place": "Portland, ME, US", "animal": "squirrel", "customers": 650, "url": "https://www.wmtw.com/article/power-outage-reported-portland-jetport/61223717", "title": "Squirrel causes power outage at Portland Jetport" },
+          { "date": "2024-06-20", "place": "Beaverton, OR, US", "animal": "bird", "customers": 3000, "url": "https://www.koin.com/local/washington-county/pge-power-outage-beaverton/", "title": "PGE reveals animal that caused massive power outage in Beaverton" }
+        ]
+      }
+    },
+    "2024-W26": {
+      "pick": {
+        "date": "2024-06-26", "date_basis": "text", "agent": "bird", "animal_text": "osprey nest",
+        "place": { "city": "Oak Bluffs", "region": "MA", "country": "US" },
+        "customers": 2443, "customers_unit": "customers", "duration_min": null, "targets": ["business"], "fire": false,
+        "cause_suspected": false, "confidence": 0.9,
+        "evidence": ["an osprey nest on top of a utility pole came in contact with wires", "In total, up to 62 percent, or 2,443, customers, lost power"],
+        "articles": [
+          { "url": "https://www.mvtimes.com/2024/06/26/2000-people-lose-power-oak-bluffs/", "title": "Osprey nest blamed for Oak Bluffs power outage", "publisher": "MV Times", "published": "2024-06-27T02:00:57+00:00", "read": true }
+        ],
+        "rank_note": "2,443 Eversource customers from about 8:10 p.m. until a little past 10 p.m.; next best 1,817 (bird/animal contact, Seattle)",
+        "runners_up": [
+          { "date": "2024-06-27", "place": "Capitol Hill, Seattle, WA, US", "animal": "bird", "customers": 1817, "url": "https://www.kiro7.com/news/local/almost-2000-without-power-seattles-capitol-hill-neighborhood-due-birdanimal-contact/XGHELLCWM5HCVB22LB6ABFCNFA", "title": "Almost 2,000 without power in Seattle's Capitol Hill neighborhood due to \"Bird/Animal Contact\"" },
+          { "date": "2024-06-25", "place": "Hyderabad, Telangana, IN", "animal": "squirrel", "customers": null, "url": "https://telanganatoday.com/hyderabad-after-lizard-squirrel-becomes-villain-of-power-cut-saga", "title": "Hyderabad: After lizard, squirrel becomes villain of power cut saga" }
+        ]
+      }
+    }
+  }
+}

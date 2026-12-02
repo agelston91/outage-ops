@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://dailyhive.com/vancouver/eagle-bc-hydro-power-outage",
+      "published": "2023-04-17T23:24:57.000Z",
+      "publisher": "Daily Hive",
+      "title": "An eagle knocked out power to some hydro customers in Vancouver",
+      "url": "https://dailyhive.com/vancouver/eagle-bc-hydro-power-outage",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 1600,
+    "date": "2023-04-17",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "after an eagle collided with the power line Monday morning",
+      "resulted in a power outage for about 1,600 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Vancouver",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6173331,
+        "lat": 49.24966,
+        "lon": -123.11934,
+        "name": "Vancouver",
+        "population": 662248,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6173331,
+      "lat": 49.24966,
+      "lon": -123.11934,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c4fc2d7fcc"
+}

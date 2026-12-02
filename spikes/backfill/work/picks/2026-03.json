@@ -1,0 +1,100 @@
+{
+  "unit": "2026-03",
+  "searches": 11,
+  "weeks": {
+    "2026-W10": {
+      "pick": null,
+      "why_empty": "no leads; searches across animals and regions for the month found nothing dated in this week"
+    },
+    "2026-W11": {
+      "pick": {
+        "date": "2026-03-09",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Nashville",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 3600,
+        "customers_unit": "people",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "The crew found that a squirrel had tripped the breaker",
+          "more than 3,600 people in Nashville’s Germantown were without power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wsmv.com/2026/03/09/squirrel-caused-power-outage-that-impacted-thousands-nashville/",
+            "title": "Squirrel caused power outage that impacted thousands in Nashville",
+            "publisher": "WSMV",
+            "published": "2026-03-09T17:24:53.34Z",
+            "read": true
+          }
+        ],
+        "rank_note": "3,600 people per the outage map, back by about 11:20 a.m.; next best an OSU lizard outage (no count)",
+        "runners_up": [
+          {
+            "date": "2026-03-10",
+            "place": "Stillwater, OK, US",
+            "animal": "lizard",
+            "customers": null,
+            "url": "https://www.newson6.com/tulsa-oklahoma-news/osu-lizard-in-power-distribution-switch-causes-power-outage",
+            "title": "OSU: Lizard in power distribution switch causes power outage"
+          }
+        ]
+      }
+    },
+    "2026-W12": {
+      "pick": null,
+      "why_empty": "no leads; searches across animals and regions for the month found nothing dated in this week"
+    },
+    "2026-W13": {
+      "pick": {
+        "date": "2026-03-29",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Gatineau",
+          "region": "QC",
+          "country": "CA"
+        },
+        "customers": 10700,
+        "customers_unit": "customers",
+        "duration_min": 645,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a raccoon entered a substation and triggered an outage",
+          "impacted around 10,700 customers",
+          "fully restored by 1:45 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec/",
+            "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+            "publisher": "CTV News Ottawa",
+            "published": "2026-03-30T14:47:31.256Z",
+            "read": true
+          },
+          {
+            "url": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec/",
+            "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+            "publisher": "CP24",
+            "read": false
+          }
+        ],
+        "rank_note": "10,700 customers from about 3 a.m. to 1:45 p.m.; the only qualifying outage found for the week",
+        "runners_up": []
+      }
+    }
+  }
+}

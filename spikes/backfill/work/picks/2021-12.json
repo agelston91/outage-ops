@@ -1,0 +1,139 @@
+{
+  "unit": "2021-12",
+  "searches": 42,
+  "weeks": {
+    "2021-W48": {
+      "pick": {
+        "date_basis": "text",
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2021-12-02",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Abilene",
+          "region": "TX",
+          "country": "US"
+        },
+        "customers": 2560,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "confidence": 0.9,
+        "evidence": [
+          "A squirrel in a transformer was to blame for a power outage",
+          "affecting about 2,560 customers Thursday morning in west Abilene"
+        ],
+        "articles": [
+          {
+            "url": "https://news.yahoo.com/aep-reports-power-outages-west-152115680.html",
+            "title": "AEP reports power outages in west Abilene Thursday",
+            "publisher": "Abilene Reporter-News (Yahoo News)",
+            "published": "2021-12-02T20:15:59Z",
+            "read": true
+          }
+        ],
+        "rank_note": "2,560 customers, restored within about 2 hours, traffic lights out; next best Belpre OH 501 (day unverified)",
+        "runners_up": [
+          {
+            "date": "2021-12-01",
+            "place": "Belpre, OH, US",
+            "animal": "squirrel",
+            "customers": 501,
+            "url": "https://www.newsandsentinel.com/news/local-news/2021/12/aep-ohio-belpre-power-outage-caused-by-squirrel",
+            "title": "AEP Ohio: Belpre power outage caused by squirrel"
+          }
+        ]
+      }
+    },
+    "2021-W49": {
+      "pick": {
+        "date_basis": "text",
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2021-12-09",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Bend",
+          "region": "OR",
+          "country": "US"
+        },
+        "customers": 1800,
+        "customers_unit": "customers",
+        "duration_min": 50,
+        "confidence": 0.9,
+        "evidence": [
+          "About 1,800 Central Electric Cooperative members in southeast Bend lost power",
+          "a wayward squirrel, which did not survive a transformer encounter"
+        ],
+        "articles": [
+          {
+            "url": "https://ktvz.com/news/top-stories/2021/12/09/squirrel-causes-outage-1800-cec-customers-in-se-bend-lose-power-for-nearly-an-hour/",
+            "title": "Squirrel causes outage: 1,800 CEC customers in SE Bend lose power for nearly an hour",
+            "publisher": "KTVZ",
+            "published": "2021-12-10T00:22:34+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "1,800 members for about 50 minutes (found by search); Chester NJ squirrel had no count, 2.5 hours",
+        "runners_up": [
+          {
+            "date": "2021-12-12",
+            "place": "Chester, NJ, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://patch.com/new-jersey/mendham-chester/jolted-squirrel-takes-down-chester-main-street-power-line",
+            "title": "Jolted Squirrel Takes Down Chester Main Street Power Line"
+          }
+        ]
+      }
+    },
+    "2021-W50": {
+      "pick": null,
+      "why_empty": "no leads; about 4 searches including Dec 13-19 dates found only storm outages (derecho) and nothing animal-caused"
+    },
+    "2021-W51": {
+      "pick": {
+        "date_basis": "text",
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "date": "2021-12-22",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Newport",
+          "region": "RI",
+          "country": "US"
+        },
+        "customers": 4000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "confidence": 0.9,
+        "evidence": [
+          "caused by a squirrel on a transmission line, according to National Grid",
+          "affecting 4,000 National Grid customers in Newport"
+        ],
+        "articles": [
+          {
+            "url": "https://patch.com/rhode-island/newport/squirrel-briefly-knocks-out-power-4-000-newport",
+            "title": "Squirrel Briefly Knocks Out Power To 4,000 In Newport",
+            "publisher": "Newport Patch",
+            "published": "2021-12-22T15:47:07Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Only lead: 4,000 customers for about 30 minutes",
+        "runners_up": []
+      }
+    },
+    "2021-W52": {
+      "pick": null,
+      "why_empty": "no leads; about 3 searches for Dec 27-Jan 2 found nothing"
+    }
+  }
+}

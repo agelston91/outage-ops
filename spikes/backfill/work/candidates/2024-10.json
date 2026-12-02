@@ -1,0 +1,152 @@
+{
+  "unit": "2024-10",
+  "candidates": [
+    {
+      "week": "2024-W40",
+      "date": "2024-10-01",
+      "place": "Southgate, MI, US",
+      "animal": "unidentified",
+      "customers": 8200,
+      "duration_min": null,
+      "targets": [
+        "business"
+      ],
+      "fire": false,
+      "url": "https://www.audacy.com/wwjnewsradio/news/local/animal-causes-power-outage-for-thousands-of-people-downriver",
+      "title": "Downriver power outage caused by animal leaves thousands in the dark, forces some businesses to close",
+      "status": "pick",
+      "note": "DTE: animal or bird; 8,200 customers"
+    },
+    {
+      "week": "2024-W40",
+      "date": "2024-10-05",
+      "place": "West Plains, WA, US",
+      "animal": "squirrel",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://spokesman.com/stories/2024/oct/05/squirrel-was-culprit-in-west-plains-power-outage",
+      "title": "Squirrel was culprit in West Plains power outage",
+      "status": "runner_up",
+      "note": "no count"
+    },
+    {
+      "week": "2024-W42",
+      "date": "2024-10-17",
+      "place": "Howell Township, NJ, US",
+      "animal": "squirrel",
+      "customers": 13000,
+      "duration_min": 240,
+      "targets": [],
+      "fire": false,
+      "url": "https://newjersey.news12.com/jcpl-squirrel-causes-power-outage-in-monmouth-county-for-2nd-time-in-as-many-months",
+      "title": "JCP&L: Squirrel causes power outage in Monmouth County for 2nd time in as many months",
+      "status": "pick",
+      "note": "9:30 a.m. to 1:30 p.m."
+    },
+    {
+      "week": "2024-W42",
+      "date": "2024-10-18",
+      "place": "Bend, OR, US",
+      "animal": "squirrel",
+      "customers": 5576,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals",
+        "courthouse"
+      ],
+      "fire": false,
+      "url": "https://ktvz.com/news/accidents-crashes/2024/10/18/power-outage-hits-downtown-bend-for-over-an-hour-with-familiar-cause-a-wayward-squirrels-substation-intrusion",
+      "title": "Power outage hits downtown Bend for over an hour, with a familiar cause: a wayward squirrel's substation intrusion",
+      "status": "runner_up",
+      "note": "earlier agent read it; not re-read"
+    },
+    {
+      "week": "2024-W42",
+      "date": "2024-10-15",
+      "place": "Lincoln, NE, US",
+      "animal": "squirrel",
+      "customers": 3400,
+      "duration_min": null,
+      "targets": [
+        "university"
+      ],
+      "fire": false,
+      "url": "https://www.klkntv.com/lfr-squirrel-goes-into-transformer-causes-power-outage-at-unl/",
+      "title": "LFR: Squirrel went into transformer, caused power outage at UNL",
+      "status": "runner_up",
+      "note": "earlier agent read it; not re-read"
+    },
+    {
+      "week": "2024-W42",
+      "date": "2024-10-16",
+      "place": "Warren County, KY, US",
+      "animal": "raccoon",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wnky.com/?p=2175524",
+      "title": "Raccoon blows fuse in Warren County, leaving hundreds without power",
+      "status": "other",
+      "note": "hundreds only; seen in search, not read"
+    },
+    {
+      "week": "2024-W42",
+      "date": "2024-10-17",
+      "place": "Dublin, CA, US",
+      "animal": "bird",
+      "customers": 6917,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://patch.com/california/dublin/almost-7k-without-power-dublin-pleasanton-livermore",
+      "title": "Power Restored To Almost 7K In Dublin, Pleasanton, Livermore",
+      "status": "other",
+      "note": "6,917 customers on 17 Oct; Patch gives no cause; PG&E blamed birds for the two 17 Oct outages but no story says which one this was, so not used"
+    },
+    {
+      "week": "2024-W43",
+      "date": "2024-10-23",
+      "place": "Dublin, CA, US",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.livermorevine.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin/",
+      "title": "Birds to blame for recent power outages in Dublin",
+      "status": "pick",
+      "note": "PG&E: suspected bird contact; no per-outage count; weak pick"
+    },
+    {
+      "week": "2024-W41",
+      "date": "2024-10-09",
+      "place": "Wake Forest, NC, US",
+      "animal": "squirrel",
+      "customers": 60,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wakeforestnc.gov/node/5759",
+      "title": "Wake Forest Power responding to outages in Deacons Ridge subdivision",
+      "status": "rejected",
+      "note": "town page undated; ~60 customers; date known only from a search summary"
+    },
+    {
+      "week": "2024-W41",
+      "date": "2024-10-08",
+      "place": "Grand Island, NE, US",
+      "animal": "squirrel",
+      "customers": 5000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.grand-island.com/article/2587314",
+      "title": "Grand Island outage",
+      "status": "unreadable",
+      "note": "cause and year unconfirmed; pages gave a client challenge"
+    }
+  ]
+}

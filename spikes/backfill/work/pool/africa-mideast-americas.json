@@ -1,0 +1,250 @@
+{
+  "theme": "africa-mideast-americas",
+  "searches": 78,
+  "note": "Two runs: 27 searches in the first, 51 so far in the second (in progress).",
+  "entries": [
+    {
+      "date": "2021-10-04",
+      "date_basis": "published",
+      "place": "Salta, Salta, AR",
+      "country": "AR",
+      "animal": "cat",
+      "customers": null,
+      "title": "Un gato provocó un apagón en la ciudad de Salta",
+      "url": "https://www.cadena3.com/noticia/juntos/un-gato-provoco-un-apagon-en-la-ciudad-de-salta_306415",
+      "publisher": "Cadena 3",
+      "checked": "read",
+      "note": "Edesa: cat got into a medium-voltage cell at the Salta Sur transformer station; residents without power for almost an hour; event day not stated"
+    },
+    {
+      "date": "2022-07-28",
+      "date_basis": "published",
+      "place": "Al Nukhab district, Taif, Makkah Province, SA",
+      "country": "SA",
+      "animal": "cat",
+      "customers": null,
+      "title": "Cat blamed for power cut in Saudi district",
+      "url": "https://gulfnews.com/world/gulf/saudi/cat-blamed-for-power-cut-in-saudi-district-1.89573318",
+      "publisher": "Gulf News",
+      "checked": "read",
+      "note": "cat entered a local transformer at dawn and short-circuited it; one-hour outage in the district; via Sabq; event day not stated"
+    },
+    {
+      "date": "2022-08-02",
+      "date_basis": "published",
+      "place": "Roodepan, Kimberley, Northern Cape, ZA",
+      "country": "ZA",
+      "animal": "animal",
+      "customers": null,
+      "title": "Northern Cape residents left in the dark",
+      "url": "https://www.ofm.co.za/article/centralsa/317239/northern-cape-residents-left-in-the-dark-",
+      "publisher": "OFM",
+      "checked": "read",
+      "note": "Sol Plaatje municipality; an animal shorted the red phase of a transformer at Midlands Substation the week before; power surge damage; several days without power"
+    },
+    {
+      "date": "2022-09-02",
+      "date_basis": "text",
+      "place": "Corozal, PR",
+      "country": "PR",
+      "animal": "green iguana",
+      "customers": 7000,
+      "title": "LUMA Energy dice que la avería en subestación en Corozal fue provocada por una iguana",
+      "url": "https://www.elnuevodia.com/noticias/locales/notas/luma-energy-dice-que-la-averia-en-subestacion-en-corozal-fue-provocada-por-una-iguana/",
+      "publisher": "El Nuevo Día",
+      "checked": "read",
+      "note": "La Experimental substation; morning; 'nearly 7,000' LUMA customers in Corozal and Morovis; substation fire per earlier headline"
+    },
+    {
+      "date": "2024-04-12",
+      "date_basis": "text",
+      "place": "Jamaica (community not named), JM",
+      "country": "JM",
+      "animal": "bird",
+      "customers": null,
+      "title": "JPS rejects fridge damage claim; blames bird strike",
+      "url": "https://www.jamaicaobserver.com/2026/08/30/jps-rejects-fridge-damage-claim-blames-bird-strike/",
+      "publisher": "Jamaica Observer",
+      "checked": "read",
+      "note": "reader complaint column; JPS letter says a bird on its lines caused the disruption to 'some customers'; reported transformer bang; date as written by the reader, conflicts with 'almost two months' and the Aug 2026 publication"
+    },
+    {
+      "date": "2024-08-17",
+      "date_basis": "published",
+      "place": "Centro, Mérida, Yucatán, MX",
+      "country": "MX",
+      "animal": "boa constrictor",
+      "customers": null,
+      "title": "Boa electrocutada en el Centro de Mérida causa apagón",
+      "url": "https://www.posta.com.mx/mexico/boa-electrocutada-en-el-centro-de-merida-causa-apagon/vl1603979",
+      "publisher": "PostaMx",
+      "checked": "read",
+      "note": "boa climbed a CFE pole on calle 52 between 67 and 69; explosion and short circuit left a sector of downtown Mérida without power; snake killed; event day not stated"
+    },
+    {
+      "date": "2024-07-30",
+      "date_basis": "text",
+      "place": "Kilosa–Kidete section (Godegode traction substation), Morogoro, TZ",
+      "country": "TZ",
+      "animal": "monkeys or owls",
+      "customers": null,
+      "title": "TRC explains reasons for SGR train delay",
+      "url": "https://dailynews.co.tz/trc-explains-reasons-for-sgr-train-delay/",
+      "publisher": "Daily News (Tanzania)",
+      "checked": "read",
+      "note": "rail: SGR electric Dar es Salaam–Dodoma train stopped about 2 hours after a catenary trip at Godegode substation no. 7; TRC said animals were the likely cause (suspected); day before official launch",
+      "also": [
+        "https://atqnews.com/africa-tanzanias-electric-train-service-disrupted-by-monkeys-and-owls",
+        "https://thecitizen.co.tz/tanzania/news/national/monkeys-owls-blamed-for-disruption-of-tanzania-s-electric-train-service-4708352"
+      ]
+    },
+    {
+      "date": "2025-04-16",
+      "date_basis": "text",
+      "place": "Puerto Rico (island-wide), PR",
+      "country": "PR",
+      "animal": "rodents (with a tree branch)",
+      "customers": 1400000,
+      "title": "Una rama de un árbol y ratones fueron los responsables del apagón de Semana Santa de 2025",
+      "url": "https://www.primerahora.com/noticias/puerto-rico/notas/una-rama-de-un-arbol-y-ratones-fueron-los-responsables-del-apagon-de-semana-santa-de-2025/",
+      "publisher": "Primera Hora",
+      "checked": "read",
+      "note": "island-wide blackout (Holy Week); Energy Bureau final report of 21 Sep 2026, per LUMA (Oct 2026), blamed a tree branch and rodents that had chewed relay cables; 1.4 million customers per ABC News at the time",
+      "also": [
+        "https://www.goodmorningamerica.com/news/story/puerto-rico-plunged-darkness-island-wide-blackout-hits-120884304"
+      ]
+    },
+    {
+      "date": "2025-06-11",
+      "date_basis": "text",
+      "place": "Kwaso, Ejisu, Ashanti, GH",
+      "country": "GH",
+      "animal": "snake",
+      "customers": null,
+      "title": "A/R: Snake causes power outage at Ejisu",
+      "url": "https://www.citinewsroom.com/2025/06/a-r-snake-causes-power-outage-at-ejisu/",
+      "publisher": "Citi Newsroom",
+      "checked": "read",
+      "note": "snake in ECG's Kwaso substation bridged feeder to ground, tripping the Akyawkrom 2 feeder; restored shortly after",
+      "also": [
+        "https://www.newsghana.com.gh/snake-invasion-triggers-power-outage-in-ejisu-highlights-grid-vulnerabilities/",
+        "https://starrfm.com.gh/snake-causes-power-outage-in-ashanti-as-ecg-steps-up-wildlife-protection",
+        "https://www.classfmonline.com/news/Wild-snake-triggers-power-outage-in-Ashanti-Region-62841",
+        "https://www.adomonline.com/?p=2544370"
+      ]
+    },
+    {
+      "date": "2025-07-24",
+      "date_basis": "text",
+      "place": "Manatí, PR",
+      "country": "PR",
+      "animal": "snake",
+      "customers": 8000,
+      "title": "Miles se quedan sin luz por culpa de una culebra en Manatí",
+      "url": "https://www.metro.pr/noticias/2025/07/24/miles-se-quedan-sin-luz-por-culpa-de-una-culebra-en-manati/",
+      "publisher": "Metro Puerto Rico",
+      "checked": "read",
+      "note": "snake entered a LUMA substation in the early hours of Thursday; about 8,000 customers; restored the same day"
+    },
+    {
+      "date": "2025-08-09",
+      "date_basis": "text",
+      "place": "Dorado, Vega Alta and Toa Alta, PR",
+      "country": "PR",
+      "animal": "snake",
+      "customers": 30000,
+      "title": "LUMA Energy alega que una culebra causó el apagón que afectó a más de 30,000 clientes",
+      "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/luma-energy-alega-que-una-culebra-causo-el-apagon-que-afecto-a-mas-de-30000-clientes/",
+      "publisher": "Primera Hora",
+      "checked": "read",
+      "note": "snake climbed onto a transformer at a LUMA substation; 'last weekend' before 11-12 Aug, start day assumed Saturday; more than 24 hours; Metro also lists Vega Baja and Toa Baja; LUMA says about 8% of outages are animal contacts",
+      "also": [
+        "https://www.metro.pr/noticias/2025/08/11/otra-vez-culebra-fue-la-causante-de-averia-que-dejo-a-miles-sin-luz-en-el-fin-de-semana/"
+      ]
+    },
+    {
+      "date": "2026-01-23",
+      "date_basis": "text",
+      "place": "Nuy, Worcester, Western Cape, ZA",
+      "country": "ZA",
+      "animal": "leopard",
+      "customers": null,
+      "title": "Leopard electrocuted on Eskom power line near Worcester",
+      "url": "https://iol.co.za/capetimes/news/2026-01-27-leopard-electrocuted-on-eskom-power-line-near-worcester/",
+      "publisher": "IOL / Cape Times",
+      "checked": "read",
+      "note": "Eskom 11kV distribution line; overnight short circuit, outage noticed by the landowner on Friday; leopard killed; small rural outage"
+    },
+    {
+      "date": "2026-05-01",
+      "date_basis": "text",
+      "place": "Saint Lucia (island-wide), LC",
+      "country": "LC",
+      "animal": "rodent",
+      "customers": null,
+      "title": "Rodent causes islandwide electricity blackout in St Lucia",
+      "url": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "publisher": "Jamaica Gleaner (CMC)",
+      "checked": "read",
+      "note": "LUCELEC: rodent on an 11 kV breaker in the Cul-de-Sac network tripped protection and shut down the whole system; restoration began within an hour",
+      "also": [
+        "https://www.jamaicaobserver.com/2026/05/04/rodent-causes-islandwide-electricity-blackout-st-lucia/"
+      ]
+    },
+    {
+      "date": "2026-06-23",
+      "date_basis": "text",
+      "place": "Florida, PR",
+      "country": "PR",
+      "animal": "snake",
+      "customers": 6000,
+      "title": "Culebra provoca tremenda explosión y deja miles sin luz en Florida",
+      "url": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida/",
+      "publisher": "Primera Hora",
+      "checked": "read",
+      "note": "snake on insulators, explosion about 11:15 pm in sector Comisión; 5,000-6,000 LUMA customers per the mayor; more than 12 hours, town centre still out at 3 pm Wednesday"
+    },
+    {
+      "date": "2026-06-24",
+      "date_basis": "text",
+      "place": "Mainland St. Vincent, VC",
+      "country": "VC",
+      "animal": "wildlife",
+      "customers": null,
+      "title": "Wildlife Contact Triggers Early-Morning Power Disruption Across St. Vincent",
+      "url": "https://onenewsstvincent.com/2026/06/24/unexpected-line-fault-caused-power-outage-vinlec-says/",
+      "publisher": "One News SVG",
+      "checked": "read",
+      "note": "VINLEC: about 1:15 am, wildlife contact broke the Lowmans Bay–Cane Hall power station link; several communities, not island-wide; full service by 5:51 am"
+    },
+    {
+      "date": "2026-08-11",
+      "date_basis": "text",
+      "place": "Saddle Road and Santa Cruz (San Juan), Trinidad, TT",
+      "country": "TT",
+      "animal": "manicou (opossum)",
+      "customers": null,
+      "title": "Manicou blamed for power outages in San Juan, Santa Cruz",
+      "url": "https://guardian.co.tt/news/manicou-blamed-for-power-outages-in-san-juan-santa-cruz-6.2.2644910.90c7fef934",
+      "publisher": "Trinidad and Tobago Guardian",
+      "checked": "read",
+      "note": "Tuesday night; T&TEC GM said the second of two faults was a manicou; voltage dips seen as far as east Trinidad; date resolved against the page's 12 Aug 2026 timestamp (no published date)"
+    },
+    {
+      "date": "2026-09-07",
+      "date_basis": "text",
+      "place": "Mainland St. Vincent, VC",
+      "country": "VC",
+      "animal": "wildlife",
+      "customers": null,
+      "title": "Wildlife blamed for second major power disruption in under three months",
+      "url": "https://onenewsstvincent.com/2026/09/07/wildlife-blamed-for-second-major-power-disruption-in-under-three-months/",
+      "publisher": "One News SVG",
+      "checked": "read",
+      "note": "VINLEC: about 12:09 am Monday, wildlife contact faulted the Lowmans Bay–Cane Hall link again; several communities, not island-wide; restored about 2:23 am",
+      "also": [
+        "https://www.searchlight.vc/press-release/2026/09/08/wildlife-knocked-electricity-early-monday-morning/"
+      ]
+    }
+  ]
+}

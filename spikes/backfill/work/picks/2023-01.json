@@ -1,0 +1,114 @@
+{
+  "unit": "2023-01",
+  "searches": 14,
+  "weeks": {
+    "2023-W01": {
+      "pick": {
+        "date": "2023-01-06",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal contact",
+        "place": {
+          "city": "Toronto",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 40000,
+        "customers_unit": "customers",
+        "duration_min": 30,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "At the peak of the outage, approximately 40,000 customers were without power.",
+          "Hydro One said “animal contact” with equipment at its Ellesmere transmission station"
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/toronto/article/animal-contact-at-scarborough-transmission-station-caused-outages-hydro-one/",
+            "title": "Animal contact at Scarborough transmission station caused outages: Hydro One",
+            "publisher": "CTV News Toronto",
+            "published": "2023-01-07T00:49:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "40,000 customers for about half an hour (Hydro One 'animal contact'); next best 106 customers (bird, Palo Alto)",
+        "runners_up": [
+          {
+            "date": "2023-01-07",
+            "place": "Palo Alto, CA, US",
+            "animal": "bird",
+            "customers": 106,
+            "url": "https://padailypost.com/2023/01/08/bird-may-be-to-blame-for-power-outage/",
+            "title": "Another power outage, this time in north Palo Alto"
+          }
+        ]
+      }
+    },
+    "2023-W02": {
+      "pick": {
+        "date": "2023-01-14",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "North Vancouver",
+          "region": "BC",
+          "country": "CA"
+        },
+        "customers": 9000,
+        "customers_unit": "customers",
+        "duration_min": 85,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "crews then found a squirrel that managed to enter the substation",
+          "knocked out power for more than 9,000 BC Hydro customers in North Vancouver"
+        ],
+        "articles": [
+          {
+            "url": "https://dailyhive.com/vancouver/squirrel-power-outage-north-vancouver-hydro",
+            "title": "Squirrel behind power outage that affected 9,000 North Vancouver customers",
+            "publisher": "Daily Hive",
+            "published": "2023-01-15T19:18:25.000Z",
+            "read": true
+          },
+          {
+            "url": "https://nsnews.com/local-news/north-vancouver-power-outage-caused-by-squirrel-6379694",
+            "title": "North Vancouver power outage caused by squirrel",
+            "publisher": "North Shore News",
+            "read": false
+          }
+        ],
+        "rank_note": "9,000 customers for roughly 85 minutes (10:50 to just before 12:15); next best 2,700 (bald eagle, Hudson WI)",
+        "runners_up": [
+          {
+            "date": "2023-01-15",
+            "place": "Hudson, WI, US",
+            "animal": "bird",
+            "customers": 2700,
+            "url": "https://www.mysuncoast.com/2023/01/17/officials-bald-eagle-flies-into-power-lines-causes-outages-hundreds/",
+            "title": "Officials: Bald eagle flies into power lines, causes outages for hundreds"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://nsnews.com/local-news/north-vancouver-power-outage-caused-by-squirrel-6379694",
+            "reason": "BLOCKED (403)"
+          }
+        ]
+      }
+    },
+    "2023-W03": {
+      "pick": null,
+      "why_empty": "no leads; about 8 searches (squirrel/raccoon/bird/animal, January 2023, week dates) found nothing dated 16-22 Jan 2023"
+    },
+    "2023-W04": {
+      "pick": null,
+      "why_empty": "no leads; searches for 23-29 Jan 2023 animal outages found nothing dated in the week"
+    }
+  }
+}

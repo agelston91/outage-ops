@@ -1,0 +1,55 @@
+{
+  "articles": [
+    {
+      "canonical": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "published": "2026-05-04T13:14:54-04:00",
+      "publisher": "Jamaica Gleaner",
+      "title": "Rodent causes islandwide electricity blackout in St Lucia",
+      "url": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.jamaicaobserver.com/2026/05/04/rodent-causes-islandwide-electricity-blackout-st-lucia",
+      "publisher": "Jamaica Observer",
+      "title": "Rodent causes islandwide electricity blackout in St Lucia",
+      "url": "https://www.jamaicaobserver.com/2026/05/04/rodent-causes-islandwide-electricity-blackout-st-lucia/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "rodent",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-05-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "initiated by rodent interference with the 11 kV breaker",
+      "total shutdown of the electricity system"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "LC"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 3576812,
+      "lat": 13.9957,
+      "lon": -61.00614,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-6d980a00cd"
+}

@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://globalnews.ca/news/10694542/power-outages-animal-osprey-bird",
+      "published": "2024-08-12T13:34:40-04:00",
+      "publisher": "Global News",
+      "title": "Bird on a wire: New Brunswick Power blames ospreys for outages on sunny days",
+      "url": "https://globalnews.ca/news/10694542/power-outages-animal-osprey-bird/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://ftonindependent.substack.com/p/almost-25k-without-power-in-capital",
+      "published": "2024-07-12T18:06:33+00:00",
+      "publisher": "Fredericton Independent",
+      "title": "'Unconfirmed cause is bird activity'",
+      "url": "https://ftonindependent.substack.com/p/almost-25k-without-power-in-capital",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.6,
+    "customers": 42000,
+    "date": "2024-07-12",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the unconfirmed cause is bird activity",
+      "Osprey, squirrels get into our systems",
+      "about 26,000 customers in Fredericton and 16,000 in Saint John"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fredericton",
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected",
+    "customers_summed"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5957776,
+        "lat": 45.94541,
+        "lon": -66.66558,
+        "name": "Fredericton",
+        "population": 63116,
+        "region": "New Brunswick"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5957776,
+      "lat": 45.94541,
+      "lon": -66.66558,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-40797307ff"
+}

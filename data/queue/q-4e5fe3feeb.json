@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/untimely-squirrel-causes-outage-miamisburg-011000107.html",
+      "published": "2021-07-19T01:10:00Z",
+      "publisher": "Yahoo News",
+      "title": "‘Untimely squirrel’ causes outage in Miamisburg-Centerville area, crews working to restore power",
+      "url": "https://www.yahoo.com/news/untimely-squirrel-causes-outage-miamisburg-011000107.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.daytondailynews.com/local/over-3600-without-power-in-miamisburg-centerville-area/RBVV3QAXXVA77I6RPRWIGRHAXU",
+      "published": "2021-07-18",
+      "publisher": "Dayton Daily News",
+      "title": "Over 3,600 without power in Miamisburg-Centerville area",
+      "url": "https://www.daytondailynews.com/local/over-3600-without-power-in-miamisburg-centerville-area/RBVV3QAXXVA77I6RPRWIGRHAXU/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": 4000,
+    "date": "2021-07-18",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "left nearly 4,000 people near the Dayton Mall without power Sunday afternoon",
+      "reported around 3,620 outages at the peak of the reports"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Miamisburg",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4518188,
+        "lat": 39.64284,
+        "lon": -84.28661,
+        "name": "Miamisburg",
+        "population": 20034,
+        "region": "Ohio"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4518188,
+      "lat": 39.64284,
+      "lon": -84.28661,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4e5fe3feeb"
+}

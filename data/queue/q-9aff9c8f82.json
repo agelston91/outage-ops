@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kmvt.com/news/2025/12/11/squirrel-causes-power-outage-more-than-8300-twin-falls-residents",
+      "published": "2025-12-11",
+      "publisher": "KMVT",
+      "title": "Squirrel causes power outage for more than 8,300 Twin Falls residents",
+      "url": "https://www.kmvt.com/news/2025/12/11/squirrel-causes-power-outage-more-than-8300-twin-falls-residents",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://kool965.com/twin-falls-power-outage-december-10",
+      "published": "2025-12-10T17:03:49.000Z",
+      "publisher": "KOOL 96.5",
+      "title": "Twin Falls Power Outage Affecting 8,300 Homes and Businesses. When Will It Be Back?",
+      "url": "https://kool965.com/twin-falls-power-outage-december-10/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 8381,
+    "date": "2025-12-10",
+    "date_basis": "text",
+    "duration_min": 60,
+    "evidence": [
+      "One of our friendly woodland creatures got inside a substation",
+      "More than 8,300 Twin Falls businesses and homes experienced a power outage Wednesday"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Twin Falls",
+      "country": "US",
+      "region": "ID"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5610810,
+        "lat": 42.56297,
+        "lon": -114.46087,
+        "name": "Twin Falls",
+        "population": 47468,
+        "region": "Idaho"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5610810,
+      "lat": 42.56297,
+      "lon": -114.46087,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-9aff9c8f82"
+}

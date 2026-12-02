@@ -1,0 +1,160 @@
+{
+  "unit": "2021-05",
+  "searches": 6,
+  "weeks": {
+    "2021-W18": {
+      "pick": null,
+      "why_empty": "One headline-only lead (\"Friday power outage caused by raccoon\", Verona Press) turned out to be the 30 April Verona outage, which belongs to 2021-W17. About 4 further searches (incl. extended) found no other animal outage for 3-9 May 2021."
+    },
+    "2021-W19": {
+      "pick": {
+        "date": "2021-05-10",
+        "date_basis": "text",
+        "agent": "monkey",
+        "animal_text": "monkey",
+        "place": {
+          "city": "Matu",
+          "region": "Sarawak",
+          "country": "MY"
+        },
+        "customers": null,
+        "customers_unit": "customers",
+        "duration_min": 91,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "A monkey disrupted the electricity supply and caused a one-and-a-half hour power outage",
+          "power supply to the affected area was fully restored at 3.46pm"
+        ],
+        "articles": [
+          {
+            "url": "https://dayakdaily.com/monkey-causes-power-outage-in-matu-and-daro-long-rural-power-lines-vulnerable-to-wildlife-disturbance/",
+            "title": "Monkey causes power outage in Matu and Daro, long rural power lines vulnerable to wildlife disturbance",
+            "publisher": "DayakDaily",
+            "published": "2021-05-11T14:18:20+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.sarawakenergy.com/media-info/media-releases/2021/monkey-cause-of-matu-and-daro-outage",
+            "title": "Monkey cause of Matu and Daro outage",
+            "publisher": "Sarawak Energy",
+            "published": "2021-05-11",
+            "read": true
+          },
+          {
+            "url": "https://www.malaymail.com/amp/news/malaysia/2021/05/12/monkey-business-causes-outage-in-sarawaks-matu-daro-district/1973568",
+            "title": "Monkey business causes outage in Sarawak’s Matu Daro district",
+            "publisher": "Malay Mail",
+            "published": "2021-05-12",
+            "read": false
+          }
+        ],
+        "rank_note": "Only readable animal outage for the week; no customer count given (Matu and Daro districts, 14:15 to 15:46). Sarawak Energy headline title inferred from the URL.",
+        "runners_up": []
+      }
+    },
+    "2021-W20": {
+      "pick": {
+        "date": "2021-05-21",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Pawleys Island",
+          "region": "SC",
+          "country": "US"
+        },
+        "customers": 3200,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "the outage was the result of a squirrel getting into a substation",
+          "affecting around 3,200 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wmbfnews.com/2021/05/21/widespread-power-outage-reported-pawleys-island-area/",
+            "title": "Squirrel getting into substation causes widespread power outage in Pawleys Island area",
+            "publisher": "WMBF",
+            "published": "2021-05-21T12:46:17.766Z",
+            "read": true
+          },
+          {
+            "url": "https://wpde.com/news/local/more-than-3000-customers-affected-by-power-outage-in-pawleys-island-area",
+            "title": "Power restored to 3K Pawleys Island customers after squirrel gets into substation",
+            "publisher": "WPDE",
+            "published": "2021-05-21T12:37:07.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.wbtw.com/news/more-than-3000-without-power-on-pawleys-island/",
+            "title": "Power restored after squirrel causes outage for more than 3K on Pawleys Island",
+            "publisher": "WBTW",
+            "published": "2021-05-21",
+            "read": false
+          }
+        ],
+        "rank_note": "3,200 Santee Cooper customers, back about 9 a.m.; only strong lead of the week",
+        "runners_up": [],
+        "unreadable": [
+          {
+            "url": "https://www.wbtw.com/news/more-than-3000-without-power-on-pawleys-island/",
+            "reason": "BLOCKED 403"
+          }
+        ]
+      }
+    },
+    "2021-W21": {
+      "pick": {
+        "date": "2021-05-25",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "osprey",
+        "place": {
+          "city": "Wareham",
+          "region": "MA",
+          "country": "US"
+        },
+        "customers": 1506,
+        "customers_unit": "customers",
+        "duration_min": 200,
+        "targets": [
+          "internet"
+        ],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "caused by an osprey working on building a nest on a utility pole",
+          "1,506 customers lost power initially"
+        ],
+        "articles": [
+          {
+            "url": "https://wareham.theweektoday.com/node/53204",
+            "title": "Downed lines result in power, internet outages across town",
+            "publisher": "Wareham Week",
+            "published": "2021-05-25T11:30:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "1,506 customers (622 back within minutes), fully restored about 9:30 a.m. after wires fell about 6:10 a.m., with small brush fires; Montrose squirrel has no count. Duration is the gap between the wires falling and full restoration.",
+        "runners_up": [
+          {
+            "date": "2021-05-30",
+            "place": "Montrose, Glendale, CA, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://www.crescentavalleyweekly.com/news/06/03/2021/errant-squirrel-causes-havoc-along-honolulu/",
+            "title": "Errant Squirrel Causes Havoc along Honolulu"
+          }
+        ]
+      }
+    }
+  }
+}

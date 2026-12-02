@@ -1,0 +1,133 @@
+{
+  "unit": "2021-10",
+  "candidates": [
+    {
+      "week": "2021-W40",
+      "date": "2021-10-07",
+      "place": "Altoona, PA, US",
+      "animal": "squirrel",
+      "customers": 5000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.newsbreak.com/news/2395886561152-power-restored-to-thousands-following-hours-long-outage-in-altoona",
+      "title": "Power restored to thousands following hours-long outage in Altoona",
+      "status": "pick",
+      "note": "found via search; Penelec blamed squirrel; about 6 hours"
+    },
+    {
+      "week": "2021-W40",
+      "date": "2021-10-06",
+      "place": "Opelousas, LA, US",
+      "animal": "squirrel",
+      "customers": 2682,
+      "duration_min": 35,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.katc.com/news/st-landry-parish/outage-wednesday-in-opelousas-caused-by-squirrel",
+      "title": "Outage Wednesday in Opelousas caused by squirrel",
+      "status": "unreadable",
+      "note": "KATC link 404; only a search summary; real but unreadable"
+    },
+    {
+      "week": "2021-W40",
+      "date": "2021-10-04",
+      "place": "Salta, AR",
+      "animal": "cat",
+      "customers": null,
+      "duration_min": 35,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.cadena3.com/noticia/juntos/un-gato-provoco-un-apagon-en-la-ciudad-de-salta_306415",
+      "title": "Un gato provocó un apagón en la ciudad de Salta",
+      "status": "runner_up",
+      "note": "Edesa blamed cat; 6:40-7:15; no count"
+    },
+    {
+      "week": "2021-W41",
+      "date": "2021-10-17",
+      "place": "North Saanich, BC, CA",
+      "animal": "bird",
+      "customers": 1937,
+      "duration_min": 115,
+      "targets": [],
+      "fire": false,
+      "url": "https://cheknews.ca/nearly-2000-without-power-in-saanich-peninsula-900858/",
+      "title": "BC Hydro restores power to nearly 2,000 customers in Saanich Peninsula after bird hits wires",
+      "status": "pick",
+      "note": "BC Hydro blamed bird"
+    },
+    {
+      "week": "2021-W42",
+      "date": "2021-10-23",
+      "place": "Huntersville, NC, US",
+      "animal": "squirrel",
+      "customers": 10000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://news.yahoo.com/just-nuts-one-squirrel-caused-175236434.html",
+      "title": "Just nuts: One squirrel caused a Lake Norman power outage for 10,000 customers",
+      "status": "pick",
+      "note": "Energy United Northcross substation"
+    },
+    {
+      "week": "2021-W42",
+      "date": "2021-10-19",
+      "place": "Long Branch, NJ, US",
+      "animal": "unidentified",
+      "customers": 2900,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://patch.com/new-jersey/longbranch/power-outage-impacted-2-900-long-branch-residents-tuesday",
+      "title": "Power Outage Impacted 2,900 Long Branch Residents Tuesday",
+      "status": "runner_up",
+      "note": "FirstEnergy said an animal; residents not customers"
+    },
+    {
+      "week": "2021-W42",
+      "date": "2021-10-24",
+      "place": "Brean, ENG, GB",
+      "animal": "bird",
+      "customers": 62,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.burnham-on-sea.com/news/seven-hour-power-cut-temporarily-shuts-brean-businesses-and-hits-over-60-homes/",
+      "title": "Seven-hour power cut temporarily shuts Brean pubs and cafes plus hits 62 homes",
+      "status": "runner_up",
+      "note": "swan struck line; 62 properties; up to 7 hours"
+    },
+    {
+      "week": "2021-W42",
+      "date": "2021-10-19",
+      "place": "Pigcawayan, Cotabato, PH",
+      "animal": "snake",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.gmanetwork.com/news/balitambayan/promdi/807526/ahas-nagdulot-ng-brownout-sa-isang-barangay-sa-cotabato/story/",
+      "title": "Ahas, nagdulot ng brownout sa isang barangay sa Cotabato",
+      "status": "other",
+      "note": "one barangay; date not given"
+    },
+    {
+      "week": "2021-W43",
+      "date": "2021-10-28",
+      "place": "Torness, SCT, GB",
+      "animal": "jellyfish",
+      "customers": null,
+      "duration_min": null,
+      "targets": [
+        "nuclear_plant"
+      ],
+      "fire": false,
+      "url": "https://thebulletin.org/2021/10/jellyfish-attack-nuclear-power-plant-again/",
+      "title": "Jellyfish attack nuclear power plant—again",
+      "status": "rejected",
+      "note": "page blocked; searches show only the 2011 shutdown, no confirmed 2021 event"
+    }
+  ]
+}

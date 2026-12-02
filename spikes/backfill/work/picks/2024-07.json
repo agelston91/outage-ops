@@ -1,0 +1,227 @@
+{
+  "unit": "2024-07",
+  "searches": 2,
+  "weeks": {
+    "2024-W27": {
+      "pick": {
+        "date": "2024-07-06",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Independence",
+          "region": "MO",
+          "country": "US"
+        },
+        "customers": 1400,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "it turned out the animal of interest in this case was a snake",
+          "with around 1,400 customers affected"
+        ],
+        "articles": [
+          {
+            "url": "https://www.kctv5.com/2024/07/06/snake-causes-power-outage-independence-critters-occasionally-get-curious/",
+            "title": "Snake causes power outage in Independence: ‘Critters occasionally get curious’",
+            "publisher": "KCTV5",
+            "published": "2024-07-06T19:14:29.071Z",
+            "read": true
+          }
+        ],
+        "rank_note": "About 1,400 customers (reported 8:30 a.m., back by 11); Athens AL snake (2 Jul) said 'citywide' but no count given; Saint Andrews NB gives no count",
+        "runners_up": [
+          {
+            "date": "2024-07-02",
+            "place": "Athens, AL, US",
+            "animal": "snake",
+            "customers": null,
+            "url": "https://enewscourier.com/2024/07/02/citywide-power-outages-caused-by-snake/",
+            "title": "Citywide power outages caused by snake"
+          }
+        ]
+      }
+    },
+    "2024-W28": {
+      "pick": {
+        "date": "2024-07-12",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "wildlife (ospreys, squirrels); bird activity",
+        "place": {
+          "city": "Fredericton",
+          "region": "NB",
+          "country": "CA"
+        },
+        "customers": 42000,
+        "customers_summed": true,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.6,
+        "evidence": [
+          "the unconfirmed cause is bird activity",
+          "Osprey, squirrels get into our systems",
+          "about 26,000 customers in Fredericton and 16,000 in Saint John"
+        ],
+        "articles": [
+          {
+            "url": "https://globalnews.ca/news/10694542/power-outages-animal-osprey-bird/",
+            "title": "Bird on a wire: New Brunswick Power blames ospreys for outages on sunny days",
+            "publisher": "Global News",
+            "published": "2024-08-12T13:34:40-04:00",
+            "read": true
+          },
+          {
+            "url": "https://ftonindependent.substack.com/p/almost-25k-without-power-in-capital",
+            "title": "'Unconfirmed cause is bird activity'",
+            "publisher": "Fredericton Independent",
+            "published": "2024-07-12T18:06:33+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "26,000 (Fredericton) + 16,000 (Saint John) NB Power customers for hours; next best 2,300 (snake, Franklin County KY). Animal not pinned down: NB Power said 'bird activity' (unconfirmed) and later blamed wildlife (osprey, squirrels)",
+        "runners_up": [
+          {
+            "date": "2024-07-10",
+            "place": "Franklin County, KY, US",
+            "animal": "snake",
+            "customers": 2300,
+            "url": "https://www.beattyvilleenterprise.com/articles/745/view.html",
+            "title": "A Snake Causes Power Outage in the County that Houses that Kentucky Capital"
+          },
+          {
+            "date": "2024-07-09",
+            "place": "Statesboro, GA, US",
+            "animal": "snake",
+            "customers": 2200,
+            "url": "https://www.wsbtv.com/news/georgia/snake-causes-thousands-lose-power-southeast-ga-city/XP2CTFC3C5CBHMVGZCSCJNEXBM/",
+            "title": "Snake causes thousands to lose power in southeast GA city"
+          }
+        ]
+      }
+    },
+    "2024-W29": {
+      "pick": {
+        "date": "2024-07-17",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Sonora",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": 4400,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.8,
+        "evidence": [
+          "PG&E believes the cause of the outages was likely a squirrel",
+          "2,641 customers lost power in the Sonora and East Sonora areas"
+        ],
+        "articles": [
+          {
+            "url": "https://mymotherlode.com/news/local/3392830/power-outages-impacting-greater-sonora-and-phoenix-lake-areas.html",
+            "title": "Update: Power Outages Impacted Greater Sonora And Phoenix Lake Areas",
+            "publisher": "myMotherLode.com",
+            "published": "2024-07-17T16:04:35+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Two outages on one PG&E circuit, combined 4,400 (2,641 + 1,893), PG&E 'likely' a squirrel; next best 1,094 (snake, Covington AL, unreadable)",
+        "runners_up": [
+          {
+            "date": "2024-07-16",
+            "place": "Covington County, AL, US",
+            "animal": "snake",
+            "customers": 1094,
+            "url": "https://andalusiastarnews.com/?p=336327",
+            "title": "CEC: Snake leads to over 1,000 without power"
+          },
+          {
+            "date": "2024-07-17",
+            "place": "Owensboro, KY, US",
+            "animal": "squirrel",
+            "customers": 315,
+            "url": "https://www.owensborotimes.com/news/2024/07/several-downtown-residents-and-businesses-without-power/",
+            "title": "Squirrel causes power outage downtown Wednesday morning"
+          }
+        ]
+      }
+    },
+    "2024-W30": {
+      "pick": {
+        "date": "2024-07-22",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Richmond",
+          "region": "BC",
+          "country": "CA"
+        },
+        "customers": 15000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a bird making contact with our wires",
+          "Power was restored to almost everyone by 5:15 p.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/vancouver/article/power-restored-after-bird-causes-outage-for-15k-customers-in-richmond/",
+            "title": "Power restored after bird causes outage for 15K customers in Richmond",
+            "publisher": "CTV News Vancouver",
+            "published": "2024-07-23T00:05:00Z",
+            "read": true
+          },
+          {
+            "url": "https://richmond-news.com/local-news/bird-causes-large-power-outage-in-richmond-9255573",
+            "title": "Bird causes large power outage in Richmond",
+            "publisher": "Richmond News",
+            "read": false
+          }
+        ],
+        "rank_note": "15,000 customers (per CTV headline; body says 'thousands') from about 3:30 to 5:15 p.m.; next best 1,160 (squirrel, Van Wert OH)",
+        "runners_up": [
+          {
+            "date": "2024-07-28",
+            "place": "Van Wert, OH, US",
+            "animal": "squirrel",
+            "customers": 1160,
+            "url": "https://thevwindependent.com/news/2024/07/29/squirrel-blamed-for-sundays-outage/",
+            "title": "Squirrel blamed for Sunday's outage"
+          },
+          {
+            "date": "2024-07-28",
+            "place": "Airway Heights, WA, US",
+            "animal": "bird",
+            "customers": 1014,
+            "url": "https://spokesman.com/stories/2024/jul/28/power-outage-near-airway-heights-caused-by-bird",
+            "title": "Power outage near Airway Heights caused by bird"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://richmond-news.com/local-news/bird-causes-large-power-outage-in-richmond-9255573",
+            "reason": "403 blocked"
+          }
+        ]
+      }
+    }
+  }
+}

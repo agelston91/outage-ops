@@ -1,0 +1,143 @@
+{
+  "unit": "2023-02",
+  "searches": 9,
+  "weeks": {
+    "2023-W05": {
+      "pick": {
+        "date": "2023-01-31",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal (too badly burned to identify)",
+        "place": {
+          "city": "Anderson Township",
+          "region": "OH",
+          "country": "US"
+        },
+        "customers": 2300,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "An animal caused the substation fire that could be seen for miles",
+          "More than 2,300 customers - mostly in Anderson Township - were without power"
+        ],
+        "articles": [
+          {
+            "url": "https://local12.com/news/local/heres-what-caused-the-substation-fire-in-anderson-that-could-be-seen-for-miles-cincinnati-duke-energy-markley-dunn-power-outage-animal",
+            "title": "Here's what caused the substation fire in Anderson that could be seen for miles",
+            "publisher": "WKRC Local 12",
+            "published": "2023-02-01T19:03:03.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.yahoo.com/news/were-2-substation-outages-overnight-143313962.html",
+            "title": "There were 2 substation outages overnight. Here's what caused them",
+            "publisher": "Yahoo News (Cincinnati Enquirer)",
+            "published": "2023-02-01T14:33:13Z",
+            "read": true
+          },
+          {
+            "url": "https://sports.yahoo.com/fires-anderson-township-substation-fire-021018010.html",
+            "title": "Power restored to thousands after Anderson Township substation fire",
+            "publisher": "Yahoo",
+            "published": "2023-02-01T12:22:03Z",
+            "read": false
+          }
+        ],
+        "rank_note": "only qualifying outage found for the week: 2,300+ customers, substation fire started by an animal (Duke Energy); dossier's 2,364 not confirmed in text read",
+        "runners_up": []
+      }
+    },
+    "2023-W06": {
+      "pick": null,
+      "why_empty": "no leads; about 6 searches (animals, 6-12 Feb 2023, Canada/US/AU/UK) found nothing dated in the week"
+    },
+    "2023-W07": {
+      "pick": {
+        "date": "2023-02-16",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrels",
+        "place": {
+          "city": "Hilliard",
+          "region": "OH",
+          "country": "US"
+        },
+        "customers": 4000,
+        "customers_unit": "people",
+        "duration_min": null,
+        "targets": [
+          "school",
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "AEP Ohio reported more than 4,000 people were without power in Hilliard",
+          "A spokesperson from the power company was told squirrels got into equipment."
+        ],
+        "articles": [
+          {
+            "url": "https://www.10tv.com/article/news/local/hilliard-power-outage-severe-weather/530-eb729a34-b894-4d1d-b585-8546b6d3b531",
+            "title": "Squirrels caused power outages in Hilliard, AEP Ohio says",
+            "publisher": "10TV",
+            "published": "2023-02-16T16:32:47Z",
+            "read": true
+          }
+        ],
+        "rank_note": "4,000+ people plus schools and traffic lights; next best 3,864 customers (squirrel, Lake Mary FL). Cause relayed second-hand to the spokesperson.",
+        "runners_up": [
+          {
+            "date": "2023-02-15",
+            "place": "Lake Mary, FL, US",
+            "animal": "squirrel",
+            "customers": 3864,
+            "url": "https://www.clickorlando.com/news/local/2023/02/16/squirrel-sparks-power-outage-for-thousands-in-lake-mary/",
+            "title": "Squirrel sparks power outage for thousands in Lake Mary"
+          }
+        ]
+      }
+    },
+    "2023-W08": {
+      "pick": {
+        "date": "2023-02-21",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal contact at the substation",
+        "place": {
+          "city": "Point Pleasant",
+          "region": "NJ",
+          "country": "US"
+        },
+        "customers": 1900,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "caused by \"animal contact at the substation,\"",
+          "knocked out service to more than 1,900 homes and businesses"
+        ],
+        "articles": [
+          {
+            "url": "https://patch.com/new-jersey/pointpleasant/animal-contact-knocks-out-power-1-900-point-pleasant-bay-head",
+            "title": "'Animal Contact' Knocks Out Power To 1,900 In Point Pleasant, Bay Head",
+            "publisher": "Point Pleasant Patch",
+            "published": "2023-02-21T18:04:13Z",
+            "read": true
+          }
+        ],
+        "rank_note": "1,900 homes and businesses for under an hour; only qualifying lead found for the week",
+        "runners_up": []
+      }
+    }
+  }
+}

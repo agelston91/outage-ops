@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.owensborotimes.com/news/2023/12/squirrel-helps-omu-test-new-outage-alert-service",
+      "published": "2023-12-15T06:08:00+00:00",
+      "publisher": "The Owensboro Times",
+      "title": "Squirrel helps OMU test new outage alert service",
+      "url": "https://www.owensborotimes.com/news/2023/12/squirrel-helps-omu-test-new-outage-alert-service/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 2500,
+    "date": "2023-12-14",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "by causing nearly 2,500 customers to temporarily lose service",
+      "was caused by a squirrel"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Owensboro",
+      "country": "US",
+      "region": "KY"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4303436,
+        "lat": 37.77422,
+        "lon": -87.11333,
+        "name": "Owensboro",
+        "population": 59042,
+        "region": "Kentucky"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4303436,
+      "lat": 37.77422,
+      "lon": -87.11333,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-76f76e68eb"
+}

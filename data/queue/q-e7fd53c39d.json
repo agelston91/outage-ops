@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nbcwashington.com/weather/weather-stories/6500-residents-without-power-in-montgomery-county-after-outage-caused-by-animal-contact/3115021",
+      "published": "2022-07-24T17:54:43-04:00",
+      "publisher": "NBC4 Washington",
+      "title": "Power Restored to 6,500 Residents in Montgomery County",
+      "url": "https://www.nbcwashington.com/weather/weather-stories/6500-residents-without-power-in-montgomery-county-after-outage-caused-by-animal-contact/3115021/",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://mocoshow.com/2022/07/25/power-restored-for-6000-germantown-residents",
+      "published": "2022-07-25T12:04:42+00:00",
+      "publisher": "The MoCo Show",
+      "title": "Power Restored For 6,000+ Germantown Residents",
+      "url": "https://mocoshow.com/2022/07/25/power-restored-for-6000-germantown-residents/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 6500,
+    "date": "2022-07-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "an animal that came into contact with electrical equipment caused the outage",
+      "More than 6,500 residents have power once again after an outage"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Germantown",
+      "country": "US",
+      "region": "MD"
+    },
+    "targets": [
+      "traffic_signals",
+      "business"
+    ]
+  },
+  "flags": [
+    "customers_are_people"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4356050,
+        "lat": 39.17316,
+        "lon": -77.27165,
+        "name": "Germantown",
+        "population": 86395,
+        "region": "Maryland"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4356050,
+      "lat": 39.17316,
+      "lon": -77.27165,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e7fd53c39d"
+}

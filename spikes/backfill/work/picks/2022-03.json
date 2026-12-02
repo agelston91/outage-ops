@@ -1,0 +1,264 @@
+{
+  "unit": "2022-03",
+  "searches": 47,
+  "weeks": {
+    "2022-W09": {
+      "pick": {
+        "date": "2022-03-06",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal",
+        "place": {
+          "city": "Manchester",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 7000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "about 7,000 customers were without power for a little less than an hour",
+          "a substation went down due to “animal contact.”"
+        ],
+        "articles": [
+          {
+            "url": "https://archive.thunder1320.com/news/widespread-outage-causes-7000-dremc-customers-to-lose-power-sunday-evening/",
+            "title": "Widespread outage causes 7,000 DREMC customers to lose power Sunday evening",
+            "publisher": "Thunder Radio",
+            "published": "2022-03-07T08:40:00+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.tullahomanews.com/news/local/animal-knocks-out-power-in-manchester/article_63c4906e-a167-11ec-a011-db159f0d4d8a.html",
+            "title": "Animal knocks out power in Manchester",
+            "publisher": "Tullahoma News",
+            "published": "2022-03-08",
+            "read": false
+          }
+        ],
+        "rank_note": "7,000 Duck River EMC customers for under an hour; next best 3,600 (squirrel, Marquette MI, 1.5 h)",
+        "runners_up": [
+          {
+            "date": "2022-03-02",
+            "place": "Marquette, MI, US",
+            "animal": "squirrel",
+            "customers": 3600,
+            "url": "https://www.wnmufm.org/infrastructure/2022-03-04/squirrel-caused-wednesday-night-power-outage-mblp-says",
+            "title": "Squirrel caused Wednesday night power outage, MBLP says"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.tullahomanews.com/news/local/animal-knocks-out-power-in-manchester/article_63c4906e-a167-11ec-a011-db159f0d4d8a.html",
+            "reason": "HTTP_ERROR 404"
+          }
+        ]
+      }
+    },
+    "2022-W10": {
+      "pick": {
+        "date": "2022-03-09",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "New Orleans",
+          "region": "LA",
+          "country": "US"
+        },
+        "customers": 9800,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "school",
+          "business"
+        ],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.9,
+        "evidence": [
+          "an animal, believed to be a bird, caused a power outage",
+          "9,800 Entergy New Orleans customers who lost power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wwltv.com/article/news/local/orleans/bird-in-electrical-equipment-knocks-out-power-to-10000/289-cd69a534-1db8-4364-a078-94fd12adbe43",
+            "title": "Bird in electrical equipment knocks out power to 10,000",
+            "publisher": "WWL-TV",
+            "published": "2022-03-09T23:35:26Z",
+            "read": true
+          },
+          {
+            "url": "https://www.fox8live.com/2022/03/09/animal-damage-cause-power-outages-wednesday-morning-spokesperson-says/",
+            "title": "‘Animal damage’ causes city power outages Wednesday morning, Entergy spokesperson says",
+            "publisher": "FOX 8 WVUE",
+            "published": "2022-03-09T16:48:31.468Z",
+            "read": false
+          }
+        ],
+        "rank_note": "9,800 customers, Derbigny substation, school sent home; only qualifying outage found for the week",
+        "runners_up": []
+      }
+    },
+    "2022-W11": {
+      "pick": {
+        "date": "2022-03-16",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Keelung",
+          "region": "Keelung",
+          "country": "TW"
+        },
+        "customers": 7831,
+        "customers_unit": "households",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.75,
+        "evidence": [
+          "导致总计7831户停电",
+          "发现有一只烧焦的松鼠"
+        ],
+        "articles": [
+          {
+            "url": "https://www.chinanews.com.cn/tw/2022/03-18/9706175.shtml",
+            "title": "台湾一再停电，怪野生动物？",
+            "publisher": "China News Service",
+            "published": "2022-03-18",
+            "read": true
+          },
+          {
+            "url": "https://news.tvbs.com.tw/politics/1741011",
+            "title": "1隻鳥害高2千戶停電 王美花：鄉下還有蛇、猴、松鼠",
+            "publisher": "TVBS",
+            "published": "2022-03-15T13:00:19.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "7,831 households (Taipower Anle substation, Keelung); next best 3,300 (squirrel, Colorado Springs)",
+        "runners_up": [
+          {
+            "date": "2022-03-18",
+            "place": "Colorado Springs, CO, US",
+            "animal": "squirrel",
+            "customers": 3300,
+            "url": "https://www.koaa.com/news/covering-colorado/colorado-springs-utilities-working-to-restore-power-to-3-300-customers",
+            "title": "Colorado Springs Utilities restores power after squirrel disrupts power"
+          },
+          {
+            "date": "2022-03-19",
+            "place": "Lynchburg, VA, US",
+            "animal": "squirrel",
+            "customers": 1221,
+            "url": "https://wset.com/news/local/squirrel-causes-power-outage-in-downtown-lynchburg",
+            "title": "Squirrel causes power outage in Downtown Lynchburg"
+          }
+        ]
+      }
+    },
+    "2022-W12": {
+      "pick": {
+        "date": "2022-03-23",
+        "date_basis": "text",
+        "agent": "cat",
+        "animal_text": "cat",
+        "place": {
+          "city": "Pimpri-Chinchwad",
+          "region": "Maharashtra",
+          "country": "IN"
+        },
+        "customers": 60000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "industry"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a cat climbed on the transformer at around 5:30 am",
+          "60,000 customers lost their electricity"
+        ],
+        "articles": [
+          {
+            "url": "https://www.punekarnews.in/pune-60000-customers-lost-their-electricity-due-to-a-cat-in-bhosari-and-akurdi/",
+            "title": "Pune: 60,000 Customers Lost Their Electricity Due To A Cat In Bhosari And Akurdi",
+            "publisher": "Punekar News",
+            "published": "2022-03-23T16:18:26+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.lokmattimes.com/pune/power-outage-affects-at-least-60000-consumers-in-pimpri-chinchwad-due-to-cat-a473",
+            "title": "Power outage affects at least 60,000 consumers in Pimpri Chinchwad due to Cat",
+            "publisher": "Lokmat Times",
+            "published": "2022-03-23",
+            "read": false
+          }
+        ],
+        "rank_note": "60,000 consumers in Bhosari and Akurdi, rotating load shedding for days; next best 6,136 (squirrel, Salt Lake City)",
+        "runners_up": [
+          {
+            "date": "2022-03-23",
+            "place": "Salt Lake City, UT, US",
+            "animal": "squirrel",
+            "customers": 6136,
+            "url": "https://my995fm.iheart.com/content/2022-03-23-squirrel-causes-power-outage-affecting-over-6000-salt-lake-city-residents",
+            "title": "Squirrel Causes Power Outage Affecting Over 6,000 Salt Lake City Residents"
+          }
+        ]
+      }
+    },
+    "2022-W13": {
+      "pick": {
+        "date": "2022-03-29",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "cockatoo",
+        "place": {
+          "city": "Shepparton",
+          "region": "VIC",
+          "country": "AU"
+        },
+        "customers": 2400,
+        "customers_unit": "homes",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "caused by one culprit, a cockatoo",
+          "the bird came into contact with electrical conductors"
+        ],
+        "articles": [
+          {
+            "url": "https://www.sheppnews.com.au/news/news-blog-march-30-residents-left-without-power-a-two-year-olds-cancer-journey/",
+            "title": "News blog, March 30: Cockatoo leaves region in darkness; grassfire at Waranga Shores",
+            "publisher": "Shepparton News",
+            "published": "2022-03-30T09:00:17+11:00",
+            "read": true
+          }
+        ],
+        "rank_note": "2,400 Powercor homes; next best 1,910 households for 40 min (squirrel, Kaohsiung)",
+        "runners_up": [
+          {
+            "date": "2022-04-01",
+            "place": "Xiaogang, Kaohsiung, TW",
+            "animal": "squirrel",
+            "customers": 1910,
+            "url": "https://news.pts.org.tw/article/574440",
+            "title": "Squirrel Causing Power Outage in Xiaogang, Kaohsiung"
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "unit": "2024-01",
+  "searches": 12,
+  "weeks": {
+    "2024-W01": {
+      "pick": {
+        "date": "2024-01-06",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bald eagle",
+        "place": {
+          "city": "West Seattle",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": 145,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "The collision caused a small power outage for 145 customers in the area.",
+          "the eagle cross-phased the narrow two-phase line configuration"
+        ],
+        "articles": [
+          {
+            "url": "https://www.fox13seattle.com/news/bald-eagle-electrocuted-in-west-seattle-knocking-out-power-in-neighborhood",
+            "title": "Bald eagle electrocuted in West Seattle, knocking out power in neighborhood",
+            "publisher": "FOX 13 Seattle",
+            "published": "2024-01-07T16:39:16-08:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only readable story for the week: 145 customers. A possum outage in Wyndham, Victoria (about 17,500 homes, 4 Jan, one source) is bigger but both its outlets were unreadable; reviewer may prefer it.",
+        "runners_up": [
+          {
+            "date": "2024-01-04",
+            "place": "Wyndham, VIC, AU",
+            "animal": "possum",
+            "customers": 17500,
+            "url": "https://www.wyndhamtv.com.au/possum-triggered-electrical-explosion-plunges-17500-homes-into-darkness/",
+            "title": "Possum-Triggered Electrical Explosion Plunges 17,500 Homes into Darkness"
+          }
+        ]
+      }
+    },
+    "2024-W02": {
+      "pick": null,
+      "why_empty": "no leads; about 8 searches (squirrel, bird, raccoon, snake, extended, date-specific) found no readable animal outage dated 8-14 Jan 2024"
+    },
+    "2024-W03": {
+      "pick": null,
+      "why_empty": "only lead is the Siquijor (PH) snake outage, which began about 6 Jan (week 1), and its story (PIA) was unreadable; about 6 searches for 15-21 Jan found nothing else"
+    },
+    "2024-W04": {
+      "pick": {
+        "date": "2024-01-24",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Santa Rosa",
+          "region": "CA",
+          "country": "US"
+        },
+        "customers": 2965,
+        "customers_unit": "customers",
+        "duration_min": 467,
+        "targets": [
+          "retail"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a squirrel got caught in overhead lines and triggered a fault",
+          "during an hourslong power failure that affected 2,965 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.pressdemocrat.com/2024/01/25/squirrel-causes-hourslong-power-failure-at-coddingtown-mall-in-santa-rosa/",
+            "title": "Squirrel causes hourslong power failure at Coddingtown Mall in Santa Rosa",
+            "publisher": "The Press Democrat",
+            "published": "2024-01-25T12:08:12+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "2,965 customers, last 460 restored 9:37 pm; next best a Kenergy substation blast in KY with no count",
+        "runners_up": [
+          {
+            "date": "2024-01-26",
+            "place": "Webster County, KY, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://www.14news.com/2024/01/26/caught-cam-squirrel-causes-blast-webster-co-substation/",
+            "title": "Caught on Cam: Squirrel causes blast at Webster Co. substation"
+          }
+        ]
+      }
+    }
+  }
+}

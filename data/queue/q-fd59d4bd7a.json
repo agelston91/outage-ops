@@ -1,0 +1,57 @@
+{
+  "articles": [
+    {
+      "canonical": "https://padailypost.com/2022/09/07/mistake-leads-to-blackout-in-palo-alto",
+      "published": "2022-09-08T09:41:15-07:00",
+      "publisher": "Palo Alto Daily Post",
+      "title": "Mistake leads to blackout in Palo Alto",
+      "url": "https://padailypost.com/2022/09/07/mistake-leads-to-blackout-in-palo-alto/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": 60,
+    "date": "2022-08-08",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A bird in a transformer knocked out power to 60 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Palo Alto",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5380748,
+        "lat": 37.44188,
+        "lon": -122.14302,
+        "name": "Palo Alto",
+        "population": 66853,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5380748,
+      "lat": 37.44188,
+      "lon": -122.14302,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fd59d4bd7a"
+}

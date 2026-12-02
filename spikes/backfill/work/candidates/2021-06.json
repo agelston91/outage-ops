@@ -1,0 +1,152 @@
+{
+  "unit": "2021-06",
+  "candidates": [
+    {
+      "week": "2021-W22",
+      "date": "2021-06-06",
+      "place": "Evans, GA, US",
+      "animal": "snake",
+      "customers": 7000,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://theaugustapress.com/power-outage-affects-evans-area/",
+      "title": "Power Outage Affects Evans Area",
+      "status": "pick",
+      "note": "found by search"
+    },
+    {
+      "week": "2021-W22",
+      "date": "2021-06-03",
+      "place": "Prineville, OR, US",
+      "animal": "bird",
+      "customers": 2757,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://ktvz.com/news/prineville/2021/06/03/prineville-hit-by-power-outage-nearly-3000-pacific-power-customers-affected/",
+      "title": "Prineville power outage over; was likely caused by bird",
+      "status": "runner_up",
+      "note": "utility said likely"
+    },
+    {
+      "week": "2021-W23",
+      "date": "2021-06-10",
+      "place": "Greater Sudbury, ON, CA",
+      "animal": "squirrel",
+      "customers": 4171,
+      "duration_min": null,
+      "targets": [
+        "hospital"
+      ],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/northern-ontario/article/power-restored-after-major-outage-in-sudbury/",
+      "title": "Power restored after major outage in Sudbury",
+      "status": "pick",
+      "note": ""
+    },
+    {
+      "week": "2021-W23",
+      "date": "2021-06-12",
+      "place": "Milwaukee, WI, US",
+      "animal": "squirrel",
+      "customers": 4000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://cbs58.com/news/power-outage-temporarily-strikes-four-different-outage-locations-in-milwaukee-saturday-night",
+      "title": "Power outage temporarily hits parts of Milwaukee’s East Side Saturday night",
+      "status": "runner_up",
+      "note": "squirrel only \"may be the culprit\"; count from outage map"
+    },
+    {
+      "week": "2021-W23",
+      "date": "2021-06-13",
+      "place": "Neepawa and Minnedosa, MB, CA",
+      "animal": "bird",
+      "customers": 1630,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.ctvnews.ca/winnipeg/article/crow-causes-power-outage-in-southwestern-manitoba/",
+      "title": "Crow causes power outage in southwestern Manitoba",
+      "status": "runner_up",
+      "note": "1,630 at peak"
+    },
+    {
+      "week": "2021-W23",
+      "date": "2021-06-07",
+      "place": "Willcox, AZ, US",
+      "animal": "bear",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.foxnews.com/science/bear-gets-stuck-on-arizona-utility-pole-video-shows",
+      "title": "Bear gets stuck on Arizona utility pole, video shows",
+      "status": "other",
+      "note": "brief de-energizing to free a bear; not re-read in this pass"
+    },
+    {
+      "week": "2021-W24",
+      "date": "2021-06-17",
+      "place": "Lafayette, LA, US",
+      "animal": "squirrel",
+      "customers": 3500,
+      "duration_min": 40,
+      "targets": [],
+      "fire": false,
+      "url": "https://kpel965.com/squirrel-causes-major-power-outage-in-lafayette/",
+      "title": "Squirrel Causes Major Power Outage In Lafayette",
+      "status": "pick",
+      "note": "3,500 from unread KATC snippet"
+    },
+    {
+      "week": "2021-W24",
+      "date": "2021-06-16",
+      "place": "Duluth, MN, US",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": 125,
+      "targets": [
+        "broadcast",
+        "business"
+      ],
+      "fire": false,
+      "url": "https://b105country.com/heres-what-caused-the-duluth-power-outage-wednesday/",
+      "title": "Here’s What Caused The Duluth Power Outage Wednesday",
+      "status": "runner_up",
+      "note": "raven in substation, no count, about 6:45 to 8:50"
+    },
+    {
+      "week": "2021-W25",
+      "date": "2021-06-25",
+      "place": "Toormore, Cork, IE",
+      "animal": "bird",
+      "customers": 973,
+      "duration_min": null,
+      "targets": [],
+      "fire": true,
+      "url": "https://www.southernstar.ie/news/esb-says-swan-may-have-caused-power-outage-in-973-mizen-homes-4225681",
+      "title": "ESB says swan may have caused power outage in 973 Mizen homes",
+      "status": "pick",
+      "note": "swan, ESB says apparently"
+    },
+    {
+      "week": "2021-W23",
+      "date": "2021-06-11",
+      "place": "West Seattle, WA, US",
+      "animal": "bird",
+      "customers": 500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://westseattleblog.com/2021/06/followup-what-caused-twin-west-seattle-junction-power-outages-and-whatll-be-done-to-prevent-more/",
+      "title": "Followup: What caused twin West Seattle Junction power outages",
+      "status": "other",
+      "note": "crows, almost 500 customers, two days (Friday and Saturday, exact dates not read)"
+    }
+  ]
+}

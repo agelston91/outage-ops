@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ktvz.com/news/top-stories/2021/12/09/squirrel-causes-outage-1800-cec-customers-in-se-bend-lose-power-for-nearly-an-hour",
+      "published": "2021-12-10T00:22:34+00:00",
+      "publisher": "KTVZ",
+      "title": "Squirrel causes outage: 1,800 CEC customers in SE Bend lose power for nearly an hour",
+      "url": "https://ktvz.com/news/top-stories/2021/12/09/squirrel-causes-outage-1800-cec-customers-in-se-bend-lose-power-for-nearly-an-hour/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 1800,
+    "date": "2021-12-09",
+    "date_basis": "text",
+    "duration_min": 50,
+    "evidence": [
+      "About 1,800 Central Electric Cooperative members in southeast Bend lost power",
+      "a wayward squirrel, which did not survive a transformer encounter"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bend",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5713587,
+        "lat": 44.05817,
+        "lon": -121.31531,
+        "name": "Bend",
+        "population": 87014,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5713587,
+      "lat": 44.05817,
+      "lon": -121.31531,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-61884d3209"
+}

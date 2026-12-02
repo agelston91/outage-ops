@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thetendistrict.com/jenks/squirrel-causes-widespread-power-outage-in-downtown-jenks",
+      "published": "2025-09-09T05:32:05.133Z",
+      "publisher": "The Ten District",
+      "title": "Squirrel Causes Widespread Power Outage in Downtown Jenks",
+      "url": "https://www.thetendistrict.com/jenks/squirrel-causes-widespread-power-outage-in-downtown-jenks",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.newson6.com/story/6734da1fd315070859f5dfa6/power-restored-in-downtown-jenks-after-large-outage",
+      "publisher": "News On 6",
+      "title": "Power Restored In Downtown Jenks After Squirrel Causes Large Outage",
+      "url": "https://www.newson6.com/story/6734da1fd315070859f5dfa6/power-restored-in-downtown-jenks-after-large-outage",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 3000,
+    "date": "2024-11-13",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a squirrel caused a significant power outage affecting approximately 3,000 customers",
+      "a squirrel gained access to equipment at a Jenks substation"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Jenks",
+      "country": "US",
+      "region": "OK"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4539615,
+        "lat": 36.02287,
+        "lon": -95.96833,
+        "name": "Jenks",
+        "population": 20740,
+        "region": "Oklahoma"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4539615,
+      "lat": 36.02287,
+      "lon": -95.96833,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-621badd2a7"
+}

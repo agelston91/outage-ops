@@ -1,0 +1,180 @@
+{
+  "unit": "2022-06",
+  "candidates": [
+    {
+      "week": "2022-W22",
+      "date": "2022-06-05",
+      "place": "Prior Lake, MN, US",
+      "animal": "squirrel",
+      "customers": 4000,
+      "duration_min": 60,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.cbsnews.com/minnesota/news/squirrel-causes-power-outage-prior-lake/",
+      "title": "Squirrel causes brief power outage in Prior Lake",
+      "status": "pick",
+      "note": "read (CBS); UPI blocked"
+    },
+    {
+      "week": "2022-W22",
+      "date": "2022-06-01",
+      "place": "Lipa City, Batangas, PH",
+      "animal": "frog",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.gmanetwork.com/news/lifestyle/content/833619/how-did-a-frog-cause-power-outage-in-more-than-20-barangays-in-batangas/story/",
+      "title": "How did a frog cause power outage in more than 20 barangays in Batangas?",
+      "status": "runner_up",
+      "note": "no count, no date in story"
+    },
+    {
+      "week": "2022-W23",
+      "date": "2022-06-07",
+      "place": "Wingatui, Otago, NZ",
+      "animal": "possum",
+      "customers": null,
+      "duration_min": 65,
+      "targets": [
+        "rail"
+      ],
+      "fire": false,
+      "url": "https://www.odt.co.nz/news/dunedin/power-outage-caused-by-possum-p8c6z35b",
+      "title": "Power outage caused by possum",
+      "status": "pick",
+      "note": "read (paywall notice but text shown); no count"
+    },
+    {
+      "week": "2022-W23",
+      "date": "2022-06-07",
+      "place": "Topley and Houston, BC, CA",
+      "animal": "beaver",
+      "customers": 21,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.cbc.ca/lite/story/1.6483965",
+      "title": "For the second year in a row, a beaver is to blame for phone and internet outages in northern B.C.",
+      "status": "runner_up",
+      "note": "CBC lite read but shows no count; 21 customers from CTV snippet; mostly telecom"
+    },
+    {
+      "week": "2022-W24",
+      "date": "2022-06-14",
+      "place": "BC, CA",
+      "animal": "beaver",
+      "customers": 21,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.upi.com/Odd_News/2022/06/14/canada-beaver-power-cell-service-outages/2241655226018/",
+      "title": "Internet, cellular service outage in British Columbia blamed on beaver",
+      "status": "rejected",
+      "note": "same outage as the 7 June beaver event (W23); UPI blocked"
+    },
+    {
+      "week": "2022-W24",
+      "date": "2022-06-15",
+      "place": "La Crosse, WI, US",
+      "animal": "unidentified",
+      "customers": 9300,
+      "duration_min": 180,
+      "targets": [
+        "traffic_signals",
+        "prison"
+      ],
+      "fire": false,
+      "url": "https://www.wxow.com/news/power-outage-affecting-more-than-9-000-customers-in-la-crosse/article_ee5de658-ec9e-11ec-b2e0-872217283cfa.html",
+      "title": "UPDATE: Power mostly restored after affecting more than 9,000 in La Crosse",
+      "status": "pick",
+      "note": "found by search; read"
+    },
+    {
+      "week": "2022-W25",
+      "date": "2022-06-22",
+      "place": "Asheville, NC, US",
+      "animal": "squirrel",
+      "customers": 3000,
+      "duration_min": null,
+      "targets": [
+        "government"
+      ],
+      "fire": false,
+      "url": "https://cbs6albany.com/news/offbeat/squirrel-cuts-the-power-for-more-than-3000-in-one-north-carolina-city-downtown-asheville-duke-energy-register-of-deeds-planning-tax-collections-the-health-department-government-administration-family-justice-center-election-services-economic-services",
+      "title": "Squirrel cuts power for more than 3,000 people in one city",
+      "status": "pick",
+      "note": "read via WRGB; UPI blocked"
+    },
+    {
+      "week": "2022-W25",
+      "date": "2022-06-22",
+      "place": "Mississauga, ON, CA",
+      "animal": "squirrel",
+      "customers": 14,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.insauga.com/squirrel-to-blame-for-a-large-boom-before-power-goes-out-in-mississauga/",
+      "title": "Squirrel to blame for 'a large boom' before power goes out in Mississauga",
+      "status": "runner_up",
+      "note": "read; 14 homes"
+    },
+    {
+      "week": "2022-W26",
+      "date": "2022-06-29",
+      "place": "Koriyama, Fukushima, JP",
+      "animal": "snake",
+      "customers": 10000,
+      "duration_min": 60,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.newsweek.com/snake-cuts-power-city-japan-1721846",
+      "title": "Snake Dies as It Cuts Power for 10,000 Homes in Japan",
+      "status": "pick",
+      "note": "read"
+    },
+    {
+      "week": "2022-W26",
+      "date": "2022-06-28",
+      "place": "Greenwood, IN, US",
+      "animal": "squirrel",
+      "customers": 7500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wrtv.com/news/more-than-7-500-lose-power-in-greenwood-because-of-squirrel/",
+      "title": "More than 7,500 lose power in Greenwood because of squirrel",
+      "status": "runner_up",
+      "note": "WRTV page has no text (7,500 only in headline); Yahoo/IndyStar copy read: over 3,200"
+    },
+    {
+      "week": "2022-W26",
+      "date": "2022-06-27",
+      "place": "Bellingham, WA, US",
+      "animal": "squirrel",
+      "customers": 7200,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.aol.com/caused-power-outage-large-portion-192350352.html",
+      "title": "Heres what caused a power outage to a large portion of eastern Bellingham Monday evening",
+      "status": "unreadable",
+      "note": "search snippet only (PSE, about 7,200, 6:53 p.m. Mon 27 Jun); page returned 404"
+    },
+    {
+      "week": "2022-W26",
+      "date": "2022-06-27",
+      "place": "Falmouth, MA, US",
+      "animal": "bird",
+      "customers": 525,
+      "duration_min": null,
+      "targets": [],
+      "fire": true,
+      "url": "https://www.yahoo.com/news/electrical-pole-fire-falmouth-destroys-175358271.html",
+      "title": "Electrical pole fire in Falmouth destroys osprey nest, kills chicks",
+      "status": "other",
+      "note": "earlier agent read; smaller"
+    }
+  ]
+}

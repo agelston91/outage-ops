@@ -1,0 +1,80 @@
+{
+  "unit": "2023-11",
+  "candidates": [
+    {
+      "week": "2023-W44",
+      "date": "2023-10-30",
+      "place": "Basak, Lapu-Lapu City, Cebu, PH",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": 20,
+      "targets": [
+        "school",
+        "elections"
+      ],
+      "fire": false,
+      "url": "https://www.sunstar.com.ph/cebu/power-outage-disrupts-polls",
+      "title": "Power outage disrupts polls",
+      "status": "pick",
+      "note": "Meco general manager quoted; the story also says eight southern Cebu LGUs had brownouts past 1 p.m., cause not given"
+    },
+    {
+      "week": "2023-W45",
+      "date": "2023-11-07",
+      "place": "Raymore, MO, US",
+      "animal": "squirrel",
+      "customers": 3185,
+      "duration_min": null,
+      "targets": [
+        "school"
+      ],
+      "fire": false,
+      "url": "https://www.kshb.com/news/local-news/3-400-evergy-customers-without-power-tuesday-morning-in-raymore",
+      "title": "Over 3,100 Evergy customers lost power Tuesday morning in Raymore after squirrel interfered with equipment",
+      "status": "pick",
+      "note": "Evergy per story"
+    },
+    {
+      "week": "2023-W46",
+      "date": "2023-11-16",
+      "place": "Moses Lake, WA, US",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://columbiabasinherald.com/news/2023/nov/16/bird-likely-cause-of-moses-lake-outage",
+      "title": "Bird likely cause of Moses Lake outage",
+      "status": "pick",
+      "note": "PUD statement; 8:30 to about 10 a.m. yet \"about two hours\" so duration left null; headline says \"likely\""
+    },
+    {
+      "week": "2023-W46",
+      "date": "2023-11-13",
+      "place": "Statesville, NC, US",
+      "animal": "squirrel",
+      "customers": 4171,
+      "duration_min": 73,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.statesvillenc.net/posts/10196/",
+      "title": "City of Statesville Provides Update for 11/13/2023 Power Outage",
+      "status": "unreadable",
+      "note": "BLOCKED 403 (also the locable.com copy); search snippets say squirrel in substation bus, 4,171 customers, 3:06 to 4:19 pm; no news outlet story found. Worth a human check, would beat Moses Lake"
+    },
+    {
+      "week": "2023-W47",
+      "date": "2023-11-23",
+      "place": "Milwaukee, WI, US",
+      "animal": "squirrel",
+      "customers": 1777,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.aol.com/articles/3-300-energies-customers-st-204956499.html",
+      "title": "Squirrel causes power outage for 1,700 We Energies customers on Thanksgiving",
+      "status": "unreadable",
+      "note": "HTTP 404; snippet gives no year, so it may not be 2023 (Thanksgiving 2023 was 23 Nov)"
+    }
+  ]
+}

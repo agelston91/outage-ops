@@ -1,0 +1,103 @@
+{
+  "unit": "2022-04",
+  "candidates": [
+    {
+      "week": "2022-W15",
+      "date": "2022-04-13",
+      "place": "Manor, TX, US",
+      "animal": "bird",
+      "customers": 5100,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.fox7austin.com/news/texas-counties-power-outage-bird",
+      "title": "Bird causes power outage for thousands in Eastern Travis County area",
+      "status": "pick",
+      "note": "read"
+    },
+    {
+      "week": "2022-W15",
+      "date": "2022-04-12",
+      "place": "Wareham, MA, US",
+      "animal": "bird",
+      "customers": 2500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://wareham.theweektoday.com/node/57508",
+      "title": "Osprey drops sticks on power lines, disrupts power for 2,500",
+      "status": "runner_up",
+      "note": "earlier agent read; not re-read"
+    },
+    {
+      "week": "2022-W15",
+      "date": "2022-04-11",
+      "place": "Red Beach, Auckland, NZ",
+      "animal": "bird",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.nzherald.co.nz/nz/birds-perched-on-powerlines-causes-power-outage-in-aucklands-red-beach/5D3KSU2TVDK4QZ6EDNF2YJ36XU/",
+      "title": "Birds perched on powerlines causes power outage in Auckland's Red Beach",
+      "status": "other",
+      "note": "no count; earlier agent read"
+    },
+    {
+      "week": "2022-W16",
+      "date": "2022-04-20",
+      "place": "Wareham, MA, US",
+      "animal": "bird",
+      "customers": 10000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://wareham.theweektoday.com/node/57612",
+      "title": "Osprey knocks out power for residents (again)",
+      "status": "pick",
+      "note": "read"
+    },
+    {
+      "week": "2022-W16",
+      "date": "2022-04-18",
+      "place": "Calgary, AB, CA",
+      "animal": "bird",
+      "customers": 9040,
+      "duration_min": 75,
+      "targets": [],
+      "fire": true,
+      "url": "https://www.ctvnews.ca/calgary/article/power-restored-in-3-calgary-neighbourhoods-after-brief-outage/",
+      "title": "Power restored in 3 Calgary neighbourhoods after brief outage",
+      "status": "runner_up",
+      "note": "read; 9,040 customers, about 8:15 to 9:30 p.m."
+    },
+    {
+      "week": "2022-W16",
+      "date": "2022-04-18",
+      "place": "Flour Bluff, Corpus Christi, TX, US",
+      "animal": "squirrel",
+      "customers": 4600,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.kristv.com/news/local-news/squirrels-drive-flour-bluff-residents-nuts",
+      "title": "Flour Bluff residents powerless against squirrels",
+      "status": "runner_up",
+      "note": "earlier agent read; not re-read"
+    },
+    {
+      "week": "2022-W16",
+      "date": "2022-04-24",
+      "place": "Kent, OH, US",
+      "animal": "squirrel",
+      "customers": 3000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://theportager.com/a-squirrel-zapped-itself-and-shut-down-power-for-3000-in-kent",
+      "title": "A squirrel zapped itself and shut down power for 3,000 in Kent",
+      "status": "other",
+      "note": "earlier agent read; not re-read"
+    }
+  ]
+}

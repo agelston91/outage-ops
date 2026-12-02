@@ -1,0 +1,101 @@
+{
+  "unit": "2026-02",
+  "searches": 12,
+  "weeks": {
+    "2026-W06": {
+      "pick": null,
+      "why_empty": "no leads; searches across animals and regions for the month found nothing dated in this week"
+    },
+    "2026-W07": {
+      "pick": {
+        "date": "2026-02-11",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "bird",
+        "place": {
+          "city": "Puyallup",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": 23000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "a bird struck a transmission line while crews were performing maintenance",
+          "causing four substations to go offline"
+        ],
+        "articles": [
+          {
+            "url": "https://switchgear-magazine.com/news/technology/bird-causes-puyallup-power-outage/",
+            "title": "Bird causes Puyallup power outage",
+            "publisher": "Switchgear Magazine",
+            "published": "2026-02-12T10:06:51+01:00",
+            "read": true
+          }
+        ],
+        "rank_note": "23,000 PSE customers, nearly all back in about 90 minutes; next best 6,700 (raccoon, Lower Sackville NS). Only a trade-magazine story read; maintenance was under way when the bird struck, reviewer should check",
+        "runners_up": [
+          {
+            "date": "2026-02-15",
+            "place": "Lower Sackville, NS, CA",
+            "animal": "raccoon",
+            "customers": 6700,
+            "url": "https://thelaker.ca/raccoon-equipment-failure-spark-separate-lower-sackville-power-outages/",
+            "title": "Raccoon, equipment failure spark separate Lower Sackville power outages"
+          },
+          {
+            "date": "2026-02-11",
+            "place": "Sixmilebridge, Clare, IE",
+            "animal": "woodpecker",
+            "customers": null,
+            "url": "https://www.rte.ie/news/regional/2026/0211/1557876-woodpeckers/",
+            "title": "Woodpeckers knock out power in Sixmilebridge, Co Clare"
+          }
+        ]
+      }
+    },
+    "2026-W08": {
+      "pick": {
+        "date": "2026-02-19",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "East Lyme",
+          "region": "CT",
+          "country": "US"
+        },
+        "customers": 1206,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a squirrel that got into electrical equipment and caused the outage",
+          "1,206 of them were in East Lyme"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/articles/more-1-200-ct-power-154429532.html",
+            "title": "Squirrel causes more than 1,200 CT outages after damaging equipment, officials say",
+            "publisher": "Yahoo News",
+            "published": "2026-02-19T15:44:29Z",
+            "read": true
+          }
+        ],
+        "rank_note": "1,206 customers, repaired about 90 minutes after a little past 8 a.m.; only qualifying outage found for the week",
+        "runners_up": []
+      }
+    },
+    "2026-W09": {
+      "pick": null,
+      "why_empty": "no leads; searches across animals and regions for the month found nothing dated in this week"
+    }
+  }
+}

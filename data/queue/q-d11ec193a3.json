@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://gulfnews.com/world/gulf/saudi/cat-blamed-for-power-cut-in-saudi-district-1.89573318",
+      "published": "2022-07-28T20:02:13+04:00",
+      "publisher": "Gulf News",
+      "title": "Cat blamed for power cut in Saudi district",
+      "url": "https://gulfnews.com/world/gulf/saudi/cat-blamed-for-power-cut-in-saudi-district-1.89573318",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "cat",
+    "cause": "animal",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2022-07-28",
+    "date_basis": "published",
+    "duration_min": 60,
+    "evidence": [
+      "experienced a one-hour outage after the cat entered into the transformer at dawn"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Nukhab",
+      "country": "SA"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_from_named_town"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "SA",
+        "geonames_id": 107968,
+        "lat": 21.27028,
+        "lon": 40.41583,
+        "name": "Ta’if",
+        "population": 688693,
+        "region": "Mecca Region"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 107968,
+      "lat": 21.27028,
+      "lon": 40.41583,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d11ec193a3"
+}

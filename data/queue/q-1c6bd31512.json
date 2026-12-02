@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://salisburypost.com?p=598775",
+      "published": "2023-04-06T15:56:40+00:00",
+      "publisher": "Salisbury Post",
+      "title": "Landis experiences power outages",
+      "url": "https://salisburypost.com/?p=598775",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2023-04-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "that is where the squirrel got in",
+      "a squirrel caused damage to a substation"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Landis",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": [
+      "government"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4475057,
+        "lat": 35.54569,
+        "lon": -80.6109,
+        "name": "Landis",
+        "population": 3116,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4475057,
+      "lat": 35.54569,
+      "lon": -80.6109,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1c6bd31512"
+}

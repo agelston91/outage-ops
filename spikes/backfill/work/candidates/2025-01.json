@@ -1,0 +1,119 @@
+{
+  "unit": "2025-01",
+  "candidates": [
+    {
+      "week": "2025-W01",
+      "date": "2025-01-02",
+      "place": "Redding, CA, US",
+      "animal": "squirrel",
+      "customers": 2758,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://krcrtv.com/news/local/redding-power-outage-reu-update-breaking-news-redding-electric-utility-map-outage-center-update",
+      "title": "Squirrel causes thousands to lose power in Redding on Thursday",
+      "status": "pick",
+      "note": "Redding Electric Utility; four outages totalling 2,758"
+    },
+    {
+      "week": "2025-W02",
+      "date": "2025-01-07",
+      "place": "Woody Point, QLD, AU",
+      "animal": "possum",
+      "customers": null,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.moretondaily.com.au/news/cause-of-power-outages-revealed",
+      "title": "Cause of power outages revealed",
+      "status": "pick",
+      "note": "Energex: possum on underground equipment; no count"
+    },
+    {
+      "week": "2025-W03",
+      "date": "2025-01-13",
+      "place": "St. Landry Parish, LA, US",
+      "animal": "bird",
+      "customers": 2700,
+      "duration_min": 90,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.katc.com/st-landry-parish/slemco-outages-affecting-nearly-3-000-customers",
+      "title": "UPDATE: Power back on for nearly 3,000 SLEMCO customers",
+      "status": "unreadable",
+      "note": "SLEMCO Grand Prairie substation, small animal/bird; KATC 404"
+    },
+    {
+      "week": "2025-W03",
+      "date": "2025-01-13",
+      "place": "St. Landry Parish, LA, US",
+      "animal": "bird",
+      "customers": 2700,
+      "duration_min": 90,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.kadn.com/news/local/bird-knocks-out-power-to-thousands-in-st-landry-parish/article_75578c9c-d1fb-11ef-ab0d-03b4f3deacd0.html",
+      "title": "Bird knocks out power to thousands in St. Landry Parish",
+      "status": "unreadable",
+      "note": "page returns no story text"
+    },
+    {
+      "week": "2025-W04",
+      "date": "2025-01-26",
+      "place": "Puyallup, WA, US",
+      "animal": "rat",
+      "customers": 2800,
+      "duration_min": 290,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.yahoo.com/news/why-did-nearly-3-000-213955191.html",
+      "title": "Why did nearly 3,000 Puyallup residents lose power Sunday? Here’s what we found out",
+      "status": "pick",
+      "note": "PSE: rat in a switch can; found by search"
+    },
+    {
+      "week": "2025-W04",
+      "date": "2025-01-26",
+      "place": "Whanganui, NZ",
+      "animal": "bird",
+      "customers": 619,
+      "duration_min": 119,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.nzherald.co.nz/whanganui-chronicle/news/power-cuts-hit-1100-whanganui-properties-disrupt-businesses/BGXNDUR4DRDNFJEI2KGTLTV5UY",
+      "title": "Power cuts hit 1100 Whanganui properties, disrupt businesses",
+      "status": "runner_up",
+      "note": "Bird strike 619 properties 10.35am-12.34pm; the 1,125 total includes a second, equipment-fault cut"
+    },
+    {
+      "week": "2025-W04",
+      "date": "2025-01-21",
+      "place": "San Antonio, TX, US",
+      "animal": "bird",
+      "customers": 2800,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.mysanantonio.com/news/weather/article/cps-energy-outage-20040551.php",
+      "title": "CPS Energy restores power to thousands after animal causes outage",
+      "status": "runner_up",
+      "note": "Buzzard hit a line; 2,800 customers, restored within about an hour; arctic-blast day"
+    },
+    {
+      "week": "2025-W01",
+      "date": "2024-01-04",
+      "place": "Wyndham, VIC, AU",
+      "animal": "possum",
+      "customers": 17500,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://wyndham.starweekly.com.au/news/possum-cuts-power",
+      "title": "possum cuts power",
+      "status": "rejected",
+      "note": "Story gives no year; 'Thursday night' with Jan 4 fits 2024, not 2025; site blocked"
+    }
+  ]
+}

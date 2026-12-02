@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wxow.com/news/power-outage-affecting-more-than-9-000-customers-in-la-crosse/article_ee5de658-ec9e-11ec-b2e0-872217283cfa.html",
+      "published": "2022-06-15T06:33:00-05:00",
+      "publisher": "WXOW",
+      "title": "UPDATE: Power mostly restored after affecting more than 9,000 in La Crosse",
+      "url": "https://www.wxow.com/news/power-outage-affecting-more-than-9-000-customers-in-la-crosse/article_ee5de658-ec9e-11ec-b2e0-872217283cfa.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.news8000.com/news/local-news/la-crosse/update-power-restored-to-9-300-la-crosse-xcel-customers-wednesday-morning/article_4dc054ed-89e1-5a9e-8ff6-4f60159408d9.html",
+      "published": "2022-06-15T07:38:02-05:00",
+      "publisher": "News8000.com",
+      "title": "UPDATE: Power restored to 9,300 La Crosse Xcel customers Wednesday morning",
+      "url": "https://www.news8000.com/news/local-news/la-crosse/update-power-restored-to-9-300-la-crosse-xcel-customers-wednesday-morning/article_4dc054ed-89e1-5a9e-8ff6-4f60159408d9.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 9300,
+    "date": "2022-06-15",
+    "date_basis": "text",
+    "duration_min": 180,
+    "evidence": [
+      "a small animal got inside a substation and caused the outage",
+      "It affected more than 9,300 customers in the city",
+      "The outage affected several traffic lights and even the jail."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "La Crosse",
+      "country": "US",
+      "region": "WI"
+    },
+    "targets": [
+      "traffic_signals",
+      "prison"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5258957,
+        "lat": 43.80136,
+        "lon": -91.23958,
+        "name": "La Crosse",
+        "population": 52306,
+        "region": "Wisconsin"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5258957,
+      "lat": 43.80136,
+      "lon": -91.23958,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-de7c91d827"
+}

@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kshb.com/news/local-news/3-400-evergy-customers-without-power-tuesday-morning-in-raymore",
+      "published": "2023-11-07",
+      "publisher": "KSHB 41",
+      "title": "Over 3,100 Evergy customers lost power Tuesday morning in Raymore after squirrel interfered with equipment",
+      "url": "https://www.kshb.com/news/local-news/3-400-evergy-customers-without-power-tuesday-morning-in-raymore",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 3185,
+    "date": "2023-11-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "after a squirrel interfered with Evergy equipment",
+      "the 3,185 Evergy customers that were impacted at the height of the outage"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Raymore",
+      "country": "US",
+      "region": "MO"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4405180,
+        "lat": 38.80195,
+        "lon": -94.45273,
+        "name": "Raymore",
+        "population": 20374,
+        "region": "Missouri"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4405180,
+      "lat": 38.80195,
+      "lon": -94.45273,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d6a3d7bbee"
+}

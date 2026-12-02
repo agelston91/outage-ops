@@ -1,0 +1,168 @@
+{
+  "unit": "2022-03",
+  "candidates": [
+    {
+      "week": "2022-W09",
+      "date": "2022-03-06",
+      "place": "Manchester, TN, US",
+      "animal": "unidentified",
+      "customers": 7000,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://archive.thunder1320.com/news/widespread-outage-causes-7000-dremc-customers-to-lose-power-sunday-evening/",
+      "title": "Widespread outage causes 7,000 DREMC customers to lose power Sunday evening",
+      "status": "pick",
+      "note": "read; animal contact per Duck River EMC"
+    },
+    {
+      "week": "2022-W09",
+      "date": "2022-03-02",
+      "place": "Marquette, MI, US",
+      "animal": "squirrel",
+      "customers": 3600,
+      "duration_min": 90,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.wnmufm.org/infrastructure/2022-03-04/squirrel-caused-wednesday-night-power-outage-mblp-says",
+      "title": "Squirrel caused Wednesday night power outage, MBLP says",
+      "status": "runner_up",
+      "note": "read; 3,600 customers for 1.5 h; the dossier count of 9,300 was the La Crosse (June) figure from a vendor roundup"
+    },
+    {
+      "week": "2022-W10",
+      "date": "2022-03-09",
+      "place": "New Orleans, LA, US",
+      "animal": "bird",
+      "customers": 9800,
+      "duration_min": null,
+      "targets": [
+        "school",
+        "business"
+      ],
+      "fire": false,
+      "url": "https://www.wwltv.com/article/news/local/orleans/bird-in-electrical-equipment-knocks-out-power-to-10000/289-cd69a534-1db8-4364-a078-94fd12adbe43",
+      "title": "Bird in electrical equipment knocks out power to 10,000",
+      "status": "pick",
+      "note": "read; Entergy believes a bird; Derbigny substation"
+    },
+    {
+      "week": "2022-W11",
+      "date": "2022-03-16",
+      "place": "Keelung, TW",
+      "animal": "squirrel",
+      "customers": 7831,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.chinanews.com.cn/tw/2022/03-18/9706175.shtml",
+      "title": "台湾一再停电，怪野生动物？",
+      "status": "pick",
+      "note": "read; found by my search; burnt squirrel found at Anle substation"
+    },
+    {
+      "week": "2022-W11",
+      "date": "2022-03-18",
+      "place": "Colorado Springs, CO, US",
+      "animal": "squirrel",
+      "customers": 3300,
+      "duration_min": null,
+      "targets": [
+        "traffic_signals"
+      ],
+      "fire": false,
+      "url": "https://www.koaa.com/news/covering-colorado/colorado-springs-utilities-working-to-restore-power-to-3-300-customers",
+      "title": "Colorado Springs Utilities restores power after squirrel disrupts power",
+      "status": "runner_up",
+      "note": "read; date only from publication"
+    },
+    {
+      "week": "2022-W11",
+      "date": "2022-03-19",
+      "place": "Lynchburg, VA, US",
+      "animal": "squirrel",
+      "customers": 1221,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://wset.com/news/local/squirrel-causes-power-outage-in-downtown-lynchburg",
+      "title": "Squirrel causes power outage in Downtown Lynchburg",
+      "status": "other",
+      "note": "read"
+    },
+    {
+      "week": "2022-W11",
+      "date": "2022-03-15",
+      "place": "Dashe/Yanchao, Kaohsiung, TW",
+      "animal": "bird",
+      "customers": 2000,
+      "duration_min": 136,
+      "targets": [],
+      "fire": false,
+      "url": "https://news.tvbs.com.tw/politics/1741011",
+      "title": "1隻鳥害高2千戶停電",
+      "status": "other",
+      "note": "read; bird on insulator, about 2,000 households, 12:10 to 14:26"
+    },
+    {
+      "week": "2022-W12",
+      "date": "2022-03-23",
+      "place": "Pimpri-Chinchwad, IN",
+      "animal": "cat",
+      "customers": 60000,
+      "duration_min": null,
+      "targets": [
+        "industry"
+      ],
+      "fire": false,
+      "url": "https://www.punekarnews.in/pune-60000-customers-lost-their-electricity-due-to-a-cat-in-bhosari-and-akurdi/",
+      "title": "Pune: 60,000 Customers Lost Their Electricity Due To A Cat In Bhosari And Akurdi",
+      "status": "pick",
+      "note": "read"
+    },
+    {
+      "week": "2022-W12",
+      "date": "2022-03-23",
+      "place": "Salt Lake City, UT, US",
+      "animal": "squirrel",
+      "customers": 6136,
+      "duration_min": null,
+      "targets": [
+        "school"
+      ],
+      "fire": false,
+      "url": "https://my995fm.iheart.com/content/2022-03-23-squirrel-causes-power-outage-affecting-over-6000-salt-lake-city-residents",
+      "title": "Squirrel Causes Power Outage Affecting Over 6,000 Salt Lake City Residents",
+      "status": "runner_up",
+      "note": "not re-read by me; earlier agent read it"
+    },
+    {
+      "week": "2022-W13",
+      "date": "2022-03-29",
+      "place": "Shepparton, VIC, AU",
+      "animal": "bird",
+      "customers": 2400,
+      "duration_min": null,
+      "targets": [],
+      "fire": false,
+      "url": "https://www.sheppnews.com.au/news/news-blog-march-30-residents-left-without-power-a-two-year-olds-cancer-journey/",
+      "title": "News blog, March 30: Cockatoo leaves region in darkness; grassfire at Waranga Shores",
+      "status": "pick",
+      "note": "read; cockatoo, Powercor"
+    },
+    {
+      "week": "2022-W13",
+      "date": "2022-04-01",
+      "place": "Xiaogang, Kaohsiung, TW",
+      "animal": "squirrel",
+      "customers": 1910,
+      "duration_min": 40,
+      "targets": [],
+      "fire": false,
+      "url": "https://news.pts.org.tw/article/574440",
+      "title": "Squirrel Causing Power Outage in Xiaogang, Kaohsiung",
+      "status": "runner_up",
+      "note": "read; 40 minutes"
+    }
+  ]
+}

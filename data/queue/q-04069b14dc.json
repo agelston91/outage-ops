@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nzherald.co.nz/bay-of-plenty-times/news/tauranga-power-outage-likely-caused-by-a-birds-nest/LXXGNPXOMMXXIZINEXUDI5YHBA",
+      "published": "2022-10-14T03:21:30Z",
+      "publisher": "NZ Herald (Bay of Plenty Times)",
+      "title": "Fowl play: 'Culprit' for city's major power outage revealed",
+      "url": "https://www.nzherald.co.nz/bay-of-plenty-times/news/tauranga-power-outage-likely-caused-by-a-birds-nest/LXXGNPXOMMXXIZINEXUDI5YHBA/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 35000,
+    "date": "2022-10-13",
+    "date_basis": "text",
+    "duration_min": 215,
+    "evidence": [
+      "a bird's nest fouling the correct function of an insulator",
+      "The main power connection was back by about 12am",
+      "the city's remaining customers had power by about 1.20am"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Tauranga",
+      "country": "NZ",
+      "region": "Bay of Plenty"
+    },
+    "targets": []
+  },
+  "flags": [
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NZ",
+        "geonames_id": 2208032,
+        "lat": -37.68611,
+        "lon": 176.16667,
+        "name": "Tauranga",
+        "population": 161000,
+        "region": "Bay of Plenty"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2208032,
+      "lat": -37.68611,
+      "lon": 176.16667,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-04069b14dc"
+}

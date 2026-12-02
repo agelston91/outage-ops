@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.almanacnews.com/news/2021/08/11/squirrel-knocks-out-power-for-more-than-600-portola-valley-households-this-morning",
+      "published": "2021-08-11T18:45:38+00:00",
+      "publisher": "The Almanac",
+      "title": "Squirrel knocks out power for more than 600 Portola Valley households this morning",
+      "url": "https://www.almanacnews.com/news/2021/08/11/squirrel-knocks-out-power-for-more-than-600-portola-valley-households-this-morning/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.65,
+    "customers": 644,
+    "date": "2021-08-11",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The cause: a squirrel, said Town Manager Jeremy Dennis.",
+      "About 644 Portola Valley households are without power this morning"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Portola Valley",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": [
+      "library"
+    ]
+  },
+  "flags": [
+    "cause_suspected"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5384478,
+        "lat": 37.38411,
+        "lon": -122.23524,
+        "name": "Portola Valley",
+        "population": 4594,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5384478,
+      "lat": 37.38411,
+      "lon": -122.23524,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7e4315a603"
+}

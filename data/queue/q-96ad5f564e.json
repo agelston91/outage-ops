@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/pacific-power-reports-outage-impacting-233533968.html",
+      "published": "2024-05-22T23:35:33Z",
+      "publisher": "Yahoo News (KOIN)",
+      "title": "Pacific Power outage that impacted 33K customers caused by beaver chewing through tree",
+      "url": "https://www.yahoo.com/news/pacific-power-reports-outage-impacting-233533968.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://chronline.com/stories/beaver-causes-power-outage-in-portland-overcoming-safeguards-against-wildlife-interference,340861",
+      "published": "2024-05-23T17:29:47-07:00",
+      "publisher": "The Daily Chronicle",
+      "title": "Beaver causes power outage in Portland, overcoming safeguards against 'wildlife interference'",
+      "url": "https://chronline.com/stories/beaver-causes-power-outage-in-portland-overcoming-safeguards-against-wildlife-interference,340861",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "beaver",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 33000,
+    "date": "2024-05-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The beaver chewed through a tree that made contact with a transmission line",
+      "left more than 33,000 people without power Wednesday afternoon"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Portland",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5746545,
+        "lat": 45.52345,
+        "lon": -122.67621,
+        "name": "Portland",
+        "population": 652503,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5746545,
+      "lat": 45.52345,
+      "lon": -122.67621,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-96ad5f564e"
+}

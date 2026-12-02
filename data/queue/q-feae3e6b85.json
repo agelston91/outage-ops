@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cornwallelectric.com/about-us/customer-news-media/unplanned-power-outage-september-12-2024",
+      "published": "2024-09-12T12:00:00Z",
+      "publisher": "Cornwall Electric",
+      "title": "Unplanned Power Outage - September 12, 2024",
+      "url": "https://www.cornwallelectric.com/about-us/customer-news-media/unplanned-power-outage-september-12-2024",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": 9000,
+    "date": "2024-09-12",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "due to wildlife in one of Cornwall Electric’s critical system components",
+      "impacting over 9,000 customers on the east end of Cornwall",
+      "All power was restored within 18 minutes."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Cornwall",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5928065,
+        "lat": 45.01809,
+        "lon": -74.72815,
+        "name": "Cornwall",
+        "population": 48821,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5928065,
+      "lat": 45.01809,
+      "lon": -74.72815,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-feae3e6b85"
+}

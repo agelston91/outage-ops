@@ -1,0 +1,50 @@
+{
+  "articles": [
+    {
+      "canonical": "https://udn.com/news/story/7327/9431694",
+      "published": "2026-04-09T15:55:37+08:00",
+      "publisher": "聯合新聞網 (UDN)",
+      "title": "又是松鼠惹禍！誤觸電線桿釀火警 造成高雄大寮752戶停電",
+      "url": "https://udn.com/news/story/7327/9431694",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 752,
+    "date": "2026-04-09",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "因松鼠誤觸電線桿避雷器導致線路跳脫",
+      "一度影響752戶"
+    ],
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Daliao",
+      "country": "TW",
+      "region": "Kaohsiung"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 1673820,
+      "lat": 22.61626,
+      "lon": 120.31333,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-417d1dac3f"
+}

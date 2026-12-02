@@ -1,0 +1,266 @@
+[
+ {
+  "qid": "q-121217d09b",
+  "fire": true,
+  "fire_note": "transmission line caught fire",
+  "people": false,
+  "people_note": "no figure; whole city out",
+  "read": [
+   "https://www.kctv5.com/2022/07/07/odessa-spends-wednesday-without-power-after-animal-gets-into-substation/",
+   "https://790waeb.iheart.com/content/2022-07-07-animal-gets-into-power-substation-knocks-out-electricity-for-entire-city"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-33a7753a1f",
+  "fire": true,
+  "fire_note": "flames on utility pole",
+  "people": false,
+  "people_note": "535 customers",
+  "read": [
+   "https://wnbf.com/errant-squirrel-knocks-out-binghamton-power/"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-3932766de6",
+  "fire": true,
+  "fire_note": "fire on transformer, per utility",
+  "people": false,
+  "people_note": "no figure",
+  "read": [
+   "https://www.vaildaily.com/news/vail-to-avon-power-outage-was-caused-by-a-raccoon/",
+   "https://www.vaildaily.com/news/no-word-from-holy-cross-on-vail-to-avon-power-outage-saturday/"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-417d1dac3f",
+  "fire": true,
+  "fire_note": "fire alarm called in same time; headline says fire",
+  "people": false,
+  "people_note": "752 households (戶)",
+  "read": [
+   "https://udn.com/news/story/7327/9431694"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-4778995062",
+  "fire": true,
+  "fire_note": "substation transformer fire",
+  "people": false,
+  "people_note": "6,600 customers",
+  "read": [
+   "https://www.wymt.com/2025/06/19/unusual-cause-suspected-harlan-transformer-fire/"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-54d30d9b93",
+  "fire": true,
+  "fire_note": "osprey nest arcing started brush fires",
+  "people": false,
+  "people_note": "1,506 customers",
+  "read": [
+   "https://wareham.theweektoday.com/node/53204"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-8de877f9d7",
+  "fire": true,
+  "fire_note": "substation fire extinguished",
+  "people": false,
+  "people_note": "customers per Newsweek; other outlets unreadable",
+  "read": [
+   "https://www.newsweek.com/entire-town-nearly-left-without-power-after-snake-started-electrical-fire-1629986"
+  ],
+  "unreadable": [
+   "https://www.upi.com/Odd_News/2021/09/16/substation-snake-Duke-Energy-Denton-North-Carolina/5881631810630/",
+   "https://www.wnct.com/news/north-carolina/snake-knocks-out-power-for-more-than-1000-people-in-denton/"
+  ]
+ },
+ {
+  "qid": "q-bf0f5aa987",
+  "fire": true,
+  "fire_note": "osprey debris resulted in fires",
+  "people": false,
+  "people_note": "3,500 customers",
+  "read": [
+   "https://globalnews.ca/news/8832001/fourth-power-outage-10-days-lake-country-osprey-nesting"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-cbfea02b43",
+  "fire": true,
+  "fire_note": "substation fire put out by firefighters",
+  "people": false,
+  "people_note": "2,300 customers",
+  "read": [
+   "https://local12.com/news/local/heres-what-caused-the-substation-fire-in-anderson-that-could-be-seen-for-miles-cincinnati-duke-energy-markley-dunn-power-outage-animal",
+   "https://www.yahoo.com/news/were-2-substation-outages-overnight-143313962.html",
+   "https://sports.yahoo.com/fires-anderson-township-substation-fire-021018010.html"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-e57a29d075",
+  "fire": true,
+  "fire_note": "brush fire from squirrel short",
+  "people": false,
+  "people_note": "no figure",
+  "read": [
+   "https://fairhavenneighborhoodnews.com/power-outage-caused-by-squirrel/",
+   "https://fun107.com/fairhaven-explosion-squirrel-fire-power-outage/"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-2ca69d2839",
+  "fire": false,
+  "fire_note": "no fire; equipment failure",
+  "people": false,
+  "people_note": "1,298 customers",
+  "read": [
+   "https://www.nzherald.co.nz/whanganui-chronicle/news/eleven-power-cuts-in-two-weeks-sparks-anger-from-patea-residents/4LSA4FYQSBT5MAQV3IYZOHTRV4"
+  ],
+  "unreadable": [
+   "https://www.stuff.co.nz/taranaki-daily-news/news/300252647/possum-one-of-the-reasons-for-11-power-cuts-in-two-weeks-at-ptea"
+  ]
+ },
+ {
+  "qid": "q-3587aba110",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "6,758 customers",
+  "read": [
+   "https://timesofsandiego.com/?p=216956",
+   "https://www.nbcsandiego.com/news/local/squirrel-knocks-out-power-for-thousands-in-san-diego-sdge/3127628/",
+   "https://www.10news.com/news/local-news/san-diego-news/squirrel-knocks-out-power-to-thousands-of-sdg-e-customers"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-56b2272a4f",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "8,200 DTE customers; other story loosely says residents",
+  "read": [
+   "https://www.audacy.com/wwjnewsradio/news/local/animal-causes-power-outage-for-thousands-of-people-downriver",
+   "https://www.clickondetroit.com/news/local/2024/10/01/thousands-of-downriver-residents-without-power/"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-99f7ff9741",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "customers in Fox6/WISN; people only in CBS58, so customer count",
+  "read": [
+   "https://www.fox6now.com/news/we-energies-power-outage-oak-creek-raccoon",
+   "https://www.wisn.com/article/raccoon-causes-power-outages-in-oak-creek-and-south-milwaukee/60557403",
+   "https://www.cbs58.com/news/we-energies-outage-map-shows-around-15-000-outages-in-milwaukee-county"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-9aff9c8f82",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "homes and businesses / meters",
+  "read": [
+   "https://www.kmvt.com/news/2025/12/11/squirrel-causes-power-outage-more-than-8300-twin-falls-residents",
+   "https://kool965.com/twin-falls-power-outage-december-10/"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-a34e4f1e2c",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "customers; headline people is loose",
+  "read": [
+   "https://news.yahoo.com/just-nuts-one-squirrel-caused-175236434.html",
+   "https://www.theweathernetwork.com/en/news/nature/animals/a-squirrel-caused-a-power-outage-that-affected-10-000-people",
+   "https://www.wbtv.com/2021/10/23/squirrel-causes-major-power-outage-around-huntersville-cornelius/"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-b3d156b10e",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "4,000 customers",
+  "read": [
+   "https://www.kaaltv.com/news/power-outage-affects-thousands-in-rochester-wednesday-morning-according-to-rpu/",
+   "https://www.cbsnews.com/minnesota/news/raccoon-causes-minnesota-rochester-power-outage/",
+   "https://www.yahoo.com/news/raccoon-survives-causing-power-outage-172220375.html"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-ca3c9f2aba",
+  "fire": false,
+  "fire_note": "no fire; power surge only",
+  "people": false,
+  "people_note": "customers in 13News; Yahoo says people loosely",
+  "read": [
+   "https://www.13newsnow.com/article/life/animals/squirrel-power-outage-over-10000-virginia-beach-customers-dominion-energy/291-cbd0daf8-a57e-4914-b78a-def0d80626e3",
+   "https://news.yahoo.com/squirrel-causes-over-10-000-190654254.html"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-ea629cd1df",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "3,251 Versant customers",
+  "read": [
+   "https://www.bangordailynews.com/2025/11/30/bangor/more-than-3200-without-electricity-bangor/",
+   "https://www.themainewire.com/2025/12/just-nuts-squirrel-disrupts-post-holiday-bangor-airport-rush-trips-power-for-3000-residents/"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-ef855a1a24",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "15,000 customers",
+  "read": [
+   "https://www.mtpr.org/montana-news/2023-09-18/squirrels-take-out-thousands-of-missoula-residents-electricity"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-f1f5b61a7e",
+  "fire": false,
+  "fire_note": "no fire mentioned",
+  "people": false,
+  "people_note": "2,800 Ameren customers",
+  "read": [
+   "https://www.audacy.com/kmox/news/local/illinois-power-outage-cause-by-squirrel-chewing-through-wire"
+  ],
+  "unreadable": []
+ },
+ {
+  "qid": "q-fe5ce4f0d5",
+  "fire": false,
+  "fire_note": "no fire; dropped branch",
+  "people": false,
+  "people_note": "10,000 customers",
+  "read": [
+   "https://wareham.theweektoday.com/node/57612"
+  ],
+  "unreadable": []
+ }
+]

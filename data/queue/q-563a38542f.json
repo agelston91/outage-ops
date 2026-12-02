@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/nova-scotia/power-outage-truro-crow-transmission-line-1.7235541",
+      "published": "2024-06-14T19:00:57.977Z",
+      "publisher": "CBC News",
+      "title": "Crow causes power outage in Truro area",
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/power-outage-truro-crow-transmission-line-1.7235541",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.cbc.ca/lite/story/1.7235541",
+      "publisher": "CBC News",
+      "title": "Crow causes power outage in Truro area",
+      "url": "https://www.cbc.ca/lite/story/1.7235541",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 11000,
+    "date": "2024-06-14",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "after a crow flew into a transmission line",
+      "About 11,000 homes and businesses in and around Truro"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Truro",
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6169587,
+        "lat": 45.36685,
+        "lon": -63.26538,
+        "name": "Truro",
+        "population": 12954,
+        "region": "Nova Scotia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6169587,
+      "lat": 45.36685,
+      "lon": -63.26538,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-563a38542f"
+}

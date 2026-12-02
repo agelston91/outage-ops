@@ -1,0 +1,57 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida",
+      "published": "2026-06-24T19:51:34.33Z",
+      "publisher": "Primera Hora",
+      "title": "Culebra provoca tremenda explosión y deja miles sin luz en Florida",
+      "url": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "snake",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": 6000,
+    "date": "2026-06-23",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "había una culebra en un poste, casi encima de un transformador",
+      "dejó sin luz a entre 5 o 6 mil abonados de LUMA Energy"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Florida",
+      "country": "PR"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "PR",
+        "geonames_id": 4564991,
+        "lat": 18.36245,
+        "lon": -66.56128,
+        "name": "Florida",
+        "population": 5652,
+        "region": "Florida"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4564991,
+      "lat": 18.36245,
+      "lon": -66.56128,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7c2164cb62"
+}

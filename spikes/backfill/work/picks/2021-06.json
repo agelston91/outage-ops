@@ -1,0 +1,218 @@
+{
+  "unit": "2021-06",
+  "searches": 9,
+  "weeks": {
+    "2021-W22": {
+      "pick": {
+        "date": "2021-06-06",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Evans",
+          "region": "GA",
+          "country": "US"
+        },
+        "customers": 7000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": true,
+        "confidence": 0.8,
+        "evidence": [
+          "Around 7,000 Georgia Power customers in Evans currently have no power.",
+          "apparently a snake made its way into a substation, tripping the system"
+        ],
+        "articles": [
+          {
+            "url": "https://theaugustapress.com/power-outage-affects-evans-area/",
+            "title": "Power Outage Affects Evans Area",
+            "publisher": "The Augusta Press",
+            "published": "2021-06-06T17:16:05+00:00",
+            "read": true
+          },
+          {
+            "url": "https://transgardsolutions.com/news-release-the-worst-animal-caused-outages-of-2021/",
+            "title": "TransGard reveals 2021 list of worst animal-caused outages",
+            "publisher": "TransGard Solutions",
+            "published": "2021-12-21T20:47:00+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "About 7,000 customers with traffic lights out; Prineville bird 2,757. Found by search, not in the dossier. Single local story, \"apparently\" a snake; date is the Sunday of publication (story says \"currently\").",
+        "runners_up": [
+          {
+            "date": "2021-06-03",
+            "place": "Prineville, OR, US",
+            "animal": "bird",
+            "customers": 2757,
+            "url": "https://ktvz.com/news/prineville/2021/06/03/prineville-hit-by-power-outage-nearly-3000-pacific-power-customers-affected/",
+            "title": "Prineville power outage over; was likely caused by bird"
+          }
+        ]
+      }
+    },
+    "2021-W23": {
+      "pick": {
+        "date": "2021-06-10",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Greater Sudbury",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 4171,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "hospital"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a squirrel shorting a circuit which then also caused a problem in a transformer",
+          "Watson said in an email 4,171 customers were affected"
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/northern-ontario/article/power-restored-after-major-outage-in-sudbury/",
+            "title": "Power restored after major outage in Sudbury",
+            "publisher": "CTV News",
+            "published": "2021-06-10T12:39:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "4,171 customers at peak (downtown and hospital areas), about 2 hours; Milwaukee squirrel ~4,000 (only \"may be the culprit\")",
+        "runners_up": [
+          {
+            "date": "2021-06-12",
+            "place": "Milwaukee, WI, US",
+            "animal": "squirrel",
+            "customers": 4000,
+            "url": "https://cbs58.com/news/power-outage-temporarily-strikes-four-different-outage-locations-in-milwaukee-saturday-night",
+            "title": "Power outage temporarily hits parts of Milwaukee’s East Side Saturday night"
+          },
+          {
+            "date": "2021-06-13",
+            "place": "Neepawa and Minnedosa, MB, CA",
+            "animal": "bird",
+            "customers": 1630,
+            "url": "https://www.ctvnews.ca/winnipeg/article/crow-causes-power-outage-in-southwestern-manitoba/",
+            "title": "Crow causes power outage in southwestern Manitoba"
+          }
+        ]
+      }
+    },
+    "2021-W24": {
+      "pick": {
+        "date": "2021-06-17",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Lafayette",
+          "region": "LA",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": 40,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "a squirrel shorted out a distribution bus",
+          "The power was restored to the area about 40 minutes after the incident occurred."
+        ],
+        "articles": [
+          {
+            "url": "https://kpel965.com/squirrel-causes-major-power-outage-in-lafayette/",
+            "title": "Squirrel Causes Major Power Outage In Lafayette",
+            "publisher": "KPEL 96.5",
+            "published": "2021-06-18T10:14:39.000Z",
+            "read": true
+          },
+          {
+            "url": "https://999ktdy.com/squirrel-causes-major-power-outage-in-lafayette/",
+            "title": "Squirrel Causes Major Power Outage In Lafayette",
+            "publisher": "99.9 KTDY",
+            "published": "2021-06-18T10:14:39.000Z",
+            "read": true
+          },
+          {
+            "url": "https://www.katc.com/news/lafayette-parish/thousands-of-lus-customers-lose-power-thursday-after-shortage-involving-squirrel",
+            "title": "Thousands of LUS customers lose power Thursday after shortage involving squirrel",
+            "publisher": "KATC",
+            "published": "2021-06-17",
+            "read": false
+          }
+        ],
+        "rank_note": "Thousands of customers for about 40 minutes; Duluth raven has no count. REVIEWER: the 3,500 figure comes from the KATC page (404 now, seen only in a search snippet); the radio stories I read say \"thousands\". Customers null: the 3,500 figure appears only in an unread KATC snippet; the stories read say thousands.",
+        "runners_up": [
+          {
+            "date": "2021-06-16",
+            "place": "Duluth, MN, US",
+            "animal": "bird",
+            "customers": null,
+            "url": "https://b105country.com/heres-what-caused-the-duluth-power-outage-wednesday/",
+            "title": "Here’s What Caused The Duluth Power Outage Wednesday"
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://www.katc.com/news/lafayette-parish/thousands-of-lus-customers-lose-power-thursday-after-shortage-involving-squirrel",
+            "reason": "HTTP_ERROR 404"
+          }
+        ]
+      }
+    },
+    "2021-W25": {
+      "pick": {
+        "date": "2021-06-25",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "swan",
+        "place": {
+          "city": "Toormore",
+          "region": "Cork",
+          "country": "IE"
+        },
+        "customers": 973,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": true,
+        "confidence": 0.8,
+        "evidence": [
+          "Conductors on the infrastructure were damaged, apparently by a swan impacting on the line",
+          "The ESB says 973 customers are currently affected"
+        ],
+        "articles": [
+          {
+            "url": "https://www.southernstar.ie/news/esb-says-swan-may-have-caused-power-outage-in-973-mizen-homes-4225681",
+            "title": "ESB says swan may have caused power outage in 973 Mizen homes",
+            "publisher": "The Southern Star",
+            "published": "2021-06-25T17:45:57+01:00",
+            "read": true
+          },
+          {
+            "url": "https://www.irishexaminer.com/news/munster/arid-40322678.html",
+            "title": "Sparks fly in Mizen as 1,000 homes without electricity after swan hits power lines",
+            "publisher": "Irish Examiner",
+            "published": "2021-06-25T17:09:00+01:00",
+            "read": true
+          }
+        ],
+        "rank_note": "973 customers from about 6 a.m. until an estimated 9 p.m., with a gorse fire; only lead of the week",
+        "runners_up": []
+      }
+    }
+  }
+}

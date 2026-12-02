@@ -1,0 +1,246 @@
+{
+  "unit": "2026-04",
+  "searches": 9,
+  "weeks": {
+    "2026-W14": {
+      "pick": {
+        "date": "2026-04-05",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Petersfield",
+          "region": "ENG",
+          "country": "GB"
+        },
+        "customers": 1500,
+        "customers_unit": "homes",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "a single squirrel was to blame for the incident",
+          "cut power to around 1,500 homes and businesses"
+        ],
+        "articles": [
+          {
+            "url": "https://www.liphookherald.com/news/what-a-shock-as-squirrel-blamed-for-power-cut-in-petersfield-and-liss-area-896365",
+            "title": "What a shock as squirrel blamed for power cut in Petersfield and Liss area",
+            "publisher": "Liphook Herald",
+            "published": "2026-04-12T12:31:23.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "SSEN says one squirrel cut power to ~1,500 homes and businesses on Easter Day; the only readable story (Auburn CA squirrel/pole fire, no count, is paywalled on Ground News)",
+        "runners_up": [
+          {
+            "date": "2026-04-05",
+            "place": "Auburn, CA, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://ground.news/article/squirrel-damages-pg-and-e-pole-causing-widespread-outages-fire-in-auburn",
+            "title": "Squirrel damages PG&E pole, causing widespread outages, fire in Auburn"
+          }
+        ]
+      }
+    },
+    "2026-W15": {
+      "pick": {
+        "date": "2026-04-09",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Daliao",
+          "region": "Kaohsiung",
+          "country": "TW"
+        },
+        "customers": 752,
+        "customers_unit": "households",
+        "duration_min": null,
+        "targets": [],
+        "fire": true,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "因松鼠誤觸電線桿避雷器導致線路跳脫",
+          "一度影響752戶"
+        ],
+        "articles": [
+          {
+            "url": "https://udn.com/news/story/7327/9431694",
+            "title": "又是松鼠惹禍！誤觸電線桿釀火警 造成高雄大寮752戶停電",
+            "publisher": "聯合新聞網 (UDN)",
+            "published": "2026-04-09T15:55:37+08:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only lead for the week; Taipower says a squirrel on a pole arrester tripped the line; 752 households (count includes a 20-minute planned repair cut); a fire call came in at the same time",
+        "runners_up": []
+      }
+    },
+    "2026-W16": {
+      "pick": {
+        "date": "2026-04-15",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "osprey",
+        "place": {
+          "city": "Pickerington",
+          "region": "OH",
+          "country": "US"
+        },
+        "customers": 5000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.55,
+        "evidence": [
+          "nest on a nearby power line fell onto circuits",
+          "about 5,000 nearby AEP Ohio customers lost power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio",
+            "title": "Spring is peak season for osprey-related power outages in central Ohio",
+            "publisher": "WOSU Public Media",
+            "published": "2026-04-22",
+            "read": true
+          },
+          {
+            "url": "https://spectrumnews1.com/oh/columbus/news/2026/05/11/aep-keeping-lights-on-and-ospreys-safe",
+            "title": "AEP keeping lights on and ospreys safe",
+            "publisher": "Spectrum News 1 Ohio",
+            "published": "2026-05-11T18:58:00.000-04:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only readable candidate for the week (several searches found nothing else); a feature story, so date is uncertain: WOSU says the nest was lost on April 15 and the outage was \"earlier this month\" (it also mentions \"last winter\" for platform work); town (Pickerington Ponds area) from the story; no duration",
+        "runners_up": []
+      }
+    },
+    "2026-W17": {
+      "pick": {
+        "date": "2026-04-21",
+        "date_basis": "text",
+        "agent": "raccoon",
+        "animal_text": "raccoon",
+        "place": {
+          "city": "Sumner",
+          "region": "WA",
+          "country": "US"
+        },
+        "customers": 6472,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "a raccoon got into a transmission line connecting to a substation",
+          "affecting 6,472 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://ca.news.yahoo.com/thousands-east-pierce-lost-power-151647924.html",
+            "title": "Thousands in East Pierce lost power after raccoon gets into transmission line",
+            "publisher": "Yahoo News Canada",
+            "published": "2026-04-21T15:16:47Z",
+            "read": true
+          },
+          {
+            "url": "https://www.kiro7.com/news/local/more-than-6000-customers-lose-power-across-sumner-bonney-lake-puyallup/UA54ZEYYENG2TPEJEISFEIC5LM/",
+            "title": "More than 6,000 customers lose power across Sumner, Bonney Lake, Puyallup",
+            "publisher": "KIRO 7 News Seattle",
+            "published": "2026-04-21T13:23:44.376Z",
+            "read": true
+          },
+          {
+            "url": "https://mynorthwest.com/local/power-outage-sumner-bonney-lake/4230384",
+            "title": "Raccoons cause power outage affecting more than 6,000 customers across Sumner, Bonney Lake, Puyallup",
+            "publisher": "MyNorthwest",
+            "read": false
+          },
+          {
+            "url": "https://ground.news/article/raccoons-cause-power-outage-affecting-more-than-6-000-customers-across-sumner-bonney-lake-puyallup",
+            "title": "Raccoons cause power outage affecting more than 6,000 customers across Sumner, Bonney Lake, Puyallup",
+            "publisher": "Ground News",
+            "published": "2026-04-21T13:13:48.000Z",
+            "read": false
+          }
+        ],
+        "unreadable": [
+          {
+            "url": "https://mynorthwest.com/local/power-outage-sumner-bonney-lake/4230384",
+            "reason": "HTTP 403 blocked"
+          }
+        ],
+        "rank_note": "6,472 customers (PSE via KIRO) across Sumner, Bonney Lake, Puyallup, PSE spokesperson blamed a raccoon; back by ~9 a.m.; next best Ohio osprey 5,000 (April 15)",
+        "runners_up": [
+          {
+            "date": "2026-04-15",
+            "place": "Pickerington, OH, US",
+            "animal": "bird",
+            "customers": 5000,
+            "url": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio",
+            "title": "Spring is peak season for osprey-related power outages in central Ohio"
+          }
+        ]
+      }
+    },
+    "2026-W18": {
+      "pick": {
+        "date": "2026-05-01",
+        "date_basis": "text",
+        "agent": "rodent",
+        "animal_text": "rodent",
+        "place": {
+          "country": "LC"
+        },
+        "customers": null,
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "initiated by rodent interference with the 11 kV breaker",
+          "total shutdown of the electricity system"
+        ],
+        "articles": [
+          {
+            "url": "https://jamaica-gleaner.com/article/world-news/20260504/rodent-causes-islandwide-electricity-blackout-st-lucia",
+            "title": "Rodent causes islandwide electricity blackout in St Lucia",
+            "publisher": "Jamaica Gleaner",
+            "published": "2026-05-04T13:14:54-04:00",
+            "read": true
+          },
+          {
+            "url": "https://www.jamaicaobserver.com/2026/05/04/rodent-causes-islandwide-electricity-blackout-st-lucia/",
+            "title": "Rodent causes islandwide electricity blackout in St Lucia",
+            "publisher": "Jamaica Observer",
+            "read": false
+          }
+        ],
+        "rank_note": "Island-wide blackout of Saint Lucia confirmed by LUCELEC as rodent-initiated (no count; restoration began within an hour); next best 81 customers (Taiwan squirrel)",
+        "runners_up": [
+          {
+            "date": "2026-04-27",
+            "place": "Fengshan, Kaohsiung, TW",
+            "animal": "squirrel",
+            "customers": 81,
+            "url": "https://udn.com/news/story/7327/9466429",
+            "title": "Squirrel Causes Power Outage Near Army Academy in Kaohsiung"
+          }
+        ]
+      }
+    }
+  }
+}

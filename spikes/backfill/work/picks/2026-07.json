@@ -1,0 +1,230 @@
+{
+  "unit": "2026-07",
+  "searches": 14,
+  "weeks": {
+    "2026-W27": {
+      "pick": {
+        "fire": false,
+        "cause_suspected": false,
+        "date_basis": "text",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "date": "2026-07-02",
+        "agent": "snake",
+        "animal_text": "large snake",
+        "place": {
+          "city": "Decatur",
+          "region": "AL",
+          "country": "US"
+        },
+        "customers": 10000,
+        "customers_unit": "customers",
+        "confidence": 0.9,
+        "evidence": [
+          "impacted more than 10,000 customers across a large portion of the city",
+          "a large snake that infiltrated the substation and came into contact with energized equipment"
+        ],
+        "articles": [
+          {
+            "url": "https://www.waff.com/2026/07/03/decatur-utilities-investigating-major-power-outage-impacting-over-10000-customers/",
+            "title": "Snake blamed for Decatur power outage affecting 10,000+ customers, DU working to restore service",
+            "publisher": "WAFF",
+            "published": "2026-07-03T02:44:34.525Z",
+            "read": true
+          },
+          {
+            "url": "https://www.yahoo.com/news/us/articles/snake-causes-major-power-outage-120451189.html",
+            "title": "Snake causes major power outage affecting more than 10,000 customers in Decatur",
+            "publisher": "Yahoo News",
+            "published": "2026-07-03T12:04:51Z",
+            "read": true
+          },
+          {
+            "url": "https://www.thecooldown.com/?p=808787",
+            "title": "In Alabama, a snake reaches live substation equipment, and 10,000 customers lose power",
+            "publisher": "The Cool Down",
+            "read": false
+          }
+        ],
+        "rank_note": "10,000+ customers across a large part of Decatur, traffic signals out; next best 7,000 (snake, Nashville, 29 Jun) and 6,500 (snake, Virginia)",
+        "runners_up": [
+          {
+            "date": "2026-06-29",
+            "place": "Nashville, TN, US",
+            "animal": "snake",
+            "customers": 7000,
+            "url": "https://www.wsmv.com/2026/06/30/nes-says-animal-caused-outage-affecting-7000-customers/",
+            "title": "NES says animal caused outage affecting 7,000 customers"
+          },
+          {
+            "date": "2026-07-01",
+            "place": "Shenandoah Valley, VA, US",
+            "animal": "snake",
+            "customers": 6500,
+            "url": "https://www.whsv.com/2026/07/03/snake-causes-power-outage-that-left-6500-people-dark/",
+            "title": "Snake causes power outage that left 6,500 people in the dark"
+          }
+        ]
+      }
+    },
+    "2026-W28": {
+      "pick": {
+        "fire": false,
+        "cause_suspected": false,
+        "date_basis": "text",
+        "duration_min": null,
+        "targets": [],
+        "date": "2026-07-09",
+        "agent": "unidentified",
+        "animal_text": "animal interference",
+        "place": {
+          "city": "Edmonton",
+          "region": "AB",
+          "country": "CA"
+        },
+        "customers": 3000,
+        "customers_unit": "customers",
+        "confidence": 0.8,
+        "evidence": [
+          "Just over 3,000 customers",
+          "animal interference"
+        ],
+        "articles": [
+          {
+            "url": "https://www.ctvnews.ca/edmonton/article/animal-interference-results-in-3k-edmontonians-without-power-epcor/",
+            "title": "Animal interference results in 3K Edmontonians without power: Epcor",
+            "publisher": "CTV News",
+            "published": "2026-07-09T21:05:44.403Z",
+            "read": true
+          }
+        ],
+        "rank_note": "just over 3,000 EPCOR customers (6:17 a.m., most back by 7:45); next best 2,596 (snake, Conway SC). Animal not identified; Philadelphia MS raccoon hit a whole city but no count",
+        "runners_up": [
+          {
+            "date": "2026-07-10",
+            "place": "Conway, SC, US",
+            "animal": "snake",
+            "customers": 2596,
+            "url": "https://www.wmbfnews.com/2026/07/10/power-restored-after-snake-causes-outage-red-hill-area/",
+            "title": "Power restored after snake causes outage in Red Hill area"
+          },
+          {
+            "date": "2026-07-06",
+            "place": "Philadelphia, MS, US",
+            "animal": "raccoon",
+            "customers": null,
+            "url": "https://www.kicks96news.com/local/raccoon-blamed-for-brief-power-outage-in-philadelphia-monday-morning/",
+            "title": "Raccoon blamed for brief power outage in Philadelphia Monday morning"
+          }
+        ]
+      }
+    },
+    "2026-W29": {
+      "pick": {
+        "fire": false,
+        "cause_suspected": false,
+        "date_basis": "text",
+        "duration_min": 45,
+        "targets": [],
+        "date": "2026-07-16",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Greenville",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": 7813,
+        "customers_unit": "customers",
+        "confidence": 0.9,
+        "evidence": [
+          "A squirrel this morning caused thousands of Greenville Utilities customers to lose power",
+          "7,813 homes and businesses lost power around 9:30 a.m."
+        ],
+        "articles": [
+          {
+            "url": "https://www.witn.com/2026/07/16/power-out-thousands-guc-customers-pitt-county/",
+            "title": "Squirrel causes thousands of GUC customers in Pitt County to lose power",
+            "publisher": "WITN",
+            "published": "2026-07-16T13:58:49.236Z",
+            "read": true
+          },
+          {
+            "url": "https://www.aol.com/articles/squirrel-causes-brief-power-outage-160916000.html",
+            "title": "Squirrel causes brief power outage in Pitt County area",
+            "publisher": "WNCT via AOL",
+            "published": "2026-07-16T16:09:16+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "7,813 GUC customers for about 45 min (9:30 to just after 10:15); the only other lead (Watertown WI raccoon) happened in May",
+        "runners_up": []
+      }
+    },
+    "2026-W30": {
+      "pick": null,
+      "why_empty": "no leads; 9 month-specific searches (squirrel, raccoon, bird, snake, extended with dates) found only a Gunnison CO co-op notice (24 Jul, small animal, 1,124 members) whose page could not be read, and a 60-customer Wake Forest NC squirrel outage with no date"
+    },
+    "2026-W31": {
+      "pick": {
+        "fire": false,
+        "cause_suspected": false,
+        "date_basis": "text",
+        "duration_min": 705,
+        "targets": [
+          "business"
+        ],
+        "date": "2026-07-31",
+        "agent": "bird",
+        "animal_text": "raven",
+        "place": {
+          "city": "Girdwood",
+          "region": "AK",
+          "country": "US"
+        },
+        "customers": 1900,
+        "customers_unit": "customers",
+        "confidence": 0.9,
+        "evidence": [
+          "A raven made contact with the wiring inside a current transformer, triggering the outage",
+          "Nearly 1,900 customers in Girdwood were without power"
+        ],
+        "articles": [
+          {
+            "url": "https://www.adn.com/alaska-news/anchorage/2026/07/31/raven-causes-girdwood-to-lose-power-chugach-electric-says/",
+            "title": "Raven causes daylong power outage in Girdwood, Chugach Electric says",
+            "publisher": "Anchorage Daily News",
+            "published": "2026-08-01T21:48:47.256Z",
+            "read": true
+          },
+          {
+            "url": "https://alaskapublic.org/news/anchorage/2026-07-31/raven-knocks-out-power-in-girdwood-utility-says",
+            "title": "Raven knocks out power in Girdwood, utility says",
+            "publisher": "Alaska Public Media",
+            "published": "2026-07-31",
+            "read": true
+          },
+          {
+            "url": "https://www.alaskasnewssource.com/2026/07/31/raven-causes-major-power-outage-girdwood/",
+            "title": "Raven causes major power outage in Girdwood",
+            "publisher": "Alaska's News Source",
+            "read": false
+          }
+        ],
+        "rank_note": "whole town (about 1,900 customers) for about 12 hours with substation damage; only other lead was Kelowna \"wildlife\" with no count and unreadable",
+        "runners_up": [
+          {
+            "date": "2026-07-29",
+            "place": "Kelowna, BC, CA",
+            "animal": "unidentified",
+            "customers": null,
+            "url": "https://www.kelownanow.com/watercooler/news/news/Kelowna/Thousands_without_power_in_Kelowna_due_to_early_morning_outage/",
+            "title": "UPDATE: Power fully restored in the Okanagan after outage caused by wildlife"
+          }
+        ]
+      }
+    }
+  }
+}

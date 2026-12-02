@@ -1,0 +1,22 @@
+{
+  "unit": "2022-02",
+  "searches": 47,
+  "weeks": {
+    "2022-W05": {
+      "pick": null,
+      "why_empty": "no leads; searches found nothing dated this week"
+    },
+    "2022-W06": {
+      "pick": null,
+      "why_empty": "one lead (Fort Myers Beach osprey nest, 7 Feb) is doubtful: no count, brief outage; FPL says its crews de-energized to remove the nest while FWC says the nest fell and debris caused the fault; not padded in"
+    },
+    "2022-W07": {
+      "pick": null,
+      "why_empty": "no leads; searches (including extended with dates) found nothing dated this week"
+    },
+    "2022-W08": {
+      "pick": null,
+      "why_empty": "no leads; searches (including extended with dates) found nothing dated this week"
+    }
+  }
+}

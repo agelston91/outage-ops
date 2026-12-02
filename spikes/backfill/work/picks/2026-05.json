@@ -1,0 +1,165 @@
+{
+  "unit": "2026-05",
+  "searches": 9,
+  "weeks": {
+    "2026-W19": {
+      "pick": {
+        "date": "2026-05-10",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "wildlife",
+        "place": {
+          "city": "Elizabethton",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 11000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.7,
+        "evidence": [
+          "lost power due to wildlife activity",
+          "approximately 11,000 customers were impacted according to the city"
+        ],
+        "articles": [
+          {
+            "url": "https://wcyb.com/news/local/over-11-thousand-customers-without-power-in-elizabethton",
+            "title": "Wildlife activity causes early afternoon power outage in Elizabethton",
+            "publisher": "WCYB",
+            "published": "2026-05-10T18:00:23.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Found by search (dossier empty): city-owned utility blamed wildlife at three substations, ~11,000 customers on Sunday, restored by 1:30 p.m.; animal not named; the story first said the cause was unknown, then updated",
+        "runners_up": []
+      }
+    },
+    "2026-W20": {
+      "pick": {
+        "date": "2026-05-16",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "animal",
+        "place": {
+          "city": "Kingston",
+          "region": "ON",
+          "country": "CA"
+        },
+        "customers": 25000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.6,
+        "evidence": [
+          "An incident of animal contact at our transmission station in Kingston",
+          "outage affecting close to 25,000 Hydro One customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.el-balad.com/17011601",
+            "title": "Hydro One Outage Hits 25,000 in Kingston After Animal Contact",
+            "publisher": "El-Balad.com",
+            "published": "2026-05-18T21:22:01-04:00",
+            "read": true
+          },
+          {
+            "url": "https://www.kingstondaily.ca/news/the-kingston-top-3/large-power-outage-across-kingston/",
+            "title": "UPDATE: Large power outage across Kingston",
+            "publisher": "Kingston Daily",
+            "published": "2026-05-16T09:30:00+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Hydro One spokesperson quoted (via an aggregator) blaming animal contact at a transmission station, ~25,000 customers; Kingston Daily confirms the 16 May outage but not the cause; reviewer should find an original outlet",
+        "runners_up": []
+      }
+    },
+    "2026-W21": {
+      "pick": {
+        "date": "2026-05-19",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Waynesville",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "The squirrel tore it up.",
+          "Half of Waynesville was without power or internet for over an hour"
+        ],
+        "articles": [
+          {
+            "url": "https://www.yahoo.com/news/articles/squirrel-zapped-substation-causes-blackout-222000032.html",
+            "title": "Squirrel zapped by substation causes blackout, and schools lose internet all day",
+            "publisher": "Yahoo News",
+            "published": "2026-05-20T22:20:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Half of Waynesville (town-owned grid plus a Duke substation) out for over an hour, no count given; the only other find was an Easley SC squirrel outage restored in ~35 min with no count",
+        "runners_up": [
+          {
+            "date": "2026-05-19",
+            "place": "Easley, SC, US",
+            "animal": "squirrel",
+            "customers": null,
+            "url": "https://www.foxcarolina.com/2026/05/19/power-restored-easley-residents-after-wildlife-interference-officials-say/",
+            "title": "Power restored to Easley residents after wildlife interference, officials say"
+          }
+        ]
+      }
+    },
+    "2026-W22": {
+      "pick": {
+        "date": "2026-05-28",
+        "date_basis": "text",
+        "agent": "snake",
+        "animal_text": "snake",
+        "place": {
+          "city": "Gallatin",
+          "region": "TN",
+          "country": "US"
+        },
+        "customers": 3300,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "They say the outage was caused by a snake in the substation.",
+          "a power outage affected about 3,300 members"
+        ],
+        "articles": [
+          {
+            "url": "https://www.wsmv.com/2026/05/29/snake-caused-power-outage-that-affected-about-3k-gallatin/",
+            "title": "Snake caused power outage that affected about 3K in Gallatin",
+            "publisher": "WSMV",
+            "published": "2026-05-29T02:16:35.357Z",
+            "read": true
+          }
+        ],
+        "rank_note": "Cumberland EMC says a snake in the substation cut power to ~3,300 members; only lead for the week (count is members, entered as customers)",
+        "runners_up": []
+      }
+    }
+  }
+}

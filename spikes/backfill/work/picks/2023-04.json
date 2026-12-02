@@ -1,0 +1,87 @@
+{
+  "unit": "2023-04",
+  "searches": 20,
+  "weeks": {
+    "2023-W14": {
+      "pick": {
+        "date": "2023-04-06",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Landis",
+          "region": "NC",
+          "country": "US"
+        },
+        "customers": null,
+        "duration_min": null,
+        "targets": [
+          "government"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.6,
+        "evidence": [
+          "that is where the squirrel got in",
+          "a squirrel caused damage to a substation"
+        ],
+        "articles": [
+          {
+            "url": "https://salisburypost.com/?p=598775",
+            "title": "Landis experiences power outages",
+            "publisher": "Salisbury Post",
+            "published": "2023-04-06T15:56:40+00:00",
+            "read": true
+          }
+        ],
+        "rank_note": "Only qualifying outage found for the week: Duke Energy blamed a squirrel at the substation feeding Landis (town hall hit); no customer count given",
+        "runners_up": []
+      }
+    },
+    "2023-W15": {
+      "pick": null,
+      "why_empty": "No leads; about 12 searches over April 2023 (squirrel, raccoon, snake, bird, rodent, possum, Canada, Australia/NZ, regional US) found nothing dated 10-16 April"
+    },
+    "2023-W16": {
+      "pick": {
+        "date": "2023-04-17",
+        "date_basis": "text",
+        "agent": "bird",
+        "animal_text": "eagle",
+        "place": {
+          "city": "Vancouver",
+          "region": "BC",
+          "country": "CA"
+        },
+        "customers": 1600,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.9,
+        "evidence": [
+          "after an eagle collided with the power line Monday morning",
+          "resulted in a power outage for about 1,600 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://dailyhive.com/vancouver/eagle-bc-hydro-power-outage",
+            "title": "An eagle knocked out power to some hydro customers in Vancouver",
+            "publisher": "Daily Hive",
+            "published": "2023-04-17T23:24:57.000Z",
+            "read": true
+          }
+        ],
+        "rank_note": "BC Hydro: about 1,600 customers from just after 8 am to after 1 pm, traffic lights out; only other lead for the week unread",
+        "runners_up": []
+      }
+    },
+    "2023-W17": {
+      "pick": null,
+      "why_empty": "No leads; searches for 24-30 April 2023 across animals and regions found nothing (an osprey-nest outage in East Providence RI on 23 April belongs to W16 and was not read)"
+    }
+  }
+}

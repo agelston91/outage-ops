@@ -1,0 +1,172 @@
+{
+  "unit": "2024-11",
+  "searches": 16,
+  "weeks": {
+    "2024-W45": {
+      "pick": null,
+      "why_empty": "no leads; about 6 searches (standard and extended, 4-10 Nov dates, several animals and countries) found nothing for the week"
+    },
+    "2024-W46": {
+      "pick": {
+        "date": "2024-11-13",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Jenks",
+          "region": "OK",
+          "country": "US"
+        },
+        "customers": 3000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "school"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.8,
+        "evidence": [
+          "a squirrel caused a significant power outage affecting approximately 3,000 customers",
+          "a squirrel gained access to equipment at a Jenks substation"
+        ],
+        "articles": [
+          {
+            "url": "https://www.thetendistrict.com/jenks/squirrel-causes-widespread-power-outage-in-downtown-jenks",
+            "title": "Squirrel Causes Widespread Power Outage in Downtown Jenks",
+            "publisher": "The Ten District",
+            "published": "2025-09-09T05:32:05.133Z",
+            "read": true
+          },
+          {
+            "url": "https://www.newson6.com/story/6734da1fd315070859f5dfa6/power-restored-in-downtown-jenks-after-large-outage",
+            "title": "Power Restored In Downtown Jenks After Squirrel Causes Large Outage",
+            "publisher": "News On 6",
+            "read": false
+          }
+        ],
+        "rank_note": "3,000 customers (PSO, schools affected); next best Portland ME ~1,500 and Callaway MO 1,434. Lead story says only 'Wednesday' and is dated 2025-09 (a repost); 13 Nov 2024 comes from the News On 6 story id timestamp and a search summary, so check the date",
+        "unreadable": [
+          {
+            "url": "https://www.newson6.com/story/6734da1fd315070859f5dfa6/power-restored-in-downtown-jenks-after-large-outage",
+            "reason": "HTTP_ERROR 404"
+          }
+        ],
+        "runners_up": [
+          {
+            "date": "2024-11-16",
+            "place": "Portland, ME, US",
+            "animal": "squirrel",
+            "customers": 1500,
+            "url": "https://www.wmtw.com/article/squirrel-causes-power-outage-in-portland/62926434",
+            "title": "Squirrel causes power outage in Portland"
+          },
+          {
+            "date": "2024-11-11",
+            "place": "New Bloomfield, MO, US",
+            "animal": "unidentified",
+            "customers": 1434,
+            "url": "https://abc17news.com/news/callaway/2024/11/11/power-outage-centered-in-callaway-county-affects-hundreds-of-ameren-customers/",
+            "title": "Animal causes Callaway County power outage"
+          }
+        ]
+      }
+    },
+    "2024-W47": {
+      "pick": {
+        "date": "2024-11-18",
+        "date_basis": "text",
+        "agent": "unidentified",
+        "animal_text": "an animal",
+        "place": {
+          "city": "Gretna",
+          "region": "LA",
+          "country": "US"
+        },
+        "customers": 13000,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "Entergy says more than 13,000 customers lost power this morning.",
+          "An animal has caused an electrical short and damaged our equipment."
+        ],
+        "articles": [
+          {
+            "url": "https://www.audacy.com/wwl/news/local/power-outage-on-the-westbank",
+            "title": "Power outage on the Westbank caused by \"an animal\"",
+            "publisher": "Audacy (WWL)",
+            "published": "2024-11-18T12:57:48+00:00",
+            "read": true
+          },
+          {
+            "url": "https://www.wdsu.com/article/thousands-without-power-in-new-orleans-and-jefferson-parish/62936703",
+            "title": "Entergy investigating two separate power outages, one caused by animal",
+            "publisher": "WDSU",
+            "published": "2024-11-18T13:26:00Z",
+            "read": true
+          }
+        ],
+        "rank_note": "13,000 Entergy customers on the West Bank (Gretna, Harvey, Terrytown, Algiers) from 6:30 a.m., most back by 1 p.m.; next best Exeter PA 2,400 and Atlantic City 1,500. Animal not identified",
+        "runners_up": [
+          {
+            "date": "2024-11-20",
+            "place": "Exeter Township, PA, US",
+            "animal": "squirrel",
+            "customers": 2400,
+            "url": "https://www.yahoo.com/news/squirrel-behaving-badly-caused-exeter-044700157.html",
+            "title": "Squirrel behaving badly caused Exeter power outage"
+          },
+          {
+            "date": "2024-11-24",
+            "place": "Atlantic City, NJ, US",
+            "animal": "raccoon",
+            "customers": 1500,
+            "url": "https://www.yahoo.com/news/lights-atlantic-city-police-outage-154510076.html",
+            "title": "Lights out in Atlantic City? Police say outage impacting 1,500 customers, traffic signals"
+          }
+        ]
+      }
+    },
+    "2024-W48": {
+      "pick": {
+        "date": "2024-11-30",
+        "date_basis": "text",
+        "agent": "squirrel",
+        "animal_text": "squirrel",
+        "place": {
+          "city": "Salt Lake City",
+          "region": "UT",
+          "country": "US"
+        },
+        "customers": 4600,
+        "customers_unit": "customers",
+        "duration_min": null,
+        "targets": [
+          "traffic_signals"
+        ],
+        "fire": false,
+        "cause_suspected": false,
+        "confidence": 0.85,
+        "evidence": [
+          "A squirrel caused a power outage Saturday afternoon in Salt Lake City",
+          "affecting over 4,600 customers"
+        ],
+        "articles": [
+          {
+            "url": "https://www.fox13now.com/news/local-news/northern-utah/power-outage-affects-over-4-700-customers-in-salt-lake-city-cause-under-investigation",
+            "title": "Squirrel causes Salt Lake City power outage, over 4,600 customers affected",
+            "publisher": "FOX 13 News Utah",
+            "published": "2024-12-01",
+            "read": true
+          }
+        ],
+        "rank_note": "4,600 customers in Salt Lake City, traffic lights out; the only lead for the week",
+        "runners_up": []
+      }
+    }
+  }
+}

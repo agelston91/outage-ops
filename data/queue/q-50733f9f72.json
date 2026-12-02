@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.vancouverisawesome.com/local-news/vancouver-power-outage-bc-hydro-bird-2024-9487139",
+      "published": "2024-09-06T22:25:00Z",
+      "publisher": "Vancouver Is Awesome",
+      "title": "A bird caused a power outage affecting 17,000 BC Hydro customers in Metro Vancouver",
+      "url": "https://www.vancouverisawesome.com/local-news/vancouver-power-outage-bc-hydro-bird-2024-9487139",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://burnabynow.com/highlights/vancouver-power-outage-bc-hydro-bird-2024-9487139",
+      "published": "2024-09-06T22:25:00Z",
+      "publisher": "Burnaby Now",
+      "title": "A bird caused a power outage affecting 17,000 BC Hydro customers in Metro Vancouver",
+      "url": "https://burnabynow.com/highlights/vancouver-power-outage-bc-hydro-bird-2024-9487139",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 17363,
+    "date": "2024-09-05",
+    "date_basis": "text",
+    "duration_min": 150,
+    "evidence": [
+      "It was caused by the bird",
+      "impacted 17,363 customers in parts of Vancouver and Burnaby",
+      "the power was out between 5:30 p.m. and 8 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Vancouver",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6173331,
+        "lat": 49.24966,
+        "lon": -123.11934,
+        "name": "Vancouver",
+        "population": 662248,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6173331,
+      "lat": 49.24966,
+      "lon": -123.11934,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-50733f9f72"
+}

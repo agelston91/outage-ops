@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.whas11.com/article/news/local/indiana/power-floyd-county-duke-energy-indiana/417-87e7afc4-8c24-4842-9cf1-d658b9b65971",
+      "published": "2022-11-02T20:59:40Z",
+      "publisher": "WHAS11",
+      "title": "Indiana customers have energy again, Duke Energy says",
+      "url": "https://www.whas11.com/article/news/local/indiana/power-floyd-county-duke-energy-indiana/417-87e7afc4-8c24-4842-9cf1-d658b9b65971",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 9500,
+    "date": "2022-11-02",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the cause was a squirrel in a substation",
+      "around 9,500 customers in Floyd County, Indiana didn't have power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Floyd County",
+      "country": "US",
+      "region": "IN"
+    },
+    "targets": []
+  },
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4759446,
+        "lat": 36.91124,
+        "lon": -80.32005,
+        "name": "Floyd",
+        "population": 439,
+        "region": "Virginia"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4259418,
+      "lat": 39.76838,
+      "lon": -86.15804,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7ad3701166"
+}

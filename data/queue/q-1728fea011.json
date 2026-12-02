@@ -1,0 +1,77 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.stuttgarter-zeitung.de/lokales/ludwigsburg/zwei-stunden-ohne-strom-marder-verursacht-erheblichen-stromausfall-in-ludwigsburg-und-kornwestheim-79001942.html",
+      "published": "2024-08-19T18:26:00+02:00",
+      "publisher": "Stuttgarter Zeitung",
+      "title": "Zwei Stunden ohne Strom: Marder verursacht erheblichen Stromausfall in Ludwigsburg und Kornwestheim",
+      "url": "https://www.stuttgarter-zeitung.de/lokales/ludwigsburg/zwei-stunden-ohne-strom-marder-verursacht-erheblichen-stromausfall-in-ludwigsburg-und-kornwestheim-79001942.html",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://112.ua/en/golodna-kunica-zalisila-bez-svitla-desatki-tisac-nimciv-38567",
+      "published": "2024-08-20T17:42:00+03:00",
+      "publisher": "112.ua",
+      "title": "Hungry marten left tens of thousands of Germans without power",
+      "url": "https://112.ua/en/golodna-kunica-zalisila-bez-svitla-desatki-tisac-nimciv-38567",
+      "via": "lead"
+    },
+    {
+      "canonical": "https://www.stuttgarter-zeitung.de/lokales/ludwigsburg/marderbiss-in-ludwigsburg-durch-tiere-verursachte-stromausfaelle-sind-aergerlich-aber-keine-seltenheit-78999311.html",
+      "published": "2024-08-23T18:31:00+02:00",
+      "publisher": "Stuttgarter Zeitung",
+      "title": "Marderbiss in Ludwigsburg: Durch Tiere verursachte Stromausfälle sind ärgerlich, aber keine Seltenheit",
+      "url": "https://www.stuttgarter-zeitung.de/lokales/ludwigsburg/marderbiss-in-ludwigsburg-durch-tiere-verursachte-stromausfaelle-sind-aergerlich-aber-keine-seltenheit-78999311.html",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "marten",
+    "cause": "animal",
+    "confidence": 0.75,
+    "customers": null,
+    "date": "2024-08-19",
+    "date_basis": "text",
+    "duration_min": 165,
+    "evidence": [
+      "Schuld war laut Angaben der Stadtwerke ein Marder.",
+      "tens of thousands of local residents lost power supply"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Ludwigsburg",
+      "country": "DE",
+      "region": "Baden-Württemberg"
+    },
+    "targets": [
+      "traffic_signals",
+      "business"
+    ]
+  },
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "DE",
+        "geonames_id": 2875392,
+        "lat": 48.89731,
+        "lon": 9.19161,
+        "name": "Ludwigsburg",
+        "population": 87603,
+        "region": "Baden-Wurttemberg"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2875392,
+      "lat": 48.89731,
+      "lon": 9.19161,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1728fea011"
+}

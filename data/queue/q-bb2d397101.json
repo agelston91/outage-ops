@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.azfamily.com/2025/12/27/power-restored-after-bird-caused-power-outage-northern-arizona",
+      "published": "2025-12-27T18:58:12.947Z",
+      "publisher": "AZFamily",
+      "title": "Power restored after bird causes power outage in northern Arizona",
+      "url": "https://www.azfamily.com/2025/12/27/power-restored-after-bird-caused-power-outage-northern-arizona/",
+      "via": "lead"
+    }
+  ],
+  "created": "2026-12-02T12:00Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 1200,
+    "date": "2025-12-27",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Officials say the bird came into contact with the equipment.",
+      "APS reported an outage impacting over 1,200 people in Williams."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Williams",
+      "country": "US",
+      "region": "AZ"
+    },
+    "targets": []
+  },
+  "flags": [
+    "customers_are_people"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5321098,
+        "lat": 35.24946,
+        "lon": -112.191,
+        "name": "Williams",
+        "population": 3122,
+        "region": "Arizona"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5321098,
+      "lat": 35.24946,
+      "lon": -112.191,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bb2d397101"
+}
