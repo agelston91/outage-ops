@@ -13,7 +13,9 @@ const http = makeHttp({ userAgent: userAgent(config.siteUrl), minIntervalMs: 6_0
 const HOUR = 3_600_000;
 const now = new Date(Math.floor(Date.now() / HOUR) * HOUR);
 const WORDS = '("power outage" OR blackout OR "without power" OR "power cut" OR "lost power")';
-const out: string[] = [`# GDELT recall checks`, ``, `Run at ${new Date().toISOString()}; windows end at ${now.toISOString()}.`, ``];
+// Printed as it goes, so a run cut short keeps what it found.
+const out = { push: (...lines: (string | number)[]) => { for (const line of lines) console.log(line); } };
+out.push(`# GDELT recall checks`, ``, `Run at ${new Date().toISOString()}; windows end at ${now.toISOString()}.`, ``);
 
 async function ask(query: string, from: Date, to: Date): Promise<{ articles: Article[]; note: string }> {
   const warnings: string[] = [];
@@ -102,4 +104,3 @@ for (const k of known) {
     for (const a of r.articles.slice(0, 15)) out.push(`  - ${a.published?.slice(0, 16) ?? "?"} ${a.domain} (${a.sourceCountry ?? "?"}): ${cell(a.title)}`);
   }
 }
-console.log(out.join("\n"));

@@ -67,11 +67,32 @@ async function links(days: number): Promise<void> {
   const found: Article[] = [];
   const foundBy = new Map<string, Set<string>>();
   const counts: Record<string, number | string> = {};
+  // Written after every query, so a run cut short keeps what it found.
+  const save = () => {
+    const screened = screen(found, new Set(), loadIntakeRules());
+    // One article per group (the earliest), in a fixed order (by link hash) so the selection doesn't follow GDELT's.
+    const candidates: Candidate[] = screened.groups
+      .map((group) => {
+        const a = group[0] as Article;
+        return {
+          id: articleId(a.canonical),
+          ...copyOf(a),
+          ...(a.language ? { language: a.language } : {}),
+          ...(a.sourceCountry ? { sourceCountry: a.sourceCountry } : {}),
+          queries: [...(foundBy.get(a.canonical) ?? [])],
+          copies: group.slice(1).map(copyOf),
+        };
+      })
+      .sort((a, b) => a.id.localeCompare(b.id));
+    const out: Candidates = { since: since.toISOString(), until: until.toISOString(), counts, unique: screened.articles, dropped: screened.drops, candidates };
+    writeFileSync(candidatesFile, `${JSON.stringify(out, null, 2)}\n`);
+    console.log(`unique ${screened.articles}, dropped ${screened.drops.length}, ${candidates.length} candidates written`);
+  };
   for (const q of queries) {
+    const started = Date.now();
     try {
       const articles = await fetchGdelt(q.query, since, until, gdelt, (m) => console.log(`${q.name}: ${m}`));
       counts[q.name] = articles.length;
-      console.log(`${q.name}: ${articles.length}`);
       for (const a of articles) {
         found.push(a);
         const names = foundBy.get(a.canonical) ?? new Set<string>();
@@ -80,28 +101,10 @@ async function links(days: number): Promise<void> {
       }
     } catch (error) {
       counts[q.name] = `failed: ${(error as Error).message}`;
-      console.log(`${q.name}: failed: ${(error as Error).message}`);
     }
+    console.log(`${q.name}: ${counts[q.name]} in ${Math.round((Date.now() - started) / 1000)} s`);
+    save();
   }
-  const screened = screen(found, new Set(), loadIntakeRules());
-  console.log(`unique ${screened.articles}, dropped ${screened.drops.length}, groups ${screened.groups.length}`);
-  // One article per group (the earliest), in a fixed order (by link hash) so the selection doesn't follow GDELT's.
-  const candidates: Candidate[] = screened.groups
-    .map((group) => {
-      const a = group[0] as Article;
-      return {
-        id: articleId(a.canonical),
-        ...copyOf(a),
-        ...(a.language ? { language: a.language } : {}),
-        ...(a.sourceCountry ? { sourceCountry: a.sourceCountry } : {}),
-        queries: [...(foundBy.get(a.canonical) ?? [])],
-        copies: group.slice(1).map(copyOf),
-      };
-    })
-    .sort((a, b) => a.id.localeCompare(b.id));
-  const out: Candidates = { since: since.toISOString(), until: until.toISOString(), counts, unique: screened.articles, dropped: screened.drops, candidates };
-  writeFileSync(candidatesFile, `${JSON.stringify(out, null, 2)}\n`);
-  console.log(`${candidates.length} candidates written`);
 }
 
 async function texts(cacheDir: string, only?: Set<string>): Promise<void> {
