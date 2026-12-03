@@ -27,6 +27,8 @@
     "test:e2e": "npm run test:e2e -w @oo/site",
     "spot-check": "node scripts/spot-check.mjs",
     "review": "npm run build -w @oo/review && node packages/review/server/index.ts",
+    "publish": "node packages/pipeline/src/publish.ts",
+    "archive": "node packages/pipeline/src/archive/run.ts",
     "intake": "node packages/pipeline/src/intake/run.ts",
     "eval:extract": "node packages/pipeline/src/eval/extract-eval.ts",
     "test:e2e:desk": "npm run test:e2e -w @oo/review"

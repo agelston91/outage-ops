@@ -20,7 +20,9 @@ test.describe("incident pages", { tag: "@smoke" }, () => {
     await expect(facts).toContainText("Not checked");
     await expect(page.getByRole("link", { name: "Show on map" })).toHaveAttribute("href", /\?focus=cs1-0001$/);
     await expect(page.locator("ol.sources li")).toHaveCount(1);
-    await expect(page.locator("ol.sources")).toContainText("Wayback Machine: Not yet saved");
+    // The archive workflow checks this source (T4.3), so the live page may show any result; the test data's exact
+    // label is checked below, in a test that runs only on it.
+    await expect(page.locator("ol.sources")).toContainText(/Wayback Machine: (Saved|Site blocks archiving|Excluded|Not yet saved|Not checked)/);
     await expect(page.locator('meta[property="og:title"]')).toHaveAttribute("content", /Squirrelly situation/);
     await expect(page.locator('meta[property="og:description"]')).toHaveAttribute("content", /17 November 2020/);
   });
@@ -76,6 +78,11 @@ test("a headline that is markup shows as text and runs nothing", { tag: "@fixtur
   await expect(page.locator(".incident-table tbody")).toContainText("<script>alert(1)</script>");
   await page.waitForTimeout(500);
   expect(dialogs).toEqual([]);
+});
+
+test("a source CyberSquirrel1 never saved shows its code: Not yet saved", { tag: "@fixture" }, async ({ page }) => {
+  await page.goto("incident/cs1-0001/");
+  await expect(page.locator("ol.sources")).toContainText("Wayback Machine: Not yet saved");
 });
 
 test("a retracted incident says why, and is gone from the map", { tag: "@fixture" }, async ({ page, request }) => {

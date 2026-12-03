@@ -24,6 +24,8 @@ export function validateIncidents(dataDir: string, refDir: string): ValidationRe
   const files = listJsonFiles(join(dataDir, "incidents"));
   const errors: string[] = [];
   const byId = new Map<string, Incident>();
+  /** Where each id was first seen: a duplicate names both files, as one of them is the one to keep. */
+  const firstAt = new Map<string, string>();
 
   for (const file of files) {
     const rel = relative(dataDir, file).split(sep).join("/");
@@ -41,7 +43,10 @@ export function validateIncidents(dataDir: string, refDir: string): ValidationRe
     }
     const incident = parsed.data;
     if (incidentPath(incident) !== rel) errors.push(`${rel}: should be at ${incidentPath(incident)}`);
-    if (byId.has(incident.id)) errors.push(`${rel}: duplicate id ${incident.id}`);
+    const other = firstAt.get(incident.id);
+    if (other !== undefined) {
+      errors.push(`${rel}: duplicate id ${incident.id}, also in ${other}${incident.id.startsWith("cs1-") ? " (for an archive row, npm run migrate:cs1 keeps the right one)" : ""}`);
+    } else firstAt.set(incident.id, rel);
     byId.set(incident.id, incident);
   }
 
