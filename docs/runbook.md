@@ -9,6 +9,7 @@ How the public site is built, published, checked and rolled back, and how news r
 | `.github/workflows/ci.yml` | every push and pull request | `npm run check`, `npm run validate`, an intake dry run on recorded sources, actionlint on the workflows, and the browser tests against a small test build |
 | `.github/workflows/deploy.yml` | pushes to `main` that touch `packages/**`, `data/incidents/**` or `data/reference/**`; daily at 05:41 UTC; by hand | check, validate, `npm run build`, publish to Pages, then the `@smoke` browser tests and Lighthouse against the live site |
 | `.github/workflows/intake.yml` | every six hours at 23 past (00, 06, 12, 18 UTC), on `main`; by hand | news intake over the last 7 hours (GDELT catching up to three days), committing `data/queue`, `data/rejected` and `data/runs` to `main` ("News intake" below) |
+| `.github/workflows/archive.yml` | every six hours at 47 past, on `main`; by hand | Wayback Machine copies of published incidents' sources, committing their `sources[].archive` and `data/overrides/archive.csv` to `main` ("Archiving sources" below) |
 
 The daily run keeps "Updated" in the footer current. GitHub switches off scheduled workflows in a public repository after 60 days without activity: if the daily deploy stops, re-enable it in the Actions tab (Deploy, then Enable workflow).
 
@@ -115,18 +116,35 @@ A card shows its flags and any published incident it may repeat, every headline 
 - **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.
 - **Every decision** adds a line to the review log, `data/reviews/<YYYY-MM>.jsonl`: who, when, the decision and reason, the seconds the card was on screen (only while the tab was visible, at most 10 minutes), how the item arrived, which model, effort and prompt read it, its confidence, the geocode's confidence, its articles, the incidents and queue items near it, its flags, and which fields you changed from the draft the desk filled in. It is public in the repository (not on the site) and holds no evidence quotes. T5.2 reads it to judge which items could one day skip review.
 
-Your decisions reach the site when you commit and push them:
+Your decisions reach the site when you commit and push them (`git add data` takes every change under `data/`, the deleted queue files too, whichever of its folders exist yet):
 
 ```sh
-git add data/incidents data/queue data/rejected data/reviews
+git add data
 git commit -m "Review: 2 December 2026"
 git pull --rebase -X no-renames
 git push
 ```
 
+`npm run publish` does these steps in one go, after `npm run validate` and `npm run build:data`, and keeps your decision when the rebase stops on a queue file you decided (below).
+
 `-X no-renames` matters: an incident approved from a queue item with many articles shares most of its lines, so without it git can take the two files for one renamed file and put the conflict inside your incident instead. The rebase remembers the option, so `git rebase --continue` needs nothing more. The rejected and review logs merge by keeping both sides' lines. If the rebase stops on a queue file you decided, intake added an article to that outage after your copy was pulled. Keep your decision (`git rm data/queue/<qid>.json`, then `git rebase --continue`). The article intake added is then in no incident, queue file or rejected log, so a later intake run that meets it again queues it anew (with your incident among its possible duplicates, if you approved it); `git log -p -1 origin/main -- data/queue/<qid>.json` shows which article it was, if you'd rather add it to the incident yourself.
 
 To try the desk without touching the real queue, copy `data/` (it needs `queue/`, `incidents/` and `reference/`) and point the desk at the copy: `npm run review -- --data-dir <copy>`.
+
+## Archiving sources
+
+`.github/workflows/archive.yml` saves a Wayback Machine copy of every published incident's sources, so an outage can still be checked after the story's page goes. It runs `npm run archive` every six hours at 47 minutes past, on `main`, and whenever you start it (Actions, Archive, Run workflow; its `max` box sets how many links a run tries, 50 by default). For each source due, it asks the Wayback Machine's availability API for a copy of the page as it was when the story ran, and otherwise has Save Page Now capture it, at most 7 captures a minute. The source's code then says what happened: Y with the copy's link, B when the site blocks archiving, N when the page couldn't be saved (gone, refused, too slow). B, E and N are tried again a month after they were checked; a Y is final. A run that gets no answer about a page (archive.org's 429 or 5xx, a timeout, a capture still pending after three minutes) leaves the source as it was for the next run, and archive.org's 429 stops the run. A site that refuses Save Page Now itself (its error:too-many-requests) gets N for that link, tried again in a month, and the site's other links wait for the next run.
+
+- **The keys:** the repository secrets `IA_ACCESS_KEY` and `IA_SECRET_KEY` (Settings, Secrets and variables, Actions): the owner's archive.org keys, from <https://archive.org/account/s3.php>. A run without them fails at once; one whose keys are refused stops at its first capture and fails.
+- **What it commits:** each source's `archive` field in the incident files (never `updated` or `added`), and for archive rows a line in `data/overrides/archive.csv`, which `npm run migrate:cs1` applies, so a migration keeps the results. As with intake, the job that runs npm can only read; the commit job runs no npm code, refuses a patch that changes anything else, and pushes as `outage-ops-bot` after rebasing onto `main`. If an incident changed on `main` while the run was capturing, the run's results are dropped, and the next run finds its captures through the availability API. After each push the commit job starts a deploy (a push made with the workflow's token starts none by itself), so the copies' links show within minutes; if starting it fails, the run warns and the daily deploy shows them.
+- **The first runs:** 461 sources (452 links) are due at first: CS1's 208 B, 59 E and 138 N, untried since 2020, and 56 links CS1 never checked. At 50 links a run that takes two or three days. New stories' sources go first, so a story published today is saved on the next run.
+- **A failing run:** a run fails, and GitHub emails you, when a key is missing or refused, or when it tried sources and got no answer at all, as when archive.org refuses the runner. It still commits what it saved. In December 2026 web.archive.org answered 429 to every page request from the owner's machine while the availability API answered; if GitHub's runners meet the same, each run stops at its first capture and its summary says so.
+- **When the schedule stops:** GitHub switches it off after 60 days without activity, as it does intake: Actions, Archive, Enable workflow, or `gh workflow enable archive.yml`.
+- **By hand:** it makes real captures, so keep a run small, hand it the keys alone, then publish what it changed (`npm run publish`). The keys come from your user variables, set once in your own terminal with `setx IA_ACCESS_KEY "<access key>"` and `setx IA_SECRET_KEY "<secret>"` (from <https://archive.org/account/s3.php>), as for the Claude key:
+
+```powershell
+$env:IA_ACCESS_KEY = [Environment]::GetEnvironmentVariable("IA_ACCESS_KEY", "User"); $env:IA_SECRET_KEY = [Environment]::GetEnvironmentVariable("IA_SECRET_KEY", "User"); npm run archive -- --max 5; Remove-Item Env:IA_ACCESS_KEY, Env:IA_SECRET_KEY
+```
 
 ## Roll back
 

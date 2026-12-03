@@ -1,0 +1,205 @@
+name: Archive
+
+# A Wayback Machine copy for every published incident's sources, every six hours (docs/runbook.md, "Archiving
+# sources"): npm run archive looks each source due up with the availability API and captures the rest with Save Page
+# Now, at most 7 a minute, stopping at a 429. Two jobs, as in intake.yml: "archive" runs the dependencies' code and
+# reads answers from the web, so its token can only read; it hands its changes to "commit", which installs nothing,
+# checks they are only archive results (sources[].archive in existing incident files, and data/overrides/archive.csv
+# for archive rows, which npm run migrate:cs1 applies), and pushes them to main as outage-ops-bot. GitHub switches this
+# schedule off after 60 days without activity in the repository; the runbook says how to switch it back on.
+on:
+  schedule:
+    - cron: "47 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      max:
+        description: "The most links to try in this run"
+        required: false
+        default: "50"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: archive
+  cancel-in-progress: false
+
+jobs:
+  archive:
+    # The incidents live on main; a run started from another branch would archive and commit against the wrong data.
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      # The name of this attempt's files for the commit job; empty when the run never started.
+      artifact: ${{ steps.package.outputs.artifact }}
+    steps:
+      - name: The IA_ACCESS_KEY and IA_SECRET_KEY secrets are set
+        env:
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+        run: |
+          if [ -z "${IA_ACCESS_KEY}" ] || [ -z "${IA_SECRET_KEY}" ]; then
+            echo "::error::The repository secrets IA_ACCESS_KEY and IA_SECRET_KEY are not both set (docs/runbook.md, Archiving sources)."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          # The branch as it is now, not as it was when the run was queued or first ran (a re-run).
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Archive
+        id: archive
+        # No link is started after 40 minutes (--max-minutes), and each one's requests are bounded, so the run ends in
+        # time and hands over what it saved.
+        timeout-minutes: 50
+        # A failed run still hands over what it saved, so the next steps run; the last step marks the run failed.
+        continue-on-error: true
+        env:
+          IA_ACCESS_KEY: ${{ secrets.IA_ACCESS_KEY }}
+          IA_SECRET_KEY: ${{ secrets.IA_SECRET_KEY }}
+          MAX: ${{ inputs.max || '50' }}
+        run: |
+          # The report prints links and archive.org's messages: no line of it may run as a workflow command.
+          token="$(openssl rand -hex 16)"
+          echo "::stop-commands::${token}"
+          npm run --silent archive -- --max "${MAX}" --max-minutes 40 2>&1 | tee archive.txt
+          status="${PIPESTATUS[0]}"
+          echo "::${token}::"
+          exit "${status}"
+      - name: Run summary
+        if: always()
+        run: |
+          {
+            echo "### Archive"
+            echo
+            if [ -f archive.txt ]; then sed 's/^/    /' archive.txt; else echo "No output."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Package the run's files for the commit job
+        id: package
+        if: always() && steps.archive.outcome != 'skipped'
+        run: |
+          mkdir -p handoff
+          git rev-parse HEAD > handoff/base
+          git add data/incidents
+          if [ -e data/overrides/archive.csv ]; then git add data/overrides/archive.csv; fi
+          git diff --cached --no-renames --binary > handoff/archive.patch
+          echo "$(git diff --cached --no-renames --name-only | wc -l) file(s) to commit."
+          # Named for this attempt, so a re-run never picks up an earlier attempt's files.
+          echo "artifact=archive-files-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.package.outcome == 'success'
+        with:
+          name: ${{ steps.package.outputs.artifact }}
+          path: handoff/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Fail the run when archiving failed
+        if: steps.archive.outcome == 'failure'
+        run: |
+          echo "::error::npm run archive failed: a key is missing or refused, or no source got an answer (archive.org refusing this runner?). The run summary has its report."
+          exit 1
+
+  commit:
+    needs: archive
+    # After the archive job, whatever its result, when it handed files over.
+    if: always() && needs.archive.outputs.artifact != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      # A push made with the workflow's token starts no other workflow, so the job asks for the deploy itself
+      # (workflow_dispatch is the one event that token can start): the saved copies' links reach the site.
+      actions: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      # Node alone, for the content check: nothing is installed (no npm ci), so no dependency's code runs in this job.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.archive.outputs.artifact }}
+          path: handoff
+      - name: Commit and push the archive results
+        env:
+          ARTIFACT: ${{ needs.archive.outputs.artifact }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s handoff/archive.patch ]; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          message="Archive: run ${GITHUB_RUN_NUMBER} (${ARTIFACT})"
+          if git log -n 500 --format=%s | grep -Fxq "${message}"; then
+            echo "This run's results are already on ${GITHUB_REF_NAME}."
+            exit 0
+          fi
+          # The patch and its base come from a job that ran third-party code. The base must be a commit the branch
+          # already has, so nothing but the patch can ride along, and the patch may change only plain files: existing
+          # incident files, and data/overrides/archive.csv. git checks the names and modes first, so the content check
+          # after it (packages/pipeline/src/archive/patch-check.ts: only sources[].archive changed, each one as a run
+          # writes it, with archive rows' lines in archive.csv) is the branch's own code.
+          base="$(cat handoff/base)"
+          if ! [[ "${base}" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "${base}" HEAD; then
+            echo "::error::The archive job's base commit isn't on ${GITHUB_REF_NAME}; nothing was pushed."
+            exit 1
+          fi
+          only_archive_results() {
+            if git diff --no-renames --name-only "$1" HEAD | grep -Ev '^(data/incidents/[0-9]{4}/[0-9]{2}/(cs1-[0-9]{4}|[0-9]{8}-[0-9a-f]{6})\.json|data/overrides/archive\.csv)$'; then return 1; fi
+            if git diff --no-renames --name-only --diff-filter=ACDRTUXB "$1" HEAD -- data/incidents | grep .; then return 1; fi
+            if git diff --no-renames --name-only --diff-filter=CDRTUXB "$1" HEAD -- data/overrides/archive.csv | grep .; then return 1; fi
+            if git diff --no-renames --raw "$1" HEAD | awk '{ print $2 }' | grep -Ev '^100644$'; then return 1; fi
+            node packages/pipeline/src/archive/patch-check.ts "$(git rev-parse "$1")"
+          }
+          git config user.name "outage-ops-bot"
+          git config user.email "outage-ops-bot@users.noreply.github.com"
+          git -c core.hooksPath=/dev/null checkout --quiet --detach "${base}"
+          git apply --index handoff/archive.patch
+          git -c core.hooksPath=/dev/null commit --quiet -m "${message}"
+          if ! only_archive_results "${base}"; then
+            echo "::error::The archive job's changes are more than archive results (see above); nothing was pushed."
+            exit 1
+          fi
+          # main moves while a run captures (intake every six hours, a reviewer's publish): rebase onto it, check
+          # again, and push, up to three times. A conflict (an incident changed meanwhile) drops this run's results;
+          # the next run finds its captures with the availability API. Without rename detection, as in intake.yml: a
+          # reviewer's approval deletes a queue file and adds an incident that can look like its renamed copy.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin "${GITHUB_REF_NAME}"
+            if git -c core.hooksPath=/dev/null rebase --quiet -X no-renames FETCH_HEAD; then
+              ahead="$(git rev-list --count FETCH_HEAD..HEAD)"
+              if [ "${ahead}" = "0" ]; then
+                echo "This run's results are already on ${GITHUB_REF_NAME}."
+                exit 0
+              fi
+              if [ "${ahead}" != "1" ] || ! only_archive_results FETCH_HEAD; then
+                echo "::error::After the rebase, the commit holds more than archive results; nothing was pushed."
+                exit 1
+              fi
+              if git -c core.hooksPath=/dev/null push origin "HEAD:${GITHUB_REF_NAME}"; then
+                # The push itself starts no deploy (it is the workflow token's): ask for one. Results that miss it still
+                # reach the site with the daily deploy.
+                if ! gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"; then
+                  echo "::warning::Pushed, but the deploy couldn't be started; the daily deploy puts the results on the site."
+                fi
+                exit 0
+              fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            echo "Push attempt ${attempt} failed; trying again."
+            sleep 10
+          done
+          echo "::error::This run's archive results could not be pushed; the next run tries those sources again."
+          exit 1

@@ -1,0 +1,485 @@
+import assert from "node:assert/strict";
+import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { dirname, join, relative } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { incidentPath } from "@oo/schema";
+import type { Incident, Source } from "@oo/schema";
+import { applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv } from "../src/archive/overrides.ts";
+import { CAPTURE_SPACING_MS, archiveCli, archivePending, isDue } from "../src/archive/run.ts";
+import type { WaybackHttp } from "../src/archive/run.ts";
+import { CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
+import { migrateCs1 } from "../src/cs1/migrate.ts";
+import { stableJson } from "../src/json.ts";
+import { listJsonFiles, validateIncidents } from "../src/validate.ts";
+
+const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
+const referenceDir = here("../../../data/reference/");
+const KEYS = { access: "test-access", secret: "test-secret" };
+const START = Date.parse("2026-12-03T10:00:00Z");
+const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json" } });
+
+/** A fake clock: sleeping moves it on at once. */
+function clock(start = START) {
+  let t = start;
+  return { now: () => t, sleep: async (ms: number) => void (t += ms), iso: () => new Date(t).toISOString().replace(/\.\d{3}Z$/, "Z") };
+}
+
+type Call = { kind: "available" | "save" | "status"; url: string; at: number; init?: RequestInit };
+
+/**
+ * The Wayback Machine, faked: the availability API finds nothing unless `available` says otherwise, each capture gets
+ * a job id, and each job succeeds on its first poll with the capture's own time as its timestamp, unless `status`
+ * says otherwise.
+ */
+function fakeWayback(
+  c: ReturnType<typeof clock>,
+  opts: {
+    available?: (url: string) => unknown;
+    submit?: (url: string, n: number) => Response | undefined;
+    status?: (jobId: string, poll: number) => unknown;
+  } = {},
+) {
+  const calls: Call[] = [];
+  const jobs = new Map<string, { url: string; at: number; polls: number }>();
+  const stamp = (ms: number) => new Date(ms).toISOString().replace(/[-:T]/g, "").slice(0, 14);
+  const availability = async (url: string, init?: RequestInit) => {
+    calls.push({ kind: "available", url, at: c.now(), ...(init ? { init } : {}) });
+    const target = new URL(url).searchParams.get("url") as string;
+    return json(opts.available?.(target) ?? { archived_snapshots: {} });
+  };
+  const save = async (url: string, init?: RequestInit) => {
+    if (url === "https://web.archive.org/save") {
+      calls.push({ kind: "save", url, at: c.now(), ...(init ? { init } : {}) });
+      const target = new URLSearchParams(String(init?.body)).get("url") as string;
+      const n = calls.filter((x) => x.kind === "save").length;
+      const reply = opts.submit?.(target, n);
+      if (reply) return reply;
+      const jobId = `job-${n}`;
+      jobs.set(jobId, { url: target, at: c.now(), polls: 0 });
+      return json({ url: target, job_id: jobId });
+    }
+    calls.push({ kind: "status", url, at: c.now(), ...(init ? { init } : {}) });
+    const jobId = decodeURIComponent(url.slice("https://web.archive.org/save/status/".length));
+    const job = jobs.get(jobId);
+    if (!job) return json({ status: "error", status_ext: "error:not-found", message: "no such job" });
+    job.polls++;
+    return json(opts.status?.(jobId, job.polls) ?? { status: "success", job_id: jobId, original_url: job.url, timestamp: stamp(job.at) });
+  };
+  const http: WaybackHttp = { availability, save };
+  return { http, calls };
+}
+
+const geo = { lat: 41.25626, lon: -95.94043, precision: "city", source: "geonames" } as const;
+function incident(id: string, date: string, sources: Source[], extra: Partial<Incident> = {}): Incident {
+  const cs1 = id.startsWith("cs1-");
+  return {
+    id,
+    status: "published",
+    date,
+    date_precision: "day",
+    title: `Squirrel cuts power (${id})`,
+    cause: "animal",
+    agent: "squirrel",
+    place: { city: "Omaha", region: "NE", country: "US" },
+    geo,
+    sources,
+    origin: cs1 ? "cs1" : "intake",
+    ...(cs1 ? { cs1_row: Number(id.slice(4)) } : { reviewed_by: "Test Reviewer", added: "2026-12-02T09:00:00Z", updated: "2026-12-02T09:00:00Z" }),
+    ...extra,
+  };
+}
+function dataDir(incidents: Incident[]): string {
+  const dir = mkdtempSync(join(tmpdir(), "oo-archive-"));
+  for (const i of incidents) {
+    const file = join(dir, incidentPath(i));
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, stableJson(i));
+  }
+  return dir;
+}
+const read = (dir: string, i: Pick<Incident, "id" | "date">): Incident => JSON.parse(readFileSync(join(dir, incidentPath(i)), "utf8"));
+const files = (dir: string) => Object.fromEntries(listJsonFiles(join(dir, "incidents")).map((f) => [relative(dir, f), readFileSync(f, "utf8")]));
+const withoutArchive = (i: Incident) => ({ ...i, sources: i.sources.map(({ archive: _, ...s }) => s) });
+
+const A = "https://news.example.com/2026/12/02/squirrel-outage";
+const B = "https://paper.example.org/local/squirrel-strikes-again";
+const C = "https://tv.example.net/news/outage-omaha";
+
+// The card's four tests.
+
+test("success gives Y and the snapshot link, and nothing else in the file changes", async () => {
+  const c = clock();
+  const fresh = incident("20261202-a1b2c3", "2026-12-02", [{ url: A, title: "Squirrel knocks out power", publisher: "news.example.com", published: "2026-12-02T08:00:00Z" }]);
+  const dir = dataDir([fresh]);
+  const { http, calls } = fakeWayback(c);
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual(report, { checked: 1, saved: 1, blocked: 0, failed: 0, unanswered: 0, skipped: 0, stoppedEarly: false, due: 1 });
+  const after = read(dir, fresh);
+  assert.deepEqual(after.sources[0]?.archive, { status: "Y", url: `https://web.archive.org/web/20261203100000/${A}`, checked: "2026-12-03T10:00:05Z" });
+  assert.deepEqual(withoutArchive(after), withoutArchive(fresh));
+  assert.equal(after.updated, fresh.updated);
+  assert.equal(after.added, fresh.added);
+  // First the availability API (closest to the story's own date), then one capture and one poll.
+  assert.deepEqual(
+    calls.map((x) => x.kind),
+    ["available", "save", "status"],
+  );
+  assert.equal(calls[0]?.url, `https://archive.org/wayback/available?url=${encodeURIComponent(A)}&timestamp=20261202`);
+});
+
+test("error:blocked gives B, with the time it was checked and no link", async () => {
+  const c = clock();
+  const blocked = incident("20261202-b1b2b3", "2026-12-02", [{ url: B }]);
+  const dir = dataDir([blocked]);
+  const { http } = fakeWayback(c, { status: () => ({ status: "error", status_ext: "error:blocked", message: "The target site is blocking us." }) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual(report, { checked: 1, saved: 0, blocked: 1, failed: 0, unanswered: 0, skipped: 0, stoppedEarly: false, due: 1 });
+  assert.deepEqual(read(dir, blocked).sources[0]?.archive, { status: "B", checked: "2026-12-03T10:00:05Z" });
+});
+
+test("a 429 gives N and stops the run, leaving the sources due for the next run", async () => {
+  const c = clock();
+  const first = incident("20261202-c1c2c3", "2026-12-02", [{ url: A }]);
+  const second = incident("20261201-d1d2d3", "2026-12-01", [{ url: B }]);
+  const dir = dataDir([first, second]);
+  const before = files(dir);
+  const { http, calls } = fakeWayback(c, { submit: () => new Response("Too Many Requests", { status: 429 }) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.equal(report.stoppedEarly, true);
+  assert.deepEqual({ checked: report.checked, saved: report.saved, blocked: report.blocked, failed: report.failed }, { checked: 1, saved: 0, blocked: 0, failed: 1 });
+  assert.match(report.stopped ?? "", /429/);
+  // Nothing more was asked, and a 429 says nothing about the page: both sources stay due.
+  assert.deepEqual(
+    calls.map((x) => x.kind),
+    ["available", "save"],
+  );
+  assert.deepEqual(files(dir), before);
+  assert.equal(toArchiveStatus({ status: "error", statusExt: "error:too-many-requests" }), "N");
+
+});
+
+test("a site that refuses Save Page Now gives that link N, its other links wait for the next run, and no other site's link is held up", async () => {
+  const c = clock();
+  const refusing = (n: number) => `https://x.example.com/status/${n}`;
+  const first = incident("20261202-e1e2e3", "2026-12-02", [{ url: refusing(1) }]);
+  const second = incident("20261202-e4e5e6", "2026-12-02", [{ url: refusing(2) }]);
+  const other = incident("20261201-f1f2f3", "2026-12-01", [{ url: B }]);
+  const dir = dataDir([first, second, other]);
+  // SPN2's docs: error:too-many-requests is the page's own site sending Save Page Now a 429.
+  const refuse = (url: string) => (url.startsWith("https://x.example.com/") ? json({ status: "error", status_ext: "error:too-many-requests", message: "The target host has received too many requests from SPN." }) : undefined);
+  const run1 = fakeWayback(c, { submit: refuse });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 2, http: run1.http, now: c.now, sleep: c.sleep });
+  assert.deepEqual(report, { checked: 2, saved: 1, blocked: 0, failed: 1, unanswered: 0, skipped: 1, stoppedEarly: false, due: 3 }, "the skipped link doesn't use up maxPerRun");
+  const refused = [read(dir, first), read(dir, second)].find((i) => i.sources[0]?.archive) as Incident;
+  const waiting = [read(dir, first), read(dir, second)].find((i) => !i.sources[0]?.archive) as Incident;
+  assert.equal(refused.sources[0]?.archive?.status, "N", "an answer about the page: tried again in a month");
+  assert.ok(refused.sources[0]?.archive?.checked);
+  assert.ok(waiting, "the site's other link is left due");
+  assert.equal(read(dir, other).sources[0]?.archive?.status, "Y");
+  // The next run reaches the waiting link, though its site may refuse again.
+  c.sleep(6 * 3_600_000);
+  const run2 = fakeWayback(c, { submit: refuse });
+  const next = await archivePending(dir, KEYS, { maxPerRun: 2, http: run2.http, now: c.now, sleep: c.sleep });
+  assert.deepEqual([next.checked, next.failed, next.skipped, next.due], [1, 1, 0, 1]);
+  assert.equal(read(dir, waiting).sources[0]?.archive?.status, "N");
+});
+
+test("captures are at least 8.6 seconds apart: 7 a minute at most", async () => {
+  const c = clock();
+  const dir = dataDir([
+    incident("20261202-e1e2e3", "2026-12-02", [{ url: A }]),
+    incident("20261201-f1f2f3", "2026-12-01", [{ url: B }]),
+    incident("20261130-a9a9a9", "2026-11-30", [{ url: C }]),
+  ]);
+  const { http, calls } = fakeWayback(c);
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.equal(report.saved, 3);
+  const starts = calls.filter((x) => x.kind === "save").map((x) => x.at);
+  assert.equal(starts.length, 3);
+  for (let k = 1; k < starts.length; k++) assert.ok((starts[k] as number) - (starts[k - 1] as number) >= 8_600, `capture ${k + 1} came ${(starts[k] as number) - (starts[k - 1] as number)} ms after the one before`);
+  assert.equal(CAPTURE_SPACING_MS, 8_600);
+});
+
+// The requests themselves, as archive.org's docs describe them (December 2026).
+
+test("checkAvailability: only a status-200 capture counts as saved; an error, a 5xx or a timeout throws", async () => {
+  const seen: string[] = [];
+  const answer = (body: unknown, status = 200) => async (url: string) => {
+    seen.push(url);
+    return typeof body === "string" ? new Response(body, { status }) : json(body, status);
+  };
+  const closest = (status: string) => ({ archived_snapshots: { closest: { available: true, url: `http://web.archive.org/web/20160101000000/${A}`, timestamp: "20160101000000", status } } });
+
+  assert.deepEqual(await checkAvailability(A, answer(closest("200"))), {
+    archived: true,
+    snapshotUrl: `https://web.archive.org/web/20160101000000/${A}`,
+    status: "200",
+    timestamp: "20160101000000",
+  });
+  assert.equal(seen[0], `https://archive.org/wayback/available?url=${encodeURIComponent(A)}`);
+  await checkAvailability(`${A}?id=1&b=2`, answer(closest("200")), { timestamp: "20161021" });
+  assert.equal(seen[1], `https://archive.org/wayback/available?url=${encodeURIComponent(`${A}?id=1&b=2`)}&timestamp=20161021`);
+
+  // A capture of a 404 or a redirect is no copy of the story.
+  assert.deepEqual(await checkAvailability(A, answer(closest("404"))), { archived: false, status: "404", timestamp: "20160101000000" });
+  assert.deepEqual(await checkAvailability(A, answer(closest("302"))), { archived: false, status: "302", timestamp: "20160101000000" });
+  assert.deepEqual(await checkAvailability(A, answer({ archived_snapshots: {} })), { archived: false });
+
+  await assert.rejects(checkAvailability(A, answer({ error: "backend unavailable", archived_snapshots: {} })), /availability API.*backend unavailable/);
+  await assert.rejects(checkAvailability(A, answer("Service Unavailable", 503)), /availability API: HTTP 503/);
+  await assert.rejects(checkAvailability(A, answer("<html>busy</html>")), /availability API: not JSON/);
+  await assert.rejects(checkAvailability(A, answer({ unexpected: true })), /availability API: no archived_snapshots/);
+  await assert.rejects(checkAvailability(A, answer("Too Many Requests", 429)), WaybackBusy);
+  await assert.rejects(
+    checkAvailability(A, async () => {
+      throw new Error("archive.org: The operation was aborted due to timeout (timed out) after 3 tries");
+    }),
+    /timed out/,
+  );
+  await assert.rejects(checkAvailability(A, answer(closest("200")), { timestamp: "2016-10-21" }), /timestamp/);
+});
+
+test("submitCapture POSTs the link to Save Page Now with the keys; pollCapture reads the job's status", async () => {
+  const seen: { url: string; init: RequestInit | undefined }[] = [];
+  const reply = (body: unknown, status = 200) => async (url: string, init?: RequestInit) => {
+    seen.push({ url, init });
+    return typeof body === "string" ? new Response(body, { status }) : json(body, status);
+  };
+  const link = "https://example.com/a?b=1&c=2,3";
+  assert.deepEqual(await submitCapture(link, KEYS, reply({ url: link, job_id: "spn2-abc" })), { jobId: "spn2-abc" });
+  const sent = seen[0];
+  assert.equal(sent?.url, "https://web.archive.org/save");
+  assert.equal(sent?.init?.method, "POST");
+  const headers = new Headers(sent?.init?.headers);
+  assert.equal(headers.get("authorization"), "LOW test-access:test-secret");
+  assert.equal(headers.get("accept"), "application/json");
+  assert.equal(headers.get("content-type"), "application/x-www-form-urlencoded");
+  assert.equal(new URLSearchParams(String(sent?.init?.body)).get("url"), link);
+
+  await assert.rejects(submitCapture(link, KEYS, reply("slow down", 429)), WaybackBusy);
+  await assert.rejects(submitCapture(link, KEYS, reply({ message: "bad keys" }, 401)), KeysRefused);
+  await assert.rejects(submitCapture(link, KEYS, reply("<html>502</html>", 502)), /Save Page Now: HTTP 502/);
+  const refused = await submitCapture(link, KEYS, reply({ status: "error", status_ext: "error:user-session-limit", message: "You have already reached the limit of active sessions." })).catch((e: unknown) => e);
+  assert.ok(refused instanceof CaptureRefused);
+  assert.equal(refused.statusExt, "error:user-session-limit");
+  await assert.rejects(submitCapture(link, KEYS, reply({ message: "hello" })), /no job id: hello/);
+
+  assert.deepEqual(await pollCapture("spn2 abc", KEYS, reply({ status: "pending", job_id: "spn2 abc", resources: [] })), { status: "pending" });
+  assert.equal(seen.at(-1)?.url, "https://web.archive.org/save/status/spn2%20abc");
+  assert.equal(new Headers(seen.at(-1)?.init?.headers).get("authorization"), "LOW test-access:test-secret");
+  assert.deepEqual(await pollCapture("j", KEYS, reply({ status: "success", job_id: "j", original_url: link, timestamp: "20261203101500", duration_sec: 6.2 })), { status: "success", timestamp: "20261203101500" });
+  assert.deepEqual(await pollCapture("j", KEYS, reply({ status: "error", status_ext: "error:not-found", message: "Live page is not available: 404", exception: "x" })), {
+    status: "error",
+    statusExt: "error:not-found",
+    message: "Live page is not available: 404",
+  });
+  await assert.rejects(pollCapture("j", KEYS, reply("no", 429)), WaybackBusy);
+  await assert.rejects(pollCapture("j", KEYS, reply({ status: "queued?" })), /unexpected status/);
+});
+
+test("toArchiveStatus: success is Y, a blocked site is B, anything else is N", () => {
+  assert.equal(toArchiveStatus({ status: "success", timestamp: "20261203101500" }), "Y");
+  assert.equal(toArchiveStatus({ status: "error", statusExt: "error:blocked" }), "B");
+  assert.equal(toArchiveStatus({ status: "error", statusExt: "error:blocked-url" }), "B");
+  for (const statusExt of ["error:not-found", "error:no-access", "error:invalid-url-syntax", "error:soft-time-limit-exceeded", "error:something-new"]) {
+    assert.equal(toArchiveStatus({ status: "error", statusExt }), "N", statusExt);
+  }
+  assert.equal(toArchiveStatus({ status: "pending" }), "N");
+  assert.equal(toArchiveStatus({ status: "success" }), "N", "a success without a timestamp has no copy to link to");
+});
+
+// The run.
+
+test("a copy the Wayback Machine already has is used, with no capture", async () => {
+  const c = clock();
+  const old = incident("20240607-a0a0a0", "2024-06-07", [{ url: A }]);
+  const dir = dataDir([old]);
+  const { http, calls } = fakeWayback(c, {
+    available: () => ({ archived_snapshots: { closest: { available: true, url: `http://web.archive.org/web/20240608010203/${A}`, timestamp: "20240608010203", status: "200" } } }),
+  });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.equal(report.saved, 1);
+  assert.deepEqual(
+    calls.map((x) => x.kind),
+    ["available"],
+  );
+  assert.deepEqual(read(dir, old).sources[0]?.archive, { status: "Y", url: `https://web.archive.org/web/20240608010203/${A}`, checked: "2026-12-03T10:00:00Z" });
+});
+
+test("which sources are due: never tried first, new stories before CS1's; Y never again; B, E and N a month after their check", async () => {
+  const now = START;
+  const daysAgo = (n: number) => new Date(now - n * 86_400_000).toISOString().replace(/\.\d{3}Z$/, "Z");
+  assert.equal(isDue(undefined, now), true);
+  assert.equal(isDue({ status: "N" }, now), true, "CS1's N, never tried here");
+  assert.equal(isDue({ status: "B" }, now), true, "CS1's B, never tried here");
+  assert.equal(isDue({ status: "Y" }, now), false);
+  assert.equal(isDue({ status: "Y", url: `https://web.archive.org/web/20260101000000/${A}`, checked: daysAgo(400) }, now), false);
+  for (const status of ["B", "E", "N"] as const) {
+    assert.equal(isDue({ status, checked: daysAgo(29) }, now), false, `${status} checked 29 days ago`);
+    assert.equal(isDue({ status, checked: daysAgo(30) }, now), true, `${status} checked 30 days ago`);
+  }
+  assert.equal(isDue({ status: "N", checked: "2026-11-01" }, now), true, "a bare date counts from midnight UTC");
+
+  const c = clock();
+  const incidents = [
+    incident("cs1-0001", "2020-11-17", [{ url: "https://cs1.example.com/n", archive: { status: "N" } }]),
+    incident("cs1-0002", "2019-05-01", [{ url: "https://cs1.example.com/y", archive: { status: "Y" } }, { url: "https://cs1.example.com/alt" }]),
+    incident("cs1-0003", "2018-01-01", [{ url: "https://cs1.example.com/e", archive: { status: "E", checked: daysAgo(40) } }]),
+    incident("cs1-0004", "2018-01-02", [{ url: "https://cs1.example.com/b", archive: { status: "B", checked: daysAgo(10) } }]),
+    incident("20261130-b0b0b0", "2026-11-30", [{ url: "https://new.example.com/older" }]),
+    incident("20261202-c0c0c0", "2026-12-02", [{ url: "https://new.example.com/newer" }, { title: "A headline without a link" }]),
+    incident("20250101-d0d0d0", "2025-01-01", [{ url: "https://new.example.com/n", archive: { status: "N", checked: daysAgo(31) } }]),
+    incident("cs1-0005", "2017-01-01", [{ url: "https://cs1.example.com/merged" }], { status: "merged", merged_into: "cs1-0001" }),
+  ];
+  const dir = dataDir(incidents);
+  const { http, calls } = fakeWayback(c);
+  const report = await archivePending(dir, KEYS, { maxPerRun: 5, http, now: c.now, sleep: c.sleep });
+  assert.equal(report.due, 6);
+  assert.equal(report.checked, 5);
+  assert.deepEqual(
+    calls.filter((x) => x.kind === "available").map((x) => new URL(x.url).searchParams.get("url")),
+    ["https://new.example.com/newer", "https://new.example.com/older", "https://cs1.example.com/n", "https://cs1.example.com/alt", "https://cs1.example.com/e"],
+  );
+  // The sixth, N checked 31 days ago, waits for the next run; B checked 10 days ago and every Y aren't due.
+  assert.deepEqual(read(dir, incidents[6] as Incident).sources[0]?.archive, { status: "N", checked: daysAgo(31) });
+});
+
+test("an answer about the page sets checked; no answer leaves the source as it was, and three in a row stop the run", async () => {
+  const c = clock();
+  const notFound = incident("20261202-a3a3a3", "2026-12-02", [{ url: A }]);
+  const dir = dataDir([notFound]);
+  const gone = fakeWayback(c, { status: () => ({ status: "error", status_ext: "error:not-found", message: "Live page is not available: 404" }) });
+  const r1 = await archivePending(dir, KEYS, { maxPerRun: 10, http: gone.http, now: c.now, sleep: c.sleep });
+  assert.deepEqual([r1.checked, r1.failed, r1.stoppedEarly], [1, 1, false]);
+  assert.deepEqual(read(dir, notFound).sources[0]?.archive, { status: "N", checked: "2026-12-03T10:00:05Z" });
+
+  const d = clock();
+  const four = dataDir(["20261202-a4a4a4", "20261202-a5a5a5", "20261202-a6a6a6", "20261202-a7a7a7"].map((id, k) => incident(id, "2026-12-02", [{ url: `${A}-${k}` }])));
+  const before = files(four);
+  const down = fakeWayback(d, { submit: () => new Response("<html>Service Unavailable</html>", { status: 503 }) });
+  const r2 = await archivePending(four, KEYS, { maxPerRun: 10, http: down.http, now: d.now, sleep: d.sleep });
+  assert.deepEqual([r2.checked, r2.failed, r2.stoppedEarly], [3, 3, true]);
+  assert.match(r2.stopped ?? "", /isn't answering/);
+  assert.deepEqual(files(four), before);
+
+  // A job still pending after three minutes, and SPN2's own trouble (error:no-browsers-available), aren't answers either.
+  const e = clock();
+  const slow = fakeWayback(e, { status: (jobId) => (jobId === "job-1" ? { status: "pending" } : { status: "error", status_ext: "error:no-browsers-available" }) });
+  const two = dataDir([incident("20261202-a8a8a8", "2026-12-02", [{ url: A }]), incident("20261201-a9a9a9", "2026-12-01", [{ url: B }])]);
+  const untouched = files(two);
+  const r3 = await archivePending(two, KEYS, { maxPerRun: 10, http: slow.http, now: e.now, sleep: e.sleep });
+  assert.deepEqual([r3.checked, r3.failed, r3.stoppedEarly], [2, 2, false]);
+  assert.deepEqual(files(two), untouched);
+  const polls = slow.calls.filter((x) => x.kind === "status" && x.url.endsWith("job-1"));
+  assert.ok(polls.length >= 30 && polls.length <= 40, `${polls.length} polls of the pending job`);
+});
+
+test("refused keys stop the run at once", async () => {
+  const c = clock();
+  const dir = dataDir([incident("20261202-b4b4b4", "2026-12-02", [{ url: A }]), incident("20261201-b5b5b5", "2026-12-01", [{ url: B }])]);
+  const { http, calls } = fakeWayback(c, { submit: () => json({ message: "Unauthorized" }, 401) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.equal(report.stoppedEarly, true);
+  assert.equal(report.fatal, true);
+  assert.equal(calls.filter((x) => x.kind === "save").length, 1);
+});
+
+test("a link several incidents cite is tried once, and each of them gets the answer", async () => {
+  const c = clock();
+  const one = incident("20261202-c4c4c4", "2026-12-02", [{ url: A }]);
+  const two = incident("20261202-c5c5c5", "2026-12-02", [{ url: B }, { url: A }]);
+  const dir = dataDir([one, two]);
+  const { http, calls } = fakeWayback(c);
+  const report = await archivePending(dir, KEYS, { maxPerRun: 1, http, now: c.now, sleep: c.sleep });
+  assert.equal(calls.filter((x) => x.kind === "save").length, 1);
+  assert.equal(report.checked, 2);
+  assert.equal(report.saved, 2);
+  assert.equal(read(dir, one).sources[0]?.archive?.status, "Y");
+  assert.equal(read(dir, two).sources[1]?.archive?.status, "Y");
+  assert.equal(read(dir, two).sources[0]?.archive, undefined, "maxPerRun 1: B waits for the next run");
+});
+
+test("archive rows' results go to data/overrides/archive.csv, so the migration rebuilds the same files", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-archive-cs1-"));
+  const geocodes = join(dir, "geocode.csv");
+  writeFileSync(geocodes, "city,region,country,lat,lon,precision,note\n");
+  const migrate = () =>
+    migrateCs1({
+      csvPath: here("./fixtures/cs1-30.csv"),
+      dataDir: dir,
+      referenceDir,
+      geonamesDir: here("./fixtures/geonames-cs1-30/"),
+      overridesPath: geocodes,
+      archivePath: join(dir, "overrides", "archive.csv"),
+      reportPath: join(dir, "migration-report.md"),
+    });
+  await migrate();
+  const c = clock();
+  const { http } = fakeWayback(c, {
+    status: (jobId) => (jobId === "job-2" ? { status: "error", status_ext: "error:blocked" } : jobId === "job-3" ? { status: "error", status_ext: "error:not-found" } : undefined),
+  });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 4, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual([report.saved, report.blocked, report.failed], [2, 1, 1]);
+  const lines = parseArchiveCsv(readFileSync(join(dir, "overrides", "archive.csv"), "utf8"));
+  assert.equal(lines.length, 4);
+  assert.deepEqual(
+    lines.map((l) => l.status).sort(),
+    ["B", "N", "Y", "Y"],
+  );
+  const after = files(dir);
+  await migrate();
+  assert.deepEqual(files(dir), after, "the migration applies archive.csv, so the run's results stay");
+  assert.deepEqual(validateIncidents(dir, referenceDir).errors, []);
+});
+
+test("archive.csv: one form, quoted where a link needs it; a bad line is refused, naming its line", () => {
+  const header = "cs1_row,url,status,timestamp,checked\n";
+  const comma = "https://news.google.com/newspapers?nid=1356&pg=7101,1814800&hl=en";
+  const text = `${header}12,https://b.example.com/x,N,,2026-12-03T10:00:05Z\n3,"${comma}",Y,20261203100000,2026-12-03T10:00:00Z\n`;
+  const lines = parseArchiveCsv(text);
+  assert.deepEqual(lines[1], { row: 3, url: comma, status: "Y", timestamp: "20261203100000", checked: "2026-12-03T10:00:00Z" });
+  assert.equal(formatArchiveCsv(lines), `${header}3,"${comma}",Y,20261203100000,2026-12-03T10:00:00Z\n12,https://b.example.com/x,N,,2026-12-03T10:00:05Z\n`);
+  assert.deepEqual(parseArchiveCsv(formatArchiveCsv(lines)), [lines[1], lines[0]]);
+  assert.deepEqual(lineOf(3, comma, { status: "Y", url: `https://web.archive.org/web/20261203100000/${comma}`, checked: "2026-12-03T10:00:00Z" }), lines[1]);
+  assert.throws(() => lineOf(3, comma, { status: "Y", url: "https://elsewhere.example.com/", checked: "2026-12-03T10:00:00Z" }), /snapshot link/);
+
+  const bad = (line: string) => () => parseArchiveCsv(`${header}${line}\n`);
+  assert.throws(() => parseArchiveCsv("cs1_row,url\n"), /header must be cs1_row,url,status,timestamp,checked/);
+  assert.throws(bad("0,https://a.example.com/,N,,2026-12-03T10:00:00Z"), /line 2: cs1_row/);
+  assert.throws(bad("1,javascript:alert(1),N,,2026-12-03T10:00:00Z"), /line 2: url/);
+  assert.throws(bad("1,https://a.example.com/,E,,2026-12-03T10:00:00Z"), /line 2: status must be Y, B or N/);
+  assert.throws(bad("1,https://a.example.com/,Y,,2026-12-03T10:00:00Z"), /line 2: timestamp/);
+  assert.throws(bad("1,https://a.example.com/,N,20261203100000,2026-12-03T10:00:00Z"), /line 2: timestamp/);
+  assert.throws(bad("1,https://a.example.com/,N,,2026-02-30T10:00:00Z"), /line 2: checked/);
+  assert.throws(bad("1,https://a.example.com/,N,,2026-02-31T25:61:61Z"), /line 2: checked/, "named, not a RangeError from toISOString");
+  assert.throws(bad("1,https://a.example.com/,N,,2026-12-03"), /line 2: checked/);
+  assert.throws(bad("1,https://a.example.com/,N,"), /line 2: expected 5 columns/);
+  assert.throws(() => parseArchiveCsv(`${header}1,https://a.example.com/,N,,2026-12-03T10:00:00Z\n1,https://a.example.com/,B,,2026-12-03T11:00:00Z\n`), /line 3: row 1 already has a line/);
+
+  const draft = { cs1_row: 3, sources: [{ url: "https://a.example.com/", archive: { status: "N" as const } }] };
+  assert.deepEqual(applyArchiveLines(draft, parseArchiveCsv(`${header}3,https://a.example.com/,B,,2026-12-03T10:00:00Z\n`)).sources[0]?.archive, { status: "B", checked: "2026-12-03T10:00:00Z" });
+  assert.throws(() => applyArchiveLines(draft, parseArchiveCsv(`${header}3,https://gone.example.com/,B,,2026-12-03T10:00:00Z\n`)), /row 3 has no source https:\/\/gone\.example\.com\//);
+});
+
+test("npm run archive needs both keys, and fails when no source got an answer", async () => {
+  const printed: string[] = [];
+  const print = (line: string) => printed.push(line);
+  const c = clock();
+  const dir = dataDir([incident("20261202-d4d4d4", "2026-12-02", [{ url: A }])]);
+  assert.equal(await archiveCli([], { dataDir: dir, env: { IA_ACCESS_KEY: "test-access" }, print, http: fakeWayback(c).http, now: c.now, sleep: c.sleep }), 1);
+  assert.match(printed.join("\n"), /IA_ACCESS_KEY and IA_SECRET_KEY/);
+  await assert.rejects(archiveCli(["--max", "0"], { dataDir: dir, env: { IA_ACCESS_KEY: "test-access", IA_SECRET_KEY: "test-secret" }, print, http: fakeWayback(c).http }), /--max/);
+
+  printed.length = 0;
+  const busy = fakeWayback(c, { submit: () => new Response("Too Many Requests", { status: 429 }) });
+  assert.equal(await archiveCli(["--max", "5"], { dataDir: dir, env: { IA_ACCESS_KEY: "test-access", IA_SECRET_KEY: "test-secret" }, print, http: busy.http, now: c.now, sleep: c.sleep }), 1);
+  assert.match(printed.join("\n"), /Stopped early: .*429/);
+  assert.doesNotMatch(printed.join("\n"), /test-secret/, "the keys are never printed");
+
+  printed.length = 0;
+  assert.equal(await archiveCli(["--max", "5"], { dataDir: dir, env: { IA_ACCESS_KEY: "test-access", IA_SECRET_KEY: "test-secret" }, print, http: fakeWayback(c).http, now: c.now, sleep: c.sleep }), 0);
+  assert.match(printed.join("\n"), /^Y 20261202-d4d4d4 /m);
+  assert.match(printed.join("\n"), /1 saved, 0 blocked, 0 not saved/);
+});

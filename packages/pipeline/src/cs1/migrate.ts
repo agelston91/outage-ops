@@ -9,6 +9,7 @@ import type { Gazetteer } from "../geo/gazetteer.ts";
 import { geocode, loadOverrides } from "../geo/geocode.ts";
 import type { GeoResult, Override } from "../geo/geocode.ts";
 import { listJsonFiles } from "../validate.ts";
+import { applyArchiveLines, loadArchiveLines } from "../archive/overrides.ts";
 import { applyCorrections, loadCorrections } from "./corrections.ts";
 import type { AppliedCorrection } from "./corrections.ts";
 import { findDuplicateGroups, repeatedEvents, sharedLinks } from "./dedupe.ts";
@@ -35,6 +36,8 @@ export type MigrationOptions = {
   overridesPath: string;
   /** data/overrides/corrections.csv: fixes to archive rows from their sources. No path or no file: none. */
   correctionsPath?: string;
+  /** data/overrides/archive.csv: what the Wayback Machine said about archive rows' sources (npm run archive). */
+  archivePath?: string;
   reportPath: string;
   originalMapPath?: string;
   /** Defaults to <dataDir>/reference. */
@@ -101,14 +104,17 @@ export async function migrateCs1(opts: MigrationOptions): Promise<MigrationSumma
   const gz = loadGazetteer(opts.geonamesDir, ref.regions);
   const overrides = loadOverrides(opts.overridesPath);
   const corrections = loadCorrections(opts.correctionsPath, ref);
+  const wayback = loadArchiveLines(opts.archivePath);
   const archiveRows = new Set(rows.map((r) => r.row));
   for (const c of corrections) if (!archiveRows.has(c.row)) throw new Error(`corrections: row ${c.row} is not in the archive`);
+  for (const l of wayback) if (!archiveRows.has(l.row)) throw new Error(`archive.csv: row ${l.row} is not in the archive`);
 
-  // Corrections apply before duplicates are found, so a corrected date or animal is the one compared.
+  // Corrections apply before duplicates are found, so a corrected date or animal is the one compared. The Wayback
+  // results apply after them, as a correction can bring a source of its own.
   const converted = rows.map((row) => {
     const { draft, issues, alternatives } = cs1RowToDraft(row, ref);
     const { draft: corrected, applied } = applyCorrections(draft, corrections, ref);
-    return { row, draft: corrected, issues, alternatives, applied };
+    return { row, draft: applyArchiveLines(corrected, wayback), issues, alternatives, applied };
   });
   const drafts = converted.map((c) => c.draft);
   const merges = findDuplicateGroups(drafts);
@@ -163,6 +169,7 @@ if (isMainModule(import.meta.url)) {
     geonamesDir: join(root, "data/reference/geonames"),
     overridesPath: join(root, "data/overrides/geocode.csv"),
     correctionsPath: join(root, "data/overrides/corrections.csv"),
+    archivePath: join(root, "data/overrides/archive.csv"),
     reportPath: join(root, "docs/migration-report.md"),
   });
   const { byPrecision: p } = summary;
