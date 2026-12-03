@@ -41,8 +41,10 @@ for (const [net, prefix] of [
   ["::1", 128],
   ["fc00::", 7], // unique local
   ["fe80::", 10], // link-local
+  ["fec0::", 10], // old site-local
   ["ff00::", 8], // multicast
   ["64:ff9b::", 96], // NAT64 can reach any IPv4 address
+  ["64:ff9b:1::", 48], // local-use NAT64
 ] as const) {
   blocked.addSubnet(net, prefix, "ipv6");
 }

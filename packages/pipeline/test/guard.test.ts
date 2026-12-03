@@ -9,7 +9,7 @@ import { BlockedAddress, MAX_HOPS, isPublicAddress, makeGuardedFetch } from "../
 import { makeHttp } from "../src/intake/http.ts";
 
 test("isPublicAddress refuses loopback, private, link-local, CGNAT, multicast and unspecified addresses, IPv4 written as IPv6 too", () => {
-  for (const a of ["127.0.0.1", "10.1.2.3", "172.16.0.1", "192.168.1.1", "169.254.169.254", "100.64.0.1", "0.0.0.0", "224.0.0.1", "::1", "::", "fd00::1", "fe80::1", "::ffff:127.0.0.1", "::ffff:10.0.0.1", "[::1]", "not an ip"]) {
+  for (const a of ["127.0.0.1", "10.1.2.3", "172.16.0.1", "192.168.1.1", "169.254.169.254", "100.64.0.1", "0.0.0.0", "224.0.0.1", "::1", "::", "fd00::1", "fe80::1", "fec0::1", "64:ff9b:1::a00:1", "::ffff:127.0.0.1", "::ffff:10.0.0.1", "[::1]", "not an ip"]) {
     assert.equal(isPublicAddress(a), false, a);
   }
   for (const a of ["93.184.216.34", "8.8.8.8", "172.32.0.1", "100.128.0.1", "2606:4700::1111", "::ffff:8.8.8.8"]) assert.equal(isPublicAddress(a), true, a);
