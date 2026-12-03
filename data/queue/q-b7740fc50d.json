@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.bayfm.ca/2026/12/01/power-outage-affecting-part-of-corner-brook",
+      "published": "2026-12-02T09:37:25Z",
+      "publisher": "bayfm.ca",
+      "title": "UPDATED: Power outages affecting multiple areas | 100.1 BayFM (CKVB-FM)",
+      "url": "https://www.bayfm.ca/2026/12/01/power-outage-affecting-part-of-corner-brook/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 872,
+    "date": "2026-12-01",
+    "date_basis": "text",
+    "duration_min": 82,
+    "evidence": [
+      "unplanned power outage affecting 872 customers in Corner Brook due to severe weather conditions",
+      "The outage began at approximately 5:23 p.m. Tuesday",
+      "Power has been restored to areas of Corner Brook as of 6:45 p.m. Tuesday"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Corner Brook",
+      "country": "CA",
+      "region": "NL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5927969,
+        "lat": 48.95001,
+        "lon": -57.95202,
+        "name": "Corner Brook",
+        "population": 19316,
+        "region": "Newfoundland and Labrador"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5927969,
+      "lat": 48.95001,
+      "lon": -57.95202,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b7740fc50d"
+}

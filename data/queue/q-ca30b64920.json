@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/ottawa/strawberry-blonde-bakery-closes-kanata-location-after-summer-transformer-explosion-9.7443562",
+      "published": "2026-12-02T02:45:00Z",
+      "publisher": "cbc.ca",
+      "title": "Strawberry Blonde Bakery closes Kanata location after transformer explosion left business without power",
+      "url": "https://www.cbc.ca/news/canada/ottawa/strawberry-blonde-bakery-closes-kanata-location-after-summer-transformer-explosion-9.7443562",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-01",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "closes Kanata location after transformer explosion left business without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kanata",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": [
+      "business",
+      "retail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5989117,
+        "lat": 45.3001,
+        "lon": -75.91606,
+        "name": "Kanata",
+        "population": 90000,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5989117,
+      "lat": 45.3001,
+      "lon": -75.91606,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ca30b64920"
+}
