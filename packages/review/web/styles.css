@@ -214,3 +214,92 @@ kbd {
   padding: 0 0.3rem;
   font: 0.85rem ui-monospace, monospace;
 }
+/* The edit form (E), the pin map and the merge list (M), T4.2. */
+.edit {
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.25rem 1rem 0.75rem;
+  margin: 0.5rem 0 1rem;
+}
+.edit h3 {
+  margin-top: 0.5rem;
+}
+.edit label {
+  display: block;
+  margin: 0.3rem 0;
+}
+.edit .row {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.edit .row > label,
+.edit .row > fieldset {
+  flex: 1 1 12rem;
+}
+.edit input,
+.edit select,
+.edit textarea {
+  font: inherit;
+  width: 100%;
+  padding: 0.15rem 0.3rem;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.edit input[type="checkbox"],
+.edit input[type="radio"] {
+  width: auto;
+}
+/* A count's number box while the answer is "not reported" or "not checked": plainly not in use. */
+.edit input:disabled {
+  opacity: 0.5;
+}
+.edit fieldset {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  margin: 0.5rem 0;
+}
+.edit .count label,
+.edit .targets label {
+  display: inline-block;
+  margin-right: 0.9rem;
+}
+.edit .targets label {
+  min-width: 11rem;
+}
+.edit .source {
+  border-top: 1px solid var(--line);
+}
+.edit .actions button {
+  font: inherit;
+  padding: 0.2rem 0.8rem;
+}
+.pin-map {
+  height: 280px;
+  border-radius: 4px;
+  margin: 0.25rem 0 0.5rem;
+}
+.merge {
+  position: fixed;
+  right: 1rem;
+  top: 4rem;
+  max-width: min(44rem, 90vw);
+  max-height: 80vh;
+  overflow: auto;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  z-index: 2;
+}
+/* The form's refusal: its reasons, and the place warning's own button. */
+.edit .warning ul {
+  margin: 0;
+  padding-left: 1.2rem;
+}
+.edit .warning button {
+  margin-top: 0.4rem;
+}

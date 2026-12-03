@@ -3,6 +3,7 @@
 // Everything here is third-party text, so it only ever reaches the page as React text, never as markup. What needs a
 // second look (flags, possible duplicates) comes first, where a short screen still shows it.
 import { useEffect, useRef } from "react";
+import type { ReactNode } from "react";
 import type { QueueItem } from "@oo/schema";
 import { viaGroup } from "../shared/input.ts";
 
@@ -17,15 +18,19 @@ export function missing(q: QueueItem): string[] {
   return [!e.date && "a date", !e.place.country && "a country", !q.geocode.geo && "a point on the map"].filter((x): x is string => Boolean(x));
 }
 
-/** One card. The desk mounts a new one for each card shown; it takes the focus, so Space and Page Down scroll it. */
-export function QueueCard({ item, marked }: { item: QueueItem; marked: boolean }) {
+/**
+ * One card. The desk mounts a new one for each card shown; it takes the focus, so Space and Page Down scroll it, and
+ * takes it back when the edit form inside it (`children`) closes, whose field had the focus.
+ */
+export function QueueCard({ item, marked, children }: { item: QueueItem; marked: boolean; children?: ReactNode }) {
   const e = item.extraction;
   const lacks = missing(item);
   const g = item.geocode;
   const self = useRef<HTMLElement | null>(null);
+  const open = Boolean(children);
   useEffect(() => {
-    self.current?.focus({ preventScroll: true });
-  }, []);
+    if (!open) self.current?.focus({ preventScroll: true });
+  }, [open]);
   return (
     <article className="card" aria-labelledby="card-title" tabIndex={-1} ref={self}>
       <header>
@@ -38,9 +43,11 @@ export function QueueCard({ item, marked }: { item: QueueItem; marked: boolean }
 
       {lacks.length > 0 ? (
         <p className="warning" role="note">
-          Can't be approved as it stands: it needs {lacks.join(", ")}. Reject it, or fix it once editing arrives (T4.2).
+          Can't be approved as it stands: it needs {lacks.join(", ")}. Press E to fix it, or reject it.
         </p>
       ) : null}
+
+      {children}
 
       {item.flags.length || item.possible_duplicates.length ? (
         <section aria-labelledby="h-check">

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import type { Context } from "hono";
-import { REJECT_REASONS } from "@oo/schema";
+import { CAUSES, REJECT_REASONS } from "@oo/schema";
 import type { IncidentInput, RejectReason } from "@oo/schema";
 import { isMainModule } from "@oo/pipeline/main";
 import { StoreError, makeStore } from "./store.ts";
@@ -21,6 +21,8 @@ export const MAX_SECONDS = 600;
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  // MapLibre's worker is a module file: with nosniff, a module worker needs a JavaScript type.
+  ".mjs": "text/javascript; charset=utf-8",
   ".css": "text/css; charset=utf-8",
   ".json": "application/json",
   ".svg": "image/svg+xml",
@@ -48,12 +50,21 @@ async function staticFile(webDir: string, path: string): Promise<{ body: Buffer;
   return undefined;
 }
 
-export type AppOptions = { reviewer: string; webDir?: string; port?: number };
+/** OpenFreeMap's Positron, as the site uses; "offline" gives a plain background (the browser tests). */
+export const DEFAULT_MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
+
+/** `mapStyle`: the pin map's style URL, or "offline". The page may fetch from that style's own host only. */
+export type AppOptions = { reviewer: string; webDir?: string; port?: number; mapStyle?: string };
 
 export function makeApp(store: Store, opts: AppOptions): Hono {
   const port = opts.port ?? PORT;
   const hosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
   const origins = new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
+  const mapStyle = opts.mapStyle ?? DEFAULT_MAP_STYLE;
+  // MapLibre fetches the style, its tiles, fonts and sprites from the style's host. Its worker is a module file the build
+  // serves from this origin, which MapLibre starts directly (it makes a blob only for a worker on another origin).
+  const mapHost = mapStyle === "offline" ? "" : ` ${new URL(mapStyle).origin}`;
+  const csp = `default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; connect-src 'self'${mapHost}; worker-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'`;
   const app = new Hono();
 
   // A Host check stops DNS rebinding, an Origin check stops other sites' pages, and since writes take JSON only, a
@@ -68,7 +79,7 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     c.header("Cache-Control", "no-store");
     c.header("X-Content-Type-Options", "nosniff");
     c.header("X-Frame-Options", "DENY");
-    c.header("Content-Security-Policy", "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'");
+    c.header("Content-Security-Policy", csp);
     await next();
   });
 
@@ -112,7 +123,27 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     return body as Record<string, unknown>;
   };
 
-  app.get("/api/meta", (c) => c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS }));
+  app.get("/api/meta", (c) => c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS, mapStyle }));
+
+  // The edit form's lists (T4.2).
+  app.get("/api/reference", (c) => c.json(store.reference()));
+
+  // Published incidents around a point and date, for the merge list (T4.2).
+  app.get("/api/incidents/near", async (c) => {
+    const number = (name: string, max: number) => {
+      const raw = c.req.query(name) ?? "";
+      const n = raw.trim() === "" ? Number.NaN : Number(raw);
+      if (!Number.isFinite(n) || Math.abs(n) > max) throw new StoreError(400, `${name} is a number from -${max} to ${max}`);
+      return n;
+    };
+    const lat = number("lat", 90);
+    const lon = number("lon", 180);
+    const date = c.req.query("date") ?? "";
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(`${date}T00:00:00Z`))) throw new StoreError(400, "date is a day, as YYYY-MM-DD");
+    const cause = c.req.query("cause");
+    if (cause !== undefined && !(CAUSES as readonly string[]).includes(cause)) throw new StoreError(400, `cause is one of ${CAUSES.join(", ")}`);
+    return c.json(await store.near(lat, lon, date, cause));
+  });
 
   // The whole queue in the desk's order; the page shows one view of it at a time.
   app.get("/api/queue", async (c) => c.json(await store.list()));
@@ -146,6 +177,13 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     const body = await bodyOf(c);
     await store.reject(c.req.param("qid"), reasonOf(body), opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds) });
     return c.body(null, 204);
+  });
+
+  app.post("/api/queue/:qid/merge", async (c) => {
+    const body = await bodyOf(c);
+    if (typeof body.into !== "string") throw new StoreError(400, "into is the id of the published incident to merge into");
+    const id = await store.merge(c.req.param("qid"), body.into, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds) });
+    return c.json({ id });
   });
 
   app.all("/api/*", (c) => c.json({ error: "no such endpoint" }, 404));
@@ -182,39 +220,56 @@ export function gitUserName(cwd: string): string {
 }
 
 /**
- * The data folder: the repo's data/, or the one given by --data-dir <folder> (or --data-dir=<folder>), from the
- * folder the command was typed in: a copy, to try the desk without touching the real queue. Any other argument is
- * refused, so a typo can't quietly open the real data. Nor can a missing --: npm then keeps --data-dir <folder> for
- * itself (it reaches the desk only as the npm_config_data_dir variable, or leaves the bare folder as an argument).
+ * The desk's options: the data folder, the repo's data/ or the one given by --data-dir <folder> (or
+ * --data-dir=<folder>), from the folder the command was typed in: a copy, to try the desk without touching the real
+ * queue; and --port <n> (4322 by default), to run a second desk, which needs a --data-dir of its own. Any other argument is refused, so a typo can't
+ * quietly open the real data. Nor can a missing --: npm then keeps --data-dir <folder> for itself (it reaches the desk
+ * only as the npm_config_data_dir variable, or leaves the bare folder as an argument).
  */
-export function dataDirOf(args: string[], root: string, cwd: string, env: Record<string, string | undefined> = {}): string {
+export function deskArgs(args: string[], root: string, cwd: string, env: Record<string, string | undefined> = {}): { dataDir: string; port: number } {
   if (env.npm_config_data_dir !== undefined) throw new Error("npm took --data-dir for itself: put -- before --data-dir (npm run review -- --data-dir <folder>)");
   let dir: string | undefined;
+  let port = PORT;
+  let portGiven = false;
+  const valueOf = (arg: string, name: string, next: () => string | undefined) => {
+    const value = arg === name ? next() : arg.slice(name.length + 1);
+    if (value === undefined || value === "" || value.startsWith("-")) throw new Error(`${name} needs a ${name === "--port" ? "port" : "folder"}`);
+    return value;
+  };
   for (let i = 0; i < args.length; i++) {
     const arg = args[i] as string;
-    if (arg === "--data-dir") {
-      dir = args[++i];
-      if (dir === undefined || dir.startsWith("-")) throw new Error("--data-dir needs a folder");
-    } else if (arg.startsWith("--data-dir=")) {
-      dir = arg.slice("--data-dir=".length);
-      if (!dir) throw new Error("--data-dir needs a folder");
+    if (arg === "--data-dir" || arg.startsWith("--data-dir=")) {
+      dir = valueOf(arg, "--data-dir", () => args[++i]);
+    } else if (arg === "--port" || arg.startsWith("--port=")) {
+      const value = valueOf(arg, "--port", () => args[++i]);
+      port = /^\d+$/.test(value) ? Number(value) : Number.NaN;
+      portGiven = true;
+      if (!(port >= 1024 && port <= 65535)) throw new Error("--port needs a port from 1024 to 65535");
     } else {
-      throw new Error(`Unknown argument "${arg}". The desk takes only --data-dir <folder>, after a --: npm run review -- --data-dir <folder>`);
+      throw new Error(`Unknown argument "${arg}". The desk takes --data-dir <folder> and --port <n>, after a --: npm run review -- --data-dir <folder>`);
     }
   }
-  return dir === undefined ? join(root, "data") : resolve(cwd, dir);
+  // Two desks on one folder would overwrite each other's lines: each makes its own writes one at a time, not the other's.
+  if (portGiven && dir === undefined) {
+    throw new Error(`a second desk runs on a copy: add --data-dir <folder> (npm run review -- --port ${port} --data-dir <copy>). Name the repo's own data (--data-dir data) only when no other desk uses it`);
+  }
+  return { dataDir: dir === undefined ? join(root, "data") : resolve(cwd, dir), port };
 }
+
+/** The data folder deskArgs names. */
+export const dataDirOf = (args: string[], root: string, cwd: string, env: Record<string, string | undefined> = {}): string => deskArgs(args, root, cwd, env).dataDir;
 
 if (isMainModule(import.meta.url)) {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
   try {
     const reviewer = gitUserName(root);
     // npm runs scripts from the repo's root; INIT_CWD is where the command was typed.
-    const dataDir = dataDirOf(process.argv.slice(2), root, process.env.INIT_CWD ?? process.cwd(), process.env);
+    const { dataDir, port } = deskArgs(process.argv.slice(2), root, process.env.INIT_CWD ?? process.cwd(), process.env);
     const store = makeStore(dataDir);
     store.prepare();
-    const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist") });
-    serve({ fetch: app.fetch, hostname: HOST, port: PORT }, (info) => {
+    // OO_DESK_MAP_STYLE: another style URL, or "offline" (the browser tests).
+    const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist"), port, mapStyle: process.env.OO_DESK_MAP_STYLE || DEFAULT_MAP_STYLE });
+    serve({ fetch: app.fetch, hostname: HOST, port }, (info) => {
       console.log(`Review desk: http://${HOST}:${info.port}/ (reviewing as ${reviewer}, data in ${dataDir}). Ctrl+C stops it.`);
     });
   } catch (error) {

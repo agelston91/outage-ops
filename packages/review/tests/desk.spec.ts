@@ -1,0 +1,250 @@
+// The desk in a browser: T4.1's keys, and T4.2's Done when (a card in the wrong town fixed by dragging its pin and
+// approved; a duplicate merged in two keystrokes). Each test decides its own fixture card (tests/fixtures.mjs), and
+// reads what the desk wrote from .e2e/data.
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import { expect, test } from "@playwright/test";
+import type { Page } from "@playwright/test";
+
+const DATA = fileURLToPath(new URL("../.e2e/data/", import.meta.url));
+const reviewLines = () =>
+  readdirSync(join(DATA, "reviews"))
+    .flatMap((f) => readFileSync(join(DATA, "reviews", f), "utf8").trim().split("\n"))
+    .map((l) => JSON.parse(l) as Record<string, unknown>);
+const incidentFiles = (month: string) => readdirSync(join(DATA, "incidents", "2026", month)).map((f) => JSON.parse(readFileSync(join(DATA, "incidents", "2026", month, f), "utf8")) as Record<string, unknown>);
+
+/** Shows the card with this headline and waits until it has been on screen long enough for A. */
+async function show(page: Page, title: string) {
+  await page.getByRole("button", { name: title }).click();
+  await expect(page.locator("#card-title")).toHaveText(title);
+  await page.waitForTimeout(500);
+}
+const status = (page: Page) => page.getByRole("status");
+
+let errors: string[] = [];
+test.beforeEach(async ({ page }) => {
+  errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error" && !/409|400/.test(m.text())) errors.push(m.text());
+  });
+  await page.goto("/");
+  await expect(page.locator(".who")).toContainText("in news and tips");
+});
+test.afterEach(() => {
+  expect(errors, "no errors on the page (a CSP refusal would show here)").toEqual([]);
+});
+
+test("A approves the card as it stands, and the queue moves on", async ({ page }) => {
+  const title = "Test fixture: squirrel cuts power in Springfield";
+  await show(page, title);
+  await page.keyboard.press("a");
+  await expect(status(page)).toContainText("Approved as 20261201-");
+  await expect(page.getByRole("button", { name: title })).toHaveCount(0);
+  const line = reviewLines().find((l) => l.decision === "approve" && (l.articles as { title: string }[])[0]?.title === title);
+  expect(line?.changed).toEqual([]);
+  expect(line?.reviewer).toBe("Desk Test");
+});
+
+test("R then 1 rejects a card, and X X then R and 4 rejects two at once", async ({ page }) => {
+  await show(page, "Test fixture: crow nest sparks outage in Shelbyville");
+  await page.keyboard.press("r");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toContainText("Reject this card");
+  await page.keyboard.press("1");
+  await expect(status(page)).toContainText("Rejected: not an outage report.");
+  await show(page, "Test fixture: storm cuts power in Ogdenville");
+  await page.keyboard.press("x");
+  await expect(page.locator("#card-title")).toHaveText("Test fixture: more Ogdenville homes without power");
+  await page.waitForTimeout(450);
+  await page.keyboard.press("x");
+  await expect(page.locator(".who")).toContainText("2 marked");
+  await page.keyboard.press("r");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toContainText("Reject the 2 marked cards");
+  await page.keyboard.press("4");
+  await expect(status(page)).toContainText("Rejected 2 cards: out of scope.");
+  const rejects = reviewLines().filter((l) => l.decision === "reject");
+  expect(rejects.map((l) => l.reason).sort()).toEqual(["not_outage", "out_of_scope", "out_of_scope"]);
+});
+
+test("Done when: a card in the wrong town is fixed by typing the town, dragging its pin, and approving", async ({ page }) => {
+  const title = "Test fixture: storm leaves North Haverbrook dark";
+  await show(page, title);
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await expect(form).toBeVisible();
+  await form.getByLabel("Town or city").fill("North Haverbrook");
+  // Drag the pin 120 px to the right and 60 px down: tens of kilometres at the map's zoom.
+  const pin = page.getByTestId("pin");
+  await expect(pin).toBeVisible();
+  const box = await pin.boundingBox();
+  if (!box) throw new Error("no pin");
+  await page.mouse.move(box.x + box.width / 2, box.y + box.height - 4);
+  await page.mouse.down();
+  await page.mouse.move(box.x + box.width / 2 + 60, box.y + box.height + 30, { steps: 5 });
+  await page.mouse.move(box.x + box.width / 2 + 120, box.y + box.height + 56, { steps: 5 });
+  await page.mouse.up();
+  await expect(form.getByText("point, manual")).toBeVisible();
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await expect(status(page)).toContainText("Approved as 20261201-");
+  const incident = incidentFiles("12").find((i) => i.title === title) as { place: { city: string; region: string }; geo: { precision: string; source: string; lon: number } };
+  expect(incident.place).toEqual({ city: "North Haverbrook", region: "IL", country: "US" });
+  expect(incident.geo.precision).toBe("point");
+  expect(incident.geo.source).toBe("manual");
+  expect(incident.geo.lon).toBeGreaterThan(-89.64371);
+  const line = reviewLines().find((l) => l.decision === "approve" && (l.articles as { title: string }[])[0]?.title === title);
+  expect(line?.changed).toContain("place");
+});
+
+test("Done when: a duplicate is merged in two keystrokes, M then 1, into the published incident near it", async ({ page }) => {
+  await show(page, "Test fixture: squirrel outage hits Springfield again");
+  await page.keyboard.press("m");
+  const list = page.getByRole("dialog", { name: "Merge into a published incident" });
+  await expect(list.locator("ol li").first()).toContainText("20261130-a00001");
+  await expect(list).toContainText("cs1-0999");
+  await expect(list.locator("ol")).not.toContainText("cs1-0999");
+  await page.keyboard.press("1");
+  await expect(status(page)).toContainText("Merged into 20261130-a00001.");
+  const merged = incidentFiles("11").find((i) => i.id === "20261130-a00001") as { sources: { url: string; archive?: { status: string } }[]; customers: number; updated: string; added: string };
+  expect(merged.sources.map((s) => s.url)).toEqual(["https://old.example/springfield", "https://news6.example/story-6"]);
+  expect(merged.sources[0]?.archive?.status).toBe("Y");
+  expect(merged.customers).toBe(3500);
+  expect(merged.added).toBe("2026-11-30T12:00:00Z");
+  expect(merged.updated > merged.added).toBe(true);
+  expect(reviewLines().some((l) => l.decision === "merge" && l.id === "20261130-a00001")).toBe(true);
+});
+
+test("Esc leaves the form and the merge list without deciding anything, and ? lists E and M", async ({ page }) => {
+  await page.keyboard.press("?");
+  await expect(page.getByRole("dialog", { name: "Keys" })).toContainText("edit the card, then approve it");
+  await expect(page.getByRole("dialog", { name: "Keys" })).toContainText("merge the card into a published incident");
+  await page.keyboard.press("Escape");
+  const before = page.locator("#card-title");
+  const title = await before.textContent();
+  await page.waitForTimeout(450);
+  await page.keyboard.press("e");
+  await expect(page.getByRole("form", { name: "Edit, then approve" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("form", { name: "Edit, then approve" })).toHaveCount(0);
+  await page.keyboard.press("m");
+  await expect(page.getByRole("dialog", { name: "Merge into a published incident" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog", { name: "Merge into a published incident" })).toHaveCount(0);
+  await expect(before).toHaveText(title ?? "");
+});
+
+test("in the form a plain Enter approves nothing, Esc works wherever the focus is, and the card has the focus again after", async ({ page }) => {
+  const title = (await page.locator("#card-title").textContent()) ?? "";
+  await page.waitForTimeout(450);
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await expect(form).toBeVisible();
+  await form.getByLabel("Town or city").fill("Capital City");
+  await form.getByLabel("Town or city").press("Enter");
+  await form.getByLabel("Headline", { exact: true }).press("Enter");
+  await page.waitForTimeout(300);
+  await expect(form).toBeVisible();
+  await expect(status(page)).not.toContainText("Approved");
+  await expect(page.getByRole("button", { name: title })).toHaveCount(1);
+  // A click on the form's heading takes the focus out of the form's fields, onto the card.
+  await form.getByRole("heading", { name: "Edit, then approve" }).click();
+  await page.keyboard.press("Escape");
+  await expect(form).toHaveCount(0);
+  await expect(page.locator("article.card")).toBeFocused();
+  await expect(page.locator("#card-title")).toHaveText(title);
+});
+
+test("a typed point that doesn't parse stops the approve with a reason, and a pasted lat, lon pair fills both fields", async ({ page }) => {
+  await page.waitForTimeout(450);
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await form.getByLabel("Longitude").fill("-89,9");
+  await form.getByLabel("Longitude").press("Control+Enter");
+  await expect(form.getByRole("alert")).toContainText("latitude and longitude: two numbers");
+  await expect(form).toBeVisible();
+  await form.getByLabel("Latitude").fill("40.1, -89.9");
+  await expect(form.getByLabel("Latitude")).toHaveValue("40.1");
+  await expect(form.getByLabel("Longitude")).toHaveValue("-89.9");
+  await expect(form.getByText("point, manual")).toBeVisible();
+  // About 40 km from the card's town, off the map at its zoom: the map follows the point.
+  await expect
+    .poll(async () => {
+      const [m, p] = [await form.getByTestId("pin-map").boundingBox(), await page.getByTestId("pin").boundingBox()];
+      return Boolean(m && p && p.x >= m.x && p.x + p.width <= m.x + m.width && p.y >= m.y && p.y + p.height <= m.y + m.height);
+    })
+    .toBe(true);
+  // A count that isn't a number shows no number in its box.
+  await form.getByRole("radio", { name: "not reported" }).first().check();
+  await expect(form.getByLabel("Customers: the number")).toHaveValue("");
+  await page.keyboard.press("Escape");
+  await expect(form).toHaveCount(0);
+});
+
+test("in the merge list R switches to the reasons, and in the reasons M switches to the merge list: the digit goes where the reviewer chose", async ({ page }) => {
+  const shelbyville = () => (incidentFiles("11").find((i) => i.id === "20261130-b00002") as { sources: { url: string }[] }).sources.map((s) => s.url);
+  const owl = "Test fixture: owl blamed for Shelbyville outage";
+  await show(page, owl);
+  await page.keyboard.press("m");
+  const list = page.getByRole("dialog", { name: "Merge into a published incident" });
+  await expect(list.locator("ol li").first()).toContainText("20261130-b00002");
+  await page.keyboard.press("r");
+  await expect(list).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toContainText("Reject this card");
+  await page.keyboard.press("1");
+  await expect(status(page)).toContainText("Rejected: not an outage report.");
+  expect(shelbyville(), "nothing merged").toEqual(["https://old.example/shelbyville"]);
+  const hawk = "Test fixture: hawk blamed for Shelbyville outage";
+  await show(page, hawk);
+  await page.keyboard.press("r");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toBeVisible();
+  await page.keyboard.press("m");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toHaveCount(0);
+  await expect(list.locator("ol li").first()).toContainText("20261130-b00002");
+  await page.keyboard.press("1");
+  await expect(status(page)).toContainText("Merged into 20261130-b00002.");
+  expect(shelbyville()).toEqual(["https://old.example/shelbyville", "https://news9.example/story-9"]);
+  expect(reviewLines().some((l) => l.decision === "reject" && (l.articles as { title: string }[])[0]?.title === hawk), "and nothing rejected").toBe(false);
+});
+
+test("a town fixed without moving the pin is asked about, only the warning's button keeps the pin, and a doubled E types nothing", async ({ page }) => {
+  const title = "Test fixture: squirrel outage in Springfeld";
+  await show(page, title);
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await expect(form).toBeVisible();
+  // The focus stays on the card, not in the headline, so a second E has nowhere to type.
+  await page.keyboard.press("e");
+  await expect(form.getByLabel("Headline", { exact: true })).toHaveValue(title);
+  await form.getByLabel("Town or city").fill("Springfield");
+  // A double click, then a retried Ctrl+Enter: neither keeps the pin, since the warning may be off screen.
+  await form.getByRole("button", { name: "Approve with these changes" }).dblclick();
+  await expect(form.getByRole("alert")).toContainText("changed but the pin didn't");
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await page.waitForTimeout(300);
+  await expect(form.getByRole("alert")).toContainText("changed but the pin didn't");
+  await expect(status(page)).not.toContainText("Approved");
+  await form.getByRole("button", { name: "Keep the pin where it is" }).click();
+  await expect(form.getByText("The pin stays where it is. Ctrl+Enter approves.")).toBeVisible();
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await expect(status(page)).toContainText("Approved as 20261201-");
+  const incident = incidentFiles("12").find((i) => i.title === title) as { place: { city: string }; geo: { precision: string; source: string; lat: number } };
+  expect(incident.place.city).toBe("Springfield");
+  expect(incident.geo).toMatchObject({ precision: "city", source: "geonames", lat: 39.80172 });
+});
+
+test("M and R wait, as A and X do, until a card has been on screen for a moment", async ({ page }) => {
+  await show(page, "Test fixture: spare card for the keys test");
+  // Each key right after a card appears: a click, then the key.
+  await page.getByRole("button", { name: "Test fixture: second spare card" }).click();
+  await page.keyboard.press("m");
+  await expect(status(page)).toContainText("only just appeared: read it, then press M again");
+  await expect(page.getByRole("dialog", { name: "Merge into a published incident" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Test fixture: spare card for the keys test" }).click();
+  await page.keyboard.press("r");
+  await expect(status(page)).toContainText("only just appeared: read it, then press R again");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toHaveCount(0);
+  await page.waitForTimeout(450);
+  await page.keyboard.press("r");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toBeVisible();
+  await page.keyboard.press("Escape");
+});

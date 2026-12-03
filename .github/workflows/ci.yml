@@ -43,11 +43,15 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      # The review desk in a browser, offline, on its own made-up data (T4.2).
+      - run: npm run test:e2e:desk
       - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: playwright-results
-          path: packages/site/test-results
+          path: |
+            packages/site/test-results
+            packages/review/test-results
           if-no-files-found: ignore
 
   lighthouse:

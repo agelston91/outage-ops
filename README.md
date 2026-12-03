@@ -39,7 +39,7 @@ On Windows, if the checkout sits in a deep folder, run `git config core.longpath
 | `packages/schema` | zod schemas for incidents, sources and queue items; ids; reference data |
 | `packages/pipeline` | Archive import, GeoNames geocoder, validation, the site's data files |
 | `packages/site` | The public static site (Astro): map, scoreboard, incident and data pages |
-| `packages/review` | The review desk: a local app (127.0.0.1) to approve and reject queued outages by keyboard |
+| `packages/review` | The review desk: a local app (127.0.0.1) to approve, edit, merge and reject queued outages by keyboard |
 | `data/raw/cs1/` | The CyberSquirrel1 archive as released, with `SHA256SUMS` |
 | `data/reference/` | Causes' agents, facility targets, countries, region codes |
 | `data/overrides/geocode.csv` | Reviewed coordinates for places the gazetteer gets wrong or lacks |

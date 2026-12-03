@@ -4,6 +4,7 @@ import { defineConfig } from "vite";
 export default defineConfig({
   root: "web",
   base: "/",
-  build: { outDir: "../dist", emptyOutDir: true, sourcemap: false },
+  // MapLibre makes the bundle about 1.3 MB: fine for a page served from this computer.
+  build: { outDir: "../dist", emptyOutDir: true, sourcemap: false, chunkSizeWarningLimit: 2000 },
   oxc: { jsx: { runtime: "automatic" } },
 });

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import type { QueueItem } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
 import { qidFor } from "@oo/pipeline/intake/queue";
-import { dataDirOf, makeApp, reviewerName } from "../server/index.ts";
+import { dataDirOf, deskArgs, makeApp, reviewerName } from "../server/index.ts";
 import { makeStore, versionOf } from "../server/store.ts";
 import { draftIncident } from "../shared/input.ts";
 
@@ -157,4 +157,103 @@ test("the reviewer is a person: an empty name or auto, kept for records publishe
   assert.throws(() => reviewerName(""), /git config user.name/);
   assert.throws(() => reviewerName("auto"), /auto/);
   assert.throws(() => reviewerName(" Auto "), /auto/);
+});
+
+/** A published squirrel outage in Omaha, for the near and merge routes. */
+function withIncident(dir: string, id: string, over: Record<string, unknown> = {}) {
+  const incident = {
+    id,
+    status: "published",
+    date: "2026-12-01",
+    date_precision: "day",
+    title: "Squirrel outage in Omaha",
+    cause: "animal",
+    agent: "squirrel",
+    place: { city: "Omaha", region: "NE", country: "US" },
+    geo: { lat: 41.25626, lon: -95.94043, precision: "city", source: "geonames" },
+    targets: [],
+    fire: false,
+    sources: [{ url: "https://old.example/omaha", title: "Squirrel outage in Omaha" }],
+    origin: "intake",
+    added: "2026-12-02T10:00:00Z",
+    updated: "2026-12-02T10:00:00Z",
+    ...over,
+  };
+  mkdirSync(join(dir, "incidents", "2026", "12"), { recursive: true });
+  writeFileSync(join(dir, "incidents", "2026", "12", `${id}.json`), stableJson(incident));
+}
+
+test("the form's lists come from the reference data: causes, agents with their cause, targets, countries and the region codes of every country regions.json lists", async () => {
+  const { app: desk } = app();
+  const ref = (await (await desk.request("/api/reference", { headers: local })).json()) as {
+    causes: string[];
+    agents: Record<string, { label: string; cause: string }>;
+    targets: Record<string, string>;
+    countries: Record<string, string>;
+    regions: Record<string, string[]>;
+  };
+  assert.ok(ref.causes.includes("animal"));
+  assert.deepEqual(ref.agents.squirrel, { label: "Squirrel", cause: "animal" });
+  assert.equal(ref.targets.school, "School");
+  assert.equal(ref.countries.US, "United States");
+  assert.deepEqual([ref.countries.VI, ref.countries.AS, ref.countries.MP], ["U.S. Virgin Islands", "American Samoa", "Northern Mariana Islands"], "US territories that aren't US regions, as PR and GU");
+  assert.ok(ref.regions.US?.includes("NE"));
+  assert.equal(ref.regions.US?.includes("PR"), false);
+});
+
+test("near answers the published incidents around a point and date, and 400 for a bad question", async () => {
+  const { dir, app: desk } = app();
+  withIncident(dir, "20261201-aaaaaa");
+  const near = (await (await desk.request("/api/incidents/near?lat=41.26&lon=-95.94&date=2026-12-02", { headers: local })).json()) as { id: string; km: number }[];
+  assert.deepEqual(
+    near.map((n) => n.id),
+    ["20261201-aaaaaa"],
+  );
+  for (const bad of ["lat=x&lon=-95.94&date=2026-12-02", "lat=41&lon=-95.94&date=2 Dec", "lat=41&lon=-95.94&date=2026-12-02&cause=squirrel", "lat=95&lon=0&date=2026-12-02"]) {
+    assert.equal((await desk.request(`/api/incidents/near?${bad}`, { headers: local })).status, 400, bad);
+  }
+});
+
+test("merge answers { id }, needs the card's version, and refuses an archive row with a pointer to the overrides", async () => {
+  const q = item(10);
+  const { dir, app: desk } = app(q);
+  withIncident(dir, "20261201-bbbbbb");
+  withIncident(dir, "cs1-0042", { origin: "cs1", cs1_row: 43 });
+  assert.equal((await desk.request(`/api/queue/${q.qid}/merge`, post({ into: "20261201-bbbbbb", seconds: 3 }))).status, 400, "no version");
+  const cs1 = await desk.request(`/api/queue/${q.qid}/merge`, post({ into: "cs1-0042", seconds: 3, version: v(q) }));
+  assert.equal(cs1.status, 409);
+  assert.match(((await cs1.json()) as { error: string }).error, /data\/overrides/);
+  const ok = await desk.request(`/api/queue/${q.qid}/merge`, post({ into: "20261201-bbbbbb", seconds: 3, version: v(q) }));
+  assert.equal(ok.status, 200);
+  assert.deepEqual(await ok.json(), { id: "20261201-bbbbbb" });
+  assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), false);
+});
+
+test("--port runs the desk on another port, and the page may load the map's style from its own host only", async () => {
+  const root = resolve("/repo");
+  assert.deepEqual(deskArgs(["--data-dir", "copy", "--port", "4399"], root, resolve("/work")), { dataDir: resolve("/work/copy"), port: 4399 });
+  assert.deepEqual(deskArgs([], root, root), { dataDir: join(root, "data"), port: 4322 });
+  assert.throws(() => deskArgs(["--port", "80"], root, root), /port/);
+  assert.throws(() => deskArgs(["--port"], root, root), /port/);
+  // A second desk on the same data folder would race the first one's writes: it runs on a copy.
+  assert.throws(() => deskArgs(["--port", "4399"], root, root), /second desk runs on a copy: add --data-dir/);
+  assert.deepEqual(deskArgs(["--port", "4399", "--data-dir", "data"], root, root), { dataDir: join(root, "data"), port: 4399 }, "said outright, the repo's own data is allowed");
+  const { app: desk } = app();
+  const csp = (await desk.request("/api/meta", { headers: local })).headers.get("content-security-policy") ?? "";
+  assert.match(csp, /connect-src 'self' https:\/\/tiles\.openfreemap\.org/);
+  assert.match(csp, /worker-src 'self';/, "MapLibre's worker is the build's own file: no blob: workers");
+  const offline = makeApp(makeStore(mkdtempSync(join(tmpdir(), "oo-desk-offline-")), refDir), { reviewer: "Ann", port: 4322, mapStyle: "offline" });
+  assert.doesNotMatch((await offline.request("/api/meta", { headers: local })).headers.get("content-security-policy") ?? "", /openfreemap/);
+  assert.equal(((await (await offline.request("/api/meta", { headers: local })).json()) as { mapStyle: string }).mapStyle, "offline");
+});
+
+test("the page's files are served with their types, MapLibre's module worker included", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-desk-web-"));
+  mkdirSync(join(dir, "assets"));
+  writeFileSync(join(dir, "index.html"), "<!doctype html><title>Review desk</title>");
+  writeFileSync(join(dir, "assets", "maplibre-gl-worker-x.mjs"), "export {};");
+  const desk = makeApp(makeStore(mkdtempSync(join(tmpdir(), "oo-desk-types-")), refDir), { reviewer: "Ann", webDir: dir, port: 4322 });
+  const worker = await desk.request("/assets/maplibre-gl-worker-x.mjs", { headers: local });
+  assert.equal(worker.headers.get("content-type"), "text/javascript; charset=utf-8");
+  assert.equal((await desk.request("/", { headers: local })).headers.get("content-type"), "text/html; charset=utf-8");
 });

@@ -605,28 +605,613 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Done when:** a test tip filed through the form reaches the queue on the next run, and a retraction disappears from the live map and appears on the Data page.
 
-## Phase 5 · Extras (sketches: refine before starting)
+## Phase 5 · Extras (refined with the owner, 3 December 2026)
+
+**The owner's decisions (3 December 2026):**
+
+- Evidence quotes stay in the queue files: in the repository, never on the site, and outside our licence (DATA_LICENSE.md).
+- The review log is public, with reviewers' names.
+- Eaton's rows: the animal rows only, as leads, on the owner's own reading. No letters to Eaton or to Space Rogue; open decision 8 is dropped.
+- DOE's OE-417 reports: after Milestone 2, kept apart from our totals, on an off-by-default layer and an /official/ page.
+- The power-grid layer: the US and Canada, served from GitHub Pages, off by default, with no labels.
+- Posting: Bluesky, and only once the site's name is settled.
+- T5.2's gate: at least 95% approved unchanged, over at least four weeks and 100 qualifying decisions.
+
+**Defaults the owner can still change:** monthly pages for every month with an outage; our DOE links under CC BY-NC-SA 4.0 while DOE's files stay public domain; Eaton named on the methodology page only; Eaton leads at most 5 a day, and none while 20 or more items of open work wait; stubs of archive-only leads kept off git.
+
+**Build order after Phase 4:**
+
+- T5.3's size check comes first; it needs no owner input.
+- T5.1 comes after T4.4.
+- T5.2's read-only report comes after T4.2 and T4.4, while the first four weeks of reviews run.
+- T5.4 comes after T4.4.
+- T5.5 comes after T5.3, whose table sets its file budget.
+- T5.6 comes after T4.2 and T4.3.
+
+**What waits:**
+
+- T5.1b waits for the site's name (open decision 1).
+- T5.2b waits for T5.2's report to show the gate met, and then for the owner's answers.
+- T5.3's scale-up waits for the size check's first warning.
+
+**Built and In service:** each card is done in two steps. Built means its tests pass and it has had a dry run. In service means the real event has happened, and it is noted in the handoff.
 
 ### Task T5.1 · Feeds and monthly report
 
-**Needs:** T2.5. An Atom feed at `/feed.xml` of the latest 100 published or updated incidents, and `/monthly/<YYYY-MM>/` pages built from stats in the style of CS1's monthly tweet ("Nov '26: 312 outages; weather 140, equipment 61, animals 48 (squirrels 20); 23 countries"). Optional: post approved incidents to Bluesky or Mastodon, with a daily cap. **Tests:** the feed validates; monthly totals match stats.json.
+**Needs:** T2.5 and T4.4 (Milestone 2): the feed reads `added` and `updated` as Phase 4 now writes them. **Ships:** an Atom feed of the latest 100 new or changed outages at `/feed.xml`, and a page for each month at `/monthly/<YYYY-MM>/` with a CS1-style monthly line. Posting is T5.1b.
+
+**Files:** `packages/pipeline/src/build/{stats,types,monthly}.ts` (`byMonth` in stats.json; `monthly.ts` exported as `@oo/pipeline/build/monthly`); `packages/site/src/lib/{feed,monthly}.ts`; `src/pages/feed.xml.ts`; `src/pages/monthly/{index,[month]}.astro`; in `src/layouts/Base.astro`, the feed's `<link rel="alternate" type="application/atom+xml">` and a footer link; a "Follow" section in `src/content/pages/data.md` (the feed and the monthly pages); on the scoreboard, a link to `/monthly/` and the coverage note in place of its hint; `added` and `updated` on two incidents in `tests/fixtures/data` (the `<script>` headline and the retraction); AGENTS.md (the feed's ids never change; the dev dependencies); tests `packages/pipeline/test/monthly.test.ts`, `packages/site/src/lib/{feed,monthly}.test.ts`, `packages/site/tests/e2e/feed.spec.ts`. Dev dependencies named here: `sax` and `@types/sax` (already installed through `@astrojs/sitemap`).
+
+**Produces**
+
+- `SiteStats.byMonth: MonthStats[]`, oldest first, counted by outage date; an incident with `date_precision: 'year'` counts only in `byYear`
+- `monthLine(m: MonthStats): string` → `Nov '26: 312 outages; weather 140, equipment 61, animals 48 (squirrels 20); 23 countries`
+- `ALL_CAUSES_FROM: string`: the date of the first line in `data/runs/` on main (T3.6's first run), as `YYYY-MM-DD`
+- `monthView(month: string, stats: SiteStats, points: IncidentProps[], labels: Labels): MonthView`: everything a month page shows, from the month's year-file points
+- `feedEntries(incidents: Incident[], limit = 100): Incident[]`: published and retracted incidents that have `updated`, newest first (a bare date counts as 00:00 UTC), then by id; merged ones never
+- `atomFeed(entries: Incident[], opts: { site?: string; base: string; labels: Labels }): string`, with `entryId(id: string): string` (→ `tag:<FEED_TAG>:incident/<id>`) and `xmlText(s: string): string`, which escapes `& < > " '` and drops every character outside XML 1.0's Char (C0 controls other than tab, LF and CR; unpaired surrogates; U+FFFE and U+FFFF)
+
+**Rules: the feed**
+
+- `FEED_TAG` is a constant, set once: the site's host and the month the feed first ships (`<owner>.github.io,2027-01`). Ids never come from SITE_URL: a new domain (decision 1) changes the links, never the ids. Links are absolute, from SITE_URL and the base path; a local build without SITE_URL writes root-relative ones.
+- Feed: id `tag:<FEED_TAG>:feed`; title "<SITE_NAME>: new and changed outages"; author SITE_NAME; a `self` link, and an `alternate` link to the home page; `rights` holds DATA_LICENSE.md's credit line and "Headlines belong to their publishers."; `updated` is the newest entry's, never the build time.
+- Entry:
+  - The title is the headline. The summary is the incident page's facts in its words (`incidentView`): date, place, cause and agent, customers and duration ("Not reported" and "Not checked" kept apart), fire and deaths when recorded, the first source's publisher, and the English headline when there is one. Both are type text.
+  - Links: `alternate` to `/incident/<id>/`, and `related` to the first source when it has a link. `category` is the cause.
+  - `published` comes from `added` (left out without it) and `updated` from `updated`, in UTC to the second (`2026-12-03T14:05:09Z`); a bare date becomes `T00:00:00Z`.
+  - Nothing else from the record: no `reviewed_by`, notes or coordinates.
+- A correction or merge brings the incident back to the top under its id. A retraction reads "Retracted: <headline>", with the summary "Retracted <date>: <reason>".
+- `<feed` starts within the first 512 bytes: Pages serves `.xml` as `application/xml`, which the validator then only warns about.
+
+**Rules: the monthly pages**
+
+- A page for every month with an outage, archive months included (default). `/monthly/` lists every month's line, newest first, under year headings, each linking to its page.
+- A month page's heading is the month in full ("July 2017"). It shows:
+  - its line, and "As of <asOf>" ("So far, as of <asOf>" in asOf's own month);
+  - every cause with outages and its count, most first, and the 5 commonest animals and countries;
+  - the month's outages in date order (date, title, place, cause, customers);
+  - "Show on the map" (`?from=<first day>&to=<last day>`), and links to the previous and next months that have pages.
+- A month with fewer than 5 outages skips the counts.
+- Coverage note (default wording): every month that begins before `ALL_CAUSES_FROM`, the top of `/monthly/` and the scoreboard say "Before <date>, only animal outages and confirmed cyberattacks were collected; other causes here are incomplete.", with `ALL_CAUSES_FROM` in words ("4 December 2026") as the date.
+- The line:
+  - The month is `Mon 'YY`, from a fixed list of names (Sep, not en-GB's "Sept"); "1 outage" and "1 country".
+  - The three causes with the most outages (ties in CAUSES order), then animals and cyberattacks if they have outages and aren't among the three. Never a zero count.
+  - Cause words: animals, weather, equipment, vehicles, planned, demand, vandalism, cyberattacks, other causes, cause unknown; "(squirrels N)" follows animals when N > 0.
+
+**Types:** `MonthStats = { month: string; total: number; byCause: Record<Cause, number>; squirrels: number; countries: number }`, with `month` as `YYYY-MM`.
+
+**Tests**
+
+- `feedEntries`: newest `updated` first, ties by id; merged incidents and archive rows without `updated` left out; a limit of 2 keeps the newest two
+- the feed parses with `sax` (strict, with namespaces), which catches a raw `<` or `&`, mismatched tags and unbound prefixes; sax lets the rest through, so the string is also checked: one root element, no character outside XML 1.0's Char, no entity references but `amp`, `lt`, `gt`, `quot`, `apos` and numeric ones, no duplicate attributes
+- the feed has one id, title, updated and author, and a self link; every entry has one id, title and updated, and an alternate link; ids are unique, dates are RFC 3339 with an upper-case T and a Z, every link is absolute, and `<feed` is within the first 512 bytes
+- the titles `<script>alert(1)</script>` and `A & "B"` appear only escaped; U+0001 and U+FFFE are dropped; a Cyrillic title with emoji and a 273-character title come through whole
+- `entryId('cs1-0001')` equals its pinned string; SITE_URL `https://a.example/x/` and `https://b.example/` give the same ids and different links; two builds write identical bytes; a retraction reads "Retracted: …" with its reason
+- `byMonth`: each year's months add up to its `byYear` total; a year-precision incident is in no month, a month-precision one is in its month
+- `monthLine`: the example above; May 1937's one jellyfish gives `May '37: 1 outage; animals 1; 1 country`; animals in fourth place still appear; cyberattacks appear when there are any, never as 0; September reads `Sep`
+- `monthView`: the coverage note shows on the month `ALL_CAUSES_FROM` falls in and every month before it, never after; 4 outages give no counts and 5 do; previous and next skip months without outages; "So far" only in asOf's month
+- browser tests, `@smoke`: `/feed.xml` is served, parses, has `<feed` within 512 bytes, and its first entry's link opens; the home page, the scoreboard and `/monthly/` link the feed in their heads (read from the HTML, so no map loads); `/monthly/` lists every month in stats.json
+- browser tests, `@fixture`: `/monthly/2017-01/` reads `Jan '17: 5 outages; animals 5 (squirrels 4); 1 country`, lists five outages and shows the coverage note; `/monthly/2014-05/` shows the `<script>` headline as text; the feed holds "Retracted: Squirrel blamed for TV blackout"
+
+**Done when:**
+
+- **Built:** the tests pass, and `npm run build` on the real data gives a page for every month in stats.json, whose totals add up to its total; on 3 December 2026's data, `/monthly/2017-07/` reads `Jul '17: 79 outages; animals 79 (squirrels 25); 9 countries`.
+- **In service:** after the first deploy, the live feed passes the W3C Feed Validator with at most warnings (NonSpecificMediaType is expected) and opens in a feed reader, and the next approval tops it after its deploy; noted in the handoff.
+
+### Task T5.1b · Post new outages to Bluesky (after the site's name)
+
+**Needs:** T5.1; the site's name (open decision 1), which the account carries: nothing is created or built before it is settled; the account and its secrets (owner actions). **Ships:** after each deploy, new outages and each month's line posted to the site's bot-labelled Bluesky account, at most 5 a day and never twice.
+
+**Files:** `packages/pipeline/src/post/{plan,text,bluesky,send}.ts` (`npm run post`); `config/posting.json`; `.github/workflows/post.yml`; the account linked from `src/content/pages/{about,data}.md`; `docs/runbook.md` ("Posting": switching it on and off, the label step, what a 401 means); AGENTS.md; tests `packages/pipeline/test/post.test.ts`.
+
+**Produces**
+
+- `planPosts(incidents: Incident[], ref: Reference, opts: { now: Date; siteUrl: string }): PlannedPost[]`, in this order:
+  - a reply, "Retracted: <reason>", for each incident retracted in the last 30 days (by `updated`);
+  - the previous month's line (`monthLine`) with its page's link, from the 7th of the month;
+  - each published incident a person approved (`reviewed_by` set and not `auto`), `added` in the last 3 days, whose outage is at most 7 days before `added`, oldest `added` first (default).
+- `postText(i: Incident, pageUrl: string, ref: Reference): { text: string; facets: Facet[] }`: "Squirrel · Topeka, KS, US · 3 Dec 2026 · 3,000 customers" (customers only when a number), then the headline (`title_en` when there is one), then our page's link. At most 300 graphemes: the headline is cut with "…", never the link. Facets use UTF-8 byte offsets; dates use `monthLine`'s month names.
+- `sendPlan(plan: PlannedPost[], client: PostClient, opts: { now: Date; dailyCap: number; siteUrl: string }): Promise<SendReport>`: checks the plan, skips what is already posted and posts the rest within the cap. It is in `send.ts`, which imports only `node:` modules and `bluesky.ts` (itself only `node:` modules), so the send job runs it without `npm ci`.
+- `PostClient = { recent(since: Date): Promise<RecentPost[]>; post(record: PostRecord): Promise<{ uri: string; cid: string }> }`, with `BlueskyClient` and `FakeClient`. `BlueskyClient` makes one `com.atproto.server.createSession` per run with the app password, reads with `com.atproto.repo.listRecords` (`app.bsky.feed.post`, `limit=100`, following the cursor) and posts with `com.atproto.repo.createRecord`; its `labelBot()` adds the `bot` self-label to the profile record and keeps the record's other fields.
+
+**Rules**
+
+- Nothing is committed back: what has been posted is read from the account's posts of the last 30 days. An entry whose page (its `incident/<id>/` or `monthly/<YYYY-MM>/` path, on any host) a post already links is skipped; a reply goes only under the post that links its incident, once.
+- At most `dailyCap` posts in a UTC day, counting the day's earlier posts and replies.
+- `send` refuses the whole plan if a link or card leaves `siteUrl`, a text is over 300 graphemes, a facet misses its link, or a record holds anything but text, facets, embed, reply and createdAt.
+- Posts link only to our own pages. Every post but a reply carries an `app.bsky.embed.external` card for its page: URL, title and description, no thumbnail. The text is factual: no jokes, no hashtags, nothing in CyberSquirrel1's name or persona.
+- Incidents with `reviewed_by: 'auto'` wait until a person confirms them (default); since `added` never moves, one confirmed more than 3 days after `added` is never posted.
+- Failures: a 401 fails the job and nothing more is posted; a 429 ends the run; any other error skips that post until the next run. Posting never holds a deploy.
+
+**Workflow** (`post.yml`)
+
+- `workflow_run` on Deploy (`completed`, `branches: [main]`) and `workflow_dispatch`. It runs only when the whole Deploy run succeeded: a red smoke test or Lighthouse check holds posts until the next green deploy (the daily one at the latest), and outages past their 3 days drop out.
+- `concurrency: post`; `permissions: contents: read`; both jobs check out the deployed commit (`workflow_run.head_sha`).
+- Split like T3.6: `plan` runs `npm ci` and `npm run post -- --plan --out plan.json` with no secrets, and uploads the plan; `send` runs no npm code, only `node packages/pipeline/src/post/send.ts plan.json`, with the secrets `BLUESKY_HANDLE` and `BLUESKY_APP_PASSWORD`.
+- `config/posting.json` is `{ "enabled": false, "dailyCap": 5, "siteUrl": "https://<the site>/" }`. While posting is off or a secret is missing, `send` says so and exits 0.
+- `workflow_dispatch` with `label: true` runs `labelBot()` instead of posting.
+
+**Account:** named after the site; the `bot` self-label; a bio saying it is automated, that outages are found with an AI model's help and checked by a person, and that it isn't CyberSquirrel1, with a link to the site. The About and Data pages link it, without `rel="me"` (that verifies only on Mastodon).
+
+**Types:** `PlannedPost = { key: string; text: string; facets: Facet[]; embed?: External; replyTo?: string }`, where `key` names what is posted (`incident/<id>/`, `monthly/<YYYY-MM>/` or `reply:incident/<id>/`) and a reply's `replyTo` is its incident's path; `RecentPost = { uri: string; cid: string; createdAt: string; links: string[]; replyTo?: string }`; `SendReport = { posted: string[]; skipped: { key: string; why: string }[]; stoppedEarly: boolean }`.
+
+**Tests** (FakeClient, fake clock)
+
+- a fresh approval is posted once, with a card for its page, and the next run posts nothing
+- backfill (an outage a year before `added`), changes to old incidents and `reviewed_by: 'auto'` incidents are never posted
+- the sixth post of a UTC day waits for the next day
+- a 400-grapheme headline is cut, the link stays whole, and byte offsets are right after emoji
+- a plan with a link or card on another host is refused whole
+- a 401 posts nothing and fails the run; a 429 stops it
+- a retracted, already-posted incident gets one reply, and the next run adds none
+- the month's line: nothing on the 6th, then posted once from the 7th
+
+**Done when:**
+
+- **Built:** the tests pass, and `npm run post -- --plan --now <YYYY-MM>-07T06:00:00Z` on the real data prints the previous month's line and the outages it would post.
+- **In service:** a real approved outage is posted once after its deploy, the next deploy posts nothing new, and the month's line goes out on the 7th; noted in the handoff.
 
 ### Task T5.2 · Auto-publish gate
 
-**Needs:** T4.3 and four weeks of reviews. Only if decision 5 says yes, the eval shows is\_power\_outage precision of at least 0.95, and reviewers approved at least 95% of high-confidence items unchanged. Then clusters with confidence of at least 0.9, two or more independent domains, a high-confidence place and no possible duplicates are published with `reviewed_by: 'auto'` and a "machine-read" badge, and a reviewer can confirm or retract them later.
+**Needs:** Phase 4 (T4.1–T4.4): the review log from the first real review, with its merge, correct and retract lines. **Ships:** `npm run gate:auto`, a read-only report from the review log and the eval. It says whether machine-read items could skip a person, which conditions still stop them, and how much review time is at stake. It publishes nothing; what happens once it is met is T5.2b.
 
-### Task T5.3 · Scale the map data
+**Files:** `packages/pipeline/src/gate/{sources,eligible,report}.ts` (`npm run gate:auto`); `data/reference/domains.json`; `src/intake/extract.ts` (`currentExtractor`); `src/intake/config.ts` and `config/intake.json` (a `gate` block); `packages/schema/src/eval.ts` (`ScoreLineSchema`); `src/eval/extract-eval.ts` (appends to `data/eval/scores.jsonl`); `src/validate.ts`; `.gitattributes` (`data/eval/scores.jsonl merge=union`); tests `packages/pipeline/test/gate.test.ts`; `docs/runbook.md` ("Auto-publish gate": reading the report, running it monthly with the spot-check, the eval after any change of setup or gold.csv, and the `--sample 20` re-check when it is first met); AGENTS.md's command table.
 
-**Needs:** T2.3. When published incidents pass about 50,000 or a year file passes 2 MB gzipped, serve the points as PMTiles built with tippecanoe in deploy.yml, and keep the year files for the list and downloads. Check that the build, incident pages included, stays under 10 minutes.
+**Produces**
 
-### Task T5.4 · Official data layer
+- `currentExtractor(config: IntakeConfig, ref: Reference): Extractor`: model and effort from config, `prompt: PROMPT_VERSION`, `prompt_sha256: promptSha256(ref)`
+- `registrableDomain(url: string, suffixes: Set<string>): string`: the host without `www.`, cut to its last two labels, or three under a two-part suffix (co.uk, com.au…)
+- `independentSources(articles: NonNullable<ReviewLine['articles']>, d: Domains): number`
+- `eligibility(f: GateFacts, setup: Extractor, d: Domains): { eligible: boolean; reasons: string[] }`, the reasons being the rules failed (`setup`, `lead`, `confidence`, `geocode`, `flags`, `near`, `sources`, `cause`, `deaths`, `date`, `precision`). T5.2b uses the same test.
+- `wilsonLower(k: number, n: number): number`: the 95% Wilson lower bound
+- `gateReport(dataDir: string, config = loadIntakeConfig()): Promise<GateReport>`
+- `npm run gate:auto [-- --data-dir <dir>] [--sample <n>]` prints Markdown: the four conditions, each pass or FAIL (as `eval:extract` prints its gates), then the figures. It exits 0 only when the gate is met. `--sample 20` also lists 20 eligible unchanged approvals at random, for a re-check against their sources.
 
-**Needs:** T2.3. Import the [DOE OE-417 annual summaries](https://www.oe.netl.doe.gov/OE417_annual_summary.aspx) (US major disturbances since 2000, in Excel) into `data/official/oe417/`. Show them as a layer you can toggle, link news incidents to the matching OE-417 event, and credit the DOE. Optional: county outage history from [EAGLE-I](https://www.ornl.gov/news/researchers-compile-uss-most-comprehensive-power-outage-dataset) (2014–2022) for context charts.
+**Rules**
+
+- **Read-only:** it reads `data/reviews/`, the incident files, `data/eval/`, the reference lists and the config; no writes, no network, no model calls. It covers decided items only and never says whether an open queue item would qualify, so the desk stays blind (T4.1).
+- **Lines:** every line of `data/reviews/*.jsonl`, sorted by `at` (ties by the line's text), keeping the last line per qid. Lines with the decisions `link` and `dismiss` (T5.4's DOE decisions, which have no qid) are skipped. A line that fails `ReviewLineSchema`, or an id with no incident file, stops the report, naming file and line.
+- **Counted:** an approve, reject or merge that has `extractors`, every entry equal to `currentExtractor`, and no article that came as a lead. A new model, effort or prompt, or an edit to the lists the prompt is filled with (causes, agents, targets), starts the count again.
+- **Eligible:** a counted decision with all of:
+  - confidence ≥ 0.9, geocode `high` and no flags;
+  - `near` empty;
+  - at least 2 independent sources;
+  - cause neither `cyber` nor `vandalism`, no deaths, a date, and geo at city or point precision. These four come from the incident file when neither the approval nor a later correction changed that field (`geo` for precision); otherwise (a reject, a merge, a changed field) the rule counts as passed.
+- **Independent sources:** the articles are grouped with `preclusterByTitle` (each article's domain from its link), and headlines with the same `titleWords` share a group however short. A group is one source when one of its registrable domains hasn't been counted yet; then all its domains count as seen. Domains on the platform list in `domains.json` never count (to start: youtube.com, yahoo.com, msn.com, newsbreak.com, ground.news, google.com, wisevoter.com, ssbcrack.com), and neither do links that came as tips.
+- **Unchanged:** an approve is unchanged when
+  - its `changed` names nothing but title, title_en, species, holiday, notes and sources;
+  - its incident still lists every article link of its line that isn't on a platform, so a tidied headline or publisher doesn't count;
+  - within 90 days of it (default), no correct line for its id names any other field, and no retract line names its id.
+
+  A reject or a merge is never unchanged.
+- **Gate met** when all four hold, with the owner's bar from `gate` in `config/intake.json`:
+  - the newest `data/eval/scores.jsonl` line for the current setup and the current gold.csv has outage precision (tp ÷ (tp + fp)) of at least 0.95;
+  - the first and last eligible decisions are at least 28 days apart;
+  - there are at least 100 eligible decisions;
+  - at least 95% of them are unchanged.
+- **Also reported:**
+  - the unchanged rate's Wilson 95% lower bound, and the rate over the last 100 eligible decisions;
+  - the unchanged rate at confidence 0.90–0.94 and 0.95–1.00, and for every counted decision at 0.9 or more whatever the other rules;
+  - per reviewer: eligible decisions, unchanged rate, and approvals made in under 5 seconds;
+  - how often each field changed in eligible approvals, the reject reasons, the duplicates the check missed (eligible merges and `duplicate` rejects), and the approvals corrected or retracted within 90 days;
+  - live outage precision among eligible decisions (1 − `not_outage` rejects ÷ eligible decisions), on its own line next to the eval's (default);
+  - seconds per decision, median and 90th percentile, for counted and for eligible decisions;
+  - review minutes per day with decisions (all decisions), the eligible share, and the eligible decisions' minutes per day: the most auto-publishing could save.
+- **Scores:** `npm run eval:extract` on the whole default gold.csv appends one line to `data/eval/scores.jsonl`: the setup, gold.csv's SHA-256 and the counts, never answers or quotes. `--rescore` and `--gold` runs append nothing. `npm run validate` checks the lines.
+
+**Types**
+
+- `Domains = { platforms: Set<string>; suffixes: Set<string> }`, from `data/reference/domains.json` (`{ "platforms": [...], "suffixes": [...] }`)
+- `GateFacts = Pick<ReviewLine, 'extractors' | 'articles' | 'confidence' | 'geocode' | 'flags' | 'near'> & { cause?: Cause; deaths?: number; date?: string; precision?: Precision }`: one of the last four left out counts as passing
+- `GateBar = { minDays: number; minEligible: number; minRate: number; minEvalPrecision: number }`: 28, 100, 0.95 and 0.95
+- `ScoreLine = { at: string; extractor: Extractor; gold_sha256: string; n: number; tp: number; fp: number; fn: number; tn: number }` (a strict zod object)
+- `GateReport = { setup: Extractor; from?: string; to?: string; counted: number; eligible: { n: number; unchanged: number; rate: number; lower95: number; last100?: number }; byConfidence: Record<string, { n: number; unchanged: number }>; byReviewer: Record<string, { n: number; unchanged: number; under5s: number }>; changedFields: Record<string, number>; rejects: Record<string, number>; missedDuplicates: number; fixedLater: number; livePrecision?: number; evalPrecision?: number; seconds: { median: number; p90: number; eligibleMedian: number; eligibleP90: number }; minutesPerDay: number; eligibleShare: number; eligibleMinutesPerDay: number; met: boolean; unmet: string[] }`
+
+**Tests** (node:test, temporary data folders, no network)
+
+- Sources:
+  - one wire headline on three sites plus its YouTube copy → 1; the live Reno item (2news.com, its YouTube copy and a wisevoter.com rewrite) → 1;
+  - two outlets' own headlines → 2; two headlines from one outlet → 1; the same four-word headline on two sites → 1;
+  - `news.ssbcrack.com` alone → 0; a tip's link beside one news article from another outlet → 1;
+  - `registrableDomain`: `https://www.bbc.co.uk/news/x` → bbc.co.uk; `https://news.yahoo.com/x` → yahoo.com.
+- Eligibility: each rule failing alone gives its reason: confidence 0.89, geocode medium, the flag `headline_only`, one id in `near`, one source, cause `cyber`, deaths 1, a lead article, an `extractors` entry from a fallback model.
+- Facts from the incident: an approval whose incident is `vandalism`, with cause unchanged, isn't eligible; one where the reviewer changed the cause to `vandalism` is eligible and changed; a reject whose logged facts pass is eligible.
+- Unchanged: `changed: ['title']` is unchanged, and so is `['sources']` after a publisher was tidied; a non-platform source missing from the incident, `['customers']`, a reject and a merge aren't. A correction naming `cause` 30 days later makes the approval changed, one 120 days later doesn't, and a retraction within 90 days does.
+- The gate:
+  - 100 eligible decisions over 30 days, 95 unchanged, eval precision 0.97 → met, with a lower bound of 0.89;
+  - 99 eligible, 27 days, 94 unchanged, a scores line for another setup, or one for an older gold.csv → unmet, naming that condition;
+  - lines read by another model, or with another prompt hash, aren't counted.
+- Only the last line per qid counts, and shuffled lines give the same report; a line that fails the schema stops it, naming file and line.
+- Scores: a scored run appends one line with the setup, gold.csv's hash and the counts, and no answers; `--rescore` appends none.
+
+**Done when:**
+
+- **Built:** the tests pass, and the CLI on a temporary folder of 100 fixture decisions prints every condition as pass and exits 0, then, with one decision fewer, prints FAIL on that condition and exits 1.
+- **In service:** with a scores line for the current setup committed by the owner, `npm run gate:auto` on the real data prints its report (unmet at first), the runbook says how to read it, and the handoff records the first figures. The first report that says met goes to the owner, with a re-check of `--sample 20`, for T5.2b's questions.
+
+### Task T5.2b · Qualifying items (only once T5.2 is met and the owner has chosen)
+
+**Needs:** T5.3; T5.2's report met on the real data, and the owner's re-check of its `--sample 20`; the owner's answers, asked then, to how qualifying items reach the map and how the site shows them (DESIGN.md open decision 5). **Ships:** the path the owner chooses, built to these rules.
+
+**Files:** `packages/pipeline/src/gate/release.ts`, using the desk's `draftIncident` and `near` rule (moved where the desk and a scheduled run can both import them); `config/intake.json` (`autoPublish: { enabled, since, maxPerRun }`); `src/intake/config.ts` (the `autoPublish` block: the config is a strict object); `src/gate/report.ts` (lines by `auto` never counted; from `since`, only the blind sample's eligible decisions; machine-read incidents fixed within 90 days on their own line); `src/workload.ts` (machine-read incidents waiting for a person, as one of `openWork`'s lists); tests `test/release.test.ts` and `test/gate.test.ts`; then the chosen path's own files.
+
+**Produces**
+
+- `inBlindSample(qid: string): boolean`: true when the qid's last two hex digits, read as a number, divide by 5: about 1 in 5 (default)
+- `qualifying(dataDir: string, now: Date, config?: IntakeConfig): Promise<QueueItem[]>`: the open queue items that pass `eligibility` with every fact taken from `draftIncident(item)` and `near` worked out at that moment, leaving out the blind sample, at most `maxPerRun` (default 5). It returns none unless `autoPublish.enabled` is true and `gateReport` is met at that moment, and none while `openWork(dataDir)`'s total, the desk's one count across every list (T5.6; whichever of T5.2b, T5.4 and T5.6 comes first builds it), is 20 or more.
+
+**Rules:**
+
+- Every run checks the gate first and takes nothing while it is unmet. Cyber, vandalism and deaths never qualify (T5.2's test).
+- **Blind sample** (default): a qualifying item in the sample stays in the normal list, looking like any other card. From `autoPublish.since`, T5.2 counts only eligible decisions in the sample.
+- **One log:** a machine publication is an `approve` line with reviewer `auto`, `changed: []` and no seconds; a person's check of it is a `correct` line (`changed: []` when it stands) or a `retract` line. T5.2 never counts lines by `auto` as decisions, and reports machine-read incidents fixed within 90 days on their own line.
+- A machine-read incident keeps `reviewed_by: 'auto'` until a person checks it, which sets `reviewed_by` and `updated` but never `added`; T5.1b's posts skip it until then. Its queue file, with the evidence quotes, moves to `data/queue/auto/<qid>.json` until that check, out of the queue list and out of `openWork`'s queue count, so it counts once, as a machine-read incident.
+- The desk's one count of open work includes machine-read incidents waiting for a person.
+- Before anything reaches the site without a person, the methodology page's promise that a person approves every outage first changes, in wording the owner approves.
+- On a scheduled path, intake.yml's commit job also accepts new files under `data/incidents/`, deleted queue files and appended `data/reviews/` lines, checked like the rest, and the commit job, given `actions: write`, starts deploy.yml by `workflow_dispatch`, since pushes made with `GITHUB_TOKEN` start no workflow.
+
+**Tests:** `qualifying` returns nothing while the report is unmet, `enabled` is false or 20 items of open work wait; never a cyber, vandalism or deaths item; at most `maxPerRun`. `inBlindSample` keeps 15–25% of 1,000 generated qids, the same on every call, and `qualifying` returns none of them. From `since`, `gateReport` counts an eligible approval only when it is in the sample, and never a line by `auto`. The chosen path adds its own tests.
+
+**Done when:**
+
+- **Built:** the tests, and one qualifying fixture item taken through the chosen path with an injected clock.
+- **In service:** the first real qualifying item goes through the chosen path and a blind-sample item reaches the normal list; the handoff notes both.
+
+### Task T5.3 · Scale the map data: a size check first
+
+**Needs:** T2.1 and T2.7. Build it right after Phase 4, before anything can publish in bulk: T5.6's all-rows slice, T5.2b, or a pace above about 12 approvals a day. **Ships:** the map data's size and the site's, measured against the scale-up trigger and Pages' limits on every `build:data` (so every publish) and every deploy, with warnings from 80%. Size no longer fails a test, a build or a deploy. Today a year file over 2 MiB raw (about 5,300 outages in one year) fails the archive test, and with it every deploy.
+
+**Files:** `packages/pipeline/src/build/scale.ts` (also a command); `src/build/site-data.ts`; `test/build.test.ts` (the fixture test's summary and the archive test); `.github/workflows/deploy.yml`; `docs/runbook.md`; one line in `AGENTS.md`; tests `test/scale.test.ts`.
+
+**Produces**
+
+- `SCALE_LIMITS = { incidents: 50_000, startGzip: 2 * 1024 * 1024, buildSeconds: 600, distBytes: 1_000_000_000, warnAt: 0.8 } as const`. `incidents` and `startGzip` are the scale-up trigger (default). `buildSeconds` is our own budget for `npm run build`. `distBytes` is Pages' 1 GB.
+- `measureMapData(dataOutDir: string): MapDataSize`: reads the built `index.json` and every year file it lists, and gzips each one with `node:zlib` at its default level
+- `measureSite(dist: string): { distBytes: number; gridBytes: number }`: the bytes of every file under `dist`, and of the grid files among them (`power-<YYYY-MM-DD>.pmtiles.gz`, T5.5)
+- `scaleWarnings(map: MapDataSize, site?: SiteSize, limits = SCALE_LIMITS): string[]`: one warning for each measure at or over `warnAt` of its limit, naming the measure, its value, the limit and T5.3
+- `scaleLine(map: MapDataSize, limits = SCALE_LIMITS): string` → `Map data: 2,573 outages (5% of 50,000); 36 year files loaded at start, 156 KB gzipped (8% of 2 MB); largest 2017, 33 KB`
+- `scaleMarkdown(map: MapDataSize, site: SiteSize, limits = SCALE_LIMITS): string`: the table for the job summary. It has one row each for outages, the year files loaded at start (gzipped, with the raw size), the largest year file, `npm run build`'s time, the site without the grid, the grid file with its budget (800 MB less the rest of the site), and the whole site. Each row shows its limit and share where it has one.
+- `BuildSummary` gains `scale: MapDataSize`. `buildSiteData` adds `scaleWarnings(scale)` to its warnings, and `npm run build:data` prints `scaleLine`.
+- `node packages/pipeline/src/build/scale.ts --dist <dir> [--build-seconds <n>]` prints the table and the warnings. When `$GITHUB_STEP_SUMMARY` is set, it appends the table there. When `GITHUB_ACTIONS` is set, it prints each warning as `::warning title=Size::<text>`, escaped as workflow commands require. It exits 0 whatever the sizes, and 1 only when it can't read `<dist>/data/index.json` or a year file that index lists.
+
+**Types:** `MapDataSize = { incidents: number; startFiles: number; startBytes: number; startGzip: number; largestYear?: { file: string; gzip: number } }`; `SiteSize = { distBytes: number; gridBytes: number; buildSeconds?: number }`, where `distBytes` includes the grid.
+
+**Rules**
+
+- The trigger counts the year files the home page fetches when it opens. Today that is every year in index.json: `index.astro` passes them all to `startExplorer`, and its first step is `loadYears`. The page, its scripts and the basemap don't count. (MapLibre alone is about 450 KB gzipped, and it loads when the map starts.) A card that changes what loads at start must change `measureMapData` too.
+- Measure gzip, not brotli: Pages serves only gzip.
+- Size never fails a test, a build or a deploy, and AGENTS.md says so in one line. T2.1's year-file warning compares gzipped bytes. The archive test drops its two size checks (no warnings, and T2.7's largest year under 1 MB gzipped). Instead it checks that `summary.scale.incidents` equals the published count.
+- Pages limits the site to 1 GB and a deployment to 10 minutes, and sets no limit on the build. In deploy.yml:
+  - the build job times `npm run build` with `$SECONDS`;
+  - the command is the build job's last step before `upload-pages-artifact`, so it measures everything that ships (T5.5's grid file included). That step has `continue-on-error: true`;
+  - the deploy job records the time before and after `deploy-pages`, in shell only (no npm code in that job). It adds "Pages deployment: <n> s of 600" to its summary even when the deployment fails, and warns with `::warning title=Size::` from 480 s.
+  A warning shows on the run's page and in its summary, and does nothing else.
+- The grid file's budget in the table is T5.5's file limit. T5.5 reads it from the latest deploy.
+- The runbook's Deploy section explains the table. The monthly spot-check reads the table of the latest Deploy run. At the first warning the numbers go to the owner, who chooses what readers get, and the scale-up gets its own card.
+- No new dependency and no network.
+
+**Tests** (temp folders, no network)
+
+- `measureMapData` on the fixture's build: 4 outages, 2 start files, `startBytes` and `startGzip` equal to the sums of the year files' raw and `gzipSync` lengths, and the largest year named
+- `scaleWarnings` at each 80% line: 39,999 outages give no warning and 40,000 give one naming 50,000; a `startGzip` of 1,677,721 bytes gives none and 1,677,722 gives one naming 2 MB; 479 build seconds give none and 480 give one; a `distBytes` of 799,999,999 gives none and 800,000,000 gives one
+- `scaleLine` on the fixture starts `Map data: 4 outages`
+- `buildSiteData` on the fixture: the summary deep-equals `{ total: 4, years: 2, warnings: [], scale: measureMapData(outDir) }`. A `maxYearBytes` between a year file's gzipped and raw sizes gives no warning, and `maxYearBytes: 100` still gives two.
+- the command, run with `process.execPath`, `GITHUB_STEP_SUMMARY` set to a temp file and `GITHUB_ACTIONS=true`, on a temp dist holding the fixture's build:data output under `data/`, a 1,000-byte page and a 5,000-byte `power-2026-01-01.pmtiles.gz`:
+  - the summary file gains the table; the grid row shows the 5,000 bytes and the site row leaves them out;
+  - with `--build-seconds 9999` it prints one `::warning title=Size::` line and exits 0;
+  - without `data/index.json` it exits 1
+
+**Done when:**
+
+- **Built:** the tests and actionlint pass, and `npm run build:data` on the real data prints the line. Today that is about 2,573 outages and 36 year files, 156 KB gzipped at start, with 2017 the largest at about 33 KB.
+- **In service:** the first deploy after the merge shows the table in its summary (build time, site size, no grid yet), and its deploy job's summary shows the Pages deployment time. The next `npm run publish` prints the line. The handoff records the first build time, site size and deployment time, and T5.5's grid budget starts from them.
+
+### Task T5.4 · Official data layer (DOE reports)
+
+**Needs:** T4.3 and T4.4 (Milestone 2). **Ships:** the U.S. Department of Energy's reports of major power disturbances in the US (Form DOE-417 annual summaries, 2002–2025) as `/official/` pages and a "DOE reports (US)" map layer, off by default, with links to news incidents that a reviewer confirms at the desk. The reports never count in our totals. No EAGLE-I.
+
+**Files**
+
+- `data/raw/oe417/` (DOE's files as downloaded, `SHA256SUMS`, `VERSION`); `data/official/oe417/` (`converted/`: the `.xls` years as `.xlsx`; `<YYYY>.json`); `data/reference/{oe417-types,oe417-areas,us-anchors}.json`
+- `packages/schema/src/{official,review}.ts`; `packages/pipeline/src/official/{download,parse,anchors,match,import}.ts`, `src/xlsx.ts` (the shared reader, unless T5.6 built it) (root scripts `official:download`, `official:import`, `official:anchors`), `src/build/{official,site-data}.ts`, `src/validate.ts`
+- site: `src/map/{official,url,main,app}.ts`, `src/components/MapView.astro` (the Layers control, unless T5.5 built it), `src/pages/official/{index,[year]}.astro`, `src/pages/{incident/[id],data}.astro`, `src/lib/data.ts`, `src/layouts/Base.astro`, `src/content/pages/{data,methodology}.md`, `playwright.config.ts` and `scripts/e2e-build.mjs`
+- desk: `server/{index,store}.ts`, `web/{App,OfficialView}.tsx`, `web/api.ts`; the `official` list of `openWork` in `packages/pipeline/src/workload.ts`, with its export for the desk in `packages/pipeline/package.json`
+- `.github/workflows/{deploy,official-check}.yml`; `DATA_LICENSE.md`, `AGENTS.md`, `docs/{DESIGN,runbook}.md`
+- tests: `packages/pipeline/test/{official,raw}.test.ts` (fixtures `test/fixtures/oe417/`), `packages/site/src/map/official.test.ts`, `packages/review/test/official.test.ts` and a desk browser test, `packages/site/tests/e2e/{official,smoke}.spec.ts` (fixture data in `tests/fixtures/data/{official,reviews}/`; `tests/fixtures/map-style.json` unless an earlier Phase 5 card added it). Dependencies: none.
+
+**Produces**
+
+- `npm run official:download [-- --check]`: for each year from 2002 to this year, asks for `https://doe417.pnnl.gov/summaries/<YYYY>_Annual_Summary.xlsx`, then `.xls`, through `makeHttp`, one request at a time. A reply that doesn't open with a spreadsheet's bytes (zip or OLE2) means not posted: the site answers a missing file with its HTML page. A new file goes into `data/raw/oe417/` with a line in `SHA256SUMS` and in `VERSION` (URL, date, Last-Modified). A file that differs from the one saved goes beside it as `<YYYY>_Annual_Summary.<YYYY-MM-DD>.<ext>`, never over it. `--check` writes nothing, lists the years we lack and the files that changed, and exits 1 when there are any.
+- `readSheet(xlsx: Buffer, sheet?: string): { row: number; cells: (string | undefined)[] }[]` in the shared `packages/pipeline/src/xlsx.ts`, built by whichever of T5.4 and T5.6 lands first: a sheet's cells as text (shared strings resolved, numbers as stored; the first sheet when none is named), read with `readZipEntry` (T1.2) and linear scans; a workbook on the 1904 date system is refused. The 2002–2023 `.xls` files are converted once to `.xlsx` (with Excel, which the build computer has, or LibreOffice; macros off) into `data/official/oe417/converted/`, and three rows a year are checked against DOE's PDF for that year.
+- `parseOe417Rows(rows: string[][], file: string, ref: Oe417Ref): { events: Oe417Event[]; issues: string[] }`; `parseArea(area: string, ref: Oe417Ref): string[]` (state and territory codes, in order)
+- `oe417Id(e: Pick<Oe417Event, 'began' | 'began_time' | 'area' | 'event_type'>): string` → `oe417-20190112-` plus the first 6 hex of the SHA-1 of the begin time, area and event type as DOE wrote them (spaces collapsed); `0000` for month and day when there is no begin date; a repeat within one file gets `-2`, `-3` in file order
+- `importOe417(opts: { dataDir: string; refDir: string }): Promise<{ events: number; outages: number; unplaced: string[]; lost: string[] }>` (`npm run official:import`): the newest file of each year into `data/official/oe417/<YYYY>.json`, sorted by began, then id. It prints the counts, each unplaced event, and each link whose event it no longer produces.
+- `usAnchors(geonamesDir: string): Record<string, Anchor>` (`npm run official:anchors` writes `data/reference/us-anchors.json`)
+- `findOe417Candidates(events: Oe417Event[], incidents: Published[], decided: Set<string>, ref: Oe417Ref): Oe417Candidate[]`, best first
+- `buildOfficialData(opts: { dataDir: string; referenceDir: string; outDir: string }): { events: number; linked: number; warnings: string[] }`, run by `buildSiteData` when `data/official/oe417/` exists (so the test build gets it too): `/data/official/oe417.json` (`OfficialData`) and `/data/official/oe417.csv` (every row; our `states`, `cause` and `outage`; `incidents`, the linked ids joined with `;`; a null written `Unknown`, as DOE writes it)
+- Desk: `GET /api/official/candidates` and `GET /api/official/linked` → `Oe417Candidate[]`; `POST /api/official/decide` with `{ event, id, decision: 'link' | 'dismiss', seconds? }` → 204, or 409 unless the pair is an undecided candidate or a linked pair being dismissed; undecided candidates as the `official` list of T5.6's `openWork(dataDir: string): Promise<{ total: number; lists: Record<string, number> }>`, whose total `GET /api/meta` carries (whichever of T5.2b, T5.4 and T5.6 comes first builds it; the others add their lists)
+- Site: `officialBadges(data: OfficialData, s: FilterState): { badges: FeatureCollection; note?: string }` (one point per state or territory at its anchor, with `code` and `count`); `addOfficialLayer(map, badges)`; `officialPopupHtml(code: string, events: Oe417Props[]): string`; and, unless T5.5 built them, the Layers control and T5.5's address helpers in `src/map/url.ts`: `OPTIONAL_LAYERS` (`official` before `grid`), `layersFromQuery(qs: string): OptionalLayer[]` and `toQuery(s: FilterState, layers: OptionalLayer[] = []): string`, which writes `layers` last with a plain comma, while `fromQuery` ignores it
+
+**Rules**
+
+- **Reading DOE's files:** columns are matched by header name. DOE's 2019 summary has Month (Event Month in ORNL's copy of 2023), Date Event Began, Time Event Began, Date of Restoration, Time of Restoration, Area Affected, NERC Region, Alert Criteria, Event Type, Demand Loss (MW) and Number of Customers Affected. Read every year's header before writing the mapper: 2002–2014 may follow EIA's older table, which has a utility column. An unknown header row fails the import and names the file. 2000 and 2001 exist only as PDF and are left out.
+- Dates and times are read by column, from an Excel day number or fraction or from text such as 1/12/2019 and 8:50 AM. They are shown as DOE gives them, without a time zone; no durations are computed.
+- "Unknown" or blank → null; 0 stays 0. DOE's customers are everyone affected during the event, not the peak: shown as DOE's figure, never copied into an incident.
+- An event is an outage when customers or demand is above 0, or when its criterion is a loss of service, an uncontrolled loss of load or load shedding. Only outages are mapped and matched; every row is in the CSV and on the year pages.
+- Areas: a state or territory name followed by ":" ("Missouri: Jackson County; Kansas: Johnson County;"), or, in older free text, a name or alias in `oe417-areas.json`. "Washington" before County, Parish or D.C. is not the state. Counties stay text. An event with no state, or no begin date, is unplaced: listed, but neither mapped nor matched.
+- Event types are lower-cased and trimmed, then looked up in `oe417-types.json`; an unknown one fails the import and names the file and row. The starting families, each as cause (causes it may match):
+  - severe weather and natural disasters → weather (weather, other, unknown)
+  - transmission or distribution interruption, system operations, islanding, equipment failure → equipment (equipment, animal, vehicle, weather, other, unknown)
+  - vandalism, physical attack, theft, suspicious activity → vandalism (vandalism, unknown)
+  - cyber event → cyber (cyber, unknown)
+  - fuel supply, load shed, public appeal → demand (demand, weather, unknown)
+  - other or unknown → unknown (every cause)
+- **Map:** the layer is "DOE reports (US)" in the Layers control, off by default. If T5.5 hasn't built that control, build it: one control on the map for the optional layers, with one URL key, `layers`, a comma list in a fixed order written unescaped (`layers=official,grid`), kept out of `FilterState`, so the count line, the list, its CSV and Clear filters never change with it. `oe417.json` loads the first time the layer is turned on, so it stays out of T5.3's start download.
+- Each state or territory gets one square badge with its code and the number of its placed outages that pass the date, place and cause filters (cause here is the event type's cause; the other filters don't apply). A two-state event counts in both. Badges draw below the news dots and above T5.5's grid, and never cluster with the dots. A badge sits at its state's anchor: the cities500 place nearest the plain mean of the state's places, committed with its name and GeoNames id after a person has checked it. The control's note says "US only. Placed at the state, not where the outage was." and links to `/official/`; a country filter other than US, PR, GU, VI, AS or MP shows no badges and says why. The `/official/` pages are the layer's text alternative, linked from the note, the Data page and the methodology page, not from the main navigation.
+- **Offline map tests** (unless an earlier Phase 5 card added them): the fixture build sets `PUBLIC_MAP_STYLE` to `tests/fixtures/map-style.json`, a background-only style with no glyphs URL (MapLibre 6 then draws label text with local fonts), copied into the test build. The @smoke tests keep covering the live basemap.
+- **Candidates:** a published incident is a candidate for an outage event when its state (a US incident's region, or the country for PR, GU, VI, AS and MP) is among the event's states, its date is from 1 day before to 2 days after the event began, its cause is in the event type's `match`, and the pair has no decision yet. Best first: same cause, then fewer days apart, then more customers. A link means the news outage was the DOE event or part of it; an event may link to several incidents, and an incident to several events.
+- **Decisions** are review-log lines (decision `link` or `dismiss`, with `event`, `id`, `reviewer`, `at` and `seconds`), written by the store one at a time with its `appendLines`, like every other decision. Nothing is written to incident files. Readers sort by `at` and keep the last line per pair, so N on a linked pair unlinks it. Only pairs whose last line is `link` are published. Links follow `merged_into`; a retracted incident's links leave the site. A link whose event the import no longer produces is left out with a build warning, and its incident is proposed again for the new event.
+- **Desk:** a view switch, with the queue first and then "DOE reports" (V switches). The DOE card shows the DOE row beside the incident. J and K move, Y links (with A's guards: a held key acts once, and nothing happens in a card's first 400 ms on screen), N dismisses, O opens the incident's first source, and F switches between the candidates and the linked pairs. `seconds` are counted as for queue cards. The header shows `openWork`'s total, one count across every desk list (here queue items plus undecided candidates); T5.6's and T5.2b's caps count the same number.
+- DOE reports never count in totals, stats, the scoreboard, the incident list or `outages.csv`.
+- **Pages:** `/official/` (what the reports are, the years covered with their counts, the CSV, how links are made, and why DOE's counts differ from ours); `/official/<YYYY>/` (every row with our cause and its linked incidents, each row with an anchor); and, on a linked incident's page, a "DOE report" section for each event (date, area, event type, MW and customers labelled as DOE's), linked to its row.
+- **Credit:** the footer adds "Official reports: U.S. Department of Energy, Form DOE-417 summaries (public domain).", linked to https://doe417.pnnl.gov/; update `CREDIT` and `CREDIT_LINKS` in the smoke test. `/official/`, each year page and each link to the CSV carry: "Source: U.S. Department of Energy (CESER), Electric Emergency Incident and Disturbance Report, Form DOE-417 (formerly OE-417), annual summaries \<years>, doe417.pnnl.gov, retrieved \<date>. Public domain. Not endorsed by DOE; the links to news reports are ours." The CSV stays plain CSV.
+- **Licence** (default): DATA_LICENSE.md gains a section, and its opening paragraph an exception: DOE's files, the converted copies and the events read from them are public domain, credited to the U.S. Department of Energy and not endorsed by it; our links (the review log's link lines, and the `incidents` field and column built from them) are CC BY-NC-SA 4.0, like the rest of our data. AGENTS.md's licence list says the same.
+- Every DOE string is escaped before it reaches HTML.
+- **Shipping:** no scheduled job commits. The import is run by hand (`docs/runbook.md`, "DOE reports, once a year") and published with `npm run publish`, which stages all of `data/` (T4.3). deploy.yml's paths gain `data/official/**` and `data/reviews/**`. `official-check.yml` runs `npm run official:download -- --check` monthly with a read-only token; a failed run means DOE has posted or changed a file.
+
+**Types**
+
+- `Oe417Event = { id, year, began?, began_time?, restored?, restored_time?, area, states: string[], nerc?, alert?, event_type, cause: Cause, outage: boolean, demand_mw: number | null, customers: number | null }`: a zod schema in `packages/schema/src/official.ts`, beside schemas for the three reference files; `npm run validate` checks the year files and the reference files with them
+- `Oe417Ref = { types: Record<string, { cause: Cause; match: Cause[] }>; areas: Record<string, string> }`; `Anchor = { lat, lon, name, geonames_id }`
+- `Oe417Candidate = { event: Oe417Event; incident: Published; days: number }`
+- `Oe417Props`: an event as the site needs it, with `incidents: string[]` (after `merged_into`); `OfficialData = { years: number[]; anchors: Record<string, Anchor>; events: Oe417Props[] }`
+- `OptionalLayer = (typeof OPTIONAL_LAYERS)[number]`, T5.5's name: `'official'` here, and T5.5 adds `'grid'`
+- `ReviewLineSchema` gains the decisions `link` and `dismiss` and an optional `event` (`oe417-…`), required for those two and refused on the others. They carry `id`, not `qid`, so T5.2's per-qid readers pass over them.
+
+**Tests**
+
+- `parseOe417Rows` on the 2019 fixture (DOE's header and real rows): "Missouri: Jackson County; Kansas: Johnson County;" → MO, KS; "Unknown" customers → null; a System Operations row with 0 MW and 0 customers → outage false; a Severe Weather row with Unknown customers under the 50,000-customer criterion → outage true
+- `parseArea`: "Louisiana: Washington Parish;" → LA; "Maryland: Washington County;" → MD; "Washington: King County;" → WA; "North Carolina: South Carolina:" → NC, SC; "Puerto Rico:" → PR; "WECC" → []
+- import: an unknown header or event type fails and names the file (and row); two runs give the same ids and bytes; an Excel day number and the text "1/12/2019" give the same date; `readSheet` (if this card builds it) reads a three-row `.xlsx` fixture and refuses a 1904 one; the download with a fake fetch treats an HTML reply as not posted and saves a changed file under a new name, and `--check` writes nothing and exits 1 for a new year; `raw.test.ts` checks `data/raw/oe417/SHA256SUMS`
+- `findOe417Candidates`: a weather incident in MO on 2019-01-12 is a candidate for that event; one on 2019-01-20, or one in IL, isn't; an animal incident matches a Transmission Interruption but not Severe Weather; a decided pair isn't proposed again
+- build: a link line then a dismiss line for one pair publish no link; a link to a merged incident points to the kept one; a retracted incident's link is left out; a link to an event the import no longer has is left out with a warning
+- validate: a link line without `event`, or an approve line with one, fails
+- site: `officialBadges` counts a two-state event once in each state's badge, follows the date, region and cause filters, and gives a country filter of CA no badges and a note; `officialPopupHtml` with the area `<script>alert(1)</script>` shows it as text; `layersFromQuery(toQuery(state, ['official']))` gives `['official']`, an unknown name is dropped, and `fromQuery` of that string gives `state` back
+- desk: a decision appends a review line with the reviewer, event, id and seconds; the same decision again gives 409, and N on a linked pair unlinks it; `openWork` counts queue items and undecided candidates; in the browser, V opens the DOE view and Y links the fixture pair
+- e2e (fixture data, offline style): the layer is off on load; turning it on draws the fixture badges, adds `layers=official` to the address and leaves the count line and the list alone, and Clear filters keeps it on; `/?layers=official` opens with it on; `/official/2019/` lists the fixture events; cs1-0018's page shows its DOE report, from a link line naming the merged cs1-0020; the footer credit names the U.S. Department of Energy
+
+**Done when:**
+
+- **Built:** the tests pass (`npm run check`, `npm run validate`, `npm run test:e2e`); `npm run official:download` and `npm run official:import` read DOE's 2002–2025 files with no unknown header or event type and print the unplaced events, and `official:download -- --check` then reports nothing; the desk, run on a copy of `data/`, lists the archive's candidates (their number goes in the handoff).
+- **In service:** a person has checked `oe417-types.json` and `us-anchors.json`; every archive candidate has been decided at the desk and published; after the deploy, the live map has the layer, off by default, `/official/` lists every year, and a linked incident's page shows its report; the first monthly check has run. Noted in the handoff.
 
 ### Task T5.5 · Power-grid layer
 
-**Needs:** T2.3. Use the OpenStreetMap power extract you planned for the outage news map, the data behind [Open Infrastructure Map](https://openinframap.org/about). Keep power lines, cables, substations and plants with their voltage; build PMTiles with tippecanoe or Planetiler; host them on object storage that serves byte ranges; add a MapLibre `pmtiles://` source, off by default and styled by voltage; credit "© OpenStreetMap contributors (ODbL)". Open data only.
+**Needs:** T2.4, T2.7 and T5.3, whose first deploy measures the site that `maxBytes` leaves room for. **Ships:** an optional map layer, off by default, showing the power lines, cables, substations and plants that OpenStreetMap volunteers have mapped in the US and Canada. Free GitHub runners rebuild it every quarter and on request. Each build is an ODbL release, and the site serves the layer from GitHub Pages. It needs no new account, key or card.
+
+**Files:**
+
+- Pipeline: `config/grid.json`; `packages/pipeline/src/grid/{features,build}.ts`, run as `grid:build` from the root `package.json`. Fixtures in `packages/pipeline/test/fixtures/grid/`:
+  - `region.osm`, made by hand: a 345 kV line, a minor line, a cable, a substation area and a plant, plus a tower, a generator and a busbar that must not come through. Every object has a name, an operator and a ref.
+  - `features.geojsonseq`: osmium's export of `region.osm`, each line starting with RS.
+- Workflows: `.github/workflows/grid.yml`; a step in `deploy.yml`; a `grid` job in `ci.yml`.
+- Site (`packages/site/`):
+  - `src/lib/grid.ts` (build time); `src/map/grid-style.ts` (pure, no MapLibre at run time); `src/map/grid.ts` (browser); `src/map/url.ts`
+  - `grid?: GridInfo` in `src/map/config.ts` and `src/pages/index.astro`
+  - the Layers control in `src/components/MapView.astro` and `src/map/app.ts`
+  - a "Power grid" section in `src/pages/data.astro`
+  - `scripts/e2e-build.mjs` and `playwright.config.ts`
+  - fixtures: `tests/fixtures/grid/` (the output of CI's `grid` job, committed once, because tippecanoe installs only on macOS and Linux) and `tests/fixtures/map-style.json`
+
+  Whichever of T5.4 and this card lands first builds the Layers control and the offline style. The second card adds its own toggle and tests.
+- Docs and settings:
+  - `DATA_LICENSE.md`: an ODbL section
+  - `AGENTS.md`: the command, the grid's rules and licence, and `pmtiles`
+  - `docs/runbook.md`: a "Power grid" section, a row in "What runs where", and a line in the monthly spot-check
+  - `.gitignore`: `packages/site/public/grid/` (the work folder, `data/cache/grid/`, is ignored already)
+  - `.gitattributes`: `*.pmtiles binary`
+  - T5.3's size table is unchanged: its grid row already finds `power-<YYYY-MM-DD>.pmtiles.gz`, and `maxBytes` follows that row's budget
+- Tests: `packages/pipeline/test/{grid,grid-tools}.test.ts`. In the site: `src/map/grid-style.test.ts`, `src/lib/grid.test.ts`, the URL tests in `src/map/filters.test.ts`, and `tests/e2e/grid.spec.ts`.
+- Dependency named here: `pmtiles` (4.5, BSD-3-Clause), in the site. The workflows also install `osmium-tool` (1.19) and `tippecanoe` (2.53) from apt on Ubuntu 26.04.
+
+**Produces**
+
+- `parseVoltage(raw: string | undefined): number | undefined`: OSM's volts as kV, to one decimal. For a `;` list it takes the highest value. Anything else, 0 included, gives undefined.
+- `toGridFeature(f: OsmFeature, cfg: Pick<GridConfig, 'lowMinzoom' | 'kinds'>): GridFeature | undefined`:
+  - keeps `power` = line, minor_line, cable, substation and plant when the kind is in `cfg.kinds`, and drops `line=busbar` and `line=bay`
+  - turns an area into one point, the centre of its bounding box
+  - sets only `kind`, `kv` and a minzoom:
+    - lines and cables: z0 at 200 kV and up, z4 at 100, z5 at 50, z6 at 25, z9 at 10, and `lowMinzoom` below 10 kV or with no voltage. These follow Open Infrastructure Map's style (BSD-3-Clause), credited in the code.
+    - minor lines: `lowMinzoom`
+    - substations: z6 at 200 kV and up, otherwise z9
+    - plants: z6
+- `readFeatures(file: string): AsyncIterable<OsmFeature>`: streams osmium's GeoJSON lines and strips a leading RS (0x1E)
+- `checkExtractUrl(url: string): void`: throws "only OpenStreetMap extracts" unless the URL uses https, is on a host in `OSM_HOSTS` (`download.geofabrik.de`, `download.openstreetmap.fr`) and ends in `.osm.pbf`
+- `buildGrid(opts: { config: GridConfig; workDir: string; outDir: string; now: Date; from?: string; exec?: Exec; freeBytes?: (dir: string) => Promise<number> }): Promise<GridManifest>`:
+  - takes every region from one source: the first in `config.sources` whose downloads all pass
+  - for each region, one at a time:
+    - checks that the free disk is at least the extract's size (from a HEAD request made with `curl` through `exec`, so the tests fake it) plus 1 GB
+    - downloads `<url>.md5` and then the extract with `curl`, sending the project's User-Agent
+    - checks the checksum, retrying once
+    - reads the extract's timestamp with `osmium fileinfo -g header.option.osmosis_replication_timestamp`
+    - runs `osmium tags-filter -t -o <id>.osm.pbf <extract> nwr/power=line,minor_line,cable,substation,plant`
+    - deletes the extract
+  - merges the regions with `osmium merge -o power-<YYYY-MM-DD>.osm.pbf`
+  - exports with `osmium export -c <config> -f geojsonseq`, whose config makes substations and plants areas only and lines and cables linestrings only, keeps only the tags `toGridFeature` reads, and sets `print_record_separator: false`. Each feature then goes through `toGridFeature`.
+  - tiles with `tippecanoe -o power-<YYYY-MM-DD>.pmtiles -z<maxzoom> -r1 -l power`, with the ODbL credit as `--attribution`. It passes none of `-as`, `-pd`, `-pf` or `-pk`, so an oversized tile fails the build. A file over `maxBytes` also fails it.
+  - writes `manifest.json`
+  - with `from`, reads `<id>.osm` or `<id>.osm.pbf` from that folder instead of the HEAD request, the downloads and the checksum, and never deletes it. A file with no timestamp gets the build's date.
+- `npm run grid:build [-- --from <dir>] [--out <dir>]`, working in `data/cache/grid/`
+- `readGridInfo(publicDir: string): GridInfo | undefined` (build time): reads `grid/manifest.json` and looks for its file in two forms:
+  - `<file>.gz`, as the deploy saves it for Pages
+  - `<file>`, as in local builds and the e2e fixture, because astro's preview and dev servers send every `.gz` file as gzip-encoded
+
+  It gives undefined when the manifest or the file is missing, or the file's size differs from the manifest's.
+- `gridLayers(): LayerSpecification[]` and `gridAttribution(asOf: string): string`
+- `addGrid(map: MapLibreMap, grid: GridInfo): Promise<void>`, loaded with `import()` the first time the layer is turned on. It registers `pmtiles://` once and adds the source with an absolute URL and `gridAttribution`. It puts `gridLayers()` below the basemap's first symbol layer. If the basemap has none, it puts them below the lowest data layer: T5.4's badges, or else the incident clusters.
+- `setGridVisible(map: MapLibreMap, on: boolean): void`
+- In `url.ts`:
+  - `OPTIONAL_LAYERS`: the layer ids, in the order the address writes them. T5.4 puts `official` before `grid`.
+  - `layersFromQuery(qs: string): OptionalLayer[]`: drops unknown ids and repeats
+  - `toQuery(s: FilterState, layers: OptionalLayer[] = []): string`: writes `layers` last, with a plain comma (`layers=official,grid`, not `%2C`)
+  - `fromQuery` still ignores `layers`
+- The Layers control: a fieldset in the map's key with a checkbox for each optional layer the build has. A build with no optional layers shows no fieldset. The control reads and writes `layers` in the address.
+
+**Rules:**
+
+- The layer uses OpenStreetMap data only, from the two `OSM_HOSTS`; any other host fails the build. No utility, HIFLD, EIA or FERC file ever joins it, so restricted (CEII) or other non-public grid data can't get in.
+- Coverage (decided: the US and Canada):
+  - first source, Geofabrik: its five US regions (the 50 states and DC), Puerto Rico (a default: it's in Geofabrik's US folder, 71 MB) and Canada
+  - second source, OpenStreetMap France: its four US regions and Canada
+  - the manifest names the source used
+  - wider coverage waits until the first file's size is known
+- Tiles carry only `kind` and `kv`: no names, operators, refs or ids, and no towers, poles or generators.
+- grid.yml runs on `47 1 3 1,4,7,10 *` (off the hour) and by hand, with `concurrency: grid`. It is split into two jobs, like intake.yml:
+  - `build` (`ubuntu-26.04`, `contents: read`, `persist-credentials: false`) installs the tools from apt, runs `npm ci` and `npm run grid:build`, and uploads the PMTiles, the filtered `.osm.pbf` and the manifest as an artifact at compression level 0.
+  - `release` (main only, `contents: write`, runs no npm code) checks, before it publishes, that:
+    - the artifact holds exactly those three files, named for the manifest's date
+    - no `grid-<date>` release exists yet
+    - each file's size and SHA-256 match the manifest
+    - every extract URL is on an `OSM_HOSTS` host
+    - the PMTiles is at most `maxBytes` (read from `config/grid.json`) and starts with `PMTiles` and version 3
+
+    It then runs `gh release create grid-<date>` with the three files and fixed notes: the ODbL notice, the date, and a link to the method at that commit. Together with the method in this repo, the release is the offer ODbL 4.6 asks for.
+  - The workflow commits nothing and calls no model, so intake's commit allow-list and `monthlyTokenBudget` don't change.
+- Size:
+  - `maxBytes` is T5.3's 80% line (800,000,000 bytes) minus the size of the site's `dist/` built without the grid, rounded down to 10 MB. Put the measured `dist/` size in the commit message, and reset `maxBytes` whenever T5.3's table shows `dist/` has grown.
+  - A build over `maxBytes`, or one where tippecanoe stops on an oversized tile, publishes nothing, and the previous release stays live. To fix it, change `config/grid.json` and run the workflow by hand: first raise `lowMinzoom` from 10 to 12, then, if needed, take `minor_line` out of `kinds`.
+- Deploy: before the build, a step takes the manifest and PMTiles of the newest `grid-YYYY-MM-DD` release. It checks the file's name and SHA-256 against the manifest, then saves them as `public/grid/manifest.json` and `public/grid/<file>.gz`. The `.gz` name is needed because Pages gzips `.pmtiles` responses and applies the range to the gzipped bytes, but sends `.gz` files untouched (seen 2 December 2026). If there is no release, or anything fails, the step removes the folder and warns, and the site ships without the toggle. The date in the file name stops browsers mixing cached pieces of two builds.
+- The grid is ODbL 1.0 and the outages are CC BY-NC-SA 4.0, so they stay separate databases:
+  - never in one file or archive
+  - no OSM value in an incident or queue file (T4.2's rule in AGENTS.md)
+  - the review desk doesn't show the grid
+- On the map:
+  - The layer is off by default, and none of it (script or bytes) loads until a reader turns it on. One Layers control in the map's key holds every optional layer, kept apart from the filters, so the count line and the list ignore it. `layers=grid` in the address keeps the layer on. A layer turned on before the map is ready appears once the map is.
+  - It draws below the basemap's labels, T5.4's DOE badges and the outage dots.
+  - Lines are wider by voltage class and cables are dashed. Substations and plants are small squares, because circles would look like outages.
+  - Its greys are never a cause colour, and each has at least 3:1 contrast against Positron's land and water.
+  - It has no labels, and nothing on it can be clicked.
+  - While the layer is on, the attribution and the key both read "© OpenStreetMap contributors (ODbL), power grid as of <date>", linked to openstreetmap.org/copyright. The key carries it too because the compact attribution folds away after the first drag. The key also says the layer shows what OSM volunteers have mapped, so a gap may be a line nobody has mapped yet. It links to fixing the map on OpenStreetMap.
+- The Data page, when the build has the grid, gives:
+  - the source and the extract date
+  - ODbL 4.3's example notice, naming OpenStreetMap
+  - the release link
+  - the method: `packages/pipeline/src/grid/` and `config/grid.json`
+  - a statement that no outage was placed or described from the grid
+
+  DATA_LICENSE.md says the same of the releases and of `/grid/`.
+- Map tests run offline:
+  - Fixture builds set `PUBLIC_MAP_STYLE` to `map-style.json`, a background-only style that `e2e-build.mjs` copies into the test build. It needs no glyphs: MapLibre 6.20 draws the cluster counts with local fonts when a style has none.
+  - The `@smoke` tests still cover the live basemap.
+  - `e2e-build.mjs` copies `tests/fixtures/grid/` and never `public/grid/`.
+
+**Types:**
+
+- `GridConfig = { sources: { name: string; regions: { id: string; url: string }[] }[]; maxzoom: number; lowMinzoom: number; kinds: GridKind[]; maxBytes: number }`. Defaults: maxzoom 13, lowMinzoom 10, all five kinds.
+- `GridKind = 'line' | 'minor_line' | 'cable' | 'substation' | 'plant'`
+- `OsmFeature`: a GeoJSON feature as osmium exports it, with its tags as properties
+- `GridFeature`: a GeoJSON feature with properties `{ kind: GridKind; kv?: number }` and `tippecanoe: { minzoom: number }`
+- `GridManifest = { file: string; built: string; asOf: string; bytes: number; sha256: string; pbf: { file: string; bytes: number; sha256: string }; source: string; extracts: { id: string; url: string; md5: string; timestamp: string }[]; tools: { osmium: string; tippecanoe: string }; counts: Record<GridKind, number> }`. `asOf` is the oldest extract's date.
+- `GridInfo = { url: string; asOf: string; tag: string; source: string }`
+- `Exec = (cmd: string, args: string[]) => Promise<{ stdout: string; stderr: string }>`, run without a shell; tests fake it
+- `OptionalLayer = (typeof OPTIONAL_LAYERS)[number]`
+
+**Tests:**
+
+- `parseVoltage`: `'345000'` → 345; `'230000;69000'` → 230; `'13800'` → 13.8; `'medium'`, `''` and `'0'` → undefined
+- `toGridFeature`:
+  - a 345 kV line gives exactly `{ kind: 'line', kv: 345 }` at minzoom 0, without its name, operator or ref
+  - a line with no voltage and a minor line both get `lowMinzoom`
+  - a substation area gives one point
+  - `power=tower`, `power=generator`, `line=busbar` and a kind left out of `kinds` each give undefined
+- `readFeatures` reads lines that start with RS
+- `checkExtractUrl` throws "only OpenStreetMap extracts" for `https://example.com/us.osm.pbf` and for an `http://` Geofabrik URL
+- `buildGrid` with a fake `Exec`:
+  - regions run one at a time, and each extract is deleted before the next download
+  - too little free disk stops the build before a download
+  - a `.md5` that fails twice moves every region to the second source, and the manifest names it
+  - tippecanoe gets `-r1` and none of `-as`, `-pd`, `-pf` or `-pk`
+  - a result over `maxBytes` throws
+  - the file names carry the date
+  - the manifest's bytes and SHA-256 match the files
+- `grid-tools.test.ts` runs only with `OO_GRID_TOOLS=1`. CI's `grid` job installs the tools, runs it and uploads its output. Run on `region.osm`, the real osmium and tippecanoe give a manifest that counts one of each kind and a PMTiles that starts with `PMTiles` and 3.
+- site:
+  - no grid paint colour is a cause colour, and each has at least 3:1 contrast against Positron's land and water
+  - `gridAttribution('2026-12-01')` links openstreetmap.org/copyright, says ODbL and escapes markup
+  - `readGridInfo` gives undefined for a missing manifest, a missing file or a wrong size, and prefers `<file>.gz` to `<file>`
+  - `layersFromQuery('layers=grid,nope,grid')` → `['grid']`; `toQuery(state, ['grid'])` ends with `layers=grid`, and `fromQuery` of that string gives `state` back
+- e2e (`@fixture`, offline):
+  - before the toggle, no request has `grid` in its path (neither the file nor the script)
+  - with the layer on, a fixture line renders (`queryRenderedFeatures`), the grid's layers come before every incident layer in `getStyle().layers`, and the key and the attribution show the credit with the date; with the layer off, none of it renders
+  - `?layers=grid&cause=animal` starts with the layer on and the same count line as without `layers`, and changing a filter keeps `layers=grid` in the address
+  - the Data page's Power grid section names OpenStreetMap and the ODbL, and links the release
+- e2e (`@smoke`), run only against a deployed site (`OO_E2E=deployed`) that has `grid/manifest.json`, since the fixture build serves the file without `.gz`: a request for the `.gz` file with `Range: bytes=0-16383` and Firefox's `Accept-Encoding` gets a 206 with no `Content-Encoding`, a `Content-Range` total equal to the manifest's bytes, and bytes starting with `PMTiles` then 3
+- actionlint passes on grid.yml
+
+**Done when:**
+
+- **Built:** `npm run check` and `npm run test:e2e` pass with no network, and CI's `grid` job passes. `tests/fixtures/grid/` is that job's output.
+- **In service:**
+  - a by-hand run of grid.yml publishes `grid-<date>` within `maxBytes`, and the handoff gives its size, counts, run time and any fallback used
+  - the next deploy serves it, and the `@smoke` range test passes on the live site
+  - in Chrome, in Firefox and on a phone, the layer turns on and off and matches its key
+  - Lighthouse stays at its thresholds
+  - the first scheduled run after the card lands publishes on its own
 
 ### Task T5.6 · Eaton backfill, as leads
 
-**Needs:** T4.2 and a rights check. The xlsx's Eaton Import tab holds 32,397 outage rows of every cause from 2008–2017. Turn them into queue items with `via: 'lead'`; a reviewer checks each against its cited article or a Wayback copy and records our own fields. Never copy Eaton's descriptions, and skip leads whose source no longer exists.
+**Needs:** T4.2 and T4.3, with T3.6 merged; releases also need the rights entry in `config/leads.json`, which this card writes from the owner's decision of 3 December 2026. **Ships:** leads to animal outages of 2008–2017 that the map lacks: about 1,160 links from the CS1 xlsx's Eaton Import tab (Eaton's Blackout Tracker). At most 5 a day reach the desk, and a person checks each against its live article or its Wayback copy.
+
+**Files:** `packages/pipeline/src/leads/{eaton,check,release}.ts` (`npm run leads:eaton`), `src/xlsx.ts` (the shared reader, unless T5.4 built it), `src/workload.ts`, the lead source in `src/intake/run.ts`, `src/intake/http.ts` (makeHttp keeps the final URL; copying the body drops it today), `src/validate.ts`, and exports for the desk in `packages/pipeline/package.json`; `packages/schema/src/{queue,review,leads}.ts`; `packages/review/shared/input.ts`, `server/{store,index}.ts` and `web/{App,QueueCard}.tsx`; `config/leads.json`; `data/leads/eaton.jsonl` (state, appended by runs and desks); `.gitignore` (`data/leads/local/`) and `.gitattributes` (`data/leads/*.jsonl merge=union`); `.github/workflows/intake.yml`; a paragraph in `packages/site/src/content/pages/methodology.md`; `DATA_LICENSE.md` (`data/leads/` among the intake and review records), `AGENTS.md` and `docs/runbook.md`; tests `packages/pipeline/test/{leads-eaton,leads-check,leads-release}.test.ts` with the fixture `test/fixtures/leads/known.json`, and `packages/review/test/{store,page}.test.ts`. No new dependency: the shared `src/xlsx.ts` reads the zip with `readZipEntry` (`src/geo/download.ts`) and scans the XML linearly, as the feed reader does.
+
+**Produces**
+
+- `readSheet(xlsx: Buffer, sheet?: string): { row: number; cells: (string | undefined)[] }[]` in the shared `packages/pipeline/src/xlsx.ts`, built by whichever of T5.4 and T5.6 lands first: a sheet's cells as text (shared strings resolved, numbers as stored; the first sheet when none is named), read with `readZipEntry` (T1.2) and linear scans; a workbook on the 1904 date system is refused
+- `parseEatonRows(xlsxPath: string, ref: Reference): EatonRow[]`: the Eaton Import tab, read in place from `data/raw/cs1/CyberSquirrel1.xlsx`
+- `knownIndex(dataDir: string): Promise<KnownIndex>` and `buildLeads(rows: EatonRow[], known: KnownIndex): { leads: Lead[]; counts: { linked: number; byLink: number; byTown: number; reused: number } }`: one lead per new link, newest first
+- `checkLead(lead: Lead, http: LeadDeps["http"]): Promise<LeadCheck>`
+- `leadSource(opts: { dataDir: string; xlsxPath: string; now: Date }, deps: LeadDeps): Promise<{ articles: { key: string; article: Article }[]; lines: LeadLine[]; report: LeadReport }>`: intake's `eaton-leads` source
+- `releaseArchived(opts: { dataDir: string; xlsxPath: string; now: Date }, deps: LeadDeps & { gazetteer: () => Gazetteer; overrides: Override[] }): Promise<QueueItem | { held: string }>`: the desk's L key
+- `openWork(dataDir: string): Promise<{ total: number; lists: Record<string, number> }>`: the open items in every desk list, here the queue files and this machine's stubs. Whichever of T5.2b, T5.4 and T5.6 comes first builds it; the others add their lists
+- `POST /api/leads/release` → the stub as a `QueueEntry`, or 409 saying why it was held; `GET /api/meta` adds `openWork`
+- `npm run leads:eaton -- --survey 100` writes nothing. It prints the slice's counts, then checks 100 leads drawn with a fixed seed as a run would (live, archived, dead, retry, and copies more than 30 days older than their row), then opens 3 of the copies from this machine, 10 seconds apart, stopping at a 429. `-- --status` writes nothing either: it prints the state's counts and, from `data/reviews`, the decisions on leads and their median seconds, split into read and archive-only.
+
+**Rules:**
+
+- **Rights gate:** nothing is released until `config/leads.json` records the owner's decision as `rights: { decided, note }`. On 3 December 2026 the owner decided, on their own reading and without writing to Eaton ("No letters at all"), to use the animal rows as leads, copying nothing of Eaton's; this card writes that entry (`decided: "2026-12-03"`). Without the entry, intake leaves the source out and L refuses; removing it stops both. The survey and `--status` don't need it.
+- **What reaches git:** article links, what we read from the articles, and our decisions. Never a row's Cause, Description, affected or Duration, its category, date or place, or the list of links. A state line holds only key, status, time, a copy's timestamp and a reason.
+- **The tab:** 32,397 dated rows (20 more are blank), from 2008-02-19 to 2017-12-24, dated as Excel serials, `2017.10.31` or `16.7.1`. Rows 2–9 are Eaton's February 2008 rows, rows 10–432 the 2016–17 animal rows (one more 2016 row is at 32,128) and rows 433–457 late-2015 animal rows; Eaton's list of every cause resumes at row 458. In rows 84–120 every cell from Animal on sits one column to the left: the town is in Animal and the link in CountryAbbrev. Only Date, Animal (Eaton's category), City, StateAbbrev, CountryAbbrev and URL are read.
+- **The slice (owner's answer):** animal rows only: the categories Animal, Squirrel, Bird, Raccoon and Marten, a blank category, and the shifted rows. The agent is the category's animal, else `unidentified`. Other causes wait until this slice's pace is measured.
+- **A usable link:** the link cell, trimmed and unquoted; its first http(s) link, or else its first host-and-path token with `http://` added; unwrapped by `unwrapRedirect` (Google redirects); with a path or query. Text, empty cells and bare domains have none (about 140 rows).
+- **Known leads stay out:** a row is known when its link is in `KnownIndex.links`, or when a published animal incident is in its town within 2 days (city ignoring case and accents, the same country, the same region when both have one). A row whose link is cited on 4 or more dates is skipped (the lynnnews.co.uk article, on 91). A link with any other row is a lead. Countries go through countries.json (OCE is NZ for a `.nz` link, else AU); a region is kept only when regions.json has it.
+- **Cap (default, top up only):** a UTC day brings at most `dailyCap` leads to the desk, counting its `intake` and `released` lines, and none while openWork's total is `maxOpenWork` or more. A run hands over no more than `maxOpenWork` minus the open work. While archive-only leads wait, intake leaves `archiveShare` of the day's leads for L (0 gives them all to live leads). Dead, retried and waiting leads don't count.
+- **Checking** (in intake's run, not with `--sources-only`; at most `maxChecksPerRun` a run, stopping when the day's room is used): a GET of the link through makeHttp (User-Agent, 10 s, 2 MB, redirects followed, no retries). A lead is live on a 200 HTML page whose final URL isn't the site's root and, when the link's last segment has 3 or more words of 3 or more letters, whose title shares one of them. Otherwise it goes to T4.3's `checkAvailability(url, http, { timestamp: <the lead's date> })`, one lookup every 5 seconds. A status-200 capture is `archived`. No copy after a 404, 410, unknown host or soft 404 is `dead`. A 403, 429 or 5xx page, or a lookup that throws, is `retry`, and a third retry makes the lead dead. A 429 from the lookup ends the run's checks. Scheduled checks never open a web.archive.org page.
+- **Live leads go through intake:** each becomes an Article with the final URL, the page's og:title or `<title>`, `published` from its `article:published_time` when it has one, and `via: 'lead'`, and takes the usual flow. Lead groups are read after every news group, their items are flagged `lead:eaton`, and their tokens count in the run's line; once the month's budget is spent, no lead is checked. A reading without a date stays without one. A lead gets an `intake` line once intake has read it, dropped it or found its link seen. A lead left unread (per-run cap, budget, time limit, read error) gets no line and is checked again. State lines are written with the run's other files, never on `--dry-run`, and the run line lists the source with its `LeadReport`.
+- **Archive-only leads (default):** stay off git. L at the desk (rights, cap and open work permitting) opens the newest waiting copy once from this machine, through makeHttp. A 404 or 410 marks the lead dead; anything else but 200 holds it and says why. Otherwise L writes the stub to `data/leads/local/<qid>.json` (git-ignored) and a `released` line. The stub has the row's date (`date_basis: 'none'`), place and agent, cause animal, confidence 0, and no counts or evidence. It is geocoded with GeoNames (`npm run geo:download` on that machine) and checked for duplicates like any item. Its one article has the link, a title made from the link's words, no published date, and `archive: { status: 'Y', url: <the copy, as https>, checked }`. Its flags are `lead:eaton`, `lead_unread`, `lead_archive_only` and `title_from_link`, plus `lead_date_mismatch` when the copy is more than 30 days older than the row. The store reads stubs as it reads queue files. Their review lines leave out `near` and `geocode`, which come from the row.
+- **Desk:** a `lead_unread` card opens with "Not read by the model: check every field against the copy" and heads its fields "From the lead, unchecked"; O opens the copy. Queue articles gain an optional `archive` (ArchiveSchema), which draftIncident and merges copy into the source, so T4.3 never asks Save Page Now for a dead page. A sixth reject reason, `source_gone` (R then 6). Merges into `cs1-*` incidents are refused (T4.2), so a lead that repeats an archive row is rejected as `duplicate`. The header shows openWork's total.
+- **Committing:** intake.yml's package step adds `data/leads`, and the commit job also accepts plain files `data/leads/*.jsonl` (no subfolders, renames or deletions). Readers sort state lines by `at`, take each key's last line and count its retries.
+- **Credit (default):** Eaton is named only on the methodology page, in one paragraph under "Where the outages come from", added by this card. It says that some 2008–2017 outages were found by following links in Eaton's Blackout Tracker, kept in the CyberSquirrel1 archive, and that a person checked each against its article or the article's Wayback copy, taking every fact from the article. If Eaton ever objects or asks for other credit, the `lead:eaton` flag in the review log lists every incident found this way.
+
+**Types:**
+
+- `EatonRow = { row: number; date: string; cause: Cause; agent?: string; city?: string; region?: string; country?: string; url?: string }`: the cause from DESIGN.md's Eaton column, with a blank category and the shifted rows as animal; `url` is absent when the cell has no usable link
+- `KnownIndex = { links: string[]; animal: { date: string; city: string; region?: string; country: string }[] }`: loadSeen's links without scheme and `www.`, and the published animal incidents of 2008–2017
+- `Lead = { key: string; url: string; date: string; agent: string; place: { city?: string; region?: string; country?: string }; rows: number[] }`: key is the first 16 hex of the sha1 of the canonical link without scheme and `www.`; date, place and agent come from its earliest row
+- `LeadCheck = { status: 'live'; url: string; title: string; published?: string } | { status: 'archived'; snapshotUrl: string; timestamp: string } | { status: 'dead' | 'retry'; reason: string }`
+- `LeadLine = { at: string; key: string; status: 'intake' | 'archived' | 'released' | 'dead' | 'retry'; timestamp?: string; reason?: string }`: `LeadLineSchema`, which `npm run validate` checks in `data/leads/*.jsonl`
+- `LeadsConfig = { rights?: { decided: string; note: string }; dailyCap: number; archiveShare: number; maxOpenWork: number; maxChecksPerRun: number }`, checked on load, with defaults 5, 2, 20 and 20
+- `LeadDeps = { config: LeadsConfig; ref: Reference; http: { pages: HttpGet; wayback: HttpGet } }`; `LeadReport = { checked: number; live: number; archived: number; dead: number; retry: number; stopped?: string }`
+
+**Tests:**
+
+- **`parseEatonRows` on the real xlsx:** 32,397 rows from 2008-02-19 to 2017-12-24. Row 2 (serial 39500) is 2008-02-22, row 38 (`2017.10.31`) is 2017-10-31 and row 312 (`16.7.1`) is 2016-07-01. Shifted row 84 is Auburn, KY, US, with the link from CountryAbbrev. 10,056 rows are equipment, 9,492 weather and 2,130 in the slice. Row 27's Google redirect unwraps to ketv.com, the quoted link in row 1291 and the `www.` link in row 2128 are read, and rows 222 (text) and 2644 (`http://www.powerware.com`) have no link. No row holds a key its type lacks.
+- **`readSheet`** (if this card builds it): a three-row `.xlsx` fixture reads with shared strings resolved, and a 1904 workbook is refused.
+- **`buildLeads` on the frozen fixture** (a KnownIndex saved once with `knownIndex`): about 1,160 leads. The research count with these rules was 2,115 linked slice rows, 653 known by link, 271 by town and date and 20 on reused links, giving 1,163 links; pin the exact counts and give them in the commit message. The lynnnews.co.uk link (116 rows) isn't a lead. On today's data, test only that every linked slice row is exactly one of: known by link, known by town and date, on a reused link, or a lead's.
+- **`checkLead`** (fake http): a 200 page whose title shares a slug word is live, with its final URL. A redirect to the root, or a title sharing no word, goes on to the lookup. A 404 then an empty `archived_snapshots` is dead. A status-200 closest capture is archived; a 404 capture isn't. A 403 page without a copy, or a lookup reply with `error`, is retry. A 429 lookup stops the run. Only the link and `archive.org/wayback/available` are asked. makeHttp keeps the final URL after a redirect.
+- **Intake with the source** (temp data dir, FakeLlm, fake http, injected `now`): with 6 open items and nothing waiting, it hands 5 live leads to intake, read after the news and flagged `lead:eaton`, and writes 5 `intake` lines. A second run that day hands over none; with an archive-only lead waiting, 3. With 20 open items, or no rights entry, it hands over none, and without the entry the run line doesn't list the source. A lead left unread by `maxArticlesPerRun` has no line, and the next run checks it again. A reading without a date is queued without one. No file the run writes holds the rows' Cause, Description, affected or Duration values.
+- **The desk** (temp data dir): L with a waiting lead and a 200 copy writes a stub that passes QueueItemSchema, with its flags and `archive` Y (https), and writes a `released` line. A 429 copy releases nothing and says why, and a 404 copy marks the lead dead. With the day's 5 used, or no rights entry, L refuses. Approving the stub with its date, town and agent corrected gives an incident whose source keeps archive Y, and removes the stub; no file written outside `data/leads/local` holds the row's date, town or animal. R then 6 rejects with `source_gone`.
+
+**Done when:**
+
+- **Built:** the tests pass; CI's `OO_FAKE_SOURCES=1` intake dry run goes through the source (a test rights entry and canned pages: one live, one archived, one dead); `npm run leads:eaton -- --survey 100` has run on the real data, with its counts in the commit message.
+- **In service:** with the rights decision recorded and open work under 20, a week of scheduled runs and L presses brings at most 5 leads a day to the desk, and reviewers clear them. `--status` gives the seconds per lead from the review log, read and archive-only, and the methodology paragraph is live. Noted in the handoff.

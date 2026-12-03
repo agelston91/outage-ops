@@ -1,0 +1,213 @@
+import assert from "node:assert/strict";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { fileURLToPath } from "node:url";
+import { loadReference, makeIncidentSchema } from "@oo/schema";
+import type { QueueItem } from "@oo/schema";
+import { stableJson } from "@oo/pipeline/json";
+import { canonicalUrl } from "@oo/pipeline/intake/canonical";
+import { qidFor } from "@oo/pipeline/intake/queue";
+import { StoreError, makeStore, versionOf } from "../server/store.ts";
+
+const refDir = fileURLToPath(new URL("../../../data/reference/", import.meta.url));
+const ref = loadReference(refDir);
+const now = new Date("2026-12-03T10:00:00Z");
+const OMAHA = { lat: 41.25626, lon: -95.94043 };
+
+const item = (n: number, over: Partial<QueueItem> = {}): QueueItem => {
+  const canonical = `https://news${n}.example/story-${n}`;
+  return {
+    qid: qidFor(canonical),
+    created: "2026-12-02T06:23:00Z",
+    articles: [
+      { url: canonical, canonical, title: `Squirrel knocks out power in Omaha (${n})`, publisher: `news${n}.example`, published: "2026-12-01T12:00:00Z", via: "gdelt" },
+      { url: `https://copy${n}.example/x`, canonical: `https://copy${n}.example/x`, title: `Squirrel knocks out power in Omaha (${n})`, via: "rss" },
+    ],
+    extraction: {
+      is_power_outage: true,
+      cause: "animal",
+      agent: "squirrel",
+      date: "2026-12-01",
+      date_basis: "text",
+      place: { city: "Omaha", region: "NE", country: "US" },
+      customers: 4000,
+      duration_min: null,
+      targets: [],
+      fire: false,
+      confidence: 0.9,
+      evidence: [],
+    },
+    geocode: { confidence: "high", geo: { ...OMAHA, precision: "city", source: "geonames", geonames_id: 5074472 }, candidates: [] },
+    possible_duplicates: [],
+    flags: [],
+    ...over,
+  };
+};
+
+/** A published incident near Omaha, its one source already saved in the Wayback Machine. */
+const incident = (id: string, over: Record<string, unknown> = {}) => ({
+  id,
+  status: "published",
+  date: "2026-12-01",
+  date_precision: "day",
+  title: "Squirrel outage in Omaha",
+  cause: "animal",
+  agent: "squirrel",
+  place: { city: "Omaha", region: "NE", country: "US" },
+  geo: { ...OMAHA, precision: "city", source: "geonames" },
+  customers: 3000,
+  duration_min: 45,
+  targets: [],
+  fire: false,
+  sources: [
+    {
+      url: "https://old.example/omaha?id=7",
+      title: "Squirrel outage in Omaha",
+      archive: { status: "Y", url: "https://web.archive.org/web/20261202000000/https://old.example/omaha?id=7", checked: "2026-12-02T00:00:00Z" },
+    },
+  ],
+  origin: "intake",
+  reviewed_by: "Ann",
+  added: "2026-12-02T10:00:00Z",
+  updated: "2026-12-02T10:00:00Z",
+  ...over,
+});
+
+function dataDir(items: QueueItem[], incidents: Record<string, unknown>[]): string {
+  const dir = mkdtempSync(join(tmpdir(), "oo-merge-"));
+  mkdirSync(join(dir, "reference"));
+  for (const name of ["agents", "targets", "countries", "regions"]) writeFileSync(join(dir, "reference", `${name}.json`), readFileSync(join(refDir, `${name}.json`)));
+  mkdirSync(join(dir, "queue"));
+  for (const q of items) writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  for (const i of incidents) {
+    const [y, m] = String(i.date).split("-");
+    mkdirSync(join(dir, "incidents", y ?? "", m ?? ""), { recursive: true });
+    writeFileSync(join(dir, "incidents", y ?? "", m ?? "", `${String(i.id)}.json`), stableJson(i));
+  }
+  return dir;
+}
+const incidentFile = (dir: string, id: string) => join(dir, "incidents", "2026", "12", `${id}.json`);
+const read = (file: string) => JSON.parse(readFileSync(file, "utf8"));
+const jsonl = (file: string) =>
+  readFileSync(file, "utf8")
+    .trim()
+    .split("\n")
+    .map((l) => JSON.parse(l));
+
+test("a merge adds the item's new articles as sources, keeps the old sources' archive and the larger counts, and logs it", async () => {
+  // Links with the canonical intake stores (canonicalUrl). The first article is the published story with a tracking
+  // parameter, so it is the same link; the last is the story under www., which intake counts as another link.
+  const link = (url: string) => ({ url, canonical: canonicalUrl(url) });
+  const q = item(1, {
+    articles: [
+      { ...link("https://old.example/omaha?id=7&utm_source=x"), title: "Squirrel outage in Omaha", via: "rss" },
+      { ...link("https://news1.example/story-1"), title: "Power back after Omaha squirrel outage", publisher: "news1.example", published: "2026-12-01T18:00:00Z", via: "gdelt" },
+      { ...link("https://news2.example/b"), title: "Omaha outage: 4,000 lost power", via: "gdelt" },
+      { ...link("https://www.old.example/omaha?id=7"), title: "Squirrel outage in Omaha", via: "rss" },
+    ],
+  });
+  assert.equal(q.articles[0]?.canonical, "https://old.example/omaha?id=7");
+  const dir = dataDir([q], [incident("20261201-aaaaaa")]);
+  const store = makeStore(dir);
+  assert.equal(await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now, seconds: 7, version: versionOf(stableJson(q)) }), "20261201-aaaaaa");
+  const merged = makeIncidentSchema(ref).parse(read(incidentFile(dir, "20261201-aaaaaa")));
+  assert.deepEqual(
+    merged.sources.map((s) => s.url),
+    ["https://old.example/omaha?id=7", "https://news1.example/story-1", "https://news2.example/b", "https://www.old.example/omaha?id=7"],
+    "the published link with a tracking parameter isn't added twice; the www. copy is another link to intake, so it is",
+  );
+  assert.equal(merged.sources[0]?.archive?.status, "Y", "the existing source keeps its Wayback copy");
+  assert.deepEqual(merged.sources[1], { url: "https://news1.example/story-1", title: "Power back after Omaha squirrel outage", publisher: "news1.example", published: "2026-12-01T18:00:00Z" });
+  assert.equal(merged.customers, 4000, "the larger count");
+  assert.equal(merged.duration_min, 45, "a number beats not reported");
+  assert.equal(merged.updated, "2026-12-03T10:00:00Z");
+  assert.equal(merged.added, "2026-12-02T10:00:00Z", "added never moves");
+  assert.equal(merged.reviewed_by, "Ann", "the approval stays the first reviewer's");
+  assert.equal(readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8"), stableJson(merged));
+  assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), false);
+  const [line] = jsonl(join(dir, "reviews", "2026-12.jsonl"));
+  assert.deepEqual([line.decision, line.id, line.qid, line.reviewer, line.seconds, line.near], ["merge", "20261201-aaaaaa", q.qid, "Bea", 7, ["20261201-aaaaaa"]]);
+  assert.equal(line.articles.length, 4);
+});
+
+test("counts merge as the larger number; a number beats not reported, and not reported beats not checked", async () => {
+  const cases: [unknown, unknown, unknown][] = [
+    [3000, 2000, 3000],
+    [null, 2000, 2000],
+    [undefined, null, null],
+    [undefined, undefined, undefined],
+  ];
+  for (const [was, item_, expected] of cases) {
+    const base = incident("20261201-bbbbbb");
+    const target: Record<string, unknown> = { ...base, customers: was };
+    if (was === undefined) delete target.customers;
+    const q = item(2);
+    const extraction: Record<string, unknown> = { ...q.extraction, customers: item_ };
+    if (item_ === undefined) delete extraction.customers;
+    const dir = dataDir([{ ...q, extraction: extraction as QueueItem["extraction"] }], [target]);
+    await makeStore(dir).merge(q.qid, "20261201-bbbbbb", "Bea", { now });
+    assert.equal(read(incidentFile(dir, "20261201-bbbbbb")).customers, expected, `${String(was)} and ${String(item_)}`);
+  }
+});
+
+test("a merge into an archive row is refused, pointing to the overrides; so is one into a merged, retracted or missing incident", async () => {
+  const q = item(3);
+  const cs1 = incident("cs1-0042", { origin: "cs1", cs1_row: 43 });
+  delete (cs1 as Record<string, unknown>).reviewed_by;
+  const dir = dataDir([q], [cs1, incident("20261201-cccccc", { status: "merged", merged_into: "cs1-0042" }), incident("20261201-dddddd", { status: "retracted", retraction_reason: "not an outage" })]);
+  const store = makeStore(dir);
+  await assert.rejects(store.merge(q.qid, "cs1-0042", "Bea", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /data\/overrides/.test(e.message));
+  await assert.rejects(store.merge(q.qid, "20261201-cccccc", "Bea", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /merged/.test(e.message));
+  await assert.rejects(store.merge(q.qid, "20261201-dddddd", "Bea", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /retracted/.test(e.message));
+  await assert.rejects(store.merge(q.qid, "20261201-eeeeee", "Bea", { now }), (e: unknown) => e instanceof StoreError && e.status === 409);
+  await assert.rejects(store.merge(q.qid, "../../x", "Bea", { now }), (e: unknown) => e instanceof StoreError && e.status === 400);
+  assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), true, "nothing changes");
+  assert.equal(existsSync(join(dir, "reviews")), false);
+});
+
+test("a merge checks the card's version, and one retried after a failure partway writes nothing twice", async () => {
+  const q = item(4);
+  const dir = dataDir([q], [incident("20261201-ffffff")]);
+  const store = makeStore(dir);
+  await assert.rejects(store.merge(q.qid, "20261201-ffffff", "Bea", { now, version: "0123456789abcdef" }), (e: unknown) => e instanceof StoreError && e.status === 409);
+  await store.merge(q.qid, "20261201-ffffff", "Bea", { now });
+  const after = readFileSync(incidentFile(dir, "20261201-ffffff"), "utf8");
+  // As if the queue file's removal had failed, and then the log too.
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  await store.merge(q.qid, "20261201-ffffff", "Bea", { now: new Date("2026-12-03T11:00:00Z") });
+  rmSync(join(dir, "reviews"), { recursive: true });
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  await store.merge(q.qid, "20261201-ffffff", "Bea", { now: new Date("2026-12-03T11:00:00Z") });
+  assert.equal(readFileSync(incidentFile(dir, "20261201-ffffff"), "utf8"), after, "the incident isn't touched again");
+  assert.equal(jsonl(join(dir, "reviews", "2026-12.jsonl")).length, 1);
+  assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), false);
+});
+
+test("near lists published incidents within 50 km and 2 days, nearest first, with what the desk shows of each", async () => {
+  const at = (id: string, lat: number, date = "2026-12-01", over: Record<string, unknown> = {}) => incident(id, { geo: { lat, lon: OMAHA.lon, precision: "city", source: "geonames" }, date, ...over });
+  const dir = dataDir(
+    [],
+    [
+      at("20261201-000003", 41.6), // about 38 km north
+      at("20261201-000001", OMAHA.lat), // here
+      at("20261130-000002", 41.4, "2026-11-30", { cause: "weather", agent: "wind" }), // about 16 km, a day before, another cause
+      at("20261201-000004", 42.0), // about 83 km: too far
+      at("20261128-000005", OMAHA.lat, "2026-11-28"), // three days before: too early
+      at("20261201-000006", OMAHA.lat, "2026-12-01", { status: "merged", merged_into: "20261201-000001" }),
+    ],
+  );
+  const near = await makeStore(dir).near(OMAHA.lat, OMAHA.lon, "2026-12-01");
+  assert.deepEqual(
+    near.map((n) => n.id),
+    ["20261201-000001", "20261130-000002", "20261201-000003"],
+  );
+  assert.deepEqual(near[0], { id: "20261201-000001", km: 0, date: "2026-12-01", title: "Squirrel outage in Omaha", cause: "animal", agent: "squirrel", place: "Omaha, NE, US", customers: 3000, sources: 1 });
+  assert.equal(near[2]?.km, 38.2);
+  assert.deepEqual(
+    (await makeStore(dir).near(OMAHA.lat, OMAHA.lon, "2026-12-01", "animal")).map((n) => n.id),
+    ["20261201-000001", "20261201-000003"],
+    "narrowed to one cause",
+  );
+});

@@ -10,8 +10,8 @@ export type Indexed = { id: string; date: string; cause: string; geo: { lat: num
 export type PublishedIndex = {
   /** Published incidents within 50 km and 2 days of a point and date, of the given cause or any, nearest first. */
   near(lat: number, lon: number, date: string, cause?: string): string[];
-  /** The same, each with its distance in kilometres. */
-  nearby(lat: number, lon: number, date: string, cause?: string): { id: string; km: number }[];
+  /** The same, each with its distance in kilometres and its date (which names the folder its file is in). */
+  nearby(lat: number, lon: number, date: string, cause?: string): { id: string; km: number; date: string }[];
   /** Takes an incident published since the index was built (the desk's own approvals). */
   add(incident: Indexed): void;
 };
@@ -44,12 +44,12 @@ export function indexIncidents(incidents: Indexed[]): PublishedIndex {
   };
   for (const i of incidents) add(i);
   const nearby = (lat: number, lon: number, date: string, cause?: string) => {
-    const found: { id: string; km: number }[] = [];
+    const found: { id: string; km: number; date: string }[] = [];
     for (let d = -NEAR_DAYS; d <= NEAR_DAYS; d++) {
       for (const i of byDate.get(shift(date, d)) ?? []) {
         if (cause !== undefined && i.cause !== cause) continue;
         const km = distanceKm(lat, lon, i.geo.lat, i.geo.lon);
-        if (km <= NEAR_KM) found.push({ id: i.id, km });
+        if (km <= NEAR_KM) found.push({ id: i.id, km, date: i.date });
       }
     }
     return found.sort((a, b) => a.km - b.km || a.id.localeCompare(b.id));
