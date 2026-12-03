@@ -2,18 +2,20 @@
 // sends the seconds the card was on screen, for the review log (T5.2's gate), and the version of the card it was made
 // on, so a card that changed meanwhile is shown again instead of being decided unseen.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { inputFromItem } from "../shared/input.ts";
-import type { QueueEntry, ViaGroup } from "../shared/input.ts";
+import { VIEWS, draftIncident, inView } from "../shared/input.ts";
+import type { QueueEntry, View } from "../shared/input.ts";
 import { ApiError, approve, getMeta, getQueue, reject, rejectMany } from "./api.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
+import { clockSeconds, pauseClock, resumeClock, startClock } from "./clock.ts";
+import type { Clock } from "./clock.ts";
 import { bulkTimes, nextAfter, pruneMarks, unmark } from "./marks.ts";
 import type { Marks } from "./marks.ts";
 import { useKeys } from "./useKeys.ts";
 
-type Filter = ViaGroup | "all";
-const FILTERS: Filter[] = ["news", "tips", "leads", "all"];
-const LABELS: Record<Filter, string> = { news: "News", tips: "Tips", leads: "Leads", all: "All" };
+type Filter = View;
+const FILTERS = VIEWS;
+const LABELS: Record<Filter, string> = { news: "News and tips", leads: "Leads", all: "All" };
 const REASONS: [string, string][] = [
   ["not_outage", "not an outage report"],
   ["duplicate", "a duplicate"],
@@ -28,7 +30,7 @@ const KEYS: [string, string][] = [
   ["R, then 1–5", "reject the card, or every marked card, with a reason"],
   ["X", "mark or unmark the card and go to the next, to reject several at once"],
   ["O", "open the first article"],
-  ["F", "show news, tips, leads or all"],
+  ["F", "show news and tips, the leads, or all"],
   ["Space", "scroll a long card (Shift+Space back)"],
   ["?", "show or hide these keys"],
   ["Esc", "cancel"],
@@ -41,7 +43,7 @@ const MIN_SHOWN_MS = 400;
  * What a reject acts on, fixed when R is pressed: the marked cards, or the card shown (`key`: the card on screen
  * then, which must still be the one on screen when the reason is picked).
  */
-type Rejecting = { qids: string[]; bulk: boolean; key: string; startedAt: number };
+type Rejecting = { qids: string[]; bulk: boolean; key: string };
 /** The card to show after a decision: `ok` when it worked, `failed` when it didn't (the queue reloads either way). */
 type Keep = { ok?: string; failed?: string };
 /** A card as shown: its qid and version. A changed card is a different card to look at. */
@@ -64,8 +66,13 @@ export function App() {
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [reviewer, setReviewer] = useState("");
-  /** Which card is on screen and since when, set as the page commits it (a layout effect, before any key can land). */
-  const shown = useRef({ key: "", at: 0 });
+  /**
+   * Which card is on screen and how long it has been seen, set as the page commits it (a layout effect, before any
+   * key can land). It counts only while the tab is visible, up to 10 minutes.
+   */
+  const clock = useRef<Clock>(startClock("", 0, false));
+  /** The time spent choosing a bulk reject's reason, counted the same way: only while the tab is visible. */
+  const choosing = useRef<Clock>(startClock("", 0, false));
   // A ref as well as state: a second key press must not send a second decision before the page re-renders.
   const sending = useRef(false);
   const loads = useRef(0);
@@ -78,7 +85,7 @@ export function App() {
    */
   const load = useCallback(async (f: Filter, keep?: string): Promise<string[]> => {
     const seq = ++loads.current;
-    const list = await getQueue(f === "all" ? undefined : f);
+    const list = (await getQueue()).filter((q) => inView(q, f));
     if (seq !== loads.current) return [];
     setItems(list);
     setLoaded(true);
@@ -111,10 +118,20 @@ export function App() {
   const current = items[index];
   const currentKey = cardKey(current);
   useLayoutEffect(() => {
-    shown.current = { key: currentKey, at: performance.now() };
+    clock.current = startClock(currentKey, performance.now(), document.visibilityState === "visible");
   }, [currentKey]);
-  /** Seconds the card has been on screen; 0 for a card not yet committed to the screen. */
-  const secondsOn = (q: QueueEntry) => (shown.current.key === cardKey(q) ? (performance.now() - shown.current.at) / 1000 : 0);
+  useEffect(() => {
+    const onVisibility = () => {
+      const now = performance.now();
+      const visible = document.visibilityState === "visible";
+      clock.current = visible ? resumeClock(clock.current, now) : pauseClock(clock.current, now);
+      choosing.current = visible ? resumeClock(choosing.current, now) : pauseClock(choosing.current, now);
+    };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => document.removeEventListener("visibilitychange", onVisibility);
+  }, []);
+  /** Seconds the card has been seen; 0 for a card not yet committed to the screen. */
+  const secondsOn = (q: QueueEntry) => clockSeconds(clock.current, cardKey(q), performance.now());
 
   /** Runs a decision, then reloads the queue (the decision changed it; intake or a git pull may have too). */
   const decide = async (what: () => Promise<string>, keep: Keep) => {
@@ -159,7 +176,7 @@ export function App() {
   const doApprove = () => {
     if (!current || sending.current) return;
     // The card must be the one committed to the screen, and for long enough.
-    if (shown.current.key !== cardKey(current) || secondsOn(current) * 1000 < MIN_SHOWN_MS) {
+    if (clock.current.key !== cardKey(current) || secondsOn(current) * 1000 < MIN_SHOWN_MS) {
       setStatus("That card has only just appeared: read it, then press A again.");
       return;
     }
@@ -169,14 +186,15 @@ export function App() {
       return;
     }
     const card = current;
-    void decide(async () => `Approved as ${(await approve(card, inputFromItem(card), secondsOn(card))).id}.`, { failed: card.qid });
+    void decide(async () => `Approved as ${(await approve(card, draftIncident(card), secondsOn(card))).id}.`, { failed: card.qid });
   };
 
   const startReject = () => {
     if (!current || sending.current) return;
     setHelp(false);
     const bulk = marked.size > 0;
-    setRejecting({ qids: bulk ? [...marked.keys()] : [current.qid], bulk, key: cardKey(current), startedAt: performance.now() });
+    choosing.current = startClock("choosing", performance.now(), document.visibilityState === "visible");
+    setRejecting({ qids: bulk ? [...marked.keys()] : [current.qid], bulk, key: cardKey(current) });
   };
 
   const doReject = (n: number) => {
@@ -187,9 +205,8 @@ export function App() {
     if (rejecting.bulk) {
       // Each card goes with the version it was marked at, so one that changed since is refused (409), not rejected
       // unseen.
-      const choosing = (performance.now() - rejecting.startedAt) / 1000;
       const targets = rejecting.qids;
-      const cards = bulkTimes(markedNow.current, targets, choosing);
+      const cards = bulkTimes(markedNow.current, targets, clockSeconds(choosing.current, "choosing", performance.now()));
       void decide(
         async () => {
           await rejectMany(cards, reason);

@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -7,9 +7,9 @@ import { fileURLToPath } from "node:url";
 import type { QueueItem } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
 import { qidFor } from "@oo/pipeline/intake/queue";
-import { dataDirOf, makeApp } from "../server/index.ts";
+import { dataDirOf, makeApp, reviewerName } from "../server/index.ts";
 import { makeStore, versionOf } from "../server/store.ts";
-import { inputFromItem } from "../shared/input.ts";
+import { draftIncident } from "../shared/input.ts";
 
 const refDir = fileURLToPath(new URL("../../../data/reference/", import.meta.url));
 const item = (n: number): QueueItem => {
@@ -72,17 +72,17 @@ test("the queue comes back as JSON with each card's version, one item by its qid
 test("approve answers { id }, 400 with the errors for an invalid incident, and 409 the second time", async () => {
   const q = item(3);
   const { dir, app: desk } = app(q);
-  const bad = await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: { ...inputFromItem(q), cause: "squirrel" }, seconds: 4, version: v(q) }));
+  const bad = await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: { ...draftIncident(q), cause: "squirrel" }, seconds: 4, version: v(q) }));
   assert.equal(bad.status, 400);
   assert.match(JSON.stringify(await bad.json()), /cause/);
   // Every decision names the version of the card it was made on.
-  assert.equal((await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: inputFromItem(q), seconds: 4 }))).status, 400);
-  assert.equal((await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: inputFromItem(q), seconds: 4, version: "0123456789abcdef" }))).status, 409);
-  const ok = await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: inputFromItem(q), seconds: 4, version: v(q) }));
+  assert.equal((await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: draftIncident(q), seconds: 4 }))).status, 400);
+  assert.equal((await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: draftIncident(q), seconds: 4, version: "0123456789abcdef" }))).status, 409);
+  const ok = await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: draftIncident(q), seconds: 4, version: v(q) }));
   assert.equal(ok.status, 200);
   const { id } = (await ok.json()) as { id: string };
   assert.ok(existsSync(join(dir, "incidents", "2026", "12", `${id}.json`)));
-  assert.equal((await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: inputFromItem(q), seconds: 1, version: v(q) }))).status, 409);
+  assert.equal((await desk.request(`/api/queue/${q.qid}/approve`, post({ incident: draftIncident(q), seconds: 1, version: v(q) }))).status, 409);
 });
 
 test("reject answers 204, one card or many, and 400 for a reason not on the list", async () => {
@@ -139,4 +139,22 @@ test("seconds must be a number of seconds; a body that isn't JSON is 400, a brok
   const broken = await desk.request("/api/queue", { headers: local });
   assert.equal(broken.status, 500);
   assert.match(((await broken.json()) as { error: string }).error, /queue\/q-0123456789\.json/);
+});
+
+test("time on a card is capped at 10 minutes, so a card left open over lunch doesn't skew the log", async () => {
+  const q = item(9);
+  const { dir, app: desk } = app(q);
+  assert.equal((await desk.request(`/api/queue/${q.qid}/reject`, post({ reason: "other", seconds: 3600, version: v(q) }))).status, 204);
+  // The server logs under this month, whichever it is: read the one log it wrote.
+  const [log, ...more] = readdirSync(join(dir, "reviews"));
+  assert.deepEqual(more, []);
+  const line = JSON.parse(readFileSync(join(dir, "reviews", log ?? ""), "utf8").trim().split("\n").at(-1) ?? "{}");
+  assert.equal(line.seconds, 600);
+});
+
+test("the reviewer is a person: an empty name or auto, kept for records published without review, stops the desk", () => {
+  assert.equal(reviewerName("  Ann Reviewer \n"), "Ann Reviewer");
+  assert.throws(() => reviewerName(""), /git config user.name/);
+  assert.throws(() => reviewerName("auto"), /auto/);
+  assert.throws(() => reviewerName(" Auto "), /auto/);
 });

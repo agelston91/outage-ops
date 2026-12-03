@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { ID_PATTERN } from "./ids.ts";
-import { IncidentObject, IsoDateOrTime } from "./incident.ts";
-import { CONFIDENCES } from "./queue.ts";
+import { HttpUrl, IncidentObject, IsoDateOrTime } from "./incident.ts";
+import { CONFIDENCES, ExtractorSchema } from "./queue.ts";
 
 /** Why a reviewer turns a candidate down (the desk's keys 1 to 5). */
 export const REJECT_REASONS = ["not_outage", "duplicate", "not_enough_info", "out_of_scope", "other"] as const;
@@ -13,12 +13,14 @@ export type ReviewDecision = (typeof REVIEW_DECISIONS)[number];
 
 /**
  * The incident a reviewer approves, as the desk sends it: an Incident without the fields the desk sets itself (id,
- * status, origin, updated and reviewed_by) or that belong to other paths (merged_into, retraction_reason, cs1_row).
+ * status, origin, added, updated and reviewed_by) or that belong to other paths (merged_into, retraction_reason,
+ * cs1_row).
  */
 export const IncidentInputSchema = IncidentObject.omit({
   id: true,
   status: true,
   origin: true,
+  added: true,
   updated: true,
   reviewed_by: true,
   merged_into: true,
@@ -45,20 +47,30 @@ export const ReviewLineSchema = z
     id: Id.optional(),
     /** A reject's reason (one of REJECT_REASONS), or a retraction's own words. */
     reason: z.string().min(1).optional(),
-    /** From the card being shown to the decision; a bulk reject shares its time among its cards. */
-    seconds: z.number().nonnegative().optional(),
+    /** The time the card was selected and the tab visible, at most 600; a bulk reject logs each card's own. */
+    seconds: z.number().nonnegative().max(600).optional(),
     /** How the item's first article reached intake. */
     via: z.enum(["gdelt", "rss", "tip", "lead"]).optional(),
-    /** The model and prompt that read the item, when intake recorded them. */
-    extractor: z.strictObject({ model: z.string().min(1), prompt: z.string().min(1) }).optional(),
+    /** Every setup that read the item's stories, when intake recorded them. */
+    extractors: z.array(ExtractorSchema).optional(),
     confidence: z.number().min(0).max(1).optional(),
     /** The geocode's confidence. */
     geocode: z.enum(CONFIDENCES).optional(),
-    /** Distinct sites among the item's articles. */
-    domains: z.number().int().nonnegative().optional(),
-    possible_duplicates: z.number().int().nonnegative().optional(),
+    /** The item's articles, without quotes: T5.2 counts copy groups and registrable domains from them itself. */
+    articles: z
+      .array(
+        z.strictObject({
+          url: HttpUrl,
+          title: z.string().min(1),
+          published: IsoDateOrTime.optional(),
+          via: z.enum(["gdelt", "rss", "tip", "lead"]),
+        }),
+      )
+      .optional(),
+    /** Published incidents (ids) and open queue items (qids), of any cause, within 50 km and 2 days at the decision. */
+    near: z.array(z.union([Id, z.string().regex(/^q-[0-9a-f]{10}$/)])).optional(),
     flags: z.array(z.string()).optional(),
-    /** The extracted fields the reviewer changed before approving (or, for a correction, the fields corrected). */
+    /** The draft's fields the reviewer changed before approving (diffIncident), or a correction's fields. */
     changed: z.array(z.string().min(1)).optional(),
   })
   .superRefine((l, ctx) => {

@@ -8,8 +8,11 @@ import { ReviewLineSchema, loadReference, makeIncidentSchema } from "@oo/schema"
 import type { QueueItem } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
 import { qidFor } from "@oo/pipeline/intake/queue";
-import { changedFields, inputFromItem, queueOrder } from "../shared/input.ts";
+import { diffIncident, draftIncident, inView, queueOrder } from "../shared/input.ts";
 import { StoreError, makeStore, versionOf } from "../server/store.ts";
+
+/** The extractor every test item was read by. */
+const extractors = [{ model: "claude-sonnet-5-5", effort: "low", prompt: "extract-v1", prompt_sha256: "c".repeat(64) }];
 
 const refDir = fileURLToPath(new URL("../../../data/reference/", import.meta.url));
 const ref = loadReference(refDir);
@@ -24,7 +27,7 @@ const item = (n: number, over: Partial<QueueItem> = {}): QueueItem => {
       { url: canonical, canonical, title: `Squirrel knocks out power in Omaha (${n})`, publisher: `news${n}.example`, published: "2026-12-01T12:00:00Z", via: "gdelt" },
       { url: `https://copy${n}.example/x`, canonical: `https://copy${n}.example/x`, title: `Squirrel knocks out power in Omaha (${n})`, publisher: `copy${n}.example`, via: "gdelt" },
     ],
-    extractor: { model: "claude-sonnet-5-5", prompt: "extract-v1" },
+    extractors,
     extraction: {
       is_power_outage: true,
       cause: "animal",
@@ -68,7 +71,7 @@ test("approve writes a valid published incident, logs the decision and removes t
   const q = item(1);
   const dir = dataDir(q);
   const store = makeStore(dir);
-  const id = await store.approve(q.qid, inputFromItem(q), "Ann Reviewer", { seconds: 12.5, now });
+  const id = await store.approve(q.qid, draftIncident(q), "Ann Reviewer", { seconds: 12.5, now });
   assert.match(id, /^20261201-[0-9a-f]{6}$/);
   const file = join(dir, "incidents", "2026", "12", `${id}.json`);
   const incident = makeIncidentSchema(ref).parse(JSON.parse(readFileSync(file, "utf8")));
@@ -77,6 +80,7 @@ test("approve writes a valid published incident, logs the decision and removes t
   assert.equal(incident.origin, "intake");
   assert.equal(incident.reviewed_by, "Ann Reviewer");
   assert.equal(incident.updated, "2026-12-03T10:00:00Z");
+  assert.equal(incident.added, "2026-12-03T10:00:00Z", "first published now, to the second");
   assert.equal(incident.customers, 4000);
   assert.equal(incident.duration_min, null);
   assert.deepEqual(
@@ -93,11 +97,14 @@ test("approve writes a valid published incident, logs the decision and removes t
     id,
     seconds: 12.5,
     via: "gdelt",
-    extractor: { model: "claude-sonnet-5-5", prompt: "extract-v1" },
+    extractors,
     confidence: 0.9,
     geocode: "high",
-    domains: 2,
-    possible_duplicates: 0,
+    articles: [
+      { url: "https://news1.example/story-1", title: "Squirrel knocks out power in Omaha (1)", published: "2026-12-01T12:00:00Z", via: "gdelt" },
+      { url: "https://copy1.example/x", title: "Squirrel knocks out power in Omaha (1)", via: "gdelt" },
+    ],
+    near: [],
     flags: [],
     changed: [],
   });
@@ -107,22 +114,19 @@ test("approve writes a valid published incident, logs the decision and removes t
 test("approve records which extracted fields the reviewer changed", async () => {
   const q = item(2);
   const dir = dataDir(q);
-  const input = { ...inputFromItem(q), customers: 6500, place: { city: "Bellevue", region: "NE", country: "US" }, geo: { lat: 41.137, lon: -95.914, precision: "point" as const, source: "manual" as const } };
+  // Bellevue is about 13 km from Omaha's point: more than the 10 km a moved pin may go unremarked.
+  const input = { ...draftIncident(q), customers: 6500, place: { city: "Bellevue", region: "NE", country: "US" }, geo: { lat: 41.137, lon: -95.914, precision: "point" as const, source: "manual" as const } };
   const id = await makeStore(dir).approve(q.qid, input, "Ann", { now });
   const [line] = jsonl(join(dir, "reviews", "2026-12.jsonl"));
-  assert.deepEqual(line.changed, ["place", "customers", "geo"]);
+  assert.deepEqual(line.changed, ["place", "geo", "customers"]);
   assert.equal(line.id, id);
-  // "Not checked" (absent) and "not reported" (null) are different answers.
-  const unchecked = inputFromItem(q);
-  delete unchecked.duration_min;
-  assert.deepEqual(changedFields(q, unchecked), ["duration_min"]);
 });
 
 test("approve with cause \"squirrel\" is refused with the schema's errors and leaves the queue file alone", async () => {
   const q = item(3);
   const dir = dataDir(q);
   const store = makeStore(dir);
-  await assert.rejects(store.approve(q.qid, { ...inputFromItem(q), cause: "squirrel" } as never, "Ann", { now }), (e: unknown) => {
+  await assert.rejects(store.approve(q.qid, { ...draftIncident(q), cause: "squirrel" } as never, "Ann", { now }), (e: unknown) => {
     assert.ok(e instanceof StoreError);
     assert.equal(e.status, 400);
     assert.match(e.message, /cause/);
@@ -132,7 +136,7 @@ test("approve with cause \"squirrel\" is refused with the schema's errors and le
   assert.equal(existsSync(join(dir, "incidents")), false);
   assert.equal(existsSync(join(dir, "reviews")), false);
   // A published incident needs its place on the map.
-  const nowhere = inputFromItem(q);
+  const nowhere = draftIncident(q);
   delete nowhere.geo;
   await assert.rejects(store.approve(q.qid, nowhere, "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 400 && /geo/.test(e.message));
 });
@@ -141,8 +145,8 @@ test("approving the same qid twice gives 409 the second time; so does a qid that
   const q = item(4);
   const dir = dataDir(q);
   const store = makeStore(dir);
-  await store.approve(q.qid, inputFromItem(q), "Ann", { now });
-  await assert.rejects(store.approve(q.qid, inputFromItem(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409);
+  await store.approve(q.qid, draftIncident(q), "Ann", { now });
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409);
   await assert.rejects(store.reject("q-0000000000", "other", "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409);
   // A qid that isn't one is refused before it can name a path.
   await assert.rejects(store.reject("../../etc/passwd", "other", "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 400);
@@ -190,28 +194,82 @@ test("a tip or a lead keeps its origin on approval", async () => {
   const tip = item(12);
   tip.articles = tip.articles.map((a) => ({ ...a, via: "tip" as const }));
   const dir = dataDir(tip);
-  const id = await makeStore(dir).approve(tip.qid, inputFromItem(tip), "Ann", { now });
+  const id = await makeStore(dir).approve(tip.qid, draftIncident(tip), "Ann", { now });
   assert.equal(JSON.parse(readFileSync(join(dir, "incidents", "2026", "12", `${id}.json`), "utf8")).origin, "tip");
 });
 
-test("the list shows news before tips and leads, flagged first and then newest within each, and can show one kind", async () => {
-  const lead = (n: number, flags: string[] = []) => {
-    const q = item(n, { flags, created: `2026-12-0${n % 9}T00:00:00Z` });
-    q.articles = q.articles.map((a) => ({ ...a, via: "lead" as const }));
-    return q;
-  };
+test("the list puts news and tips together before the leads, flagged first and then newest within each", async () => {
+  const via = (q: QueueItem, how: "lead" | "tip") => ({ ...q, articles: q.articles.map((a) => ({ ...a, via: how })) });
+  const lead = (n: number, flags: string[] = []) => via(item(n, { flags, created: `2026-12-0${n % 9}T00:00:00Z` }), "lead");
   const news = (n: number, flags: string[] = [], day = 1) => item(n, { flags, created: `2026-12-0${day}T00:00:00Z` });
-  const all = [lead(21, ["geocode_low"]), news(22, [], 1), lead(23), news(24, ["low_confidence"], 1), news(25, [], 2)];
+  const tip = via(item(26, { created: "2026-12-03T00:00:00Z" }), "tip");
+  const all = [lead(21, ["geocode_low"]), news(22, [], 1), lead(23), news(24, ["low_confidence"], 1), news(25, [], 2), tip];
+  const [l21, n22, l23, n24, n25, t26] = all as [QueueItem, QueueItem, QueueItem, QueueItem, QueueItem, QueueItem];
+  const expected = [n24, t26, n25, n22, l21, l23].map((q) => q.qid);
   assert.deepEqual(
     queueOrder(all).map((q) => q.qid),
-    [all[3], all[4], all[1], all[0], all[2]].map((q) => q?.qid),
+    expected,
+    "a tip sorts among the news by its time; leads come last",
   );
-  const store = makeStore(dataDir(...all));
   assert.deepEqual(
-    (await store.list("leads")).map((q) => q.qid),
-    [all[0], all[2]].map((q) => q?.qid),
+    (await makeStore(dataDir(...all)).list()).map((q) => q.qid),
+    expected,
   );
-  assert.equal((await store.list()).length, 5);
+  assert.deepEqual(
+    queueOrder(all)
+      .filter((q) => inView(q, "news"))
+      .map((q) => q.qid),
+    [n24, t26, n25, n22].map((q) => q.qid),
+    "the News and tips view",
+  );
+  assert.deepEqual(
+    all.filter((q) => inView(q, "leads")).map((q) => q.qid),
+    [l21, l23].map((q) => q.qid),
+  );
+  assert.equal(all.filter((q) => inView(q, "all")).length, 6);
+});
+
+test("near lists published incidents and open queue items of any cause within 50 km and 2 days, nearest first", async () => {
+  const q = item(40);
+  // An open queue item of another cause 5 km away the same day, one 300 km away, and one three days later.
+  const at = (n: number, lat: number, lon: number, date: string) =>
+    item(n, {
+      extraction: { ...item(n).extraction, cause: "vehicle", agent: undefined, date },
+      geocode: { confidence: "high", geo: { lat, lon, precision: "city", source: "geonames" }, candidates: [] },
+    });
+  const close = at(41, 41.3, -95.94, "2026-12-01");
+  const far = at(42, 39.0, -96.0, "2026-12-01");
+  const late = at(43, 41.25, -95.94, "2026-12-04");
+  const dir = dataDir(q, close, far, late);
+  // A published weather incident 1 km away the day before, and a merged one, which doesn't count.
+  const incident = (id: string, status: string, lat: number) => ({ id, status, ...(status === "merged" ? { merged_into: "20261130-aaaaaa" } : {}), date: "2026-11-30", cause: "weather", geo: { lat, lon: -95.94, precision: "city", source: "geonames" } });
+  mkdirSync(join(dir, "incidents", "2026", "11"), { recursive: true });
+  writeFileSync(join(dir, "incidents", "2026", "11", "20261130-aaaaaa.json"), stableJson(incident("20261130-aaaaaa", "published", 41.265)));
+  writeFileSync(join(dir, "incidents", "2026", "11", "20261130-bbbbbb.json"), stableJson(incident("20261130-bbbbbb", "merged", 41.256)));
+  await makeStore(dir).reject(q.qid, "duplicate", "Ann", { now });
+  const [line] = jsonl(join(dir, "reviews", "2026-12.jsonl"));
+  assert.deepEqual(line.near, ["20261130-aaaaaa", close.qid]);
+});
+
+test("approve refuses a US region that isn't a state code, and keeps added when the same approve is retried", async () => {
+  const q = item(44);
+  const dir = dataDir(q);
+  const store = makeStore(dir);
+  await assert.rejects(store.approve(q.qid, { ...draftIncident(q), place: { city: "Omaha", region: "Nebraska", country: "US" } }, "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 400 && /region/.test(e.message));
+  const id = await store.approve(q.qid, draftIncident(q), "Ann", { now });
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  await store.approve(q.qid, draftIncident(q), "Ann", { now: new Date("2026-12-03T11:00:00Z") });
+  const incident = JSON.parse(readFileSync(join(dir, "incidents", "2026", "12", `${id}.json`), "utf8"));
+  assert.deepEqual([incident.added, incident.updated], ["2026-12-03T10:00:00Z", "2026-12-03T10:00:00Z"], "a retry finishes the first approve; it doesn't publish again");
+});
+
+test("the draft's diff is what changed: unchanged as it stands, and a moved count or pin shows", () => {
+  const q = item(45);
+  assert.deepEqual(diffIncident(draftIncident(q), draftIncident(q)), []);
+  // "Not checked" (absent) and "not reported" (null) are different answers.
+  const unchecked = draftIncident(q);
+  delete unchecked.duration_min;
+  assert.deepEqual(diffIncident(draftIncident(q), unchecked), ["duration_min"]);
 });
 
 test("every card carries its file's version; a decision on a card that changed since it was shown is refused", async () => {
@@ -225,7 +283,7 @@ test("every card carries its file's version; a decision on a card that changed s
   const updated = { ...q, articles: [...q.articles, { url: "https://later.example/y", canonical: "https://later.example/y", title: "Power back after squirrel outage", via: "gdelt" as const }] };
   writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(updated));
   const stale = shown?.version;
-  await assert.rejects(store.approve(q.qid, inputFromItem(q), "Ann", { now, version: stale }), (e: unknown) => e instanceof StoreError && e.status === 409 && /changed/.test(e.message));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now, version: stale }), (e: unknown) => e instanceof StoreError && e.status === 409 && /changed/.test(e.message));
   await assert.rejects(store.reject(q.qid, "other", "Ann", { now, version: stale }), (e: unknown) => e instanceof StoreError && e.status === 409);
   await assert.rejects(store.rejectMany([{ qid: q.qid, version: stale }], "other", "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409);
   assert.equal(existsSync(join(dir, "incidents")), false);
@@ -234,7 +292,7 @@ test("every card carries its file's version; a decision on a card that changed s
   // The page reloads and shows the card as it is now; that version is accepted.
   const [now2] = await store.list();
   assert.notEqual(now2?.version, stale);
-  const id = await store.approve(q.qid, inputFromItem(updated), "Ann", { now, version: now2?.version });
+  const id = await store.approve(q.qid, draftIncident(updated), "Ann", { now, version: now2?.version });
   assert.equal(JSON.parse(readFileSync(join(dir, "incidents", "2026", "12", `${id}.json`), "utf8")).sources.length, 3);
 });
 
@@ -244,27 +302,34 @@ test("an approve retried after a failure partway finishes the job without writin
   const store = makeStore(dir);
   const queueFile = join(dir, "queue", `${q.qid}.json`);
   const log = join(dir, "reviews", "2026-12.jsonl");
-  const id = await store.approve(q.qid, inputFromItem(q), "Ann", { now });
+  const id = await store.approve(q.qid, draftIncident(q), "Ann", { now });
   // As if the review line had failed: the incident is written, the queue file is still there, nothing is logged.
   rmSync(log);
   writeFileSync(queueFile, stableJson(q));
-  assert.equal(await store.approve(q.qid, inputFromItem(q), "Ann", { now: new Date("2026-12-03T10:05:00Z") }), id);
+  assert.equal(await store.approve(q.qid, draftIncident(q), "Ann", { now: new Date("2026-12-03T10:05:00Z") }), id);
   assert.equal(jsonl(log).length, 1);
   assert.equal(existsSync(queueFile), false);
+  // A desk started afresh reads the first try's incident as published; it isn't near itself.
+  rmSync(log);
+  writeFileSync(queueFile, stableJson(q));
+  const restarted = makeStore(dir);
+  restarted.prepare();
+  await restarted.approve(q.qid, draftIncident(q), "Ann", { now });
+  assert.deepEqual(jsonl(log)[0]?.near, []);
   // As if removing the queue file had failed: the incident and its review line are there.
   writeFileSync(queueFile, stableJson(q));
-  assert.equal(await store.approve(q.qid, inputFromItem(q), "Ann", { now }), id);
+  assert.equal(await store.approve(q.qid, draftIncident(q), "Ann", { now }), id);
   assert.equal(jsonl(log).length, 1, "the approve is logged once");
   assert.equal(existsSync(queueFile), false);
   // A different incident under that id is another story on the same day: still 409.
   writeFileSync(queueFile, stableJson(q));
-  await assert.rejects(store.approve(q.qid, { ...inputFromItem(q), customers: 9999 }, "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /already exists/.test(e.message));
+  await assert.rejects(store.approve(q.qid, { ...draftIncident(q), customers: 9999 }, "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /already exists/.test(e.message));
 });
 
 test("a review line that can't be written stops an approve before it writes anything", async () => {
   const q = item(32);
   const dir = dataDir(q);
-  await assert.rejects(makeStore(dir).approve(q.qid, inputFromItem(q), "Ann", { now, seconds: Number.POSITIVE_INFINITY }));
+  await assert.rejects(makeStore(dir).approve(q.qid, draftIncident(q), "Ann", { now, seconds: Number.POSITIVE_INFINITY }));
   assert.equal(existsSync(join(dir, "incidents")), false);
   assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), true);
 });
@@ -274,7 +339,7 @@ test("an approve whose review line can't be written takes its incident back", as
   const dir = dataDir(q);
   // A folder where the month's log should be: reading it fails, as a locked file would.
   mkdirSync(join(dir, "reviews", "2026-12.jsonl"), { recursive: true });
-  await assert.rejects(makeStore(dir).approve(q.qid, inputFromItem(q), "Ann", { now }));
+  await assert.rejects(makeStore(dir).approve(q.qid, draftIncident(q), "Ann", { now }));
   assert.deepEqual(readdirSync(join(dir, "incidents", "2026", "12")), [], "no incident without its review line");
   assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), true);
 });
@@ -296,7 +361,7 @@ test("decisions sent at the same moment are made one at a time, and none loses a
   const dir = dataDir(...items);
   const store = makeStore(dir);
   const [a, b, c] = items as [QueueItem, QueueItem, QueueItem];
-  await Promise.all([store.reject(a.qid, "not_outage", "Ann", { now }), store.approve(b.qid, inputFromItem(b), "Ann", { now }), store.reject(c.qid, "duplicate", "Ann", { now }), store.list()]);
+  await Promise.all([store.reject(a.qid, "not_outage", "Ann", { now }), store.approve(b.qid, draftIncident(b), "Ann", { now }), store.reject(c.qid, "duplicate", "Ann", { now }), store.list()]);
   assert.equal(jsonl(join(dir, "rejected", "2026-12.jsonl")).length, 4);
   assert.deepEqual(jsonl(join(dir, "reviews", "2026-12.jsonl")).map((l) => l.decision).sort(), ["approve", "reject", "reject"]);
   assert.deepEqual(readdirSync(join(dir, "queue")), []);

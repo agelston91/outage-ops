@@ -10,13 +10,13 @@ import type { Context } from "hono";
 import { REJECT_REASONS } from "@oo/schema";
 import type { IncidentInput, RejectReason } from "@oo/schema";
 import { isMainModule } from "@oo/pipeline/main";
-import { VIA_GROUPS } from "../shared/input.ts";
-import type { ViaGroup } from "../shared/input.ts";
 import { StoreError, makeStore } from "./store.ts";
 import type { Store } from "./store.ts";
 
 export const HOST = "127.0.0.1";
 export const PORT = 4322;
+/** The most time one card can log. */
+export const MAX_SECONDS = 600;
 
 const TYPES: Record<string, string> = {
   ".html": "text/html; charset=utf-8",
@@ -80,12 +80,15 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     return c.json({ error: (error as Error).message }, 500);
   });
 
-  /** Seconds on the card, to a tenth: left out, or a number of seconds, 0 or more. */
+  /**
+   * Seconds on the card, to a tenth: left out, or a number of seconds, 0 or more, capped at 10 minutes (the page caps
+   * them too), so a card left open over lunch doesn't skew the log.
+   */
   const secondsOf = (value: unknown): { seconds?: number } => {
     if (value === undefined) return {};
     const seconds = typeof value === "number" ? Math.round(value * 10) / 10 : Number.NaN;
     if (!Number.isFinite(seconds) || seconds < 0) throw new StoreError(400, "seconds is the time on the card, a number of seconds, 0 or more");
-    return { seconds };
+    return { seconds: Math.min(seconds, MAX_SECONDS) };
   };
   /** The card's version as the queue listed it: every decision names the version it was made on. */
   const versionOf = (value: unknown): string => {
@@ -111,11 +114,8 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
 
   app.get("/api/meta", (c) => c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS }));
 
-  app.get("/api/queue", async (c) => {
-    const via = c.req.query("via");
-    if (via !== undefined && !(VIA_GROUPS as readonly string[]).includes(via)) throw new StoreError(400, `via is one of ${VIA_GROUPS.join(", ")}`);
-    return c.json(await store.list(via as ViaGroup | undefined));
-  });
+  // The whole queue in the desk's order; the page shows one view of it at a time.
+  app.get("/api/queue", async (c) => c.json(await store.list()));
 
   app.post("/api/queue/reject", async (c) => {
     const body = await bodyOf(c);
@@ -159,16 +159,26 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
   return app;
 }
 
-/** The reviewer's name for the review log and reviewed_by: git config user.name. */
+/**
+ * The reviewer as the log and reviewed_by record them: a person's name. Empty won't do, and neither will "auto",
+ * which is kept for records published without review (T5.2).
+ */
+export function reviewerName(raw: string): string {
+  const name = raw.trim();
+  if (!name) throw new Error('Set the name the review log records first: git config user.name "Your Name"');
+  if (name.toLowerCase() === "auto") throw new Error('"auto" is kept for records published without review: set your own name with git config user.name "Your Name"');
+  return name;
+}
+
+/** The reviewer: git config user.name, checked by reviewerName. */
 export function gitUserName(cwd: string): string {
   let name = "";
   try {
-    name = execFileSync("git", ["config", "user.name"], { cwd, encoding: "utf8" }).trim();
+    name = execFileSync("git", ["config", "user.name"], { cwd, encoding: "utf8" });
   } catch {
     // not set
   }
-  if (!name) throw new Error('Set the name the review log records first: git config user.name "Your Name"');
-  return name;
+  return reviewerName(name);
 }
 
 /**
@@ -201,7 +211,9 @@ if (isMainModule(import.meta.url)) {
     const reviewer = gitUserName(root);
     // npm runs scripts from the repo's root; INIT_CWD is where the command was typed.
     const dataDir = dataDirOf(process.argv.slice(2), root, process.env.INIT_CWD ?? process.cwd(), process.env);
-    const app = makeApp(makeStore(dataDir), { reviewer, webDir: join(root, "packages/review/dist") });
+    const store = makeStore(dataDir);
+    store.prepare();
+    const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist") });
     serve({ fetch: app.fetch, hostname: HOST, port: PORT }, (info) => {
       console.log(`Review desk: http://${HOST}:${info.port}/ (reviewing as ${reviewer}, data in ${dataDir}). Ctrl+C stops it.`);
     });

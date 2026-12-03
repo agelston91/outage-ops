@@ -75,7 +75,7 @@ News intake only queues candidates; a person publishes them. The review desk run
 npm run review
 ```
 
-It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer only. It records your `git config user.name` as the reviewer, so set that first (`git config user.name "Your Name"`). Ctrl+C stops it.
+It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer only. It records your `git config user.name` as the reviewer, so set that first (`git config user.name "Your Name"`; `auto` is kept for records published without review). Ctrl+C stops it.
 
 | Key | Does |
 | --- | --- |
@@ -84,16 +84,16 @@ It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer
 | R, then 1–5 | reject the card, or every marked card, with a reason: not an outage, a duplicate, not enough to go on, out of scope, other |
 | X | mark or unmark the card and go to the next, to reject several at once |
 | O | open the first article |
-| F | show news, tips, leads or all (news first: the backfill's 291 leads come after) |
+| F | show news and tips (the default), the leads, or all (the backfill's 291 leads come after the news) |
 | Space | scroll a long card (Shift+Space back) |
 | ? | show the keys |
 | Esc | cancel |
 
 A card shows its flags and any published incident it may repeat, every headline with its outlet and date, what the model read and the quotes it read it from, and where it was placed. One without a date, a country or a point on the map can't be approved as it stands; editing arrives with T4.2. A held key acts once (only J, K and the arrows repeat), and A waits until a card has been on screen for a moment, so a held or doubled A can't approve the card behind. If a card changed after the desk showed it (intake added to the outage, or a `git pull` brought a change), the desk refuses the decision, reloads, and shows the card as it is now.
 
-- **Approve** writes the incident to `data/incidents/YYYY/MM/<id>.json`, published, and deletes the queue file.
+- **Approve** writes the incident to `data/incidents/YYYY/MM/<id>.json`, published, with `added` (when it was first published) and `updated` set to now, and deletes the queue file. A US incident needs a state code as its region.
 - **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.
-- **Every decision** adds a line to the review log, `data/reviews/<YYYY-MM>.jsonl`: who, when, the decision and reason, the seconds the card was shown, how the item arrived, the extractor's version and confidence, the geocode's confidence, how many sites reported it, its flags, and which extracted fields you changed. It is public in the repository (not on the site) and holds no evidence quotes. T5.2 reads it to judge which items could one day skip review.
+- **Every decision** adds a line to the review log, `data/reviews/<YYYY-MM>.jsonl`: who, when, the decision and reason, the seconds the card was on screen (only while the tab was visible, at most 10 minutes), how the item arrived, which model, effort and prompt read it, its confidence, the geocode's confidence, its articles, the incidents and queue items near it, its flags, and which fields you changed from the draft the desk filled in. It is public in the repository (not on the site) and holds no evidence quotes. T5.2 reads it to judge which items could one day skip review.
 
 Your decisions reach the site when you commit and push them:
 

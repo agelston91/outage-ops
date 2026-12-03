@@ -105,12 +105,10 @@ export function QueueCard({ item, marked }: { item: QueueItem; marked: boolean }
           <dd>
             {e.fire ? "fire" : "no fire"}, {e.deaths === undefined ? "no deaths reported" : `${e.deaths} died`}
           </dd>
-          {item.extractor ? (
+          {item.extractors?.length ? (
             <>
               <dt>Read by</dt>
-              <dd>
-                {item.extractor.model}, {item.extractor.prompt}
-              </dd>
+              <dd>{item.extractors.map((x) => `${x.model} (${x.effort} effort), ${x.prompt}`).join("; ")}</dd>
             </>
           ) : null}
         </dl>

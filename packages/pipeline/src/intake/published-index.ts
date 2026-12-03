@@ -1,10 +1,20 @@
-// Published incidents by date, to find the ones a new candidate may repeat (and, in T4.2, the desk's "near" list).
+// Published incidents by date: the ones a new candidate may repeat (intake), and the review desk's "near" list.
+import { readdirSync, readFileSync } from "node:fs";
+import type { Dirent } from "node:fs";
 import { join } from "node:path";
 import { publishedIncidents, readIncidents } from "../build/site-data.ts";
-import type { Published } from "../build/types.ts";
 
-/** Published incidents with the given cause within 50 km and 2 days of a point and date, nearest first. */
-export type PublishedIndex = { near(lat: number, lon: number, date: string, cause: string): string[] };
+/** As much of a published incident as the index needs. */
+export type Indexed = { id: string; date: string; cause: string; geo: { lat: number; lon: number } };
+
+export type PublishedIndex = {
+  /** Published incidents within 50 km and 2 days of a point and date, of the given cause or any, nearest first. */
+  near(lat: number, lon: number, date: string, cause?: string): string[];
+  /** The same, each with its distance in kilometres. */
+  nearby(lat: number, lon: number, date: string, cause?: string): { id: string; km: number }[];
+  /** Takes an incident published since the index was built (the desk's own approvals). */
+  add(incident: Indexed): void;
+};
 
 export const NEAR_KM = 50;
 export const NEAR_DAYS = 2;
@@ -20,25 +30,65 @@ export function distanceKm(lat1: number, lon1: number, lat2: number, lon2: numbe
 
 const shift = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * DAY_MS).toISOString().slice(0, 10);
 
-export function indexIncidents(incidents: Published[]): PublishedIndex {
-  const byDate = new Map<string, Published[]>();
-  for (const i of incidents) byDate.set(i.date, [...(byDate.get(i.date) ?? []), i]);
-  return {
-    near(lat, lon, date, cause) {
-      const found: { id: string; km: number }[] = [];
-      for (let d = -NEAR_DAYS; d <= NEAR_DAYS; d++) {
-        for (const i of byDate.get(shift(date, d)) ?? []) {
-          if (i.cause !== cause) continue;
-          const km = distanceKm(lat, lon, i.geo.lat, i.geo.lon);
-          if (km <= NEAR_KM) found.push({ id: i.id, km });
-        }
+/** Whole days between two YYYY-MM-DD dates, either way round. */
+export const daysApart = (a: string, b: string) => Math.abs(Date.parse(`${a}T00:00:00Z`) - Date.parse(`${b}T00:00:00Z`)) / DAY_MS;
+
+export function indexIncidents(incidents: Indexed[]): PublishedIndex {
+  const byDate = new Map<string, Indexed[]>();
+  const ids = new Set<string>();
+  /** Each incident once, whoever adds it. */
+  const add = (i: Indexed) => {
+    if (ids.has(i.id)) return;
+    ids.add(i.id);
+    byDate.set(i.date, [...(byDate.get(i.date) ?? []), i]);
+  };
+  for (const i of incidents) add(i);
+  const nearby = (lat: number, lon: number, date: string, cause?: string) => {
+    const found: { id: string; km: number }[] = [];
+    for (let d = -NEAR_DAYS; d <= NEAR_DAYS; d++) {
+      for (const i of byDate.get(shift(date, d)) ?? []) {
+        if (cause !== undefined && i.cause !== cause) continue;
+        const km = distanceKm(lat, lon, i.geo.lat, i.geo.lon);
+        if (km <= NEAR_KM) found.push({ id: i.id, km });
       }
-      return found.sort((a, b) => a.km - b.km || a.id.localeCompare(b.id)).map((f) => f.id);
-    },
+    }
+    return found.sort((a, b) => a.km - b.km || a.id.localeCompare(b.id));
+  };
+  return {
+    near: (lat, lon, date, cause) => nearby(lat, lon, date, cause).map((f) => f.id),
+    nearby,
+    add,
   };
 }
 
-/** The published incidents under <dataDir>/incidents, checked as npm run validate checks them. */
+/** The published incidents under <dataDir>/incidents, checked as npm run validate checks them (intake). */
 export function buildPublishedIndex(dataDir: string, referenceDir = join(dataDir, "reference")): PublishedIndex {
   return indexIncidents(publishedIncidents(readIncidents(dataDir, referenceDir)));
+}
+
+/**
+ * The same, read without validating each file (a tenth of the time: the desk builds it when it starts, and npm run
+ * validate checks the files). A file that isn't a published incident with a date, cause and point is left out.
+ */
+export function indexPublishedFiles(dataDir: string): PublishedIndex {
+  const found: Indexed[] = [];
+  let entries: Dirent[] = [];
+  try {
+    entries = readdirSync(join(dataDir, "incidents"), { recursive: true, withFileTypes: true });
+  } catch {
+    // no incidents yet
+  }
+  for (const entry of entries) {
+    if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
+    let i: Partial<Indexed> & { status?: string };
+    try {
+      i = JSON.parse(readFileSync(join(entry.parentPath, entry.name), "utf8")) as typeof i;
+    } catch {
+      continue;
+    }
+    if (i.status !== "published" || typeof i.id !== "string" || typeof i.date !== "string" || typeof i.cause !== "string") continue;
+    if (typeof i.geo?.lat !== "number" || typeof i.geo.lon !== "number") continue;
+    found.push({ id: i.id, date: i.date.slice(0, 10), cause: i.cause, geo: { lat: i.geo.lat, lon: i.geo.lon } });
+  }
+  return indexIncidents(found);
 }

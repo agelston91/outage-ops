@@ -4,7 +4,7 @@ import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { QueueItemSchema } from "@oo/schema";
-import type { QueueItem } from "@oo/schema";
+import type { Extractor, QueueItem } from "@oo/schema";
 import { stableJson } from "../json.ts";
 import { mergeExtractions, placeKey, withinADay } from "./cluster.ts";
 
@@ -48,6 +48,13 @@ export async function removeFile(path: string): Promise<void> {
   await waitOutLocks(() => rm(path, { force: true }));
 }
 
+/** Each setup once, in the order first seen (a queue item lists every setup that read one of its stories). */
+export function distinctExtractors(list: (Extractor | undefined)[]): Extractor[] {
+  const seen = new Map<string, Extractor>();
+  for (const e of list) if (e) seen.set(stableJson(e), e);
+  return [...seen.values()];
+}
+
 const CONFIDENCE_RANK = { high: 3, medium: 2, low: 1, none: 0 } as const;
 const geoResultOf = (q: QueueItem) => ({ ...(q.geocode.geo ? { geo: q.geocode.geo } : {}), confidence: q.geocode.confidence, candidates: q.geocode.candidates, reason: "" });
 
@@ -66,10 +73,10 @@ function merge(open: QueueItem, incoming: QueueItem): QueueItem | undefined {
   const added = incoming.articles.filter((a) => !open.articles.some((b) => b.canonical === a.canonical));
   if (added.length === 0) return undefined;
   const better = CONFIDENCE_RANK[incoming.geocode.confidence] > CONFIDENCE_RANK[open.geocode.confidence];
-  const extractor = open.extractor ?? incoming.extractor;
+  const extractors = distinctExtractors([...(open.extractors ?? []), ...(incoming.extractors ?? [])]);
   return {
     ...open,
-    ...(extractor ? { extractor } : {}),
+    ...(extractors.length ? { extractors } : {}),
     articles: [...open.articles, ...added],
     extraction: mergeExtractions([open.extraction, incoming.extraction]),
     geocode: better ? incoming.geocode : open.geocode,

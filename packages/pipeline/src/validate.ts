@@ -135,6 +135,8 @@ export function validateReviews(dataDir: string): ValidationResult {
         }
         const id = parsed.data.id;
         if (id !== undefined && !incidentIds.has(id)) errors.push(`${where}: id: ${id} is not an incident`);
+        // Queue items in near were open at the decision and may be gone since; incidents are never deleted.
+        for (const n of parsed.data.near ?? []) if (!n.startsWith("q-") && !incidentIds.has(n)) errors.push(`${where}: near: ${n} is not an incident`);
       });
   }
   return { count, errors };

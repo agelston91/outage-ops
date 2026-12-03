@@ -13,10 +13,12 @@ import { dirname, join } from "node:path";
 import { IncidentInputSchema, QueueItemSchema, REJECT_REASONS, ReviewLineSchema, incidentId, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident, IncidentInput, QueueItem, RejectReason, ReviewLine } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
+import { NEAR_DAYS, NEAR_KM, daysApart, distanceKm, indexPublishedFiles } from "@oo/pipeline/intake/published-index";
+import type { PublishedIndex } from "@oo/pipeline/intake/published-index";
 import { removeFile, writeAtomic } from "@oo/pipeline/intake/queue";
 import type { RejectedLine } from "@oo/pipeline/intake/types";
-import { changedFields, queueOrder } from "../shared/input.ts";
-import type { QueueEntry, ViaGroup } from "../shared/input.ts";
+import { diffIncident, draftIncident, queueOrder } from "../shared/input.ts";
+import type { QueueEntry } from "../shared/input.ts";
 
 /** A request the desk refuses: 400 for what the reviewer sent, 409 for an item already decided, changed or never there. */
 export class StoreError extends Error {
@@ -39,8 +41,13 @@ export type DecisionOptions = { seconds?: number; now?: Date; version?: string }
 export type BulkCard = { qid: string; version?: string; seconds?: number };
 
 export type Store = {
-  /** The queue in the desk's order (queueOrder), all of it or one kind, each item with its version. */
-  list(only?: ViaGroup): Promise<QueueEntry[]>;
+  /**
+   * Reads the published incidents for the "near" lists (a third of a second for the archive), so the first decision
+   * doesn't wait for it. Later approvals join the index; incidents a git pull brings meanwhile join at the next start.
+   */
+  prepare(): void;
+  /** The whole queue in the desk's order (queueOrder), each item with its version. */
+  list(): Promise<QueueEntry[]>;
   get(qid: string): Promise<QueueEntry | undefined>;
   /** Writes the published incident and returns its id. */
   approve(qid: string, input: IncidentInput, reviewer: string, opts?: DecisionOptions): Promise<string>;
@@ -57,13 +64,6 @@ const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
 const issuesOf = (issues: { path: PropertyKey[]; message: string }[]) => issues.map((i) => `${i.path.map(String).join(".") || "(incident)"}: ${i.message}`);
 /** A 400 whose message lists what is wrong, field by field. */
 const invalid = (issues: string[]) => new StoreError(400, `the incident isn't valid: ${issues.join("; ")}`, issues);
-const domainOf = (url: string) => {
-  try {
-    return new URL(url).hostname.replace(/^www\./, "");
-  } catch {
-    return url;
-  }
-};
 const missingFile = (error: unknown) => (error as NodeJS.ErrnoException).code === "ENOENT";
 
 /**
@@ -105,11 +105,11 @@ const rejectedKey = (v: unknown) => {
   return l.qid === undefined ? undefined : `${l.qid} ${l.canonical}`;
 };
 
-/** The same incident, whenever it was written: every field but `updated` equal. */
+/** The same incident, whenever it was written: every field but `added` and `updated` equal. */
 function sameIncident(text: string, incident: Incident): boolean {
   try {
     const written = JSON.parse(text) as Record<string, unknown>;
-    return stableJson({ ...written, updated: "" }) === stableJson({ ...incident, updated: "" });
+    return stableJson({ ...written, added: "", updated: "" }) === stableJson({ ...incident, added: "", updated: "" });
   } catch {
     return false;
   }
@@ -161,15 +161,48 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     return entry;
   }
 
-  /** What every review line says about the item, besides the decision itself. */
-  const about = (q: QueueItem) => ({
+  let published: PublishedIndex | undefined;
+  const publishedIndex = () => (published ??= indexPublishedFiles(dataDir));
+
+  /** Every open queue item, for the near lists (a file gone meanwhile is skipped). */
+  async function openItems(): Promise<QueueEntry[]> {
+    if (!existsSync(queueDir)) return [];
+    const names = (await readdir(queueDir)).filter((n) => n.endsWith(".json")).sort();
+    const entries: QueueEntry[] = [];
+    for (const name of names) {
+      const entry = await readEntry(name);
+      if (entry) entries.push(entry);
+    }
+    return entries;
+  }
+
+  /**
+   * Published incidents and open queue items, of any cause, within 50 km and 2 days of the item, nearest first: facts
+   * T5.2 can weigh itself. None for an item without a point or a date.
+   */
+  function nearOf(q: QueueItem, open: QueueItem[]): string[] {
+    const g = q.geocode.geo;
+    const date = q.extraction.date;
+    if (!g || !date) return [];
+    const found = publishedIndex().nearby(g.lat, g.lon, date);
+    for (const o of open) {
+      const og = o.geocode.geo;
+      if (o.qid === q.qid || !og || !o.extraction.date || daysApart(o.extraction.date, date) > NEAR_DAYS) continue;
+      const km = distanceKm(g.lat, g.lon, og.lat, og.lon);
+      if (km <= NEAR_KM) found.push({ id: o.qid, km });
+    }
+    return found.sort((a, b) => a.km - b.km || a.id.localeCompare(b.id)).map((f) => f.id);
+  }
+
+  /** What every review line says about the item, besides the decision itself. No evidence quotes. */
+  const about = (q: QueueItem, near: string[]) => ({
     qid: q.qid,
     ...(q.articles[0] ? { via: q.articles[0].via } : {}),
-    ...(q.extractor ? { extractor: q.extractor } : {}),
+    ...(q.extractors?.length ? { extractors: q.extractors } : {}),
     confidence: q.extraction.confidence,
     geocode: q.geocode.confidence,
-    domains: new Set(q.articles.map((a) => domainOf(a.url))).size,
-    possible_duplicates: q.possible_duplicates.length,
+    articles: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.published ? { published: a.published } : {}), via: a.via })),
+    near,
     flags: q.flags,
   });
 
@@ -180,25 +213,21 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   async function rejectItems(cards: { item: QueueItem; seconds?: number }[], reason: RejectReason, reviewer: string, now?: Date): Promise<void> {
     const at = iso(now ?? new Date());
     const rejected: RejectedLine[] = cards.flatMap(({ item }) => item.articles.map((a) => ({ canonical: a.canonical, url: a.url, title: a.title, reason, at, by: reviewer, qid: item.qid })));
+    const open = await openItems();
     // Every line is checked before the first is written.
-    const reviews = cards.map(({ item, seconds }) => ReviewLineSchema.parse({ at, reviewer, decision: "reject", reason, ...(seconds === undefined ? {} : { seconds }), ...about(item) }));
+    const reviews = cards.map(({ item, seconds }) => ReviewLineSchema.parse({ at, reviewer, decision: "reject", reason, ...(seconds === undefined ? {} : { seconds }), ...about(item, nearOf(item, open)) }));
     await appendLines(rejectedLog(at), rejected, rejectedKey);
     await appendLines(reviewLog(at), reviews, reviewKey);
     for (const { item } of cards) await removeFile(queueFile(item.qid));
   }
 
   return {
-    list(only) {
-      return serial(async () => {
-        if (!existsSync(queueDir)) return [];
-        const names = (await readdir(queueDir)).filter((n) => n.endsWith(".json")).sort();
-        const entries: QueueEntry[] = [];
-        for (const name of names) {
-          const entry = await readEntry(name);
-          if (entry) entries.push(entry);
-        }
-        return queueOrder(entries, only);
-      });
+    prepare() {
+      publishedIndex();
+    },
+
+    list() {
+      return serial(async () => queueOrder(await openItems()));
     },
 
     get(qid) {
@@ -229,12 +258,16 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         } catch (error) {
           throw invalid([`date: ${(error as Error).message}`]);
         }
-        const candidate = { ...fields, id, status: "published", origin: via === "tip" ? "tip" : via === "lead" ? "lead" : "intake", reviewed_by: reviewer, updated: at };
+        // First published now: added is set once and never changes; later merges and fixes move only updated.
+        const candidate = { ...fields, id, status: "published", origin: via === "tip" ? "tip" : via === "lead" ? "lead" : "intake", reviewed_by: reviewer, added: at, updated: at };
         const checked = incidentSchema.safeParse(candidate);
         if (!checked.success) throw invalid(issuesOf(checked.error.issues));
         const incident: Incident = checked.data;
         // Checked before the first write: a line that can't be logged must not leave a published incident behind.
-        const line = ReviewLineSchema.parse({ at, reviewer, decision: "approve", id, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), ...about(q), changed: changedFields(q, fields) });
+        // Not itself: a retry after a restart finds the first try's incident already published.
+        const near = nearOf(q, await openItems()).filter((n) => n !== id);
+        const changed = diffIncident(draftIncident(q), fields);
+        const line = ReviewLineSchema.parse({ at, reviewer, decision: "approve", id, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), ...about(q, near), changed });
         const file = join(dataDir, incidentPath(incident));
         let wrote = false;
         if (existsSync(file)) {
@@ -254,6 +287,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
           throw error;
         }
         await removeFile(queueFile(qid));
+        // An index built later reads the file itself.
+        published?.add({ id, date: incident.date, cause: incident.cause, geo: fields.geo });
         return id;
       });
     },

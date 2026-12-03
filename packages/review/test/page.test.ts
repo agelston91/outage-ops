@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { keyAction } from "../web/keys.ts";
 import type { KeyPress } from "../web/keys.ts";
+import { clockSeconds, pauseClock, resumeClock, startClock } from "../web/clock.ts";
 import { bulkTimes, nextAfter, pruneMarks, unmark } from "../web/marks.ts";
 
 const press = (key: string, over: Partial<KeyPress> = {}): KeyPress => ({ key, repeat: false, ctrlKey: false, metaKey: false, altKey: false, target: { tagName: "BODY" }, ...over });
@@ -74,4 +75,17 @@ test("a bulk reject unmarks only the cards it rejected: a card marked while it w
   const more = new Map([...marks, ["q-cccccccccc", { version: "3333333333333333", seconds: 1 }]]);
   assert.deepEqual([...unmark(more, ["q-aaaaaaaaaa", "q-bbbbbbbbbb"]).keys()], ["q-cccccccccc"]);
   assert.equal(unmark(marks, []), marks);
+});
+
+test("time on a card counts only while the tab is visible, from when the card was shown, up to 10 minutes", () => {
+  let c = startClock("q-1:v1", 0, true);
+  assert.equal(clockSeconds(c, "q-1:v1", 5000), 5);
+  c = pauseClock(c, 5000);
+  assert.equal(clockSeconds(c, "q-1:v1", 65_000), 5, "a hidden tab adds nothing");
+  c = resumeClock(c, 65_000);
+  assert.equal(clockSeconds(c, "q-1:v1", 67_000), 7);
+  assert.equal(clockSeconds(c, "q-2:v1", 67_000), 0, "another card's clock isn't this card's");
+  assert.equal(clockSeconds(startClock("q-3:v1", 0, true), "q-3:v1", 3_600_000), 600);
+  assert.equal(clockSeconds(startClock("q-4:v1", 0, false), "q-4:v1", 9000), 0, "shown in a hidden tab: not seen yet");
+  assert.equal(pauseClock(pauseClock(c, 70_000), 80_000).seenMs, pauseClock(c, 70_000).seenMs, "pausing twice counts once");
 });

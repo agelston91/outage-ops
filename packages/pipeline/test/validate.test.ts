@@ -99,7 +99,18 @@ test("queue files are checked too: valid ones pass, and each problem is reported
 test("review log lines are checked: the schema, each decision's own fields, and an incident that exists", () => {
   const dataDir = mkdtempSync(join(tmpdir(), "oo-validate-"));
   put(dataDir, "incidents/2026/12/20261201-aaaaaa.json", "{}");
-  const ok = { at: "2026-12-03T10:00:00Z", reviewer: "Ann", qid: "q-0123456789", decision: "approve", id: "20261201-aaaaaa", seconds: 12, changed: [] };
+  const ok = {
+    at: "2026-12-03T10:00:00Z",
+    reviewer: "Ann",
+    qid: "q-0123456789",
+    decision: "approve",
+    id: "20261201-aaaaaa",
+    seconds: 12,
+    extractors: [{ model: "claude-sonnet-5-5", effort: "low", prompt: "extract-v1", prompt_sha256: "a".repeat(64) }],
+    articles: [{ url: "https://news.example/a", title: "Squirrel outage", published: "2026-12-01T12:00:00Z", via: "rss" }],
+    near: ["20261201-aaaaaa", "q-0123456781"],
+    changed: [],
+  };
   const rejected = { at: "2026-12-03T10:01:00Z", reviewer: "Ann", qid: "q-0123456780", decision: "reject", reason: "not_outage" };
   put(dataDir, "reviews/2026-12.jsonl", `${JSON.stringify(ok)}\n${JSON.stringify(rejected)}\n`);
   assert.deepEqual(validateReviews(dataDir), { count: 2, errors: [] });
@@ -108,14 +119,18 @@ test("review log lines are checked: the schema, each decision's own fields, and 
     { ...rejected, reason: "boring" },
     { ...ok, changed: undefined },
     { ...ok, evidence: ["a quote"] },
+    { ...ok, near: ["20261201-cccccc"] },
+    { ...ok, domains: 2 },
   ];
   put(dataDir, "reviews/2026-11.jsonl", `${bad.map((l) => JSON.stringify(l)).join("\n")}\nnot json\n`);
   const { count, errors } = validateReviews(dataDir);
   const all = errors.join("\n");
-  assert.equal(count, 7);
+  assert.equal(count, 9);
   assert.match(all, /reviews\/2026-11\.jsonl:1: id: 20261201-bbbbbb is not an incident/);
   assert.match(all, /reviews\/2026-11\.jsonl:2: reason: a reject's reason is one of/);
   assert.match(all, /reviews\/2026-11\.jsonl:3: changed: changed is required for a approve/);
   assert.match(all, /reviews\/2026-11\.jsonl:4: .*evidence/);
-  assert.match(all, /reviews\/2026-11\.jsonl:5: not valid JSON/);
+  assert.match(all, /reviews\/2026-11\.jsonl:5: near: 20261201-cccccc is not an incident/);
+  assert.match(all, /reviews\/2026-11\.jsonl:6: .*domains/, "counts gave way to facts");
+  assert.match(all, /reviews\/2026-11\.jsonl:7: not valid JSON/);
 });

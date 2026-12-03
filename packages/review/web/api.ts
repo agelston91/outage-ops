@@ -1,7 +1,7 @@
 // The desk's server, from the page. Same origin only; writes send JSON, which the server insists on. Every decision
 // names the version of the card it was made on, and the server refuses it (409) when the card has changed since.
 import type { IncidentInput } from "@oo/schema";
-import type { QueueEntry, ViaGroup } from "../shared/input.ts";
+import type { QueueEntry } from "../shared/input.ts";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -31,7 +31,7 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 const post = (body: unknown): RequestInit => ({ method: "POST", body: JSON.stringify(body) });
 
 export const getMeta = () => call<{ reviewer: string; reasons: string[] }>("/api/meta");
-export const getQueue = (via?: ViaGroup) => call<QueueEntry[]>(via ? `/api/queue?via=${via}` : "/api/queue");
+export const getQueue = () => call<QueueEntry[]>("/api/queue");
 export const approve = (card: QueueEntry, incident: IncidentInput, seconds: number) =>
   call<{ id: string }>(`/api/queue/${card.qid}/approve`, post({ incident, seconds, version: card.version }));
 export const reject = (card: QueueEntry, reason: string, seconds: number) => call<void>(`/api/queue/${card.qid}/reject`, post({ reason, seconds, version: card.version }));
