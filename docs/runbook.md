@@ -43,6 +43,24 @@ OO_E2E=archive npm run test:e2e          # the browser tests against dist/
 npx lhci autorun --collect.startServerCommand="npm run preview -- --port 4331" --collect.url=http://localhost:4331/ --collect.url=http://localhost:4331/scoreboard/
 ```
 
+**Size** (T5.3). The home page loads every year file in `index.json` when it opens, so the map data has a scale-up trigger: 50,000 outages, or 2 MB of those files gzipped (Pages serves gzip). Every `npm run build:data`, so every build and every publish, prints where it stands:
+
+    Map data: 2,573 outages (5% of 50,000); 36 year files loaded at start, 156 KB gzipped (8% of 2 MB); largest 2017, 33 KB
+
+The build job's last step before the upload measures everything that ships and puts a table in the run's summary (Actions, Deploy, the run):
+
+| Row | Limit |
+| --- | --- |
+| Outages on the map | 50,000, the scale-up trigger |
+| Year files loaded at start, gzipped (with their raw size) | 2 MB, the scale-up trigger |
+| Largest year file, gzipped | none: it shows which year grows |
+| `npm run build` | 600 s, our own budget (Pages sets no limit on the build) |
+| Site without the grid | none |
+| Grid file (`power-<YYYY-MM-DD>.pmtiles.gz`, T5.5) | its budget, 800,000,000 bytes less the rest of the site, which is T5.5's file limit |
+| Whole site | 1,000,000,000 bytes, Pages' 1 GB |
+
+The deploy job adds `Pages deployment: <n> s of 600` to its own summary: Pages allows a deployment 10 minutes. The outages, the year files loaded at start, `npm run build`, the whole site and the deployment (from 480 s) each warn from 80% of their limit. The grid has no warning of its own: its budget is the room left under the whole site's 80% line, so it reaches its budget just as the whole site warns. A warning shows on the run's page and in its summary, and does nothing else: size never fails a test, a build or a deploy. KB and MB in the map data's rows are 1,024 and 1,048,576 bytes; the site's rows are in bytes. At the first warning, the numbers go to the owner, who chooses what readers get, and the scale-up gets its own card. To measure a build on your own computer: `node packages/pipeline/src/build/scale.ts --dist packages/site/dist`.
+
 ## News intake
 
 `.github/workflows/intake.yml` runs `npm run intake -- --since 7h --catch-up --max-minutes 30` at 23 minutes past midnight, 06:00, 12:00 and 18:00 UTC, on `main` only, and whenever you start it (Actions, Intake, Run workflow; its `since` box takes a longer reach, such as `2d`, after a long gap). Each run reaches an hour past the previous one, and each GDELT query further back, to the end of the last run that heard from it in full and read everything it found (at most three days). So a window GDELT refused, a late or missing run, and stories left unread by the cap or the budget are asked for again, and a run skips every link already queued or rejected. It commits the new queue items (`data/queue/`), the stories the model ruled out or declined to read (`data/rejected/`) and its own line (`data/runs/<YYYY-MM>.jsonl`) to `main` as `outage-ops-bot`. Its printed report is on the run's page in the Actions tab, as the run summary. A run stops starting stories after 30 minutes and leaves the rest for the next one, so it always ends, and logs its line, inside the step's 40.
@@ -136,3 +154,5 @@ For each incident it prints:
 Fix anything wrong in the data, never by hand in `dist/`. For an archive row, add a line to `data/overrides/corrections.csv` with the story's link and a note (`data/overrides/README.md`), then run `npm run migrate:cs1`. Open an issue for anything you can't fix at once.
 
 When the source is gone, its Wayback copy stands in. If neither can be read, say so in the issue rather than guessing.
+
+Last, read the size table in the summary of the latest Deploy run (Actions, Deploy; "Size" under Deploy above). A warning there goes to the owner with its numbers.
