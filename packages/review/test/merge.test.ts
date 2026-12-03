@@ -231,3 +231,14 @@ test("a merge that didn't finish (its queue file is still there) is finished by 
   assert.equal(existsSync(queueFile), false);
   assert.equal(jsonl(join(dir, "reviews", "2026-12.jsonl")).length, 1);
 });
+
+test("a merge undone by hand, the incident put back without the card's articles, no longer counts", async () => {
+  const q = item(12);
+  const dir = dataDir([q], [incident("20261201-aaaaaa"), incident("20261201-bbbbbb")]);
+  const store = makeStore(dir);
+  const before = readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8");
+  await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now });
+  writeFileSync(incidentFile(dir, "20261201-aaaaaa"), before);
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  assert.equal(await store.merge(q.qid, "20261201-bbbbbb", "Bea", { now }), "20261201-bbbbbb", "the reviewer's second thought goes through");
+});

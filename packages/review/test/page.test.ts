@@ -134,3 +134,10 @@ test("the Check section names what is near the card that intake's duplicates don
   assert.equal(nearNotes(["20261130-aaaaaa"], ["20261130-aaaaaa"]), undefined);
   assert.equal(nearNotes(undefined, []), undefined);
 });
+
+test("a medium pin chosen from places in several regions names the country, not the region", () => {
+  // No region given: the geocoder takes the most populous Springfield in the whole country.
+  const springfields = placeNotes({ confidence: "medium", geo: pin("city"), candidates: [place("Springfield", "MO", 37.2153, -93.2982), place("Springfield", "MA", 42.1015, -72.5898)] });
+  assert.match(springfields.pin, /, the most populous of the places with that name in the country\.$/);
+  assert.equal(springfields.others?.label, "Also with that name in the country");
+});

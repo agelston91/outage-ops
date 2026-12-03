@@ -31,7 +31,8 @@ async function call<T>(path: string, init?: RequestInit): Promise<T> {
 }
 const post = (body: unknown): RequestInit => ({ method: "POST", body: JSON.stringify(body) });
 
-export const getMeta = () => call<{ reviewer: string; reasons: string[]; mapStyle: string }>("/api/meta");
+/** The desk's own facts; `data` names the folder it reviews, and whether that is a copy of the repo's data. */
+export const getMeta = () => call<{ reviewer: string; reasons: string[]; mapStyle: string; data?: { dir: string; copy: boolean } }>("/api/meta");
 export const getQueue = () => call<QueueEntry[]>("/api/queue");
 export const approve = (card: QueueEntry, incident: IncidentInput, seconds: number) =>
   call<{ id: string }>(`/api/queue/${card.qid}/approve`, post({ incident, seconds, version: card.version }));

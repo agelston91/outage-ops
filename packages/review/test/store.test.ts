@@ -435,3 +435,46 @@ test("a decision that didn't finish (its queue file is still there) can be finis
   await store.reject(u.qid, "not_outage", "Ann", { now });
   assert.equal(existsSync(queueFile(u)), false);
 });
+
+test("a listing walks the incident files once, not once per card", async () => {
+  const items = Array.from({ length: 12 }, (_, k) => item(70 + k));
+  const dir = dataDir(...items);
+  mkdirSync(join(dir, "incidents", "2026", "11"), { recursive: true });
+  writeFileSync(join(dir, "incidents", "2026", "11", "20261130-dddddd.json"), stableJson({ id: "20261130-dddddd", status: "published", date: "2026-11-30", cause: "animal", geo: { lat: 41.26, lon: -95.94, precision: "city", source: "geonames" } }));
+  const store = makeStore(dir);
+  const fs = (await import("node:fs")).default;
+  const { syncBuiltinESMExports } = await import("node:module");
+  const real = fs.readdirSync;
+  let walks = 0;
+  fs.readdirSync = ((path: Parameters<typeof real>[0], options?: Parameters<typeof real>[1]) => {
+    if (String(path).endsWith("incidents") && (options as { recursive?: boolean } | undefined)?.recursive) walks++;
+    return real(path, options as never);
+  }) as typeof real;
+  syncBuiltinESMExports();
+  try {
+    const listed = await store.list();
+    assert.equal(listed.length, 12);
+    assert.ok(listed.every((e) => e.near?.includes("20261130-dddddd")));
+    assert.equal(walks, 1, "one walk for the whole list: 291 cards at 2,600 files took 36 s walking once each");
+    walks = 0;
+    await store.rejectMany(items.slice(0, 5).map((q) => ({ qid: q.qid, version: versionOf(stableJson(q)) })), "not_outage", "Ann", { now });
+    assert.equal(walks, 1, "and one for a bulk reject");
+  } finally {
+    fs.readdirSync = real;
+    syncBuiltinESMExports();
+  }
+});
+
+test("a reject undone by hand, its rejected lines taken out, no longer counts; the 409 says how to undo by hand", async () => {
+  const [q, r] = [item(90), item(91)];
+  const dir = dataDir(q, r);
+  const store = makeStore(dir);
+  const rejectedLog = join(dir, "rejected", "2026-12.jsonl");
+  await store.reject(q.qid, "not_outage", "Ann", { now });
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /If you undid it by hand, delete its line from data\/reviews\/2026-12\.jsonl/.test(e.message));
+  // Undone: the rejected lines go (the review line stays, as the log only gains lines).
+  writeFileSync(rejectedLog, readFileSync(rejectedLog, "utf8").split("\n").filter((l) => !l.includes(q.qid)).join("\n"));
+  assert.match(await store.approve(q.qid, draftIncident(q), "Ann", { now }), /^20261201-/);
+  void r;
+});

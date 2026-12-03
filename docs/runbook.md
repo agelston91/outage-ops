@@ -95,7 +95,7 @@ git pull --rebase -X no-renames
 npm run review
 ```
 
-It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer only. Its first line names the branch and commit it reviews, with a warning when that isn't `main`. It records your `git config user.name` as the reviewer, so set that first (`git config user.name "Your Name"`; `auto` is kept for records published without review). Ctrl+C stops it.
+It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer only. Its first line names the branch and commit it reviews, with a warning when that isn't `main`. If its port is taken, it says what holds it: another desk names the folder it reviews, since its open tab would take your decisions (stop it with Ctrl+C in its window, then start this one again). It records your `git config user.name` as the reviewer, so set that first (`git config user.name "Your Name"`; `auto` is kept for records published without review). Ctrl+C stops it.
 
 | Key | Does |
 | --- | --- |
@@ -117,10 +117,10 @@ A card shows its flags and any published incident it may repeat, every headline 
 - **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.
 - **Every decision** adds a line to the review log, `data/reviews/<YYYY-MM>.jsonl`: who, when, the decision and reason, the seconds the card was on screen (only while the tab was visible, at most 10 minutes), how the item arrived, which model, effort and prompt read it, its confidence, the geocode's confidence, its articles, the incidents and queue items near it, its flags, and which fields you changed from the draft the desk filled in. It is public in the repository (not on the site) and holds no evidence quotes. T5.2 reads it to judge which items could one day skip review.
 
-Your decisions reach the site when you commit and push them:
+Your decisions reach the site when you commit and push them (`git add data` takes every change under `data/`, the deleted queue files too, whichever of its folders exist yet):
 
 ```sh
-git add data/incidents data/queue data/rejected data/reviews
+git add data
 git commit -m "Review: 2 December 2026"
 git pull --rebase -X no-renames
 git push
@@ -128,7 +128,7 @@ git push
 
 `-X no-renames` matters: an incident approved from a queue item with many articles shares most of its lines, so without it git can take the two files for one renamed file and put the conflict inside your incident instead. The rebase remembers the option, so `git rebase --continue` needs nothing more. The rejected and review logs merge by keeping both sides' lines. If the rebase stops on a queue file you decided, intake added an article to that outage after your copy was pulled. Keep your decision (`git rm data/queue/<qid>.json`, then `git rebase --continue`). The article intake added is then in no incident, queue file or rejected log, so a later intake run that meets it again queues it anew (with your incident among its possible duplicates, if you approved it); `git log -p -1 origin/main -- data/queue/<qid>.json` shows which article it was, if you'd rather add it to the incident yourself.
 
-To try the desk without touching the real queue, copy `data/` (it needs `queue/`, `incidents/` and `reference/`) and point the desk at the copy: `npm run review -- --data-dir <copy>`.
+To try the desk without touching the real queue, copy `data/` (it needs `queue/`, `incidents/` and `reference/`) and point the desk at the copy: `npm run review -- --data-dir <copy>`. A desk on a copy says so at the top of the page, in its tab's title and as it starts. Stop it when you're done trying it: while it holds port 4322, a desk started for the real data can't start, and the trial desk's tab would still take decisions.
 
 ## Roll back
 

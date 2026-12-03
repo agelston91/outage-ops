@@ -11,7 +11,7 @@ export type PlaceNotes = { pin: string; others?: { label: string; places: string
 
 /**
  * What the pin is. For a high or medium geocode it is the first candidate (medium: the most populous of the places of
- * that name in the region). For a low one no town was placed, so the pin stands for the region or the country, and
+ * that name in the region, or in the country when no region narrowed it). For a low one no town was placed, so the pin stands for the region or the country, and
  * every candidate is a place of that name elsewhere (packages/pipeline/src/geo/geocode.ts).
  */
 export function placeNotes(g: Geocode): PlaceNotes {
@@ -25,10 +25,12 @@ export function placeNotes(g: Geocode): PlaceNotes {
     return { pin: stands, ...elsewhere };
   }
   const [first, ...rest] = g.candidates;
+  // The geocoder narrows to the story's region only when it knows it; otherwise its candidates span the country.
+  const within = g.candidates.every((c) => c.region === first?.region) ? "in the region" : "in the country";
   if (!first) return { pin: `The pin is the point from ${g.geo.source === "override" ? "a reviewed override (data/overrides/geocode.csv)" : g.geo.source}.` };
   return {
-    pin: `The pin is ${where(first)}${g.confidence === "medium" ? ", the most populous of the places with that name in the region" : ""}.`,
-    ...(rest.length ? { others: { label: "Also with that name in the region", places: rest.map(where) } } : {}),
+    pin: `The pin is ${where(first)}${g.confidence === "medium" ? `, the most populous of the places with that name ${within}` : ""}.`,
+    ...(rest.length ? { others: { label: `Also with that name ${within}`, places: rest.map(where) } } : {}),
   };
 }
 

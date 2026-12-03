@@ -286,16 +286,52 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     return last;
   }
 
+  /** Whether incident `id` holds every article of the card among its sources: a merge of it that is still in place. */
+  async function holdsArticles(id: string, q: QueueItem): Promise<boolean> {
+    const file = await incidentFileOf(id);
+    if (!file) return false;
+    let sources: { url?: string }[];
+    try {
+      sources = (JSON.parse(await readFile(file, "utf8")) as { sources?: { url?: string }[] }).sources ?? [];
+    } catch {
+      return false;
+    }
+    const have = new Set(sources.flatMap((s) => (s.url ? [canonicalOf(s.url)] : [])));
+    return q.articles.every((a) => have.has(a.canonical) || have.has(canonicalOf(a.url)));
+  }
+
+  /** Whether the rejected log of the month a reject was made still has lines for the card: a reject still in place. */
+  async function rejectedLinesFor(qid: string, at: string): Promise<boolean> {
+    let text: string;
+    try {
+      text = await readFile(rejectedLog(at), "utf8");
+    } catch {
+      return false;
+    }
+    return text.split("\n").some((l) => {
+      if (!l.includes(qid)) return false;
+      try {
+        return (JSON.parse(l) as { qid?: string }).qid === qid;
+      } catch {
+        return false;
+      }
+    });
+  }
+
   /**
    * A queue item the review log already has a decision for, whose queue file is still here: that decision didn't
    * finish (the file couldn't be removed, or the desk stopped). Only the same decision may finish it, since another
-   * would contradict what was written: a published incident, links in the rejected log. An approve undone by hand,
-   * its incident deleted, no longer counts.
+   * would contradict what was written: a published incident, links in the rejected log. A decision undone by hand
+   * no longer counts: an approve whose incident was deleted, a merge whose incident was put back without the card's
+   * articles, a reject whose rejected lines were taken out (the review line stays, as the log only gains lines).
    */
-  async function onlyToFinish(qid: string, decision: Decided["decision"], id?: string): Promise<void> {
+  async function onlyToFinish(q: QueueItem, decision: Decided["decision"], id?: string): Promise<void> {
+    const qid = q.qid;
     const before = decidedBefore(qid);
     if (!before) return;
     if (before.decision === "approve" && !(before.id && (await incidentFileOf(before.id)))) return;
+    if (before.decision === "merge" && !(before.id && (await holdsArticles(before.id, q)))) return;
+    if (before.decision === "reject" && !(await rejectedLinesFor(qid, before.at))) return;
     if (before.decision === decision && (decision === "reject" || before.id === id)) return;
     const what = before.decision === "approve" ? `approved as ${before.id}` : before.decision === "merge" ? `merged into ${before.id}` : `rejected as ${before.reason}`;
     const how =
@@ -304,7 +340,10 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         : before.decision === "merge"
           ? `press M and pick ${before.id} to finish it`
           : "reject it again with the same reason to finish it";
-    throw new StoreError(409, `${qid} was already ${what} (${before.at}), but its queue file is still here, so that decision didn't finish: ${how}`);
+    throw new StoreError(
+      409,
+      `${qid} was already ${what} (${before.at}), but its queue file is still here, so that decision didn't finish: ${how}. If you undid it by hand, delete its line from data/reviews/${before.at.slice(0, 7)}.jsonl`,
+    );
   }
 
   /** Every open queue item, for the near lists (a file gone meanwhile is skipped). */
@@ -323,11 +362,11 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
    * Published incidents and open queue items, of any cause, within 50 km and 2 days of the item, nearest first: facts
    * T5.2 can weigh itself. None for an item without a point or a date.
    */
-  function nearOf(q: QueueItem, open: QueueItem[]): string[] {
+  function nearOf(q: QueueItem, open: QueueItem[], index: PublishedIndex = publishedIndex()): string[] {
     const g = q.geocode.geo;
     const date = q.extraction.date;
     if (!g || !date) return [];
-    const found = publishedIndex().nearby(g.lat, g.lon, date);
+    const found = index.nearby(g.lat, g.lon, date);
     for (const o of open) {
       const og = o.geocode.geo;
       if (o.qid === q.qid || !og || !o.extraction.date || daysApart(o.extraction.date, date) > NEAR_DAYS) continue;
@@ -371,10 +410,12 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   async function rejectItems(cards: { item: QueueItem; seconds?: number }[], reason: RejectReason, reviewer: string, now?: Date): Promise<void> {
     const at = iso(now ?? new Date());
     const rejected: RejectedLine[] = cards.flatMap(({ item }) => item.articles.map((a) => ({ canonical: a.canonical, url: a.url, title: a.title, reason, at, by: reviewer, qid: item.qid })));
-    for (const { item } of cards) await onlyToFinish(item.qid, "reject");
+    for (const { item } of cards) await onlyToFinish(item, "reject");
     const open = await openItems();
+    // One walk of the incident files for every card (each walk lists and stats them all).
+    const index = publishedIndex();
     // Every line is checked before the first is written.
-    const reviews = cards.map(({ item, seconds }) => ReviewLineSchema.parse({ at, reviewer, decision: "reject", reason, ...(seconds === undefined ? {} : { seconds }), ...about(item, nearOf(item, open)) }));
+    const reviews = cards.map(({ item, seconds }) => ReviewLineSchema.parse({ at, reviewer, decision: "reject", reason, ...(seconds === undefined ? {} : { seconds }), ...about(item, nearOf(item, open, index)) }));
     await appendLines(rejectedLog(at), rejected, rejectedKey);
     await appendLines(reviewLog(at), reviews, reviewKey);
     for (const { item } of cards) await removeFile(queueFile(item.qid));
@@ -389,7 +430,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
       return serial(async () => {
         const open = await openItems();
         // What is near each card, as its decision's review line will record it: published incidents and open queue items.
-        return queueOrder(open).map((q) => ({ ...q, near: nearOf(q, open) }));
+        const index = publishedIndex();
+        return queueOrder(open).map((q) => ({ ...q, near: nearOf(q, open, index) }));
       });
     },
 
@@ -421,7 +463,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         } catch (error) {
           throw invalid([`date: ${(error as Error).message}`]);
         }
-        await onlyToFinish(qid, "approve", id);
+        await onlyToFinish(q, "approve", id);
         // First published now: added is set once and never changes; later merges and fixes move only updated.
         const candidate = { ...fields, id, status: "published", origin: via === "tip" ? "tip" : via === "lead" ? "lead" : "intake", reviewed_by: reviewer, added: at, updated: at };
         const checked = incidentSchema.safeParse(candidate);
@@ -495,7 +537,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         if (target.status !== "published") {
           throw new StoreError(409, `${into} is ${target.status}${target.merged_into ? ` into ${target.merged_into}` : ""}: merge into a published incident`);
         }
-        await onlyToFinish(qid, "merge", into);
+        await onlyToFinish(q, "merge", into);
         const at = iso(opts.now ?? new Date());
         // Each story once: an article whose link (as intake recognises links) is a source already isn't added again.
         const have = new Set(target.sources.flatMap((s) => (s.url ? [canonicalOf(s.url)] : [])));

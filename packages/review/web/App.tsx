@@ -76,6 +76,8 @@ export function App() {
   const [status, setStatus] = useState("");
   const [reviewer, setReviewer] = useState("");
   const [mapStyle, setMapStyle] = useState("offline");
+  /** The folder of a copy the desk reviews, which the page names so a trial desk's tab can't pass for the real one. */
+  const [copyOf, setCopyOf] = useState<string>();
   const [reference, setReference] = useState<FormReference | undefined>(undefined);
   /**
    * Which card is on screen and how long it has been seen, set as the page commits it (a layout effect, before any
@@ -117,6 +119,10 @@ export function App() {
       .then((m) => {
         setReviewer(m.reviewer);
         setMapStyle(m.mapStyle);
+        if (m.data?.copy) {
+          setCopyOf(m.data.dir);
+          document.title = "Review desk: a copy of the data";
+        }
       })
       .catch(() => setReviewer(""));
     getReference()
@@ -399,6 +405,11 @@ export function App() {
           {reviewer ? ` · reviewing as ${reviewer}` : ""} · <kbd>?</kbd> keys
         </p>
       </header>
+      {copyOf ? (
+        <p className="copy" role="note">
+          A copy of the data: decisions made here stay in {copyOf} and never reach the site.
+        </p>
+      ) : null}
       <p className="status" role="status" aria-live="polite">
         {busy ? "Saving…" : status}
       </p>

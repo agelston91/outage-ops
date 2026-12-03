@@ -248,3 +248,8 @@ test("M and R wait, as A and X do, until a card has been on screen for a moment"
   await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toBeVisible();
   await page.keyboard.press("Escape");
 });
+
+test("a desk on a copy of the data says so, in the page and in its tab's title", async ({ page }) => {
+  await expect(page.getByRole("note").filter({ hasText: "A copy of the data" })).toContainText(".e2e");
+  await expect(page).toHaveTitle("Review desk: a copy of the data");
+});

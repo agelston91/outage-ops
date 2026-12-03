@@ -217,6 +217,8 @@ jobs:
               ahead="$(git rev-list --count FETCH_HEAD..HEAD)"
               if [ "${ahead}" = "0" ]; then
                 echo "This run's files are already on ${GITHUB_REF_NAME}."
+                # A push that landed but reported failure: the decisions it kept are still to be reported.
+                report_decided
                 exit 0
               fi
               if [ "${ahead}" != "1" ] || ! only_intake_files FETCH_HEAD; then

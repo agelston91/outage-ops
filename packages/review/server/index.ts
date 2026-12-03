@@ -54,7 +54,11 @@ async function staticFile(webDir: string, path: string): Promise<{ body: Buffer;
 export const DEFAULT_MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 
 /** `mapStyle`: the pin map's style URL, or "offline". The page may fetch from that style's own host only. */
-export type AppOptions = { reviewer: string; webDir?: string; port?: number; mapStyle?: string };
+/**
+ * `data`: the folder the desk reviews, and whether it is a copy (not the repo's own data/), which the page shows, so a
+ * tab on a trial desk can't be taken for the real one.
+ */
+export type AppOptions = { reviewer: string; webDir?: string; port?: number; mapStyle?: string; data?: { dir: string; copy: boolean } };
 
 export function makeApp(store: Store, opts: AppOptions): Hono {
   const port = opts.port ?? PORT;
@@ -123,7 +127,7 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     return body as Record<string, unknown>;
   };
 
-  app.get("/api/meta", (c) => c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS, mapStyle }));
+  app.get("/api/meta", (c) => c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS, mapStyle, ...(opts.data ? { data: opts.data } : {}) }));
 
   // The edit form's lists (T4.2).
   app.get("/api/reference", (c) => c.json(store.reference()));
@@ -225,13 +229,47 @@ export function checkoutOf(cwd: string): { branch: string; commit: string } | un
  * What the desk prints when it starts. For the repo's own data it names the branch and commit, and warns off main:
  * decisions reach the site only from main, and an old checkout shows cards as they were (docs/runbook.md).
  */
-export function startupLines(o: { url: string; reviewer: string; dataDir: string; checkout?: { branch: string; commit: string } }): string[] {
+export function startupLines(o: { url: string; reviewer: string; dataDir: string; checkout?: { branch: string; commit: string }; copy?: boolean }): string[] {
   const at = o.checkout ? `, ${o.checkout.branch} at ${o.checkout.commit}` : "";
   const lines = [`Review desk: ${o.url} (reviewing as ${o.reviewer}, data in ${o.dataDir}${at}). Ctrl+C stops it.`];
+  if (o.copy) lines.push(`This desk reviews a copy of the data, in ${o.dataDir}: its decisions never reach the site. Stop it when you're done trying it, before you review for real.`);
   if (o.checkout && o.checkout.branch !== "main") {
     lines.push(`Warning: this checkout is on ${o.checkout.branch}, not main, and the site is built from main. Stop the desk (Ctrl+C), then git switch main and git pull --rebase -X no-renames, and start it again.`);
   }
   return lines;
+}
+
+/**
+ * What holds a desk's port, when another program does: a desk (it answers /api/meta with the reasons list) names the
+ * folder it reviews, or says nothing of it when it is older than that; anything else is undefined.
+ */
+export async function probeDesk(port: number, timeoutMs = 2_000): Promise<{ dataDir?: string; copy: boolean } | undefined> {
+  try {
+    const res = await fetch(`http://${HOST}:${port}/api/meta`, { signal: AbortSignal.timeout(timeoutMs) });
+    if (!res.ok) return undefined;
+    const meta = (await res.json()) as { reasons?: unknown; data?: { dir?: unknown; copy?: unknown } };
+    if (!Array.isArray(meta.reasons)) return undefined;
+    const dir = typeof meta.data?.dir === "string" ? meta.data.dir : undefined;
+    return { ...(dir ? { dataDir: dir } : {}), copy: meta.data?.copy === true };
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * What the desk says when its port is taken. A desk left running there (a trial on a copy, say) is the likely holder,
+ * and its open tab would take the decisions meant for this one.
+ */
+export function busyPortLines(port: number, other: { dataDir?: string; copy: boolean } | undefined): string[] {
+  const beside = `npm run review -- --port ${port + 1} --data-dir <copy>`;
+  if (!other) {
+    return [`Port ${port} is taken by another program, not a review desk.`, `Stop it, or start the desk on another port: npm run review -- --port ${port + 1} --data-dir data (or a copy's folder).`];
+  }
+  const what = other.dataDir ? `another review desk, which reviews ${other.dataDir}${other.copy ? ", a copy of the data" : ""}.` : "another review desk, started before desks named their folder.";
+  return [
+    `Port ${port} is taken by ${what}`,
+    `The page at http://${HOST}:${port}/ is that desk's, not this one's: decisions made there go to its folder. Stop it first (Ctrl+C in its window), then start this one again, or run a second desk beside it on a copy: ${beside}.`,
+  ];
 }
 
 export function gitUserName(cwd: string): string {
@@ -293,11 +331,22 @@ if (isMainModule(import.meta.url)) {
     const store = makeStore(dataDir);
     store.prepare();
     // OO_DESK_MAP_STYLE: another style URL, or "offline" (the browser tests).
-    const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist"), port, mapStyle: process.env.OO_DESK_MAP_STYLE || DEFAULT_MAP_STYLE });
+    const copy = dataDir !== join(root, "data");
+    const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist"), port, mapStyle: process.env.OO_DESK_MAP_STYLE || DEFAULT_MAP_STYLE, data: { dir: dataDir, copy } });
     // The branch only for the repo's own data: a copy given with --data-dir is no checkout's.
-    const checkout = dataDir === join(root, "data") ? checkoutOf(root) : undefined;
-    serve({ fetch: app.fetch, hostname: HOST, port }, (info) => {
-      for (const line of startupLines({ url: `http://${HOST}:${info.port}/`, reviewer, dataDir, ...(checkout ? { checkout } : {}) })) console.log(line);
+    const checkout = copy ? undefined : checkoutOf(root);
+    const server = serve({ fetch: app.fetch, hostname: HOST, port }, (info) => {
+      for (const line of startupLines({ url: `http://${HOST}:${info.port}/`, reviewer, dataDir, copy, ...(checkout ? { checkout } : {}) })) console.log(line);
+    });
+    server.on("error", (error: NodeJS.ErrnoException) => {
+      if (error.code !== "EADDRINUSE") {
+        console.error(error.message);
+        process.exit(1);
+      }
+      void probeDesk(port).then((other) => {
+        for (const line of busyPortLines(port, other)) console.error(line);
+        process.exit(1);
+      });
     });
   } catch (error) {
     console.error((error as Error).message);

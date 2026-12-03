@@ -303,3 +303,12 @@ kbd {
 .edit .warning button {
   margin-top: 0.4rem;
 }
+
+/* A desk on a copy of the data says so at the top, plainly, on every card. */
+.copy {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  font-weight: 600;
+}
