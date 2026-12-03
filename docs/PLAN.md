@@ -547,6 +547,47 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Done when:** a candidate in the wrong town can be fixed by dragging the pin and approved, and a duplicate can be merged in two keystrokes.
 
+### Task T4.1b · English for stories in other languages
+
+**Needs:** T4.1, T4.2 and the T4.1 follow-ups, which all change the card. **Ships:** a reviewer who reads only English can review a story in any language. The owner asked for it on 3 December 2026 ("I only speak English, I cannot review a foreign language in the UI as presented"); 10 of the 266 waiting cards had no English then (Spanish, German, Indonesian, Chinese and others).
+
+**Files:** `packages/schema/src/queue.ts`; `src/intake/prompts/extract-v2.md`; `src/intake/extract.ts`, `run.ts`, `cluster.ts`, `queue.ts`; `src/intake/translate.ts` (`npm run translate:queue`); the eval (`src/eval/extract-eval.ts`); `packages/review/shared/input.ts`, `server/store.ts` (near), `web/App.tsx`, `QueueCard.tsx`, `QueueList.tsx`, `Duplicates.tsx`, `api.ts`; `packages/site/src/lib/incident.ts` and the data dictionary (`npm run docs:schema`); `DATA_LICENSE.md`, `docs/DESIGN.md`, `AGENTS.md`, `docs/runbook.md`.
+
+**Where the English goes, and what absent means:** absent is "not checked" and null is "checked, nothing to add", as everywhere in our data.
+
+- A headline's English belongs to its article: `articles[].title_en` in the queue item, a string of 1 to 300 characters, or `null` when the headline is English. An item can join stories in several languages, and the card shows every headline. The article whose story was read gets it from its reading. A copy (the precluster's group) gets the same only when its headline is the read one's text without the outlet (`withoutOutlet`); other copies stay unchecked.
+- A quote's English is keyed by the quote, so it survives merges: `extraction.evidence_en`, optional, maps each of `evidence`'s quotes to its English, or to `null` when the quote is English. A quote with no key hasn't been checked. The schema refuses a key that isn't one of the quotes. Each English entry stays under 15 words, cut with `shortQuote` as the quotes are, and `npm run validate` checks it. `mergeExtractions` keeps the keys of the quotes it keeps.
+- `draftIncident` copies `articles[0].title_en` into the incident's `title_en`, which the site shows, labelled "In English (machine translation)". The quotes' English stays in the queue, never on the site or in the review log.
+- Licence: the English of a headline or a quote goes with the headline or quote. It belongs to its publisher, outside our licence: DATA_LICENSE.md, DESIGN.md and AGENTS.md say so, and the `title_en` describe() text changes with them.
+
+**Intake:**
+
+- The model answers a reading schema of its own: ExtractionSchema with `title_en: string | null` (required, null when the headline is English) and the evidence as pairs, `[{ quote, en: string | null }]`, so a quote and its English can't come apart. extractIncident cleans the pairs before any check: a blank quote goes with its English, the list is cut to three, and a blank English, or one equal to its quote, becomes null. A `title_en` that is blank, or the headline again (ignoring case, spaces and quote marks), becomes null; one over 300 characters is cut. Then it splits the answer into the stored extraction and the article's `title_en`. Nothing about the English fails a reading. A dropped translation is flagged `translation_dropped`, as extractIncident flags its other changes.
+- The same reading writes both, with no extra call. The prompt becomes `extract-v2.md`: v1 with the English rule, and with VI, AS and MP named as countries of their own beside PR and GU. The change shows in each item's `extractors` as a new prompt and hash. T5.2's count of items read by the current setup hasn't started, so nothing restarts. CANNED and the tests' answers gain the new fields, or CI's fake intake run fails every story.
+- The eval compares a v2 run with the saved v1 run, article by article (`--rescore`, `--failures`). It is accepted when no score drops by more than one article, every new failure is explained, and T3.4's precision gate (0.95) holds. It also counts, on the gold set's 5 non-English outages, a `title_en` and paired English for every non-English quote, and on the English rows none. It saves both fields in each answer and prints the prompt version. About $0.50; the owner's key and spend, as for every eval run.
+
+**What is waiting already:** `npm run translate:queue` fills only what is unchecked: each article without `title_en` and each quote without a key. It sends headlines and quotes only, never an article's text, and makes no model call for an item with nothing unchecked, so it can run any time. It adds its own setup (model, effort, prompt `translate-v1` and its hash) to the item's `extractors`, so T5.2 never counts an item it touched. It checks each changed item with QueueItemSchema and writes it with `stableJson` and `writeAtomic`. Each intake run calls it after reading, at most 50 items a run, so the waiting queue fills on its own and no person has to push queue files. Run by hand, it has its own steps in the runbook. Make sure no intake run is in progress, then pull, run it with the key handed to that one command, and push with `git pull --rebase -X no-renames`. On a conflict in a queue file, take main's side and run it again; never `git rm` a waiting card.
+
+**Desk:**
+
+- Every headline and quote with English shows it, marked "machine-translated": the list row (the original in its title attribute), the card's heading, each article's headline and each quote.
+- M's list shows an incident's `title_en` the same way (NearIncident gains it). Archive rows keep their titles: their date, place, cause and counts, already in English, are what a duplicate is judged by.
+- T opens the first article whose headline has English through Google Translate's site proxy, in a new tab. The help overlay and the runbook say what it sends: the article's link, from the reviewer's browser, so to Google with their Google sign-in. They name O and the browser's own Translate as the alternative (Firefox translates on the device).
+- The help overlay and the reject dialog say: "Can't read a card? J skips it; it stays in the queue. Don't reject it or mark it with X: a reject drops the outage and its links for good, and the desk can't undo it."
+
+**Tests:**
+
+- A non-English fixture read by FakeLlm gets its article's `title_en` and an `evidence_en` key for each quote. An English one gets `title_en: null` and null for each quote. An answer that repeats the headline, with other spaces or quote marks, as its English gets null.
+- Answers with a blank quote, a fourth quote, a blank English entry or a 20-word quote are read on the first try, each pair kept together.
+- A lead joined by a Spanish v2 story keeps its old quotes unchecked (no key), and translate:queue then fills them. translate:queue's second run makes no model call.
+- The schema refuses an `evidence_en` key that isn't a quote, and an English entry of 15 words or more.
+- `draftIncident` copies `articles[0].title_en`.
+- In the browser: the list row, the heading, the headlines, the quotes and M's list show the English with its label. T's popup has the translator's address with the encoded article link; requests to the translator are stopped in the test, so nothing leaves the machine.
+
+**Done when:** the owner reviews three cards using only the English shown: the Spanish q-142495fa42 (LUMA's iguana at Corozal), q-1728fea011 (Ludwigsburg, with German and English stories mixed) and a Chinese card (q-417d1dac3f or q-c546d1cee6), or, for any of them decided by then, another waiting card in its language. **In service:** the first non-English card intake queues after the change shows its English without translate:queue having to fill it.
+
+**Until it lands:** `docs/runbook.md` (Review desk, "A card in another language") says how to review such a card with what it already has in English, and how to undo a reject made by mistake.
+
 ### Task T4.3 · Publish and archive sources
 
 **Needs:** T4.1. **Ships:** one command to publish, and a Wayback snapshot for every source.
