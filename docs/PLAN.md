@@ -664,6 +664,16 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Done when:** a test tip filed through the form reaches the queue on the next run, and a retraction disappears from the live map and appears on the Data page.
 
+### Task T4.4b · A guard on the addresses intake fetches (small)
+
+**Needs:** T4.4. **Ships:** intake never fetches from a private network. Found in T4.4's review (3 December 2026): a tip's link is a reader's choice, and GDELT's and the feeds' links are third parties'. Today a tip's link to an IP address, localhost or a local name counts as no link, and `--tips` runs only on GitHub, but a public name can point at a private address (`127.0.0.1.nip.io`), and `fetchArticleText` follows redirects.
+
+**Files:** `src/intake/http.ts`, `src/intake/fetch-text.ts`; tests in `test/fetch-text.test.ts`.
+
+**Produces:** every page fetch resolves its host itself and refuses loopback, private (RFC 1918 and fc00::/7), link-local (169.254/16, fe80::/10), CGNAT (100.64/10) and unspecified addresses, then connects to the address it checked (no second lookup), with `redirect: "manual"` and each hop checked the same way, at most 5 hops.
+
+**Done when:** a link to `127.0.0.1.nip.io`, a redirect to `http://169.254.169.254/` and one to `http://10.0.0.1/` each read as no text, and a public page still reads.
+
 ## Phase 5 · Extras (refined with the owner, 3 December 2026)
 
 **The owner's decisions (3 December 2026):**

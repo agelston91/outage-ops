@@ -8,7 +8,7 @@ import { fileURLToPath } from "node:url";
 import { QueueItemSchema, loadReference } from "@oo/schema";
 import { loadGazetteer } from "../src/geo/gazetteer.ts";
 import type { IntakeConfig } from "../src/intake/config.ts";
-import { FakeLlm } from "../src/intake/llm.ts";
+import { FakeLlm, LlmError } from "../src/intake/llm.ts";
 import { loadIntakeRules } from "../src/intake/prefilter.ts";
 import { intake, runIntakeDetailed } from "../src/intake/run.ts";
 import type { IntakeDeps } from "../src/intake/run.ts";
@@ -147,7 +147,7 @@ test("--tips writes each tip's answer, issue numbers and kinds only; a tip alrea
     { issue: 31, kind: "queued" },
     { issue: 32, kind: "needs_link" },
   ]);
-  assert.ok(printed.includes("Tips: 1 with a link; 2 queued, 0 already known, 1 to ask for a link."));
+  assert.ok(printed.includes("Tips: 1 with a link; 2 queued, 0 already known, 0 left for a person, 1 to ask for a link, 0 closed for want of one."), printed.join("\n"));
   // The next run meets the same open issues (the commit job hadn't answered them): their link is known now.
   assert.equal(await run(new FakeLlm([])), 0);
   assert.deepEqual(
@@ -173,19 +173,22 @@ test("makeGitHubApi reads open issues with the token, leaves out pull requests, 
   const http = async (url: string, init: RequestInit = {}) => {
     sent.push({ url, method: init.method ?? "GET", auth: new Headers(init.headers).get("authorization"), ...(init.body ? { body: JSON.parse(String(init.body)) } : {}) });
     if (url.includes("/issues?")) {
-      return new Response(JSON.stringify([{ number: 5, title: "Tip: a", body: null, labels: [{ name: "tip" }] }, { number: 6, title: "A pull request", pull_request: {}, labels: [] }]));
+      // A full first page, then the rest: every page is read.
+      if (url.endsWith("page=1")) return new Response(JSON.stringify(Array.from({ length: 100 }, (_, i) => ({ number: 100 + i, title: "Tip: x", labels: ["tip"], pull_request: {} }))));
+      return new Response(JSON.stringify([{ number: 5, title: "Tip: a", body: null, labels: [{ name: "tip" }], user: { login: "reader1" }, updated_at: "2026-12-01T00:00:00Z" }, { number: 6, title: "A pull request", pull_request: {}, labels: [] }]));
     }
     return new Response(JSON.stringify({}), { status: 201 });
   };
   const gh = makeGitHubApi("owner/repo", "t0ken", http);
-  assert.deepEqual(await gh.openIssues("tip"), [{ number: 5, title: "Tip: a", body: "", labels: ["tip"] }]);
+  assert.deepEqual(await gh.openIssues("tip"), [{ number: 5, title: "Tip: a", body: "", labels: ["tip"], author: "reader1", updated: "2026-12-01T00:00:00Z" }]);
   await gh.comment(5, "hi");
   await gh.addLabel(5, "queued");
   await gh.close(5);
   assert.deepEqual(
     sent.map((s) => [s.method, s.url.replace("https://api.github.com/repos/owner/repo", ""), s.body]),
     [
-      ["GET", "/issues?state=open&labels=tip&per_page=100", undefined],
+      ["GET", "/issues?state=open&labels=tip&sort=created&direction=asc&per_page=100&page=1", undefined],
+      ["GET", "/issues?state=open&labels=tip&sort=created&direction=asc&per_page=100&page=2", undefined],
       ["POST", "/issues/5/comments", { body: "hi" }],
       ["POST", "/issues/5/labels", { labels: ["queued"] }],
       ["PATCH", "/issues/5", { state: "closed", state_reason: "completed" }],
@@ -193,4 +196,55 @@ test("makeGitHubApi reads open issues with the token, leaves out pull requests, 
   );
   assert.ok(sent.every((s) => s.auth === "Bearer t0ken"));
   assert.throws(() => makeGitHubApi("not a repo", "t", http), /owner\/name/);
+});
+
+test("a tip's link a model ruled out before is read again and queued, flagged; one a person rejected is known; a declined story is left for a person", async () => {
+  const dir = dataDir();
+  mkdirSync(join(dir, "rejected"));
+  const line = (url: string, reason: string) => JSON.stringify({ canonical: url, url, title: "t", reason, at: "2026-11-30T00:00:00Z" });
+  writeFileSync(
+    join(dir, "rejected", "2026-11.jsonl"),
+    [line("https://news.example/ruled-out", "model:not_outage"), line("https://news.example/by-person", "not_outage"), line("https://news.example/declined", "model:declined")].join("\n") + "\n",
+  );
+  const gh = fakeGitHub([issue(40, "https://news.example/ruled-out"), issue(41, "https://news.example/by-person"), issue(42, "https://news.example/declined")]);
+  const declined = new LlmError("the model declined", { declined: true });
+  const llm = new FakeLlm([answer({ is_power_outage: false }), declined, declined]);
+  const tips = await readTips(gh, window.now);
+  const run = await runIntakeDetailed({ ...window, dataDir: dir, tips: async () => tips.articles }, deps(llm, gh));
+  const [name] = readdirSync(join(dir, "queue"));
+  const queued = QueueItemSchema.parse(JSON.parse(readFileSync(join(dir, "queue", name as string), "utf8")));
+  assert.deepEqual([queued.articles[0]?.url, queued.flags.filter((f) => f.startsWith("tip_"))], ["https://news.example/ruled-out", ["tip_not_outage", "tip_rejected_before"]]);
+  const actions = tipActions(tips, new Set(run.screened.groups.flat().map((a) => a.canonical)), run.queuedLinks, run.declinedTips);
+  assert.deepEqual(actions, [
+    { issue: 40, kind: "queued" },
+    { issue: 41, kind: "known" },
+    { issue: 42, kind: "declined" },
+  ]);
+  await applyTipActions([{ issue: 42, kind: "declined" }], gh);
+  assert.deepEqual(gh.calls, [`comment 42: ${TIP_REPLIES.declined}`, "label 42: needs-person"]);
+  // Left for a person, it isn't read again.
+  assert.deepEqual((await readTips(fakeGitHub([issue(42, "https://news.example/declined", { labels: ["tip", "needs-person"] })]))).articles, []);
+});
+
+test("a run reads at most 10 tips, 3 from any one filer, oldest first; the rest wait", async () => {
+  const many = Array.from({ length: 14 }, (_, i) => issue(50 + i, `https://news.example/t${i}`, { author: i < 5 ? "busy" : `reader${i}` }));
+  const tips = await readTips(fakeGitHub(many.reverse()), window.now);
+  assert.equal(tips.articles.length, 10);
+  assert.equal(tips.waiting, 4);
+  assert.deepEqual(
+    [...tips.issuesOf.values()].flat(),
+    [50, 51, 52, 55, 56, 57, 58, 59, 60, 61],
+    "the busy filer's 4th and 5th wait",
+  );
+});
+
+test("the form's Tip: comes off the headline only as a word of its own, and a needs-link tip left two weeks is closed", async () => {
+  assert.equal((await readTips(fakeGitHub([issue(60, "https://news.example/x", { title: "Tipperary blackout after storm" })]))).articles[0]?.title, "Tipperary blackout after storm");
+  assert.equal((await readTips(fakeGitHub([issue(61, "https://news.example/y", { title: "[Tip] Squirrel in Cork" })]))).articles[0]?.title, "Squirrel in Cork");
+  const noLink = (n: number, updated: string) => issue(n, "_No response_", { body: "### Source link\n\n_No response_\n", labels: ["tip", "needs-link"], updated });
+  const tips = await readTips(fakeGitHub([noLink(62, "2026-11-10T00:00:00Z"), noLink(63, "2026-11-25T00:00:00Z")]), window.now);
+  assert.deepEqual(tipActions(tips, new Set(), new Set()), [{ issue: 62, kind: "stale" }]);
+  const gh = fakeGitHub([]);
+  await applyTipActions([{ issue: 62, kind: "stale" }], gh);
+  assert.deepEqual(gh.calls, [`comment 62: ${TIP_REPLIES.stale}`, "close 62"]);
 });

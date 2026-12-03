@@ -19,16 +19,20 @@ export type Screened = {
   drops: Drop[];
   /** The articles kept, copies of one headline grouped together, earliest first. */
   groups: Article[][];
+  /** Readers' tips whose link only a model had ruled out before, read again (T4.4). */
+  rereadTips: Set<string>;
 };
 
 /**
  * The first source to report a link wins, so a GDELT article and its feed copy count once (tips come first). A
  * reader's tip (T4.4) is never pre-filtered: a person sent it, so a person decides it.
  */
-export function screen(found: Article[], seen: Set<string>, rules: IntakeRules): Screened {
+export function screen(found: Article[], seen: Set<string>, rules: IntakeRules, modelOnly: Set<string> = new Set()): Screened {
   const unique = new Map<string, Article>();
   for (const a of found) if (!unique.has(a.canonical)) unique.set(a.canonical, a);
-  const fresh = [...unique.values()].filter((a) => !seen.has(a.canonical));
+  // A tip whose link only a model ruled out is read again: a person sent it, so a person decides it.
+  const rereadTips = new Set([...unique.values()].filter((a) => a.via === "tip" && modelOnly.has(a.canonical)).map((a) => a.canonical));
+  const fresh = [...unique.values()].filter((a) => !seen.has(a.canonical) || rereadTips.has(a.canonical));
   const drops: Drop[] = [];
   const kept: Article[] = [];
   for (const a of fresh) {
@@ -36,7 +40,7 @@ export function screen(found: Article[], seen: Set<string>, rules: IntakeRules):
     if (verdict.keep) kept.push(a);
     else drops.push({ canonical: a.canonical, title: a.title, reason: verdict.reason ?? "pre-filter" });
   }
-  return { articles: unique.size, fresh: fresh.length, drops, groups: preclusterByTitle(kept) };
+  return { articles: unique.size, fresh: fresh.length, drops, groups: preclusterByTitle(kept), rereadTips };
 }
 
 /** One line of data/runs/<YYYY-MM>.jsonl: the screening's counts and drops, then what reading and the queue did (T3.5). */

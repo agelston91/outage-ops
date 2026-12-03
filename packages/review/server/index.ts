@@ -167,8 +167,8 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
   app.get("/api/incidents/search", async (c) => c.json(await store.search(c.req.query("q") ?? "")));
 
   app.get("/api/incidents/:id", async (c) => {
-    const incident = await store.incident(c.req.param("id"));
-    return incident ? c.json(incident) : c.json({ error: "no such incident" }, 404);
+    const found = await store.incident(c.req.param("id"));
+    return found ? c.json(found) : c.json({ error: "no such incident" }, 404);
   });
 
   /** An optional text field of a request: a string when sent. */
@@ -182,14 +182,14 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
   app.put("/api/incidents/:id", async (c) => {
     const body = await bodyOf(c);
     if (!body.input || typeof body.input !== "object") throw new StoreError(400, "input is the incident's fields, as the edit form has them");
-    const changed = await store.correct(c.req.param("id"), body.input as IncidentInput, opts.reviewer, { ...secondsOf(body.seconds), ...textOf(body, "source"), ...textOf(body, "note") });
+    const changed = await store.correct(c.req.param("id"), body.input as IncidentInput, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds), ...textOf(body, "source"), ...textOf(body, "note") });
     return c.json({ changed });
   });
 
   app.post("/api/incidents/:id/retract", async (c) => {
     const body = await bodyOf(c);
     if (typeof body.reason !== "string") throw new StoreError(400, "reason is why the incident is retracted, which the Data page shows");
-    await store.retract(c.req.param("id"), body.reason, opts.reviewer, { ...secondsOf(body.seconds), ...textOf(body, "source") });
+    await store.retract(c.req.param("id"), body.reason, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds), ...textOf(body, "source") });
     return c.body(null, 204);
   });
 

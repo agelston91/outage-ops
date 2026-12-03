@@ -272,27 +272,33 @@ jobs:
             case "$1" in
               queued) echo "Thanks, queued for review." ;;
               known) echo "Thanks: we have this story already (published, waiting for review, or looked at before), so there is nothing more to do." ;;
+              declined) echo "Thanks. Our automatic reader couldn't read this story, so a person will look at it here." ;;
               needs_link) echo "Thanks! We need a link to a news story or a utility's report of the outage: please edit the issue and add it under Source link." ;;
+              stale) echo "Closing this tip: it has had no link for two weeks. Please file it again with a link to the story." ;;
               *) return 1 ;;
             esac
           }
+          # needs_link and declined are labelled and stay open (asked once each); the others are closed.
           answer() {
-            local issue="$1" kind="$2" body facts
+            local issue="$1" kind="$2" body facts label=""
             [[ "${issue}" =~ ^[1-9][0-9]{0,8}$ ]] || return 0
             body="$(reply "${kind}")" || { echo "::warning::#${issue}: no answer for \"${kind}\"; skipped."; return 0; }
-            facts="$(gh api "repos/${REPO}/issues/${issue}" --jq '[.state, (.pull_request != null), ([.labels[].name] | index("tip") != null), ([.labels[].name] | index("needs-link") != null)] | map(tostring) | join(" ")')" || return 1
-            read -r state pull tip asked <<< "${facts}"
+            facts="$(gh api "repos/${REPO}/issues/${issue}" --jq '[.state, (.pull_request != null), ([.labels[].name] | index("tip") != null), ([.labels[].name] | index("needs-link") != null), ([.labels[].name] | index("needs-person") != null)] | map(tostring) | join(" ")')" || return 1
+            read -r state pull tip asked person <<< "${facts}"
             if [ "${state}" != "open" ] || [ "${pull}" != "false" ] || [ "${tip}" != "true" ]; then return 0; fi
             if [ "${kind}" = "needs_link" ] && [ "${asked}" = "true" ]; then return 0; fi
+            if [ "${kind}" = "declined" ] && [ "${person}" = "true" ]; then return 0; fi
             gh api --silent "repos/${REPO}/issues/${issue}/comments" -f body="${body}" || return 1
-            if [ "${kind}" = "needs_link" ]; then
-              gh api --silent "repos/${REPO}/issues/${issue}/labels" -f "labels[]=needs-link"
-              return
-            fi
-            if [ "${kind}" = "queued" ]; then gh api --silent "repos/${REPO}/issues/${issue}/labels" -f "labels[]=queued" || return 1; fi
-            gh api --silent -X PATCH "repos/${REPO}/issues/${issue}" -f state=closed -f state_reason=completed
+            case "${kind}" in
+              needs_link) label="needs-link" ;;
+              declined) label="needs-person" ;;
+              queued) label="queued" ;;
+            esac
+            if [ -n "${label}" ]; then gh api --silent "repos/${REPO}/issues/${issue}/labels" -f "labels[]=${label}" || return 1; fi
+            if [ "${kind}" = "needs_link" ] || [ "${kind}" = "declined" ]; then return 0; fi
+            gh api --silent -X PATCH "repos/${REPO}/issues/${issue}" -f state=closed -f state_reason=completed || return 1
           }
-          jq -r '.[] | select((.issue | type) == "number" and .issue == (.issue | floor) and .issue > 0 and .issue < 1e9 and (.kind | IN("queued", "known", "needs_link"))) | "\(.issue) \(.kind)"' handoff/tips.json |
+          jq -r '.[] | select((.issue | type) == "number" and .issue == (.issue | floor) and .issue > 0 and .issue < 1e9 and (.kind | IN("queued", "known", "declined", "needs_link", "stale"))) | "\(.issue) \(.kind)"' handoff/tips.json |
             while read -r issue kind; do
               answer "${issue}" "${kind}" || echo "::warning::Couldn't answer tip #${issue}; the next run will."
             done

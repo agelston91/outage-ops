@@ -111,17 +111,19 @@ const FIELD_ORDER = ["date", "date_precision", "title", "title_en", "cause", "ag
 /**
  * Every top-level field of the approved incident that differs from the draft: what T5.2 counts as "approved
  * unchanged" when empty. customers and duration_min: a number, null and absent all differ. targets compare as a set.
- * geo changes only when the pin moved more than 10 km or the place became coarser than a city.
+ * geo changes only when the pin moved more than 10 km or the place became coarser than a city; with `exact` (a
+ * correction's changes), any change of the pin or the place counts.
  */
-export function diffIncident(draft: IncidentInput, approved: IncidentInput): string[] {
+export function diffIncident(draft: IncidentInput, approved: IncidentInput, opts: { exact?: boolean } = {}): string[] {
   const d = draft as Record<string, unknown>;
   const a = approved as Record<string, unknown>;
   const keys = [...new Set([...FIELD_ORDER, ...Object.keys(d).sort(), ...Object.keys(a).sort()])];
   return keys.filter((k) => {
     if (k === "customers" || k === "duration_min") return !sameCount(d[k], a[k]);
     if (k === "targets") return !sameSet(d[k], a[k]);
-    if (k === "geo") return !sameGeo(draft.geo, approved.geo);
-    if (k === "place") return !samePlace(draft.place, approved.place);
+    // A correction (T4.4) compares the pin and the place exactly: a pin moved 4 km to the substation is a change.
+    if (k === "geo") return opts.exact ? canonical(d[k]) !== canonical(a[k]) : !sameGeo(draft.geo, approved.geo);
+    if (k === "place") return opts.exact ? canonical(d[k]) !== canonical(a[k]) : !samePlace(draft.place, approved.place);
     return canonical(d[k]) !== canonical(a[k]);
   });
 }

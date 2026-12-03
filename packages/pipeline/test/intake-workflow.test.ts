@@ -65,24 +65,33 @@ test("the commit job answers tips in TIP_REPLIES' words, only open issues labell
     const run = spawnSync(bash as string, ["-c", `${shellFunction("reply")}\nreply ${kind}`], { encoding: "utf8" });
     assert.equal(run.stdout.trim(), words, kind);
   }
-  // gh stands in for GitHub: each issue's facts (state, pull request, labelled tip, labelled needs-link), and every call.
+  // gh stands in for GitHub: each issue's facts (state, pull request, labelled tip, needs-link, needs-person), and
+  // every call made.
   const fakeGh = [
     "gh() {",
     '  if [ "$1" = "api" ] && [ "$2" != "--silent" ] && [ "$2" != "-X" ]; then',
-    '    case "$2" in */7) echo "open false true false" ;; */8) echo "closed false true false" ;; */9) echo "open false true true" ;; */10) echo "open true true false" ;; *) echo "open false false false" ;; esac',
+    '    case "$2" in */7) echo "open false true false false" ;; */8) echo "closed false true false false" ;; */9) echo "open false true true false" ;; */10) echo "open true true false false" ;; */12|*/13|*/14) echo "open false true false false" ;; */15) echo "open false true false true" ;; *) echo "open false false false false" ;; esac',
     "    return 0",
     "  fi",
     '  echo "gh $*" >> calls.txt',
     "}",
   ].join("\n");
   const s = sandbox();
-  const script = [fakeGh, "REPO=owner/repo", shellFunction("reply"), shellFunction("answer"), "answer 7 queued", "answer 8 queued", "answer 9 needs_link", "answer 10 known", "answer 11 known", "answer '7/../x' known", "answer 7 bogus"].join("\n");
+  const answers = ["answer 7 queued", "answer 8 queued", "answer 9 needs_link", "answer 10 known", "answer 11 known", "answer '7/../x' known", "answer 7 bogus"];
+  const more = ["answer 12 needs_link", "answer 13 declined", "answer 14 stale", "answer 15 declined"];
+  const script = [fakeGh, "REPO=owner/repo", shellFunction("reply"), shellFunction("answer"), ...answers, ...more].join("\n");
   const run = spawnSync(bash as string, ["-c", script], { cwd: s.root, encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(readFileSync(join(s.root, "calls.txt"), "utf8").trim().split("\n"), [
     `gh api --silent repos/owner/repo/issues/7/comments -f body=${TIP_REPLIES.queued}`,
     "gh api --silent repos/owner/repo/issues/7/labels -f labels[]=queued",
     "gh api --silent -X PATCH repos/owner/repo/issues/7 -f state=closed -f state_reason=completed",
+    `gh api --silent repos/owner/repo/issues/12/comments -f body=${TIP_REPLIES.needs_link}`,
+    "gh api --silent repos/owner/repo/issues/12/labels -f labels[]=needs-link",
+    `gh api --silent repos/owner/repo/issues/13/comments -f body=${TIP_REPLIES.declined}`,
+    "gh api --silent repos/owner/repo/issues/13/labels -f labels[]=needs-person",
+    `gh api --silent repos/owner/repo/issues/14/comments -f body=${TIP_REPLIES.stale}`,
+    "gh api --silent -X PATCH repos/owner/repo/issues/14 -f state=closed -f state_reason=completed",
   ]);
   assert.match(run.stdout, /#7: no answer for "bogus"; skipped/);
   // The intake job runs third-party code: it may read issues, never write them.

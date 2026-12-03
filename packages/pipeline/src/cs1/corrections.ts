@@ -3,7 +3,6 @@
 // too. The migration applies them on every run, so the generated incident files stay reproducible from the archive
 // plus the reviewed lines here.
 import { existsSync, readFileSync } from "node:fs";
-import { IsoDateOrTime } from "@oo/schema";
 import type { IncidentDraft, Reference } from "@oo/schema";
 import { parseCsv } from "./parse.ts";
 
@@ -34,6 +33,16 @@ export type Correction = Base &
   );
 export type AppliedCorrection = { field: CorrectableField | StatusField; from: unknown; to: unknown; source: string; note: string };
 
+/**
+ * A line's time: a date (YYYY-MM-DD) or a UTC time to the second (YYYY-MM-DDThh:mm:ssZ), as the desk writes, and no
+ * other form, so times compare as text.
+ */
+const isTime = (s: string) => {
+  const m = /^(\d{4}-\d{2}-\d{2})(T([01]\d|2[0-3]):[0-5]\d:[0-5]\dZ)?$/.exec(s);
+  return m !== null && isDate(m[1] as string);
+};
+/** The order lines apply in: a bare date counts as the end of its day, so a hand fix dated today wins over a desk fix of today. */
+const orderOf = (time: string) => (time.length === 10 ? `${time}T24:00:00Z` : time);
 const isDate = (s: string) => /^\d{4}-\d{2}-\d{2}$/.test(s) && new Date(`${s}T00:00:00Z`).toISOString().startsWith(s);
 const isLink = (s: string) => /^https?:\/\//i.test(s) && URL.canParse(s);
 const INCIDENT_ID = /^(cs1-\d{4}|\d{8}-[0-9a-f]{6})$/;
@@ -92,7 +101,7 @@ export function parseCorrections(text: string, ref: Reference): Correction[] {
     if (!/^\d+$/.test(rowText) || Number(rowText) < 1) throw new Error(`${where}: cs1_row must be an archive row number, got "${rowText}"`);
     const row = Number(rowText);
     if (!FIELDS.includes(field)) throw new Error(`${where}: field must be one of ${FIELDS.join(", ")}, got "${field}"`);
-    if (!IsoDateOrTime.safeParse(time).success) {
+    if (!isTime(time)) {
       throw new Error(`${where}: time must be when the line was written, a date (YYYY-MM-DD) or a UTC time (YYYY-MM-DDThh:mm:ssZ), got "${time}"`);
     }
     if (seen.has(`${row}|${field}|${time}`)) throw new Error(`${where}: row ${row} already has a ${field} line at ${time}`);
@@ -111,7 +120,8 @@ export function loadCorrections(path: string | undefined, ref: Reference): Corre
 }
 
 /**
- * Applies the lines for this draft's archive row in time order (file order on a tie), so a field's newest line wins.
+ * Applies the lines for this draft's archive row in time order (a bare date as the end of its day; file order on a
+ * tie), so a field's newest line wins.
  * An agent brings its own cause (each agent belongs to exactly one) and drops the species, which described the old
  * agent. Empty targets remove the field. The newest retract or merge_into line sets the status, with the reason or the
  * id it was merged into, and `updated` is the newest line's time. The notes gain "Corrected from the source: ..." with
@@ -126,7 +136,7 @@ export function applyCorrections(
   const mine = corrections
     .map((c, i) => ({ c, i }))
     .filter(({ c }) => c.row === draft.cs1_row)
-    .sort((a, b) => (a.c.time < b.c.time ? -1 : a.c.time > b.c.time ? 1 : a.i - b.i))
+    .sort((a, b) => (orderOf(a.c.time) < orderOf(b.c.time) ? -1 : orderOf(a.c.time) > orderOf(b.c.time) ? 1 : a.i - b.i))
     .map(({ c }) => c);
   if (mine.length === 0) return { draft, applied: [] };
   let next: IncidentDraft = { ...draft };

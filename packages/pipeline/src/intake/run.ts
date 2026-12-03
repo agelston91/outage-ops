@@ -33,7 +33,7 @@ import type { PublishedIndex } from "./published-index.ts";
 import { distinctExtractors, qidFor, readQueue, writeQueueItem } from "./queue.ts";
 import { appendJsonLines, appendRunLine, readRunLines, screen } from "./screen.ts";
 import type { RunLine, Screened } from "./screen.ts";
-import { loadSeen } from "./seen.ts";
+import { loadSeen, loadSeenParts } from "./seen.ts";
 import { PER_RUN, translateQueue, triedBefore } from "./translate.ts";
 import { fetchGdelt } from "./sources/gdelt.ts";
 import { fetchFeed } from "./sources/rss.ts";
@@ -165,10 +165,12 @@ export type ScreenOptions = {
 export async function screenSources(opts: ScreenOptions): Promise<{ results: SourceResult[]; screened: Screened; line: RunLine }> {
   const fetched = await fetchSources(opts.config, opts.since, opts.until, opts.http, opts.starts);
   const results = opts.tips ? [await tipSource(opts.tips), ...fetched] : fetched;
+  const { seen, modelOnly } = await loadSeenParts(opts.dataDir);
   const screened = screen(
     results.flatMap((r) => r.articles),
-    await loadSeen(opts.dataDir),
+    seen,
     opts.rules,
+    modelOnly,
   );
   const line: RunLine = {
     at: iso(opts.now ?? new Date()),
@@ -365,6 +367,8 @@ export type RunDetails = {
   down: string[];
   /** Every link of a queue item this run wrote or added to (none in a dry run): the tips it answers "queued". */
   queuedLinks: Set<string>;
+  /** Tips whose story the model declined to read: left open for a person. */
+  declinedTips: Set<string>;
 };
 
 /**
@@ -386,6 +390,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
   // Readers' tips first, so maxArticlesPerRun never leaves one waiting behind the news.
   const toRead = [...screened.groups.filter(hasTip), ...screened.groups.filter((g) => !hasTip(g))].slice(0, config.extraction.maxArticlesPerRun);
   const queuedLinks = new Set<string>();
+  const declinedTips = new Set<string>();
   const report: RunReport = {
     articles: line.articles,
     fresh: line.fresh,
@@ -469,7 +474,9 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
           const en = like === undefined ? r.titleEn : r.titlesEn.get(like.title);
           if (en !== undefined) titleEnOf.set(a.canonical, en);
           read.push({ article: a, extraction: r.extraction, geo });
-          flagsOf.set(a.canonical, tipNotOutage ? [...r.flags, "tip_not_outage"] : r.flags);
+          // A tip read again because a model had ruled its link out before says so (T4.4).
+          const again = hasTip(group) && group.some((g) => screened.rereadTips.has(g.canonical)) ? ["tip_rejected_before"] : [];
+          flagsOf.set(a.canonical, [...r.flags, ...(tipNotOutage ? ["tip_not_outage"] : []), ...again]);
           readerOf.set(a.canonical, { model: r.model, effort: config.extraction.effort, prompt: PROMPT_VERSION, prompt_sha256: promptSha256(deps.ref) });
         }
       } catch (error) {
@@ -479,6 +486,8 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
           // The model and its fallback refused this article; reading it again would cost the same and end the same.
           report.declined++;
           for (const a of group) rejected.push({ canonical: a.canonical, url: a.url, title: a.title, reason: "model:declined", at });
+          // A tip can't be queued without a reading: its issue is left open for a person (tipActions: declined).
+          for (const a of group) if (a.via === "tip") declinedTips.add(a.canonical);
           continue;
         }
         report.errors.push({ url: article.url, message: error.message });
@@ -555,7 +564,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
     await appendRunLine(opts.dataDir, full);
   }
   if (failure) throw failure.error;
-  return { report, line: full, results, screened, monthTokens: spent(), budget, down: sourcesDown(past, full), queuedLinks };
+  return { report, line: full, results, screened, monthTokens: spent(), budget, down: sourcesDown(past, full), queuedLinks, declinedTips };
 }
 
 /** One intake run (runIntakeDetailed), reporting its counts. */
@@ -604,10 +613,10 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
   const readTipsNow = async () => {
     const gh = deps.github?.();
     if (!gh) throw new Error("--tips needs GITHUB_REPOSITORY (owner/name) and GITHUB_TOKEN, with permission to read issues");
-    tips = await readTips(gh);
+    tips = await readTips(gh, now);
     return tips.articles;
   };
-  const { report: r, results, screened, monthTokens, budget, down, queuedLinks } = await runIntakeDetailed(
+  const { report: r, results, screened, monthTokens, budget, down, queuedLinks, declinedTips } = await runIntakeDetailed(
     {
       since: args.since,
       until: args.until,
@@ -640,9 +649,12 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
   const t = r.tokens;
   print(`Tokens: ${t.input} in (${t.cacheRead} from the cache), ${t.output} out; ${monthTokens} of this month's ${budget}.`);
   if (args.tips && tips) {
-    const actions = tipActions(tips, new Set(screened.groups.flat().map((a) => a.canonical)), queuedLinks);
+    const actions = tipActions(tips, new Set(screened.groups.flat().map((a) => a.canonical)), queuedLinks, declinedTips);
     const count = (kind: string) => actions.filter((a) => a.kind === kind).length;
-    print(`Tips: ${tips.articles.length} with a link; ${count("queued")} queued, ${count("known")} already known, ${count("needs_link")} to ask for a link.`);
+    print(
+      `Tips: ${tips.articles.length} with a link; ${count("queued")} queued, ${count("known")} already known, ${count("declined")} left for a person, ${count("needs_link")} to ask for a link, ${count("stale")} closed for want of one.` +
+        (tips.waiting ? ` ${tips.waiting} more wait for later runs.` : ""),
+    );
     // Issue numbers and fixed kinds only: the commit job posts the words.
     if (!args.dryRun) {
       mkdirSync(dirname(args.tips), { recursive: true });
@@ -688,6 +700,8 @@ export function realDeps(root: string): IntakeDeps {
     github: () => {
       const repo = process.env.GITHUB_REPOSITORY;
       const token = process.env.GITHUB_TOKEN;
+      // A reader picks a tip's link, and intake fetches it: from a home computer, that could reach the home network.
+      if (process.env.GITHUB_ACTIONS !== "true") throw new Error("--tips runs only in the Intake workflow on GitHub: a reader's link fetched from your own computer could reach your local network");
       if (!repo || !token) throw new Error("--tips needs GITHUB_REPOSITORY (owner/name) and GITHUB_TOKEN, with permission to read issues");
       return makeGitHubApi(repo, token, makeHttp({ userAgent: agent }));
     },

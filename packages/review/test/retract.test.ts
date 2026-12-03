@@ -1,7 +1,7 @@
 // T4.4: corrections and retractions of published incidents at the desk. An intake incident's file is edited; an
 // archive row changes only through data/overrides/corrections.csv, with the migration run by the desk itself.
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -149,7 +149,7 @@ async function archiveData() {
     });
   };
   await migrate();
-  return { dir, store: makeStore(dir, join(dir, "reference"), { migrate }) };
+  return { dir, migrate, store: makeStore(dir, join(dir, "reference"), { migrate }) };
 }
 
 test("an archive row is corrected and retracted only through corrections.csv, with the migration run by the desk", async () => {
@@ -176,4 +176,108 @@ test("an archive row is corrected and retracted only through corrections.csv, wi
   const duplicate = read(join(dir, "incidents", "2019", "01", "cs1-0020.json"));
   assert.deepEqual([duplicate.status, duplicate.retraction_reason], ["retracted", "Not an outage report: a drill."]);
   assert.deepEqual(reviewLines(dir).at(-1), { at: "2026-12-03T10:00:00Z", reviewer: "Bea", decision: "retract", id: "cs1-0018", reason: "Not an outage report: a drill." });
+});
+
+test("a correction counts any move of the pin, however short, and is refused once the file changed since the page opened it", async () => {
+  const id = "20261201-0b0b0b";
+  const dir = dataDir([incident(id)]);
+  const store = makeStore(dir);
+  const opened = await store.incident(id);
+  assert.ok(opened);
+  // 4 km north, to the substation: under the approve gate's 10 km, but a correction all the same.
+  const moved = { ...inputOf(opened.incident), geo: { ...OMAHA, lat: OMAHA.lat + 0.036, precision: "point" as const, source: "manual" as const } };
+  assert.deepEqual(await store.correct(id, moved, "Bea", { now, version: opened.version }), ["geo"]);
+  await assert.rejects(store.correct(id, { ...moved, customers: 9 }, "Bea", { now, version: opened.version }), refused(409, /changed since the page opened it/));
+  await assert.rejects(store.retract(id, "No.", "Bea", { now, version: opened.version }), refused(409, /changed since/));
+});
+
+const rowFiles = (dir: string) =>
+  Object.fromEntries(
+    readdirSync(join(dir, "incidents"), { recursive: true, withFileTypes: true })
+      .filter((e) => e.isFile() && e.name.startsWith("cs1-"))
+      .map((e) => [e.name, readFileSync(join(e.parentPath, e.name), "utf8")]),
+  );
+
+test("an archive fix that would change other rows, or whose migration fails partway, puts every row and corrections.csv back byte for byte", async () => {
+  const { dir, migrate } = await archiveData();
+  const before = rowFiles(dir);
+  const fix = { now, source: "https://example.com/columbia-outage", note: "the utility counted 1,500" };
+  const row1 = read(join(dir, "incidents", "2020", "11", "cs1-0001.json"));
+
+  // The migration also changes another row (another GeoNames, say): refused, nothing changed.
+  const drifting = makeStore(dir, join(dir, "reference"), {
+    migrate: async () => {
+      await migrate();
+      const other = join(dir, "incidents", "2019", "01", "cs1-0018.json");
+      writeFileSync(other, readFileSync(other, "utf8").replace('"date_precision": "day"', '"date_precision": "month"'));
+    },
+  });
+  await assert.rejects(drifting.correct("cs1-0001", { ...inputOf(row1), customers: 1500 }, "Bea", fix), refused(409, /also change 1 other archive row\(s\) \(cs1-0018\)/));
+  assert.deepEqual(rowFiles(dir), before);
+  assert.equal(existsSync(join(dir, "overrides", "corrections.csv")), false);
+
+  // The migration deletes the rows, then fails (a full disk, a locked file): every row comes back.
+  const failing = makeStore(dir, join(dir, "reference"), {
+    migrate: async () => {
+      rmSync(join(dir, "incidents", "2020"), { recursive: true });
+      throw new Error("ENOSPC: no space left on device");
+    },
+  });
+  await assert.rejects(failing.retract("cs1-0001", "A drill.", "Bea", { now }), /ENOSPC/);
+  assert.deepEqual(rowFiles(dir), before);
+  assert.equal(existsSync(join(dir, "reviews")), false, "no review line");
+});
+
+test("an archive row whose desk fix stopped before its review line is refused, saying how to keep it or take it back", async () => {
+  const { dir, store } = await archiveData();
+  writeFileSync(join(dir, "overrides", "corrections.csv"), "cs1_row,field,value,source,note,time\n1,retract,A drill.,,,2026-12-03T09:00:00Z\n");
+  const row1 = read(join(dir, "incidents", "2020", "11", "cs1-0001.json"));
+  await assert.rejects(store.correct("cs1-0001", { ...inputOf(row1), customers: 5 }, "Bea", { now, source: "https://e.example/a", note: "n" }), refused(409, /written at 2026-12-03T09:00:00Z with no review line/));
+  // With its review line added by hand, it counts as logged, and the desk goes on.
+  mkdirSync(join(dir, "reviews"));
+  writeFileSync(join(dir, "reviews", "2026-12.jsonl"), `${JSON.stringify({ at: "2026-12-03T09:00:00Z", reviewer: "Bea", decision: "retract", id: "cs1-0001", reason: "A drill." })}\n`);
+  await store.retract("cs1-0001", "Not an outage report.", "Bea", { now });
+  assert.equal(read(join(dir, "incidents", "2020", "11", "cs1-0001.json")).retraction_reason, "Not an outage report.", "the newest line wins");
+});
+
+test("retracting an incident a merge_into line points at retracts that archive row too; one merged into it by hand is refused", async () => {
+  const { dir, migrate } = await archiveData();
+  const target = "20261201-7a7a7a";
+  mkdirSync(join(dir, "incidents", "2026", "12"), { recursive: true });
+  writeFileSync(join(dir, "incidents", "2026", "12", `${target}.json`), stableJson(incident(target)));
+  writeFileSync(join(dir, "overrides", "corrections.csv"), "cs1_row,field,value,source,note,time\n1,merge_into,20261201-7a7a7a,,,2026-12-02\n");
+  await migrate();
+  assert.equal(read(join(dir, "incidents", "2020", "11", "cs1-0001.json")).merged_into, target);
+  const store = makeStore(dir, join(dir, "reference"), { migrate });
+  await store.retract(target, "Not an outage report.", "Bea", { now });
+  const row = read(join(dir, "incidents", "2020", "11", "cs1-0001.json"));
+  assert.deepEqual([row.status, row.retraction_reason, "merged_into" in row], ["retracted", "Not an outage report.", false]);
+
+  const other = "20261201-8b8b8b";
+  writeFileSync(join(dir, "incidents", "2026", "12", `${other}.json`), stableJson(incident(other)));
+  writeFileSync(join(dir, "incidents", "2026", "12", "20261201-9c9c9c.json"), stableJson(incident("20261201-9c9c9c", { status: "merged", merged_into: other })));
+  await assert.rejects(store.retract(other, "No.", "Bea", { now }), refused(409, /20261201-9c9c9c is merged into 20261201-8b8b8b/));
+});
+
+test("the desk's own migration of an archive row writes no report: docs/ is left alone", async () => {
+  const dir = dataDir([]);
+  mkdirSync(join(dir, "overrides"));
+  writeFileSync(join(dir, "overrides", "geocode.csv"), "city,region,country,lat,lon,precision,note\n");
+  mkdirSync(join(dir, "raw", "cs1"), { recursive: true });
+  copyFileSync(join(fixtures, "cs1-30.csv"), join(dir, "raw", "cs1", "CyberSquirrel-map_data.csv"));
+  cpSync(join(fixtures, "geonames-cs1-30"), join(dir, "reference", "geonames"), { recursive: true });
+  const store = makeStore(dir);
+  await assert.rejects(store.retract("cs1-0001", "x", "Bea", { now }), refused(404, /not an incident/), "nothing migrated yet");
+  await migrateCs1({
+    csvPath: join(dir, "raw", "cs1", "CyberSquirrel-map_data.csv"),
+    dataDir: dir,
+    referenceDir: join(dir, "reference"),
+    geonamesDir: join(dir, "reference", "geonames"),
+    overridesPath: join(dir, "overrides", "geocode.csv"),
+    reportPath: join(mkdtempSync(join(tmpdir(), "oo-report-")), "r.md"),
+  });
+  await store.retract("cs1-0001", "A drill.", "Bea", { now });
+  assert.equal(read(join(dir, "incidents", "2020", "11", "cs1-0001.json")).status, "retracted");
+  assert.deepEqual(readdirSync(dir).filter((n) => n.endsWith(".md")), []);
+  assert.equal(existsSync(join(dir, "..", "docs", "migration-report.md")), false);
 });

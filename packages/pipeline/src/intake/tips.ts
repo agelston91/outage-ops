@@ -11,8 +11,8 @@ import { canonicalUrl } from "./canonical.ts";
 import { clip, squeeze } from "./text.ts";
 import type { Article, HttpGet } from "./types.ts";
 
-/** An open issue as the tips need it. */
-export type Issue = { number: number; title: string; body: string; labels: string[] };
+/** An open issue as the tips need it: who filed it, and when it last changed (ISO 8601), when known. */
+export type Issue = { number: number; title: string; body: string; labels: string[]; author?: string; updated?: string };
 
 /** The four calls tips make, backed by GitHub's REST API (makeGitHubApi); tests pass a fake. */
 export type GitHubApi = {
@@ -26,16 +26,30 @@ export const TIP_LABEL = "tip";
 /** An issue asked for its link once: it isn't asked again, and once edited with a link it is read. */
 export const NEEDS_LINK_LABEL = "needs-link";
 export const QUEUED_LABEL = "queued";
+/** A tip whose story the model declined to read: left open for a person, and not read again. */
+export const NEEDS_PERSON_LABEL = "needs-person";
+/** A tip asked for its link this long ago, and not edited since, is closed. */
+export const STALE_AFTER_DAYS = 14;
+/** Tips read in one run, and from one filer, at most: the rest wait for later runs, so tips can't crowd out the news. */
+export const TIPS_PER_RUN = 10;
+export const TIPS_PER_FILER = 3;
+/** Open tip issues listed at most (five pages of 100). */
+export const MAX_TIP_ISSUES = 500;
 
-/** What a tip gets: queued for review; a link already in our data; or asked for its link. */
-export type TipKind = "queued" | "known" | "needs_link";
+/**
+ * What a tip gets: queued for review; a link already in our data (an incident or a waiting card); a story the model
+ * declined to read, left for a person; asked for its link; or closed after two weeks without one.
+ */
+export type TipKind = "queued" | "known" | "declined" | "needs_link" | "stale";
 export type TipAction = { issue: number; kind: TipKind };
 
 /** The replies, word for word as the workflow's commit job posts them (intake-workflow.test.ts checks they match). */
 export const TIP_REPLIES: Record<TipKind, string> = {
   queued: "Thanks, queued for review.",
   known: "Thanks: we have this story already (published, waiting for review, or looked at before), so there is nothing more to do.",
+  declined: "Thanks. Our automatic reader couldn't read this story, so a person will look at it here.",
   needs_link: "Thanks! We need a link to a news story or a utility's report of the outage: please edit the issue and add it under Source link.",
+  stale: "Closing this tip: it has had no link for two weeks. Please file it again with a link to the story.",
 };
 
 /** The issue form's fields, by their headings in outage-tip.yml. */
@@ -100,52 +114,72 @@ export function tipArticle(issue: Issue): Article | undefined {
   } catch {
     return undefined;
   }
-  const title = clip(squeeze(issue.title).replace(/^\[?tip\]?\s*[:\-–]?\s*/i, ""), 300) || clip(tip.what ?? "", 300) || "A reader's tip";
+  // The form's "Tip: " (or "[Tip]"), and only as a word of its own: "Tipperary blackout" keeps its first word.
+  const title = clip(squeeze(issue.title).replace(/^(?:\[tip\]|tip\s*[:\-–—])\s*/i, ""), 300) || clip(tip.what ?? "", 300) || "A reader's tip";
   return { url: tip.link, canonical, title, domain: new URL(tip.link).hostname.replace(/^www\./, ""), via: "tip" };
 }
 
-/** The open tips: an Article for each with a link, the issues of each link, and the issues to ask for one. */
-export type Tips = { articles: Article[]; issuesOf: Map<string, number[]>; needLink: number[] };
+/**
+ * The open tips this run reads: an Article for each with a link, the issues of each link, the issues to ask for one,
+ * those asked two weeks ago and never given one, and how many wait for later runs (over TIPS_PER_RUN, or a filer's
+ * TIPS_PER_FILER).
+ */
+export type Tips = { articles: Article[]; issuesOf: Map<string, number[]>; needLink: number[]; stale: number[]; waiting: number };
 
-export async function readTips(gh: GitHubApi): Promise<Tips> {
-  const articles: Article[] = [];
-  const issuesOf = new Map<string, number[]>();
-  const needLink: number[] = [];
-  for (const issue of await gh.openIssues(TIP_LABEL)) {
+export async function readTips(gh: GitHubApi, now: Date = new Date()): Promise<Tips> {
+  const tips: Tips = { articles: [], issuesOf: new Map(), needLink: [], stale: [], waiting: 0 };
+  const byFiler = new Map<string, number>();
+  const staleBefore = now.getTime() - STALE_AFTER_DAYS * 86_400_000;
+  // Oldest first, so each tip gets its turn.
+  for (const issue of [...(await gh.openIssues(TIP_LABEL))].sort((a, b) => a.number - b.number)) {
+    if (issue.labels.includes(NEEDS_PERSON_LABEL)) continue;
     const article = tipArticle(issue);
     if (!article) {
-      if (!issue.labels.includes(NEEDS_LINK_LABEL)) needLink.push(issue.number);
+      if (!issue.labels.includes(NEEDS_LINK_LABEL)) tips.needLink.push(issue.number);
+      else if (issue.updated && Date.parse(issue.updated) < staleBefore) tips.stale.push(issue.number);
       continue;
     }
-    const known = issuesOf.get(article.canonical);
-    if (known) known.push(issue.number);
-    else {
-      issuesOf.set(article.canonical, [issue.number]);
-      articles.push(article);
+    const known = tips.issuesOf.get(article.canonical);
+    if (known) {
+      known.push(issue.number);
+      continue;
     }
+    const filer = issue.author ?? "";
+    if (tips.articles.length >= TIPS_PER_RUN || (filer && (byFiler.get(filer) ?? 0) >= TIPS_PER_FILER)) {
+      tips.waiting++;
+      continue;
+    }
+    if (filer) byFiler.set(filer, (byFiler.get(filer) ?? 0) + 1);
+    tips.issuesOf.set(article.canonical, [issue.number]);
+    tips.articles.push(article);
   }
-  return { articles, issuesOf, needLink };
+  return tips;
 }
 
 /**
- * Each tip's answer after a run: queued when its link reached the queue; known when the run had met the link before
- * (it is in no story group: seen links are left out before grouping, and a tip is never pre-filtered); none for a tip
- * not read this time (an error, or the run's cap), which a later run reads. `grouped` is every link the run grouped.
+ * Each tip's answer after a run: queued when its link reached the queue; declined when the model declined to read
+ * its story; known when the run had met the link before (it is in no story group: seen links are left out before
+ * grouping, except a tip's that only a model had ruled out, and a tip is never pre-filtered); none for a tip not read
+ * this time (an error, or the run's cap), which a later run reads. `grouped` is every link the run grouped.
  */
-export function tipActions(tips: Tips, grouped: Set<string>, queued: Set<string>): TipAction[] {
-  const actions: TipAction[] = tips.needLink.map((issue) => ({ issue, kind: "needs_link" }));
+export function tipActions(tips: Tips, grouped: Set<string>, queued: Set<string>, declined: Set<string> = new Set()): TipAction[] {
+  const actions: TipAction[] = [...tips.needLink.map((issue) => ({ issue, kind: "needs_link" as const })), ...tips.stale.map((issue) => ({ issue, kind: "stale" as const }))];
   for (const [canonical, issues] of tips.issuesOf) {
-    const kind: TipKind | undefined = queued.has(canonical) ? "queued" : grouped.has(canonical) ? undefined : "known";
+    const kind: TipKind | undefined = queued.has(canonical) ? "queued" : declined.has(canonical) ? "declined" : grouped.has(canonical) ? undefined : "known";
     if (kind) for (const issue of issues) actions.push({ issue, kind });
   }
   return actions.sort((a, b) => a.issue - b.issue);
 }
 
-/** Answers the tips as the workflow's commit job does: queued and known are closed, needs_link is labelled and stays open. */
+/**
+ * Answers the tips as the workflow's commit job does: queued, known and stale are closed; needs_link and declined
+ * are labelled and stay open.
+ */
 export async function applyTipActions(actions: TipAction[], gh: GitHubApi): Promise<void> {
   for (const { issue, kind } of actions) {
     await gh.comment(issue, TIP_REPLIES[kind]);
     if (kind === "needs_link") await gh.addLabel(issue, NEEDS_LINK_LABEL);
+    else if (kind === "declined") await gh.addLabel(issue, NEEDS_PERSON_LABEL);
     else {
       if (kind === "queued") await gh.addLabel(issue, QUEUED_LABEL);
       await gh.close(issue);
@@ -168,13 +202,14 @@ export function makeGitHubApi(repo: string, token: string, http: HttpGet): GitHu
   };
   return {
     async openIssues(label) {
-      const found = (await call(`/issues?state=open&labels=${encodeURIComponent(label)}&per_page=100`)) as {
-        number: number;
-        title?: string;
-        body?: string | null;
-        labels?: ({ name?: string } | string)[];
-        pull_request?: unknown;
-      }[];
+      type Raw = { number: number; title?: string; body?: string | null; labels?: ({ name?: string } | string)[]; pull_request?: unknown; user?: { login?: string } | null; updated_at?: string };
+      const found: Raw[] = [];
+      // Oldest first, a page at a time, up to MAX_TIP_ISSUES.
+      for (let page = 1; found.length < MAX_TIP_ISSUES; page++) {
+        const batch = (await call(`/issues?state=open&labels=${encodeURIComponent(label)}&sort=created&direction=asc&per_page=100&page=${page}`)) as Raw[];
+        found.push(...batch);
+        if (batch.length < 100) break;
+      }
       // The issues list has pull requests too.
       return found
         .filter((i) => i.pull_request === undefined)
@@ -183,6 +218,8 @@ export function makeGitHubApi(repo: string, token: string, http: HttpGet): GitHu
           title: i.title ?? "",
           body: i.body ?? "",
           labels: (i.labels ?? []).flatMap((l) => (typeof l === "string" ? [l] : l.name ? [l.name] : [])),
+          ...(i.user?.login ? { author: i.user.login } : {}),
+          ...(i.updated_at ? { updated: i.updated_at } : {}),
         }));
     },
     async comment(n, body) {

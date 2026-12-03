@@ -52,6 +52,8 @@ export function EditPublished({
   const [query, setQuery] = useState("");
   const [hits, setHits] = useState<SearchHit[]>();
   const [chosen, setChosen] = useState<Incident>();
+  /** The file's version as opened: a fix of a file changed since (another tab, a merge, a pull) is refused. */
+  const [version, setVersion] = useState("");
   const [mode, setMode] = useState<Mode>("view");
   const [reason, setReason] = useState("");
   const [source, setSource] = useState("");
@@ -92,8 +94,9 @@ export function EditPublished({
   };
   const open = async (id: string) => {
     try {
-      const incident = await getIncident(id);
-      setChosen(incident);
+      const found = await getIncident(id);
+      setChosen(found.incident);
+      setVersion(found.version);
       setMode("view");
       setReason("");
       setSource("");
@@ -110,7 +113,9 @@ export function EditPublished({
     setBusy(true);
     try {
       onStatus(await what());
-      setChosen(await getIncident(id));
+      const found = await getIncident(id);
+      setChosen(found.incident);
+      setVersion(found.version);
       setMode("view");
       setHits(undefined);
     } catch (error) {
@@ -125,7 +130,7 @@ export function EditPublished({
     const fix = isArchiveRow(chosen) ? { source, note } : {};
     void save(
       async () =>
-        `Corrected ${id}: ${(await correctIncident(id, input, { seconds: seconds(), ...fix })).changed.join(", ")}.`,
+        `Corrected ${id}: ${(await correctIncident(id, input, { version, seconds: seconds(), ...fix })).changed.join(", ")}.`,
     );
   };
   const retract = () => {
@@ -133,7 +138,7 @@ export function EditPublished({
     const id = chosen.id;
     const fix = isArchiveRow(chosen) && source.trim() ? { source } : {};
     void save(async () => {
-      await retractIncident(id, reason, { seconds: seconds(), ...fix });
+      await retractIncident(id, reason, { version, seconds: seconds(), ...fix });
       return `Retracted ${id}: it leaves the map with the next build, and the Data page lists it.`;
     });
   };

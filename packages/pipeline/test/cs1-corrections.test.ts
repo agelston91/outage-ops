@@ -73,6 +73,10 @@ test("a bad line is refused, naming its line", () => {
   );
   assert.throws(line(`885,date,2016-10-21,${STORY},n`, ""), /line 2: time must be when the line was written/);
   assert.throws(line(`885,date,2016-10-21,${STORY},n`, "3 December"), /line 2: time must be when the line was written/);
+  // Only a date or a UTC time to the second, so times compare as text: no offset, no minutes alone, no impossible day.
+  for (const bad of ["2026-12-03T10:00Z", "2026-12-03T10:00:00+01:00", "2026-12-03T10:00:00.5Z", "2026-02-30", "2026-12-03T24:00:00Z"]) {
+    assert.throws(line(`885,date,2016-10-21,${STORY},n`, bad), /line 2: time must be when the line was written/, bad);
+  }
   assert.throws(line("885,retract,,,"), /line 2: a retract line's value is the reason/);
   assert.throws(line("885,merge_into,Denver,,"), /line 2: a merge_into line's value is the id of the published incident/);
   assert.throws(line("885,merge_into,cs1-0885,,"), /line 2: a merge_into line's value is the id of the published incident/);
@@ -163,4 +167,15 @@ test("lines apply in time order, so a field's newest line wins; the newest statu
     ref,
   ).draft;
   assert.deepEqual([both.status, both.retraction_reason, "merged_into" in both], ["retracted", "a drill", false]);
+});
+
+test("a line dated by day counts as the end of that day: a hand fix dated today wins over a desk fix of this morning", () => {
+  const lines = parseCorrections(
+    HEADER + `885,customers,26000,${STORY},the desk's reading,2026-12-05T14:00:00Z
+` + `885,customers,26831,${STORY},the utility's count,2026-12-05
+`,
+    ref,
+  );
+  const { draft } = applyCorrections(raccoon(), lines, ref);
+  assert.deepEqual([draft.customers, draft.updated], [26831, "2026-12-05"]);
 });

@@ -61,8 +61,9 @@ export const merge = (card: QueueEntry, into: string, seconds: number) => call<{
 /** A published incident as P's search lists it (GET /api/incidents/search, T4.4). */
 export type SearchHit = { id: string; date: string; title: string; title_en?: string; place: string; cause: string };
 export const searchIncidents = (q: string) => call<SearchHit[]>(`/api/incidents/search?q=${encodeURIComponent(q)}`);
-export const getIncident = (id: string) => call<Incident>(`/api/incidents/${encodeURIComponent(id)}`);
+/** An incident with its file's version, which a correction or retraction sends back (a file changed since is a 409). */
+export const getIncident = (id: string) => call<{ incident: Incident; version: string }>(`/api/incidents/${encodeURIComponent(id)}`);
 /** Corrects a published incident; an archive row's correction names its source and a note. Answers the fields changed. */
-export const correctIncident = (id: string, input: IncidentInput, fix: { seconds: number; source?: string; note?: string }) =>
+export const correctIncident = (id: string, input: IncidentInput, fix: { version: string; seconds: number; source?: string; note?: string }) =>
   call<{ changed: string[] }>(`/api/incidents/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify({ input, ...fix }) });
-export const retractIncident = (id: string, reason: string, fix: { seconds: number; source?: string }) => call<void>(`/api/incidents/${encodeURIComponent(id)}/retract`, post({ reason, ...fix }));
+export const retractIncident = (id: string, reason: string, fix: { version: string; seconds: number; source?: string }) => call<void>(`/api/incidents/${encodeURIComponent(id)}/retract`, post({ reason, ...fix }));
