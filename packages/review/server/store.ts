@@ -237,7 +237,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     return published;
   }
 
-  type Decided = { decision: "approve" | "reject" | "merge"; at: string; id?: string; reason?: string };
+  /** A decision as its review line has it; `urls` are the card's links when it was made (about()'s articles). */
+  type Decided = { decision: "approve" | "reject" | "merge"; at: string; id?: string; reason?: string; urls?: string[] };
   const reviewLogs = new Map<string, { mtimeMs: number; size: number; byQid: Map<string, Decided> }>();
   /** The last decision the review logs hold for a queue item, if any. Each month's log is read again only when it changed. */
   function decidedBefore(qid: string): Decided | undefined {
@@ -276,7 +277,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
             continue; // npm run validate names a broken line
           }
           if (typeof l.qid !== "string" || typeof l.at !== "string" || (l.decision !== "approve" && l.decision !== "reject" && l.decision !== "merge")) continue;
-          byQid.set(l.qid, { decision: l.decision, at: l.at, ...(l.id ? { id: l.id } : {}), ...(l.reason ? { reason: l.reason } : {}) });
+          const urls = Array.isArray(l.articles) ? l.articles.flatMap((a) => (typeof a?.url === "string" ? [a.url] : [])) : undefined;
+          byQid.set(l.qid, { decision: l.decision, at: l.at, ...(l.id ? { id: l.id } : {}), ...(l.reason ? { reason: l.reason } : {}), ...(urls?.length ? { urls } : {}) });
         }
         log = { mtimeMs: st.mtimeMs, size: st.size, byQid };
         reviewLogs.set(path, log);
@@ -286,8 +288,11 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     return last;
   }
 
-  /** Whether incident `id` holds every article of the card among its sources: a merge of it that is still in place. */
-  async function holdsArticles(id: string, q: QueueItem): Promise<boolean> {
+  /**
+   * Whether incident `id` holds every link among its sources: a merge of them that is still in place. The links are
+   * the ones the merge's review line logged, not the card's as it is now: intake can add a later story to an open card.
+   */
+  async function holdsArticles(id: string, urls: string[]): Promise<boolean> {
     const file = await incidentFileOf(id);
     if (!file) return false;
     let sources: { url?: string }[];
@@ -297,7 +302,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
       return false;
     }
     const have = new Set(sources.flatMap((s) => (s.url ? [canonicalOf(s.url)] : [])));
-    return q.articles.every((a) => have.has(a.canonical) || have.has(canonicalOf(a.url)));
+    return urls.every((u) => have.has(canonicalOf(u)));
   }
 
   /** Whether the rejected log of the month a reject was made still has lines for the card: a reject still in place. */
@@ -330,20 +335,27 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     const before = decidedBefore(qid);
     if (!before) return;
     if (before.decision === "approve" && !(before.id && (await incidentFileOf(before.id)))) return;
-    if (before.decision === "merge" && !(before.id && (await holdsArticles(before.id, q)))) return;
+    if (before.decision === "merge" && !(before.id && (await holdsArticles(before.id, before.urls ?? q.articles.map((a) => a.url))))) return;
     if (before.decision === "reject" && !(await rejectedLinesFor(qid, before.at))) return;
     if (before.decision === decision && (decision === "reject" || before.id === id)) return;
+    const month = before.at.slice(0, 7);
     const what = before.decision === "approve" ? `approved as ${before.id}` : before.decision === "merge" ? `merged into ${before.id}` : `rejected as ${before.reason}`;
-    const how =
+    const keep =
       before.decision === "approve"
         ? `its incident is published, so delete data/queue/${qid}.json to finish it`
         : before.decision === "merge"
           ? `press M and pick ${before.id} to finish it`
           : "reject it again with the same reason to finish it";
-    throw new StoreError(
-      409,
-      `${qid} was already ${what} (${before.at}), but its queue file is still here, so that decision didn't finish: ${how}. If you undid it by hand, delete its line from data/reviews/${before.at.slice(0, 7)}.jsonl`,
-    );
+    // Undoing means taking out what the decision wrote, which is what this check looks at. A merge's or a reject's
+    // review line can stay (the next decision's line wins); an approve's goes too, since T5.2's report stops on a
+    // line whose incident file is gone.
+    const undo =
+      before.decision === "approve"
+        ? `delete its incident file (${before.id}.json under data/incidents/) and its approve line in data/reviews/${month}.jsonl`
+        : before.decision === "merge"
+          ? `take the card's articles out of ${before.id}'s sources (git restore its file)`
+          : `take the lines for ${qid} out of data/rejected/${month}.jsonl`;
+    throw new StoreError(409, `${qid} was already ${what} (${before.at}), but its queue file is still here, so that decision didn't finish. To keep it, ${keep}. To undo it instead, ${undo}.`);
   }
 
   /** Every open queue item, for the near lists (a file gone meanwhile is skipped). */

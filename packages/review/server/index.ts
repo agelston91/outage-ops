@@ -1,6 +1,8 @@
 // npm run review: the review desk at http://127.0.0.1:4322/ (docs/PLAN.md, Phase 4). It listens on this machine only
 // and answers only this machine's own pages: the queue holds evidence quotes, and its writes publish incidents.
 import { execFileSync } from "node:child_process";
+import { randomUUID } from "node:crypto";
+import { realpathSync } from "node:fs";
 import { readFile, realpath } from "node:fs/promises";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -65,6 +67,7 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
   const hosts = new Set([`127.0.0.1:${port}`, `localhost:${port}`]);
   const origins = new Set([`http://127.0.0.1:${port}`, `http://localhost:${port}`]);
   const mapStyle = opts.mapStyle ?? DEFAULT_MAP_STYLE;
+  const deskId = randomUUID();
   // MapLibre fetches the style, its tiles, fonts and sprites from the style's host. Its worker is a module file the build
   // serves from this origin, which MapLibre starts directly (it makes a blob only for a worker on another origin).
   const mapHost = mapStyle === "offline" ? "" : ` ${new URL(mapStyle).origin}`;
@@ -84,6 +87,17 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     c.header("X-Content-Type-Options", "nosniff");
     c.header("X-Frame-Options", "DENY");
     c.header("Content-Security-Policy", csp);
+    await next();
+  });
+
+  // Each desk has its own id, which the page reads with the meta and sends with every call. A tab left open from a
+  // desk that has stopped would otherwise send its decisions to whatever desk holds the port now, under the old
+  // desk's banner; it is told to reload instead. A call without the id (a test, a tool) is let through.
+  app.use("/api/*", async (c, next) => {
+    const sent = c.req.header("x-desk");
+    if (sent !== undefined && sent !== deskId) {
+      return c.json({ error: "This tab was opened on a desk that has since stopped, and another desk holds its port now: reload the page to see this desk's data before deciding anything.", stale: true }, 409);
+    }
     await next();
   });
 
@@ -127,7 +141,7 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     return body as Record<string, unknown>;
   };
 
-  app.get("/api/meta", (c) => c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS, mapStyle, ...(opts.data ? { data: opts.data } : {}) }));
+  app.get("/api/meta", (c) => c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS, mapStyle, desk: deskId, ...(opts.data ? { data: opts.data } : {}) }));
 
   // The edit form's lists (T4.2).
   app.get("/api/reference", (c) => c.json(store.reference()));
@@ -243,7 +257,7 @@ export function startupLines(o: { url: string; reviewer: string; dataDir: string
  * What holds a desk's port, when another program does: a desk (it answers /api/meta with the reasons list) names the
  * folder it reviews, or says nothing of it when it is older than that; anything else is undefined.
  */
-export async function probeDesk(port: number, timeoutMs = 2_000): Promise<{ dataDir?: string; copy: boolean } | undefined> {
+export async function probeDesk(port: number, timeoutMs = 2_000): Promise<{ dataDir?: string; copy: boolean } | "busy" | undefined> {
   try {
     const res = await fetch(`http://${HOST}:${port}/api/meta`, { signal: AbortSignal.timeout(timeoutMs) });
     if (!res.ok) return undefined;
@@ -251,17 +265,39 @@ export async function probeDesk(port: number, timeoutMs = 2_000): Promise<{ data
     if (!Array.isArray(meta.reasons)) return undefined;
     const dir = typeof meta.data?.dir === "string" ? meta.data.dir : undefined;
     return { ...(dir ? { dataDir: dir } : {}), copy: meta.data?.copy === true };
-  } catch {
-    return undefined;
+  } catch (error) {
+    // No answer in time is not "not a desk": a desk can be busy (a long listing on an older desk took 30 s).
+    const name = (error as Error).name;
+    return name === "TimeoutError" || name === "AbortError" ? "busy" : undefined;
   }
+}
+
+/** Whether two folders are the same one on disk: real paths, and on Windows whatever their letters' case. */
+export function sameFolder(a: string, b: string): boolean {
+  const real = (p: string) => {
+    try {
+      return realpathSync.native(p);
+    } catch {
+      return resolve(p);
+    }
+  };
+  const [x, y] = [real(a), real(b)];
+  return process.platform === "win32" ? x.toLowerCase() === y.toLowerCase() : x === y;
 }
 
 /**
  * What the desk says when its port is taken. A desk left running there (a trial on a copy, say) is the likely holder,
  * and its open tab would take the decisions meant for this one.
  */
-export function busyPortLines(port: number, other: { dataDir?: string; copy: boolean } | undefined): string[] {
+export function busyPortLines(port: number, other: { dataDir?: string; copy: boolean } | "busy" | undefined): string[] {
   const beside = `npm run review -- --port ${port + 1} --data-dir <copy>`;
+  if (other === "busy") {
+    // Never a second desk on the repo's data here: if the holder is a desk on it, the two would overwrite each other's lines.
+    return [
+      `Port ${port} is taken, and what holds it didn't answer in time: it may be a review desk busy with a long listing.`,
+      `Look for a desk's window and stop it (Ctrl+C), then start this one again; or run this one beside it on a copy: ${beside}.`,
+    ];
+  }
   if (!other) {
     return [`Port ${port} is taken by another program, not a review desk.`, `Stop it, or start the desk on another port: npm run review -- --port ${port + 1} --data-dir data (or a copy's folder).`];
   }
@@ -331,7 +367,8 @@ if (isMainModule(import.meta.url)) {
     const store = makeStore(dataDir);
     store.prepare();
     // OO_DESK_MAP_STYLE: another style URL, or "offline" (the browser tests).
-    const copy = dataDir !== join(root, "data");
+    // By the real folder, not the path's spelling: on Windows c:\ and C:\ are one folder, and so is a junction to it.
+    const copy = !sameFolder(dataDir, join(root, "data"));
     const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist"), port, mapStyle: process.env.OO_DESK_MAP_STYLE || DEFAULT_MAP_STYLE, data: { dir: dataDir, copy } });
     // The branch only for the repo's own data: a copy given with --data-dir is no checkout's.
     const checkout = copy ? undefined : checkoutOf(root);

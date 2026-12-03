@@ -253,3 +253,21 @@ test("a desk on a copy of the data says so, in the page and in its tab's title",
   await expect(page.getByRole("note").filter({ hasText: "A copy of the data" })).toContainText(".e2e");
   await expect(page).toHaveTitle("Review desk: a copy of the data");
 });
+
+test("a tab whose desk has stopped, with another desk on its port, is told to reload, and its keys rest", async ({ page }) => {
+  // Another desk now answers on this port: every call from this tab comes back stale.
+  await page.route("**/api/**", (route) =>
+    route.fulfill({ status: 409, contentType: "application/json", body: JSON.stringify({ error: "This tab was opened on a desk that has since stopped, and another desk holds its port now: reload the page.", stale: true }) }),
+  );
+  const decisions: string[] = [];
+  page.on("request", (r) => {
+    if (r.method() === "POST") decisions.push(r.url());
+  });
+  await page.keyboard.press("f");
+  await expect(page.getByRole("alert").filter({ hasText: "Reload the page (F5)" })).toBeVisible();
+  await page.waitForTimeout(450);
+  for (const key of ["a", "r", "1", "x", "m", "e"]) await page.keyboard.press(key);
+  await page.waitForTimeout(300);
+  expect(decisions, "no decision is sent from a stale tab").toEqual([]);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});

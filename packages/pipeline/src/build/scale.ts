@@ -82,7 +82,16 @@ const count = (n: number) => integer.format(n);
 const plural = (n: number, word: string) => `${count(n)} ${n === 1 ? word : `${word}s`}`;
 const bytes = (n: number) => plural(n, "byte");
 const seconds = (n: number) => `${count(n)} s`;
-const share = (value: number, limit: number) => `${Math.round((100 * value) / limit)}%`;
+/**
+ * `value` as a whole percent of `limit`, rounded, but never up to a line it hasn't reached: under `line` (a share of the
+ * limit, such as warnAt) and under the limit itself it shows at most one less than that line's percent. So 478 of 600 s
+ * reads 79%, not 80%, while it doesn't warn, and 99.6% of a limit reads 99% until it gets there.
+ */
+const share = (value: number, limit: number, line = 1) => {
+  const ratio = value / limit;
+  const under = (mark: number) => (ratio < mark ? Math.max(0, Math.round(100 * mark) - 1) : Infinity);
+  return `${Math.min(Math.round((100 * value) / limit), under(line), under(1))}%`;
+};
 const yearOf = (file: string) => posix.basename(file, ".geojson");
 const oneDecimal = (n: number) => n.toFixed(1).replace(/\.0$/, "");
 
@@ -101,20 +110,20 @@ export function scaleWarnings(map: MapDataSize, site?: SiteSize, limits: ScaleLi
   const reached = (value: number, limit: number) => value / limit >= limits.warnAt;
   const warnings: string[] = [];
   if (reached(map.incidents, limits.incidents)) {
-    warnings.push(`Outages on the map: ${count(map.incidents)}, ${share(map.incidents, limits.incidents)} of ${count(limits.incidents)}, the scale-up trigger ${SEE}`);
+    warnings.push(`Outages on the map: ${count(map.incidents)}, ${share(map.incidents, limits.incidents, limits.warnAt)} of ${count(limits.incidents)}, the scale-up trigger ${SEE}`);
   }
   if (reached(map.startGzip, limits.startGzip)) {
     warnings.push(
-      `Year files loaded at start: ${formatBytes(map.startGzip)} gzipped, ${share(map.startGzip, limits.startGzip)} of ${formatBytes(limits.startGzip)}, the scale-up trigger ${SEE}`,
+      `Year files loaded at start: ${formatBytes(map.startGzip)} gzipped, ${share(map.startGzip, limits.startGzip, limits.warnAt)} of ${formatBytes(limits.startGzip)}, the scale-up trigger ${SEE}`,
     );
   }
   if (site?.buildSeconds !== undefined && reached(site.buildSeconds, limits.buildSeconds)) {
     warnings.push(
-      `npm run build: ${seconds(site.buildSeconds)}, ${share(site.buildSeconds, limits.buildSeconds)} of ${seconds(limits.buildSeconds)}, our budget for it ${SEE}`,
+      `npm run build: ${seconds(site.buildSeconds)}, ${share(site.buildSeconds, limits.buildSeconds, limits.warnAt)} of ${seconds(limits.buildSeconds)}, our budget for it ${SEE}`,
     );
   }
   if (site && reached(site.distBytes, limits.distBytes)) {
-    warnings.push(`The whole site: ${bytes(site.distBytes)}, ${share(site.distBytes, limits.distBytes)} of ${bytes(limits.distBytes)}, GitHub Pages' limit ${SEE}`);
+    warnings.push(`The whole site: ${bytes(site.distBytes)}, ${share(site.distBytes, limits.distBytes, limits.warnAt)} of ${bytes(limits.distBytes)}, GitHub Pages' limit ${SEE}`);
   }
   return warnings;
 }
@@ -123,9 +132,9 @@ export function scaleWarnings(map: MapDataSize, site?: SiteSize, limits: ScaleLi
 export function scaleLine(map: MapDataSize, limits: ScaleLimits = SCALE_LIMITS): string {
   const largest = map.largestYear ? `; largest ${yearOf(map.largestYear.file)}, ${formatBytes(map.largestYear.gzip)}` : "";
   return (
-    `Map data: ${plural(map.incidents, "outage")} (${share(map.incidents, limits.incidents)} of ${count(limits.incidents)}); ` +
+    `Map data: ${plural(map.incidents, "outage")} (${share(map.incidents, limits.incidents, limits.warnAt)} of ${count(limits.incidents)}); ` +
     `${plural(map.startFiles, "year file")} loaded at start, ${formatBytes(map.startGzip)} gzipped ` +
-    `(${share(map.startGzip, limits.startGzip)} of ${formatBytes(limits.startGzip)})${largest}`
+    `(${share(map.startGzip, limits.startGzip, limits.warnAt)} of ${formatBytes(limits.startGzip)})${largest}`
   );
 }
 
@@ -141,18 +150,18 @@ export function scaleMarkdown(map: MapDataSize, site: SiteSize, limits: ScaleLim
   const budget = Math.max(0, siteLine - rest);
   const build = site.buildSeconds;
   const rows: string[][] = [
-    ["Outages on the map", count(map.incidents), count(limits.incidents), share(map.incidents, limits.incidents)],
+    ["Outages on the map", count(map.incidents), count(limits.incidents), share(map.incidents, limits.incidents, limits.warnAt)],
     [
       `Year files loaded at start (${count(map.startFiles)}), gzipped`,
       `${formatBytes(map.startGzip)} (raw: ${formatBytes(map.startBytes)})`,
       formatBytes(limits.startGzip),
-      share(map.startGzip, limits.startGzip),
+      share(map.startGzip, limits.startGzip, limits.warnAt),
     ],
     ["Largest year file, gzipped", map.largestYear ? `${yearOf(map.largestYear.file)}: ${formatBytes(map.largestYear.gzip)}` : "none", "", ""],
-    ["`npm run build`", build === undefined ? "not timed" : seconds(build), seconds(limits.buildSeconds), build === undefined ? "" : share(build, limits.buildSeconds)],
+    ["`npm run build`", build === undefined ? "not timed" : seconds(build), seconds(limits.buildSeconds), build === undefined ? "" : share(build, limits.buildSeconds, limits.warnAt)],
     ["Site without the grid", bytes(rest), "", ""],
     [`Grid file (budget: ${bytes(siteLine)} less the rest of the site)`, bytes(site.gridBytes), bytes(budget), budget > 0 ? share(site.gridBytes, budget) : ""],
-    ["Whole site", bytes(site.distBytes), `${bytes(limits.distBytes)} (Pages)`, share(site.distBytes, limits.distBytes)],
+    ["Whole site", bytes(site.distBytes), `${bytes(limits.distBytes)} (Pages)`, share(site.distBytes, limits.distBytes, limits.warnAt)],
   ];
   return [
     "### Size of the map data and the site",
@@ -166,7 +175,8 @@ export function scaleMarkdown(map: MapDataSize, site: SiteSize, limits: ScaleLim
       "and a warning does nothing else. The grid has no warning of its own: its budget is the room left under the whole site's " +
       `${share(limits.warnAt, 1)} line, so it reaches its budget just as the whole site warns. ` +
       "The outages and the year files loaded at start are the scale-up trigger; `npm run build`'s limit is our own budget; the whole site's is " +
-      "GitHub Pages' 1 GB. KB and MB are 1,024 and 1,048,576 bytes. At the first warning, see docs/runbook.md, Deploy (T5.3).",
+      "GitHub Pages' 1 GB. A share is rounded to a whole percent, but never up to a line it hasn't reached: the warning line, " +
+      "or its limit. KB and MB are 1,024 and 1,048,576 bytes. At the first warning, see docs/runbook.md, Deploy (T5.3).",
   ].join("\n");
 }
 

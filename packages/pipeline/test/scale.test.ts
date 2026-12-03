@@ -90,6 +90,36 @@ test("scaleLine reads like the card's example and starts 'Map data: 4 outages' o
   assert.ok(scaleLine(measureMapData(outDir)).startsWith("Map data: 4 outages"));
 });
 
+test("a share never rounds up to a line the measure hasn't reached: 79% under the 80% line, 99% under a limit", () => {
+  const share = (table: string, start: string) => table.split("\n").find((line) => line.startsWith(`| ${start}`))?.match(/\| ([^|]*) \|$/)?.[1];
+  // 478 of 600 s is 79.7%, and 795,000,000 of 1,000,000,000 bytes 79.5%: each would round to 80%, and neither warns.
+  const under = site({ buildSeconds: 478, distBytes: 795_000_000 });
+  assert.deepEqual(scaleWarnings(map(), under), []);
+  assert.equal(share(scaleMarkdown(map(), under), "`npm run build`"), "79%");
+  assert.equal(share(scaleMarkdown(map(), under), "Whole site"), "79%");
+  // At the line each shows it, and warns.
+  const at = site({ buildSeconds: 480, distBytes: 800_000_000 });
+  assert.equal(scaleWarnings(map(), at).length, 2);
+  assert.equal(share(scaleMarkdown(map(), at), "`npm run build`"), "80%");
+  assert.equal(share(scaleMarkdown(map(), at), "Whole site"), "80%");
+  // The outages and the year files loaded at start: 39,800 of 50,000 and 1,669,333 of 2,097,152 bytes are 79.6%.
+  assert.equal(
+    scaleLine(map({ incidents: 39_800, startGzip: 1_669_333 })),
+    "Map data: 39,800 outages (79% of 50,000); 0 year files loaded at start, 1.6 MB gzipped (79% of 2 MB)",
+  );
+  // Past the warning line a share still stops short of the limit: 49,800 outages are 99.6%, shown 99% until 50,000.
+  assert.match(scaleWarnings(map({ incidents: 49_800 }))[0] ?? "", /: 49,800, 99% of 50,000,/);
+  assert.match(scaleWarnings(map({ incidents: 50_000 }))[0] ?? "", /: 50,000, 100% of 50,000,/);
+  assert.match(scaleWarnings(map({ incidents: 60_000 }))[0] ?? "", /: 60,000, 120% of 50,000,/);
+  // The grid's line is its budget, the room left under the site's 80% line: a byte short of it is 99%, at it 100%.
+  const short = scaleMarkdown(map(), site({ distBytes: 799_999_999, gridBytes: 799_999_999 }));
+  assert.equal(share(short, "Grid file"), "99%");
+  assert.equal(share(short, "Whole site"), "79%");
+  assert.equal(share(scaleMarkdown(map(), site({ distBytes: 800_000_000, gridBytes: 800_000_000 })), "Grid file"), "100%");
+  // The notes give the line itself.
+  assert.match(scaleMarkdown(map(), site()), /each warn from 80% of their limit/);
+});
+
 test("buildSiteData's year-file warning compares gzipped bytes", async () => {
   const { outDir } = await fixtureBuild();
   const years = yearFiles(outDir);

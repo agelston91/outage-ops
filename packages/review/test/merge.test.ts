@@ -242,3 +242,45 @@ test("a merge undone by hand, the incident put back without the card's articles,
   writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
   assert.equal(await store.merge(q.qid, "20261201-bbbbbb", "Bea", { now }), "20261201-bbbbbb", "the reviewer's second thought goes through");
 });
+
+test("an unfinished merge still counts after intake adds a story to the card: only the same merge finishes it", async () => {
+  const q = item(13);
+  const dir = dataDir([q], [incident("20261201-aaaaaa"), incident("20261201-bbbbbb")]);
+  const store = makeStore(dir);
+  const queueFile = join(dir, "queue", `${q.qid}.json`);
+  await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now });
+  // The queue file stayed (a lock, a stop), and the next intake run added a later story of the same outage to it.
+  const grown = { ...q, articles: [...q.articles, { url: "https://late.example/follow-up", canonical: "https://late.example/follow-up", title: "Power back in Omaha", via: "rss" as const }] };
+  writeFileSync(queueFile, stableJson(grown));
+  const refused = (e: unknown) => e instanceof StoreError && e.status === 409 && /already merged into 20261201-aaaaaa/.test(e.message);
+  await assert.rejects(store.approve(q.qid, draftIncident(grown), "Bea", { now }), refused, "a second incident would repeat the merged stories");
+  await assert.rejects(store.reject(q.qid, "duplicate", "Bea", { now }), refused);
+  await assert.rejects(store.merge(q.qid, "20261201-bbbbbb", "Bea", { now }), refused);
+  assert.equal(await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now }), "20261201-aaaaaa");
+  const sources = (JSON.parse(readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8")) as { sources: { url: string }[] }).sources.map((s) => s.url);
+  assert.ok(sources.includes("https://late.example/follow-up"), "finishing the merge adds the later story too");
+});
+
+test("the 409 for an unfinished decision says how to undo it by what is still in place, never by the review line alone", async () => {
+  const [a, m, r] = [item(14), item(15), item(16)];
+  const dir = dataDir([a, m, r], [incident("20261201-aaaaaa")]);
+  const store = makeStore(dir);
+  const again = (q: QueueItem) => writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  const message = async (p: Promise<unknown>) => {
+    try {
+      await p;
+    } catch (e) {
+      return (e as Error).message;
+    }
+    return "";
+  };
+  const id = await store.approve(a.qid, draftIncident(a), "Bea", { now });
+  again(a);
+  assert.match(await message(store.reject(a.qid, "duplicate", "Bea", { now })), new RegExp(`To undo it instead, delete its incident file \\(${id}\\.json under data/incidents/\\) and its approve line in data/reviews/2026-12\\.jsonl\\.$`));
+  await store.merge(m.qid, "20261201-aaaaaa", "Bea", { now });
+  again(m);
+  assert.match(await message(store.approve(m.qid, draftIncident(m), "Bea", { now })), /To undo it instead, take the card's articles out of 20261201-aaaaaa's sources \(git restore its file\)\.$/);
+  await store.reject(r.qid, "not_outage", "Bea", { now });
+  again(r);
+  assert.match(await message(store.approve(r.qid, draftIncident(r), "Bea", { now })), new RegExp(`To undo it instead, take the lines for ${r.qid} out of data/rejected/2026-12\\.jsonl\\.$`));
+});

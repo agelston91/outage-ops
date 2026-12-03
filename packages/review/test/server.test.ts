@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import type { QueueItem } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
 import { qidFor } from "@oo/pipeline/intake/queue";
-import { busyPortLines, checkoutOf, dataDirOf, deskArgs, makeApp, probeDesk, reviewerName, startupLines } from "../server/index.ts";
+import { busyPortLines, checkoutOf, dataDirOf, deskArgs, makeApp, probeDesk, reviewerName, sameFolder, startupLines } from "../server/index.ts";
 import { makeStore, versionOf } from "../server/store.ts";
 import { draftIncident } from "../shared/input.ts";
 
@@ -308,4 +308,42 @@ test("the meta names the data folder and whether it is a copy, and a copy's desk
   const lines = startupLines({ url: "http://127.0.0.1:4322/", reviewer: "Ann", dataDir: "C:/trial", copy: true });
   assert.equal(lines.length, 2);
   assert.match(lines[1] ?? "", /^This desk reviews a copy of the data, in C:\/trial: its decisions never reach the site\./);
+});
+
+test("a tab opened on another desk, since stopped, is refused: the desk's id comes with the meta and goes with every call", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-desk-id-"));
+  const desk = makeApp(makeStore(dir, refDir), { reviewer: "Ann", port: 4322, mapStyle: "offline" });
+  const meta = (await (await desk.request("/api/meta", { headers: local })).json()) as { desk?: string };
+  assert.match(meta.desk ?? "", /^[0-9a-f-]{36}$/);
+  assert.equal((await desk.request("/api/queue", { headers: { ...local, "X-Desk": meta.desk ?? "" } })).status, 200);
+  assert.equal((await desk.request("/api/queue", { headers: local })).status, 200, "a call without the id (a test, a tool) is let through");
+  const stale = await desk.request("/api/queue", { headers: { ...local, "X-Desk": "a-desk-that-has-stopped" } });
+  assert.equal(stale.status, 409);
+  const body = (await stale.json()) as { error: string; stale?: boolean };
+  assert.equal(body.stale, true);
+  assert.match(body.error, /^This tab was opened on a desk that has since stopped, and another desk holds its port now: reload the page/);
+});
+
+test("a desk that holds the port but doesn't answer in time is named as perhaps a busy desk, never as 'not a desk'", async () => {
+  const { createServer } = await import("node:http");
+  const slow = await new Promise<{ port: number; close: () => void }>((done) => {
+    const s = createServer((_req, res) => setTimeout(() => res.end("{}"), 1_000));
+    s.listen(0, "127.0.0.1", () => done({ port: (s.address() as { port: number }).port, close: () => s.close() }));
+  });
+  try {
+    assert.equal(await probeDesk(slow.port, 200), "busy");
+  } finally {
+    slow.close();
+  }
+  const lines = busyPortLines(4322, "busy").join("\n");
+  assert.match(lines, /^Port 4322 is taken, and what holds it didn't answer in time: it may be a review desk busy with a long listing\./);
+  assert.doesNotMatch(lines, /--data-dir data/, "a second desk on the same data would overwrite the first one's lines");
+});
+
+test("the repo's own data is told from a copy by its real folder, not by how its path is spelled", () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-same-"));
+  assert.equal(sameFolder(dir, dir), true);
+  assert.equal(sameFolder(dir, join(dir, ".")), true);
+  assert.equal(sameFolder(dir, dir.toUpperCase()), process.platform === "win32", "Windows paths are not case-sensitive");
+  assert.equal(sameFolder(dir, join(dir, "other")), false);
 });

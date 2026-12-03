@@ -5,7 +5,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { IncidentInput } from "@oo/schema";
 import { VIEWS, draftIncident, inView } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
-import { ApiError, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
+import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
 import type { NearIncident } from "./api.ts";
 import { Duplicates, mergeTargets } from "./Duplicates.tsx";
 import { EditForm } from "./EditForm.tsx";
@@ -78,6 +78,13 @@ export function App() {
   const [mapStyle, setMapStyle] = useState("offline");
   /** The folder of a copy the desk reviews, which the page names so a trial desk's tab can't pass for the real one. */
   const [copyOf, setCopyOf] = useState<string>();
+  /** This tab's desk has stopped and another holds the port: nothing more is sent until the page is reloaded. */
+  const [stale, setStale] = useState(false);
+  useEffect(() => {
+    const onStale = () => setStale(true);
+    window.addEventListener(DESK_STALE, onStale);
+    return () => window.removeEventListener(DESK_STALE, onStale);
+  }, []);
   const [reference, setReference] = useState<FormReference | undefined>(undefined);
   /**
    * Which card is on screen and how long it has been seen, set as the page commits it (a layout effect, before any
@@ -343,7 +350,9 @@ export function App() {
   // pressed; while the merge list is open, only 1–9 and Esc. While the edit form is open, the desk's keys rest: the
   // form takes Esc and Ctrl+Enter itself. A held key acts once (keyAction): only J, K and the arrows repeat.
   useKeys(
-    editing
+    stale
+      ? {}
+      : editing
       ? {}
       : merging
         ? {
@@ -405,6 +414,11 @@ export function App() {
           {reviewer ? ` · reviewing as ${reviewer}` : ""} · <kbd>?</kbd> keys
         </p>
       </header>
+      {stale ? (
+        <p className="copy" role="alert">
+          This tab was opened on a desk that has since stopped, and another desk holds its port now. Reload the page (F5) to see that desk's data; the keys rest until then.
+        </p>
+      ) : null}
       {copyOf ? (
         <p className="copy" role="note">
           A copy of the data: decisions made here stay in {copyOf} and never reach the site.

@@ -472,7 +472,7 @@ test("a reject undone by hand, its rejected lines taken out, no longer counts; t
   const rejectedLog = join(dir, "rejected", "2026-12.jsonl");
   await store.reject(q.qid, "not_outage", "Ann", { now });
   writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
-  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /If you undid it by hand, delete its line from data\/reviews\/2026-12\.jsonl/.test(e.message));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /To undo it instead, take the lines for q-[0-9a-f]{10} out of data\/rejected\/2026-12\.jsonl\.$/.test(e.message));
   // Undone: the rejected lines go (the review line stays, as the log only gains lines).
   writeFileSync(rejectedLog, readFileSync(rejectedLog, "utf8").split("\n").filter((l) => !l.includes(q.qid)).join("\n"));
   assert.match(await store.approve(q.qid, draftIncident(q), "Ann", { now }), /^20261201-/);
