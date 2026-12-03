@@ -10,8 +10,9 @@ import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { IncidentInputSchema, QueueItemSchema, REJECT_REASONS, ReviewLineSchema, incidentId, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
+import { CAUSES, ID_PATTERN, IncidentInputSchema, QueueItemSchema, REJECT_REASONS, ReviewLineSchema, incidentId, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident, IncidentInput, QueueItem, RejectReason, ReviewLine } from "@oo/schema";
+import { canonicalUrl } from "@oo/pipeline/intake/canonical";
 import { stableJson } from "@oo/pipeline/json";
 import { NEAR_DAYS, NEAR_KM, daysApart, distanceKm, indexPublishedFiles } from "@oo/pipeline/intake/published-index";
 import type { PublishedIndex } from "@oo/pipeline/intake/published-index";
@@ -54,7 +55,44 @@ export type Store = {
   reject(qid: string, reason: RejectReason, reviewer: string, opts?: DecisionOptions): Promise<void>;
   /** Rejects every card with one reason, each with its own lines; nothing at all when one of them is gone or changed. */
   rejectMany(cards: BulkCard[], reason: RejectReason, reviewer: string, opts?: { now?: Date }): Promise<void>;
+  /**
+   * Merges a card into a published incident (T4.2): its new articles become sources, the larger counts are kept,
+   * `updated` is set and the queue file goes. Returns the incident's id. Never into an archive row (cs1-*).
+   */
+  merge(qid: string, into: string, reviewer: string, opts?: DecisionOptions): Promise<string>;
+  /** Published incidents within 50 km and 2 days of a point and date, of one cause or any, nearest first. */
+  near(lat: number, lon: number, date: string, cause?: string): Promise<NearIncident[]>;
+  /** The lists the edit form picks from. */
+  reference(): DeskReference;
 };
+
+/** A published incident as the desk's merge list shows it. */
+export type NearIncident = { id: string; km: number; date: string; title: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
+/** The edit form's lists: causes, agents with their cause, targets, countries, and the region codes of the countries regions.json lists. */
+export type DeskReference = {
+  causes: string[];
+  agents: Record<string, { label: string; cause: string }>;
+  targets: Record<string, string>;
+  countries: Record<string, string>;
+  regions: Record<string, string[]>;
+};
+
+/** The larger of two counts: a number beats not reported (null), which beats not checked (absent). */
+function larger(a: number | null | undefined, b: number | null | undefined): number | null | undefined {
+  if (typeof a === "number" && typeof b === "number") return Math.max(a, b);
+  if (typeof a === "number") return a;
+  if (typeof b === "number") return b;
+  return a === null || b === null ? null : undefined;
+}
+
+/** A link as intake recognises it; a link that doesn't parse is compared as written. */
+function canonicalOf(url: string): string {
+  try {
+    return canonicalUrl(url);
+  } catch {
+    return url;
+  }
+}
 
 /** A queue file's version: the first 16 hex digits of the SHA-256 of its text. */
 export const versionOf = (text: string) => createHash("sha256").update(text).digest("hex").slice(0, 16);
@@ -189,7 +227,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
       const og = o.geocode.geo;
       if (o.qid === q.qid || !og || !o.extraction.date || daysApart(o.extraction.date, date) > NEAR_DAYS) continue;
       const km = distanceKm(g.lat, g.lon, og.lat, og.lon);
-      if (km <= NEAR_KM) found.push({ id: o.qid, km });
+      if (km <= NEAR_KM) found.push({ id: o.qid, km, date: o.extraction.date });
     }
     return found.sort((a, b) => a.km - b.km || a.id.localeCompare(b.id)).map((f) => f.id);
   }
@@ -205,6 +243,21 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     near,
     flags: q.flags,
   });
+
+  /** An incident's file: in its date's folder (a new incident's id starts with its date), else wherever it is. */
+  async function incidentFileOf(id: string): Promise<string | undefined> {
+    const named = /^(\d{4})(\d{2})\d{2}-/.exec(id);
+    if (named) {
+      const guess = join(dataDir, "incidents", named[1] as string, named[2] as string, `${id}.json`);
+      if (existsSync(guess)) return guess;
+    }
+    const dir = join(dataDir, "incidents");
+    if (!existsSync(dir)) return undefined;
+    for (const e of await readdir(dir, { recursive: true, withFileTypes: true })) {
+      if (e.isFile() && e.name === `${id}.json`) return join(e.parentPath, e.name);
+    }
+    return undefined;
+  }
 
   function checkReason(reason: string): asserts reason is RejectReason {
     if (!(REJECT_REASONS as readonly string[]).includes(reason)) throw new StoreError(400, `a reason is one of ${REJECT_REASONS.join(", ")}`);
@@ -314,6 +367,99 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         }
         await rejectItems(found, reason, reviewer, opts.now);
       });
+    },
+
+    merge(qid, into, reviewer, opts = {}) {
+      return serial(async () => {
+        if (!ID_PATTERN.test(into)) throw new StoreError(400, `"${into}" is not an incident id`);
+        if (into.startsWith("cs1-")) {
+          throw new StoreError(
+            409,
+            `${into} is an archive row, which npm run migrate:cs1 rebuilds, so a merged source would vanish: add its sources through data/overrides/ (data/overrides/README.md), and reject this card as a duplicate`,
+          );
+        }
+        const q = await itemOf(qid, opts.version);
+        const file = await incidentFileOf(into);
+        if (!file) throw new StoreError(409, `${into} is not an incident`);
+        const before = await readFile(file, "utf8");
+        const target = incidentSchema.parse(JSON.parse(before));
+        if (target.status !== "published") {
+          throw new StoreError(409, `${into} is ${target.status}${target.merged_into ? ` into ${target.merged_into}` : ""}: merge into a published incident`);
+        }
+        const at = iso(opts.now ?? new Date());
+        // Each story once: an article whose link (as intake recognises links) is a source already isn't added again.
+        const have = new Set(target.sources.flatMap((s) => (s.url ? [canonicalOf(s.url)] : [])));
+        const added = q.articles.filter((a) => {
+          const key = a.canonical || canonicalOf(a.url);
+          if (have.has(key) || have.has(canonicalOf(a.url))) return false;
+          have.add(key);
+          return true;
+        });
+        const customers = larger(target.customers, q.extraction.customers);
+        const duration = larger(target.duration_min, q.extraction.duration_min);
+        const changes = added.length > 0 || customers !== target.customers || duration !== target.duration_min;
+        // Checked before the first write, as for approve.
+        const line = ReviewLineSchema.parse({ at, reviewer, decision: "merge", id: into, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), ...about(q, nearOf(q, await openItems())) });
+        let wrote = false;
+        if (changes) {
+          const merged: Record<string, unknown> = {
+            ...target,
+            sources: [...target.sources, ...added.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}) }))],
+            updated: at,
+          };
+          if (customers !== undefined) merged.customers = customers;
+          if (duration !== undefined) merged.duration_min = duration;
+          const checked = incidentSchema.safeParse(merged);
+          if (!checked.success) throw invalid(issuesOf(checked.error.issues));
+          await writeAtomic(file, stableJson(checked.data));
+          wrote = true;
+        }
+        try {
+          await appendLines(reviewLog(at), [line], reviewKey);
+        } catch (error) {
+          // No merge without its review line: put the incident back as it was.
+          if (wrote) await writeAtomic(file, before).catch(() => undefined);
+          throw error;
+        }
+        await removeFile(queueFile(qid));
+        return into;
+      });
+    },
+
+    near(lat, lon, date, cause) {
+      return serial(async () => {
+        const found: NearIncident[] = [];
+        for (const n of publishedIndex().nearby(lat, lon, date, cause)) {
+          let i: Incident;
+          try {
+            i = JSON.parse(await readFile(join(dataDir, incidentPath(n)), "utf8")) as Incident;
+          } catch {
+            continue;
+          }
+          found.push({
+            id: i.id,
+            km: Math.round(n.km * 10) / 10,
+            date: i.date,
+            title: i.title,
+            cause: i.cause,
+            ...(i.agent ? { agent: i.agent } : {}),
+            place: [i.place.city, i.place.region, i.place.country].filter(Boolean).join(", "),
+            ...(i.customers === undefined ? {} : { customers: i.customers }),
+            sources: i.sources.length,
+          });
+        }
+        return found;
+      });
+    },
+
+    reference() {
+      return {
+        causes: [...CAUSES],
+        agents: Object.fromEntries(Object.entries(ref.agents).map(([key, a]) => [key, { label: a.label, cause: a.cause }])),
+        targets: Object.fromEntries(Object.entries(ref.targets).map(([key, t]) => [key, t.label])),
+        countries: Object.fromEntries(Object.entries(ref.countries).map(([key, c]) => [key, c.name])),
+        regions: Object.fromEntries(Object.entries(ref.regions).map(([country, def]) => [country, Object.keys(def.codes)])),
+      };
     },
   };
 }

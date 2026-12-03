@@ -18,3 +18,6 @@ playwright-report/
 
 # A write the desk or intake was making when it was stopped (writeAtomic cleans up after any failure it sees).
 data/**/*.tmp
+
+# The desk's browser tests: their copy of the test data
+packages/review/.e2e/

@@ -28,7 +28,8 @@
     "spot-check": "node scripts/spot-check.mjs",
     "review": "npm run build -w @oo/review && node packages/review/server/index.ts",
     "intake": "node packages/pipeline/src/intake/run.ts",
-    "eval:extract": "node packages/pipeline/src/eval/extract-eval.ts"
+    "eval:extract": "node packages/pipeline/src/eval/extract-eval.ts",
+    "test:e2e:desk": "npm run test:e2e -w @oo/review"
   },
   "devDependencies": {
     "@lhci/cli": "^0.16.1",

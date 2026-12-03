@@ -2,9 +2,14 @@
 // sends the seconds the card was on screen, for the review log (T5.2's gate), and the version of the card it was made
 // on, so a card that changed meanwhile is shown again instead of being decided unseen.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import type { IncidentInput } from "@oo/schema";
 import { VIEWS, draftIncident, inView } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
-import { ApiError, approve, getMeta, getQueue, reject, rejectMany } from "./api.ts";
+import { ApiError, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
+import type { NearIncident } from "./api.ts";
+import { Duplicates, mergeTargets } from "./Duplicates.tsx";
+import { EditForm } from "./EditForm.tsx";
+import type { FormReference } from "./form.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
 import { clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock } from "./clock.ts";
@@ -27,6 +32,8 @@ const REASONS: [string, string][] = [
 const KEYS: [string, string][] = [
   ["J / K", "next / previous card (or ↓ / ↑)"],
   ["A", "approve the card as it stands"],
+  ["E", "edit the card, then approve it (Ctrl+Enter)"],
+  ["M, then 1–9", "merge the card into a published incident near it"],
   ["R, then 1–5", "reject the card, or every marked card, with a reason"],
   ["X", "mark or unmark the card and go to the next, to reject several at once"],
   ["O", "open the first article"],
@@ -43,6 +50,8 @@ const KEYS: [string, string][] = [
 type Rejecting = { qids: string[]; bulk: boolean; key: string };
 /** The card to show after a decision: `ok` when it worked, `failed` when it didn't (the queue reloads either way). */
 type Keep = { ok?: string; failed?: string };
+/** The merge list for the card `key` (its incidents arrive after M is pressed). */
+type Merging = { key: string; near?: NearIncident[] };
 /** A card as shown: its qid and version. A changed card is a different card to look at. */
 const cardKey = (q: QueueEntry | undefined) => (q ? `${q.qid}:${q.version}` : "");
 
@@ -59,10 +68,15 @@ export function App() {
   const markedNow = useRef<Marks>(marked);
   markedNow.current = marked;
   const [rejecting, setRejecting] = useState<Rejecting | null>(null);
+  /** E: the card is open in the edit form. M: the merge list is open. */
+  const [editing, setEditing] = useState(false);
+  const [merging, setMerging] = useState<Merging | null>(null);
   const [help, setHelp] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [reviewer, setReviewer] = useState("");
+  const [mapStyle, setMapStyle] = useState("offline");
+  const [reference, setReference] = useState<FormReference | undefined>(undefined);
   /**
    * Which card is on screen and how long it has been seen, set as the page commits it (a layout effect, before any
    * key can land). It counts only while the tab is visible, up to 10 minutes.
@@ -98,8 +112,14 @@ export function App() {
 
   useEffect(() => {
     getMeta()
-      .then((m) => setReviewer(m.reviewer))
+      .then((m) => {
+        setReviewer(m.reviewer);
+        setMapStyle(m.mapStyle);
+      })
       .catch(() => setReviewer(""));
+    getReference()
+      .then(setReference)
+      .catch((error: unknown) => setStatus(`Couldn't load the form's lists: ${(error as Error).message}`));
   }, []);
   useEffect(() => {
     // The old filter's cards go at once: none of them can be decided under "Loading…".
@@ -116,6 +136,9 @@ export function App() {
   const currentKey = cardKey(current);
   useLayoutEffect(() => {
     clock.current = startClock(currentKey, performance.now(), document.visibilityState === "visible");
+    // The form and the merge list belong to the card they were opened on.
+    setEditing(false);
+    setMerging(null);
   }, [currentKey]);
   useEffect(() => {
     const onVisibility = () => {
@@ -136,6 +159,7 @@ export function App() {
     sending.current = true;
     setBusy(true);
     setRejecting(null);
+    setMerging(null);
     let message: string;
     let ok = false;
     try {
@@ -163,11 +187,55 @@ export function App() {
   const pick = (i: number) => {
     if (sending.current) return;
     setRejecting(null);
+    setMerging(null);
     setIndex(i);
   };
   const choose = (f: Filter) => {
     setRejecting(null);
+    setMerging(null);
+    setEditing(false);
     setFilter(f);
+  };
+
+  /** E: the card in the edit form, its fields as the draft has them. */
+  const startEdit = () => {
+    if (!current || sending.current || !reference) return;
+    setHelp(false);
+    setEditing(true);
+  };
+  /** The form's incident, approved with whatever the reviewer changed (the server works out `changed`). */
+  const approveEdited = (input: IncidentInput) => {
+    if (!current || sending.current) return;
+    const card = current;
+    void decide(async () => `Approved as ${(await approve(card, input, secondsOn(card))).id}.`, { failed: card.qid });
+  };
+
+  /** M: the merge list, the published incidents near the card. */
+  const startMerge = () => {
+    if (!current || sending.current) return;
+    const g = current.geocode.geo;
+    const date = current.extraction.date;
+    if (!g || !date) {
+      // The list is found from the card as queued, so the edit form can't help here: it only approves.
+      setStatus("This card can't be merged: it has no point on the map or no date. If it repeats a published outage, reject it as a duplicate (R, then 2).");
+      return;
+    }
+    setHelp(false);
+    const key = cardKey(current);
+    setMerging({ key });
+    getNear(g.lat, g.lon, date)
+      .then((near) => setMerging((m) => (m && m.key === key ? { key, near } : m)))
+      .catch((error: unknown) => {
+        setMerging(null);
+        setStatus(`Couldn't load the merge list: ${(error as Error).message}`);
+      });
+  };
+  const doMerge = (n: number) => {
+    if (!current || !merging?.near || merging.key !== cardKey(current)) return;
+    const target = mergeTargets(current, merging.near)[n - 1];
+    if (!target) return;
+    const card = current;
+    void decide(async () => `Merged into ${(await merge(card, target.id, secondsOn(card))).id}.`, { failed: card.qid });
   };
 
   const doApprove = () => {
@@ -249,10 +317,16 @@ export function App() {
     move(1);
   };
 
+  const digits = (act: (n: number) => void) => Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [String(n), () => act(n)]));
   // While a reason is being picked, only 1–5 and Esc do anything, and the cards it will reject were fixed when R was
-  // pressed. A held key acts once (keyAction): only J, K and the arrows repeat.
+  // pressed; while the merge list is open, only 1–9 and Esc. While the edit form is open, the desk's keys rest: the
+  // form takes Esc and Ctrl+Enter itself. A held key acts once (keyAction): only J, K and the arrows repeat.
   useKeys(
-    rejecting
+    editing
+      ? {}
+      : merging
+        ? { ...digits(doMerge), Escape: () => setMerging(null) }
+        : rejecting
       ? {
           "1": () => doReject(1),
           "2": () => doReject(2),
@@ -267,6 +341,8 @@ export function App() {
           k: () => move(-1),
           ArrowUp: () => move(-1),
           a: doApprove,
+          e: startEdit,
+          m: startMerge,
           r: startReject,
           x: toggleMark,
           o: () => {
@@ -310,6 +386,7 @@ export function App() {
           <p className="meta">Press 1–5, or Esc to cancel.</p>
         </div>
       ) : null}
+      {merging && current ? <Duplicates card={current} near={merging.near} /> : null}
       {help ? (
         <div className="help" role="dialog" aria-label="Keys">
           <dl>
@@ -328,7 +405,11 @@ export function App() {
         <QueueList items={items} index={index} marked={marked} onPick={pick} />
         {current ? (
           // Keyed by card and version: a new card starts at its top, and takes the focus so Space scrolls it.
-          <QueueCard key={`${current.qid}:${current.version}`} item={current} marked={marked.has(current.qid)} />
+          <QueueCard key={`${current.qid}:${current.version}`} item={current} marked={marked.has(current.qid)}>
+            {editing && reference ? (
+              <EditForm draft={draftIncident(current)} reference={reference} mapStyle={mapStyle} busy={busy} onApprove={approveEdited} onCancel={() => setEditing(false)} />
+            ) : null}
+          </QueueCard>
         ) : (
           <p className="empty">{loaded ? `Nothing in ${LABELS[filter].toLowerCase()}. Press F for the others.` : "Loading the queue…"}</p>
         )}

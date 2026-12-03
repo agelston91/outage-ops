@@ -12,7 +12,8 @@
     "./intake/queue": "./src/intake/queue.ts",
     "./intake/types": "./src/intake/types.ts",
     "./intake/published-index": "./src/intake/published-index.ts",
-    "./main": "./src/main.ts"
+    "./main": "./src/main.ts",
+    "./intake/canonical": "./src/intake/canonical.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

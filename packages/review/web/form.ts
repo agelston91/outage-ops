@@ -1,0 +1,198 @@
+// The edit form's rules: a draft incident in, the form's fields out, and back. Pure code with no DOM or React, so
+// Node's tests can check every rule (EditForm.tsx only draws it).
+import type { Geo, IncidentInput, Source } from "@oo/schema";
+
+/** The reference lists the form picks from, as GET /api/reference sends them. */
+export type FormReference = {
+  causes: string[];
+  agents: Record<string, { label: string; cause: string }>;
+  targets: Record<string, string>;
+  countries: Record<string, string>;
+  /** Countries whose region is picked from regions.json's codes (every country it lists: the US, Canada…); elsewhere it is typed. */
+  regions: Record<string, string[]>;
+};
+
+/** A count's three answers: a number, "not reported" (null) or "not checked" (left out). */
+export type CountChoice = "number" | "null" | "absent";
+export type CountField = { choice: CountChoice; value: string };
+export type FormSource = { url?: string; title: string; publisher: string; published: string; archive?: Source["archive"] };
+
+export type FormState = {
+  title: string;
+  title_en: string;
+  date: string;
+  date_precision: IncidentInput["date_precision"];
+  cause: string;
+  /** "" for none. */
+  agent: string;
+  species: string;
+  city: string;
+  region: string;
+  country: string;
+  geo?: Geo;
+  customers: CountField;
+  duration_min: CountField;
+  /** undefined: not checked (left out), as in some archive rows. */
+  targets: string[] | undefined;
+  fire: boolean | undefined;
+  /** "" for not given. */
+  deaths: string;
+  holiday?: boolean;
+  notes: string;
+  sources: FormSource[];
+};
+
+const countField = (v: number | null | undefined): CountField =>
+  v === undefined ? { choice: "absent", value: "" } : v === null ? { choice: "null", value: "" } : { choice: "number", value: String(v) };
+
+/** The form for a draft (or an approved incident): every field as text, the counts as their three answers. */
+export function formFrom(input: IncidentInput): FormState {
+  return {
+    title: input.title,
+    title_en: input.title_en ?? "",
+    date: input.date,
+    date_precision: input.date_precision,
+    cause: input.cause,
+    agent: input.agent ?? "",
+    species: input.species ?? "",
+    city: input.place.city ?? "",
+    region: input.place.region ?? "",
+    country: input.place.country,
+    ...(input.geo ? { geo: input.geo } : {}),
+    customers: countField(input.customers),
+    duration_min: countField(input.duration_min),
+    targets: input.targets ? [...input.targets] : undefined,
+    fire: input.fire,
+    deaths: input.deaths === undefined ? "" : String(input.deaths),
+    ...(input.holiday === undefined ? {} : { holiday: input.holiday }),
+    notes: input.notes ?? "",
+    sources: input.sources.map((s) => ({ ...(s.url ? { url: s.url } : {}), title: s.title ?? "", publisher: s.publisher ?? "", published: s.published ?? "", ...(s.archive ? { archive: s.archive } : {}) })),
+  };
+}
+
+/** A whole number of 0 or more, thousands separators allowed ("4,000"); undefined for anything else. */
+function wholeNumber(text: string): number | undefined {
+  const t = text.trim().replace(/[,\s]/g, "");
+  return /^\d+$/.test(t) ? Number(t) : undefined;
+}
+
+/**
+ * The incident the form holds, or what is wrong with it. Counts become a number, null or nothing; blank optional
+ * texts are left out. With `ref`, an agent that doesn't belong to the chosen cause is dropped.
+ */
+export function inputFrom(form: FormState, ref?: FormReference): { input: IncidentInput; errors: string[] } {
+  const errors: string[] = [];
+  const count = (field: "customers" | "duration_min", label: string): number | null | undefined => {
+    const f = form[field];
+    if (f.choice === "absent") return undefined;
+    if (f.choice === "null") return null;
+    const n = wholeNumber(f.value);
+    if (n === undefined) errors.push(`${label}: a whole number, or "not reported" or "not checked"`);
+    return n;
+  };
+  const customers = count("customers", "customers");
+  const duration = count("duration_min", "duration (minutes)");
+  let deaths: number | undefined;
+  if (form.deaths.trim() !== "") {
+    deaths = wholeNumber(form.deaths);
+    if (deaths === undefined) errors.push("deaths: a whole number, or leave it empty");
+  }
+  if (!form.title.trim()) errors.push("headline: it can't be empty");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(form.date)) errors.push("date: pick the day of the outage");
+  if (!form.country) errors.push("country: pick one");
+  const agentFits = !ref || !form.agent || ref.agents[form.agent]?.cause === form.cause;
+  const text = (s: string) => s.trim();
+  const input: IncidentInput = {
+    date: form.date,
+    date_precision: form.date_precision,
+    title: text(form.title),
+    ...(text(form.title_en) ? { title_en: text(form.title_en) } : {}),
+    cause: form.cause as IncidentInput["cause"],
+    ...(form.agent && agentFits ? { agent: form.agent } : {}),
+    ...(text(form.species) ? { species: text(form.species) } : {}),
+    place: { ...(text(form.city) ? { city: text(form.city) } : {}), ...(text(form.region) ? { region: text(form.region) } : {}), country: form.country },
+    ...(form.geo ? { geo: form.geo } : {}),
+    ...(customers === undefined ? {} : { customers }),
+    ...(duration === undefined ? {} : { duration_min: duration }),
+    ...(form.targets === undefined ? {} : { targets: [...form.targets] }),
+    ...(form.fire === undefined ? {} : { fire: form.fire }),
+    ...(deaths === undefined ? {} : { deaths }),
+    ...(form.holiday === undefined ? {} : { holiday: form.holiday }),
+    ...(text(form.notes) ? { notes: text(form.notes) } : {}),
+    sources: form.sources.map((s) => ({
+      ...(s.url ? { url: s.url } : {}),
+      ...(text(s.title) ? { title: text(s.title) } : {}),
+      ...(text(s.publisher) ? { publisher: text(s.publisher) } : {}),
+      ...(text(s.published) ? { published: text(s.published) } : {}),
+      ...(s.archive ? { archive: s.archive } : {}),
+    })),
+  };
+  return { input, errors };
+}
+
+/** The agents of a cause, by label. */
+export function agentsFor(ref: FormReference, cause: string): { key: string; label: string }[] {
+  return Object.entries(ref.agents)
+    .filter(([, a]) => a.cause === cause)
+    .map(([key, a]) => ({ key, label: a.label }))
+    .sort((a, b) => a.label.localeCompare(b.label));
+}
+
+/** The codes a region is picked from, or undefined where it is typed (no list in regions.json for that country). */
+export function regionsFor(ref: FormReference, country: string): string[] | undefined {
+  const codes = ref.regions[country];
+  return codes ? [...codes].sort() : undefined;
+}
+
+/**
+ * The country picked: a region that was one of the old country's codes, or isn't one of the new country's, is
+ * cleared (a Paris, TX card moved to France doesn't keep "TX"). A typed region between two countries without codes stays.
+ */
+export function withCountry(ref: FormReference, form: FormState, country: string): FormState {
+  if (country === form.country) return form;
+  const was = regionsFor(ref, form.country);
+  const now = regionsFor(ref, country);
+  const clear = form.region !== "" && (was?.includes(form.region) === true || now?.includes(form.region) === false);
+  return { ...form, country, region: clear ? "" : form.region };
+}
+
+/** Where a dragged pin lands: a manual point, to 5 decimal places (about a metre). The region never moves with it. */
+export function draggedTo(lat: number, lon: number): Geo {
+  const round = (x: number) => Math.round(x * 1e5) / 1e5;
+  return { lat: round(lat), lon: round(lon), precision: "point", source: "manual" };
+}
+
+/** The latitude and longitude fields, as typed. */
+export type PointText = { lat: string; lon: string };
+
+/** One coordinate as typed: plain decimal degrees ("39.8", "-89.64371", "40."), a typographic minus allowed. */
+const degrees = (text: string): number | undefined => {
+  const t = text.trim().replace(/^−/, "-");
+  return /^[-+]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(t) ? Number(t) : undefined;
+};
+
+/** The point the two fields make, or undefined: both in decimal degrees, in range, and not 0,0 (never a real place here). */
+export function pointFrom(t: PointText): { lat: number; lon: number } | undefined {
+  const lat = degrees(t.lat);
+  const lon = degrees(t.lon);
+  if (lat === undefined || lon === undefined || Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) return undefined;
+  return { lat, lon };
+}
+
+/** "39.80172, -89.64371" pasted into one field, as map sites copy a point: the two fields it fills. Both need decimals, so "-89,9" isn't a pair. */
+export function splitPair(text: string): PointText | undefined {
+  const m = /^\s*([-+−]?\d+\.\d+)\s*(?:,\s*|\s+)([-+−]?\d+\.\d+)\s*$/.exec(text);
+  return m ? { lat: m[1] as string, lon: m[2] as string } : undefined;
+}
+
+/**
+ * What is wrong with the typed point, against the pin the form will publish: fields that don't make a point, or a
+ * point the pin isn't at (the pin follows the fields only while they parse, so a half-typed point would be published).
+ */
+export function pointErrors(t: PointText, geo: Geo | undefined): string[] {
+  const p = pointFrom(t);
+  if (!p) return [t.lat.trim() || t.lon.trim() ? "latitude and longitude: two numbers in degrees, such as 39.80 and -89.64" : "the point on the map: drag the pin, or type its latitude and longitude"];
+  // Within the 5 places a dragged or typed point is rounded to.
+  if (!geo || Math.abs(p.lat - geo.lat) > 1e-5 || Math.abs(p.lon - geo.lon) > 1e-5) return ["latitude and longitude don't match the pin: type them again, or drag the pin"];
+  return [];
+}

@@ -11,6 +11,8 @@
     "packages/review/server/**/*.ts",
     "packages/review/shared/**/*.ts",
     "packages/review/vite.config.ts",
+    "packages/review/playwright.config.ts",
+    "packages/review/tests/**/*.ts",
     "scripts/**/*.mjs"
   ],
   // The site and the review desk's page run in the browser and have their own configs (DOM types, JSX, Astro's and
