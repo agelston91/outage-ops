@@ -84,5 +84,5 @@ Node strips types itself, so there is no build step for the pipeline. That means
 
 - Code is MIT (`LICENSE`). Data is CC BY-NC-SA 4.0 and must credit Space Rogue and CyberSquirrel1 (`DATA_LICENSE.md`). GeoNames is CC BY 4.0 and is credited wherever coordinates are shown.
 - `data/raw/cs1/original-map.json` (saved from the live CS1 map) and the CS1 site's code are all rights reserved. Use them only to cross-check our geocoding. They are git-ignored; never commit, publish or copy values from them.
-- Never republish article text or photos; store headlines, links and short notes only.
+- Never republish article text or photos; store headlines, links and short notes only. A queue file may also hold up to three evidence quotes, each under 15 words, for the reviewer: they stay in `data/queue/` and never reach the site or the review log. Headlines and quotes belong to their publishers, outside our licence (`DATA_LICENSE.md`).
 - Never commit secrets (`.env`, API keys). Nothing in this repo needs one yet.
