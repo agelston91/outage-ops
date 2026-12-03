@@ -52,6 +52,12 @@ export const ITEMS = {
   misspelled: item({ n: 10, title: "Test fixture: squirrel outage in Springfeld", city: "Springfeld", at: SPRINGFIELD, created: "2026-12-02T01:00:00Z" }),
   // Left undecided: the test of keys pressed as a card appears switches to it.
   spare2: item({ n: 11, title: "Test fixture: second spare card", agent: "raccoon", city: "Springfield", at: SPRINGFIELD, created: "2026-12-02T00:30:00Z" }),
+  // Left undecided. The story is Windsor, Ontario, but the pin is in Illinois: it can't be kept across the border.
+  border: item({ n: 12, title: "Test fixture: squirrel outage in Windsr", city: "Windsr", at: SPRINGFIELD, created: "2026-12-01T23:00:00Z" }),
+  // Left undecided: the pin nudged by an arrow key, then the region changed.
+  nudged: item({ n: 13, title: "Test fixture: squirrel outage in Springfield, the pin nudged", city: "Springfield", at: SPRINGFIELD, created: "2026-12-01T22:00:00Z" }),
+  // Left undecided: approve clicked and refused, then a quick click elsewhere.
+  clicked: item({ n: 14, title: "Test fixture: squirrel outage in Sprngfield, approved by click", city: "Sprngfield", at: SPRINGFIELD, created: "2026-12-01T21:00:00Z" }),
 };
 
 const springfieldIncident = (id, over) => ({

@@ -346,9 +346,10 @@ export function App() {
   };
 
   const digits = (act: (n: number) => void) => Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [String(n), () => act(n)]));
-  // While a reason is being picked, only 1–5 and Esc do anything, and the cards it will reject were fixed when R was
-  // pressed; while the merge list is open, only 1–9 and Esc. While the edit form is open, the desk's keys rest: the
-  // form takes Esc and Ctrl+Enter itself. A held key acts once (keyAction): only J, K and the arrows repeat.
+  // While a reason is being picked, only 1–5, Esc and M (to the merge list instead) do anything, and the cards it will
+  // reject were fixed when R was pressed; while the merge list is open, only 1–9, Esc and R (to the reasons instead).
+  // While the edit form is open, or the tab's desk has stopped, the desk's keys rest: the form takes Esc and
+  // Ctrl+Enter itself. A held key acts once (keyAction): only J, K and the arrows repeat.
   useKeys(
     stale
       ? {}

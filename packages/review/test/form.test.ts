@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import type { IncidentInput } from "@oo/schema";
-import { agentsFor, canKeepPin, draggedTo, formFrom, inputFrom, placeErrors, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "../web/form.ts";
+import type { Geo, IncidentInput } from "@oo/schema";
+import { PIN_SLIP_KM, agentsFor, canKeepPin, draggedTo, formFrom, inputFrom, placeErrors, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "../web/form.ts";
 import type { FormReference } from "../web/form.ts";
 
 const draft: IncidentInput = {
@@ -146,16 +146,30 @@ test("a changed town, region or country with the draft's pin still in place is r
   const form = formFrom(springfield);
   assert.deepEqual(placeErrors(form, springfield), [], "nothing changed");
   const toIllinois = { ...form, region: "IL" };
-  assert.match(placeErrors(toIllinois, springfield).join(" "), /^the town or region changed but the pin didn't: drag the pin to the new place, type its point, or keep it where it is/);
+  assert.match(placeErrors(toIllinois, springfield).join(" "), /^the town or region changed but the pin is still at the old place: drag the pin to the new place, type its point, or keep it where it is/);
   assert.equal(canKeepPin(toIllinois, springfield), true, "a spelling fix may keep the pin, by its own button");
   assert.deepEqual(placeErrors({ ...toIllinois, geo: draggedTo(39.80172, -89.64371) }, springfield), [], "moved to the new place");
-  assert.match(placeErrors({ ...form, city: "Branson" }, springfield).join(" "), /changed but the pin didn't/);
-  assert.match(placeErrors({ ...form, country: "CA" }, springfield).join(" "), /^the country changed but the pin didn't: drag the pin to the new place, or type its point$/, "no keeping: the pin would be in another country");
+  assert.match(placeErrors({ ...form, city: "Branson" }, springfield).join(" "), /changed but the pin is still at the old place/);
+  assert.match(placeErrors({ ...form, country: "CA" }, springfield).join(" "), /^the country changed but the pin is still at the old place: drag the pin to the new place, or type its point$/, "no keeping: the pin would be in another country");
   assert.equal(canKeepPin({ ...form, country: "CA" }, springfield), false);
   assert.deepEqual(placeErrors({ ...form, city: " Springfield " }, springfield), [], "spaces aren't a change");
   const unplaced = { ...draft, geo: undefined };
   delete unplaced.geo;
   assert.deepEqual(placeErrors({ ...formFrom(unplaced), city: "Lincoln" }, unplaced), [], "no draft pin: the point check asks for one");
+});
+
+test("a pin that slipped, less than 1 km from the draft's, is still at the old place: a changed place is refused as if it hadn't moved", () => {
+  const springfield: IncidentInput = { ...draft, place: { city: "Springfield", country: "US" }, geo: { lat: 37.21533, lon: -93.29824, precision: "city", source: "geonames", geonames_id: 4409896 } };
+  const toIllinois = { ...formFrom(springfield), region: "IL" };
+  // An arrow key on the focused pin, or a press that moved a few pixels: about 240 m at the map's zoom, and manual.
+  const slipped = { ...toIllinois, geo: draggedTo(37.2175, -93.2982) };
+  assert.equal(slipped.geo.source, "manual");
+  assert.match(placeErrors(slipped, springfield).join(" "), /^the town or region changed but the pin is still at the old place/);
+  assert.match(placeErrors({ ...slipped, region: "", country: "CA" }, springfield).join(" "), /^the country changed but the pin is still at the old place/);
+  assert.equal(PIN_SLIP_KM, 1);
+  assert.match(placeErrors({ ...toIllinois, geo: draggedTo(37.2243, -93.29824) }, springfield).join(" "), /still at the old place/, "1.0 km north, just under the line");
+  assert.deepEqual(placeErrors({ ...toIllinois, geo: draggedTo(37.2253, -93.29824) }, springfield), [], "1.1 km: placed anew");
+  assert.deepEqual(placeErrors({ ...formFrom(springfield), geo: draggedTo(37.2175, -93.2982) }, springfield), [], "a slip alone, the place unchanged, is no change of place");
 });
 
 test("a dragged pin's longitude is wrapped into -180 to 180, and a point back on the draft's is the draft's own", () => {
@@ -168,10 +182,29 @@ test("a dragged pin's longitude is wrapped into -180 to 180, and a point back on
   assert.deepEqual(pointOrDraft(41.3, -95.9, undefined), draggedTo(41.3, -95.9));
 });
 
-test("a latitude the map can't show (beyond 85 degrees) is refused, as a pair pasted longitude first", () => {
-  assert.match(pointErrors({ lat: "-89.64371", lon: "39.80172" }, undefined).join(" "), /^latitude beyond ±85: the map can't show it\. Was the pair pasted longitude first\?/);
-  assert.equal(pointFrom({ lat: "-89.64371", lon: "39.80172" }), undefined, "so the pin doesn't jump to a place the map can't show");
+test("a latitude the map can't show (beyond 85 degrees N) is refused, as a pair pasted longitude first", () => {
+  // Kolkata pasted longitude first.
+  assert.match(pointErrors({ lat: "88.36304", lon: "22.56263" }, undefined).join(" "), /^latitude beyond 85° N: the map can't show it\. Was the pair pasted longitude first\?/);
+  assert.equal(pointFrom({ lat: "88.36304", lon: "22.56263" }), undefined, "so the pin doesn't jump to a place the map can't show");
   assert.deepEqual(pointFrom({ lat: "85", lon: "39.8" }), { lat: 85, lon: 39.8 });
+});
+
+test("a pair pasted longitude first is refused: south of 60 degrees S, or far from the card's place but near it the other way round", () => {
+  // New York pasted longitude first: blank ice in Queen Maud Land. Atlanta, Miami, Boston and San Juan do the same.
+  for (const [lat, lon] of [["-74.00597", "40.71427"], ["-84.38798", "33.749"], ["-89.64371", "39.80172"]]) {
+    assert.match(pointErrors({ lat: lat as string, lon: lon as string }, undefined).join(" "), /^latitude south of 60° S: no outage is placed there\. Was the pair pasted longitude first\?/, lat);
+    assert.equal(pointFrom({ lat: lat as string, lon: lon as string }), undefined, `${lat}: so the pin doesn't jump to Antarctica`);
+  }
+  assert.deepEqual(pointFrom({ lat: "-54.80191", lon: "-68.30295" }), { lat: -54.80191, lon: -68.30295 }, "Ushuaia: listed countries go no further south than about 56.5");
+  // Paris pasted longitude first lands off Somalia; the other way round, it is the card's place.
+  const paris: Geo = { lat: 48.85341, lon: 2.3488, precision: "city", source: "geonames" };
+  const reversed = draggedTo(2.35222, 48.85661);
+  assert.match(pointErrors({ lat: "2.35222", lon: "48.85661" }, reversed, paris).join(" "), /^the point is far from the card's place, but the other way round it is near it: was the pair pasted longitude first\?/);
+  assert.deepEqual(pointErrors({ lat: "48.85661", lon: "2.35222" }, draggedTo(48.85661, 2.35222), paris), [], "the right way round");
+  assert.deepEqual(pointErrors({ lat: "2.35222", lon: "48.85661" }, reversed), [], "no draft pin to compare with: the bounds are the only check");
+  // A long move is fine when the other way round isn't near the card's place: Windsor, Colorado to Windsor, Ontario.
+  const colorado: Geo = { lat: 40.47748, lon: -104.90136, precision: "city", source: "geonames" };
+  assert.deepEqual(pointErrors({ lat: "42.30008", lon: "-83.01654" }, draggedTo(42.30008, -83.01654), colorado), []);
 });
 
 test("a region that is the new country's own code is cleared: a US card with region VI moved to the Virgin Islands", () => {

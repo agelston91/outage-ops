@@ -212,16 +212,18 @@ test("a town fixed without moving the pin is asked about, only the warning's but
   await page.keyboard.press("e");
   const form = page.getByRole("form", { name: "Edit, then approve" });
   await expect(form).toBeVisible();
-  // The focus stays on the card, not in the headline, so a second E has nowhere to type.
+  // The form itself takes the focus, not the headline, so a second E has nowhere to type.
+  await expect(form).toBeFocused();
   await page.keyboard.press("e");
   await expect(form.getByLabel("Headline", { exact: true })).toHaveValue(title);
   await form.getByLabel("Town or city").fill("Springfield");
   // A double click, then a retried Ctrl+Enter: neither keeps the pin, since the warning may be off screen.
   await form.getByRole("button", { name: "Approve with these changes" }).dblclick();
-  await expect(form.getByRole("alert")).toContainText("changed but the pin didn't");
+  await expect(form.getByRole("alert")).toContainText("changed but the pin is still at the old place");
+  await expect(form.getByText("Not approved: the reasons are at the top of the form.")).toBeVisible();
   await form.getByLabel("Town or city").press("Control+Enter");
   await page.waitForTimeout(300);
-  await expect(form.getByRole("alert")).toContainText("changed but the pin didn't");
+  await expect(form.getByRole("alert")).toContainText("changed but the pin is still at the old place");
   await expect(status(page)).not.toContainText("Approved");
   await form.getByRole("button", { name: "Keep the pin where it is" }).click();
   await expect(form.getByText("The pin stays where it is. Ctrl+Enter approves.")).toBeVisible();
@@ -270,4 +272,90 @@ test("a tab whose desk has stopped, with another desk on its port, is told to re
   await page.waitForTimeout(300);
   expect(decisions, "no decision is sent from a stale tab").toEqual([]);
   await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("the pin isn't kept across a country change: the warning's button goes, and the approve stays refused", async ({ page }) => {
+  await show(page, "Test fixture: squirrel outage in Windsr");
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await form.getByLabel("Town or city").fill("Windsor");
+  await form.getByLabel("Town or city").press("Control+Enter");
+  const keep = form.getByRole("button", { name: "Keep the pin where it is" });
+  await expect(keep).toBeVisible();
+  // The story is Windsor, Ontario: the pin, still in Illinois, would be published in Canada.
+  await form.getByLabel("Country").selectOption("CA");
+  await expect(keep).toHaveCount(0);
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await expect(form.getByRole("alert")).toContainText("the country changed but the pin is still at the old place");
+  await expect(keep).toHaveCount(0);
+  await page.waitForTimeout(300);
+  await expect(status(page)).not.toContainText("Approved");
+  await page.keyboard.press("Escape");
+  await expect(form).toHaveCount(0);
+});
+
+test("a pin nudged by an arrow key is still at the old place: a changed region is refused until the pin moves or is kept", async ({ page }) => {
+  await show(page, "Test fixture: squirrel outage in Springfield, the pin nudged");
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  // MapLibre moves a focused pin a pixel for each arrow key, about 60 m at the map's zoom: a manual point.
+  await page.getByTestId("pin").focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(form.getByText("point, manual")).toBeVisible();
+  await form.getByLabel("Region").selectOption("MO");
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await expect(form.getByRole("alert")).toContainText("the town or region changed but the pin is still at the old place");
+  await expect(form.getByRole("button", { name: "Keep the pin where it is" })).toBeVisible();
+  await page.waitForTimeout(300);
+  await expect(status(page)).not.toContainText("Approved");
+  await page.keyboard.press("Escape");
+  await expect(form).toHaveCount(0);
+});
+
+test("a refused click on approve leaves the button where it was, and a click in the half second after it does nothing", async ({ page }) => {
+  await show(page, "Test fixture: squirrel outage in Sprngfield, approved by click");
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await form.getByLabel("Town or city").fill("Springfield");
+  const approve = form.getByRole("button", { name: "Approve with these changes" });
+  await approve.scrollIntoViewIfNeeded();
+  const before = await approve.boundingBox();
+  await approve.click();
+  await expect(form.getByRole("alert")).toContainText("still at the old place");
+  await expect(form.getByText("Not approved: the reasons are at the top of the form.")).toBeVisible();
+  const after = await approve.boundingBox();
+  expect(Math.abs((after?.y ?? -100) - (before?.y ?? 0)), "the form didn't scroll under the pointer").toBeLessThan(4);
+  // Two clicks in one task, so the second is surely within the half second: the fire box stays unticked.
+  await page.waitForTimeout(600);
+  const fire = form.getByLabel("A fire was reported");
+  await form.evaluate((f) => {
+    const button = [...f.querySelectorAll("button")].find((b) => b.textContent?.trim() === "Approve with these changes");
+    const box = [...f.querySelectorAll("label")].find((l) => l.textContent?.includes("A fire was reported"))?.querySelector("input");
+    button?.click();
+    box?.click();
+  });
+  await expect(fire).not.toBeChecked();
+  await page.waitForTimeout(600);
+  await fire.check();
+  await expect(fire).toBeChecked();
+  await fire.uncheck();
+  await expect(status(page)).not.toContainText("Approved");
+  await page.keyboard.press("Escape");
+});
+
+test("E on a card scrolled down brings the form into view, and the form, not a field, takes the focus", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 360 });
+  await show(page, "Test fixture: second spare card");
+  const card = page.locator("article.card");
+  expect(await card.evaluate((el) => el.scrollHeight > el.clientHeight), "the card is longer than its pane").toBe(true);
+  await card.evaluate((el) => el.scrollTo({ top: el.scrollHeight }));
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await expect(form.getByRole("heading", { name: "Edit, then approve" })).toBeInViewport();
+  await expect(form).toBeFocused();
+  await page.keyboard.press("e");
+  await expect(form.getByLabel("Headline", { exact: true })).toHaveValue("Test fixture: second spare card");
+  await page.keyboard.press("Escape");
+  await expect(form).toHaveCount(0);
+  await expect(card).toBeFocused();
 });
