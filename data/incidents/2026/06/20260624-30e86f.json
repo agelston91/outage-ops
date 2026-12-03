@@ -1,0 +1,37 @@
+{
+  "added": "2026-12-03T13:25:35Z",
+  "agent": "unidentified",
+  "cause": "animal",
+  "customers": null,
+  "date": "2026-06-24",
+  "date_precision": "day",
+  "duration_min": 276,
+  "fire": false,
+  "geo": {
+    "geonames_id": 3577887,
+    "lat": 13.15527,
+    "lon": -61.22742,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "20260624-30e86f",
+  "origin": "lead",
+  "place": {
+    "city": "Mainland St. Vincent",
+    "country": "VC",
+    "region": "St. Vincent"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2026-06-24T14:12:14+00:00",
+      "publisher": "One News SVG",
+      "title": "Wildlife Contact Triggers Early-Morning Power Disruption Across St. Vincent",
+      "url": "https://onenewsstvincent.com/2026/06/24/unexpected-line-fault-caused-power-outage-vinlec-says/"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Wildlife Contact Triggers Early-Morning Power Disruption Across St. Vincent",
+  "updated": "2026-12-03T13:25:35Z"
+}

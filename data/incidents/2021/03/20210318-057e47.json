@@ -1,0 +1,43 @@
+{
+  "added": "2026-12-03T13:25:30Z",
+  "agent": "bird",
+  "cause": "animal",
+  "customers": 6000,
+  "date": "2021-03-18",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 5221931,
+    "lat": 41.81371,
+    "lon": -71.37005,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20210318-057e47",
+  "origin": "lead",
+  "place": {
+    "city": "East Providence",
+    "country": "US",
+    "region": "RI"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2021-03-19T16:11:32Z",
+      "publisher": "East Providence Patch",
+      "title": "Goose Causes Power Outages In East Providence",
+      "url": "https://patch.com/rhode-island/eastprovidence/goose-causes-power-outages-east-providence"
+    },
+    {
+      "published": "2021-03-19",
+      "publisher": "ABC6",
+      "title": "Goose causes nearly 6,000 to lose power in East Providence",
+      "url": "https://www.abc6.com/?p=445505"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Goose Causes Power Outages In East Providence",
+  "updated": "2026-12-03T13:25:30Z"
+}

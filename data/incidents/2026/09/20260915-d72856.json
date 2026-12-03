@@ -1,0 +1,37 @@
+{
+  "added": "2026-12-03T13:27:19Z",
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": null,
+  "date": "2026-09-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 5416329,
+    "lat": 39.37221,
+    "lon": -104.85609,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20260915-d72856",
+  "origin": "lead",
+  "place": {
+    "city": "Castle Rock",
+    "country": "US",
+    "region": "CO"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2026-09-21T16:42:44.302Z",
+      "publisher": "KPTV",
+      "title": "Squirrel blamed for knocking out power to entire town",
+      "url": "https://www.kptv.com/2026/09/21/squirrel-blamed-knocking-out-power-entire-town/"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Squirrel blamed for knocking out power to entire town",
+  "updated": "2026-12-03T13:27:19Z"
+}

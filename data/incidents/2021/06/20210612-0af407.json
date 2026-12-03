@@ -1,0 +1,36 @@
+{
+  "added": "2026-12-03T13:25:37Z",
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": 4000,
+  "date": "2021-06-12",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 5263045,
+    "lat": 43.0389,
+    "lon": -87.90647,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20210612-0af407",
+  "origin": "lead",
+  "place": {
+    "city": "Milwaukee",
+    "country": "US",
+    "region": "WI"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "publisher": "CBS58",
+      "title": "Power outage temporarily hits parts of Milwaukee's East Side Saturday night",
+      "url": "https://cbs58.com/news/power-outage-temporarily-strikes-four-different-outage-locations-in-milwaukee-saturday-night"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Power outage temporarily hits parts of Milwaukee's East Side Saturday night",
+  "updated": "2026-12-03T13:25:37Z"
+}

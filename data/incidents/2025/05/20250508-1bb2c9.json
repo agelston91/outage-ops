@@ -1,0 +1,36 @@
+{
+  "added": "2026-12-03T13:27:13Z",
+  "agent": "marten",
+  "cause": "animal",
+  "customers": 10000,
+  "date": "2025-05-08",
+  "date_precision": "day",
+  "duration_min": 90,
+  "fire": false,
+  "geo": {
+    "geonames_id": 2805753,
+    "lat": 51.25627,
+    "lon": 7.14816,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20250508-1bb2c9",
+  "origin": "lead",
+  "place": {
+    "city": "Wuppertal",
+    "country": "DE"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2025-05-09T11:49:00Z",
+      "publisher": "Particle News",
+      "title": "Power Restored After Marten Causes Major Outage in Wuppertal",
+      "url": "https://particlenews.pages.dev/story/power-restored-after-marten-causes-major-outage-in-wuppertal"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Power Restored After Marten Causes Major Outage in Wuppertal",
+  "updated": "2026-12-03T13:27:13Z"
+}

@@ -1,0 +1,39 @@
+{
+  "added": "2026-12-03T13:27:14Z",
+  "agent": "bird",
+  "cause": "animal",
+  "customers": null,
+  "date": "2026-11-07",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 2643743,
+    "lat": 51.50853,
+    "lon": -0.12574,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "20261107-1db4d6",
+  "origin": "lead",
+  "place": {
+    "city": "Minster",
+    "country": "GB",
+    "region": "ENG"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2026-11-19T08:42:18+00:00",
+      "publisher": "Brit Brief",
+      "title": "Birds blamed for power cuts causing outages in Minster, Isle of Sheppey",
+      "url": "https://britbrief.co.uk/business/energy/birds-blamed-for-power-cuts-in-minster.html"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "retail"
+  ],
+  "title": "Birds blamed for power cuts causing outages in Minster, Isle of Sheppey",
+  "updated": "2026-12-03T13:27:14Z"
+}

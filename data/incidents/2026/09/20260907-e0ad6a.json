@@ -1,0 +1,37 @@
+{
+  "added": "2026-12-03T13:27:28Z",
+  "agent": "unidentified",
+  "cause": "animal",
+  "customers": null,
+  "date": "2026-09-07",
+  "date_precision": "day",
+  "duration_min": 134,
+  "fire": false,
+  "geo": {
+    "geonames_id": 3577887,
+    "lat": 13.15527,
+    "lon": -61.22742,
+    "precision": "country",
+    "source": "geonames"
+  },
+  "id": "20260907-e0ad6a",
+  "origin": "lead",
+  "place": {
+    "city": "Mainland St. Vincent",
+    "country": "VC",
+    "region": "St. Vincent"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2026-09-07T22:06:03+00:00",
+      "publisher": "One News SVG",
+      "title": "Wildlife blamed for second major power disruption in under three months",
+      "url": "https://onenewsstvincent.com/2026/09/07/wildlife-blamed-for-second-major-power-disruption-in-under-three-months/"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Wildlife blamed for second major power disruption in under three months",
+  "updated": "2026-12-03T13:27:28Z"
+}

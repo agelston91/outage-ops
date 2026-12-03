@@ -1,0 +1,42 @@
+{
+  "added": "2026-12-03T13:24:53Z",
+  "agent": "possum",
+  "cause": "animal",
+  "customers": 12000,
+  "date": "2024-12-10",
+  "date_precision": "day",
+  "duration_min": 90,
+  "fire": false,
+  "geo": {
+    "geonames_id": 2075432,
+    "lat": -33.32711,
+    "lon": 115.64137,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20241210-0359eb",
+  "origin": "lead",
+  "place": {
+    "city": "Bunbury",
+    "country": "AU",
+    "region": "WA"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2024-12-11T18:00:00.000Z",
+      "publisher": "The Nightly",
+      "title": "Possum knocks out power and plunges Bunbury into darkness",
+      "url": "https://thenightly.com.au/australia/western-australia/possum-knocks-out-power-and-plunges-bunbury-into-darkness-c-17047127"
+    },
+    {
+      "publisher": "Albany Advertiser",
+      "title": "Possum knocks out the power in Bunbury",
+      "url": "https://www.albanyadvertiser.com.au/news/south-western-times/possum-knocks-out-the-power-in-bunbury-c-17047127"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Possum knocks out power and plunges Bunbury into darkness",
+  "updated": "2026-12-03T13:24:53Z"
+}

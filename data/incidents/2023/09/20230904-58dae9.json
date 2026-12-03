@@ -1,0 +1,39 @@
+{
+  "added": "2026-12-03T13:25:51Z",
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": null,
+  "date": "2023-09-04",
+  "date_precision": "day",
+  "duration_min": 25,
+  "fire": false,
+  "geo": {
+    "geonames_id": 4509177,
+    "lat": 39.96118,
+    "lon": -82.99879,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "20230904-58dae9",
+  "origin": "lead",
+  "place": {
+    "city": "Kings Island",
+    "country": "US",
+    "region": "OH"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2023-09-04T14:26:10.831Z",
+      "publisher": "FOX19",
+      "title": "Squirrel behind brief power outage at Kings Island",
+      "url": "https://www.fox19.com/2023/09/04/kings-island-briefly-loses-power/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "business"
+  ],
+  "title": "Squirrel behind brief power outage at Kings Island",
+  "updated": "2026-12-03T13:25:51Z"
+}

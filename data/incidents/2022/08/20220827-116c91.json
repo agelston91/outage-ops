@@ -1,0 +1,36 @@
+{
+  "added": "2026-12-03T13:25:48Z",
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": 8416,
+  "date": "2022-08-27",
+  "date_precision": "day",
+  "duration_min": 76,
+  "fire": false,
+  "geo": {
+    "geonames_id": 1673820,
+    "lat": 22.61626,
+    "lon": 120.31333,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20220827-116c91",
+  "origin": "lead",
+  "place": {
+    "city": "Kaohsiung",
+    "country": "TW"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2022-08-27T12:34:00+08:00",
+      "publisher": "Focus Taiwan",
+      "title": "Power outage in Kaohsiung attributed to squirrels: Taipower",
+      "url": "https://focustaiwan.tw/society/202208270005"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Power outage in Kaohsiung attributed to squirrels: Taipower",
+  "updated": "2026-12-03T13:25:48Z"
+}

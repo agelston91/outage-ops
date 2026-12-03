@@ -1,0 +1,39 @@
+{
+  "added": "2026-12-03T13:27:11Z",
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": 3800,
+  "date": "2024-09-06",
+  "date_precision": "day",
+  "duration_min": 30,
+  "fire": false,
+  "geo": {
+    "geonames_id": 4644585,
+    "lat": 36.16589,
+    "lon": -86.78444,
+    "precision": "region",
+    "source": "geonames"
+  },
+  "id": "20240906-185568",
+  "origin": "lead",
+  "place": {
+    "city": "Karns",
+    "country": "US",
+    "region": "TN"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2024-09-06T16:43:40Z",
+      "publisher": "WBIR",
+      "title": "Squirrel knocks out power for thousands in Karns area, LCUB rep says",
+      "url": "https://wbir.com/article/news/local/karns-power-outage-squirrel-lcub/51-dd02a203-59e0-462a-b124-e42c4c9d452a"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "school"
+  ],
+  "title": "Squirrel knocks out power for thousands in Karns area, LCUB rep says",
+  "updated": "2026-12-03T13:27:11Z"
+}

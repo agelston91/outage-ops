@@ -1,0 +1,36 @@
+{
+  "added": "2026-12-03T13:25:46Z",
+  "agent": "unidentified",
+  "cause": "animal",
+  "customers": 1200,
+  "date": "2023-06-15",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 5427957,
+    "lat": 38.08723,
+    "lon": -102.62075,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20230615-800d9a",
+  "origin": "lead",
+  "place": {
+    "city": "Lamar",
+    "country": "US",
+    "region": "CO"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "publisher": "The Prowers Journal",
+      "title": "Lamar Light and Power Battles Animal-Induced Outages",
+      "url": "https://theprowersjournal.com/2023/06/lamar-light-and-power-battles-animal-induced-outages/"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Lamar Light and Power Battles Animal-Induced Outages",
+  "updated": "2026-12-03T13:25:46Z"
+}
