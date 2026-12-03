@@ -170,6 +170,19 @@ test("a pin that slipped, less than 1 km from the draft's, is still at the old p
   assert.match(placeErrors({ ...toIllinois, geo: draggedTo(37.2243, -93.29824) }, springfield).join(" "), /still at the old place/, "1.0 km north, just under the line");
   assert.deepEqual(placeErrors({ ...toIllinois, geo: draggedTo(37.2253, -93.29824) }, springfield), [], "1.1 km: placed anew");
   assert.deepEqual(placeErrors({ ...formFrom(springfield), geo: draggedTo(37.2175, -93.2982) }, springfield), [], "a slip alone, the place unchanged, is no change of place");
+  // The refusal says how far a dragged pin moved, so a deliberate small move isn't told it never happened.
+  assert.match(placeErrors(slipped, springfield).join(" "), /still at the old place \(it moved 2\d\d m, which counts as a slip; a typed point always counts\): drag the pin/);
+  assert.doesNotMatch(placeErrors(toIllinois, springfield).join(" "), /it moved/, "the draft's own pin didn't move");
+});
+
+test("a typed point is never a slip: one under 1 km away across a border is placed, but the draft's own point typed back isn't", () => {
+  // Laufenburg, the German town, where the geocoder put the card; the story is Laufenburg AG, across the Rhine.
+  const baden: IncidentInput = { ...draft, place: { city: "Laufenburg", country: "DE" }, geo: { lat: 47.5653, lon: 8.0647, precision: "city", source: "geonames" } };
+  const toSwitzerland = { ...formFrom(baden), region: "AG", country: "CH" };
+  const across = { ...toSwitzerland, geo: draggedTo(47.55985, 8.06225) };
+  assert.match(placeErrors(across, baden).join(" "), /^the country changed but the pin is still at the old place \(it moved 6\d\d m, which counts as a slip; a typed point always counts\)/, "dragged there");
+  assert.deepEqual(placeErrors(across, baden, { typed: true }), [], "typed there: placed");
+  assert.match(placeErrors({ ...toSwitzerland, geo: pointOrDraft(47.5653, 8.0647, baden.geo) }, baden, { typed: true }).join(" "), /^the country changed but the pin is still at the old place: drag/, "the draft's own point, typed back");
 });
 
 test("a dragged pin's longitude is wrapped into -180 to 180, and a point back on the draft's is the draft's own", () => {
@@ -189,19 +202,28 @@ test("a latitude the map can't show (beyond 85 degrees N) is refused, as a pair 
   assert.deepEqual(pointFrom({ lat: "85", lon: "39.8" }), { lat: 85, lon: 39.8 });
 });
 
-test("a pair pasted longitude first is refused: south of 60 degrees S, or far from the card's place but near it the other way round", () => {
-  // New York pasted longitude first: blank ice in Queen Maud Land. Atlanta, Miami, Boston and San Juan do the same.
-  for (const [lat, lon] of [["-74.00597", "40.71427"], ["-84.38798", "33.749"], ["-89.64371", "39.80172"]]) {
-    assert.match(pointErrors({ lat: lat as string, lon: lon as string }, undefined).join(" "), /^latitude south of 60° S: no outage is placed there\. Was the pair pasted longitude first\?/, lat);
+test("a pair pasted longitude first is refused: south of 57 degrees S, or far from the card's pin and much nearer it the other way round", () => {
+  // New York pasted longitude first: blank ice in Queen Maud Land. Atlanta, Miami, Boston, San Juan and, now,
+  // Buenos Aires do the same.
+  for (const [lat, lon] of [["-74.00597", "40.71427"], ["-84.38798", "33.749"], ["-89.64371", "39.80172"], ["-58.38159", "-34.60372"]]) {
+    assert.match(pointErrors({ lat: lat as string, lon: lon as string }, undefined).join(" "), /^latitude south of 57° S: no outage is placed there\. Was the pair pasted longitude first\?/, lat);
     assert.equal(pointFrom({ lat: lat as string, lon: lon as string }), undefined, `${lat}: so the pin doesn't jump to Antarctica`);
   }
-  assert.deepEqual(pointFrom({ lat: "-54.80191", lon: "-68.30295" }), { lat: -54.80191, lon: -68.30295 }, "Ushuaia: listed countries go no further south than about 56.5");
+  assert.deepEqual(pointFrom({ lat: "-54.80191", lon: "-68.30295" }), { lat: -54.80191, lon: -68.30295 }, "Ushuaia");
+  assert.deepEqual(pointFrom({ lat: "-56.5", lon: "-68.7" }), { lat: -56.5, lon: -68.7 }, "Chile's Diego Ramirez Islands, as far south as a listed country goes");
   // Paris pasted longitude first lands off Somalia; the other way round, it is the card's place.
   const paris: Geo = { lat: 48.85341, lon: 2.3488, precision: "city", source: "geonames" };
   const reversed = draggedTo(2.35222, 48.85661);
-  assert.match(pointErrors({ lat: "2.35222", lon: "48.85661" }, reversed, paris).join(" "), /^the point is far from the card's place, but the other way round it is near it: was the pair pasted longitude first\?/);
+  assert.match(pointErrors({ lat: "2.35222", lon: "48.85661" }, reversed, paris).join(" "), /^the point is far from the card's pin, and much nearer it the other way round: was the pair pasted longitude first\?/);
   assert.deepEqual(pointErrors({ lat: "48.85661", lon: "2.35222" }, draggedTo(48.85661, 2.35222), paris), [], "the right way round");
   assert.deepEqual(pointErrors({ lat: "2.35222", lon: "48.85661" }, reversed), [], "no draft pin to compare with: the bounds are the only check");
+  // A pin that is only the region's town (Bradford on Tone and Harton, pinned at London) still gives the paste away:
+  // the mirror is far nearer the pin than the point is.
+  const london: Geo = { lat: 51.50853, lon: -0.12574, precision: "region", source: "geonames" };
+  for (const [lat, lon] of [["-3.1667", "51.0"], ["-1.4256", "54.9848"]]) {
+    assert.match(pointErrors({ lat: lat as string, lon: lon as string }, draggedTo(Number(lat), Number(lon)), london).join(" "), /pasted longitude first/, `${lat}, ${lon}`);
+  }
+  assert.deepEqual(pointErrors({ lat: "51.0", lon: "-3.1667" }, draggedTo(51, -3.1667), london), [], "Bradford on Tone, the right way round");
   // A long move is fine when the other way round isn't near the card's place: Windsor, Colorado to Windsor, Ontario.
   const colorado: Geo = { lat: 40.47748, lon: -104.90136, precision: "city", source: "geonames" };
   assert.deepEqual(pointErrors({ lat: "42.30008", lon: "-83.01654" }, draggedTo(42.30008, -83.01654), colorado), []);

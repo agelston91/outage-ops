@@ -278,7 +278,8 @@ test("the 409 for an unfinished decision says how to finish it, never to delete 
   const id = await store.approve(a.qid, draftIncident(a), "Bea", { now });
   again(a);
   const approved = await message(store.reject(a.qid, "duplicate", "Bea", { now }));
-  assert.match(approved, new RegExp(`To keep it, delete data/queue/${a.qid}\\.json \\(its incident is published\\), or approve it again the same way\\.`));
+  assert.match(approved, new RegExp(`To keep it, delete data/queue/${a.qid}\\.json \\(its incident is published\\)\\. `));
+  assert.doesNotMatch(approved, /approve it again/, "an edited approval can't be made again the same way");
   assert.match(approved, /incident files are never deleted.*A wrong approval is retracted instead/);
   assert.doesNotMatch(approved, new RegExp(`delete its incident|${id}\\.json`));
   // A merge is undone by taking out what it added, never by git restore, which would also take out other merges.

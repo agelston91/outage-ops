@@ -191,24 +191,30 @@ export const isDraftPin = (geo: Geo | undefined, draftGeo: Geo | undefined): boo
 export const placeKey = (p: { city: string; region: string; country: string }): string => JSON.stringify([p.city.trim(), p.region.trim(), p.country]);
 
 /**
- * How far the pin must be from the draft's before it counts as placed anew. A pin can slip: a press that moves 3
- * pixels drags it, and a focused pin moves a pixel for each arrow key, about 60 m at the map's zoom. Either makes
- * a manual point, which isn't a decision about where the outage was.
+ * How far a dragged pin must be from the draft's before it counts as placed anew. A pin can slip: a press that moves
+ * 3 pixels drags it, and a focused pin moves a pixel for each arrow key, about 60 m at the map's zoom. Either makes
+ * a manual point, which isn't a decision about where the outage was. A typed point never slips, so it always counts.
  */
 export const PIN_SLIP_KM = 1;
 
 /**
- * A town, region or country changed while the pin is still at the draft's point, or within PIN_SLIP_KM of it, so
- * the incident would be published at the old place (Springfield, Missouri's point under Springfield, Illinois).
- * Refused until the pin is dragged or typed to the new place, or kept on purpose with the warning's own "Keep the
- * pin where it is" button, for a spelling fix (EditForm), which canKeepPin allows only within the same country.
+ * A town, region or country changed while the pin is still at the draft's point, or dragged less than PIN_SLIP_KM
+ * from it, so the incident would be published at the old place (Springfield, Missouri's point under Springfield,
+ * Illinois). Refused until the pin is dragged or typed to the new place (`typed`: the pin is a point typed into the
+ * fields, which counts at any distance unless it is the draft's own point), or kept on purpose with the warning's own
+ * "Keep the pin where it is" button, for a spelling fix (EditForm), which canKeepPin allows only within the same
+ * country. A dragged pin that moved says how far, since a deliberate small move across a border can then be typed.
  */
-export function placeErrors(form: FormState, draft: IncidentInput): string[] {
-  if (!draft.geo || (form.geo && km(form.geo, draft.geo) >= PIN_SLIP_KM)) return [];
+export function placeErrors(form: FormState, draft: IncidentInput, opts: { typed?: boolean } = {}): string[] {
+  if (!draft.geo) return [];
+  const own = isDraftPin(form.geo, draft.geo);
+  const moved = form.geo ? km(form.geo, draft.geo) : 0;
+  if (moved >= PIN_SLIP_KM || (opts.typed === true && form.geo !== undefined && !own)) return [];
   if (placeKey(form) === placeKey({ city: draft.place.city ?? "", region: draft.place.region ?? "", country: draft.place.country })) return [];
+  const slip = form.geo && !own ? ` (it moved ${Math.round(moved * 1000)} m, which counts as a slip; a typed point always counts)` : "";
   return canKeepPin(form, draft)
-    ? ["the town or region changed but the pin is still at the old place: drag the pin to the new place, type its point, or keep it where it is (a spelling fix)"]
-    : ["the country changed but the pin is still at the old place: drag the pin to the new place, or type its point"];
+    ? [`the town or region changed but the pin is still at the old place${slip}: drag the pin to the new place, type its point, or keep it where it is (a spelling fix)`]
+    : [`the country changed but the pin is still at the old place${slip}: drag the pin to the new place, or type its point`];
 }
 
 /**
@@ -229,11 +235,12 @@ const degrees = (text: string): number | undefined => {
 
 /**
  * The latitudes a typed point may have. North, the pin map's own limit: MapLibre's Mercator view stops at about 85.05
- * degrees. South, 60 degrees S: no country in countries.json reaches it (Chile's southern islands stop at about
- * 56.5). A latitude beyond either is a pair pasted longitude first: Kolkata as 88.4, 22.6, or New York as -74.0, 40.7.
+ * degrees. South, 57 degrees S: Chile's Diego Ramirez Islands, at about 56.5 S, are as far south as a country in
+ * countries.json goes, and no published incident is south of 45.5 S. A latitude beyond either is a pair pasted
+ * longitude first: Kolkata as 88.4, 22.6, New York as -74.0, 40.7, or Buenos Aires as -58.4, -34.6.
  */
 export const MAP_MAX_LAT = 85.05;
-export const MIN_LAT = -60;
+export const MIN_LAT = -57;
 
 /** The point the two fields make, or undefined: both in decimal degrees, in range, and not 0,0 (never a real place here). */
 export function pointFrom(t: PointText): { lat: number; lon: number } | undefined {
@@ -245,11 +252,14 @@ export function pointFrom(t: PointText): { lat: number; lon: number } | undefine
 
 /**
  * A pair pasted longitude first that the bounds let through (Paris as 2.35, 48.86, off Somalia): the point is more
- * than 1,000 km from the draft's pin, and the other way round it is within 50 km of it. A real move that far whose
- * mirror image lands on the card's own place is not something a reviewer makes.
+ * than 1,000 km from the draft's pin, and the other way round it is at least 5 times nearer the pin. That holds when
+ * the pin is only the region's town or the capital too (Bradford on Tone, pinned at London: the point is 6,800 km
+ * away, its mirror 230 km). A real move that far whose mirror lands that much nearer the card's pin isn't one a
+ * reviewer makes. EditForm asks only while the country is still the draft's: across a border a long move is normal.
  */
 function looksSwapped(p: { lat: number; lon: number }, draftGeo: Geo): boolean {
-  return Math.abs(p.lon) <= 90 && km(p, draftGeo) > 1000 && km({ lat: p.lon, lon: p.lat }, draftGeo) <= 50;
+  const far = km(p, draftGeo);
+  return Math.abs(p.lon) <= 90 && far > 1000 && 5 * km({ lat: p.lon, lon: p.lat }, draftGeo) < far;
 }
 
 /** "39.80172, -89.64371" pasted into one field, as map sites copy a point: the two fields it fills. Both need decimals, so "-89,9" isn't a pair. */
@@ -266,13 +276,13 @@ export function splitPair(text: string): PointText | undefined {
 export function pointErrors(t: PointText, geo: Geo | undefined, draftGeo?: Geo): string[] {
   const lat = degrees(t.lat);
   if (lat !== undefined && lat > MAP_MAX_LAT && lat <= 90) return ["latitude beyond 85° N: the map can't show it. Was the pair pasted longitude first?"];
-  if (lat !== undefined && lat < MIN_LAT && lat >= -90) return ["latitude south of 60° S: no outage is placed there. Was the pair pasted longitude first?"];
+  if (lat !== undefined && lat < MIN_LAT && lat >= -90) return ["latitude south of 57° S: no outage is placed there. Was the pair pasted longitude first?"];
   const p = pointFrom(t);
   if (!p) return [t.lat.trim() || t.lon.trim() ? "latitude and longitude: two numbers in degrees, such as 39.80 and -89.64" : "the point on the map: drag the pin, or type its latitude and longitude"];
   // Within the 5 places a dragged or typed point is rounded to.
   if (!geo || Math.abs(p.lat - geo.lat) > 1e-5 || Math.abs(p.lon - geo.lon) > 1e-5) return ["latitude and longitude don't match the pin: type them again, or drag the pin"];
   if (draftGeo && looksSwapped(p, draftGeo)) {
-    return ["the point is far from the card's place, but the other way round it is near it: was the pair pasted longitude first? Type the latitude, then the longitude"];
+    return ["the point is far from the card's pin, and much nearer it the other way round: was the pair pasted longitude first? Type the latitude, then the longitude"];
   }
   return [];
 }

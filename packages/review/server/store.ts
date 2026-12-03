@@ -153,6 +153,26 @@ const rejectedKey = (v: unknown) => {
   return l.qid === undefined ? undefined : `${l.qid} ${l.canonical}`;
 };
 
+/** The origins an approve at the desk writes (from the first article's `via`). */
+const DESK_ORIGINS = new Set(["intake", "lead", "tip"]);
+/**
+ * Whether an incident's file is this card's own approval: written by the desk, and citing the card's first link,
+ * which with its date gives the incident's id. Another card can't share that link (a card's qid comes from it), so
+ * an incident under that id that isn't one is the same story added another way, by hand or from the archive.
+ */
+function cardsApproval(text: string, q: QueueItem): boolean {
+  const first = q.articles[0];
+  if (!first) return false;
+  try {
+    const i = JSON.parse(text) as { origin?: unknown; sources?: { url?: unknown }[] };
+    if (typeof i.origin !== "string" || !DESK_ORIGINS.has(i.origin)) return false;
+    const key = canonicalOf(first.url);
+    return (i.sources ?? []).some((s) => typeof s.url === "string" && canonicalOf(s.url) === key);
+  } catch {
+    return false;
+  }
+}
+
 /** The same incident, whenever it was written: every field but `added` and `updated` equal. */
 function sameIncident(text: string, incident: Incident): boolean {
   try {
@@ -341,24 +361,58 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   }
 
   /**
-   * A queue item the review log already has a decision for, whose queue file is still here: that decision didn't
-   * finish (the file couldn't be removed, or the desk stopped). Only the same decision may finish it, since another
-   * would contradict what was written: a published incident, links in the rejected log. Returns true when this call
-   * is that decision, finishing it (its review line is written already). A decision undone by hand no longer counts:
-   * a merge whose incident was put back without the card's articles, a reject whose rejected lines were taken out (its
-   * review line stays, as the log only gains lines, and the next decision's line wins), an approve whose incident is
-   * gone. The 409 never says to delete an incident: incident files are never deleted (review lines, queue items and
-   * the site may name them), and a wrong approval is retracted instead.
+   * An approve of this card that stopped after writing its incident and before its review line (the desk stopped
+   * just then): an incident under the id the card's own date and first link give, that is the card's approval
+   * (cardsApproval). Only that one file is looked at, in its date's folder, so a decision costs no walk of the
+   * incidents; an approve whose date was edited isn't found.
+   */
+  async function stoppedApprove(q: QueueItem): Promise<Decided | undefined> {
+    const first = q.articles[0];
+    const date = q.extraction.date;
+    if (!first || !date) return undefined;
+    let id: string;
+    try {
+      id = incidentId(date, first.url);
+    } catch {
+      return undefined;
+    }
+    const named = /^(\d{4})(\d{2})/.exec(id);
+    if (!named) return undefined;
+    let text: string;
+    try {
+      text = await readFile(join(dataDir, "incidents", named[1] as string, named[2] as string, `${id}.json`), "utf8");
+    } catch {
+      return undefined;
+    }
+    if (!cardsApproval(text, q)) return undefined;
+    const added = (JSON.parse(text) as { added?: unknown }).added;
+    return { decision: "approve", at: typeof added === "string" ? added : "earlier", id };
+  }
+
+  /**
+   * A queue item with a decision still in place although its queue file is still here: that decision didn't finish
+   * (the file couldn't be removed, or the desk stopped). Its review line names it; or, when an approve stopped before
+   * writing its line, its incident does (stoppedApprove). Only the same decision may finish it, since another would
+   * contradict what was written: a published incident, links in the rejected log. Returns true when this call is
+   * that decision, finishing it. A decision undone by hand no longer counts: a merge whose incident was put back
+   * without the card's articles, a reject whose rejected lines were taken out (its review line stays, as the log only
+   * gains lines, and the next decision's line wins), an approve whose incident is gone. The 409 never says to delete
+   * an incident: incident files are never deleted (review lines, queue items and the site may name them), and a
+   * wrong approval is retracted instead.
    */
   async function onlyToFinish(q: QueueItem, decision: Decided["decision"], id?: string): Promise<boolean> {
     const qid = q.qid;
-    const before = decidedBefore(qid);
+    const logged = decidedBefore(qid);
+    const inPlace = async (d: Decided) =>
+      d.decision === "approve"
+        ? Boolean(d.id && (await incidentFileOf(d.id)))
+        : d.decision === "merge"
+          ? Boolean(d.id && (await holdsArticles(d.id, d.urls ?? q.articles.map((a) => a.url))))
+          : rejectedLinesFor(qid, d.at);
+    const before = logged && (await inPlace(logged)) ? logged : await stoppedApprove(q);
     if (!before) return false;
     const incidentFile = before.id ? await incidentFileOf(before.id) : undefined;
     const links = before.urls ?? q.articles.map((a) => a.url);
-    if (before.decision === "approve" && !incidentFile) return false;
-    if (before.decision === "merge" && !(before.id && (await holdsArticles(before.id, links)))) return false;
-    if (before.decision === "reject" && !(await rejectedLinesFor(qid, before.at))) return false;
     if (before.decision === decision && (decision === "reject" || before.id === id)) return true;
     const month = before.at.slice(0, 7);
     const stopped = (what: string) => `${qid} was already ${what} (${before.at}), but its queue file is still here, so that decision didn't finish.`;
@@ -366,7 +420,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     if (before.decision === "approve") {
       throw new StoreError(
         409,
-        `${stopped(`approved as ${before.id}`)} To keep it, delete ${shown("queue", `${qid}.json`)} (its incident is ${copy ? "written in this copy" : "published"}), or approve it again the same way. ` +
+        `${stopped(`approved as ${before.id}`)} To keep it, delete ${shown("queue", `${qid}.json`)} (its incident is ${copy ? "written in this copy" : "published"}). ` +
           "An approval isn't undone by deleting its incident: incident files are never deleted, as other review lines, queue items and the site may name them. A wrong approval is retracted instead (docs/runbook.md, Review desk).",
       );
     }
@@ -530,8 +584,18 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         let wrote = false;
         if (existsSync(file)) {
           // The queue file is still here, so this approve never finished. If the incident written is this very one,
-          // the earlier try failed after writing it: finish the job. Otherwise it is another story on the same day.
-          if (!sameIncident(await readFile(file, "utf8"), incident)) throw new StoreError(409, `incident ${id} already exists: the same story on the same day`);
+          // the earlier try failed after writing it: finish the job. If it is this card's approval with other fields
+          // (edited the first time, or now), that approval stands. Otherwise the same story was added another way.
+          const text = await readFile(file, "utf8");
+          if (!sameIncident(text, incident)) {
+            if (cardsApproval(text, q)) {
+              throw new StoreError(
+                409,
+                `${qid} was already approved as ${id}, with other fields than these (an edit, the first time or now): to keep that approval, delete ${shown("queue", `${qid}.json`)}. A wrong approval is retracted instead (docs/runbook.md, Review desk).`,
+              );
+            }
+            throw new StoreError(409, `incident ${id} already exists, with this card's date and first link: the same story, so reject this card as a duplicate (or merge it into ${id}, for its other links)`);
+          }
         } else {
           await mkdir(dirname(file), { recursive: true });
           await writeAtomic(file, stableJson(incident));

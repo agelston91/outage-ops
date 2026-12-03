@@ -359,3 +359,18 @@ test("E on a card scrolled down brings the form into view, and the form, not a f
   await expect(form).toHaveCount(0);
   await expect(card).toBeFocused();
 });
+
+test("a point typed 600 m from the pin places it, though a drag that short would count as a slip", async ({ page }) => {
+  const title = "Test fixture: squirrel outage just north of Springfield";
+  await show(page, title);
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await form.getByLabel("Town or city").fill("Sherman");
+  await form.getByLabel("Latitude").fill("39.80712, -89.64371");
+  await expect(form.getByText("point, manual")).toBeVisible();
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await expect(status(page)).toContainText("Approved as 20261201-");
+  const incident = incidentFiles("12").find((i) => i.title === title) as { place: { city: string }; geo: Record<string, unknown> };
+  expect(incident.place.city).toBe("Sherman");
+  expect(incident.geo).toEqual({ lat: 39.80712, lon: -89.64371, precision: "point", source: "manual" });
+});

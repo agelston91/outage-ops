@@ -51,6 +51,8 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
   const [keepPinFor, setKeepPinFor] = useState<string>();
   /** The place warning on screen, when the pin may be kept (the same country). */
   const [placeWarned, setPlaceWarned] = useState(false);
+  /** The pin is a point typed into the fields: never a slip (placeErrors), unlike a drag or an arrow key. */
+  const [typed, setTyped] = useState(false);
   const alert = useRef<HTMLDivElement | null>(null);
   const self = useRef<HTMLFormElement | null>(null);
   /** The last refused approve: when (performance.now()) and whether a key made it. */
@@ -61,8 +63,9 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
 
   const submit = (byKey: boolean) => {
     const { input, errors: wrong } = inputFrom(form, reference);
-    const moved = pinKept ? [] : placeErrors(form, draft);
-    const all = [...wrong, ...pointErrors(point, form.geo, draft.geo), ...moved];
+    const moved = pinKept ? [] : placeErrors(form, draft, { typed });
+    // A long move to a pasted point is suspect only within the draft's country: across a border it is normal.
+    const all = [...wrong, ...pointErrors(point, form.geo, form.country === draft.place.country ? draft.geo : undefined), ...moved];
     setErrors(all);
     setPlaceWarned(moved.length > 0 && canKeepPin(form, draft));
     if (all.length === 0) onApprove(input);
@@ -72,7 +75,7 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
     if (!canKeepPin(form, draft)) return;
     setKeepPinFor(placeKey(form));
     setPlaceWarned(false);
-    setErrors((now) => now.filter((e) => !placeErrors(form, draft).includes(e)));
+    setErrors((now) => now.filter((e) => !placeErrors(form, draft, { typed }).includes(e)));
   };
   // A refused Ctrl+Enter shows why where the reviewer is looking: the list sits at the top of a tall form. A refused
   // click doesn't scroll, so the second click of a double click lands where the first did; a note by the button says
@@ -109,17 +112,22 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
     const texts = splitPair(next.lat) ?? splitPair(next.lon) ?? next;
     setPoint(texts);
     const p = pointFrom(texts);
-    if (p) set("geo", pointOrDraft(p.lat, p.lon, draft.geo));
+    if (p) {
+      set("geo", pointOrDraft(p.lat, p.lon, draft.geo));
+      setTyped(true);
+    }
   };
   const dragged = (lat: number, lon: number) => {
     const geo = pointOrDraft(lat, lon, draft.geo);
     set("geo", geo);
+    setTyped(false);
     setPoint({ lat: String(geo.lat), lon: String(geo.lon) });
   };
   /** After a slip of the pin: the draft's own point, with its precision and GeoNames id. */
   const pinBack = () => {
     if (!draft.geo) return;
     set("geo", draft.geo);
+    setTyped(false);
     setPoint({ lat: String(draft.geo.lat), lon: String(draft.geo.lon) });
   };
 

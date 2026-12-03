@@ -58,6 +58,8 @@ export const ITEMS = {
   nudged: item({ n: 13, title: "Test fixture: squirrel outage in Springfield, the pin nudged", city: "Springfield", at: SPRINGFIELD, created: "2026-12-01T22:00:00Z" }),
   // Left undecided: approve clicked and refused, then a quick click elsewhere.
   clicked: item({ n: 14, title: "Test fixture: squirrel outage in Sprngfield, approved by click", city: "Sprngfield", at: SPRINGFIELD, created: "2026-12-01T21:00:00Z" }),
+  // The place fixed and a point typed 600 m from the pin: a typed point is never a slip.
+  typedNear: item({ n: 15, title: "Test fixture: squirrel outage just north of Springfield", city: "Springfield", at: SPRINGFIELD, created: "2026-12-01T20:00:00Z" }),
 };
 
 const springfieldIncident = (id, over) => ({

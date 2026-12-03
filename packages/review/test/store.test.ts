@@ -321,9 +321,54 @@ test("an approve retried after a failure partway finishes the job without writin
   assert.equal(await store.approve(q.qid, draftIncident(q), "Ann", { now }), id);
   assert.equal(jsonl(log).length, 1, "the approve is logged once");
   assert.equal(existsSync(queueFile), false);
-  // A different incident under that id is another story on the same day: still 409.
+  // The card approved again with other fields (an edit): its first approval stands, and the 409 says how to keep it.
   writeFileSync(queueFile, stableJson(q));
-  await assert.rejects(store.approve(q.qid, { ...draftIncident(q), customers: 9999 }, "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /already exists/.test(e.message));
+  await assert.rejects(
+    store.approve(q.qid, { ...draftIncident(q), customers: 9999 }, "Ann", { now }),
+    (e: unknown) => e instanceof StoreError && e.status === 409 && new RegExp(`${q.qid} was already approved as ${id}, with other fields.*delete data/queue/${q.qid}\\.json`).test(e.message),
+  );
+});
+
+test("an edited approval that stopped before its review line is kept, never decided another way; the same edits finish it", async () => {
+  const q = item(101);
+  const dir = dataDir(q);
+  const store = makeStore(dir);
+  const queueFile = join(dir, "queue", `${q.qid}.json`);
+  const log = join(dir, "reviews", "2026-12.jsonl");
+  const edited = { ...draftIncident(q), title: "Squirrel knocks out power across Omaha", customers: 4200 };
+  const id = await store.approve(q.qid, edited, "Ann", { now });
+  // As if the desk stopped after writing the incident and before its review line.
+  rmSync(log);
+  writeFileSync(queueFile, stableJson(q));
+  const refused = (pattern: RegExp) => (e: unknown) => e instanceof StoreError && e.status === 409 && pattern.test(e.message);
+  // As it stands, the card gives other fields: it was approved already, and keeping that is the way out.
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), refused(new RegExp(`${q.qid} was already approved as ${id}, with other fields.*delete data/queue/${q.qid}\\.json`)));
+  // A reject, or a merge into its own incident, would contradict the approval: refused as for a logged one.
+  await assert.rejects(store.reject(q.qid, "duplicate", "Ann", { now }), refused(new RegExp(`already approved as ${id}.*didn't finish.*delete data/queue/${q.qid}\\.json`)));
+  await assert.rejects(store.merge(q.qid, id, "Ann", { now }), refused(/already approved/));
+  // And an approve under another id (its date edited now) would publish the story twice.
+  await assert.rejects(store.approve(q.qid, { ...edited, date: "2026-11-30" }, "Ann", { now }), refused(/already approved/));
+  assert.equal(existsSync(join(dir, "rejected")), false);
+  assert.equal(existsSync(log), false, "nothing logged meanwhile");
+  // The same edits finish it, with its line.
+  assert.equal(await store.approve(q.qid, edited, "Ann", { now }), id);
+  assert.deepEqual(jsonl(log).map((l) => [l.decision, l.id]), [["approve", id]]);
+  assert.equal(existsSync(queueFile), false);
+});
+
+test("an incident added by hand under the card's id is the same story: the approve says so, and a reject as a duplicate goes through", async () => {
+  const q = item(102);
+  const dir = dataDir(q);
+  const store = makeStore(dir);
+  const id = await store.approve(q.qid, draftIncident(q), "Ann", { now });
+  // The owner had added the story by hand (same date, same first link): the card is a duplicate of it.
+  const file = join(dir, "incidents", "2026", "12", `${id}.json`);
+  writeFileSync(file, stableJson({ ...JSON.parse(readFileSync(file, "utf8")), origin: "manual", title: "Squirrel outage in Omaha, added by hand" }));
+  rmSync(join(dir, "reviews", "2026-12.jsonl"));
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && new RegExp(`incident ${id} already exists.*reject this card as a duplicate`).test(e.message));
+  await store.reject(q.qid, "duplicate", "Ann", { now });
+  assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), false);
 });
 
 test("a review line that can't be written stops an approve before it writes anything", async () => {
