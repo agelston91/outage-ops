@@ -163,7 +163,8 @@ export function withCountry(ref: FormReference, form: FormState, country: string
   if (country === form.country) return form;
   const was = regionsFor(ref, form.country);
   const now = regionsFor(ref, country);
-  const clear = form.region !== "" && (was?.includes(form.region) === true || now?.includes(form.region) === false);
+  // Also a region that is the new country's own code: a US card with region VI moved to the Virgin Islands.
+  const clear = form.region !== "" && (was?.includes(form.region) === true || now?.includes(form.region) === false || form.region.trim().toUpperCase() === country);
   return { ...form, country, region: clear ? "" : form.region };
 }
 
@@ -196,8 +197,17 @@ export const placeKey = (p: { city: string; region: string; country: string }): 
 export function placeErrors(form: FormState, draft: IncidentInput): string[] {
   if (!draft.geo || form.geo?.source === "manual") return [];
   if (placeKey(form) === placeKey({ city: draft.place.city ?? "", region: draft.place.region ?? "", country: draft.place.country })) return [];
-  return ["the town, region or country changed but the pin didn't: drag the pin to the new place, or type its point, or press Ctrl+Enter again to keep the pin where it is"];
+  return canKeepPin(form, draft)
+    ? ["the town or region changed but the pin didn't: drag the pin to the new place, type its point, or keep it where it is (a spelling fix)"]
+    : ["the country changed but the pin didn't: drag the pin to the new place, or type its point"];
 }
+
+/**
+ * Whether the draft's pin may be kept after a place change, by the form's own "Keep the pin where it is" button (a
+ * retried approve never keeps it): only within the same country. The geocoder placed the pin in the draft's country,
+ * so across a country change it is in the wrong one.
+ */
+export const canKeepPin = (form: FormState, draft: IncidentInput): boolean => form.country === draft.place.country;
 
 /** The latitude and longitude fields, as typed. */
 export type PointText = { lat: string; lon: string };
@@ -209,10 +219,16 @@ const degrees = (text: string): number | undefined => {
 };
 
 /** The point the two fields make, or undefined: both in decimal degrees, in range, and not 0,0 (never a real place here). */
+/**
+ * The latitudes the pin map can show: MapLibre's Mercator view stops at about 85.05 degrees. A typed latitude beyond
+ * it is a pair pasted longitude first (an Illinois point as -89.6, 39.8); no outage is placed that far north or south.
+ */
+export const MAP_MAX_LAT = 85.05;
+
 export function pointFrom(t: PointText): { lat: number; lon: number } | undefined {
   const lat = degrees(t.lat);
   const lon = degrees(t.lon);
-  if (lat === undefined || lon === undefined || Math.abs(lat) > 90 || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) return undefined;
+  if (lat === undefined || lon === undefined || Math.abs(lat) > MAP_MAX_LAT || Math.abs(lon) > 180 || (lat === 0 && lon === 0)) return undefined;
   return { lat, lon };
 }
 
@@ -227,6 +243,8 @@ export function splitPair(text: string): PointText | undefined {
  * point the pin isn't at (the pin follows the fields only while they parse, so a half-typed point would be published).
  */
 export function pointErrors(t: PointText, geo: Geo | undefined): string[] {
+  const lat = degrees(t.lat);
+  if (lat !== undefined && Math.abs(lat) > MAP_MAX_LAT && Math.abs(lat) <= 90) return ["latitude beyond ±85: the map can't show it. Was the pair pasted longitude first?"];
   const p = pointFrom(t);
   if (!p) return [t.lat.trim() || t.lon.trim() ? "latitude and longitude: two numbers in degrees, such as 39.80 and -89.64" : "the point on the map: drag the pin, or type its latitude and longitude"];
   // Within the 5 places a dragged or typed point is rounded to.

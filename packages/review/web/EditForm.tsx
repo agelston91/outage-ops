@@ -5,7 +5,7 @@
 // when the form opens, so a held or doubled E has no field to type into.
 import { useEffect, useRef, useState } from "react";
 import type { IncidentInput } from "@oo/schema";
-import { agentsFor, formFrom, inputFrom, isDraftPin, placeErrors, placeKey, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "./form.ts";
+import { agentsFor, canKeepPin, formFrom, inputFrom, isDraftPin, placeErrors, placeKey, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "./form.ts";
 import type { CountChoice, CountField, FormReference, FormState, PointText } from "./form.ts";
 import { PinMap } from "./PinMap.tsx";
 
@@ -36,8 +36,14 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
   const [form, setForm] = useState<FormState>(() => formFrom(draft));
   const [errors, setErrors] = useState<string[]>([]);
   const [point, setPoint] = useState<PointText>(() => ({ lat: draft.geo ? String(draft.geo.lat) : "", lon: draft.geo ? String(draft.geo.lon) : "" }));
-  /** The place the reviewer chose to keep the draft's pin for: asked once, the same place again keeps it. */
+  /**
+   * The place the reviewer kept the draft's pin for, with the warning's own button. Only that button keeps it: a
+   * retried approve, a double click or a doubled Ctrl+Enter never does, since the warning may be off screen.
+   */
   const [keepPinFor, setKeepPinFor] = useState<string>();
+  /** The place warning on screen, when the pin may be kept (the same country). */
+  const [placeWarned, setPlaceWarned] = useState(false);
+  const alert = useRef<HTMLDivElement | null>(null);
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   const submit = () => {
@@ -45,9 +51,18 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
     const moved = keepPinFor === placeKey(form) ? [] : placeErrors(form, draft);
     const all = [...wrong, ...pointErrors(point, form.geo), ...moved];
     setErrors(all);
-    setKeepPinFor(moved.length ? placeKey(form) : undefined);
+    setPlaceWarned(moved.length > 0 && canKeepPin(form, draft));
     if (all.length === 0) onApprove(input);
   };
+  const keepPin = () => {
+    setKeepPinFor(placeKey(form));
+    setPlaceWarned(false);
+    setErrors((now) => now.filter((e) => !placeErrors(form, draft).includes(e)));
+  };
+  // A refused approve shows why where the reviewer is looking: the list sits at the top of a tall form.
+  useEffect(() => {
+    if (errors.length) alert.current?.scrollIntoView({ block: "nearest" });
+  }, [errors]);
   // On the window, not the form: a click on the card's text or a link moves the focus out of the form, and the two
   // keys the form promises must still work (the desk's other keys rest while it is open).
   const latest = useRef({ submit, onCancel });
@@ -94,11 +109,20 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
     <form className="edit" aria-label="Edit, then approve" onSubmit={(e) => e.preventDefault()}>
       <h3>Edit, then approve</h3>
       {errors.length ? (
-        <ul className="warning" role="alert">
-          {errors.map((e) => (
-            <li key={e}>{e}</li>
-          ))}
-        </ul>
+        <div className="warning" role="alert" ref={alert}>
+          <ul>
+            {errors.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+          {placeWarned ? (
+            <button type="button" onClick={keepPin}>
+              Keep the pin where it is
+            </button>
+          ) : null}
+        </div>
+      ) : keepPinFor === placeKey(form) ? (
+        <p className="meta">The pin stays where it is. Ctrl+Enter approves.</p>
       ) : null}
 
       <label className="wide">

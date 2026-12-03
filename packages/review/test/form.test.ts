@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { IncidentInput } from "@oo/schema";
-import { agentsFor, draggedTo, formFrom, inputFrom, placeErrors, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "../web/form.ts";
+import { agentsFor, canKeepPin, draggedTo, formFrom, inputFrom, placeErrors, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "../web/form.ts";
 import type { FormReference } from "../web/form.ts";
 
 const draft: IncidentInput = {
@@ -146,10 +146,12 @@ test("a changed town, region or country with the draft's pin still in place is r
   const form = formFrom(springfield);
   assert.deepEqual(placeErrors(form, springfield), [], "nothing changed");
   const toIllinois = { ...form, region: "IL" };
-  assert.match(placeErrors(toIllinois, springfield).join(" "), /changed but the pin didn't.*Ctrl\+Enter again to keep the pin/);
+  assert.match(placeErrors(toIllinois, springfield).join(" "), /^the town or region changed but the pin didn't: drag the pin to the new place, type its point, or keep it where it is/);
+  assert.equal(canKeepPin(toIllinois, springfield), true, "a spelling fix may keep the pin, by its own button");
   assert.deepEqual(placeErrors({ ...toIllinois, geo: draggedTo(39.80172, -89.64371) }, springfield), [], "moved to the new place");
   assert.match(placeErrors({ ...form, city: "Branson" }, springfield).join(" "), /changed but the pin didn't/);
-  assert.match(placeErrors({ ...form, country: "CA" }, springfield).join(" "), /changed but the pin didn't/);
+  assert.match(placeErrors({ ...form, country: "CA" }, springfield).join(" "), /^the country changed but the pin didn't: drag the pin to the new place, or type its point$/, "no keeping: the pin would be in another country");
+  assert.equal(canKeepPin({ ...form, country: "CA" }, springfield), false);
   assert.deepEqual(placeErrors({ ...form, city: " Springfield " }, springfield), [], "spaces aren't a change");
   const unplaced = { ...draft, geo: undefined };
   delete unplaced.geo;
@@ -164,4 +166,16 @@ test("a dragged pin's longitude is wrapped into -180 to 180, and a point back on
   assert.equal(pointOrDraft(41.256264, -95.940432, geo), geo, "within the 5 places a point is rounded to");
   assert.deepEqual(pointOrDraft(41.3, -95.94043, geo), draggedTo(41.3, -95.94043));
   assert.deepEqual(pointOrDraft(41.3, -95.9, undefined), draggedTo(41.3, -95.9));
+});
+
+test("a latitude the map can't show (beyond 85 degrees) is refused, as a pair pasted longitude first", () => {
+  assert.match(pointErrors({ lat: "-89.64371", lon: "39.80172" }, undefined).join(" "), /^latitude beyond ±85: the map can't show it\. Was the pair pasted longitude first\?/);
+  assert.equal(pointFrom({ lat: "-89.64371", lon: "39.80172" }), undefined, "so the pin doesn't jump to a place the map can't show");
+  assert.deepEqual(pointFrom({ lat: "85", lon: "39.8" }), { lat: 85, lon: 39.8 });
+});
+
+test("a region that is the new country's own code is cleared: a US card with region VI moved to the Virgin Islands", () => {
+  const withVi: FormReference = { ...ref, countries: { ...ref.countries, VI: "U.S. Virgin Islands" } };
+  const vi = formFrom({ ...draft, place: { city: "Charlotte Amalie", region: "VI", country: "US" } });
+  assert.equal(withCountry(withVi, vi, "VI").region, "");
 });

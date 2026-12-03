@@ -206,7 +206,7 @@ test("in the merge list R switches to the reasons, and in the reasons M switches
   expect(reviewLines().some((l) => l.decision === "reject" && (l.articles as { title: string }[])[0]?.title === hawk), "and nothing rejected").toBe(false);
 });
 
-test("a town fixed without moving the pin is asked about, and Ctrl+Enter again keeps the pin; a doubled E types nothing", async ({ page }) => {
+test("a town fixed without moving the pin is asked about, only the warning's button keeps the pin, and a doubled E types nothing", async ({ page }) => {
   const title = "Test fixture: squirrel outage in Springfeld";
   await show(page, title);
   await page.keyboard.press("e");
@@ -216,8 +216,15 @@ test("a town fixed without moving the pin is asked about, and Ctrl+Enter again k
   await page.keyboard.press("e");
   await expect(form.getByLabel("Headline", { exact: true })).toHaveValue(title);
   await form.getByLabel("Town or city").fill("Springfield");
-  await form.getByLabel("Town or city").press("Control+Enter");
+  // A double click, then a retried Ctrl+Enter: neither keeps the pin, since the warning may be off screen.
+  await form.getByRole("button", { name: "Approve with these changes" }).dblclick();
   await expect(form.getByRole("alert")).toContainText("changed but the pin didn't");
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await page.waitForTimeout(300);
+  await expect(form.getByRole("alert")).toContainText("changed but the pin didn't");
+  await expect(status(page)).not.toContainText("Approved");
+  await form.getByRole("button", { name: "Keep the pin where it is" }).click();
+  await expect(form.getByText("The pin stays where it is. Ctrl+Enter approves.")).toBeVisible();
   await form.getByLabel("Town or city").press("Control+Enter");
   await expect(status(page)).toContainText("Approved as 20261201-");
   const incident = incidentFiles("12").find((i) => i.title === title) as { place: { city: string }; geo: { precision: string; source: string; lat: number } };
