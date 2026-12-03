@@ -1,11 +1,20 @@
-# Handoff: Phase 3 built (T3.6 waiting for its merge), Phase 4 next
+# Handoff: T4.1 built (the review desk), T4.2 next
 
-Written 1 December 2026 at the end of the session that built cards T2.1–T2.7. Updated on 2 December with the first spot-check, zod 4, the owner's plan for Phases 3 to 5, T3.1 to T3.3, then T3.4 to T3.6 and the first live intake run. Read `AGENTS.md`, `docs/DESIGN.md` and `docs/PLAN.md` first; this note covers what those don't. The Phase 1 handoff is in git history (`git show 051b1ea:docs/HANDOFF.md`).
+Written 1 December 2026 at the end of the session that built cards T2.1–T2.7. Updated on 2 December with the first spot-check, zod 4, the owner's plan for Phases 3 to 5, T3.1 to T3.3, then T3.4 to T3.6 and the first live intake run, and on 3 December with T4.1, the review desk. Read `AGENTS.md`, `docs/DESIGN.md` and `docs/PLAN.md` first; this note covers what those don't. The Phase 1 handoff is in git history (`git show 051b1ea:docs/HANDOFF.md`).
+
+## Phase 4
+
+- **Waiting for the owner's merge:** T4.1 on `phase-4/desk` (84d6f7d), then a T3.6 follow-up (cbbd50b) and this note. The branch starts from `phase-3/schedule`, so merge T3.6's pull request first; this one then shows only Phase 4's commits. The owner has the pull-request link.
+- **T4.1's done-when is the owner's:** `npm run review` clears ten real queue items by keyboard alone. Each decision publishes or rejects for good and is logged under the reviewer's `git config user.name` (set it first), so the desk was only tried on copies of the data (`npm run review -- --data-dir <copy>`). The decisions reach the site when they're committed and pushed (`docs/runbook.md`, "Review desk").
+- **What T4.1 built** (AGENTS.md, "The review desk"): Hono on 127.0.0.1:4322 and a React page, keyboard first. Every decision appends a line to `data/reviews/<YYYY-MM>.jsonl` for T5.2's gate (the Phase 4 requirements from the parent session, recorded in PLAN.md as "Added for T5.2's gate" in 5a9fc6b), names the version of the card it was made on (409 if the card changed since), and logs its seconds on screen. Intake now writes `extractor: { model, prompt }` on each queue item.
+- **Reviewed in three rounds** by independent agents (6, 4 and 2): 17 distinct problems, all fixed. The worst: holding A approved the cards behind the current one unseen; a card intake updated mid-view could be approved stale; concurrent writes could lose lines; npm could swallow `--data-dir` and open the real data. The commit message and the ledger list them.
+- **T3.6 follow-up:** a reviewer's push that deletes a queue file while an intake run is adding an article to it used to fail that run (a modify/delete conflict on rebase). The commit job now keeps the reviewer's decision, warns, and lists the dropped articles in the run summary. It was simulated in local repositories; it runs for real once both pull requests are merged.
+- **T4.2 next:** its card asks for Vitest and Testing Library, while AGENTS.md says `node:test`. The plan is to keep `node:test` for logic in `.ts` files and add Playwright browser tests for the desk, as the site does, which also covers T4.1's keys. Its added requirements: merges go in the review log, edits fill `changed`, and a dragged pin counts as a change to geo.
 
 ## Phase 3
 
 - **Merged:** T3.1 to T3.5 and the owner's 20 Google Alerts feeds are on `main` (pull request #7, merged at b1d2603): T3.1 35610c5, T3.2 f7c7db1 with bd20944, T3.3 68dd26c, T3.4 e8a601b, T3.5 fc5e13c, feeds 469f0c4.
-- **Waiting for the owner's merge:** T3.6 on `phase-3/schedule` (be043cf, then this note), pushed, with CI green (actionlint included). The owner has the pull-request link. T3.6 is done once two scheduled runs after the merge have committed queue files and run lines; check the Actions tab (Intake) and `data/runs/` on `main`.
+- **Waiting for the owner's merge:** T3.6 on `phase-3/schedule` (be043cf, then a handoff note), pushed, with CI green (actionlint included). The owner has the pull-request link. T3.6 is done once two scheduled runs after the merge have committed queue files and run lines; check the Actions tab (Intake) and `data/runs/` on `main`.
 - **T3.4, the extractor:** prompt `src/intake/prompts/extract-v1.md` (T3.3's v3 plus REPORT.md's place rules). Gold set (`npm run eval:extract`): outage precision 0.97, recall 1.00, cause 1.00, city + country 0.84 against the card's 0.90, which the owner accepted for now. Of the five place misses, three are model errors and two are judgement calls in the labels (ledger). About $0.40 an eval run.
 - **T3.5, the queue, checked live:** the owner added `ANTHROPIC_API_KEY` as an Actions secret and OK'd the throwaway branch `spike/intake-live`, whose push-triggered workflow ran `npm run intake -- --since 24h` on a runner (GDELT refuses this machine). It read 50 of 59 story groups (the cap) and queued 11 items, which pass `npm run validate`, for about $0.19 (213k tokens in, three quarters from the cache, 7k out).
 - **The live run, audited** (two independent auditors per batch, an adjudicator; details in the session notes): 7 of the 11 queued items are real outage reports, so precision on live news is 0.64, against 0.97 on the gold set. All four misses are stories where the outage is only background: a utility chief's apology (twice), a hacked utility website, a planned outage announced for "tonight". On the 7: cause and count right on all, agent, date and place on 6 each. Of the 36 rejected stories, 2 were real outages (Los Angeles storm round-ups, the storm already queued from another story). Decide with the owner whether to tune the prompt's "outage is background" rule on held-out live data; T5.2's 0.95 gate is far off on live news.
@@ -20,7 +29,7 @@ Written 1 December 2026 at the end of the session that built cards T2.1–T2.7. 
 
 ## Start here
 
-- **Phase 4, the review desk (T4.1–T4.4).** The parent session is sending Phase 4's added requirements before T4.1: T5.2's gate needs every review decision recorded (the item's confidence and extracted fields, what was approved or why it was rejected, whether a field changed, how long the decision took), and DESIGN.md's bulk reject and time per item. Ask it if you reach T4.1 first. The desk must be able to clear the 291 backfill items (and the live queue); T4.2's merge handles a storm queued at both town and region level (Los Angeles and California on the live run); T4.3 needs the owner's archive.org keys `IA_ACCESS_KEY` and `IA_SECRET_KEY`; T4.4 sends corrections to `cs1-*` rows to `data/overrides/corrections.csv`.
+- **Phase 4, the review desk:** T4.1 is built (above). Next T4.2 (edit, place, merge), then T4.3 and T4.4. Every card's "Added for T5.2's gate" block in PLAN.md is part of its contract. The desk must be able to clear the 291 backfill items (and the live queue); T4.2's merge handles a storm queued at both town and region level (Los Angeles and California on the live run); T4.3 needs the owner's archive.org keys `IA_ACCESS_KEY` and `IA_SECRET_KEY`; T4.4 sends corrections to `cs1-*` rows to `data/overrides/corrections.csv`. Keep T4.2 off `phase-4/desk` until the owner has merged it, or the new commits join T4.1's pull request.
 - **Phase 5:** the parent session is refining its sketch cards with the owner and will send them; don't refine them yourself.
 - Work as in Phase 2: tests first, one commit per card, and the full suite passing at every commit.
 - At the end of each phase, run everything together: archive import, site build, news intake, review desk, publish and the live site. Fix whatever breaks, update this note, and tell the owner what's done and what's next.
@@ -64,6 +73,7 @@ npm run build                     # data files, then 2,587 pages in packages/sit
 npm run test:e2e                  # browser tests on the test build
 OO_E2E=archive npm run test:e2e   # browser tests on dist/
 OO_FAKE_SOURCES=1 npm run intake -- --since 1h --dry-run   # intake on recorded sources: no network, no key
+npm run review -- --data-dir <copy of data/>   # the review desk on a copy: never try it on the real queue
 ```
 
 ## Decisions taken without asking (and what each costs if wrong)
@@ -88,6 +98,10 @@ OO_FAKE_SOURCES=1 npm run intake -- --since 1h --dry-run   # intake on recorded 
 18. The schedule runs `--catch-up` (each GDELT query from the end of its last complete window, at most three days back) and `--max-minutes 30`.
 19. `monthlyTokenBudget` is 20 million tokens (about $18 a month) and `maxArticlesPerRun` 50.
 20. The intake workflow has two jobs: the one that runs npm and reads the web has a read-only token and hands a patch to a job that runs no npm code, checks it and pushes.
+21. The desk's approve takes `{ incident, seconds, version }` and its rejects `{ reason, seconds, version }` or, in bulk, `{ items: [{ qid, version, seconds }], reason }` (T4.1's card: a bare IncidentInput and `{ qids, reason }`), for the review log and the version check.
+22. The desk answers only requests with a local Host and no other site's Origin, takes writes as JSON only, and sends a CSP.
+23. `changed` counts the extracted fields (cause, agent, date, place, customers, duration, targets, fire, deaths, geo); the headline, sources and notes don't count.
+24. A held key acts once (only J, K and the arrows repeat), and A waits until a card has been on screen for 400 ms.
 
 ## Decided with the owner
 
@@ -102,6 +116,7 @@ OO_FAKE_SOURCES=1 npm run intake -- --since 1h --dry-run   # intake on recorded 
 - T4.4's desk corrections will edit incident files, but archive rows are regenerated by `npm run migrate:cs1`. For a `cs1-*` incident the desk should write a line to `data/overrides/corrections.csv` instead, or the next migration undoes the edit.
 - `data/reference/countries.json` has 59 countries. A story from anywhere else (the US Virgin Islands, VI, say) is queued without a country, flagged `country_unlisted:<code>`, until someone adds the country there; the desk can't approve it before.
 - `npm run migrate:cs1` rewrites one line of `docs/migration-report.md` whenever GeoNames publishes a new dump (its sha256). Revert that line unless the dump is meant to change.
+- The desk's page has no browser tests yet; it was tried by hand in the browser pane on copies of the data. T4.2 adds Playwright tests.
 - On live news the extractor queues stories where the outage is only background (precision 0.64 on the first run): expect the desk to reject about a third of the queue until the prompt is tuned.
 - A town-level and a region-level story of one storm become two queue items (Los Angeles and California on the live run): the reviewer merges them (T4.2).
 - A run killed outright (cancelled, or the runner lost) writes no run line, so its tokens escape the budget; the 30-minute limit and bounded requests make that rare.
