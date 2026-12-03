@@ -18,8 +18,9 @@ import { href } from "../lib/url.ts";
       {
         REPO_URL ? (
           <>
-            <a href={`${REPO_URL}/issues/new`}>Open an issue</a> in the project's repository with a link to the story,
-            the date and the place. A person checks every tip before it goes on the map.
+            <a href={`${REPO_URL}/issues/new?template=outage-tip.yml`}>Fill in the tip form</a> in the project's repository with a link to
+            the story, and the date and the place if you know them. The next intake run, within six hours, queues it, and a person checks every
+            tip before it goes on the map. The form is a public issue: leave out anything you wouldn't put on the open web.
           </>
         ) : (
           <>Send the link to the story, with the date and the place, through the project's repository. A person checks every tip before it goes on the map.</>

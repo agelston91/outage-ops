@@ -9,6 +9,7 @@ import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference
 import type { NearIncident } from "./api.ts";
 import { Duplicates, mergeTargets } from "./Duplicates.tsx";
 import { EditForm } from "./EditForm.tsx";
+import { EditPublished } from "./EditPublished.tsx";
 import type { FormReference } from "./form.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
@@ -36,6 +37,7 @@ const KEYS: [string, string][] = [
   ["M, then 1–9", "merge the card into a published incident near it (R switches to the reasons)"],
   ["R, then 1–5", "reject the card, or every marked card, with a reason (M switches to the merge list)"],
   ["X", "mark or unmark the card and go to the next, to reject several at once"],
+  ["P", "correct or retract a published incident, found by its id or headline words (Esc goes back)"],
   ["O", "open the first article"],
   ["T", "open the first article in another language through Google Translate, in a new tab: it sends the article's link to Google from this browser, so with your Google sign-in (O, or the browser's own Translate, does without; Firefox translates on the device)"],
   ["F", "show news and tips, the leads, or all"],
@@ -75,6 +77,8 @@ export function App() {
   /** E: the card is open in the edit form. M: the merge list is open. */
   const [editing, setEditing] = useState(false);
   const [merging, setMerging] = useState<Merging | null>(null);
+  /** P: correcting or retracting a published incident, in place of the queue (T4.4). */
+  const [fixing, setFixing] = useState(false);
   const [help, setHelp] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -232,6 +236,16 @@ export function App() {
     void decide(async () => `Approved as ${(await approve(card, input, secondsOn(card))).id}.`, { failed: card.qid });
   };
 
+  /** P: the published incidents, to correct or retract one; the queue comes back with Esc. */
+  const startFix = () => {
+    if (sending.current || !reference) return;
+    setHelp(false);
+    setRejecting(null);
+    setMerging(null);
+    setEditing(false);
+    setFixing(true);
+  };
+
   /** M: the merge list, the published incidents near the card. */
   const startMerge = () => {
     if (!current || sending.current) return;
@@ -357,7 +371,7 @@ export function App() {
   useKeys(
     stale
       ? {}
-      : editing
+      : editing || fixing
       ? {}
       : merging
         ? {
@@ -390,6 +404,7 @@ export function App() {
           a: doApprove,
           e: startEdit,
           m: startMerge,
+          p: startFix,
           r: startReject,
           x: toggleMark,
           o: () => {
@@ -465,7 +480,10 @@ export function App() {
           <p className="meta">{CANT_READ}</p>
         </div>
       ) : null}
-      <main className="body">
+      {fixing && reference ? (
+        <EditPublished reference={reference} mapStyle={mapStyle} onStatus={setStatus} onClose={() => setFixing(false)} />
+      ) : (
+        <main className="body">
         <QueueList items={items} index={index} marked={marked} onPick={pick} />
         {current ? (
           // Keyed by card and version: a new card starts at its top, and takes the focus so Space scrolls it.
@@ -477,7 +495,8 @@ export function App() {
         ) : (
           <p className="empty">{loaded ? `Nothing in ${LABELS[filter].toLowerCase()}. Press F for the others.` : "Loading the queue…"}</p>
         )}
-      </main>
+        </main>
+      )}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 // What the desk's server and its page share: the draft incident a queue item becomes, the fields a reviewer changed
 // from it, the order the queue is shown in and its views. Pure code, no Node or browser APIs.
-import type { Geo, IncidentInput, Place, QueueItem } from "@oo/schema";
+import type { Geo, Incident, IncidentInput, Place, QueueItem } from "@oo/schema";
 
 /**
  * A queue item as the desk lists it, with its version: a hash of its file. Every decision names the version it was
@@ -59,6 +59,16 @@ export function draftIncident(q: QueueItem): IncidentInput {
     ...(e.deaths !== undefined ? { deaths: e.deaths } : {}),
     sources: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}) })),
   };
+}
+
+/** The fields only the desk or the migration sets: a correction keeps them, and the edit form never shows them. */
+export const BOOKKEEPING = ["id", "status", "origin", "added", "updated", "reviewed_by", "merged_into", "retraction_reason", "cs1_row"] as const;
+
+/** A published incident's editable fields (T4.4): the IncidentInput the edit form starts a correction from. */
+export function incidentInput(incident: Incident): IncidentInput {
+  const rest: Record<string, unknown> = { ...incident };
+  for (const k of BOOKKEEPING) delete rest[k];
+  return rest as IncidentInput;
 }
 
 /** How far a pin may move before the gate counts the place as changed. */

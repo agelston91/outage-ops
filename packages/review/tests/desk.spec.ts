@@ -412,3 +412,53 @@ test("a card in another language shows its English, labelled, in the list row, t
   await page.keyboard.press("?");
   await expect(page.getByRole("dialog", { name: "Keys" })).toContainText("Can't read a card? J skips it; it stays in the queue.");
 });
+
+test("Done when: P finds a published incident by its headline, corrects its customers, and retracts another with a reason (T4.4)", async ({ page }) => {
+  await page.waitForTimeout(450);
+  await page.keyboard.press("p");
+  const panel = page.getByRole("region", { name: "Correct or retract a published incident" });
+  const search = panel.getByLabel("Id or headline words");
+  await expect(search).toBeFocused();
+  await search.fill("outage to correct");
+  await search.press("Enter");
+  await panel.getByRole("button", { name: /published outage to correct/ }).click();
+  await panel.getByRole("button", { name: "Correct", exact: true }).click();
+  const form = page.getByRole("form", { name: "Correct, then save" });
+  await form.getByLabel("Customers: the number").fill("1500");
+  await page.keyboard.press("Control+Enter");
+  await expect(status(page)).toContainText("Corrected 20261120-d00004: customers.");
+  const corrected = incidentFiles("11").find((i) => i.id === "20261120-d00004") as { customers: number; added: string; updated: string };
+  expect(corrected.customers).toBe(1500);
+  expect(corrected.added).toBe("2026-11-20T12:00:00Z");
+  expect(corrected.updated > corrected.added).toBe(true);
+  expect(reviewLines().find((l) => l.decision === "correct" && l.id === "20261120-d00004")?.changed).toEqual(["customers"]);
+
+  // Esc goes back to the search; the second incident is retracted with a reason.
+  await page.keyboard.press("Escape");
+  await search.fill("outage to retract");
+  await search.press("Enter");
+  await panel.getByRole("button", { name: /published outage to retract/ }).click();
+  await panel.getByRole("button", { name: "Retract", exact: true }).click();
+  const retract = page.getByRole("form", { name: "Retract" });
+  await expect(retract.getByRole("button", { name: "Retract it" })).toBeDisabled();
+  await retract.getByLabel("Why, as the Data page will say it").fill("Not an outage report: a test fixture.");
+  await retract.getByRole("button", { name: "Retract it" }).click();
+  await expect(status(page)).toContainText("Retracted 20261120-e00005");
+  const retracted = incidentFiles("11").find((i) => i.id === "20261120-e00005") as { status: string; retraction_reason: string };
+  expect([retracted.status, retracted.retraction_reason]).toEqual(["retracted", "Not an outage report: a test fixture."]);
+  expect(reviewLines().some((l) => l.decision === "retract" && l.id === "20261120-e00005" && l.reason === "Not an outage report: a test fixture.")).toBe(true);
+  await expect(panel).toContainText("Only a published incident is corrected or retracted.");
+
+  // An archive row says how it changes; Esc twice is the queue again.
+  await page.keyboard.press("Escape");
+  await search.fill("cs1-0999");
+  await search.press("Enter");
+  await panel.getByRole("button", { name: /cs1-0999/ }).click();
+  await expect(panel).toContainText("An archive row: npm run migrate:cs1 rebuilds it");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator("#card-title")).toBeVisible();
+  await page.keyboard.press("?");
+  await expect(page.getByRole("dialog", { name: "Keys" })).toContainText("correct or retract a published incident");
+});

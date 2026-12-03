@@ -121,6 +121,19 @@ export const INCIDENTS = [
     added: "2026-11-30T12:00:00Z",
     updated: "2026-11-30T12:00:00Z",
   }),
+  // T4.4: one to correct and one to retract with P, eleven days before the cards, so no merge list shows them.
+  ...["d00004:correct", "e00005:retract"].map((pair) => {
+    const [hash, verb] = pair.split(":");
+    return springfieldIncident(`20261120-${hash}`, {
+      date: "2026-11-20",
+      title: `Test fixture: published outage to ${verb} in Springfield`,
+      sources: [{ url: `https://old.example/${verb}`, title: `Test fixture: published outage to ${verb} in Springfield` }],
+      origin: "intake",
+      reviewed_by: "Ann",
+      added: "2026-11-20T12:00:00Z",
+      updated: "2026-11-20T12:00:00Z",
+    });
+  }),
   springfieldIncident("cs1-0999", { sources: [{ url: "https://cs1.example/springfield", title: "Test fixture: archive row in Springfield" }], origin: "cs1", cs1_row: 1000 }),
   springfieldIncident("20261130-b00002", {
     title: "Test fixture: bird outage in Shelbyville",

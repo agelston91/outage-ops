@@ -330,3 +330,58 @@ kbd {
   font-weight: normal;
   color: var(--accent);
 }
+
+/* P: correct or retract a published incident (T4.4), across the whole width. */
+.body.fix {
+  display: block;
+  overflow: auto;
+}
+.fix .card {
+  max-width: 60rem;
+}
+.fix .search input,
+.fix .retract textarea,
+.fix .retract input,
+.fix .fix-source input {
+  font: inherit;
+  width: 100%;
+  max-width: 40rem;
+  padding: 0.15rem 0.3rem;
+  color: inherit;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+.fix .search label,
+.fix .retract label,
+.fix .fix-source label {
+  display: block;
+  margin: 0.3rem 0;
+}
+.fix .retract textarea {
+  min-height: 4rem;
+}
+.hits {
+  list-style: none;
+  padding: 0;
+}
+.hits button {
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  width: 100%;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.25rem;
+}
+.fix .note {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+}
+.fix-source {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}

@@ -117,17 +117,26 @@ export async function migrateCs1(opts: MigrationOptions): Promise<MigrationSumma
     return { row, draft: applyArchiveLines(corrected, wayback), issues, alternatives, applied };
   });
   const drafts = converted.map((c) => c.draft);
-  const merges = findDuplicateGroups(drafts);
+  // A row a line merged (T4.4) stays merged where the line says, so duplicates are looked for among the others. A
+  // retracted row is still compared: its duplicates are the same story, so they are retracted with it, never merged
+  // into it, and a row a line retracted stays retracted.
+  const merges = findDuplicateGroups(drafts.filter((d) => d.status !== "merged"));
   const mergedInto = new Map(merges.flatMap((g) => g.merge.map((id) => [id, g.keep] as const)));
+  const draftById = new Map(drafts.map((d) => [d.id, d]));
+  const statusOf = (draft: IncidentDraft): Partial<Incident> => {
+    const keep = mergedInto.get(draft.id);
+    if (!keep || draft.status !== "published") return {};
+    const kept = draftById.get(keep);
+    return kept?.status === "retracted" ? { status: "retracted", retraction_reason: kept.retraction_reason as string } : { status: "merged", merged_into: keep };
+  };
 
   const placed: Placed[] = converted.map(({ row, draft, issues, alternatives, applied }) => {
     const { place, result, fix } = locate(draft, alternatives, gz, overrides);
-    const keep = mergedInto.get(draft.id);
     const incident: Incident = {
       ...draft,
       place,
       ...(result.geo ? { geo: result.geo } : {}),
-      ...(keep ? { status: "merged" as const, merged_into: keep } : {}),
+      ...statusOf(draft),
     };
     return { incident, result, issues, title: row.title, corrected: applied, ...(fix ? { fix } : {}) };
   });

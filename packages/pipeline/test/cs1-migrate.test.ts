@@ -20,7 +20,7 @@ function overridesFile(body = ""): string {
   return path;
 }
 
-const CORRECTIONS_HEADER = "cs1_row,field,value,source,note\n";
+const CORRECTIONS_HEADER = "cs1_row,field,value,source,note,time\n";
 function correctionsFile(body: string): string {
   const path = join(mkdtempSync(join(tmpdir(), "oo-corrections-")), "corrections.csv");
   writeFileSync(path, CORRECTIONS_HEADER + body);
@@ -106,12 +106,13 @@ test("a corrections line fixes an archive row from its source, and the notes and
     dataDir,
     overridesFile(),
     correctionsFile(
-      `1,date,2020-11-18,${story},the story says the outage began on 18 November\n` +
-        `1,customers,1500,${story},the utility counted 1500 customers\n`,
+      `1,date,2020-11-18,${story},the story says the outage began on 18 November,2026-12-02\n` +
+        `1,customers,1500,${story},the utility counted 1500 customers,2026-12-02\n`,
     ),
   );
   const fixed = read(dataDir, "incidents/2020/11/cs1-0001.json");
   assert.equal(fixed.date, "2020-11-18");
+  assert.equal(fixed.updated, "2026-12-02");
   assert.equal(fixed.customers, 1500);
   assert.match(fixed.notes, /Corrected from the source: the story says the outage began on 18 November; the utility counted 1500 customers$/);
   assert.deepEqual(fixed.sources.at(-1), { url: story, publisher: "example.com" });
@@ -124,9 +125,29 @@ test("a corrections line fixes an archive row from its source, and the notes and
 test("a correction for a row the archive doesn't have stops the migration", async () => {
   const dataDir = mkdtempSync(join(tmpdir(), "oo-migrate-"));
   await assert.rejects(
-    run(dataDir, overridesFile(), correctionsFile("2999,date,2020-11-18,https://example.com/a,the story says so\n")),
+    run(dataDir, overridesFile(), correctionsFile("2999,date,2020-11-18,https://example.com/a,the story says so,2026-12-02\n")),
     /corrections: row 2999 is not in the archive/,
   );
+});
+
+test("a retract line takes an archive row off the map, its duplicate with it; a merge_into line merges one; a second run is byte-identical", async () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "oo-migrate-"));
+  const lines = correctionsFile(
+    // cs1-0018 is the Bangor row its duplicate cs1-0020 merges into: retracted, and the duplicate, the same story, too.
+    "18,retract,Not an outage report: the story was about a drill.,,,2026-12-04T09:00:00Z\n" + "1,merge_into,cs1-0002,,,2026-12-04T10:00:00Z\n",
+  );
+  const summary = await run(dataDir, overridesFile(), lines);
+  const retracted = read(dataDir, "incidents/2019/01/cs1-0018.json");
+  assert.deepEqual([retracted.status, retracted.retraction_reason, retracted.updated], ["retracted", "Not an outage report: the story was about a drill.", "2026-12-04T09:00:00Z"]);
+  const duplicate = read(dataDir, "incidents/2019/01/cs1-0020.json");
+  assert.deepEqual([duplicate.status, duplicate.retraction_reason, "merged_into" in duplicate], ["retracted", "Not an outage report: the story was about a drill.", false], "never merged into a retracted row");
+  const merged = read(dataDir, "incidents/2020/11/cs1-0001.json");
+  assert.deepEqual([merged.status, merged.merged_into], ["merged", "cs1-0002"]);
+  assert.equal(summary.merged, 1);
+  assert.deepEqual(validateIncidents(dataDir, referenceDir).errors, []);
+  const first = snapshot(dataDir);
+  await run(dataDir, overridesFile(), lines);
+  assert.deepEqual(snapshot(dataDir), first, "byte-identical on a second run");
 });
 
 const draft = (row: number, extra: Partial<IncidentDraft> = {}): IncidentDraft => ({

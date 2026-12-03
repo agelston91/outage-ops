@@ -6,8 +6,10 @@ name: Intake
 # (--catch-up, at most three days), which is safe because runs skip every link already met. Two jobs: "intake" runs
 # the dependencies' code and reads untrusted pages, so its token can only read; it hands its queue, rejected and run
 # files to "commit", which runs no npm code, checks they are only those files, and pushes them to main as
-# outage-ops-bot. GitHub switches this schedule off after 60 days without activity in the repository; the runbook
-# says how to switch it back on.
+# outage-ops-bot. Readers' tips (open issues labelled tip, from the tip form) are read as one more source; the intake
+# job can only read issues, and hands over each tip's answer, issue numbers and fixed kinds only, which the commit job
+# posts once its push has landed. GitHub switches this schedule off after 60 days without activity in the repository;
+# the runbook says how to switch it back on.
 on:
   schedule:
     - cron: "23 */6 * * *"
@@ -33,6 +35,8 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+      # The readers' tips; the commit job answers them.
+      issues: read
     outputs:
       # The name of this attempt's files for the commit job; empty when the intake never ran.
       artifact: ${{ steps.package.outputs.artifact }}
@@ -77,11 +81,13 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SINCE: ${{ inputs.since || '7h' }}
+          # This job's token, which can only read: the tips are open issues labelled tip.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           # The report prints headlines and links from the news: no line of it may run as a workflow command.
           token="$(openssl rand -hex 16)"
           echo "::stop-commands::${token}"
-          npm run --silent intake -- --since "${SINCE}" --catch-up --max-minutes 30 2>&1 | tee intake.txt
+          npm run --silent intake -- --since "${SINCE}" --catch-up --max-minutes 30 --tips handoff/tips.json 2>&1 | tee intake.txt
           status="${PIPESTATUS[0]}"
           echo "::${token}::"
           exit "${status}"
@@ -127,6 +133,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      # To answer the readers' tips, after the push.
+      issues: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -246,3 +254,45 @@ jobs:
             git show --format= HEAD -- data/runs | sed 's/^/    /'
           } >> "$GITHUB_STEP_SUMMARY"
           exit 1
+      - name: Answer the readers' tips
+        # Only once the push has landed (this step runs after the commit step succeeded), so "queued" is true. The
+        # intake job's file names issues and kinds only, from a job that ran third-party code: the words are these, and
+        # only an open issue labelled tip is answered, each at most once (a re-run finds it closed, or labelled
+        # needs-link). A failed answer is a warning: the next run answers the tip again ("known", if it was queued).
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ ! -s handoff/tips.json ]; then
+            echo "No tips to answer."
+            exit 0
+          fi
+          # The words, as packages/pipeline/src/intake/tips.ts has them (TIP_REPLIES; intake-workflow.test.ts checks).
+          reply() {
+            case "$1" in
+              queued) echo "Thanks, queued for review." ;;
+              known) echo "Thanks: we have this story already (published, waiting for review, or looked at before), so there is nothing more to do." ;;
+              needs_link) echo "Thanks! We need a link to a news story or a utility's report of the outage: please edit the issue and add it under Source link." ;;
+              *) return 1 ;;
+            esac
+          }
+          answer() {
+            local issue="$1" kind="$2" body facts
+            [[ "${issue}" =~ ^[1-9][0-9]{0,8}$ ]] || return 0
+            body="$(reply "${kind}")" || { echo "::warning::#${issue}: no answer for \"${kind}\"; skipped."; return 0; }
+            facts="$(gh api "repos/${REPO}/issues/${issue}" --jq '[.state, (.pull_request != null), ([.labels[].name] | index("tip") != null), ([.labels[].name] | index("needs-link") != null)] | map(tostring) | join(" ")')" || return 1
+            read -r state pull tip asked <<< "${facts}"
+            if [ "${state}" != "open" ] || [ "${pull}" != "false" ] || [ "${tip}" != "true" ]; then return 0; fi
+            if [ "${kind}" = "needs_link" ] && [ "${asked}" = "true" ]; then return 0; fi
+            gh api --silent "repos/${REPO}/issues/${issue}/comments" -f body="${body}" || return 1
+            if [ "${kind}" = "needs_link" ]; then
+              gh api --silent "repos/${REPO}/issues/${issue}/labels" -f "labels[]=needs-link"
+              return
+            fi
+            if [ "${kind}" = "queued" ]; then gh api --silent "repos/${REPO}/issues/${issue}/labels" -f "labels[]=queued" || return 1; fi
+            gh api --silent -X PATCH "repos/${REPO}/issues/${issue}" -f state=closed -f state_reason=completed
+          }
+          jq -r '.[] | select((.issue | type) == "number" and .issue == (.issue | floor) and .issue > 0 and .issue < 1e9 and (.kind | IN("queued", "known", "needs_link"))) | "\(.issue) \(.kind)"' handoff/tips.json |
+            while read -r issue kind; do
+              answer "${issue}" "${kind}" || echo "::warning::Couldn't answer tip #${issue}; the next run will."
+            done

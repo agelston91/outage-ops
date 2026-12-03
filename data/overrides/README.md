@@ -23,16 +23,21 @@ Coordinates are from GeoNames (CC BY 4.0).
 
 ## Corrections: corrections.csv
 
-`corrections.csv` fixes an archive row's facts after checking the row against its source, as the monthly spot-check does (`docs/runbook.md`). One line per field.
+`corrections.csv` fixes an archive row's facts after checking the row against its source, as the monthly spot-check does (`docs/runbook.md`), and since T4.4 retracts or merges a row. The review desk writes its lines too (P, `docs/runbook.md`, Review desk) and runs the migration itself. One line per field.
 
-Columns: `cs1_row,field,value,source,note`.
+Columns: `cs1_row,field,value,source,note,time`.
+
+- `time` is when the line was written: a date (YYYY-MM-DD) or a UTC time to the second (YYYY-MM-DDThh:mm:ssZ). A row may have several lines for one field: they apply in time order (file order on a tie), so the newest wins. The incident's `updated` is its newest line's time. Two lines for the same row and field at the same time stop the migration.
 
 - `field` is one of:
   - `date`: YYYY-MM-DD, the local date the outage began;
   - `customers` or `duration_min`: a whole number, or `null` for "looked for, not reported";
   - `targets`: facility ids from `data/reference/targets.json`, separated by `;` (empty removes them);
-  - `agent`: a key of `data/reference/agents.json`. The agent brings its own cause, and the old species is dropped.
-- `source` is the link to the story that shows the right value. `note` says what it shows, in our own words and for readers: the incident's notes gain "Corrected from the source: " followed by each note.
+  - `agent`: a key of `data/reference/agents.json`. The agent brings its own cause, and the old species is dropped;
+  - `retract`: the value is the reason, which the Data page lists with the row. The row leaves the map, and a duplicate the migration had merged into it is retracted with it (the same story);
+  - `merge_into`: the value is the id of the published incident the row repeats. The row is merged into it.
+- The newest `retract` or `merge_into` line sets the row's status. `source` and `note` are optional on those two; a source given joins the incident's sources.
+- For the facts, `source` is the link to the story that shows the right value. `note` says what it shows, in our own words and for readers: the incident's notes gain "Corrected from the source: " followed by each note.
 - Each line's story joins the incident's sources unless it's already there (the same address, ignoring http or https, `www.` and a trailing slash). So a value taken from another outlet brings that outlet's link with it.
 - A duration runs from when the outage began to when the last customers got power back. "Back by 10 a.m." is only an upper bound. Record it when the story pins the end down, as staged restoration figures do, and say "at most" in the note. Otherwise leave `duration_min` alone and give the times in the note.
 - A line for a row the archive doesn't have stops the migration. The migration report lists every correction with its old and new values.

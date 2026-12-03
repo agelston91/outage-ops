@@ -1,11 +1,11 @@
-// npm run intake -- --since 6h [--until <time>] [--dry-run] [--sources-only] [--list]
+// npm run intake -- --since 6h [--until <time>] [--dry-run] [--sources-only] [--list] [--tips <file>]
 // Finds new outage stories and queues them for review (docs/PLAN.md T3.1 to T3.5): the news sources, links already
 // seen, the pre-filter and copies of one story; then each story's text, the model's reading, the place, the
 // stories of one outage clustered, possible duplicates of published incidents, and the queue. Non-outages go to
 // data/rejected/, and every run appends its line to data/runs/.
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadReference } from "@oo/schema";
 import type { Extraction, Extractor, QueueItem, Reference } from "@oo/schema";
@@ -37,12 +37,15 @@ import { loadSeen } from "./seen.ts";
 import { PER_RUN, translateQueue } from "./translate.ts";
 import { fetchGdelt } from "./sources/gdelt.ts";
 import { fetchFeed } from "./sources/rss.ts";
+import { makeGitHubApi, readTips, tipActions } from "./tips.ts";
+import type { GitHubApi, Tips } from "./tips.ts";
 import type { Article, HttpGet, RejectedLine } from "./types.ts";
 
-export type IntakeArgs = { since: Date; until: Date; dryRun: boolean; sourcesOnly: boolean; list: boolean; catchUp: boolean; maxMinutes?: number };
+/** `tips`: the file the tips' answers go to (T4.4), which the workflow's commit job posts; without it, no tips are read. */
+export type IntakeArgs = { since: Date; until: Date; dryRun: boolean; sourcesOnly: boolean; list: boolean; catchUp: boolean; maxMinutes?: number; tips?: string };
 
 const UNITS = { m: 60_000, h: 3_600_000, d: 86_400_000 } as const;
-const FLAGS = new Set(["--since", "--until", "--dry-run", "--sources-only", "--list", "--catch-up", "--max-minutes"]);
+const FLAGS = new Set(["--since", "--until", "--dry-run", "--sources-only", "--list", "--catch-up", "--max-minutes", "--tips"]);
 const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
 
 /** "6h", "90m" or "2d" before `now`, or an ISO 8601 date or time. Impossible dates (2026-11-31) are refused. */
@@ -68,8 +71,8 @@ export function parseIntakeArgs(argv: string[], now = new Date()): IntakeArgs {
   const values = new Map<string, string>();
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i] as string;
-    if (!FLAGS.has(arg)) throw new Error(`unknown argument "${arg}"; use --since, --until, --dry-run, --sources-only, --list, --catch-up or --max-minutes`);
-    if (arg === "--since" || arg === "--until" || arg === "--max-minutes") {
+    if (!FLAGS.has(arg)) throw new Error(`unknown argument "${arg}"; use --since, --until, --dry-run, --sources-only, --list, --catch-up, --max-minutes or --tips`);
+    if (arg === "--since" || arg === "--until" || arg === "--max-minutes" || arg === "--tips") {
       const value = argv[++i];
       if (!value || value.startsWith("--")) throw new Error(`${arg} needs a value, e.g. ${arg} 6h`);
       values.set(arg, value);
@@ -91,6 +94,7 @@ export function parseIntakeArgs(argv: string[], now = new Date()): IntakeArgs {
     list: argv.includes("--list"),
     catchUp: argv.includes("--catch-up"),
     ...(minutes !== undefined ? { maxMinutes: Number(minutes) } : {}),
+    ...(values.has("--tips") ? { tips: values.get("--tips") as string } : {}),
   };
 }
 
@@ -149,6 +153,8 @@ export type ScreenOptions = {
   now?: Date;
   /** Earlier starts for some GDELT queries (catchUpStarts). */
   starts?: Map<string, Date>;
+  /** Readers' tips (T4.4, readTips): a source of their own, listed first, so a tip wins its link. */
+  tips?: () => Promise<Article[]>;
 };
 
 /**
@@ -157,7 +163,8 @@ export type ScreenOptions = {
  * the run, so the later steps (T3.4, T3.5) can add what they did to it first.
  */
 export async function screenSources(opts: ScreenOptions): Promise<{ results: SourceResult[]; screened: Screened; line: RunLine }> {
-  const results = await fetchSources(opts.config, opts.since, opts.until, opts.http, opts.starts);
+  const fetched = await fetchSources(opts.config, opts.since, opts.until, opts.http, opts.starts);
+  const results = opts.tips ? [await tipSource(opts.tips), ...fetched] : fetched;
   const screened = screen(
     results.flatMap((r) => r.articles),
     await loadSeen(opts.dataDir),
@@ -182,6 +189,16 @@ export async function screenSources(opts: ScreenOptions): Promise<{ results: Sou
   };
   return { results, screened, line };
 }
+
+/** The tips as a source: their articles, or why they couldn't be read. */
+async function tipSource(tips: () => Promise<Article[]>): Promise<SourceResult> {
+  try {
+    return { name: "tips", articles: await tips() };
+  } catch (error) {
+    return { name: "tips", articles: [], error: (error as Error).message };
+  }
+}
+const hasTip = (group: Article[]) => group.some((a) => a.via === "tip");
 
 /** What a run reports, and what its line in data/runs/ records. */
 export type RunReport = {
@@ -330,13 +347,23 @@ const queueArticle = (a: Article, titleEn?: string | null): QueueItem["articles"
 });
 
 /** `deadline` (milliseconds since 1970): no story is started after it, so a run ends, and logs its line, in time. */
-export type RunOptions = { since: Date; until: Date; dataDir: string; dryRun?: boolean; now?: Date; catchUp?: boolean; deadline?: number };
+export type RunOptions = { since: Date; until: Date; dataDir: string; dryRun?: boolean; now?: Date; catchUp?: boolean; deadline?: number; tips?: () => Promise<Article[]> };
 
 /**
  * runIntake's report, with the screening's details for the CLI to print, the month's tokens against its budget, and
  * the sources that have failed on each of their last SOURCE_DOWN_RUNS runs.
  */
-export type RunDetails = { report: RunReport; line: RunLine; results: SourceResult[]; screened: Screened; monthTokens: number; budget: number; down: string[] };
+export type RunDetails = {
+  report: RunReport;
+  line: RunLine;
+  results: SourceResult[];
+  screened: Screened;
+  monthTokens: number;
+  budget: number;
+  down: string[];
+  /** Every link of a queue item this run wrote or added to (none in a dry run): the tips it answers "queued". */
+  queuedLinks: Set<string>;
+};
 
 /**
  * One intake run over a window: the screening (screenSources), then each story group read once (its first readable
@@ -353,8 +380,10 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
   const { config } = deps;
   const past = await readRunLines(opts.dataDir, [monthBefore(month), month]);
   const starts = opts.catchUp ? catchUpStarts(past, config, now, opts.since) : new Map<string, Date>();
-  const { results, screened, line } = await screenSources({ config, rules: deps.rules, dataDir: opts.dataDir, since: opts.since, until: opts.until, http: deps.http, now, starts });
-  const toRead = screened.groups.slice(0, config.extraction.maxArticlesPerRun);
+  const { results, screened, line } = await screenSources({ config, rules: deps.rules, dataDir: opts.dataDir, since: opts.since, until: opts.until, http: deps.http, now, starts, ...(opts.tips ? { tips: opts.tips } : {}) });
+  // Readers' tips first, so maxArticlesPerRun never leaves one waiting behind the news.
+  const toRead = [...screened.groups.filter(hasTip), ...screened.groups.filter((g) => !hasTip(g))].slice(0, config.extraction.maxArticlesPerRun);
+  const queuedLinks = new Set<string>();
   const report: RunReport = {
     articles: line.articles,
     fresh: line.fresh,
@@ -422,10 +451,14 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         const r = await extractIncident(input, deps.llm, deps.ref, { model: config.extraction.model, timeZoneOf });
         report.tokens = addUsage(report.tokens, r.usage);
         report.extracted++;
+        // A tip is queued all the same, flagged, so its reader's "queued for review" is true and a person decides.
+        const tipNotOutage = !r.extraction.is_power_outage && hasTip(group);
         if (!r.extraction.is_power_outage) {
           report.notOutage++;
-          for (const a of group) rejected.push({ canonical: a.canonical, url: a.url, title: a.title, reason: "model:not_outage", at });
-          continue;
+          if (!tipNotOutage) {
+            for (const a of group) rejected.push({ canonical: a.canonical, url: a.url, title: a.title, reason: "model:not_outage", at });
+            continue;
+          }
         }
         const geo = placeOf(r.extraction.place);
         for (const a of group) {
@@ -434,7 +467,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
           const en = like === undefined ? r.titleEn : r.titlesEn.get(like.title);
           if (en !== undefined) titleEnOf.set(a.canonical, en);
           read.push({ article: a, extraction: r.extraction, geo });
-          flagsOf.set(a.canonical, r.flags);
+          flagsOf.set(a.canonical, tipNotOutage ? [...r.flags, "tip_not_outage"] : r.flags);
           readerOf.set(a.canonical, { model: r.model, effort: config.extraction.effort, prompt: PROMPT_VERSION, prompt_sha256: promptSha256(deps.ref) });
         }
       } catch (error) {
@@ -474,6 +507,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       const outcome = await writeQueueItem(item, opts.dataDir, { dryRun: opts.dryRun });
       if (outcome === "written") report.queued++;
       else if (outcome === "updated") report.updated++;
+      if (!opts.dryRun && (outcome === "written" || outcome === "updated")) for (const a of item.articles) queuedLinks.add(a.canonical);
     }
     // The English of what is still unchecked (items read before extract-v2, leads, items that joined a lead), at most
     // PER_RUN items a run, so the waiting queue fills on its own. Not in a dry run, after a bad key, or once the month's
@@ -509,7 +543,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
     await appendRunLine(opts.dataDir, full);
   }
   if (failure) throw failure.error;
-  return { report, line: full, results, screened, monthTokens: spent(), budget, down: sourcesDown(past, full) };
+  return { report, line: full, results, screened, monthTokens: spent(), budget, down: sourcesDown(past, full), queuedLinks };
 }
 
 /** One intake run (runIntakeDetailed), reporting its counts. */
@@ -520,6 +554,8 @@ export async function runIntake(opts: RunOptions, deps: RunDeps): Promise<RunRep
 /** What the CLI works with; tests pass fakes. */
 export type IntakeDeps = RunDeps & {
   dataDir: string;
+  /** The repository's issues, for --tips: from GITHUB_REPOSITORY and GITHUB_TOKEN in realDeps. */
+  github?: () => GitHubApi;
   now?: Date;
   print?: (line: string) => void;
 };
@@ -552,8 +588,24 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
     print(`  total: ${links.size} link(s), ${links.size - fresh} already seen, ${fresh} new`);
     return allFailed(results) ? 1 : 0;
   }
-  const { report: r, results, screened, monthTokens, budget, down } = await runIntakeDetailed(
-    { since: args.since, until: args.until, dataDir, dryRun: args.dryRun, now, catchUp: args.catchUp, ...(args.maxMinutes ? { deadline: Date.now() + args.maxMinutes * 60_000 } : {}) },
+  let tips: Tips | undefined;
+  const readTipsNow = async () => {
+    const gh = deps.github?.();
+    if (!gh) throw new Error("--tips needs GITHUB_REPOSITORY (owner/name) and GITHUB_TOKEN, with permission to read issues");
+    tips = await readTips(gh);
+    return tips.articles;
+  };
+  const { report: r, results, screened, monthTokens, budget, down, queuedLinks } = await runIntakeDetailed(
+    {
+      since: args.since,
+      until: args.until,
+      dataDir,
+      dryRun: args.dryRun,
+      now,
+      catchUp: args.catchUp,
+      ...(args.maxMinutes ? { deadline: Date.now() + args.maxMinutes * 60_000 } : {}),
+      ...(args.tips ? { tips: readTipsNow } : {}),
+    },
     deps,
   );
   report(results);
@@ -575,6 +627,16 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
   if (r.stopped) print(`Stopped reading: ${r.stopped}`);
   const t = r.tokens;
   print(`Tokens: ${t.input} in (${t.cacheRead} from the cache), ${t.output} out; ${monthTokens} of this month's ${budget}.`);
+  if (args.tips && tips) {
+    const actions = tipActions(tips, new Set(screened.groups.flat().map((a) => a.canonical)), queuedLinks);
+    const count = (kind: string) => actions.filter((a) => a.kind === kind).length;
+    print(`Tips: ${tips.articles.length} with a link; ${count("queued")} queued, ${count("known")} already known, ${count("needs_link")} to ask for a link.`);
+    // Issue numbers and fixed kinds only: the commit job posts the words.
+    if (!args.dryRun) {
+      mkdirSync(dirname(args.tips), { recursive: true });
+      writeFileSync(args.tips, `${JSON.stringify(actions)}\n`);
+    }
+  }
   print(args.dryRun ? "Dry run: nothing written." : "Run logged in data/runs/.");
   for (const name of down) print(`${name} has failed on each of the last ${SOURCE_DOWN_RUNS} runs: is it down, or has it changed?`);
   const unread = r.errors.length > 0 && r.extracted === 0;
@@ -611,6 +673,12 @@ export function realDeps(root: string): IntakeDeps {
     gazetteer: () => loadGazetteer(join(root, "data/reference/geonames"), ref.regions),
     overrides: loadOverrides(join(root, "data/overrides/geocode.csv")),
     fetchText: (url) => fetchArticleText(url),
+    github: () => {
+      const repo = process.env.GITHUB_REPOSITORY;
+      const token = process.env.GITHUB_TOKEN;
+      if (!repo || !token) throw new Error("--tips needs GITHUB_REPOSITORY (owner/name) and GITHUB_TOKEN, with permission to read issues");
+      return makeGitHubApi(repo, token, makeHttp({ userAgent: agent }));
+    },
   };
 }
 

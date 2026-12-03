@@ -13,7 +13,7 @@ import { incidentsCsv } from "./csv.ts";
 import { formatBytes, measureMapData, scaleLine, scaleWarnings } from "./scale.ts";
 import type { MapDataSize } from "./scale.ts";
 import { buildStats } from "./stats.ts";
-import type { IncidentProps, PointCollection, PointFeature, Published, SiteIndex } from "./types.ts";
+import type { IncidentProps, PointCollection, PointFeature, Published, RetractedEntry, SiteIndex } from "./types.ts";
 
 /** `scale`: the map data the home page loads at start, measured from the files written (T5.3). */
 export type BuildSummary = { total: number; years: number; warnings: string[]; scale: MapDataSize };
@@ -90,6 +90,27 @@ export function publishedIncidents(files: { file: string; incident: Incident }[]
     .sort(byDateThenId);
 }
 
+/**
+ * Retracted incidents (T4.4), for /data/retracted.json and the Data page: off the map and out of every count, listed
+ * with their reasons, the latest retraction first.
+ */
+export function retractedIncidents(files: { file: string; incident: Incident }[]): RetractedEntry[] {
+  return files
+    .map(({ incident }) => incident)
+    .filter((i) => i.status === "retracted")
+    .map((i) => ({
+      id: i.id,
+      date: i.date,
+      title: i.title,
+      ...(i.title_en ? { title_en: i.title_en } : {}),
+      place: placeLabel(i.place),
+      cause: i.cause,
+      retraction_reason: i.retraction_reason ?? "",
+      ...(i.updated ? { updated: i.updated } : {}),
+    }))
+    .sort((a, b) => (b.updated ?? "").localeCompare(a.updated ?? "") || a.id.localeCompare(b.id));
+}
+
 export function incidentProps(i: Published): IncidentProps {
   return {
     id: i.id,
@@ -120,7 +141,8 @@ const compact = (value: unknown) => `${JSON.stringify(value)}\n`;
 export async function buildSiteData(opts: BuildOptions): Promise<BuildSummary> {
   const referenceDir = opts.referenceDir ?? join(opts.dataDir, "reference");
   const ref = loadReference(referenceDir);
-  const published = publishedIncidents(readIncidents(opts.dataDir, referenceDir));
+  const files = readIncidents(opts.dataDir, referenceDir);
+  const published = publishedIncidents(files);
   const asOf = opts.now.toISOString().replace(/\.\d{3}Z$/, "Z");
   const maxYearBytes = opts.maxYearBytes ?? MAX_YEAR_BYTES;
   const warnings: string[] = [];
@@ -151,6 +173,7 @@ export async function buildSiteData(opts: BuildOptions): Promise<BuildSummary> {
   const index: SiteIndex = { asOf, total: published.length, years, ...(lastRun ? { lastIntakeRun: lastRun } : {}) };
   writeFileSync(join(opts.outDir, "index.json"), pretty(index));
   writeFileSync(join(opts.outDir, "stats.json"), pretty(buildStats(published, ref, asOf)));
+  writeFileSync(join(opts.outDir, "retracted.json"), pretty(retractedIncidents(files)));
   writeFileSync(join(opts.outDir, "outages.csv"), incidentsCsv(published));
   writeFileSync(join(opts.outDir, "outages.geojson"), compact(collection(published.map((i) => point(i, i)))));
   // Against the scale-up trigger: it warns, and never fails the build (T5.3).

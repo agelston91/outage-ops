@@ -6,6 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { stableJson } from "../src/json.ts";
+import { TIP_REPLIES } from "../src/intake/tips.ts";
 import { sandbox } from "./git-sandbox.ts";
 
 const workflow = readFileSync(fileURLToPath(new URL("../../../.github/workflows/intake.yml", import.meta.url)), "utf8");
@@ -57,4 +58,36 @@ test("report_decided: a decided item this run only gave English is changed by th
   assert.match(run.stdout, /^::warning::A reviewer decided 2 queue item\(s\) that this run changed meanwhile/);
   const text = readFileSync(summary, "utf8");
   assert.match(text, /\n {4}data\/queue\/q-0000000001\.json: changed by this run\n {4}data\/queue\/q-0000000002\.json: changed by this run\n {6}https:\/\/news\.example\/3\n/, text);
+});
+
+test("the commit job answers tips in TIP_REPLIES' words, only open issues labelled tip, each once; only it can write issues", { skip: bash ? false : "no bash here" }, () => {
+  for (const [kind, words] of Object.entries(TIP_REPLIES)) {
+    const run = spawnSync(bash as string, ["-c", `${shellFunction("reply")}\nreply ${kind}`], { encoding: "utf8" });
+    assert.equal(run.stdout.trim(), words, kind);
+  }
+  // gh stands in for GitHub: each issue's facts (state, pull request, labelled tip, labelled needs-link), and every call.
+  const fakeGh = [
+    "gh() {",
+    '  if [ "$1" = "api" ] && [ "$2" != "--silent" ] && [ "$2" != "-X" ]; then',
+    '    case "$2" in */7) echo "open false true false" ;; */8) echo "closed false true false" ;; */9) echo "open false true true" ;; */10) echo "open true true false" ;; *) echo "open false false false" ;; esac',
+    "    return 0",
+    "  fi",
+    '  echo "gh $*" >> calls.txt',
+    "}",
+  ].join("\n");
+  const s = sandbox();
+  const script = [fakeGh, "REPO=owner/repo", shellFunction("reply"), shellFunction("answer"), "answer 7 queued", "answer 8 queued", "answer 9 needs_link", "answer 10 known", "answer 11 known", "answer '7/../x' known", "answer 7 bogus"].join("\n");
+  const run = spawnSync(bash as string, ["-c", script], { cwd: s.root, encoding: "utf8" });
+  assert.equal(run.status, 0, run.stderr);
+  assert.deepEqual(readFileSync(join(s.root, "calls.txt"), "utf8").trim().split("\n"), [
+    `gh api --silent repos/owner/repo/issues/7/comments -f body=${TIP_REPLIES.queued}`,
+    "gh api --silent repos/owner/repo/issues/7/labels -f labels[]=queued",
+    "gh api --silent -X PATCH repos/owner/repo/issues/7 -f state=closed -f state_reason=completed",
+  ]);
+  assert.match(run.stdout, /#7: no answer for "bogus"; skipped/);
+  // The intake job runs third-party code: it may read issues, never write them.
+  const jobs = workflow.split(/\n  (?=intake:|commit:)/);
+  assert.match(jobs[1] ?? "", /permissions:\n {6}contents: read\n(?: {6}#.*\n)? {6}issues: read\n/);
+  assert.match(jobs[2] ?? "", /permissions:\n {6}contents: write\n(?: {6}#.*\n)? {6}issues: write\n/);
+  assert.match(workflow, /--tips handoff\/tips\.json/);
 });

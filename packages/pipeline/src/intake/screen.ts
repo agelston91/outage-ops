@@ -21,7 +21,10 @@ export type Screened = {
   groups: Article[][];
 };
 
-/** The first source to report a link wins, so a GDELT article and its feed copy count once. */
+/**
+ * The first source to report a link wins, so a GDELT article and its feed copy count once (tips come first). A
+ * reader's tip (T4.4) is never pre-filtered: a person sent it, so a person decides it.
+ */
 export function screen(found: Article[], seen: Set<string>, rules: IntakeRules): Screened {
   const unique = new Map<string, Article>();
   for (const a of found) if (!unique.has(a.canonical)) unique.set(a.canonical, a);
@@ -29,7 +32,7 @@ export function screen(found: Article[], seen: Set<string>, rules: IntakeRules):
   const drops: Drop[] = [];
   const kept: Article[] = [];
   for (const a of fresh) {
-    const verdict = prefilter(a, rules);
+    const verdict: { keep: boolean; reason?: string } = a.via === "tip" ? { keep: true } : prefilter(a, rules);
     if (verdict.keep) kept.push(a);
     else drops.push({ canonical: a.canonical, title: a.title, reason: verdict.reason ?? "pre-filter" });
   }

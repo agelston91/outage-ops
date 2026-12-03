@@ -74,8 +74,30 @@ test("the fixture gives index.json a total of 4 across two years; merged and ret
       { year: 2019, count: 2, file: "years/2019.geojson" },
     ],
   });
-  const everything = Object.values(snapshot(outDir)).map(String).join("\n");
+  // retracted.json lists the retracted one (next test); nothing else names it, or the merged one.
+  const everything = Object.entries(snapshot(outDir))
+    .filter(([file]) => file !== "retracted.json")
+    .map(([, bytes]) => String(bytes))
+    .join("\n");
   for (const left of ["cs1-0020", "20180704-6e0aee", "TV blackout"]) assert.ok(!everything.includes(left), `${left} is not published`);
+});
+
+test("a retracted incident is missing from the year files and listed in retracted.json with its reason; a merged one is in neither", async () => {
+  const { outDir } = await build();
+  const years = readdirSync(join(outDir, "years"))
+    .map((f) => readFileSync(join(outDir, "years", f), "utf8"))
+    .join("\n");
+  assert.ok(!years.includes("20180704-6e0aee"));
+  assert.deepEqual(readJson(outDir, "retracted.json"), [
+    {
+      id: "20180704-6e0aee",
+      date: "2018-07-04",
+      title: "Squirrel blamed for TV blackout",
+      place: "Columbia, SC, US",
+      cause: "animal",
+      retraction_reason: "Not a power outage: the story was about a TV blackout.",
+    },
+  ]);
 });
 
 test("year files hold their year's points, sorted by date then id, with absent and null kept apart", async () => {
@@ -219,6 +241,7 @@ test("two runs write identical bytes, and a re-run drops year files that no long
     "index.json",
     "outages.csv",
     "outages.geojson",
+    "retracted.json",
     "stats.json",
     "years/2018.geojson",
     "years/2019.geojson",
