@@ -321,9 +321,89 @@ test("an approve retried after a failure partway finishes the job without writin
   assert.equal(await store.approve(q.qid, draftIncident(q), "Ann", { now }), id);
   assert.equal(jsonl(log).length, 1, "the approve is logged once");
   assert.equal(existsSync(queueFile), false);
-  // A different incident under that id is another story on the same day: still 409.
+  // The card approved again with other fields (an edit): its first approval stands, and the 409 says how to keep it.
   writeFileSync(queueFile, stableJson(q));
-  await assert.rejects(store.approve(q.qid, { ...draftIncident(q), customers: 9999 }, "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /already exists/.test(e.message));
+  await assert.rejects(
+    store.approve(q.qid, { ...draftIncident(q), customers: 9999 }, "Ann", { now }),
+    (e: unknown) => e instanceof StoreError && e.status === 409 && new RegExp(`${q.qid} was already approved as ${id}, with other fields.*delete data/queue/${q.qid}\\.json`).test(e.message),
+  );
+});
+
+test("an edited approval that stopped before its review line is kept, never decided another way; the same edits finish it", async () => {
+  const q = item(101);
+  const dir = dataDir(q);
+  const store = makeStore(dir);
+  const queueFile = join(dir, "queue", `${q.qid}.json`);
+  const log = join(dir, "reviews", "2026-12.jsonl");
+  const edited = { ...draftIncident(q), title: "Squirrel knocks out power across Omaha", customers: 4200 };
+  const id = await store.approve(q.qid, edited, "Ann", { now });
+  // As if the desk stopped after writing the incident and before its review line.
+  rmSync(log);
+  writeFileSync(queueFile, stableJson(q));
+  const refused = (pattern: RegExp) => (e: unknown) => e instanceof StoreError && e.status === 409 && pattern.test(e.message);
+  // As it stands, the card gives other fields: it was approved already, and keeping that is the way out.
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), refused(new RegExp(`${q.qid} was already approved as ${id}, with other fields.*delete data/queue/${q.qid}\\.json`)));
+  // A reject, or a merge into its own incident, would contradict the approval: refused as for a logged one.
+  await assert.rejects(store.reject(q.qid, "duplicate", "Ann", { now }), refused(new RegExp(`already approved as ${id}.*didn't finish.*delete data/queue/${q.qid}\\.json`)));
+  await assert.rejects(store.merge(q.qid, id, "Ann", { now }), refused(/already approved/));
+  // And an approve under another id (its date edited now) would publish the story twice.
+  await assert.rejects(store.approve(q.qid, { ...edited, date: "2026-11-30" }, "Ann", { now }), refused(/already approved/));
+  assert.equal(existsSync(join(dir, "rejected")), false);
+  assert.equal(existsSync(log), false, "nothing logged meanwhile");
+  // The same edits finish it, with its line.
+  assert.equal(await store.approve(q.qid, edited, "Ann", { now }), id);
+  assert.deepEqual(jsonl(log).map((l) => [l.decision, l.id]), [["approve", id]]);
+  assert.equal(existsSync(queueFile), false);
+});
+
+test("an approve that stopped before its review line is found whatever date it gave the card: an id ends in its first link's hash", async () => {
+  const refused = (id: string) => (e: unknown) => e instanceof StoreError && e.status === 409 && new RegExp(`already approved as ${id}`).test(e.message);
+  // The date corrected at the desk: the incident is 20261130-…, not the 20261201-… the card's own date gives.
+  const q = item(103);
+  const dir = dataDir(q);
+  const store = makeStore(dir);
+  const queueFile = join(dir, "queue", `${q.qid}.json`);
+  const log = join(dir, "reviews", "2026-12.jsonl");
+  const edited = { ...draftIncident(q), date: "2026-11-30", customers: 400 };
+  const id = await store.approve(q.qid, edited, "Ann", { now });
+  assert.match(id, /^20261130-/);
+  rmSync(log);
+  writeFileSync(queueFile, stableJson(q));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), refused(id), "as it stands it would publish the story again, under 20261201-…");
+  await assert.rejects(store.reject(q.qid, "duplicate", "Ann", { now }), refused(id));
+  await assert.rejects(store.merge(q.qid, id, "Ann", { now }), refused(id));
+  assert.equal(existsSync(log), false, "nothing logged meanwhile");
+  assert.equal(await store.approve(q.qid, edited, "Ann", { now }), id, "the identical approve finishes it");
+  assert.deepEqual(jsonl(log).map((l) => [l.decision, l.id]), [["approve", id]]);
+
+  // A card that had no date: every approve of it gives one.
+  const base = item(104);
+  const undated: QueueItem = { ...base, extraction: { ...base.extraction } };
+  delete (undated.extraction as { date?: string }).date;
+  const dir2 = dataDir(undated);
+  const store2 = makeStore(dir2);
+  const dated = { ...draftIncident(undated), date: "2026-12-01" };
+  const id2 = await store2.approve(undated.qid, dated, "Ann", { now });
+  rmSync(join(dir2, "reviews", "2026-12.jsonl"));
+  writeFileSync(join(dir2, "queue", `${undated.qid}.json`), stableJson(undated));
+  await assert.rejects(store2.reject(undated.qid, "duplicate", "Ann", { now }), refused(id2));
+  await assert.rejects(store2.merge(undated.qid, id2, "Ann", { now }), refused(id2));
+  assert.equal(await store2.approve(undated.qid, dated, "Ann", { now }), id2);
+});
+
+test("an incident added by hand under the card's id is the same story: the approve says so, and a reject as a duplicate goes through", async () => {
+  const q = item(102);
+  const dir = dataDir(q);
+  const store = makeStore(dir);
+  const id = await store.approve(q.qid, draftIncident(q), "Ann", { now });
+  // The owner had added the story by hand (same date, same first link): the card is a duplicate of it.
+  const file = join(dir, "incidents", "2026", "12", `${id}.json`);
+  writeFileSync(file, stableJson({ ...JSON.parse(readFileSync(file, "utf8")), origin: "manual", title: "Squirrel outage in Omaha, added by hand" }));
+  rmSync(join(dir, "reviews", "2026-12.jsonl"));
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && new RegExp(`incident ${id} already exists.*reject this card as a duplicate`).test(e.message));
+  await store.reject(q.qid, "duplicate", "Ann", { now });
+  assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), false);
 });
 
 test("a review line that can't be written stops an approve before it writes anything", async () => {
@@ -373,4 +453,184 @@ test("a queue file that isn't valid JSON is named in the error", async () => {
   const dir = dataDir(q);
   writeFileSync(join(dir, "queue", "q-0123456789.json"), "{ not json");
   await assert.rejects(makeStore(dir).list(), /queue\/q-0123456789\.json/);
+});
+
+test("near follows the incident files while the desk runs: one a git pull brings counts, one removed by hand doesn't", async () => {
+  const [q, r, s] = [item(60), item(61), item(62)];
+  const dir = dataDir(q, r, s);
+  const store = makeStore(dir);
+  store.prepare();
+  const log = join(dir, "reviews", "2026-12.jsonl");
+  const pulled = join(dir, "incidents", "2026", "11", "20261130-cccccc.json");
+  mkdirSync(join(dir, "incidents", "2026", "11"), { recursive: true });
+  writeFileSync(pulled, stableJson({ id: "20261130-cccccc", status: "published", date: "2026-11-30", cause: "weather", geo: { lat: 41.26, lon: -95.94, precision: "city", source: "geonames" } }));
+  await store.reject(q.qid, "duplicate", "Ann", { now });
+  assert.ok(jsonl(log)[0]?.near.includes("20261130-cccccc"), "an incident that arrived after the desk started");
+  // An approve undone by hand: its incident deleted. npm run validate fails on a near id that isn't a file.
+  const id = await store.approve(r.qid, draftIncident(r), "Ann", { now });
+  rmSync(pulled);
+  rmSync(join(dir, "incidents", "2026", "12", `${id}.json`));
+  await store.reject(s.qid, "duplicate", "Ann", { now });
+  assert.deepEqual(jsonl(log)[2]?.near, [], "neither the removed incident nor the deleted approval");
+});
+
+test("the list gives each card the incidents and queue items near it, of any cause", async () => {
+  const q = item(63);
+  const close = item(64, { extraction: { ...item(64).extraction, cause: "weather", agent: undefined } });
+  const dir = dataDir(q, close);
+  const listed = await makeStore(dir).list();
+  assert.deepEqual(listed.find((e) => e.qid === q.qid)?.near, [close.qid]);
+  assert.deepEqual(listed.find((e) => e.qid === close.qid)?.near, [q.qid]);
+});
+
+test("a decision that didn't finish (its queue file is still there) can be finished, not turned into another", async () => {
+  const [a, b, u] = [item(65), item(66), item(67)];
+  const dir = dataDir(a, b, u);
+  const store = makeStore(dir);
+  const queueFile = (q: QueueItem) => join(dir, "queue", `${q.qid}.json`);
+  const refused = (pattern: RegExp) => (e: unknown) => e instanceof StoreError && e.status === 409 && pattern.test(e.message);
+  // Approved, but the queue file couldn't be removed: a reject now would contradict the published incident.
+  const id = await store.approve(a.qid, draftIncident(a), "Ann", { now });
+  writeFileSync(queueFile(a), stableJson(a));
+  await assert.rejects(store.reject(a.qid, "not_outage", "Ann", { now }), refused(new RegExp(`already approved as ${id}.*didn't finish`)));
+  await assert.rejects(store.rejectMany([{ qid: a.qid, version: versionOf(stableJson(a)) }, { qid: b.qid, version: versionOf(stableJson(b)) }], "not_outage", "Ann", { now }), refused(/already approved/));
+  assert.equal(existsSync(join(dir, "rejected")), false, "a bulk reject with one such card writes nothing");
+  assert.equal(await store.approve(a.qid, draftIncident(a), "Ann", { now }), id, "the same approve finishes it");
+  assert.equal(existsSync(queueFile(a)), false);
+  // Approved under another id (its date edited the first time): a second incident would repeat it.
+  writeFileSync(queueFile(a), stableJson(a));
+  await assert.rejects(store.approve(a.qid, { ...draftIncident(a), date: "2026-11-30" }, "Ann", { now }), refused(new RegExp(`already approved as ${id}.*delete data/queue/${a.qid}\.json`)));
+  assert.equal(existsSync(join(dir, "incidents", "2026", "11")), false);
+  rmSync(queueFile(a));
+  // Rejected, but the queue file stayed: an approve now would publish links the rejected log holds.
+  await store.reject(b.qid, "not_outage", "Ann", { now });
+  writeFileSync(queueFile(b), stableJson(b));
+  await assert.rejects(store.approve(b.qid, draftIncident(b), "Ann", { now }), refused(/already rejected as not_outage.*didn't finish/));
+  await store.reject(b.qid, "not_outage", "Ann", { now });
+  assert.equal(existsSync(queueFile(b)), false, "the same reject finishes it");
+  // An approve undone by hand, its incident deleted, no longer counts.
+  const undone = await store.approve(u.qid, draftIncident(u), "Ann", { now });
+  rmSync(join(dir, "incidents", "2026", "12", `${undone}.json`));
+  writeFileSync(queueFile(u), stableJson(u));
+  await store.reject(u.qid, "not_outage", "Ann", { now });
+  assert.equal(existsSync(queueFile(u)), false);
+});
+
+test("a listing walks the incident files once, not once per card", async () => {
+  const items = Array.from({ length: 12 }, (_, k) => item(70 + k));
+  const dir = dataDir(...items);
+  mkdirSync(join(dir, "incidents", "2026", "11"), { recursive: true });
+  writeFileSync(join(dir, "incidents", "2026", "11", "20261130-dddddd.json"), stableJson({ id: "20261130-dddddd", status: "published", date: "2026-11-30", cause: "animal", geo: { lat: 41.26, lon: -95.94, precision: "city", source: "geonames" } }));
+  const store = makeStore(dir);
+  const fs = (await import("node:fs")).default;
+  const { syncBuiltinESMExports } = await import("node:module");
+  const real = fs.readdirSync;
+  let walks = 0;
+  fs.readdirSync = ((path: Parameters<typeof real>[0], options?: Parameters<typeof real>[1]) => {
+    if (String(path).endsWith("incidents") && (options as { recursive?: boolean } | undefined)?.recursive) walks++;
+    return real(path, options as never);
+  }) as typeof real;
+  syncBuiltinESMExports();
+  try {
+    const listed = await store.list();
+    assert.equal(listed.length, 12);
+    assert.ok(listed.every((e) => e.near?.includes("20261130-dddddd")));
+    assert.equal(walks, 1, "one walk for the whole list: 291 cards at 2,600 files took 36 s walking once each");
+    walks = 0;
+    await store.rejectMany(items.slice(0, 5).map((q) => ({ qid: q.qid, version: versionOf(stableJson(q)) })), "not_outage", "Ann", { now });
+    assert.equal(walks, 1, "and one for a bulk reject");
+  } finally {
+    fs.readdirSync = real;
+    syncBuiltinESMExports();
+  }
+});
+
+test("a reject undone by hand, its rejected lines taken out, no longer counts; the 409 says how to undo by hand", async () => {
+  const [q, r] = [item(90), item(91)];
+  const dir = dataDir(q, r);
+  const store = makeStore(dir);
+  const rejectedLog = join(dir, "rejected", "2026-12.jsonl");
+  await store.reject(q.qid, "not_outage", "Ann", { now });
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  await assert.rejects(
+    store.approve(q.qid, draftIncident(q), "Ann", { now }),
+    (e: unknown) => e instanceof StoreError && e.status === 409 && /To undo it instead, take the lines for q-[0-9a-f]{10} out of data\/rejected\/2026-12\.jsonl\. Its review line can stay: the next decision's line wins\.$/.test(e.message),
+  );
+  // Undone: the rejected lines go (the review line stays, as the log only gains lines).
+  writeFileSync(rejectedLog, readFileSync(rejectedLog, "utf8").split("\n").filter((l) => !l.includes(q.qid)).join("\n"));
+  assert.match(await store.approve(q.qid, draftIncident(q), "Ann", { now }), /^20261201-/);
+  void r;
+});
+
+test("a decision made after one undone by hand writes its own review line, which wins", async () => {
+  const [q, b] = [item(92), item(93)];
+  const dir = dataDir(q, b);
+  const store = makeStore(dir);
+  const log = join(dir, "reviews", "2026-12.jsonl");
+  const rejectedLog = join(dir, "rejected", "2026-12.jsonl");
+  const undo = (x: QueueItem) => {
+    // As the runbook says: the queue file back, and its lines out of the rejected log.
+    writeFileSync(join(dir, "queue", `${x.qid}.json`), stableJson(x));
+    writeFileSync(rejectedLog, readFileSync(rejectedLog, "utf8").split("\n").filter((l) => !l.includes(x.qid)).join("\n"));
+  };
+  await store.reject(q.qid, "not_enough_info", "Ann", { now, seconds: 5 });
+  undo(q);
+  await store.reject(q.qid, "not_outage", "Ann", { now: new Date("2026-12-03T11:00:00Z"), seconds: 9 });
+  const mine = () => jsonl(log).filter((l) => l.qid === q.qid);
+  assert.deepEqual(
+    mine().map((l) => [l.reason, l.seconds]),
+    [
+      ["not_enough_info", 5],
+      ["not_outage", 9],
+    ],
+    "the second reject is logged, and as the later line it wins",
+  );
+  assert.ok(jsonl(rejectedLog).filter((l) => l.qid === q.qid).every((l) => l.reason === "not_outage"));
+  // A bulk reject after an undo, the same.
+  undo(q);
+  await store.rejectMany([{ qid: q.qid, version: versionOf(stableJson(q)), seconds: 3 }, { qid: b.qid, version: versionOf(stableJson(b)), seconds: 4 }], "duplicate", "Ann", { now: new Date("2026-12-03T12:00:00Z") });
+  assert.deepEqual(mine().map((l) => l.reason), ["not_enough_info", "not_outage", "duplicate"]);
+  assert.equal(jsonl(log).filter((l) => l.qid === b.qid).length, 1);
+});
+
+test("a reject whose review line can't be written takes its rejected lines back, alone or in bulk", async () => {
+  const [q, r, s] = [item(94), item(95), item(96)];
+  const dir = dataDir(q, r, s);
+  // A folder where the month's log should be: reading it fails, as a locked file would.
+  mkdirSync(join(dir, "reviews", "2026-12.jsonl"), { recursive: true });
+  const rejectedLog = join(dir, "rejected", "2026-12.jsonl");
+  await assert.rejects(makeStore(dir).reject(q.qid, "not_outage", "Ann", { now }));
+  assert.equal(existsSync(rejectedLog), false, "no rejected lines without their review line");
+  assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), true);
+  // A rejected log that was there already is put back as it was.
+  mkdirSync(join(dir, "rejected"), { recursive: true });
+  const earlier = '{"at":"2026-12-01T00:00:00Z","by":"Ann","canonical":"https://other.example/a","qid":"q-0000000001","reason":"not_outage","title":"Another story","url":"https://other.example/a"}\n';
+  writeFileSync(rejectedLog, earlier);
+  await assert.rejects(makeStore(dir).rejectMany([{ qid: r.qid }, { qid: s.qid }], "duplicate", "Ann", { now }));
+  assert.equal(readFileSync(rejectedLog, "utf8"), earlier);
+  assert.equal(existsSync(join(dir, "queue", `${r.qid}.json`)) && existsSync(join(dir, "queue", `${s.qid}.json`)), true);
+});
+
+test("on a desk run on a copy, the 409 names the copy's own files and calls nothing published", async () => {
+  const [a, b] = [item(97), item(98)];
+  const dir = dataDir(a, b);
+  const store = makeStore(dir, undefined, { copy: true });
+  const message = async (p: Promise<unknown>) => {
+    try {
+      await p;
+    } catch (e) {
+      return (e as Error).message;
+    }
+    return "";
+  };
+  await store.approve(a.qid, draftIncident(a), "Ann", { now });
+  writeFileSync(join(dir, "queue", `${a.qid}.json`), stableJson(a));
+  const approved = await message(store.reject(a.qid, "not_outage", "Ann", { now }));
+  assert.ok(approved.includes(`To keep it, delete ${join(dir, "queue", `${a.qid}.json`)}`), approved);
+  assert.doesNotMatch(approved, /published|data\/queue/);
+  await store.reject(b.qid, "not_outage", "Ann", { now });
+  writeFileSync(join(dir, "queue", `${b.qid}.json`), stableJson(b));
+  const rejected = await message(store.approve(b.qid, draftIncident(b), "Ann", { now }));
+  assert.ok(rejected.includes(`out of ${join(dir, "rejected", "2026-12.jsonl")}`), rejected);
+  assert.doesNotMatch(rejected, /data\/rejected/);
 });

@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import type { QueueItem } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
 import { qidFor } from "@oo/pipeline/intake/queue";
-import { dataDirOf, deskArgs, makeApp, reviewerName } from "../server/index.ts";
+import { busyPortLines, checkoutOf, dataDirOf, deskArgs, makeApp, probeDesk, reviewerName, sameFolder, startupLines } from "../server/index.ts";
 import { makeStore, versionOf } from "../server/store.ts";
 import { draftIncident } from "../shared/input.ts";
 
@@ -256,4 +256,94 @@ test("the page's files are served with their types, MapLibre's module worker inc
   const worker = await desk.request("/assets/maplibre-gl-worker-x.mjs", { headers: local });
   assert.equal(worker.headers.get("content-type"), "text/javascript; charset=utf-8");
   assert.equal((await desk.request("/", { headers: local })).headers.get("content-type"), "text/html; charset=utf-8");
+});
+
+test("the desk's first line names the branch and commit of the repo's data, and warns when that isn't main", () => {
+  const base = { url: "http://127.0.0.1:4322/", reviewer: "Ann", dataDir: "C:/repo/data" };
+  assert.deepEqual(startupLines({ ...base, checkout: { branch: "main", commit: "abc1234" } }), ["Review desk: http://127.0.0.1:4322/ (reviewing as Ann, data in C:/repo/data, main at abc1234). Ctrl+C stops it."]);
+  const off = startupLines({ ...base, checkout: { branch: "phase-4/desk", commit: "abc1234" } });
+  assert.equal(off.length, 2);
+  assert.match(off[1] ?? "", /^Warning: this checkout is on phase-4\/desk, not main.*git switch main.*git pull --rebase -X no-renames/);
+  assert.deepEqual(startupLines(base), ["Review desk: http://127.0.0.1:4322/ (reviewing as Ann, data in C:/repo/data). Ctrl+C stops it."], "a copy of the data names no branch");
+  assert.match(checkoutOf(fileURLToPath(new URL("../../../", import.meta.url)))?.commit ?? "", /^[0-9a-f]{7,}$/, "this repo's own checkout");
+  assert.equal(checkoutOf(tmpdir()), undefined, "not a clone");
+});
+
+test("a taken port is named: the desk asks what holds it, and a desk there names the folder it reviews", async () => {
+  const { createServer } = await import("node:http");
+  const listen = (answer: (path: string) => { status: number; body: string }) =>
+    new Promise<{ port: number; close: () => void }>((done) => {
+      const s = createServer((req, res) => {
+        const a = answer(req.url ?? "");
+        res.writeHead(a.status, { "content-type": "application/json" });
+        res.end(a.body);
+      });
+      s.listen(0, "127.0.0.1", () => done({ port: (s.address() as { port: number }).port, close: () => s.close() }));
+    });
+  const trial = await listen((path) => (path === "/api/meta" ? { status: 200, body: JSON.stringify({ reviewer: "Ann", reasons: ["not_outage"], mapStyle: "offline", data: { dir: "C:/trial", copy: true } }) } : { status: 404, body: "{}" }));
+  const older = await listen(() => ({ status: 200, body: JSON.stringify({ reviewer: "Ann", reasons: ["not_outage"] }) }));
+  const other = await listen(() => ({ status: 404, body: "not a desk" }));
+  try {
+    assert.deepEqual(await probeDesk(trial.port), { dataDir: "C:/trial", copy: true });
+    assert.deepEqual(await probeDesk(older.port), { copy: false }, "a desk from before the meta named its folder");
+    assert.equal(await probeDesk(other.port), undefined);
+  } finally {
+    trial.close();
+    older.close();
+    other.close();
+  }
+  const desk = busyPortLines(4322, { dataDir: "C:/trial", copy: true }).join("\n");
+  assert.match(desk, /^Port 4322 is taken by another review desk, which reviews C:\/trial, a copy of the data\./);
+  assert.match(desk, /The page at http:\/\/127\.0\.0\.1:4322\/ is that desk's, not this one's/);
+  assert.match(desk, /npm run review -- --port 4323 --data-dir <copy>/);
+  assert.match(busyPortLines(4322, { copy: false }).join("\n"), /another review desk, started before desks named their folder/);
+  assert.match(busyPortLines(4322, undefined).join("\n"), /^Port 4322 is taken by another program, not a review desk\./);
+});
+
+test("the meta names the data folder and whether it is a copy, and a copy's desk says so as it starts", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-desk-copy-"));
+  const desk = makeApp(makeStore(dir, refDir), { reviewer: "Ann", port: 4322, mapStyle: "offline", data: { dir, copy: true } });
+  const meta = (await (await desk.request("/api/meta", { headers: local })).json()) as { data?: { dir: string; copy: boolean } };
+  assert.deepEqual(meta.data, { dir, copy: true });
+  const lines = startupLines({ url: "http://127.0.0.1:4322/", reviewer: "Ann", dataDir: "C:/trial", copy: true });
+  assert.equal(lines.length, 2);
+  assert.match(lines[1] ?? "", /^This desk reviews a copy of the data, in C:\/trial: its decisions never reach the site\./);
+});
+
+test("a tab opened on another desk, since stopped, is refused: the desk's id comes with the meta and goes with every call", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-desk-id-"));
+  const desk = makeApp(makeStore(dir, refDir), { reviewer: "Ann", port: 4322, mapStyle: "offline" });
+  const meta = (await (await desk.request("/api/meta", { headers: local })).json()) as { desk?: string };
+  assert.match(meta.desk ?? "", /^[0-9a-f-]{36}$/);
+  assert.equal((await desk.request("/api/queue", { headers: { ...local, "X-Desk": meta.desk ?? "" } })).status, 200);
+  assert.equal((await desk.request("/api/queue", { headers: local })).status, 200, "a call without the id (a test, a tool) is let through");
+  const stale = await desk.request("/api/queue", { headers: { ...local, "X-Desk": "a-desk-that-has-stopped" } });
+  assert.equal(stale.status, 409);
+  const body = (await stale.json()) as { error: string; stale?: boolean };
+  assert.equal(body.stale, true);
+  assert.match(body.error, /^This tab was opened on a desk that has since stopped, and another desk holds its port now: reload the page/);
+});
+
+test("a desk that holds the port but doesn't answer in time is named as perhaps a busy desk, never as 'not a desk'", async () => {
+  const { createServer } = await import("node:http");
+  const slow = await new Promise<{ port: number; close: () => void }>((done) => {
+    const s = createServer((_req, res) => setTimeout(() => res.end("{}"), 1_000));
+    s.listen(0, "127.0.0.1", () => done({ port: (s.address() as { port: number }).port, close: () => s.close() }));
+  });
+  try {
+    assert.equal(await probeDesk(slow.port, 200), "busy");
+  } finally {
+    slow.close();
+  }
+  const lines = busyPortLines(4322, "busy").join("\n");
+  assert.match(lines, /^Port 4322 is taken, and what holds it didn't answer in time: it may be a review desk busy with a long listing\./);
+  assert.doesNotMatch(lines, /--data-dir data/, "a second desk on the same data would overwrite the first one's lines");
+});
+
+test("the repo's own data is told from a copy by its real folder, not by how its path is spelled", () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-same-"));
+  assert.equal(sameFolder(dir, dir), true);
+  assert.equal(sameFolder(dir, join(dir, ".")), true);
+  assert.equal(sameFolder(dir, dir.toUpperCase()), process.platform === "win32", "Windows paths are not case-sensitive");
+  assert.equal(sameFolder(dir, join(dir, "other")), false);
 });

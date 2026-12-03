@@ -221,6 +221,10 @@ kbd {
   padding: 0.25rem 1rem 0.75rem;
   margin: 0.5rem 0 1rem;
 }
+/* The form takes the focus as it opens only so a held E types nothing: its border already marks it, so no ring. */
+.edit:focus {
+  outline: none;
+}
 .edit h3 {
   margin-top: 0.5rem;
 }
@@ -302,4 +306,13 @@ kbd {
 }
 .edit .warning button {
   margin-top: 0.4rem;
+}
+
+/* A desk on a copy of the data says so at the top, plainly, on every card. */
+.copy {
+  margin: 0;
+  padding: 0.4rem 1rem;
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  font-weight: 600;
 }

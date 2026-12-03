@@ -7,7 +7,8 @@ import type { Geo, IncidentInput, Place, QueueItem } from "@oo/schema";
  * made on, and the server refuses it when the file has changed since (intake added to the outage), so nobody
  * publishes a card they didn't see.
  */
-export type QueueEntry = QueueItem & { version: string };
+/** A queue item as the desk lists it: its file's version, and (from the list) what is near it, as nearOf finds it. */
+export type QueueEntry = QueueItem & { version: string; near?: string[] };
 
 /** How a queue item reached intake, by its first article: news (GDELT, feeds), a reader's tip, or a lead. */
 export type ViaGroup = "news" | "tips" | "leads";
@@ -62,8 +63,8 @@ export function draftIncident(q: QueueItem): IncidentInput {
 export const PIN_MOVE_KM = 10;
 const PRECISION_RANK: Record<Geo["precision"], number> = { point: 0, city: 1, region: 2, country: 3 };
 
-/** Great-circle distance in kilometres (haversine); the pipeline's own is Node-side. */
-function km(a: Geo, b: Geo): number {
+/** Great-circle distance in kilometres (haversine); the pipeline's own is Node-side. The edit form uses it too. */
+export function km(a: { lat: number; lon: number }, b: { lat: number; lon: number }): number {
   const rad = (d: number) => (d * Math.PI) / 180;
   const h = Math.sin(rad(b.lat - a.lat) / 2) ** 2 + Math.cos(rad(a.lat)) * Math.cos(rad(b.lat)) * Math.sin(rad(b.lon - a.lon) / 2) ** 2;
   return 2 * 6371.0088 * Math.asin(Math.min(1, Math.sqrt(h)));

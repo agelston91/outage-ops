@@ -1,8 +1,9 @@
 // Fix a card before approving it (T4.2): every field of the draft the desk filled in, with the cause's agents, the
 // targets, the countries and the region codes regions.json lists to pick from, three answers for each count, and the
 // pin on a map. The rules live in form.ts; this only draws them. Esc cancels and Ctrl+Enter approves, wherever the
-// focus is; a plain Enter in a field does nothing (only the button and Ctrl+Enter approve). The focus stays on the card
-// when the form opens, so a held or doubled E has no field to type into.
+// focus is; a plain Enter in a field does nothing (only the button and Ctrl+Enter approve). The form itself takes the
+// focus when it opens, not a field, so a held or doubled E has nothing to type into, and the card scrolls to its top,
+// where the form is.
 import { useEffect, useRef, useState } from "react";
 import type { IncidentInput } from "@oo/schema";
 import { agentsFor, canKeepPin, formFrom, inputFrom, isDraftPin, placeErrors, placeKey, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "./form.ts";
@@ -10,6 +11,13 @@ import type { CountChoice, CountField, FormReference, FormState, PointText } fro
 import { PinMap } from "./PinMap.tsx";
 
 type Props = { draft: IncidentInput; reference: FormReference; mapStyle: string; busy: boolean; onApprove: (input: IncidentInput) => void; onCancel: () => void };
+
+/**
+ * After an approve refused by a click, clicks in the form do nothing for this long: a double click's second click,
+ * or a quick click on whatever the warning's arrival moved under the pointer, never ticks a box or keeps the pin
+ * unseen. After a refused Ctrl+Enter the pointer had no part in it, so clicks work at once.
+ */
+const CLICK_PAUSE_MS = 500;
 
 const CHOICES: [CountChoice, string][] = [
   ["number", "a number"],
@@ -43,26 +51,45 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
   const [keepPinFor, setKeepPinFor] = useState<string>();
   /** The place warning on screen, when the pin may be kept (the same country). */
   const [placeWarned, setPlaceWarned] = useState(false);
+  /** The pin is a point typed into the fields: never a slip (placeErrors), unlike a drag or an arrow key. */
+  const [typed, setTyped] = useState(false);
   const alert = useRef<HTMLDivElement | null>(null);
+  const self = useRef<HTMLFormElement | null>(null);
+  /** The last refused approve: when (performance.now()) and whether a key made it. */
+  const refused = useRef({ at: -Infinity, byKey: false });
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
+  /** Kept with the warning's button, for this place, and still in the draft's country (never across a change of it). */
+  const pinKept = keepPinFor === placeKey(form) && canKeepPin(form, draft);
 
-  const submit = () => {
+  const submit = (byKey: boolean) => {
     const { input, errors: wrong } = inputFrom(form, reference);
-    const moved = keepPinFor === placeKey(form) ? [] : placeErrors(form, draft);
-    const all = [...wrong, ...pointErrors(point, form.geo), ...moved];
+    const moved = pinKept ? [] : placeErrors(form, draft, { typed });
+    // A pasted pair whose mirror lands at the pin is refused in any country; the looser "much nearer the other way
+    // round" rule only within the draft's country, as a long move across a border is normal.
+    const all = [...wrong, ...pointErrors(point, form.geo, draft.geo, { sameCountry: form.country === draft.place.country }), ...moved];
     setErrors(all);
     setPlaceWarned(moved.length > 0 && canKeepPin(form, draft));
     if (all.length === 0) onApprove(input);
+    else refused.current = { at: performance.now(), byKey };
   };
   const keepPin = () => {
+    if (!canKeepPin(form, draft)) return;
     setKeepPinFor(placeKey(form));
     setPlaceWarned(false);
-    setErrors((now) => now.filter((e) => !placeErrors(form, draft).includes(e)));
+    setErrors((now) => now.filter((e) => !placeErrors(form, draft, { typed }).includes(e)));
   };
-  // A refused approve shows why where the reviewer is looking: the list sits at the top of a tall form.
+  // A refused Ctrl+Enter shows why where the reviewer is looking: the list sits at the top of a tall form. A refused
+  // click doesn't scroll, so the second click of a double click lands where the first did; a note by the button says
+  // where the reasons are.
   useEffect(() => {
-    if (errors.length) alert.current?.scrollIntoView({ block: "nearest" });
+    if (errors.length && refused.current.byKey) alert.current?.scrollIntoView({ block: "nearest" });
   }, [errors]);
+  // The form takes the focus as it opens, without scrolling, and the card shows its top: E may be pressed far down a
+  // long card, and the form opens just under the card's heading.
+  useEffect(() => {
+    self.current?.focus({ preventScroll: true });
+    self.current?.closest(".card")?.scrollTo({ top: 0 });
+  }, []);
   // On the window, not the form: a click on the card's text or a link moves the focus out of the form, and the two
   // keys the form promises must still work (the desk's other keys rest while it is open).
   const latest = useRef({ submit, onCancel });
@@ -75,7 +102,7 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
         latest.current.onCancel();
       } else if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
         e.preventDefault();
-        latest.current.submit();
+        latest.current.submit(true);
       }
     };
     window.addEventListener("keydown", onKey);
@@ -86,17 +113,22 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
     const texts = splitPair(next.lat) ?? splitPair(next.lon) ?? next;
     setPoint(texts);
     const p = pointFrom(texts);
-    if (p) set("geo", pointOrDraft(p.lat, p.lon, draft.geo));
+    if (p) {
+      set("geo", pointOrDraft(p.lat, p.lon, draft.geo));
+      setTyped(true);
+    }
   };
   const dragged = (lat: number, lon: number) => {
     const geo = pointOrDraft(lat, lon, draft.geo);
     set("geo", geo);
+    setTyped(false);
     setPoint({ lat: String(geo.lat), lon: String(geo.lon) });
   };
   /** After a slip of the pin: the draft's own point, with its precision and GeoNames id. */
   const pinBack = () => {
     if (!draft.geo) return;
     set("geo", draft.geo);
+    setTyped(false);
     setPoint({ lat: String(draft.geo.lat), lon: String(draft.geo.lon) });
   };
 
@@ -106,7 +138,19 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
 
   return (
     // No submit button, so a plain Enter in a field never approves (the browser's implicit submission).
-    <form className="edit" aria-label="Edit, then approve" onSubmit={(e) => e.preventDefault()}>
+    <form
+      className="edit"
+      aria-label="Edit, then approve"
+      ref={self}
+      tabIndex={-1}
+      onSubmit={(e) => e.preventDefault()}
+      onClickCapture={(e) => {
+        if (!refused.current.byKey && performance.now() - refused.current.at < CLICK_PAUSE_MS) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }}
+    >
       <h3>Edit, then approve</h3>
       {errors.length ? (
         <div className="warning" role="alert" ref={alert}>
@@ -115,13 +159,13 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
               <li key={e}>{e}</li>
             ))}
           </ul>
-          {placeWarned ? (
+          {placeWarned && canKeepPin(form, draft) ? (
             <button type="button" onClick={keepPin}>
               Keep the pin where it is
             </button>
           ) : null}
         </div>
-      ) : keepPinFor === placeKey(form) ? (
+      ) : pinKept ? (
         <p className="meta">The pin stays where it is. Ctrl+Enter approves.</p>
       ) : null}
 
@@ -278,13 +322,14 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
       </fieldset>
 
       <p className="actions">
-        <button type="button" onClick={submit} disabled={busy}>
+        <button type="button" onClick={() => submit(false)} disabled={busy}>
           Approve with these changes
         </button>{" "}
         <button type="button" onClick={onCancel}>
           Cancel
         </button>{" "}
         <span className="meta">Ctrl+Enter approves, Esc cancels.</span>
+        {errors.length ? <span className="meta"> Not approved: the reasons are at the top of the form.</span> : null}
       </p>
     </form>
   );

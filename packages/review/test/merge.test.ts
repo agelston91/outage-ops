@@ -9,6 +9,7 @@ import type { QueueItem } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
 import { canonicalUrl } from "@oo/pipeline/intake/canonical";
 import { qidFor } from "@oo/pipeline/intake/queue";
+import { draftIncident } from "../shared/input.ts";
 import { StoreError, makeStore, versionOf } from "../server/store.ts";
 
 const refDir = fileURLToPath(new URL("../../../data/reference/", import.meta.url));
@@ -209,5 +210,108 @@ test("near lists published incidents within 50 km and 2 days, nearest first, wit
     (await makeStore(dir).near(OMAHA.lat, OMAHA.lon, "2026-12-01", "animal")).map((n) => n.id),
     ["20261201-000001", "20261201-000003"],
     "narrowed to one cause",
+  );
+});
+
+test("a merge that didn't finish (its queue file is still there) is finished by the same merge, and refuses any other decision", async () => {
+  const q = item(9);
+  const dir = dataDir([q], [incident("20261201-aaaaaa"), incident("20261201-bbbbbb")]);
+  const store = makeStore(dir);
+  const queueFile = join(dir, "queue", `${q.qid}.json`);
+  const refused = (e: unknown) => e instanceof StoreError && e.status === 409 && /already merged into 20261201-aaaaaa.*press M and pick 20261201-aaaaaa/.test(e.message);
+  await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now });
+  const merged = readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8");
+  writeFileSync(queueFile, stableJson(q));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Bea", { now }), refused, "its articles are already the incident's sources");
+  await assert.rejects(store.reject(q.qid, "duplicate", "Bea", { now }), refused);
+  await assert.rejects(store.merge(q.qid, "20261201-bbbbbb", "Bea", { now }), refused);
+  assert.equal(readFileSync(incidentFile(dir, "20261201-bbbbbb"), "utf8"), stableJson(incident("20261201-bbbbbb")));
+  assert.equal(await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now }), "20261201-aaaaaa");
+  assert.equal(readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8"), merged, "nothing added twice");
+  assert.equal(existsSync(queueFile), false);
+  assert.equal(jsonl(join(dir, "reviews", "2026-12.jsonl")).length, 1);
+});
+
+test("a merge undone by hand, the incident put back without the card's articles, no longer counts", async () => {
+  const q = item(12);
+  const dir = dataDir([q], [incident("20261201-aaaaaa"), incident("20261201-bbbbbb")]);
+  const store = makeStore(dir);
+  const before = readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8");
+  await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now });
+  writeFileSync(incidentFile(dir, "20261201-aaaaaa"), before);
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  assert.equal(await store.merge(q.qid, "20261201-bbbbbb", "Bea", { now }), "20261201-bbbbbb", "the reviewer's second thought goes through");
+});
+
+test("an unfinished merge still counts after intake adds a story to the card: only the same merge finishes it", async () => {
+  const q = item(13);
+  const dir = dataDir([q], [incident("20261201-aaaaaa"), incident("20261201-bbbbbb")]);
+  const store = makeStore(dir);
+  const queueFile = join(dir, "queue", `${q.qid}.json`);
+  await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now });
+  // The queue file stayed (a lock, a stop), and the next intake run added a later story of the same outage to it.
+  const grown = { ...q, articles: [...q.articles, { url: "https://late.example/follow-up", canonical: "https://late.example/follow-up", title: "Power back in Omaha", via: "rss" as const }] };
+  writeFileSync(queueFile, stableJson(grown));
+  const refused = (e: unknown) => e instanceof StoreError && e.status === 409 && /already merged into 20261201-aaaaaa/.test(e.message);
+  await assert.rejects(store.approve(q.qid, draftIncident(grown), "Bea", { now }), refused, "a second incident would repeat the merged stories");
+  await assert.rejects(store.reject(q.qid, "duplicate", "Bea", { now }), refused);
+  await assert.rejects(store.merge(q.qid, "20261201-bbbbbb", "Bea", { now }), refused);
+  assert.equal(await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now }), "20261201-aaaaaa");
+  const sources = (JSON.parse(readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8")) as { sources: { url: string }[] }).sources.map((s) => s.url);
+  assert.ok(sources.includes("https://late.example/follow-up"), "finishing the merge adds the later story too");
+});
+
+test("the 409 for an unfinished decision says how to finish it, never to delete an incident, and how to undo a merge or a reject", async () => {
+  const [a, m, r] = [item(14), item(15), item(16)];
+  const dir = dataDir([a, m, r], [incident("20261201-aaaaaa")]);
+  const store = makeStore(dir);
+  const again = (q: QueueItem) => writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  const message = async (p: Promise<unknown>) => {
+    try {
+      await p;
+    } catch (e) {
+      return (e as Error).message;
+    }
+    return "";
+  };
+  // An approval is kept, or retracted later: other review lines, queue items and the site may name its incident.
+  const id = await store.approve(a.qid, draftIncident(a), "Bea", { now });
+  again(a);
+  const approved = await message(store.reject(a.qid, "duplicate", "Bea", { now }));
+  assert.match(approved, new RegExp(`To keep it, delete data/queue/${a.qid}\\.json \\(its incident is published\\)\\. `));
+  assert.doesNotMatch(approved, /approve it again/, "an edited approval can't be made again the same way");
+  assert.match(approved, /incident files are never deleted.*A wrong approval is retracted instead/);
+  assert.doesNotMatch(approved, new RegExp(`delete its incident|${id}\\.json`));
+  // A merge is undone by taking out what it added, never by git restore, which would also take out other merges.
+  await store.merge(m.qid, "20261201-aaaaaa", "Bea", { now });
+  again(m);
+  const merged = await message(store.approve(m.qid, draftIncident(m), "Bea", { now }));
+  assert.ok(
+    merged.endsWith(
+      "To undo it instead, put data/incidents/2026/12/20261201-aaaaaa.json back as it was before this merge: take out the sources it added (among the card's links: https://news15.example/story-15, https://copy15.example/x), and if the merge raised its customers or duration_min, put them back. Its review line can stay: the next decision's line wins.",
+    ),
+    merged,
+  );
+  assert.doesNotMatch(merged, /git restore/);
+  await store.reject(r.qid, "not_outage", "Bea", { now });
+  again(r);
+  assert.ok((await message(store.approve(r.qid, draftIncident(r), "Bea", { now }))).endsWith(`To undo it instead, take the lines for ${r.qid} out of data/rejected/2026-12.jsonl. Its review line can stay: the next decision's line wins.`));
+});
+
+test("a merge undone by hand and made again into the same incident logs a second line, which wins", async () => {
+  const q = item(17);
+  const dir = dataDir([q], [incident("20261201-aaaaaa")]);
+  const store = makeStore(dir);
+  const before = readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8");
+  await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now, seconds: 4 });
+  writeFileSync(incidentFile(dir, "20261201-aaaaaa"), before);
+  writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
+  await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now: new Date("2026-12-03T11:00:00Z"), seconds: 6 });
+  assert.deepEqual(
+    jsonl(join(dir, "reviews", "2026-12.jsonl")).map((l) => [l.decision, l.id, l.seconds]),
+    [
+      ["merge", "20261201-aaaaaa", 4],
+      ["merge", "20261201-aaaaaa", 6],
+    ],
   );
 });

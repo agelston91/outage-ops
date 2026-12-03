@@ -5,14 +5,14 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { IncidentInput } from "@oo/schema";
 import { VIEWS, draftIncident, inView } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
-import { ApiError, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
+import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
 import type { NearIncident } from "./api.ts";
 import { Duplicates, mergeTargets } from "./Duplicates.tsx";
 import { EditForm } from "./EditForm.tsx";
 import type { FormReference } from "./form.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
-import { clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock } from "./clock.ts";
+import { clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock, totalMs } from "./clock.ts";
 import type { Clock } from "./clock.ts";
 import { bulkTimes, nextAfter, pruneMarks, unmark } from "./marks.ts";
 import type { Marks } from "./marks.ts";
@@ -76,12 +76,23 @@ export function App() {
   const [status, setStatus] = useState("");
   const [reviewer, setReviewer] = useState("");
   const [mapStyle, setMapStyle] = useState("offline");
+  /** The folder of a copy the desk reviews, which the page names so a trial desk's tab can't pass for the real one. */
+  const [copyOf, setCopyOf] = useState<string>();
+  /** This tab's desk has stopped and another holds the port: nothing more is sent until the page is reloaded. */
+  const [stale, setStale] = useState(false);
+  useEffect(() => {
+    const onStale = () => setStale(true);
+    window.addEventListener(DESK_STALE, onStale);
+    return () => window.removeEventListener(DESK_STALE, onStale);
+  }, []);
   const [reference, setReference] = useState<FormReference | undefined>(undefined);
   /**
    * Which card is on screen and how long it has been seen, set as the page commits it (a layout effect, before any
    * key can land). It counts only while the tab is visible, up to 10 minutes.
    */
   const clock = useRef<Clock>(startClock("", 0, false));
+  /** Each card's time in sight on earlier visits (by qid:version), so its seconds add up when the reviewer comes back. */
+  const seenBefore = useRef(new Map<string, number>());
   /** The time spent choosing a bulk reject's reason, counted the same way: only while the tab is visible. */
   const choosing = useRef<Clock>(startClock("", 0, false));
   // A ref as well as state: a second key press must not send a second decision before the page re-renders.
@@ -115,6 +126,10 @@ export function App() {
       .then((m) => {
         setReviewer(m.reviewer);
         setMapStyle(m.mapStyle);
+        if (m.data?.copy) {
+          setCopyOf(m.data.dir);
+          document.title = "Review desk: a copy of the data";
+        }
       })
       .catch(() => setReviewer(""));
     getReference()
@@ -135,7 +150,10 @@ export function App() {
   const current = items[index];
   const currentKey = cardKey(current);
   useLayoutEffect(() => {
-    clock.current = startClock(currentKey, performance.now(), document.visibilityState === "visible");
+    const now = performance.now();
+    const left = clock.current;
+    if (left.key) seenBefore.current.set(left.key, totalMs(left, now));
+    clock.current = startClock(currentKey, now, document.visibilityState === "visible", seenBefore.current.get(currentKey) ?? 0);
     // The form and the merge list belong to the card they were opened on.
     setEditing(false);
     setMerging(null);
@@ -328,11 +346,14 @@ export function App() {
   };
 
   const digits = (act: (n: number) => void) => Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [String(n), () => act(n)]));
-  // While a reason is being picked, only 1–5 and Esc do anything, and the cards it will reject were fixed when R was
-  // pressed; while the merge list is open, only 1–9 and Esc. While the edit form is open, the desk's keys rest: the
-  // form takes Esc and Ctrl+Enter itself. A held key acts once (keyAction): only J, K and the arrows repeat.
+  // While a reason is being picked, only 1–5, Esc and M (to the merge list instead) do anything, and the cards it will
+  // reject were fixed when R was pressed; while the merge list is open, only 1–9, Esc and R (to the reasons instead).
+  // While the edit form is open, or the tab's desk has stopped, the desk's keys rest: the form takes Esc and
+  // Ctrl+Enter itself. A held key acts once (keyAction): only J, K and the arrows repeat.
   useKeys(
-    editing
+    stale
+      ? {}
+      : editing
       ? {}
       : merging
         ? {
@@ -394,6 +415,16 @@ export function App() {
           {reviewer ? ` · reviewing as ${reviewer}` : ""} · <kbd>?</kbd> keys
         </p>
       </header>
+      {stale ? (
+        <p className="copy" role="alert">
+          This tab was opened on a desk that has since stopped, and another desk holds its port now. Reload the page (F5) to see that desk's data; the keys rest until then.
+        </p>
+      ) : null}
+      {copyOf ? (
+        <p className="copy" role="note">
+          A copy of the data: decisions made here stay in {copyOf} and never reach the site.
+        </p>
+      ) : null}
       <p className="status" role="status" aria-live="polite">
         {busy ? "Saving…" : status}
       </p>

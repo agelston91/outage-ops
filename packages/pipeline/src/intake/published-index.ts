@@ -80,15 +80,21 @@ export function indexPublishedFiles(dataDir: string): PublishedIndex {
   }
   for (const entry of entries) {
     if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
-    let i: Partial<Indexed> & { status?: string };
-    try {
-      i = JSON.parse(readFileSync(join(entry.parentPath, entry.name), "utf8")) as typeof i;
-    } catch {
-      continue;
-    }
-    if (i.status !== "published" || typeof i.id !== "string" || typeof i.date !== "string" || typeof i.cause !== "string") continue;
-    if (typeof i.geo?.lat !== "number" || typeof i.geo.lon !== "number") continue;
-    found.push({ id: i.id, date: i.date.slice(0, 10), cause: i.cause, geo: { lat: i.geo.lat, lon: i.geo.lon } });
+    const i = indexedFile(join(entry.parentPath, entry.name));
+    if (i) found.push(i);
   }
   return indexIncidents(found);
+}
+
+/** As much of an incident file as the index needs; undefined unless it is a published incident with a date, cause and point. */
+export function indexedFile(path: string): Indexed | undefined {
+  let i: (Partial<Indexed> & { status?: string }) | null;
+  try {
+    i = JSON.parse(readFileSync(path, "utf8")) as typeof i;
+  } catch {
+    return undefined;
+  }
+  if (!i || i.status !== "published" || typeof i.id !== "string" || typeof i.date !== "string" || typeof i.cause !== "string") return undefined;
+  if (typeof i.geo?.lat !== "number" || typeof i.geo.lon !== "number") return undefined;
+  return { id: i.id, date: i.date.slice(0, 10), cause: i.cause, geo: { lat: i.geo.lat, lon: i.geo.lon } };
 }
