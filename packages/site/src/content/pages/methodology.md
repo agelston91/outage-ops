@@ -40,7 +40,7 @@ Where an archive row's place was misspelt, ambiguous or filed under the wrong co
 
 ## Archiving
 
-Every source should have a copy in the Internet Archive's [Wayback Machine](https://web.archive.org/), so the outage can still be checked after the original page goes. Each source keeps CyberSquirrel1's code for its copy: saved (Y), the site blocks archiving (B), excluded at the site's request (E) or not yet saved (N). Sources not yet saved are tried again.
+Every source should have a copy in the Internet Archive's [Wayback Machine](https://web.archive.org/), so the outage can still be checked after the original page goes. Each source's code says where its copy stands: saved (Y), the site blocks archiving (B), excluded at the site's request (E) or not yet saved (N). The archive's sources start with CyberSquirrel1's codes, and ours replace them whenever a source is checked again: new stories' sources after they are approved, and B, E and N monthly. A copy counts only when it is of the story's own page, not of the page a link now leads to, and a saved copy is final.
 
 ## Corrections
 
@@ -58,3 +58,4 @@ The archive is kept exactly as released, checked by its checksums. To map it, it
 - Customer counts and durations became numbers, keeping blank (not checked) and "-" (not reported) apart.
 - Fires and deaths were read from the notes.
 - Rows found wrong when checked against their sources were corrected, and each corrected outage's page says what changed. The list is `data/overrides/corrections.csv` in the repository.
+- The Wayback Machine codes are checked again: the archive's B, E and N, and the sources it never checked, are tried with the Wayback Machine, and the results replace CyberSquirrel1's codes. They are listed in `data/overrides/archive.csv` in the repository.

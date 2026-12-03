@@ -18,6 +18,9 @@ playwright-report/
 
 # A write the desk or intake was making when it was stopped (writeAtomic cleans up after any failure it sees).
 data/**/*.tmp
+# The lock files Excel and LibreOffice leave beside a file they have open (npm run publish stages all of data/).
+~$*
+.~lock.*#
 
 # The desk's browser tests: their copy of the test data
 packages/review/.e2e/

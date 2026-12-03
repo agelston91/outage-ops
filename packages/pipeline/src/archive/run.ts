@@ -1,7 +1,9 @@
 // npm run archive [-- --max 50] [--max-minutes 40]
 // A Wayback Machine copy for every published incident's sources (docs/PLAN.md T4.3, DESIGN.md "Link rot"). Each
 // source due is looked up with the availability API (a copy of the page as it was when the story ran, if one exists)
-// and otherwise captured with Save Page Now, at most 7 captures a minute; a 429 stops the run. Results go in the
+// and otherwise captured with Save Page Now, at most 7 captures a minute; a 429 stops the run. A capture counts as a
+// copy only when it is of the link itself: one that a redirect took elsewhere (a story that is gone, sent to the front
+// page) is no copy, and #! links, whose story is in the fragment, are never tried. Results go in the
 // incident files' sources[].archive, and for archive rows in data/overrides/archive.csv too, which `npm run migrate:cs1`
 // applies. The rest of each file, `updated` and `added` included, is left as it was. Needs IA_ACCESS_KEY and
 // IA_SECRET_KEY (the owner's archive.org keys, archive.org/account/s3.php).
@@ -18,9 +20,9 @@ import type { HttpGet } from "../intake/types.ts";
 import { stableJson } from "../json.ts";
 import { isMainModule } from "../main.ts";
 import { listJsonFiles } from "../validate.ts";
-import { RETRY_AFTER_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, upsertLine } from "./overrides.ts";
+import { NEW_STORY_MS, RETRY_AFTER_MS, RETRY_SOON_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, soonAgain, upsertLine } from "./overrides.ts";
 import type { Archive, RunStatus } from "./overrides.ts";
-import { CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, pollCapture, submitCapture, toArchiveStatus } from "./wayback.ts";
+import { CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, pollCapture, sameLink, submitCapture, toArchiveStatus } from "./wayback.ts";
 import type { CaptureStatus, IaKeys } from "./wayback.ts";
 
 /** At most 7 captures a minute (60 / 7 = 8.57 seconds apart). */
@@ -29,8 +31,12 @@ export const CAPTURE_SPACING_MS = 8_600;
 export const POLL_INTERVAL_MS = 5_000;
 /** How long a job may stay pending before the run moves on: SPN2 gives a capture 2 minutes at most. */
 export const CAPTURE_WAIT_MS = 180_000;
-/** B, E and N are tried again once their check is this old: "retried monthly" (DESIGN.md, Link rot). In overrides.ts, which the commit job's check shares. */
-export { RETRY_AFTER_MS, isDue };
+/**
+ * B, E and N are tried again once their check is RETRY_AFTER_MS old: "retried monthly" (DESIGN.md, Link rot); a new
+ * story's N, checked in its first NEW_STORY_MS on the site, after RETRY_SOON_MS: on the next run. In overrides.ts,
+ * which the commit job's check shares.
+ */
+export { NEW_STORY_MS, RETRY_AFTER_MS, RETRY_SOON_MS, isDue };
 /** Links in a row without an answer before the run takes the Wayback Machine to be down, and stops. */
 export const SILENT_IN_A_ROW = 3;
 
@@ -48,7 +54,7 @@ export type ArchiveReport = {
   failed: number;
   /** Of `failed`, tried without an answer about the page (a 429, a 5xx, a timeout): left as they were. */
   unanswered: number;
-  /** Sources not tried because their site refused Save Page Now earlier in this run: left due for the next run. */
+  /** Sources not tried because their site refused Save Page Now, or gave no answer, earlier in this run: left due for the next run. */
   skipped: number;
   stoppedEarly: boolean;
   /** Why the run stopped early. */
@@ -71,10 +77,11 @@ export type ArchiveOptions = {
 };
 
 // isDue (overrides.ts): not checked, or never tried here (CS1's B, E and N): now. Y: never again. B, E and N once
-// `checked` is a month old. `checked` is when the Wayback Machine last answered about the page, so a run that got no
-// answer (a 429 from archive.org, a 5xx, a capture still pending) leaves it, and the source is tried on the next run.
+// `checked` is a month old, and a new story's N on the next run. `checked` is when the Wayback Machine last answered
+// about the page, so a run that got no answer (a 429 from archive.org, a 5xx, a capture still pending) leaves it, and
+// the source is tried on the next run.
 
-type Due = { file: string; id: string; row?: number; index: number; url: string; archive?: Archive; date: string; published?: string };
+type Due = { file: string; id: string; row?: number; index: number; url: string; archive?: Archive; date: string; published?: string; added?: string };
 type Outcome =
   | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean }
   | { kind: "none"; reason: string }
@@ -90,8 +97,8 @@ const hostOf = (url: string) => {
   }
 };
 const order = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-/** Never tried: new stories (0) before CS1's (1); then retries (2). */
-const rank = (d: Due) => (d.archive?.checked ? 2 : d.row === undefined ? 0 : 1);
+/** Never tried, or a new story's N (soonAgain): new stories (0) before CS1's (1); then the monthly retries (2). */
+const rank = (d: Due) => (d.archive?.checked ? (soonAgain(d.archive, d.added) ? 0 : 2) : d.row === undefined ? 0 : 1);
 
 /** Every published incident's sources that are due, in the order to try them. */
 function dueSources(dataDir: string, now: number): Due[] {
@@ -102,8 +109,20 @@ function dueSources(dataDir: string, now: number): Due[] {
     const i: Incident = parsed.data;
     if (i.status !== "published") continue;
     i.sources.forEach((s, index) => {
-      if (s.url === undefined || !isDue(s.archive, now)) return;
-      due.push({ file, id: i.id, ...(i.cs1_row !== undefined && i.origin === "cs1" ? { row: i.cs1_row } : {}), index, url: s.url, ...(s.archive ? { archive: s.archive } : {}), date: i.date, ...(s.published ? { published: s.published } : {}) });
+      // A #! link's story is in its fragment, which the browser keeps: the Wayback Machine would copy the site's front
+      // page, and a Y would link to it for good. The source keeps the code it has.
+      if (s.url === undefined || s.url.includes("#!") || !isDue(s.archive, now, i.added)) return;
+      due.push({
+        file,
+        id: i.id,
+        ...(i.cs1_row !== undefined && i.origin === "cs1" ? { row: i.cs1_row } : {}),
+        index,
+        url: s.url,
+        ...(s.archive ? { archive: s.archive } : {}),
+        date: i.date,
+        ...(s.published ? { published: s.published } : {}),
+        ...(i.added ? { added: i.added } : {}),
+      });
     });
   }
   // A story published today is saved on the next run whatever CS1's backlog; CS1's newest first, as more of them are
@@ -117,12 +136,19 @@ function dueSources(dataDir: string, now: number): Due[] {
   );
 }
 
-/** What a capture's status comes to. SPN2's own trouble isn't an answer about the page; some reasons stop the run. */
-function outcomeOf(r: CaptureStatus): Outcome {
+/**
+ * What a capture of `url` comes to. SPN2's own trouble isn't an answer about the page; some reasons stop the run. A
+ * success is a Y only when it captured the link itself (sameLink): one that a redirect took elsewhere is an N.
+ */
+function outcomeOf(r: CaptureStatus, url: string): Outcome {
   const reason = `${r.statusExt ?? r.status}${r.message ? `: ${r.message}` : ""}`;
   if (r.status === "error" && r.statusExt === HOST_REFUSES) return { kind: "answer", status: "N", reason, hostRefused: true };
   if (r.status === "error" && STOPS_THE_RUN.has(r.statusExt ?? "")) return { kind: "stop", reason };
   if (r.status === "error" && NOT_ABOUT_THE_PAGE.has(r.statusExt ?? "error:unknown")) return { kind: "none", reason };
+  if (r.status === "success" && r.timestamp !== undefined) {
+    if (r.finalUrl === undefined) return { kind: "none", reason: "Save Page Now's answer didn't say which page it captured" };
+    if (!sameLink(url, r.finalUrl)) return { kind: "answer", status: "N", reason: `the link leads to another page (${r.finalUrl}): the story is gone or has moved` };
+  }
   const status = toArchiveStatus(r);
   if (status === "Y") return { kind: "answer", status, timestamp: r.timestamp as string };
   if (r.status !== "error") return { kind: "none", reason: r.status === "success" ? "a capture without a timestamp" : "still pending" };
@@ -133,9 +159,10 @@ function outcomeOf(r: CaptureStatus): Outcome {
  * Tries the sources due (dueSources), at most `maxPerRun` links, each link once for every source that cites it. A copy
  * the availability API finds, closest to the story's date, is used as it is; otherwise the page is captured, captures
  * at least 8.6 seconds apart. An answer about the page sets each source's archive (Y with the snapshot link, B or N,
- * with `checked`); no answer leaves the source as it was. A site that refuses Save Page Now (error:too-many-requests)
- * gives that link N, and its other links wait for the next run without counting toward maxPerRun. The run stops on
- * archive.org's 429, SPN2's limits on us, refused keys, three links in a row without an answer, and the deadline.
+ * with `checked`); no answer (a failed lookup included) leaves the source as it was. A site that refuses Save Page Now
+ * (error:too-many-requests) gives that link N; it, or a link without an answer, holds off its site's other links until
+ * the next run, without counting toward maxPerRun or the silent links. The run stops on archive.org's 429, SPN2's
+ * limits on us, refused keys, three links in a row without an answer (so three sites), and the deadline.
  */
 export async function archivePending(dataDir: string, keys: IaKeys, opts: ArchiveOptions): Promise<ArchiveReport> {
   const now = opts.now ?? Date.now;
@@ -157,7 +184,9 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
       if (found.archived && found.timestamp) return { kind: "answer", status: "Y", timestamp: found.timestamp };
     } catch (error) {
       if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
-      // A failed lookup says nothing either way: the capture finds out.
+      // A failed lookup says nothing either way, and a capture now could miss the copy from the story's own date (and
+      // a capture's answer is final for a month, a Y's for good): the source waits for the next run.
+      return { kind: "none", reason: `the availability lookup failed (${(error as Error).message})` };
     }
     const wait = lastCapture + CAPTURE_SPACING_MS - now();
     if (wait > 0) await sleep(wait);
@@ -168,7 +197,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     } catch (error) {
       if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
       if (error instanceof KeysRefused) return { kind: "stop", reason: error.message, fatal: true };
-      if (error instanceof CaptureRefused) return outcomeOf({ status: "error", statusExt: error.statusExt, message: error.message });
+      if (error instanceof CaptureRefused) return outcomeOf({ status: "error", statusExt: error.statusExt, message: error.message }, url);
       return { kind: "none", reason: (error as Error).message };
     }
     const until = now() + CAPTURE_WAIT_MS;
@@ -177,7 +206,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
       await sleep(POLL_INTERVAL_MS);
       try {
         const r = await pollCapture(jobId, keys, http.save);
-        if (r.status !== "pending") return outcomeOf(r);
+        if (r.status !== "pending") return outcomeOf(r, url);
         last = "still pending";
       } catch (error) {
         if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
@@ -205,15 +234,20 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
 
   let silent = 0;
   let tried = 0;
-  /** Sites that refused Save Page Now this run (error:too-many-requests): their other links wait for the next run. */
-  const refusing = new Set<string>();
+  /**
+   * Sites held off for the rest of this run: one that refused Save Page Now (error:too-many-requests), or whose link
+   * got no answer. Their other links wait for the next run without counting toward maxPerRun or the silent links, so
+   * one site that keeps failing can't stop every run before the rest of the backlog.
+   */
+  const heldOff = new Map<string, string>();
   for (const [url, entries] of groups) {
     if (tried >= opts.maxPerRun) break;
     const ids = entries.map((e) => e.id).join(", ");
     const host = hostOf(url);
-    if (refusing.has(host)) {
+    const why = heldOff.get(host);
+    if (why) {
       report.skipped += entries.length;
-      print(`- ${ids} ${url}: skipped, ${host} refused Save Page Now this run; tried again next run`);
+      print(`- ${ids} ${url}: skipped, ${host} ${why} earlier in this run; tried again next run`);
       continue;
     }
     if (opts.deadline !== undefined && now() >= opts.deadline) {
@@ -227,7 +261,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     report.checked += entries.length;
     if (outcome.kind === "answer") {
       silent = 0;
-      if (outcome.hostRefused) refusing.add(host);
+      if (outcome.hostRefused) heldOff.set(host, "refused Save Page Now");
       const archive: Archive = { status: outcome.status, checked: iso(now()), ...(outcome.status === "Y" ? { url: snapshotUrl(outcome.timestamp as string, url) } : {}) };
       await record(entries, archive);
       if (outcome.status === "Y") report.saved += entries.length;
@@ -238,6 +272,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     }
     report.failed += entries.length;
     report.unanswered += entries.length;
+    heldOff.set(host, "got no answer");
     print(`- ${ids} ${url}: no answer (${outcome.reason}); tried again next run`);
     if (outcome.kind === "stop") {
       report.stoppedEarly = true;

@@ -53,4 +53,4 @@ Columns: `cs1_row,url,status,timestamp,checked`, one line per source, sorted by 
 - `timestamp` is the Wayback capture's 14 digits, for `Y` only: the source's copy is `https://web.archive.org/web/<timestamp>/<url>`.
 - `checked` is when the Wayback Machine answered, in UTC to the second. `B` and `N` are tried again 30 days after it.
 
-The archive workflow writes this file. To undo a result, delete its line and run `npm run migrate:cs1`, which gives the source CS1's own code again.
+The archive workflow writes this file. Deleting a line and running `npm run migrate:cs1` gives the source CS1's own code again, but only until the next run: the source is then due, and the run usually finds the same copy and writes the same line back. There is no way yet to keep a result a run won't overwrite.

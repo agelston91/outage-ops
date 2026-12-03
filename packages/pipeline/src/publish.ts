@@ -6,7 +6,10 @@
 // deleted, while intake added articles to them keeps the decisions, as intake.yml's commit job does, and lists the
 // articles intake had added; any other conflict stops, with nothing pushed. The rebase runs without rename detection,
 // as intake.yml's does: an incident approved from an item with many articles repeats most of its lines, and taken for
-// a rename of the queue file, intake's new articles would be merged into the published incident.
+// a rename of the queue file, intake's new articles would be merged into the published incident. It publishes data
+// only, from the branch its upstream is named for: it stops on a branch that tracks another (a card branch made from
+// origin/main tracks main), on commits that change anything outside data/, and before committing a deleted incident
+// file or any change to data/raw/cs1/, the archive as released.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
@@ -63,6 +66,14 @@ export function publishMessage(nameStatus: string, now: Date): string {
 }
 
 const firstLine = (text: string) => text.trim().split("\n")[0] ?? "";
+/**
+ * git's reason, from its stderr: its own error lines (" ! [rejected]…", "error:", "fatal:") and the tab-indented
+ * names it lists under them, not the "To <url>" line a refused push prints first; the first line when it has none.
+ */
+const gitError = (text: string) => {
+  const lines = text.split("\n").filter((l) => /^( ! |error:|fatal:|\t)/.test(l));
+  return (lines.length > 0 ? lines.map((l) => l.trim().replace(/\s+/g, " ")).join("; ") : firstLine(text)).slice(0, 600);
+};
 
 /**
  * What to do about files left unmerged outside a rebase, in commands that work on an unmerged path (git checkout --
@@ -86,7 +97,7 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
   const { git, print } = deps;
   const must = (args: string[], env?: Record<string, string>) => {
     const r = git(args, env);
-    if (r.status !== 0) throw new Stop(`git ${args[0]} failed: ${firstLine(r.stderr) || firstLine(r.stdout)}`);
+    if (r.status !== 0) throw new Stop(`git ${args[0]} failed: ${gitError(r.stderr) || firstLine(r.stdout)}`);
     return r.stdout;
   };
   /** Whether git's state file `name` (rebase-merge, MERGE_HEAD…) exists in this checkout. */
@@ -135,6 +146,18 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
     if (!remote || remote === "." || !merge.startsWith("refs/heads/")) throw new Stop(`${branch} has no upstream branch to publish to (git branch --set-upstream-to origin/${branch}).`);
     const target = merge.slice("refs/heads/".length);
     const upstream = `refs/remotes/${remote}/${target}`;
+    // The push below names its target, so git's own same-name check never runs: a card branch made with git worktree
+    // add -b <card> <path> origin/main tracks main, and publishing there would put the card's commits on main unreviewed.
+    if (target !== branch) throw new Stop(`${branch} tracks ${remote}/${target}, so publishing here would push this branch's own commits to ${target}: switch to ${target} (git switch ${target}) and publish from there.`);
+    /** Commits here that change anything outside data/: code reaches the upstream branch through a pull request only. */
+    const refuseCode = (then: string) => {
+      const files = must(["diff", "--name-only", `${upstream}...HEAD`, "--", ".", ":(exclude)data"]).split("\n").filter(Boolean);
+      if (files.length === 0) return;
+      const list = `${files.slice(0, 5).join(", ")}${files.length > 5 ? `, and ${files.length - 5} more` : ""}`;
+      throw new Stop(`${branch} has commits that change files outside data/ (${list}), which reach ${remote}/${target} only through a pull request: publish pushes data only. ${then}`);
+    };
+    // Before anything is committed, against what was last fetched (the loop checks again after each fetch).
+    if (git(["rev-parse", "--verify", "--quiet", upstream]).status === 0) refuseCode("Nothing was committed.");
 
     print("npm run validate");
     if (deps.npm("validate") !== 0) throw new Stop("npm run validate failed, so nothing was committed. Fix what it names, then run npm run publish again.");
@@ -143,6 +166,21 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
 
     must(["add", "--all", "--", "data"]);
     const staged = must(["diff", "--cached", "--no-renames", "--name-status", "--", "data"]).trim();
+    // Never published: a deleted incident file (incidents are merged or retracted, never deleted; a migration that
+    // stopped partway leaves files missing), unless the same file was added in another folder (its date corrected),
+    // and any change to the archive as released (data/raw/cs1/: a spreadsheet saving it again, say).
+    const rows = staged ? staged.split("\n").map((line) => line.split("\t") as [string, string]) : [];
+    const name = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+    const added = new Set(rows.filter(([s, p]) => s.startsWith("A") && p.startsWith("data/incidents/")).map(([, p]) => name(p)));
+    const never = rows.filter(([s, p]) => (s.startsWith("D") && p.startsWith("data/incidents/") && !added.has(name(p))) || p.startsWith("data/raw/cs1/"));
+    if (never.length > 0) {
+      must(["restore", "--staged", "--", "data"]);
+      throw new Stop(
+        `some changes under data/ are never published, so nothing was committed (data/ is unstaged again): ${never.map(([s, p]) => `${s} ${p}`).join(", ")}. ` +
+          "Incident files are never deleted: merge or retract them, and if npm run migrate:cs1 stopped partway, run it again. " +
+          "data/raw/cs1/ is the archive as released: git checkout -- data/raw/cs1 puts back a changed file, and a file added there is removed by hand.",
+      );
+    }
     if (staged) {
       // Only data/: anything else here stays out of this commit (a rebase's autostash may give staged work back unstaged).
       must(["commit", "--quiet", "-m", message ?? publishMessage(staged, deps.now ?? new Date()), "--", "data"]);
@@ -154,8 +192,9 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
     for (let attempt = 1; attempt <= PUSH_TRIES; attempt++) {
       const fetched = git(["fetch", "--quiet", remote]);
       if (fetched.status !== 0) {
-        throw new Stop(`git fetch ${remote} failed (${firstLine(fetched.stderr)}), so nothing was pushed; anything committed is still on ${branch}, and npm run publish pushes it once ${remote} answers.`);
+        throw new Stop(`git fetch ${remote} failed (${gitError(fetched.stderr)}), so nothing was pushed; anything committed is still on ${branch}, and npm run publish pushes it once ${remote} answers.`);
       }
+      refuseCode(`Nothing was pushed; your commits are still on ${branch}.`);
       if (Number(must(["rev-list", "--count", `${upstream}..HEAD`]).trim()) === 0) {
         print(`Nothing to publish: data/ is as it is on ${remote}/${target}.`);
         return 0;
@@ -166,16 +205,21 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
         let step = git(["rebase", "--quiet", "--autostash", "-X", "no-renames", upstream]);
         while (step.status !== 0) {
           // A rebase that never started (it couldn't stash, say) is no conflict with the branch, and has nothing to abort.
-          if (!rebasing()) throw new Stop(`the rebase onto ${remote}/${target} couldn't start (${firstLine(step.stderr)}), so nothing was pushed; your commit is still on ${branch}.`);
+          if (!rebasing()) throw new Stop(`the rebase onto ${remote}/${target} couldn't start (${gitError(step.stderr)}), so nothing was pushed; your commit is still on ${branch}.`);
           const conflicts = unmerged();
           // During a rebase "us" is the fetched branch: UD is a file intake changed there and this commit deletes.
-          if (conflicts.length === 0 || !conflicts.every((c) => c.code === "UD" && QUEUE_FILE.test(c.path))) {
+          const isDecided = (c: { code: string; path: string }) => c.code === "UD" && QUEUE_FILE.test(c.path);
+          if (conflicts.length === 0 || !conflicts.every(isDecided)) {
             git(["rebase", "--abort"]);
-            const where = conflicts.length ? conflicts.map((c) => `${c.code} ${c.path}`).join(", ") : firstLine(step.stderr);
-            throw new Stop(
-              `the rebase onto ${remote}/${target} stopped (${where}), so nothing was pushed; your commit is still on ${branch}. ` +
-                `Resolve it by hand: git pull --rebase -X no-renames, fix the files, git add them, git rebase --continue, then npm run publish again.`,
-            );
+            const where = conflicts.length ? conflicts.map((c) => `${c.code} ${c.path}`).join(", ") : gitError(step.stderr);
+            // A decided queue file is git rm'd (git add would keep intake's copy, and the card back on the desk).
+            const decided = conflicts.filter(isDecided).map((c) => c.path);
+            const others = conflicts.filter((c) => !isDecided(c)).map((c) => c.path);
+            const steps =
+              others.length === 0
+                ? "git pull --rebase --autostash -X no-renames, then npm run publish again"
+                : `git pull --rebase --autostash -X no-renames, then ${decided.length ? `git rm ${decided.join(" ")} (your decisions stand), ` : ""}fix ${others.join(" ")} and git add ${others.length === 1 ? "it" : "them"}, git rebase --continue, then npm run publish again`;
+            throw new Stop(`the rebase onto ${remote}/${target} stopped (${where}), so nothing was pushed; your commit is still on ${branch}. Resolve it by hand: ${steps}.`);
           }
           for (const c of conflicts) {
             must(["rm", "--quiet", "--", c.path]);
@@ -213,9 +257,9 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
       }
       if (leftInStash.length > 0) {
         // The next rebase couldn't stash those files: stop here rather than report it as a conflict with the branch.
-        throw new Stop(`the push failed (${firstLine(push.stderr)}), and the next try can't rebase while files are unmerged; your commit is still on ${branch}. ${unresolved(leftInStash)} Then run npm run publish again.`);
+        throw new Stop(`the push failed (${gitError(push.stderr)}), and the next try can't rebase while files are unmerged; your commit is still on ${branch}. ${unresolved(leftInStash)} Then run npm run publish again.`);
       }
-      print(`Push ${attempt} of ${PUSH_TRIES} failed (${firstLine(push.stderr)}); fetching and trying again.`);
+      print(`Push ${attempt} of ${PUSH_TRIES} failed (${gitError(push.stderr)})${attempt < PUSH_TRIES ? "; fetching and trying again" : ""}.`);
     }
     throw new Stop(`the push failed ${PUSH_TRIES} times; your commit is still on ${branch}. Run npm run publish again.`);
   } catch (error) {

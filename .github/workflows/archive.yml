@@ -82,9 +82,10 @@ jobs:
             echo
             if [ -f archive.txt ]; then sed 's/^/    /' archive.txt; else echo "No output."; fi
           } >> "$GITHUB_STEP_SUMMARY"
+      # Not after a cancel: what a cancelled run saved waits for the next run, which finds its captures again.
       - name: Package the run's files for the commit job
         id: package
-        if: always() && steps.archive.outcome != 'skipped'
+        if: ${{ !cancelled() && steps.archive.outcome != 'skipped' }}
         run: |
           mkdir -p handoff
           git rev-parse HEAD > handoff/base
@@ -95,7 +96,7 @@ jobs:
           # Named for this attempt, so a re-run never picks up an earlier attempt's files.
           echo "artifact=archive-files-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
-        if: always() && steps.package.outcome == 'success'
+        if: ${{ !cancelled() && steps.package.outcome == 'success' }}
         with:
           name: ${{ steps.package.outputs.artifact }}
           path: handoff/
@@ -109,8 +110,9 @@ jobs:
 
   commit:
     needs: archive
-    # After the archive job, whatever its result, when it handed files over.
-    if: always() && needs.archive.outputs.artifact != ''
+    # After the archive job, failed or not, when it handed files over; never once the run is cancelled (always() would
+    # still push, and start a deploy).
+    if: ${{ !cancelled() && needs.archive.outputs.artifact != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -136,9 +138,20 @@ jobs:
           ARTIFACT: ${{ needs.archive.outputs.artifact }}
           GH_TOKEN: ${{ github.token }}
         run: |
+          # The patch's text, its file names and git's messages about them come from the job that ran third-party code:
+          # none of it may run as a workflow command here. This step's own errors and warnings go out through said(),
+          # which lets one line through.
+          token="$(openssl rand -hex 16)"
+          echo "::stop-commands::${token}"
+          said() { echo "::${token}::"; echo "$1"; echo "::stop-commands::${token}"; }
           if [ ! -s handoff/archive.patch ]; then
             echo "Nothing new to commit."
             exit 0
+          fi
+          # The name comes from that job too: only the form it gives one goes into the commit's subject.
+          if ! [[ "${ARTIFACT}" =~ ^archive-files-[0-9]+$ ]]; then
+            said "::error::The archive job's files have an unexpected name; nothing was pushed."
+            exit 1
           fi
           message="Archive: run ${GITHUB_RUN_NUMBER} (${ARTIFACT})"
           if git log -n 500 --format=%s | grep -Fxq "${message}"; then
@@ -152,7 +165,7 @@ jobs:
           # writes it, with archive rows' lines in archive.csv) is the branch's own code.
           base="$(cat handoff/base)"
           if ! [[ "${base}" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "${base}" HEAD; then
-            echo "::error::The archive job's base commit isn't on ${GITHUB_REF_NAME}; nothing was pushed."
+            said "::error::The archive job's base commit isn't on ${GITHUB_REF_NAME}; nothing was pushed."
             exit 1
           fi
           only_archive_results() {
@@ -165,10 +178,11 @@ jobs:
           git config user.name "outage-ops-bot"
           git config user.email "outage-ops-bot@users.noreply.github.com"
           git -c core.hooksPath=/dev/null checkout --quiet --detach "${base}"
-          git apply --index handoff/archive.patch
+          # --whitespace=nowarn: git would print the patch's own lines with its whitespace warnings.
+          git apply --whitespace=nowarn --index handoff/archive.patch
           git -c core.hooksPath=/dev/null commit --quiet -m "${message}"
           if ! only_archive_results "${base}"; then
-            echo "::error::The archive job's changes are more than archive results (see above); nothing was pushed."
+            said "::error::The archive job's changes are more than archive results (see above); nothing was pushed."
             exit 1
           fi
           # main moves while a run captures (intake every six hours, a reviewer's publish): rebase onto it, check
@@ -184,14 +198,14 @@ jobs:
                 exit 0
               fi
               if [ "${ahead}" != "1" ] || ! only_archive_results FETCH_HEAD; then
-                echo "::error::After the rebase, the commit holds more than archive results; nothing was pushed."
+                said "::error::After the rebase, the commit holds more than archive results; nothing was pushed."
                 exit 1
               fi
               if git -c core.hooksPath=/dev/null push origin "HEAD:${GITHUB_REF_NAME}"; then
                 # The push itself starts no deploy (it is the workflow token's): ask for one. Results that miss it still
                 # reach the site with the daily deploy.
                 if ! gh workflow run deploy.yml --ref "${GITHUB_REF_NAME}"; then
-                  echo "::warning::Pushed, but the deploy couldn't be started; the daily deploy puts the results on the site."
+                  said "::warning::Pushed, but the deploy couldn't be started; the daily deploy puts the results on the site."
                 fi
                 exit 0
               fi
@@ -201,5 +215,5 @@ jobs:
             echo "Push attempt ${attempt} failed; trying again."
             sleep 10
           done
-          echo "::error::This run's archive results could not be pushed; the next run tries those sources again."
+          said "::error::This run's archive results could not be pushed; the next run tries those sources again."
           exit 1

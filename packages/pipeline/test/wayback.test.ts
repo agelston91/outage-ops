@@ -6,10 +6,10 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { incidentPath } from "@oo/schema";
 import type { Incident, Source } from "@oo/schema";
-import { applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv } from "../src/archive/overrides.ts";
+import { NEW_STORY_MS, RETRY_SOON_MS, applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv } from "../src/archive/overrides.ts";
 import { CAPTURE_SPACING_MS, archiveCli, archivePending, isDue } from "../src/archive/run.ts";
 import type { WaybackHttp } from "../src/archive/run.ts";
-import { CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
+import { CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, sameLink, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
 import { migrateCs1 } from "../src/cs1/migrate.ts";
 import { stableJson } from "../src/json.ts";
 import { listJsonFiles, validateIncidents } from "../src/validate.ts";
@@ -47,7 +47,8 @@ function fakeWayback(
   const availability = async (url: string, init?: RequestInit) => {
     calls.push({ kind: "available", url, at: c.now(), ...(init ? { init } : {}) });
     const target = new URL(url).searchParams.get("url") as string;
-    return json(opts.available?.(target) ?? { archived_snapshots: {} });
+    const answer = opts.available?.(target);
+    return answer instanceof Response ? answer : json(answer ?? { archived_snapshots: {} });
   };
   const save = async (url: string, init?: RequestInit) => {
     if (url === "https://web.archive.org/save") {
@@ -163,9 +164,11 @@ test("a 429 gives N and stops the run, leaving the sources due for the next run"
 test("a site that refuses Save Page Now gives that link N, its other links wait for the next run, and no other site's link is held up", async () => {
   const c = clock();
   const refusing = (n: number) => `https://x.example.com/status/${n}`;
-  const first = incident("20261202-e1e2e3", "2026-12-02", [{ url: refusing(1) }]);
-  const second = incident("20261202-e4e5e6", "2026-12-02", [{ url: refusing(2) }]);
-  const other = incident("20261201-f1f2f3", "2026-12-01", [{ url: B }]);
+  // Stories on the site for weeks: their N waits a month (a new story's would come back on the next run).
+  const weeks = { added: "2026-11-01T09:00:00Z" };
+  const first = incident("20261202-e1e2e3", "2026-12-02", [{ url: refusing(1) }], weeks);
+  const second = incident("20261202-e4e5e6", "2026-12-02", [{ url: refusing(2) }], weeks);
+  const other = incident("20261201-f1f2f3", "2026-12-01", [{ url: B }], weeks);
   const dir = dataDir([first, second, other]);
   // SPN2's docs: error:too-many-requests is the page's own site sending Save Page Now a 429.
   const refuse = (url: string) => (url.startsWith("https://x.example.com/") ? json({ status: "error", status_ext: "error:too-many-requests", message: "The target host has received too many requests from SPN." }) : undefined);
@@ -269,7 +272,13 @@ test("submitCapture POSTs the link to Save Page Now with the keys; pollCapture r
   assert.deepEqual(await pollCapture("spn2 abc", KEYS, reply({ status: "pending", job_id: "spn2 abc", resources: [] })), { status: "pending" });
   assert.equal(seen.at(-1)?.url, "https://web.archive.org/save/status/spn2%20abc");
   assert.equal(new Headers(seen.at(-1)?.init?.headers).get("authorization"), "LOW test-access:test-secret");
-  assert.deepEqual(await pollCapture("j", KEYS, reply({ status: "success", job_id: "j", original_url: link, timestamp: "20261203101500", duration_sec: 6.2 })), { status: "success", timestamp: "20261203101500" });
+  assert.deepEqual(await pollCapture("j", KEYS, reply({ status: "success", job_id: "j", original_url: link, timestamp: "20261203101500", duration_sec: 6.2 })), {
+    status: "success",
+    timestamp: "20261203101500",
+    finalUrl: link,
+  });
+  assert.deepEqual(await pollCapture("j", KEYS, reply({ status: "success", job_id: "j", original_url: 42, timestamp: "20261203101500" })), { status: "success", timestamp: "20261203101500" }, "no page named");
+  assert.equal((await pollCapture("j", KEYS, reply({ status: "success", original_url: "https://a.example.com/x\u0007\n", timestamp: "20261203101500" }))).finalUrl, "https://a.example.com/x");
   assert.deepEqual(await pollCapture("j", KEYS, reply({ status: "error", status_ext: "error:not-found", message: "Live page is not available: 404", exception: "x" })), {
     status: "error",
     statusExt: "error:not-found",
@@ -355,8 +364,9 @@ test("an answer about the page sets checked; no answer leaves the source as it w
   assert.deepEqual([r1.checked, r1.failed, r1.stoppedEarly], [1, 1, false]);
   assert.deepEqual(read(dir, notFound).sources[0]?.archive, { status: "N", checked: "2026-12-03T10:00:05Z" });
 
+  // Four sites: a silent link holds off its own site's other links, so three in a row are three sites.
   const d = clock();
-  const four = dataDir(["20261202-a4a4a4", "20261202-a5a5a5", "20261202-a6a6a6", "20261202-a7a7a7"].map((id, k) => incident(id, "2026-12-02", [{ url: `${A}-${k}` }])));
+  const four = dataDir(["20261202-a4a4a4", "20261202-a5a5a5", "20261202-a6a6a6", "20261202-a7a7a7"].map((id, k) => incident(id, "2026-12-02", [{ url: `https://site${k}.example.com/outage` }])));
   const before = files(four);
   const down = fakeWayback(d, { submit: () => new Response("<html>Service Unavailable</html>", { status: 503 }) });
   const r2 = await archivePending(four, KEYS, { maxPerRun: 10, http: down.http, now: d.now, sleep: d.sleep });
@@ -482,4 +492,126 @@ test("npm run archive needs both keys, and fails when no source got an answer", 
   assert.equal(await archiveCli(["--max", "5"], { dataDir: dir, env: { IA_ACCESS_KEY: "test-access", IA_SECRET_KEY: "test-secret" }, print, http: fakeWayback(c).http, now: c.now, sleep: c.sleep }), 0);
   assert.match(printed.join("\n"), /^Y 20261202-d4d4d4 /m);
   assert.match(printed.join("\n"), /1 saved, 0 blocked, 0 not saved/);
+});
+
+// From the review of T4.3 (3 December): redirects, #! links, silent sites, SPN2's own errors, failed lookups, and
+// new stories' retries.
+
+test("a capture that lands on another page gives N, not Y; the link itself (its scheme, www., m. or trailing slash aside, or its slug added) is Y", async () => {
+  // SPN2's docs: original_url "contains the final URL after following potential redirects".
+  assert.equal(sameLink("https://www.abc6.com/?p=445505", "https://www.abc6.com/"), false, "a dead story sent to the front page");
+  assert.equal(sameLink(A, `http://www.${A.slice("https://".length)}/`), true);
+  assert.equal(sameLink("https://m.wsbtv.com/news/local/outage-123", "https://www.wsbtv.com/news/local/outage-123"), true, "the mobile site's own page");
+  assert.equal(sameLink("https://www.ksl.com/article/50123", "https://www.ksl.com/article/50123/squirrel-causes-outage"), true, "the story's slug added");
+  assert.equal(sameLink("https://www.ksl.com/article/50123", "https://www.ksl.com/article/501234"), false, "not at a segment boundary");
+  assert.equal(sameLink("https://www.ksl.com/news/2017/story", "https://www.ksl.com/news/"), false, "a section page");
+  assert.equal(sameLink("https://a.example.com/story?id=1", "https://a.example.com/story?id=2"), false, "another story's query");
+  assert.equal(sameLink("https://a.example.com/", "https://a.example.com/news/"), false, "a front page's link never extends");
+  assert.equal(sameLink("https://a.example.com/story", "https://b.example.com/story"), false, "another site");
+  assert.equal(sameLink("https://a.example.com/story", "not a link"), false);
+
+  const c = clock();
+  const moved = incident("20261202-aa11aa", "2026-12-02", [{ url: "https://www.abc6.com/?p=445505" }]);
+  const slug = incident("20261201-aa22aa", "2026-12-01", [{ url: "https://www.ksl.com/article/50123" }]);
+  const dir = dataDir([moved, slug]);
+  const finals: Record<string, string> = { "job-1": "https://www.abc6.com/", "job-2": "https://www.ksl.com/article/50123/squirrel-causes-outage" };
+  const { http } = fakeWayback(c, { status: (jobId) => ({ status: "success", job_id: jobId, original_url: finals[jobId], timestamp: "20261203100000" }) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual([report.saved, report.failed, report.unanswered], [1, 1, 0]);
+  const n = read(dir, moved).sources[0]?.archive;
+  assert.equal(n?.status, "N", "never a Y that opens the front page");
+  assert.ok(n?.checked);
+  assert.equal(read(dir, slug).sources[0]?.archive?.status, "Y");
+
+  // An answer that names no page can't be checked: no answer, and the source stays as it was.
+  const d = clock();
+  const unnamed = dataDir([incident("20261202-aa33aa", "2026-12-02", [{ url: A }])]);
+  const before = files(unnamed);
+  const quiet = fakeWayback(d, { status: (jobId) => ({ status: "success", job_id: jobId, timestamp: "20261203100000" }) });
+  const r2 = await archivePending(unnamed, KEYS, { maxPerRun: 10, http: quiet.http, now: d.now, sleep: d.sleep });
+  assert.deepEqual([r2.saved, r2.unanswered], [0, 1]);
+  assert.deepEqual(files(unnamed), before);
+});
+
+test("a #! link is never tried: the Wayback Machine would copy the site's front page", async () => {
+  const c = clock();
+  const bang = incident("cs1-2066", "2014-03-01", [{ url: "http://m.nbc12.com/#!/newsDetail/24026577", archive: { status: "B" } }, { url: "https://www.nbc12.com/story/24026577/squirrel" }]);
+  const dir = dataDir([bang]);
+  const { http, calls } = fakeWayback(c);
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.equal(report.due, 1);
+  assert.ok(calls.every((x) => !x.url.includes("newsDetail") && !String(x.init?.body ?? "").includes("newsDetail")));
+  assert.deepEqual(read(dir, bang).sources[0]?.archive, { status: "B" }, "it keeps CS1's code");
+  assert.equal(read(dir, bang).sources[1]?.archive?.status, "Y");
+});
+
+test("a link that gets no answer holds off its site's other links for the run: three silent links in a row are three sites", async () => {
+  const c = clock();
+  const twitter = (n: number) => incident(`20261202-bb${n}${n}bb`, "2026-12-02", [{ url: `https://twitter.example.com/status/${n}` }]);
+  const other = incident("20261201-bb44bb", "2026-12-01", [{ url: B }]);
+  const dir = dataDir([twitter(1), twitter(2), twitter(3), other]);
+  // Save Page Now's limit on one site's bandwidth says nothing about these pages.
+  const capped = (url: string) => (url.includes("twitter.example.com") ? json({ status: "error", status_ext: "error:max-daily-bandwidth-host", message: "Too much from this host today." }) : undefined);
+  const { http, calls } = fakeWayback(c, { submit: capped });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 2, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual(report, { checked: 2, saved: 1, blocked: 0, failed: 1, unanswered: 1, skipped: 2, stoppedEarly: false, due: 4 }, "the held-off links use up neither maxPerRun nor the silent count");
+  assert.equal(calls.filter((x) => x.kind === "save").length, 2);
+  assert.equal(read(dir, other).sources[0]?.archive?.status, "Y");
+});
+
+test("SPN2's own proxy error is no answer about the page; a page too slow for its browser is N", async () => {
+  const c = clock();
+  const weeks = { added: "2026-11-01T09:00:00Z" };
+  const proxied = incident("20261202-cc11cc", "2026-12-02", [{ url: A }], weeks);
+  const heavy = incident("20261201-cc22cc", "2026-12-01", [{ url: B }], weeks);
+  const dir = dataDir([proxied, heavy]);
+  const { http } = fakeWayback(c, {
+    status: (jobId) => (jobId === "job-1" ? { status: "error", status_ext: "error:proxy-error", message: "SPN back-end proxy error" } : { status: "error", status_ext: "error:browsing-timeout", message: "Headless browser timed out" }),
+  });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual([report.unanswered, report.failed], [1, 2]);
+  assert.equal(read(dir, proxied).sources[0]?.archive, undefined, "left as it was: tried on the next run");
+  assert.equal(read(dir, heavy).sources[0]?.archive?.status, "N");
+});
+
+test("a failed availability lookup is no answer: no capture, the source left for the next run, its site held off", async () => {
+  const c = clock();
+  const dir = dataDir([incident("20261202-dd11dd", "2026-12-02", [{ url: A }]), incident("20261202-dd22dd", "2026-12-02", [{ url: `${A}-2` }]), incident("20261201-dd33dd", "2026-12-01", [{ url: B }])]);
+  const { http, calls } = fakeWayback(c, { available: (url) => (url.startsWith("https://news.example.com/") ? new Response("Internal Server Error", { status: 500 }) : undefined) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual([report.checked, report.unanswered, report.skipped, report.saved], [2, 1, 1, 1]);
+  assert.deepEqual(
+    calls.filter((x) => x.kind === "save").map((x) => new URLSearchParams(String(x.init?.body)).get("url")),
+    [B],
+    "no capture for the link whose lookup failed",
+  );
+});
+
+test("a new story's N is tried again on the next run in its first two days on the site; other Ns, archive rows' too, wait a month", async () => {
+  const added = "2026-12-03T09:00:00Z";
+  const at = (iso: string) => Date.parse(iso);
+  const n = (checked: string) => ({ status: "N" as const, checked });
+  assert.equal(RETRY_SOON_MS, 3_600_000);
+  assert.equal(NEW_STORY_MS, 2 * 86_400_000);
+  assert.equal(isDue(n("2026-12-03T10:00:05Z"), at("2026-12-03T10:30:00Z"), added), false, "not twice in one run");
+  assert.equal(isDue(n("2026-12-03T10:00:05Z"), at("2026-12-03T11:00:05Z"), added), true, "the next run");
+  assert.equal(isDue(n("2026-12-05T08:00:00Z"), at("2026-12-05T14:00:00Z"), added), true, "checked inside the two days: the run after still tries");
+  assert.equal(isDue(n("2026-12-05T10:00:00Z"), at("2026-12-05T16:00:00Z"), added), false, "checked after them: a month");
+  assert.equal(isDue(n("2026-12-03T10:00:05Z"), at("2026-12-03T16:00:00Z")), false, "an archive row has no added: a month");
+  assert.equal(isDue({ status: "B", checked: "2026-12-03T10:00:05Z" }, at("2026-12-03T16:00:00Z"), added), false, "a site that blocks archiving: a month");
+  assert.equal(isDue(n("2026-11-01T10:00:00Z"), at("2026-11-01T16:00:00Z"), added), false, "checked before the story went on the site: no such retry");
+
+  // On the next run it comes first, before the archive rows never tried.
+  const c = clock();
+  const fresh = incident("20261203-ee11ee", "2026-12-03", [{ url: A }], { added });
+  const row = incident("cs1-0007", "2020-01-01", [{ url: "https://cs1.example.com/never" }]);
+  const dir = dataDir([fresh, row]);
+  const run1 = fakeWayback(c, { status: () => ({ status: "error", status_ext: "error:service-unavailable", message: "The site answered 503" }) });
+  await archivePending(dir, KEYS, { maxPerRun: 1, http: run1.http, now: c.now, sleep: c.sleep });
+  assert.equal(read(dir, fresh).sources[0]?.archive?.status, "N");
+  await c.sleep(6 * 3_600_000);
+  const report = await archivePending(dir, KEYS, { maxPerRun: 1, http: fakeWayback(c).http, now: c.now, sleep: c.sleep });
+  assert.equal(report.due, 2);
+  assert.equal(read(dir, fresh).sources[0]?.archive?.status, "Y", "tried first, and saved");
+  assert.equal(read(dir, row).sources[0]?.archive, undefined, "the archive row waits its turn");
 });

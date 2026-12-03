@@ -164,8 +164,37 @@ test("results a run never writes are refused: a saved copy replaced, a future or
   // aaaaa6 was N, checked 2026-10-01: due again from 2026-10-31, not 19 days later.
   r.put(withArchive(get("20261201-aaaaa6"), 0, { status: "N", checked: "2026-10-20T00:00:00Z" }));
   r.commit("Forged: not due yet");
-  assert.match(r.check(impossible).join(" "), /doesn't try again until a month after its check/);
+  assert.match(r.check(impossible).join(" "), /changes a result before a run tries it again/);
   r.put(withArchive(get("20261201-aaaaa6"), 0, { status: "B", checked: "2026-11-05T00:00:00Z" }));
   r.commit("Archive: a month on");
   assert.deepEqual(r.check(impossible), [], "35 days after its check, a result for it is a run's");
+});
+
+test("a new story's N may be tried again an hour after its check, in its first two days on the site; a #! link's result is refused", () => {
+  const r = based();
+  const get = (id: string) => r.incidents.get(id) as Incident;
+  // aaaaa1 went on the site at 2026-12-01T09:00:00Z, the fixture's added.
+  r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "N", checked: "2026-12-01T10:00:05Z" }));
+  const first = r.commit("Archive: run 1");
+  assert.deepEqual(r.check(r.base), []);
+  r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "N", checked: "2026-12-01T10:30:00Z" }));
+  r.commit("Forged: half an hour on");
+  assert.match(r.check(first).join(" "), /changes a result before a run tries it again/);
+  r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "Y", url: snapshot(link(1)), checked: "2026-12-01T16:47:10Z" }));
+  r.commit("Archive: run 2");
+  assert.deepEqual(r.check(first), [], "the next run's answer");
+  // Checked after the story's first two days, an N waits a month.
+  r.put(withArchive(get("20261201-aaaaa2"), 0, { status: "N", checked: "2026-12-03T10:00:05Z" }));
+  const late = r.commit("Archive: run 9");
+  r.put(withArchive(get("20261201-aaaaa2"), 0, { status: "N", checked: "2026-12-03T16:47:10Z" }));
+  r.commit("Forged: the next run");
+  assert.match(r.check(late).join(" "), /changes a result before a run tries it again/);
+
+  const r2 = repo();
+  const bang = incident("20261201-bbbbb1", [{ url: "http://m.nbc12.com/#!/newsDetail/24026577" }]);
+  r2.put(bang);
+  const base = r2.commit("Base");
+  r2.put(withArchive(bang, 0, { status: "Y", url: snapshot("http://m.nbc12.com/#!/newsDetail/24026577"), checked: CHECKED }));
+  r2.commit("Forged: a #! copy");
+  assert.deepEqual(r2.check(base), [`${r2.path("20261201-bbbbb1")}: source 1: a run never tries a #! link: its copy would be of the site's front page`]);
 });

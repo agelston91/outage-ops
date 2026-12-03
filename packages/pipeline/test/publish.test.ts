@@ -47,8 +47,11 @@ function world() {
   return { s, reviewer, bot, intake, origin };
 }
 
-/** publish's dependencies on the reviewer's clone: real git, a fake npm (validate and build:data) and a fixed clock. */
-function using(w: ReturnType<typeof world>, opts: { validate?: number[]; build?: number; beforePush?: () => void } = {}) {
+/**
+ * publish's dependencies on the reviewer's clone: real git, a fake npm (validate and build:data) and a fixed clock.
+ * `beforePush` runs before each push, with the push's number from 0.
+ */
+function using(w: ReturnType<typeof world>, opts: { validate?: number[]; build?: number; beforePush?: (n: number) => void } = {}) {
   const printed: string[] = [];
   const scripts: string[] = [];
   const validate = [...(opts.validate ?? [])];
@@ -56,7 +59,7 @@ function using(w: ReturnType<typeof world>, opts: { validate?: number[]; build?:
   const deps: PublishDeps = {
     cwd: w.reviewer,
     git: (args, env) => {
-      if (args[0] === "push" && pushes++ === 0) opts.beforePush?.();
+      if (args[0] === "push") opts.beforePush?.(pushes++);
       return w.s.run(w.reviewer, args, env);
     },
     npm: (script) => {
@@ -174,9 +177,10 @@ test("when validate or build:data fails, nothing is committed", async () => {
 test("a push the bot beat is fetched, rebased and tried again; with nothing new, publish says so", async () => {
   const w = world();
   decide(w, "q-0000000002", '{"url":"https://b.example.com/2","reason":"duplicate"}');
-  const raced = using(w, { beforePush: () => w.intake(() => appendFileSync(join(w.bot, "data/rejected/2026-12.jsonl"), '{"url":"https://r.example.com/race"}\n'), "Intake: run 2") });
+  const raced = using(w, { beforePush: (n) => n === 0 && w.intake(() => appendFileSync(join(w.bot, "data/rejected/2026-12.jsonl"), '{"url":"https://r.example.com/race"}\n'), "Intake: run 2") });
   assert.equal(await publish([], raced.deps), 0, raced.printed.join("\n"));
-  assert.ok(raced.printed.some((l) => /^Push 1 of 3 failed/.test(l)), raced.printed.join("\n"));
+  // git's own reason, not the "To <url>" line it prints first.
+  assert.ok(raced.printed.some((l) => /^Push 1 of 3 failed \(! \[rejected\].*\); fetching and trying again\.$/.test(l)), raced.printed.join("\n"));
   assert.deepEqual(w.origin("log", "--format=%s", "main").trim().split("\n"), ["Publish: 3 December 2026", "Intake: run 2", "Seed"]);
   assert.match(onOrigin(w, "data/rejected/2026-12.jsonl") ?? "", /race[\s\S]*duplicate|duplicate[\s\S]*race/);
 
@@ -277,8 +281,90 @@ test("with a file left unmerged, a push that fails stops the run instead of a re
   w.intake(() => w.s.write(w.bot, "README.md", "Outage data, changed on main\n"), "A merged change");
   decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
   w.s.write(w.reviewer, "README.md", "Outage data, my own edit\n");
-  const raced = using(w, { beforePush: () => w.intake(() => appendFileSync(join(w.bot, "data/rejected/2026-12.jsonl"), '{"url":"https://r.example.com/race"}\n'), "Intake: run 2") });
+  const raced = using(w, { beforePush: (n) => n === 0 && w.intake(() => appendFileSync(join(w.bot, "data/rejected/2026-12.jsonl"), '{"url":"https://r.example.com/race"}\n'), "Intake: run 2") });
   assert.equal(await publish([], raced.deps), 1);
   assert.match(raced.printed.at(-1) ?? "", /^publish: the push failed .*the next try can't rebase while files are unmerged; your commit is still on main\. README\.md is unmerged/);
   assert.ok(!raced.printed.some((l) => /the rebase onto origin\/main stopped/.test(l)), "no conflict with the branch is claimed");
+});
+
+// From the review of T4.3 (3 December).
+
+test("publish stops on a branch that tracks another one: a card branch made from origin/main would push its own commits to main", async () => {
+  const w = world();
+  // As `git worktree add -b <card> <path> origin/main` makes it: the card branch tracks main.
+  w.s.git(w.reviewer, "switch", "--quiet", "-c", "card", "--track", "origin/main");
+  w.s.write(w.reviewer, "packages/x.ts", "export const x = 1;\n");
+  w.s.git(w.reviewer, "add", "packages/x.ts");
+  w.s.git(w.reviewer, "commit", "--quiet", "-m", "Card: code not yet reviewed");
+  decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
+  const { deps, printed, scripts } = using(w);
+  assert.equal(await publish([], deps), 1);
+  assert.equal(printed.at(-1), "publish: card tracks origin/main, so publishing here would push this branch's own commits to main: switch to main (git switch main) and publish from there.");
+  assert.deepEqual(scripts, [], "it stops before validate: nothing committed");
+  assert.equal(w.origin("log", "-1", "--format=%s", "main").trim(), "Seed");
+});
+
+test("publish pushes data only: commits on main that change anything outside data/ stop it before anything is committed", async () => {
+  const w = world();
+  w.s.write(w.reviewer, "README.md", "Outage data, edited and committed\n");
+  w.s.git(w.reviewer, "commit", "--quiet", "-am", "A change on main");
+  decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
+  const { deps, printed, scripts } = using(w);
+  assert.equal(await publish([], deps), 1);
+  assert.equal(printed.at(-1), "publish: main has commits that change files outside data/ (README.md), which reach origin/main only through a pull request: publish pushes data only. Nothing was committed.");
+  assert.deepEqual(scripts, []);
+  assert.equal(w.origin("log", "-1", "--format=%s", "main").trim(), "Seed");
+  assert.equal(w.s.git(w.reviewer, "log", "-1", "--format=%s").trim(), "A change on main");
+});
+
+test("publish never commits a deleted incident file or a change to the archive as released, and unstages data/ again", async () => {
+  const w = world();
+  rmSync(join(w.reviewer, INCIDENT));
+  w.s.write(w.reviewer, "data/raw/cs1/CyberSquirrel-map_data.csv", "saved again by a spreadsheet\n");
+  decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
+  const { deps, printed } = using(w);
+  assert.equal(await publish([], deps), 1);
+  assert.match(
+    printed.at(-1) ?? "",
+    /^publish: some changes under data\/ are never published, so nothing was committed \(data\/ is unstaged again\): D data\/incidents\/2026\/12\/20261202-aaaaaa\.json, A data\/raw\/cs1\/CyberSquirrel-map_data\.csv\. Incident files are never deleted/,
+  );
+  assert.equal(w.s.git(w.reviewer, "diff", "--cached", "--name-only").trim(), "", "nothing left staged");
+  assert.equal(w.s.git(w.reviewer, "log", "-1", "--format=%s").trim(), "Seed");
+  assert.equal(w.origin("log", "-1", "--format=%s", "main").trim(), "Seed");
+
+  // A file that moved folders (its date corrected) is no deletion: the same id is added.
+  const m = world();
+  m.s.write(m.reviewer, "data/incidents/2026/11/20261202-aaaaaa.json", readFileSync(join(m.reviewer, INCIDENT), "utf8"));
+  rmSync(join(m.reviewer, INCIDENT));
+  const moved = using(m);
+  assert.equal(await publish([], moved.deps), 0, moved.printed.join("\n"));
+  assert.ok(onOrigin(m, "data/incidents/2026/11/20261202-aaaaaa.json"));
+});
+
+test("when the rebase stops on decided queue files and something else, the advice says which to git rm and which to fix", async () => {
+  const w = world();
+  w.intake(() => {
+    w.s.write(w.bot, "data/queue/q-0000000001.json", queueItem("q-0000000001", ["https://a.example.com/1", "https://a.example.com/late"]));
+    w.s.write(w.bot, INCIDENT, '{\n  "title": "Squirrel cuts power to 900"\n}\n');
+  });
+  decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
+  w.s.write(w.reviewer, INCIDENT, '{\n  "title": "Squirrel cuts power to 1,200"\n}\n');
+  const { deps, printed } = using(w);
+  assert.equal(await publish([], deps), 1);
+  assert.match(
+    printed.at(-1) ?? "",
+    /Resolve it by hand: git pull --rebase --autostash -X no-renames, then git rm data\/queue\/q-0000000001\.json \(your decisions stand\), fix data\/incidents\/2026\/12\/20261202-aaaaaa\.json and git add it, git rebase --continue, then npm run publish again\.$/,
+  );
+});
+
+test("a push refused every time says so once, without promising another try", async () => {
+  const w = world();
+  decide(w, "q-0000000002", '{"url":"https://b.example.com/2","reason":"duplicate"}');
+  const raced = using(w, { beforePush: (n) => w.intake(() => appendFileSync(join(w.bot, "data/rejected/2026-12.jsonl"), `{"url":"https://r.example.com/race-${n}"}\n`), `Intake: race ${n}`) });
+  assert.equal(await publish([], raced.deps), 1);
+  const fails = raced.printed.filter((l) => l.startsWith("Push "));
+  assert.equal(fails.length, 3, raced.printed.join("\n"));
+  assert.match(fails[2] ?? "", /^Push 3 of 3 failed \(! \[rejected\] HEAD -> main \(fetch first\); error: failed to push some refs to .*\)\.$/);
+  assert.doesNotMatch(fails[2] ?? "", /trying again/, "the last one promises nothing");
+  assert.equal(raced.printed.at(-1), "publish: the push failed 3 times; your commit is still on main. Run npm run publish again.");
 });

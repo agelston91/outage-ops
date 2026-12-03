@@ -133,6 +133,11 @@ export type CaptureStatus = {
   status: "success" | "pending" | "error";
   /** The capture's Wayback timestamp, on success. */
   timestamp?: string;
+  /**
+   * The page the capture is of, on success: SPN2's original_url, which "contains the final URL after following
+   * potential redirects" (SPN2's docs), so a link that redirects names where it led.
+   */
+  finalUrl?: string;
   /** SPN2's reason, on error: error:not-found, error:blocked and so on. */
   statusExt?: string;
   message?: string;
@@ -153,13 +158,35 @@ export async function pollCapture(jobId: string, keys: IaKeys, http: HttpGet = d
   if (body.status === "pending") return { status: "pending" };
   if (body.status === "success") {
     const timestamp = typeof body.timestamp === "string" && TIMESTAMP.test(body.timestamp) ? body.timestamp : undefined;
-    return { status: "success", ...(timestamp ? { timestamp } : {}) };
+    // Not cut to clean()'s 300 characters: a link can be longer, and sameLink compares the whole of it.
+    const finalUrl = typeof body.original_url === "string" && body.original_url.length <= 2_000 ? body.original_url.replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim() : "";
+    return { status: "success", ...(timestamp ? { timestamp } : {}), ...(finalUrl ? { finalUrl } : {}) };
   }
   if (body.status === "error") {
     const message = clean(body.message);
     return { status: "error", statusExt: statusExtOf(body.status_ext), ...(message ? { message } : {}) };
   }
   throw new Error(`Save Page Now status: unexpected status ${JSON.stringify(clean(String(body.status)))}`);
+}
+
+/**
+ * Whether a capture of `final` is a copy of the link `url`: the same page, its scheme, a leading "www." or "m." and a
+ * trailing slash aside, or the same page with a slug added to its path (/article/50123 to
+ * /article/50123/squirrel-causes-outage). Anything else is another page: the site's front page, a section, another
+ * site or another story's query, where a redirect sends a story that is gone. Its snapshot link would replay that
+ * redirect, so a run gives it N, never a Y.
+ */
+export function sameLink(url: string, final: string): boolean {
+  const parts = (s: string) => {
+    if (!URL.canParse(s)) return undefined;
+    const u = new URL(s);
+    if (u.protocol !== "http:" && u.protocol !== "https:") return undefined;
+    return { host: u.hostname.replace(/^(www|m)\./, ""), port: u.port, path: u.pathname.replace(/\/+$/, ""), query: u.search };
+  };
+  const a = parts(url);
+  const b = parts(final);
+  if (!a || !b || a.host !== b.host || a.port !== b.port || a.query !== b.query) return false;
+  return a.path === b.path || (a.path !== "" && b.path.startsWith(`${a.path}/`));
 }
 
 /** A capture's outcome as the source's Wayback code: success is Y, a site that blocks archiving B, anything else N. */
@@ -171,8 +198,9 @@ export function toArchiveStatus(r: CaptureStatus): "Y" | "B" | "N" {
 
 /**
  * SPN2's reason when the page's own site sends Save Page Now a 429 (SPN2's docs): about that host, not about us. The
- * link gets N with the time it was checked, so it waits a month like any page not saved, and the host's other links
- * wait for the next run. Stopping the run on it held the whole backlog behind one refusing site (twitter.com).
+ * link gets N with the time it was checked, like any page not saved (a new story's N comes back on the next run, any
+ * other a month later), and the host's other links wait for the next run. Stopping the run on it held the whole
+ * backlog behind one refusing site (twitter.com); leaving the link due would put it at the head of every run.
  */
 export const HOST_REFUSES = "error:too-many-requests";
 
@@ -181,8 +209,10 @@ export const STOPS_THE_RUN = new Set(["error:user-session-limit", "error:max-dai
 
 /**
  * SPN2 reasons that say nothing about the page: SPN2's own trouble, or limits that pass (the link's captures for the
- * day, the host's bandwidth). The source stays as it was and is tried on the next run. Every other reason is an
- * answer about the page.
+ * day, the host's bandwidth). The source stays as it was and is tried on the next run, and the run holds off the
+ * link's site until then. Every other reason is an answer about the page, error:browsing-timeout too: like
+ * error:soft-time-limit-exceeded, it is most often a page too heavy for SPN2's browser, and as no answer it would
+ * stand at the head of every run.
  */
 export const NOT_ABOUT_THE_PAGE = new Set([
   ...STOPS_THE_RUN,
@@ -194,6 +224,7 @@ export const NOT_ABOUT_THE_PAGE = new Set([
   "error:job-failed",
   "error:capture-location-error",
   "error:cannot-fetch",
+  "error:proxy-error",
   "error:blocked-client-ip",
   "error:unknown",
 ]);

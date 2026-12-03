@@ -558,8 +558,8 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - `checkAvailability(url: string, http?: HttpGet): Promise<{ archived: boolean; snapshotUrl?: string }>`, using the Wayback availability API (confirm its current URL in archive.org's docs)
 - `submitCapture(url: string, keys: IaKeys, http?: HttpGet): Promise<{ jobId: string }>`: POST to `https://web.archive.org/save` with the header `Authorization: LOW <access>:<secret>`
 - `pollCapture(jobId: string, keys: IaKeys, http?: HttpGet): Promise<{ status: 'success' | 'pending' | 'error'; timestamp?: string; statusExt?: string }>`, reading `https://web.archive.org/save/status/<jobId>`
-- `toArchiveStatus(r): 'Y' | 'B' | 'N'`: success → Y with `https://web.archive.org/web/<timestamp>/<url>`; `error:blocked` or `error:blocked-url` → B; anything else → N, retried next run
-- `archivePending(dataDir: string, keys: IaKeys, opts: { maxPerRun: number }): Promise<ArchiveReport>`: sources not yet Y, B or E; at most 7 captures a minute; the run stops on `error:too-many-requests` or HTTP 429
+- `toArchiveStatus(r): 'Y' | 'B' | 'N'`: success → Y with `https://web.archive.org/web/<timestamp>/<url>`; `error:blocked` or `error:blocked-url` → B; anything else → N, retried as "Ruled after the review" below says
+- `archivePending(dataDir: string, keys: IaKeys, opts: { maxPerRun: number }): Promise<ArchiveReport>`: sources not yet Y, B or E; at most 7 captures a minute; the run stops on archive.org's HTTP 429 (a site's own `error:too-many-requests` is ruled below)
 
 **Types:** `IaKeys = { access: string; secret: string }`; `ArchiveReport = { checked: number; saved: number; blocked: number; failed: number; stoppedEarly: boolean }`.
 
@@ -567,7 +567,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Tests** (fake http and fake timers): success gives Y and the snapshot link; `error:blocked` gives B; a 429 gives N and stops the run; captures are at least 8.6 seconds apart.
 
-**Added (DESIGN.md, Link rot: "B, E and N retried monthly"):** every try sets the source's `archive.checked`; B and E are tried again once `checked` is a month old, and N on the next run, then monthly with them.
+**Added (DESIGN.md, Link rot: "B, E and N retried monthly"):** every try sets the source's `archive.checked`; B and E are tried again once `checked` is a month old, and N on the next run, then monthly with them (ruled below: the next run is for a new story's N).
 
 **Added from the Phase 5 check** (3 December 2026; it replaces the archive step in intake.yml above):
 
@@ -576,6 +576,15 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - Archive writes never touch `updated` or `added`.
 - `checkAvailability(url, http?, { timestamp? })` returns the capture's status and timestamp. Only a status-200 capture counts as saved; an error field, a 5xx or a timeout throws, so the caller tries again later (captures of 404s and redirects would otherwise show as saved, and T5.6 would mark live leads dead after one failed lookup).
 - `publish` fetches and rebases before pushing (the bot pushes every 6 hours) and keeps a reviewer's deletion of a queue file on a modify/delete conflict, as intake's commit job does (cbbd50b). It stages the whole data/ folder, runs validate first, prints build:data's output with its warnings, and stops only on errors (T5.3's size check warns there; T5.4 adds data/official/).
+
+**Ruled after the review** (3 December 2026: the parent session's review of the build; the lines above point here):
+
+- An N is an answer about the page (gone, refused, too slow) and waits a month, as B and E do, except a new story's: an N checked in its story's first two days on the site (its incident's `added`) is tried again on the next run. Trying every N again on the next run would spend each run's captures on pages that are gone; archive rows, which have no `added`, are the backlog. DESIGN.md's Link rot row says so.
+- A site's own `error:too-many-requests` gives that link N, and the site's other links wait for the next run. Only archive.org's 429 and SPN2's limits on us (`error:user-session-limit`, the daily bandwidth) stop the run: stopping on one site's refusal held the whole backlog behind it.
+- No answer (archive.org's 5xx or a timeout, a failed availability lookup, a capture still pending after 3 minutes, SPN2's own trouble such as `error:proxy-error`) leaves the source due and holds off its site for the rest of the run, so the three silent links in a row that stop a run are three sites.
+- A success is a Y only when it is a capture of the link itself: SPN2's `original_url` is the page after redirects, and a story that is gone redirects to the site's front page. Anything else is N.
+- `#!` links are never tried: their story is in the fragment, which the Wayback Machine drops, so the copy would be the front page.
+- `publish` publishes data only: it stops on a branch that tracks another one (a card branch made from `origin/main` tracks main) and on commits that change anything outside `data/`, and it never commits a deleted incident file or a change to `data/raw/cs1/`.
 
 **Done when:** a published test incident's source shows status Y with a working snapshot link after the next scheduled run.
 

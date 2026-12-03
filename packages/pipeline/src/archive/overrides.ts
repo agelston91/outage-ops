@@ -48,18 +48,33 @@ export const isTime = (s: string) => {
 
 /** How long a source that wasn't saved (B, E or N) waits before it is tried again. */
 export const RETRY_AFTER_MS = 30 * 86_400_000;
+/**
+ * A new story's first days on the site (from its incident's `added`): an N checked in them is tried again on the next
+ * run, so a page that failed for a moment just after it was approved gets those runs, while one that is gone costs a
+ * few captures, not a month of them. Archive rows have no `added`, so their Ns wait RETRY_AFTER_MS, as B does.
+ */
+export const NEW_STORY_MS = 2 * 86_400_000;
+/** How soon such an N is due again: the next run (runs are six hours apart), never twice in one run. */
+export const RETRY_SOON_MS = 3_600_000;
+
+/** Whether this N was checked in its story's first two days on the site (NEW_STORY_MS), so the next run tries it again. */
+export function soonAgain(archive: Archive | undefined, added: string | undefined): boolean {
+  if (archive?.status !== "N" || !archive.checked || added === undefined) return false;
+  const since = Date.parse(archive.checked) - Date.parse(added);
+  return Number.isFinite(since) && since >= 0 && since < NEW_STORY_MS;
+}
 
 /**
- * Whether a source is due at `now`: never checked here, or checked over 30 days ago and not saved. A Y is never due.
- * The run picks its sources by this; the commit job's check refuses a result for a source that wasn't due when it
- * says it was checked.
+ * Whether a source is due at `now`: never checked here, or not saved and checked long enough ago: an hour for a new
+ * story's N (soonAgain, given its incident's `added`), 30 days otherwise. A Y is never due. The run picks its sources
+ * by this; the commit job's check refuses a result for a source that wasn't due when it says it was checked.
  */
-export function isDue(archive: Archive | undefined, now: number): boolean {
+export function isDue(archive: Archive | undefined, now: number, added?: string): boolean {
   if (!archive) return true;
   if (archive.status === "Y") return false;
   if (!archive.checked) return true;
   const at = Date.parse(archive.checked);
-  return !Number.isFinite(at) || now - at >= RETRY_AFTER_MS;
+  return !Number.isFinite(at) || now - at >= (soonAgain(archive, added) ? RETRY_SOON_MS : RETRY_AFTER_MS);
 }
 
 /** The archive field a line gives its source. */

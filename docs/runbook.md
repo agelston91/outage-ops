@@ -78,10 +78,10 @@ The workflow has two jobs. `intake` installs the dependencies and reads pages fr
 
 ## The Claude API key
 
-News intake (`npm run intake`) and the extractor's evaluation (`npm run eval:extract`) read articles with the Claude API, which needs `ANTHROPIC_API_KEY` in the process's environment. Keep the key out of the repository and out of chat. On Windows it is a user variable (`setx ANTHROPIC_API_KEY "<key>"` once, in your own terminal); hand it to one command only:
+News intake (`npm run intake`) and the extractor's evaluation (`npm run eval:extract`) read articles with the Claude API, which needs `ANTHROPIC_API_KEY` in the process's environment. Keep the key out of the repository and out of chat. On Windows it is a user variable (`setx ANTHROPIC_API_KEY "<key>"` once, in your own terminal); hand it to one command only (in Windows PowerShell as `npm.cmd`, since its default execution policy refuses `npm`):
 
 ```powershell
-$env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User"); npm run eval:extract; Remove-Item Env:ANTHROPIC_API_KEY
+$env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User"); npm.cmd run eval:extract; Remove-Item Env:ANTHROPIC_API_KEY
 ```
 
 A run with a wrong key stops at its first article and exits 1.
@@ -133,17 +133,25 @@ To try the desk without touching the real queue, copy `data/` (it needs `queue/`
 
 ## Archiving sources
 
-`.github/workflows/archive.yml` saves a Wayback Machine copy of every published incident's sources, so an outage can still be checked after the story's page goes. It runs `npm run archive` every six hours at 47 minutes past, on `main`, and whenever you start it (Actions, Archive, Run workflow; its `max` box sets how many links a run tries, 50 by default). For each source due, it asks the Wayback Machine's availability API for a copy of the page as it was when the story ran, and otherwise has Save Page Now capture it, at most 7 captures a minute. The source's code then says what happened: Y with the copy's link, B when the site blocks archiving, N when the page couldn't be saved (gone, refused, too slow). B, E and N are tried again a month after they were checked; a Y is final. A run that gets no answer about a page (archive.org's 429 or 5xx, a timeout, a capture still pending after three minutes) leaves the source as it was for the next run, and archive.org's 429 stops the run. A site that refuses Save Page Now itself (its error:too-many-requests) gets N for that link, tried again in a month, and the site's other links wait for the next run.
+`.github/workflows/archive.yml` saves a Wayback Machine copy of every published incident's sources, so an outage can still be checked after the story's page goes. It runs `npm run archive` every six hours at 47 minutes past, on `main`, and whenever you start it (Actions, Archive, Run workflow; its `max` box sets how many links a run tries, 50 by default). For each source due, it asks the Wayback Machine's availability API for a copy of the page as it was when the story ran, and otherwise has Save Page Now capture it, at most 7 captures a minute. The source's code then says what happened: Y with the copy's link, B when the site blocks archiving, N when the page couldn't be saved (gone, refused, too slow, or a link that now leads to another page, as a story that is gone leads to the site's front page: a capture is a copy only when it is of the link itself). B, E and N are tried again a month after they were checked, except a new story's N: one checked in its first two days on the site is tried again on the next run. A Y is final. A run that gets no answer about a page (archive.org's 429 or 5xx, a lookup that failed, a timeout, a capture still pending after three minutes, Save Page Now's own trouble) leaves the source as it was for the next run, and holds off that site's other links until then. archive.org's 429 stops the run, and so do three links in a row without an answer. A site that refuses Save Page Now itself (its error:too-many-requests) gets N for that link, and the site's other links wait for the next run. A `#!` link (old mobile sites keep the story after the `#`) is never tried: its copy would be the site's front page, so it keeps CS1's code.
 
 - **The keys:** the repository secrets `IA_ACCESS_KEY` and `IA_SECRET_KEY` (Settings, Secrets and variables, Actions): the owner's archive.org keys, from <https://archive.org/account/s3.php>. A run without them fails at once; one whose keys are refused stops at its first capture and fails.
 - **What it commits:** each source's `archive` field in the incident files (never `updated` or `added`), and for archive rows a line in `data/overrides/archive.csv`, which `npm run migrate:cs1` applies, so a migration keeps the results. As with intake, the job that runs npm can only read; the commit job runs no npm code, refuses a patch that changes anything else, and pushes as `outage-ops-bot` after rebasing onto `main`. If an incident changed on `main` while the run was capturing, the run's results are dropped, and the next run finds its captures through the availability API. After each push the commit job starts a deploy (a push made with the workflow's token starts none by itself), so the copies' links show within minutes; if starting it fails, the run warns and the daily deploy shows them.
-- **The first runs:** 461 sources (452 links) are due at first: CS1's 208 B, 59 E and 138 N, untried since 2020, and 56 links CS1 never checked. At 50 links a run that takes two or three days. New stories' sources go first, so a story published today is saved on the next run.
+- **The first runs:** 483 sources (474 links) are due at first: the 26 sources of the 24 backfill leads approved on 3 December, tried first, then CS1's 205 B, 59 E and 137 N, untried since 2020, and 56 sources CS1 never checked (4 more are `#!` links). At 50 links a run that takes two or three days. New stories' sources go first, so a story published today is saved on the next run.
 - **A failing run:** a run fails, and GitHub emails you, when a key is missing or refused, or when it tried sources and got no answer at all, as when archive.org refuses the runner. It still commits what it saved. In December 2026 web.archive.org answered 429 to every page request from the owner's machine while the availability API answered; if GitHub's runners meet the same, each run stops at its first capture and its summary says so.
 - **When the schedule stops:** GitHub switches it off after 60 days without activity, as it does intake: Actions, Archive, Enable workflow, or `gh workflow enable archive.yml`.
-- **By hand:** it makes real captures, so keep a run small, hand it the keys alone, then publish what it changed (`npm run publish`). The keys come from your user variables, set once in your own terminal with `setx IA_ACCESS_KEY "<access key>"` and `setx IA_SECRET_KEY "<secret>"` (from <https://archive.org/account/s3.php>), as for the Claude key:
+- **By hand:** it makes real captures, so keep a run small. The simple way is the workflow itself: Actions, Archive, Run workflow, with max 5. It waits for a scheduled run to finish, and commits its own results. A run on your computer would try the same first links as a scheduled run, so its results would conflict with the bot's: if you need one, check that no Archive run is in progress (Actions, Archive), pull first, hand it the keys alone, then publish what it changed. The keys come from your user variables, set once in your own terminal with `setx IA_ACCESS_KEY "<access key>"` and `setx IA_SECRET_KEY "<secret>"` (from <https://archive.org/account/s3.php>), as for the Claude key. In Windows PowerShell, type `npm.cmd`: its default execution policy refuses `npm` (npm.ps1).
 
 ```powershell
-$env:IA_ACCESS_KEY = [Environment]::GetEnvironmentVariable("IA_ACCESS_KEY", "User"); $env:IA_SECRET_KEY = [Environment]::GetEnvironmentVariable("IA_SECRET_KEY", "User"); npm run archive -- --max 5; Remove-Item Env:IA_ACCESS_KEY, Env:IA_SECRET_KEY
+git pull --rebase --autostash -X no-renames
+```
+
+```powershell
+$env:IA_ACCESS_KEY = [Environment]::GetEnvironmentVariable("IA_ACCESS_KEY", "User"); $env:IA_SECRET_KEY = [Environment]::GetEnvironmentVariable("IA_SECRET_KEY", "User"); npm.cmd run archive -- --max 5; Remove-Item Env:IA_ACCESS_KEY, Env:IA_SECRET_KEY
+```
+
+```powershell
+npm.cmd run publish
 ```
 
 ## Roll back
