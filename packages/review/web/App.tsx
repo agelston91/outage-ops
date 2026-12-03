@@ -7,7 +7,7 @@ import type { QueueEntry, View } from "../shared/input.ts";
 import { ApiError, approve, getMeta, getQueue, reject, rejectMany } from "./api.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
-import { clockSeconds, pauseClock, resumeClock, startClock } from "./clock.ts";
+import { clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock } from "./clock.ts";
 import type { Clock } from "./clock.ts";
 import { bulkTimes, nextAfter, pruneMarks, unmark } from "./marks.ts";
 import type { Marks } from "./marks.ts";
@@ -35,9 +35,6 @@ const KEYS: [string, string][] = [
   ["?", "show or hide these keys"],
   ["Esc", "cancel"],
 ];
-
-/** How long a card must have been on screen before A approves it: a double tap can't approve the card that slides in. */
-const MIN_SHOWN_MS = 400;
 
 /**
  * What a reject acts on, fixed when R is pressed: the marked cards, or the card shown (`key`: the card on screen
@@ -176,7 +173,7 @@ export function App() {
   const doApprove = () => {
     if (!current || sending.current) return;
     // The card must be the one committed to the screen, and for long enough.
-    if (clock.current.key !== cardKey(current) || secondsOn(current) * 1000 < MIN_SHOWN_MS) {
+    if (!shownLongEnough(clock.current, cardKey(current), performance.now())) {
       setStatus("That card has only just appeared: read it, then press A again.");
       return;
     }
@@ -239,7 +236,14 @@ export function App() {
     const { qid, version } = current;
     const next = new Map(markedNow.current);
     if (next.has(qid)) next.delete(qid);
-    else next.set(qid, { version, seconds: secondsOn(current) });
+    else {
+      // As for A: a doubled X mustn't mark the card that slides in, which a bulk reject would then reject unseen.
+      if (!shownLongEnough(clock.current, cardKey(current), performance.now())) {
+        setStatus("That card has only just appeared: read it, then press X again.");
+        return;
+      }
+      next.set(qid, { version, seconds: secondsOn(current) });
+    }
     markedNow.current = next;
     setMarked(next);
     move(1);

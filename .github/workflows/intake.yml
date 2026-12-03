@@ -175,6 +175,9 @@ jobs:
           # A queue file a reviewer decided, and so deleted, while this run added an article to it: the decision
           # stands. When every conflict of the rebase is one of those, keep_decisions keeps the deletions and carries
           # on, and the summary lists the articles this run had added to them. Any other conflict stops the rebase.
+          # The rebase runs without rename detection: an approved item's incident shares most of a large queue file's
+          # lines, and taken for a rename, the deletion would become a conflict in the incident file (or a clean merge
+          # of this run's article into it) instead of the delete the reviewer made.
           keep_decisions() {
             local conflicts path
             conflicts="$(git status --porcelain=v1 --untracked-files=no | grep -E '^(DD|AU|UD|UA|DU|AA|UU) ' || true)"
@@ -207,7 +210,7 @@ jobs:
           for attempt in 1 2 3; do
             decided=()
             git fetch --quiet origin "${GITHUB_REF_NAME}"
-            if git -c core.hooksPath=/dev/null rebase --quiet FETCH_HEAD || keep_decisions; then
+            if git -c core.hooksPath=/dev/null rebase --quiet -X no-renames FETCH_HEAD || keep_decisions; then
               ahead="$(git rev-list --count FETCH_HEAD..HEAD)"
               if [ "${ahead}" = "0" ]; then
                 echo "This run's files are already on ${GITHUB_REF_NAME}."

@@ -256,17 +256,22 @@ test("a year file over the size limit gives a warning naming it", async () => {
   assert.match(summary.warnings[0] ?? "", /years\/2018\.geojson/);
 });
 
-test("on the archive, the stats total equals the published count and deaths equal 8", async () => {
+test("on the real data, the stats count every published incident, and the archive's own fires and deaths stay 154 and 8", async () => {
   const dataDir = here("../../../data/");
-  const published = listJsonFiles(join(dataDir, "incidents")).filter(
-    (f) => JSON.parse(readFileSync(f, "utf8")).status === "published",
-  ).length;
+  // Counted from the files, so outages approved at the desk never break the test; only the archive's figures are fixed.
+  const published = listJsonFiles(join(dataDir, "incidents"))
+    .map((f) => JSON.parse(readFileSync(f, "utf8")) as { status: string; origin: string; fire?: boolean; deaths?: number })
+    .filter((i) => i.status === "published");
+  const archive = published.filter((i) => i.origin === "cs1");
+  const deaths = (list: typeof published) => list.reduce((n, i) => n + (i.deaths ?? 0), 0);
   const { summary, outDir } = await build({ dataDir, referenceDir: join(dataDir, "reference") });
   const stats = readJson(outDir, "stats.json");
-  assert.equal(stats.total, published);
-  assert.equal(summary.total, published);
-  assert.equal(stats.deaths, 8);
-  assert.equal(stats.fires, 154);
+  assert.equal(stats.total, published.length);
+  assert.equal(summary.total, published.length);
+  assert.equal(stats.fires, published.filter((i) => i.fire === true).length);
+  assert.equal(stats.deaths, deaths(published));
+  assert.equal(archive.filter((i) => i.fire === true).length, 154, "the archive's fires");
+  assert.equal(deaths(archive), 8, "the archive's deaths");
   assert.ok(existsSync(join(outDir, "years/1937.geojson")));
   assert.deepEqual(summary.warnings, []);
   // T2.7: the map loads whole year files, so the largest must stay under 1 MB gzipped.

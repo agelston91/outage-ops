@@ -19,3 +19,9 @@ export const resumeClock = (c: Clock, now: number): Clock => (c.since !== undefi
 /** The seconds the card `key` has been seen, at most MAX_SECONDS; 0 for any other card. */
 export const clockSeconds = (c: Clock, key: string, now: number): number =>
   c.key !== key ? 0 : Math.min(MAX_SECONDS, (c.seenMs + (c.since === undefined ? 0 : now - c.since)) / 1000);
+
+/** How long a card must have been in sight before A approves or X marks it: a doubled key can't act on the card that slides in. */
+export const MIN_SHOWN_MS = 400;
+
+/** True once the card `key` is the one the clock is on and has been in sight for MIN_SHOWN_MS. */
+export const shownLongEnough = (c: Clock, key: string, now: number): boolean => c.key === key && clockSeconds(c, key, now) * 1000 >= MIN_SHOWN_MS;
