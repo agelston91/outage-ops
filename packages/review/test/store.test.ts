@@ -472,9 +472,85 @@ test("a reject undone by hand, its rejected lines taken out, no longer counts; t
   const rejectedLog = join(dir, "rejected", "2026-12.jsonl");
   await store.reject(q.qid, "not_outage", "Ann", { now });
   writeFileSync(join(dir, "queue", `${q.qid}.json`), stableJson(q));
-  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 409 && /To undo it instead, take the lines for q-[0-9a-f]{10} out of data\/rejected\/2026-12\.jsonl\.$/.test(e.message));
+  await assert.rejects(
+    store.approve(q.qid, draftIncident(q), "Ann", { now }),
+    (e: unknown) => e instanceof StoreError && e.status === 409 && /To undo it instead, take the lines for q-[0-9a-f]{10} out of data\/rejected\/2026-12\.jsonl\. Its review line can stay: the next decision's line wins\.$/.test(e.message),
+  );
   // Undone: the rejected lines go (the review line stays, as the log only gains lines).
   writeFileSync(rejectedLog, readFileSync(rejectedLog, "utf8").split("\n").filter((l) => !l.includes(q.qid)).join("\n"));
   assert.match(await store.approve(q.qid, draftIncident(q), "Ann", { now }), /^20261201-/);
   void r;
+});
+
+test("a decision made after one undone by hand writes its own review line, which wins", async () => {
+  const [q, b] = [item(92), item(93)];
+  const dir = dataDir(q, b);
+  const store = makeStore(dir);
+  const log = join(dir, "reviews", "2026-12.jsonl");
+  const rejectedLog = join(dir, "rejected", "2026-12.jsonl");
+  const undo = (x: QueueItem) => {
+    // As the runbook says: the queue file back, and its lines out of the rejected log.
+    writeFileSync(join(dir, "queue", `${x.qid}.json`), stableJson(x));
+    writeFileSync(rejectedLog, readFileSync(rejectedLog, "utf8").split("\n").filter((l) => !l.includes(x.qid)).join("\n"));
+  };
+  await store.reject(q.qid, "not_enough_info", "Ann", { now, seconds: 5 });
+  undo(q);
+  await store.reject(q.qid, "not_outage", "Ann", { now: new Date("2026-12-03T11:00:00Z"), seconds: 9 });
+  const mine = () => jsonl(log).filter((l) => l.qid === q.qid);
+  assert.deepEqual(
+    mine().map((l) => [l.reason, l.seconds]),
+    [
+      ["not_enough_info", 5],
+      ["not_outage", 9],
+    ],
+    "the second reject is logged, and as the later line it wins",
+  );
+  assert.ok(jsonl(rejectedLog).filter((l) => l.qid === q.qid).every((l) => l.reason === "not_outage"));
+  // A bulk reject after an undo, the same.
+  undo(q);
+  await store.rejectMany([{ qid: q.qid, version: versionOf(stableJson(q)), seconds: 3 }, { qid: b.qid, version: versionOf(stableJson(b)), seconds: 4 }], "duplicate", "Ann", { now: new Date("2026-12-03T12:00:00Z") });
+  assert.deepEqual(mine().map((l) => l.reason), ["not_enough_info", "not_outage", "duplicate"]);
+  assert.equal(jsonl(log).filter((l) => l.qid === b.qid).length, 1);
+});
+
+test("a reject whose review line can't be written takes its rejected lines back, alone or in bulk", async () => {
+  const [q, r, s] = [item(94), item(95), item(96)];
+  const dir = dataDir(q, r, s);
+  // A folder where the month's log should be: reading it fails, as a locked file would.
+  mkdirSync(join(dir, "reviews", "2026-12.jsonl"), { recursive: true });
+  const rejectedLog = join(dir, "rejected", "2026-12.jsonl");
+  await assert.rejects(makeStore(dir).reject(q.qid, "not_outage", "Ann", { now }));
+  assert.equal(existsSync(rejectedLog), false, "no rejected lines without their review line");
+  assert.equal(existsSync(join(dir, "queue", `${q.qid}.json`)), true);
+  // A rejected log that was there already is put back as it was.
+  mkdirSync(join(dir, "rejected"), { recursive: true });
+  const earlier = '{"at":"2026-12-01T00:00:00Z","by":"Ann","canonical":"https://other.example/a","qid":"q-0000000001","reason":"not_outage","title":"Another story","url":"https://other.example/a"}\n';
+  writeFileSync(rejectedLog, earlier);
+  await assert.rejects(makeStore(dir).rejectMany([{ qid: r.qid }, { qid: s.qid }], "duplicate", "Ann", { now }));
+  assert.equal(readFileSync(rejectedLog, "utf8"), earlier);
+  assert.equal(existsSync(join(dir, "queue", `${r.qid}.json`)) && existsSync(join(dir, "queue", `${s.qid}.json`)), true);
+});
+
+test("on a desk run on a copy, the 409 names the copy's own files and calls nothing published", async () => {
+  const [a, b] = [item(97), item(98)];
+  const dir = dataDir(a, b);
+  const store = makeStore(dir, undefined, { copy: true });
+  const message = async (p: Promise<unknown>) => {
+    try {
+      await p;
+    } catch (e) {
+      return (e as Error).message;
+    }
+    return "";
+  };
+  await store.approve(a.qid, draftIncident(a), "Ann", { now });
+  writeFileSync(join(dir, "queue", `${a.qid}.json`), stableJson(a));
+  const approved = await message(store.reject(a.qid, "not_outage", "Ann", { now }));
+  assert.ok(approved.includes(`To keep it, delete ${join(dir, "queue", `${a.qid}.json`)}`), approved);
+  assert.doesNotMatch(approved, /published|data\/queue/);
+  await store.reject(b.qid, "not_outage", "Ann", { now });
+  writeFileSync(join(dir, "queue", `${b.qid}.json`), stableJson(b));
+  const rejected = await message(store.approve(b.qid, draftIncident(b), "Ann", { now }));
+  assert.ok(rejected.includes(`out of ${join(dir, "rejected", "2026-12.jsonl")}`), rejected);
+  assert.doesNotMatch(rejected, /data\/rejected/);
 });

@@ -364,11 +364,12 @@ if (isMainModule(import.meta.url)) {
     const reviewer = gitUserName(root);
     // npm runs scripts from the repo's root; INIT_CWD is where the command was typed.
     const { dataDir, port } = deskArgs(process.argv.slice(2), root, process.env.INIT_CWD ?? process.cwd(), process.env);
-    const store = makeStore(dataDir);
-    store.prepare();
-    // OO_DESK_MAP_STYLE: another style URL, or "offline" (the browser tests).
     // By the real folder, not the path's spelling: on Windows c:\ and C:\ are one folder, and so is a junction to it.
     const copy = !sameFolder(dataDir, join(root, "data"));
+    // On a copy, the store's messages name the copy's files, never the repo's data/.
+    const store = makeStore(dataDir, undefined, { copy });
+    store.prepare();
+    // OO_DESK_MAP_STYLE: another style URL, or "offline" (the browser tests).
     const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist"), port, mapStyle: process.env.OO_DESK_MAP_STYLE || DEFAULT_MAP_STYLE, data: { dir: dataDir, copy } });
     // The branch only for the repo's own data: a copy given with --data-dir is no checkout's.
     const checkout = copy ? undefined : checkoutOf(root);

@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import type { Dirent } from "node:fs";
 import { mkdir, readFile, readdir } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { CAUSES, ID_PATTERN, IncidentInputSchema, QueueItemSchema, REJECT_REASONS, ReviewLineSchema, incidentId, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident, IncidentInput, QueueItem, RejectReason, ReviewLine } from "@oo/schema";
 import { canonicalUrl } from "@oo/pipeline/intake/canonical";
@@ -139,6 +139,15 @@ const reviewKey = (v: unknown) => {
   const l = v as Partial<ReviewLine>;
   return l.qid === undefined ? undefined : `${l.qid} ${l.decision} ${l.id ?? ""}`;
 };
+/**
+ * The key a decision's review line is written under: reviewKey when the call finishes a decision already logged (its
+ * line is there, so it isn't written twice), none otherwise. A decision made after one undone by hand gets its own
+ * line, and as the later line it wins.
+ */
+const reviewKeyWhen = (finishing: (qid: string) => boolean) => (v: unknown) => {
+  const qid = (v as Partial<ReviewLine>).qid;
+  return typeof qid === "string" && finishing(qid) ? reviewKey(v) : undefined;
+};
 const rejectedKey = (v: unknown) => {
   const l = v as Partial<RejectedLine>;
   return l.qid === undefined ? undefined : `${l.qid} ${l.canonical}`;
@@ -154,13 +163,21 @@ function sameIncident(text: string, incident: Incident): boolean {
   }
 }
 
-export function makeStore(dataDir: string, referenceDir = join(dataDir, "reference")): Store {
+/**
+ * `copy`: the folder is a copy of the repo's data (`npm run review -- --data-dir <copy>`), so the desk's messages name
+ * its files in full, never the repo's data/ (where the same qids are real cards), and call nothing published.
+ */
+export function makeStore(dataDir: string, referenceDir = join(dataDir, "reference"), opts: { copy?: boolean } = {}): Store {
   const ref = loadReference(referenceDir);
   const incidentSchema = makeIncidentSchema(ref);
   const queueDir = join(dataDir, "queue");
   const queueFile = (qid: string) => join(queueDir, `${qid}.json`);
   const reviewLog = (at: string) => join(dataDir, "reviews", `${at.slice(0, 7)}.jsonl`);
   const rejectedLog = (at: string) => join(dataDir, "rejected", `${at.slice(0, 7)}.jsonl`);
+  const copy = opts.copy === true;
+  /** A file of the data folder as messages name it: under data/ from the repo's root, or in full for a copy. */
+  const shown = (...parts: string[]) => (copy ? join(dataDir, ...parts) : ["data", ...parts].join("/"));
+  const shownFile = (file: string) => shown(...relative(dataDir, file).split(sep));
 
   let chain: Promise<unknown> = Promise.resolve();
   /** One operation at a time, in the order they arrive. */
@@ -326,36 +343,45 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   /**
    * A queue item the review log already has a decision for, whose queue file is still here: that decision didn't
    * finish (the file couldn't be removed, or the desk stopped). Only the same decision may finish it, since another
-   * would contradict what was written: a published incident, links in the rejected log. A decision undone by hand
-   * no longer counts: an approve whose incident was deleted, a merge whose incident was put back without the card's
-   * articles, a reject whose rejected lines were taken out (the review line stays, as the log only gains lines).
+   * would contradict what was written: a published incident, links in the rejected log. Returns true when this call
+   * is that decision, finishing it (its review line is written already). A decision undone by hand no longer counts:
+   * a merge whose incident was put back without the card's articles, a reject whose rejected lines were taken out (its
+   * review line stays, as the log only gains lines, and the next decision's line wins), an approve whose incident is
+   * gone. The 409 never says to delete an incident: incident files are never deleted (review lines, queue items and
+   * the site may name them), and a wrong approval is retracted instead.
    */
-  async function onlyToFinish(q: QueueItem, decision: Decided["decision"], id?: string): Promise<void> {
+  async function onlyToFinish(q: QueueItem, decision: Decided["decision"], id?: string): Promise<boolean> {
     const qid = q.qid;
     const before = decidedBefore(qid);
-    if (!before) return;
-    if (before.decision === "approve" && !(before.id && (await incidentFileOf(before.id)))) return;
-    if (before.decision === "merge" && !(before.id && (await holdsArticles(before.id, before.urls ?? q.articles.map((a) => a.url))))) return;
-    if (before.decision === "reject" && !(await rejectedLinesFor(qid, before.at))) return;
-    if (before.decision === decision && (decision === "reject" || before.id === id)) return;
+    if (!before) return false;
+    const incidentFile = before.id ? await incidentFileOf(before.id) : undefined;
+    const links = before.urls ?? q.articles.map((a) => a.url);
+    if (before.decision === "approve" && !incidentFile) return false;
+    if (before.decision === "merge" && !(before.id && (await holdsArticles(before.id, links)))) return false;
+    if (before.decision === "reject" && !(await rejectedLinesFor(qid, before.at))) return false;
+    if (before.decision === decision && (decision === "reject" || before.id === id)) return true;
     const month = before.at.slice(0, 7);
-    const what = before.decision === "approve" ? `approved as ${before.id}` : before.decision === "merge" ? `merged into ${before.id}` : `rejected as ${before.reason}`;
-    const keep =
-      before.decision === "approve"
-        ? `its incident is published, so delete data/queue/${qid}.json to finish it`
-        : before.decision === "merge"
-          ? `press M and pick ${before.id} to finish it`
-          : "reject it again with the same reason to finish it";
-    // Undoing means taking out what the decision wrote, which is what this check looks at. A merge's or a reject's
-    // review line can stay (the next decision's line wins); an approve's goes too, since T5.2's report stops on a
-    // line whose incident file is gone.
-    const undo =
-      before.decision === "approve"
-        ? `delete its incident file (${before.id}.json under data/incidents/) and its approve line in data/reviews/${month}.jsonl`
-        : before.decision === "merge"
-          ? `take the card's articles out of ${before.id}'s sources (git restore its file)`
-          : `take the lines for ${qid} out of data/rejected/${month}.jsonl`;
-    throw new StoreError(409, `${qid} was already ${what} (${before.at}), but its queue file is still here, so that decision didn't finish. To keep it, ${keep}. To undo it instead, ${undo}.`);
+    const stopped = (what: string) => `${qid} was already ${what} (${before.at}), but its queue file is still here, so that decision didn't finish.`;
+    const lineWins = "Its review line can stay: the next decision's line wins.";
+    if (before.decision === "approve") {
+      throw new StoreError(
+        409,
+        `${stopped(`approved as ${before.id}`)} To keep it, delete ${shown("queue", `${qid}.json`)} (its incident is ${copy ? "written in this copy" : "published"}), or approve it again the same way. ` +
+          "An approval isn't undone by deleting its incident: incident files are never deleted, as other review lines, queue items and the site may name them. A wrong approval is retracted instead (docs/runbook.md, Review desk).",
+      );
+    }
+    if (before.decision === "merge") {
+      const listed = links.length <= 3 ? links.join(", ") : `${links.slice(0, 3).join(", ")} and ${links.length - 3} more, in its line in ${shown("reviews", `${month}.jsonl`)}`;
+      throw new StoreError(
+        409,
+        `${stopped(`merged into ${before.id}`)} To keep it, press M and pick ${before.id} to finish it. ` +
+          `To undo it instead, put ${incidentFile ? shownFile(incidentFile) : `${before.id}'s file`} back as it was before this merge: take out the sources it added (among the card's links: ${listed}), and if the merge raised its customers or duration_min, put them back. ${lineWins}`,
+      );
+    }
+    throw new StoreError(
+      409,
+      `${stopped(`rejected as ${before.reason}`)} To keep it, reject it again with the same reason to finish it. To undo it instead, take the lines for ${qid} out of ${shown("rejected", `${month}.jsonl`)}. ${lineWins}`,
+    );
   }
 
   /** Every open queue item, for the near lists (a file gone meanwhile is skipped). */
@@ -422,14 +448,28 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   async function rejectItems(cards: { item: QueueItem; seconds?: number }[], reason: RejectReason, reviewer: string, now?: Date): Promise<void> {
     const at = iso(now ?? new Date());
     const rejected: RejectedLine[] = cards.flatMap(({ item }) => item.articles.map((a) => ({ canonical: a.canonical, url: a.url, title: a.title, reason, at, by: reviewer, qid: item.qid })));
-    for (const { item } of cards) await onlyToFinish(item, "reject");
+    const finishing = new Set<string>();
+    for (const { item } of cards) if (await onlyToFinish(item, "reject")) finishing.add(item.qid);
     const open = await openItems();
     // One walk of the incident files for every card (each walk lists and stats them all).
     const index = publishedIndex();
     // Every line is checked before the first is written.
     const reviews = cards.map(({ item, seconds }) => ReviewLineSchema.parse({ at, reviewer, decision: "reject", reason, ...(seconds === undefined ? {} : { seconds }), ...about(item, nearOf(item, open, index)) }));
-    await appendLines(rejectedLog(at), rejected, rejectedKey);
-    await appendLines(reviewLog(at), reviews, reviewKey);
+    const rejectedFile = rejectedLog(at);
+    let rejectedBefore: string | undefined;
+    try {
+      rejectedBefore = await readFile(rejectedFile, "utf8");
+    } catch (error) {
+      if (!missingFile(error)) throw error;
+    }
+    await appendLines(rejectedFile, rejected, rejectedKey);
+    try {
+      await appendLines(reviewLog(at), reviews, reviewKeyWhen((qid) => finishing.has(qid)));
+    } catch (error) {
+      // No rejected lines without their review line, or nothing would hold the card to them: put the log back as it was.
+      await (rejectedBefore === undefined ? removeFile(rejectedFile) : writeAtomic(rejectedFile, rejectedBefore)).catch(() => undefined);
+      throw error;
+    }
     for (const { item } of cards) await removeFile(queueFile(item.qid));
   }
 
@@ -475,7 +515,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         } catch (error) {
           throw invalid([`date: ${(error as Error).message}`]);
         }
-        await onlyToFinish(q, "approve", id);
+        const finishing = await onlyToFinish(q, "approve", id);
         // First published now: added is set once and never changes; later merges and fixes move only updated.
         const candidate = { ...fields, id, status: "published", origin: via === "tip" ? "tip" : via === "lead" ? "lead" : "intake", reviewed_by: reviewer, added: at, updated: at };
         const checked = incidentSchema.safeParse(candidate);
@@ -498,7 +538,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
           wrote = true;
         }
         try {
-          await appendLines(reviewLog(at), [line], reviewKey);
+          await appendLines(reviewLog(at), [line], reviewKeyWhen(() => finishing));
         } catch (error) {
           // No incident without its review line: take back the one this try wrote, so the card is as it was.
           if (wrote) await removeFile(file).catch(() => undefined);
@@ -549,7 +589,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         if (target.status !== "published") {
           throw new StoreError(409, `${into} is ${target.status}${target.merged_into ? ` into ${target.merged_into}` : ""}: merge into a published incident`);
         }
-        await onlyToFinish(q, "merge", into);
+        const finishing = await onlyToFinish(q, "merge", into);
         const at = iso(opts.now ?? new Date());
         // Each story once: an article whose link (as intake recognises links) is a source already isn't added again.
         const have = new Set(target.sources.flatMap((s) => (s.url ? [canonicalOf(s.url)] : [])));
@@ -579,7 +619,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
           wrote = true;
         }
         try {
-          await appendLines(reviewLog(at), [line], reviewKey);
+          await appendLines(reviewLog(at), [line], reviewKeyWhen(() => finishing));
         } catch (error) {
           // No merge without its review line: put the incident back as it was.
           if (wrote) await writeAtomic(file, before).catch(() => undefined);
