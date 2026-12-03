@@ -120,6 +120,13 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
       .split("\0")
       .filter((entry) => UNMERGED.has(entry.slice(0, 2)))
       .map((entry) => ({ code: entry.slice(0, 2), path: entry.slice(3) }));
+  const fileName = (path: string) => path.slice(path.lastIndexOf("/") + 1);
+  /** The incident files in the index, by name: an incident's file name is its id, so one id is one file. */
+  const incidentNames = () =>
+    must(["ls-files", "--", "data/incidents"])
+      .split("\n")
+      .filter(Boolean)
+      .map((p) => ({ path: p, name: fileName(p) }));
   const articleUrls = (rev: string, path: string): string[] => {
     const r = git(["show", `${rev}:${path}`]);
     if (r.status !== 0) return [];
@@ -167,12 +174,12 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
     must(["add", "--all", "--", "data"]);
     const staged = must(["diff", "--cached", "--no-renames", "--name-status", "--", "data"]).trim();
     // Never published: a deleted incident file (incidents are merged or retracted, never deleted; a migration that
-    // stopped partway leaves files missing), unless the same file was added in another folder (its date corrected),
-    // and any change to the archive as released (data/raw/cs1/: a spreadsheet saving it again, say).
+    // stopped partway leaves files missing), unless the same file is still there in another folder (its date
+    // corrected, in this commit or an earlier one), and any change to the archive as released (data/raw/cs1/: a
+    // spreadsheet saving it again, say).
     const rows = staged ? staged.split("\n").map((line) => line.split("\t") as [string, string]) : [];
-    const name = (path: string) => path.slice(path.lastIndexOf("/") + 1);
-    const added = new Set(rows.filter(([s, p]) => s.startsWith("A") && p.startsWith("data/incidents/")).map(([, p]) => name(p)));
-    const never = rows.filter(([s, p]) => (s.startsWith("D") && p.startsWith("data/incidents/") && !added.has(name(p))) || p.startsWith("data/raw/cs1/"));
+    const kept = new Set(incidentNames().map((f) => f.name));
+    const never = rows.filter(([s, p]) => (s.startsWith("D") && p.startsWith("data/incidents/") && !kept.has(fileName(p))) || p.startsWith("data/raw/cs1/"));
     if (never.length > 0) {
       must(["restore", "--staged", "--", "data"]);
       throw new Stop(
@@ -210,15 +217,28 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
           // During a rebase "us" is the fetched branch: UD is a file intake changed there and this commit deletes.
           const isDecided = (c: { code: string; path: string }) => c.code === "UD" && QUEUE_FILE.test(c.path);
           if (conflicts.length === 0 || !conflicts.every(isDecided)) {
+            // An incident this commit moved (deleted here, its file still in the index at another path) that main
+            // changed meanwhile: its old path is git rm'd too, as git add would keep a second copy of the incident.
+            const indexed = incidentNames();
+            const movedTo = (c: { code: string; path: string }) =>
+              c.code === "UD" && c.path.startsWith("data/incidents/") ? indexed.find((f) => f.path !== c.path && f.name === fileName(c.path))?.path : undefined;
             git(["rebase", "--abort"]);
             const where = conflicts.length ? conflicts.map((c) => `${c.code} ${c.path}`).join(", ") : gitError(step.stderr);
             // A decided queue file is git rm'd (git add would keep intake's copy, and the card back on the desk).
             const decided = conflicts.filter(isDecided).map((c) => c.path);
-            const others = conflicts.filter((c) => !isDecided(c)).map((c) => c.path);
+            const moved = conflicts.flatMap((c) => {
+              const to = movedTo(c);
+              return to ? [{ from: c.path, to }] : [];
+            });
+            const others = conflicts.filter((c) => !isDecided(c) && !movedTo(c)).map((c) => c.path);
+            const removals = [
+              ...(decided.length ? [`git rm ${decided.join(" ")} (your decisions stand)`] : []),
+              ...moved.map((m) => `git rm ${m.from} (it moved to ${m.to}, and the move stands; git log -p ${remote}/${target} -- ${m.from} shows what main changed in it: an archive result comes back with the next archive run, anything else make in ${m.to} too)`),
+            ];
             const steps =
-              others.length === 0
+              conflicts.length === 0
                 ? "git pull --rebase --autostash -X no-renames, then npm run publish again"
-                : `git pull --rebase --autostash -X no-renames, then ${decided.length ? `git rm ${decided.join(" ")} (your decisions stand), ` : ""}fix ${others.join(" ")} and git add ${others.length === 1 ? "it" : "them"}, git rebase --continue, then npm run publish again`;
+                : `git pull --rebase --autostash -X no-renames, then ${[...removals, ...(others.length ? [`fix ${others.join(" ")} and git add ${others.length === 1 ? "it" : "them"}`] : [])].join(", ")}, git rebase --continue, then npm run publish again`;
             throw new Stop(`the rebase onto ${remote}/${target} stopped (${where}), so nothing was pushed; your commit is still on ${branch}. Resolve it by hand: ${steps}.`);
           }
           for (const c of conflicts) {

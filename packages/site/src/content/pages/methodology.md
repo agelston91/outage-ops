@@ -40,7 +40,7 @@ Where an archive row's place was misspelt, ambiguous or filed under the wrong co
 
 ## Archiving
 
-Every source should have a copy in the Internet Archive's [Wayback Machine](https://web.archive.org/), so the outage can still be checked after the original page goes. Each source's code says where its copy stands: saved (Y), the site blocks archiving (B), excluded at the site's request (E) or not yet saved (N). The archive's sources start with CyberSquirrel1's codes, and ours replace them whenever a source is checked again: new stories' sources after they are approved, and B, E and N monthly. A copy counts only when it is of the story's own page, not of the page a link now leads to, and a saved copy is final.
+Every source should have a copy in the Internet Archive's [Wayback Machine](https://web.archive.org/), so the outage can still be checked after the original page goes. Each source's code says where its copy stands: saved (Y), the site blocks archiving (B), excluded at the site's request (E) or not yet saved (N). The archive's sources start with CyberSquirrel1's codes, and ours replace them whenever a source is checked again: new stories' sources after they are approved, and B, E and N monthly. A copy counts only when it is of the story itself: when a link now leads to the site's front page, or to another page without the story, its copy doesn't count. A saved copy is final.
 
 ## Corrections
 

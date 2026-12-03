@@ -5,6 +5,7 @@
 // "Accept: application/json" gives a job id; GET https://web.archive.org/save/status/<job id> says pending, success
 // (with the capture's timestamp) or error (with status_ext). At most 7 captures a minute with keys; the run keeps to it.
 import { loadIntakeConfig } from "../intake/config.ts";
+import { distinctiveWords } from "../intake/extract.ts";
 import { makeHttp, userAgent } from "../intake/http.ts";
 import type { HttpGet } from "../intake/types.ts";
 import { TIMESTAMP, snapshotUrl } from "./overrides.ts";
@@ -158,7 +159,7 @@ export async function pollCapture(jobId: string, keys: IaKeys, http: HttpGet = d
   if (body.status === "pending") return { status: "pending" };
   if (body.status === "success") {
     const timestamp = typeof body.timestamp === "string" && TIMESTAMP.test(body.timestamp) ? body.timestamp : undefined;
-    // Not cut to clean()'s 300 characters: a link can be longer, and sameLink compares the whole of it.
+    // Not cut to clean()'s 300 characters: a link can be longer, and sameStory compares the whole of it.
     const finalUrl = typeof body.original_url === "string" && body.original_url.length <= 2_000 ? body.original_url.replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim() : "";
     return { status: "success", ...(timestamp ? { timestamp } : {}), ...(finalUrl ? { finalUrl } : {}) };
   }
@@ -169,24 +170,56 @@ export async function pollCapture(jobId: string, keys: IaKeys, http: HttpGet = d
   throw new Error(`Save Page Now status: unexpected status ${JSON.stringify(clean(String(body.status)))}`);
 }
 
+/** Query pairs that never tell two stories apart: tracking parameters, and the AMP switch. */
+const NOT_THE_STORY = /^(utm_.+|fbclid|gclid|ocid|mc_cid|mc_eid|cmpid|amp)$/i;
+const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+const decoded = (s: string) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
+
 /**
- * Whether a capture of `final` is a copy of the link `url`: the same page, its scheme, a leading "www." or "m." and a
- * trailing slash aside, or the same page with a slug added to its path (/article/50123 to
- * /article/50123/squirrel-causes-outage). Anything else is another page: the site's front page, a section, another
- * site or another story's query, where a redirect sends a story that is gone. Its snapshot link would replay that
- * redirect, so a run gives it N, never a Y.
+ * A link as two are compared: the host without a leading www., m. or amp.; the path decoded and lower-cased, without
+ * trailing slashes or an amp segment (/amp/... or .../amp); the query without NOT_THE_STORY pairs, in order.
  */
-export function sameLink(url: string, final: string): boolean {
-  const parts = (s: string) => {
-    if (!URL.canParse(s)) return undefined;
-    const u = new URL(s);
-    if (u.protocol !== "http:" && u.protocol !== "https:") return undefined;
-    return { host: u.hostname.replace(/^(www|m)\./, ""), port: u.port, path: u.pathname.replace(/\/+$/, ""), query: u.search };
-  };
-  const a = parts(url);
-  const b = parts(final);
-  if (!a || !b || a.host !== b.host || a.port !== b.port || a.query !== b.query) return false;
-  return a.path === b.path || (a.path !== "" && b.path.startsWith(`${a.path}/`));
+function linkParts(s: string) {
+  if (!URL.canParse(s)) return undefined;
+  const u = new URL(s);
+  if (u.protocol !== "http:" && u.protocol !== "https:") return undefined;
+  const path = decoded(u.pathname).toLowerCase().replace(/\/+$/, "").replace(/\/amp$/, "").replace(/^\/amp(?=\/)/, "");
+  const query = u.search
+    .slice(1)
+    .split("&")
+    .filter((pair) => pair !== "" && !NOT_THE_STORY.test(decoded(pair.split("=", 1)[0] ?? "")) && pair.toLowerCase() !== "outputtype=amp")
+    .sort()
+    .join("&");
+  return { host: u.hostname.replace(/^(www|m|amp)\./, ""), port: u.port, path, query };
+}
+
+/**
+ * Whether a capture of `final`, where SPN2 landed after following the link `url`'s redirects, is a copy of the story
+ * the headline `title` names. It is when `final` is the link itself (linkParts: its scheme, the host's www., m. or
+ * amp., trailing slashes, an amp segment, tracking parameters, the order of its query and the case of its path
+ * aside) or that page with a slug added (/article/50123 to /article/50123/squirrel-causes-outage). Elsewhere, it is
+ * when its path carries the headline's words (distinctiveWords: two of them, or the one there is): a WordPress
+ * /?p=<id> link's permalink, a slug renamed, a site moved. It never is the site's front page or a section above the
+ * link, where a redirect sends a story that is gone: the snapshot link would replay that redirect, so a run gives
+ * it N, never a Y.
+ */
+export function sameStory(url: string, final: string, title = ""): boolean {
+  const a = linkParts(url);
+  const b = linkParts(final);
+  if (!a || !b) return false;
+  const site = a.host === b.host && a.port === b.port;
+  if (site && a.query === b.query && (a.path === b.path || (a.path !== "" && b.path.startsWith(`${a.path}/`)))) return true;
+  if (b.path === "" || (site && a.path.startsWith(`${b.path}/`))) return false;
+  const words = distinctiveWords(title, a.host);
+  if (words.length === 0) return false;
+  const inPath = new Set(fold(b.path).split(/[^\p{L}\p{N}]+/u).filter(Boolean));
+  return words.filter((w) => inPath.has(w)).length >= Math.min(2, words.length);
 }
 
 /** A capture's outcome as the source's Wayback code: success is Y, a site that blocks archiving B, anything else N. */

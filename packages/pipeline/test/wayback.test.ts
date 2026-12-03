@@ -9,7 +9,7 @@ import type { Incident, Source } from "@oo/schema";
 import { NEW_STORY_MS, RETRY_SOON_MS, applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv } from "../src/archive/overrides.ts";
 import { CAPTURE_SPACING_MS, archiveCli, archivePending, isDue } from "../src/archive/run.ts";
 import type { WaybackHttp } from "../src/archive/run.ts";
-import { CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, sameLink, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
+import { CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
 import { migrateCs1 } from "../src/cs1/migrate.ts";
 import { stableJson } from "../src/json.ts";
 import { listJsonFiles, validateIncidents } from "../src/validate.ts";
@@ -497,31 +497,50 @@ test("npm run archive needs both keys, and fails when no source got an answer", 
 // From the review of T4.3 (3 December): redirects, #! links, silent sites, SPN2's own errors, failed lookups, and
 // new stories' retries.
 
-test("a capture that lands on another page gives N, not Y; the link itself (its scheme, www., m. or trailing slash aside, or its slug added) is Y", async () => {
+test("a capture a redirect took elsewhere is a copy only when it is the story: the front page, a section or a page without the headline's words is N", async () => {
   // SPN2's docs: original_url "contains the final URL after following potential redirects".
-  assert.equal(sameLink("https://www.abc6.com/?p=445505", "https://www.abc6.com/"), false, "a dead story sent to the front page");
-  assert.equal(sameLink(A, `http://www.${A.slice("https://".length)}/`), true);
-  assert.equal(sameLink("https://m.wsbtv.com/news/local/outage-123", "https://www.wsbtv.com/news/local/outage-123"), true, "the mobile site's own page");
-  assert.equal(sameLink("https://www.ksl.com/article/50123", "https://www.ksl.com/article/50123/squirrel-causes-outage"), true, "the story's slug added");
-  assert.equal(sameLink("https://www.ksl.com/article/50123", "https://www.ksl.com/article/501234"), false, "not at a segment boundary");
-  assert.equal(sameLink("https://www.ksl.com/news/2017/story", "https://www.ksl.com/news/"), false, "a section page");
-  assert.equal(sameLink("https://a.example.com/story?id=1", "https://a.example.com/story?id=2"), false, "another story's query");
-  assert.equal(sameLink("https://a.example.com/", "https://a.example.com/news/"), false, "a front page's link never extends");
-  assert.equal(sameLink("https://a.example.com/story", "https://b.example.com/story"), false, "another site");
-  assert.equal(sameLink("https://a.example.com/story", "not a link"), false);
+  const squirrel = "Squirrel knocks out power in Landis";
+  // The link itself, give or take its scheme, a leading www., m. or amp., trailing slashes, an amp segment or
+  // parameter, tracking parameters, the order of its query and the case of its path.
+  assert.equal(sameStory(A, `http://www.${A.slice("https://".length)}/`), true);
+  assert.equal(sameStory("https://m.wsbtv.com/news/local/outage-123", "https://www.wsbtv.com/news/local/outage-123"), true, "the mobile site's own page");
+  assert.equal(sameStory("https://www.wavy.com/news/local-news/squirrel-outage/amp/", "https://www.wavy.com/news/local-news/squirrel-outage/"), true, "an AMP page's canonical");
+  assert.equal(sameStory("https://patch.com/amp/31234/landis/squirrel", "https://patch.com/31234/landis/squirrel"), true);
+  assert.equal(sameStory("https://a.example.com/story?amp=1", "https://a.example.com/story"), true);
+  assert.equal(sameStory("https://a.example.com/story?id=1&utm_source=x", "https://a.example.com/story?id=1"), true, "a tracking parameter dropped");
+  assert.equal(sameStory("https://a.example.com/story?b=2&a=1", "https://a.example.com/story?a=1&b=2"), true, "the same query, in another order");
+  assert.equal(sameStory("https://a.example.com/News/Story-1", "https://a.example.com/news/story-1"), true, "the case of its path");
+  assert.equal(sameStory("https://www.ksl.com/article/50123", "https://www.ksl.com/article/50123/squirrel-causes-outage"), true, "the story's slug added");
+  // Elsewhere, the story's own page only when its path carries the headline's words.
+  assert.equal(sameStory("https://salisburypost.com/?p=598775", "https://www.salisburypost.com/2023/04/06/landis-experiences-power-outages/", "Landis experiences power outages"), true, "a WordPress short link's permalink");
+  assert.equal(sameStory("https://www.mysuncoast.com/2021/03/18/story/", "https://www.wwsb.com/2021/03/18/squirrel-knocks-out-power-in-landis/", squirrel), true, "a site that moved, with the story");
+  assert.equal(sameStory("https://www.abc6.com/?p=445505", "https://www.abc6.com/", squirrel), false, "a dead story sent to the front page");
+  assert.equal(sameStory("https://www.ksl.com/news/2017/squirrel-landis", "https://www.ksl.com/news/", squirrel), false, "a section above the link");
+  assert.equal(sameStory("https://www.ksl.com/article/50123", "https://www.ksl.com/article/501234"), false, "not at a segment boundary, and no headline words");
+  assert.equal(sameStory("https://a.example.com/story?id=1", "https://a.example.com/story?id=2", squirrel), false, "another story's query");
+  assert.equal(sameStory("https://a.example.com/story", "https://b.example.com/story", squirrel), false, "another site, without the story's words");
+  assert.equal(sameStory("https://news.yahoo.com/squirrel-landis-123.html", "https://consent.yahoo.com/v2/collectConsent?sessionId=3_cc", squirrel), false, "a consent page");
+  assert.equal(sameStory("https://a.example.com/x?p=1", "https://a.example.com/news/landis/", squirrel), false, "one of the headline's words is a town page, not the story");
+  assert.equal(sameStory("https://a.example.com/story", "not a link"), false);
 
   const c = clock();
-  const moved = incident("20261202-aa11aa", "2026-12-02", [{ url: "https://www.abc6.com/?p=445505" }]);
+  const moved = incident("20261202-aa11aa", "2026-12-02", [{ url: "https://www.abc6.com/?p=445505", title: squirrel }]);
   const slug = incident("20261201-aa22aa", "2026-12-01", [{ url: "https://www.ksl.com/article/50123" }]);
-  const dir = dataDir([moved, slug]);
-  const finals: Record<string, string> = { "job-1": "https://www.abc6.com/", "job-2": "https://www.ksl.com/article/50123/squirrel-causes-outage" };
+  const short = incident("20261130-aa44aa", "2026-11-30", [{ url: "https://salisburypost.com/?p=598775", title: "Landis experiences power outages" }]);
+  const dir = dataDir([moved, slug, short]);
+  const finals: Record<string, string> = {
+    "job-1": "https://www.abc6.com/",
+    "job-2": "https://www.ksl.com/article/50123/squirrel-causes-outage",
+    "job-3": "https://www.salisburypost.com/2023/04/06/landis-experiences-power-outages/",
+  };
   const { http } = fakeWayback(c, { status: (jobId) => ({ status: "success", job_id: jobId, original_url: finals[jobId], timestamp: "20261203100000" }) });
   const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
-  assert.deepEqual([report.saved, report.failed, report.unanswered], [1, 1, 0]);
+  assert.deepEqual([report.saved, report.failed, report.unanswered], [2, 1, 0]);
   const n = read(dir, moved).sources[0]?.archive;
   assert.equal(n?.status, "N", "never a Y that opens the front page");
   assert.ok(n?.checked);
   assert.equal(read(dir, slug).sources[0]?.archive?.status, "Y");
+  assert.equal(read(dir, short).sources[0]?.archive?.url, "https://web.archive.org/web/20261203100000/https://salisburypost.com/?p=598775", "the copy of the link, which replays its redirect to the story");
 
   // An answer that names no page can't be checked: no answer, and the source stays as it was.
   const d = clock();
@@ -585,6 +604,14 @@ test("a failed availability lookup is no answer: no capture, the source left for
     [B],
     "no capture for the link whose lookup failed",
   );
+
+  // The summary names both reasons a site is held off, not a refusal it never made.
+  const d = clock();
+  const printed: string[] = [];
+  const again = dataDir([incident("20261202-dd44dd", "2026-12-02", [{ url: A }]), incident("20261202-dd55dd", "2026-12-02", [{ url: `${A}-2` }])]);
+  const failing = fakeWayback(d, { available: () => new Response("Internal Server Error", { status: 500 }) });
+  await archiveCli([], { dataDir: again, env: { IA_ACCESS_KEY: "test-access", IA_SECRET_KEY: "test-secret" }, print: (l) => printed.push(l), http: failing.http, now: d.now, sleep: d.sleep });
+  assert.match(printed.at(-1) ?? "", /; 1 skipped, their site refused Save Page Now or got no answer earlier in this run; tried again next run\.$/);
 });
 
 test("a new story's N is tried again on the next run in its first two days on the site; other Ns, archive rows' too, wait a month", async () => {

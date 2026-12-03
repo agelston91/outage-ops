@@ -2,8 +2,8 @@
 // A Wayback Machine copy for every published incident's sources (docs/PLAN.md T4.3, DESIGN.md "Link rot"). Each
 // source due is looked up with the availability API (a copy of the page as it was when the story ran, if one exists)
 // and otherwise captured with Save Page Now, at most 7 captures a minute; a 429 stops the run. A capture counts as a
-// copy only when it is of the link itself: one that a redirect took elsewhere (a story that is gone, sent to the front
-// page) is no copy, and #! links, whose story is in the fragment, are never tried. Results go in the
+// copy only when it is of the story (sameStory): one that a redirect took to the front page, a section or any page
+// without the headline's words is no copy, and #! links, whose story is in the fragment, are never tried. Results go in the
 // incident files' sources[].archive, and for archive rows in data/overrides/archive.csv too, which `npm run migrate:cs1`
 // applies. The rest of each file, `updated` and `added` included, is left as it was. Needs IA_ACCESS_KEY and
 // IA_SECRET_KEY (the owner's archive.org keys, archive.org/account/s3.php).
@@ -22,7 +22,7 @@ import { isMainModule } from "../main.ts";
 import { listJsonFiles } from "../validate.ts";
 import { NEW_STORY_MS, RETRY_AFTER_MS, RETRY_SOON_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, soonAgain, upsertLine } from "./overrides.ts";
 import type { Archive, RunStatus } from "./overrides.ts";
-import { CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, pollCapture, sameLink, submitCapture, toArchiveStatus } from "./wayback.ts";
+import { CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
 import type { CaptureStatus, IaKeys } from "./wayback.ts";
 
 /** At most 7 captures a minute (60 / 7 = 8.57 seconds apart). */
@@ -81,7 +81,8 @@ export type ArchiveOptions = {
 // about the page, so a run that got no answer (a 429 from archive.org, a 5xx, a capture still pending) leaves it, and
 // the source is tried on the next run.
 
-type Due = { file: string; id: string; row?: number; index: number; url: string; archive?: Archive; date: string; published?: string; added?: string };
+/** A source due, with what the run needs: its headline (or the incident's), to tell its story from where a redirect lands. */
+type Due = { file: string; id: string; row?: number; index: number; url: string; title: string; archive?: Archive; date: string; published?: string; added?: string };
 type Outcome =
   | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean }
   | { kind: "none"; reason: string }
@@ -118,6 +119,7 @@ function dueSources(dataDir: string, now: number): Due[] {
         ...(i.cs1_row !== undefined && i.origin === "cs1" ? { row: i.cs1_row } : {}),
         index,
         url: s.url,
+        title: s.title ?? i.title,
         ...(s.archive ? { archive: s.archive } : {}),
         date: i.date,
         ...(s.published ? { published: s.published } : {}),
@@ -137,17 +139,18 @@ function dueSources(dataDir: string, now: number): Due[] {
 }
 
 /**
- * What a capture of `url` comes to. SPN2's own trouble isn't an answer about the page; some reasons stop the run. A
- * success is a Y only when it captured the link itself (sameLink): one that a redirect took elsewhere is an N.
+ * What a capture of `url`, the story `title` names, comes to. SPN2's own trouble isn't an answer about the page; some
+ * reasons stop the run. A success is a Y only when it captured the story (sameStory): one that a redirect took to the
+ * front page, a section or any page without the story's words is an N.
  */
-function outcomeOf(r: CaptureStatus, url: string): Outcome {
+function outcomeOf(r: CaptureStatus, url: string, title: string): Outcome {
   const reason = `${r.statusExt ?? r.status}${r.message ? `: ${r.message}` : ""}`;
   if (r.status === "error" && r.statusExt === HOST_REFUSES) return { kind: "answer", status: "N", reason, hostRefused: true };
   if (r.status === "error" && STOPS_THE_RUN.has(r.statusExt ?? "")) return { kind: "stop", reason };
   if (r.status === "error" && NOT_ABOUT_THE_PAGE.has(r.statusExt ?? "error:unknown")) return { kind: "none", reason };
   if (r.status === "success" && r.timestamp !== undefined) {
     if (r.finalUrl === undefined) return { kind: "none", reason: "Save Page Now's answer didn't say which page it captured" };
-    if (!sameLink(url, r.finalUrl)) return { kind: "answer", status: "N", reason: `the link leads to another page (${r.finalUrl}): the story is gone or has moved` };
+    if (!sameStory(url, r.finalUrl, title)) return { kind: "answer", status: "N", reason: `the link leads to another page (${r.finalUrl}): the story is gone or has moved` };
   }
   const status = toArchiveStatus(r);
   if (status === "Y") return { kind: "answer", status, timestamp: r.timestamp as string };
@@ -178,7 +181,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
   print(`${due.length} source(s) due (${groups.size} link(s)); this run tries at most ${opts.maxPerRun}.`);
   let lastCapture = Number.NEGATIVE_INFINITY;
 
-  const tryLink = async (url: string, timestamp: string): Promise<Outcome> => {
+  const tryLink = async (url: string, timestamp: string, title: string): Promise<Outcome> => {
     try {
       const found = await checkAvailability(url, http.availability, { timestamp });
       if (found.archived && found.timestamp) return { kind: "answer", status: "Y", timestamp: found.timestamp };
@@ -197,7 +200,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     } catch (error) {
       if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
       if (error instanceof KeysRefused) return { kind: "stop", reason: error.message, fatal: true };
-      if (error instanceof CaptureRefused) return outcomeOf({ status: "error", statusExt: error.statusExt, message: error.message }, url);
+      if (error instanceof CaptureRefused) return outcomeOf({ status: "error", statusExt: error.statusExt, message: error.message }, url, title);
       return { kind: "none", reason: (error as Error).message };
     }
     const until = now() + CAPTURE_WAIT_MS;
@@ -206,7 +209,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
       await sleep(POLL_INTERVAL_MS);
       try {
         const r = await pollCapture(jobId, keys, http.save);
-        if (r.status !== "pending") return outcomeOf(r, url);
+        if (r.status !== "pending") return outcomeOf(r, url, title);
         last = "still pending";
       } catch (error) {
         if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
@@ -257,7 +260,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     }
     tried++;
     const first = entries[0] as Due;
-    const outcome = await tryLink(url, (first.published ?? first.date).slice(0, 10).replaceAll("-", ""));
+    const outcome = await tryLink(url, (first.published ?? first.date).slice(0, 10).replaceAll("-", ""), first.title);
     report.checked += entries.length;
     if (outcome.kind === "answer") {
       silent = 0;
@@ -349,7 +352,7 @@ export async function archiveCli(argv: string[], deps: ArchiveCliDeps): Promise<
   });
   if (report.stoppedEarly) print(`Stopped early: ${report.stopped}`);
   print(
-    `Checked ${report.checked}: ${report.saved} saved, ${report.blocked} blocked, ${report.failed} not saved (${report.unanswered} without an answer, tried again next run)${report.skipped ? `; ${report.skipped} skipped, their site refusing Save Page Now` : ""}.`,
+    `Checked ${report.checked}: ${report.saved} saved, ${report.blocked} blocked, ${report.failed} not saved (${report.unanswered} without an answer, tried again next run)${report.skipped ? `; ${report.skipped} skipped, their site refused Save Page Now or got no answer earlier in this run; tried again next run` : ""}.`,
   );
   return report.fatal || (report.checked > 0 && report.unanswered === report.checked) ? 1 : 0;
 }

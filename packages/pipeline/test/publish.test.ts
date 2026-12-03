@@ -357,6 +357,33 @@ test("when the rebase stops on decided queue files and something else, the advic
   );
 });
 
+test("an incident moved while the bot changed it: the advice says to git rm its old path, and a stale copy committed beside the moved one can go", async () => {
+  const w = world();
+  const moved = "data/incidents/2026/11/20261202-aaaaaa.json";
+  // The bot writes an archive result into the incident while the reviewer's date correction moves it a month back.
+  w.intake(() => w.s.write(w.bot, INCIDENT, '{\n  "archive": "saved",\n  "title": "Squirrel cuts power"\n}\n'), "Archive: run 1");
+  w.s.write(w.reviewer, moved, readFileSync(join(w.reviewer, INCIDENT), "utf8"));
+  rmSync(join(w.reviewer, INCIDENT));
+  const first = using(w);
+  assert.equal(await publish([], first.deps), 1);
+  const advice = first.printed.at(-1) ?? "";
+  assert.ok(advice.includes(`(UD ${INCIDENT})`), advice);
+  assert.ok(advice.includes(`git rm ${INCIDENT} (it moved to ${moved}, and the move stands; git log -p origin/main -- ${INCIDENT} shows what main changed in it:`), advice);
+  assert.ok(!advice.includes(`fix ${INCIDENT}`), "it isn't a file to fix and git add");
+
+  // Followed the old advice instead (git add kept main's copy): both paths are committed, and taking the stale one
+  // out is a move the deletion check lets through, as the copy at the new path is in the index.
+  assert.notEqual(w.s.run(w.reviewer, ["pull", "--rebase", "--autostash", "-X", "no-renames"]).status, 0);
+  w.s.git(w.reviewer, "add", INCIDENT);
+  w.s.run(w.reviewer, ["rebase", "--continue"], { GIT_EDITOR: "true" });
+  assert.ok(existsSync(join(w.reviewer, INCIDENT)) && existsSync(join(w.reviewer, moved)), "both copies");
+  rmSync(join(w.reviewer, INCIDENT));
+  const second = using(w);
+  assert.equal(await publish([], second.deps), 0, second.printed.join("\n"));
+  assert.equal(onOrigin(w, INCIDENT), undefined);
+  assert.ok(onOrigin(w, moved));
+});
+
 test("a push refused every time says so once, without promising another try", async () => {
   const w = world();
   decide(w, "q-0000000002", '{"url":"https://b.example.com/2","reason":"duplicate"}');
