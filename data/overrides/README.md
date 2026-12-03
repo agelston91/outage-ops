@@ -41,3 +41,16 @@ Columns: `cs1_row,field,value,source,note`.
 ### The first lines (December 2026)
 
 The first monthly spot-check drew cs1-0885, cs1-1029 and cs1-2347. Each was checked against its cited story, or the story's new address on the same site, and against other coverage; two more readers then tried to overturn each finding. CS1 had cs1-0885 a day early (the outage began at 3:55 a.m. on Friday 21 October 2016), with the headline's rounded count. Its duration and its traffic lights come from Denver7 and CBS4. cs1-1029 had no count, though the paper gave one. Its story moved without a redirect, so the new address joins the sources.
+
+## Wayback results: archive.csv
+
+`archive.csv` holds what the Wayback Machine said about archive rows' sources. `npm run archive` (`docs/runbook.md`, "Archiving sources") writes a line whenever it gets an answer about one of their pages, and writes the incident file too; the migration applies the lines after the corrections, so a rebuilt `cs1-*` file keeps them. Other incidents' results live only in their own files.
+
+Columns: `cs1_row,url,status,timestamp,checked`, one line per source, sorted by row, then link.
+
+- `url` is the source's link exactly as the incident stores it; a line whose row has no source with that link stops the migration.
+- `status` is `Y` (saved), `B` (the site blocks archiving) or `N` (not saved). `E` is only ever CS1's own code.
+- `timestamp` is the Wayback capture's 14 digits, for `Y` only: the source's copy is `https://web.archive.org/web/<timestamp>/<url>`.
+- `checked` is when the Wayback Machine answered, in UTC to the second. `N` is tried again 7 days after it, `B` 30 days after it.
+
+The archive workflow writes this file. Deleting a line and running `npm run migrate:cs1` gives the source CS1's own code again, but only until the next run: the source is then due, and the run usually finds the same copy and writes the same line back. There is no way yet to keep a result a run won't overwrite.

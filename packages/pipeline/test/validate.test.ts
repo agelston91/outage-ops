@@ -134,3 +134,12 @@ test("review log lines are checked: the schema, each decision's own fields, and 
   assert.match(all, /reviews\/2026-11\.jsonl:6: .*domains/, "counts gave way to facts");
   assert.match(all, /reviews\/2026-11\.jsonl:7: not valid JSON/);
 });
+
+test("a duplicate id names both files, and the way to keep the right one for an archive row", () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "oo-validate-"));
+  // An archive row's date corrected to another month, with the old copy left behind.
+  put(dataDir, "incidents/2019/01/cs1-0018.json", valid);
+  put(dataDir, "incidents/2019/02/cs1-0018.json", { ...valid, date: "2019-02-01" });
+  const { errors } = validateIncidents(dataDir, refDir);
+  assert.ok(errors.some((e) => e === "incidents/2019/02/cs1-0018.json: duplicate id cs1-0018, also in incidents/2019/01/cs1-0018.json (for an archive row, npm run migrate:cs1 keeps the right one)"), errors.join("\n"));
+});

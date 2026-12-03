@@ -114,7 +114,7 @@ Each agent belongs to exactly one cause in `data/reference/agents.json`, so a sq
 | Review load | Start coverage narrow; keyboard desk; bulk reject; time per item measured |
 | Free services change | Each behind one adapter or config value; staleness shown on the site |
 | Costs | Per-run article cap and monthly budget; cheaper model first; tokens logged |
-| Link rot | Wayback capture after approval; B, E and N retried monthly |
+| Link rot | Wayback capture after approval; N retried weekly, B and E monthly |
 | Restricted data | Only open-licensed layers |
 | AI-written code | Tests first; the Review focus list; no public write endpoints; desk bound to localhost |
 

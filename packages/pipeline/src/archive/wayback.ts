@@ -1,0 +1,286 @@
+// The Wayback Machine, two ways (docs/PLAN.md T4.3): the availability API, to find a copy it already has, and Save Page
+// Now 2 (SPN2), to make one with the owner's archive.org keys. Both as archive.org documents them (read 3 December
+// 2026): the availability API at https://archive.org/help/wayback_api.php, SPN2 in its public API docs (linked from
+// archive.org's help pages): POST https://web.archive.org/save with "Authorization: LOW <access>:<secret>" and
+// "Accept: application/json" gives a job id; GET https://web.archive.org/save/status/<job id> says pending, success
+// (with the capture's timestamp) or error (with status_ext). At most 7 captures a minute with keys; the run keeps to it.
+import { loadIntakeConfig } from "../intake/config.ts";
+import { distinctiveWords } from "../intake/extract.ts";
+import { makeHttp, userAgent } from "../intake/http.ts";
+import type { HttpGet } from "../intake/types.ts";
+import { TIMESTAMP, snapshotUrl } from "./overrides.ts";
+
+export type IaKeys = { access: string; secret: string };
+
+export const AVAILABILITY_API = "https://archive.org/wayback/available";
+export const SAVE_API = "https://web.archive.org/save";
+export const STATUS_API = "https://web.archive.org/save/status/";
+
+/** A 429 from archive.org: it wants fewer requests, so the run stops. Also SPN2's error:too-many-requests. */
+export class WaybackBusy extends Error {}
+/** archive.org refused the keys (HTTP 401 or 403 on a capture): every capture would fail the same way. */
+export class KeysRefused extends Error {}
+/** SPN2 refused a capture at once, with its reason (status_ext). */
+export class CaptureRefused extends Error {
+  readonly statusExt: string;
+  constructor(statusExt: string, message: string) {
+    super(message);
+    this.statusExt = statusExt;
+  }
+}
+
+let shared: HttpGet | undefined;
+/** For callers that pass no http: one polite client, with the User-Agent every intake request sends. */
+function defaultHttp(): HttpGet {
+  shared ??= makeHttp({ userAgent: userAgent(loadIntakeConfig().siteUrl), minIntervalMs: 2_000, retries: 0, timeoutMs: 60_000 });
+  return shared;
+}
+
+/** Text from archive.org, made safe to print: no control characters, and short. */
+const clean = (value: unknown) =>
+  typeof value === "string"
+    ? value
+        .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+        .trim()
+        .slice(0, 300)
+    : undefined;
+/** SPN2's reason, when it looks like one ("error:not-found"); anything else is "error:unknown". */
+const statusExtOf = (value: unknown) => (typeof value === "string" && /^error:[a-z0-9-]{1,60}$/.test(value) ? value : "error:unknown");
+
+async function jsonOf(res: Response, what: string): Promise<Record<string, unknown>> {
+  const text = await res.text();
+  let body: unknown;
+  try {
+    body = JSON.parse(text);
+  } catch {
+    throw new Error(`${what}: not JSON (HTTP ${res.status})`);
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) throw new Error(`${what}: not a JSON object`);
+  return body as Record<string, unknown>;
+}
+
+export type Availability = {
+  /** True only for a capture of the page itself (status 200), not of a 404 or a redirect. */
+  archived: boolean;
+  snapshotUrl?: string;
+  /** The closest capture's HTTP status and Wayback timestamp, saved or not. */
+  status?: string;
+  timestamp?: string;
+};
+
+/**
+ * The capture closest to `timestamp` (1 to 14 digits of YYYYMMDDhhmmss; the latest when absent). Only a capture with
+ * status 200 counts as saved. An error field, a 5xx, a body that isn't the API's JSON or a timeout throws, so the
+ * caller tries again later instead of reading a failed lookup as "never saved".
+ */
+export async function checkAvailability(url: string, http: HttpGet = defaultHttp(), opts: { timestamp?: string } = {}): Promise<Availability> {
+  if (opts.timestamp !== undefined && !/^\d{1,14}$/.test(opts.timestamp)) throw new Error(`availability API: timestamp must be 1 to 14 digits (YYYYMMDDhhmmss), got "${opts.timestamp}"`);
+  const query = `url=${encodeURIComponent(url)}${opts.timestamp ? `&timestamp=${opts.timestamp}` : ""}`;
+  const res = await http(`${AVAILABILITY_API}?${query}`, { headers: { Accept: "application/json" } });
+  if (res.status === 429) {
+    await res.body?.cancel();
+    throw new WaybackBusy("availability API: HTTP 429 (too many requests)");
+  }
+  if (!res.ok) {
+    await res.body?.cancel();
+    throw new Error(`availability API: HTTP ${res.status}`);
+  }
+  const body = await jsonOf(res, "availability API");
+  if (body.error !== undefined && body.error !== null) throw new Error(`availability API: ${clean(body.error) ?? "error"}`);
+  const snapshots = body.archived_snapshots;
+  if (!snapshots || typeof snapshots !== "object") throw new Error("availability API: no archived_snapshots in the answer");
+  const closest = (snapshots as { closest?: Record<string, unknown> }).closest;
+  if (!closest || typeof closest !== "object") return { archived: false };
+  const status = typeof closest.status === "string" && /^[0-9-]{1,3}$/.test(closest.status) ? closest.status : undefined;
+  const timestamp = typeof closest.timestamp === "string" && TIMESTAMP.test(closest.timestamp) ? closest.timestamp : undefined;
+  const archived = closest.available === true && status === "200" && timestamp !== undefined;
+  return {
+    archived,
+    ...(archived ? { snapshotUrl: snapshotUrl(timestamp as string, url) } : {}),
+    ...(status ? { status } : {}),
+    ...(timestamp ? { timestamp } : {}),
+  };
+}
+
+const authorized = (keys: IaKeys) => ({ Accept: "application/json", Authorization: `LOW ${keys.access}:${keys.secret}` });
+
+/** Asks SPN2 to capture the page: its job id, to poll. A 429 throws WaybackBusy and refused keys KeysRefused. */
+export async function submitCapture(url: string, keys: IaKeys, http: HttpGet = defaultHttp()): Promise<{ jobId: string }> {
+  const res = await http(SAVE_API, {
+    method: "POST",
+    headers: { ...authorized(keys), "Content-Type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ url }).toString(),
+  });
+  if (res.status === 429) {
+    await res.body?.cancel();
+    throw new WaybackBusy("Save Page Now: HTTP 429 (too many requests)");
+  }
+  if (res.status === 401 || res.status === 403) {
+    await res.body?.cancel();
+    throw new KeysRefused(`Save Page Now refused the request (HTTP ${res.status}): are the IA_ACCESS_KEY and IA_SECRET_KEY secrets right?`);
+  }
+  if (!res.ok) {
+    await res.body?.cancel();
+    throw new Error(`Save Page Now: HTTP ${res.status}`);
+  }
+  const body = await jsonOf(res, "Save Page Now");
+  if (typeof body.job_id === "string" && body.job_id.length > 0 && body.job_id.length <= 200) return { jobId: body.job_id };
+  const message = clean(body.message);
+  if (body.status === "error") throw new CaptureRefused(statusExtOf(body.status_ext), `Save Page Now refused the capture: ${message ?? statusExtOf(body.status_ext)}`);
+  throw new Error(`Save Page Now gave no job id${message ? `: ${message}` : ""}`);
+}
+
+export type CaptureStatus = {
+  status: "success" | "pending" | "error";
+  /** The capture's Wayback timestamp, on success. */
+  timestamp?: string;
+  /**
+   * The page the capture is of, on success: SPN2's original_url, which "contains the final URL after following
+   * potential redirects" (SPN2's docs), so a link that redirects names where it led.
+   */
+  finalUrl?: string;
+  /** SPN2's reason, on error: error:not-found, error:blocked and so on. */
+  statusExt?: string;
+  message?: string;
+};
+
+/** One look at a capture job. A 429 throws WaybackBusy; any other failure throws, and the caller looks again. */
+export async function pollCapture(jobId: string, keys: IaKeys, http: HttpGet = defaultHttp()): Promise<CaptureStatus> {
+  const res = await http(`${STATUS_API}${encodeURIComponent(jobId)}`, { headers: authorized(keys) });
+  if (res.status === 429) {
+    await res.body?.cancel();
+    throw new WaybackBusy("Save Page Now status: HTTP 429 (too many requests)");
+  }
+  if (!res.ok) {
+    await res.body?.cancel();
+    throw new Error(`Save Page Now status: HTTP ${res.status}`);
+  }
+  const body = await jsonOf(res, "Save Page Now status");
+  if (body.status === "pending") return { status: "pending" };
+  if (body.status === "success") {
+    const timestamp = typeof body.timestamp === "string" && TIMESTAMP.test(body.timestamp) ? body.timestamp : undefined;
+    // Not cut to clean()'s 300 characters: a link can be longer, and sameStory compares the whole of it.
+    const finalUrl = typeof body.original_url === "string" && body.original_url.length <= 2_000 ? body.original_url.replace(/[\u0000-\u001f\u007f-\u009f]/g, "").trim() : "";
+    return { status: "success", ...(timestamp ? { timestamp } : {}), ...(finalUrl ? { finalUrl } : {}) };
+  }
+  if (body.status === "error") {
+    const message = clean(body.message);
+    return { status: "error", statusExt: statusExtOf(body.status_ext), ...(message ? { message } : {}) };
+  }
+  throw new Error(`Save Page Now status: unexpected status ${JSON.stringify(clean(String(body.status)))}`);
+}
+
+/** Query pairs that never tell two stories apart: tracking parameters, and the AMP switch. */
+const NOT_THE_STORY = /^(utm_.+|fbclid|gclid|ocid|mc_cid|mc_eid|cmpid|amp)$/i;
+const fold = (s: string) => s.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase();
+const decoded = (s: string) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s;
+  }
+};
+
+/**
+ * A link as two are compared: the host without a leading www., m., mobile. or amp.; the path decoded and lower-cased,
+ * without trailing slashes or an amp segment (/amp/... or .../amp); the query without NOT_THE_STORY pairs, in order.
+ */
+function linkParts(s: string) {
+  if (!URL.canParse(s)) return undefined;
+  const u = new URL(s);
+  if (u.protocol !== "http:" && u.protocol !== "https:") return undefined;
+  const path = decoded(u.pathname).toLowerCase().replace(/\/+$/, "").replace(/\/amp$/, "").replace(/^\/amp(?=\/)/, "");
+  const query = u.search
+    .slice(1)
+    .split("&")
+    .filter((pair) => pair !== "" && !NOT_THE_STORY.test(decoded(pair.split("=", 1)[0] ?? "")) && pair.toLowerCase() !== "outputtype=amp")
+    .sort()
+    .join("&");
+  return { host: u.hostname.replace(/^(www|m|mobile|amp)\./, ""), port: u.port, path, query };
+}
+
+/** Query keys a redirector link (Google's /url?…&url=<target>, a site's ?targetUrl=<target>) puts its target under. */
+const TARGET_KEY = /^(url|u|q|target|targeturl|dest|destination|redirect)$/i;
+/** The http(s) link a redirector link points to, or undefined for an ordinary link. */
+function redirectTarget(url: string): string | undefined {
+  if (!URL.canParse(url)) return undefined;
+  for (const [key, value] of new URL(url).searchParams) {
+    if (TARGET_KEY.test(key) && /^https?:\/\//i.test(value) && URL.canParse(value)) return value;
+  }
+  return undefined;
+}
+
+/**
+ * Whether a capture of `final`, where SPN2 landed after following the link `url`'s redirects, is a copy of the story
+ * the headline `title` names. It is when `final` is the link itself (linkParts: its scheme, the host's www., m.,
+ * mobile. or amp., trailing slashes, an amp segment, tracking parameters, the order of its query and the case of its
+ * path aside), that page with a slug added (/article/50123 to /article/50123/squirrel-causes-outage), or the same
+ * address on another host (twitter.com to x.com: a site that moved). A redirector link is judged by its target.
+ * Elsewhere, it is when a slug in its path, a segment of three words or more, carries the headline's words
+ * (distinctiveWords: two of them, or the one there is): a WordPress /?p=<id> link's permalink, a renamed slug, a
+ * story moved within its site. Sections, towns, tags and searches have segments of one or two words, so a page of
+ * theirs never counts, nor does the site's front page or a section above the link, where a redirect sends a story
+ * that is gone: the snapshot link would replay that redirect, so a run gives it N, never a Y. One limit stays: a
+ * WordPress site that guesses a missing post's address (/slug/ to /slug-2/) can't be told from a renamed slug.
+ */
+export function sameStory(url: string, final: string, title = ""): boolean {
+  const target = redirectTarget(url);
+  if (target && target !== url && sameStory(target, final, title)) return true;
+  const a = linkParts(url);
+  const b = linkParts(final);
+  if (!a || !b) return false;
+  const site = a.host === b.host && a.port === b.port;
+  if (site && a.query === b.query && (a.path === b.path || (a.path !== "" && b.path.startsWith(`${a.path}/`)))) return true;
+  if (b.path === "" || (site && a.path.startsWith(`${b.path}/`))) return false;
+  if (!site && a.path === b.path && a.query === b.query) return true;
+  const words = distinctiveWords(title, a.host);
+  if (words.length === 0) return false;
+  const inSlugs = new Set(
+    b.path
+      .split("/")
+      .map((segment) => fold(segment).split(/[^\p{L}\p{N}]+/u).filter(Boolean))
+      .filter((segmentWords) => segmentWords.length >= 3)
+      .flat(),
+  );
+  return words.filter((w) => inSlugs.has(w)).length >= Math.min(2, words.length);
+}
+
+/** A capture's outcome as the source's Wayback code: success is Y, a site that blocks archiving B, anything else N. */
+export function toArchiveStatus(r: CaptureStatus): "Y" | "B" | "N" {
+  if (r.status === "success" && r.timestamp !== undefined && TIMESTAMP.test(r.timestamp)) return "Y";
+  if (r.status === "error" && (r.statusExt === "error:blocked" || r.statusExt === "error:blocked-url")) return "B";
+  return "N";
+}
+
+/**
+ * SPN2's reason when the page's own site sends Save Page Now a 429 (SPN2's docs): about that host, not about us. The
+ * link gets N with the time it was checked, like any page not saved (tried again a week later), and the host's other
+ * links wait for the next run. Stopping the run on it held the whole backlog behind one refusing site (twitter.com);
+ * leaving the link due would put it at the head of every run.
+ */
+export const HOST_REFUSES = "error:too-many-requests";
+
+/** SPN2 reasons that stop the run: too many captures of ours at once, or our day's bandwidth used. */
+export const STOPS_THE_RUN = new Set(["error:user-session-limit", "error:max-daily-bandwidth", "error:max-daily-bandwidth-from-ip"]);
+
+/**
+ * SPN2 reasons that say nothing about the page: SPN2's own trouble, or limits that pass (the link's captures for the
+ * day, the host's bandwidth). The source stays as it was and is tried on the next run, and the run holds off the
+ * link's site until then. Every other reason is an answer about the page, error:browsing-timeout too: like
+ * error:soft-time-limit-exceeded, it is most often a page too heavy for SPN2's browser, and as no answer it would
+ * stand at the head of every run.
+ */
+export const NOT_ABOUT_THE_PAGE = new Set([
+  ...STOPS_THE_RUN,
+  "error:too-many-daily-captures",
+  "error:max-daily-bandwidth-host",
+  "error:no-browsers-available",
+  "error:celery",
+  "error:internal-server-error",
+  "error:job-failed",
+  "error:capture-location-error",
+  "error:cannot-fetch",
+  "error:proxy-error",
+  "error:blocked-client-ip",
+  "error:unknown",
+]);

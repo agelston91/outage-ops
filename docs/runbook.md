@@ -9,6 +9,7 @@ How the public site is built, published, checked and rolled back, and how news r
 | `.github/workflows/ci.yml` | every push and pull request | `npm run check`, `npm run validate`, an intake dry run on recorded sources, actionlint on the workflows, and the browser tests against a small test build |
 | `.github/workflows/deploy.yml` | pushes to `main` that touch `packages/**`, `data/incidents/**` or `data/reference/**`; daily at 05:41 UTC; by hand | check, validate, `npm run build`, publish to Pages, then the `@smoke` browser tests and Lighthouse against the live site |
 | `.github/workflows/intake.yml` | every six hours at 23 past (00, 06, 12, 18 UTC), on `main`; by hand | news intake over the last 7 hours (GDELT catching up to three days), committing `data/queue`, `data/rejected` and `data/runs` to `main` ("News intake" below) |
+| `.github/workflows/archive.yml` | every six hours at 47 past, on `main`; by hand | Wayback Machine copies of published incidents' sources, committing their `sources[].archive` and `data/overrides/archive.csv` to `main` ("Archiving sources" below) |
 
 The daily run keeps "Updated" in the footer current. GitHub switches off scheduled workflows in a public repository after 60 days without activity: if the daily deploy stops, re-enable it in the Actions tab (Deploy, then Enable workflow).
 
@@ -77,10 +78,10 @@ The workflow has two jobs. `intake` installs the dependencies and reads pages fr
 
 ## The Claude API key
 
-News intake (`npm run intake`) and the extractor's evaluation (`npm run eval:extract`) read articles with the Claude API, which needs `ANTHROPIC_API_KEY` in the process's environment. Keep the key out of the repository and out of chat. On Windows it is a user variable (`setx ANTHROPIC_API_KEY "<key>"` once, in your own terminal); hand it to one command only:
+News intake (`npm run intake`) and the extractor's evaluation (`npm run eval:extract`) read articles with the Claude API, which needs `ANTHROPIC_API_KEY` in the process's environment. Keep the key out of the repository and out of chat. On Windows it is a user variable (`setx ANTHROPIC_API_KEY "<key>"` once, in your own terminal); hand it to one command only (in Windows PowerShell as `npm.cmd`, since its default execution policy refuses `npm`):
 
 ```powershell
-$env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User"); npm run eval:extract; Remove-Item Env:ANTHROPIC_API_KEY
+$env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User"); npm.cmd run eval:extract; Remove-Item Env:ANTHROPIC_API_KEY
 ```
 
 A run with a wrong key stops at its first article and exits 1.
@@ -121,18 +122,44 @@ A card shows its flags and any published incident it may repeat, every headline 
 - **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.
 - **Every decision** adds a line to the review log, `data/reviews/<YYYY-MM>.jsonl`: who, when, the decision and reason, the seconds the card was on screen (only while the tab was visible, at most 10 minutes), how the item arrived, which model, effort and prompt read it, its confidence, the geocode's confidence, its articles, the incidents and queue items near it, its flags, and which fields you changed from the draft the desk filled in. It is public in the repository (not on the site) and holds no evidence quotes. T5.2 reads it to judge which items could one day skip review.
 
-Your decisions reach the site when you commit and push them:
+Your decisions reach the site once they are committed and pushed to `main`. `npm run publish` does that (in Windows PowerShell, `npm.cmd run publish`): `npm run validate` and `npm run build:data` first, then a commit of `data/`, a rebase onto what the bots pushed meanwhile, and the push. It keeps your decision when the rebase stops on a queue file you decided (below), and it stops, with nothing committed, on what must never reach the site: a deleted incident file (an interrupted `npm run migrate:cs1` leaves thousands) and any change under `data/raw/cs1/` (a spreadsheet saving the archive again, say). Use it rather than the same steps by hand, which check none of that. By hand, they are:
 
 ```sh
-git add data/incidents data/queue data/rejected data/reviews
+git add data ":(exclude)data/raw/cs1"
+git status --short data
 git commit -m "Review: 2 December 2026"
 git pull --rebase -X no-renames
 git push
 ```
 
+Before the commit, look at what `git status` lists: never commit a `D` under `data/incidents/` (incident files are never deleted; merge or retract them instead).
+
 `-X no-renames` matters: an incident approved from a queue item with many articles shares most of its lines, so without it git can take the two files for one renamed file and put the conflict inside your incident instead. The rebase remembers the option, so `git rebase --continue` needs nothing more. The rejected and review logs merge by keeping both sides' lines. If the rebase stops on a queue file you decided, intake added an article to that outage after your copy was pulled. Keep your decision (`git rm data/queue/<qid>.json`, then `git rebase --continue`). The article intake added is then in no incident, queue file or rejected log, so a later intake run that meets it again queues it anew (with your incident among its possible duplicates, if you approved it); `git log -p -1 origin/main -- data/queue/<qid>.json` shows which article it was, if you'd rather add it to the incident yourself.
 
 To try the desk without touching the real queue, copy `data/` (it needs `queue/`, `incidents/` and `reference/`) and point the desk at the copy: `npm run review -- --data-dir <copy>`. A desk on a copy says so at the top of the page, in its tab's title and as it starts. Stop it when you're done trying it: while it holds port 4322, a desk started for the real data can't start, and the trial desk's tab would still take decisions.
+
+## Archiving sources
+
+`.github/workflows/archive.yml` saves a Wayback Machine copy of every published incident's sources, so an outage can still be checked after the story's page goes. It runs `npm run archive` every six hours at 47 minutes past, on `main`, and whenever you start it (Actions, Archive, Run workflow; its `max` box sets how many links a run tries, 50 by default). For each source due, it asks the Wayback Machine's availability API for a copy of the page as it was when the story ran, and otherwise has Save Page Now capture it, at most 7 captures a minute. The source's code then says what happened: Y with the copy's link, B when the site blocks archiving, N when the page couldn't be saved (gone, refused, too slow, or a link that now leads to another page, as a story that is gone leads to the site's front page or its section: a capture is a copy only when it is of the story, which is the link itself, the same address on a site that moved, or a page its redirect led to whose address has a slug with the headline's words). An N is tried again a week after it was checked, however new its story, and B and E a month after. A Y is final. A run that gets no answer about a page (archive.org's 429 or 5xx, a lookup that failed, a timeout, a capture still pending after three minutes, Save Page Now's own trouble) leaves the source as it was for the next run, and holds off that site's other links until then. archive.org's 429 stops the run, and so do three links in a row without an answer. A site that refuses Save Page Now itself (its error:too-many-requests) gets N for that link, and the site's other links wait for the next run. A `#!` link (old mobile sites keep the story after the `#`) is never tried: its copy would be the site's front page, so it keeps CS1's code.
+
+- **The keys:** the repository secrets `IA_ACCESS_KEY` and `IA_SECRET_KEY` (Settings, Secrets and variables, Actions): the owner's archive.org keys, from <https://archive.org/account/s3.php>. A run without them fails at once; one whose keys are refused stops at its first capture and fails.
+- **What it commits:** each source's `archive` field in the incident files (never `updated` or `added`), and for archive rows a line in `data/overrides/archive.csv`, which `npm run migrate:cs1` applies, so a migration keeps the results. As with intake, the job that runs npm can only read; the commit job runs no npm code, refuses a patch that changes anything else, and pushes as `outage-ops-bot` after rebasing onto `main`. If an incident changed on `main` while the run was capturing, the run's results are dropped, and the next run finds its captures through the availability API. After each push the commit job starts a deploy (a push made with the workflow's token starts none by itself), so the copies' links show within minutes; if starting it fails, the run warns and the daily deploy shows them.
+- **The first runs:** 483 sources (474 links) are due at first: the 26 sources of the 24 backfill leads approved on 3 December, tried first, then CS1's 205 B, 59 E and 137 N, untried since 2020, and 56 sources CS1 never checked (4 more are `#!` links). At 50 links a run that takes two or three days. New stories' sources go first, so a story published today is saved on the next run.
+- **A failing run:** a run fails, and GitHub emails you, when a key is missing or refused, or when it tried sources and got no answer at all, as when archive.org refuses the runner. It still commits what it saved. In December 2026 web.archive.org answered 429 to every page request from the owner's machine while the availability API answered; if GitHub's runners meet the same, each run stops at its first capture and its summary says so.
+- **When the schedule stops:** GitHub switches it off after 60 days without activity, as it does intake: Actions, Archive, Enable workflow, or `gh workflow enable archive.yml`.
+- **By hand:** it makes real captures, so keep a run small. The simple way is the workflow itself: Actions, Archive, Run workflow, with max 5. It waits for a scheduled run to finish, and commits its own results. A run on your computer tries the same first links as a scheduled run, so the two would write different times into the same lines and the bot's push would fail. If you need one anyway: publish any decisions that are waiting first, as a pull mustn't stash them; make sure no Archive run is going (Actions, Archive) and none is about to start (they start at 00:47, 06:47, 12:47 and 18:47 UTC, often later, and take up to 50 minutes); pull, with nothing uncommitted (without `--autostash`, git refuses rather than stash your work); hand the run the keys alone; then publish what it changed. The keys come from your user variables, set once in your own terminal with `setx IA_ACCESS_KEY "<access key>"` and `setx IA_SECRET_KEY "<secret>"` (from <https://archive.org/account/s3.php>), as for the Claude key. In Windows PowerShell, type `npm.cmd`: its default execution policy refuses `npm` (npm.ps1).
+
+```powershell
+git pull --rebase -X no-renames
+```
+
+```powershell
+$env:IA_ACCESS_KEY = [Environment]::GetEnvironmentVariable("IA_ACCESS_KEY", "User"); $env:IA_SECRET_KEY = [Environment]::GetEnvironmentVariable("IA_SECRET_KEY", "User"); npm.cmd run archive -- --max 5; Remove-Item Env:IA_ACCESS_KEY, Env:IA_SECRET_KEY
+```
+
+```powershell
+npm.cmd run publish
+```
 
 ## Roll back
 
