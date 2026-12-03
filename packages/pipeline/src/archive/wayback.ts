@@ -210,22 +210,30 @@ function redirectTarget(url: string): string | undefined {
   return undefined;
 }
 
+/** Words for a kind of place: a page about a county or a township is the place's page, not a story's. */
+const PLACE_KINDS = new Set("county counties city town township village borough parish district province state region".split(" "));
+const wordsOf = (s: string) => fold(s).split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
 /**
  * Whether a capture of `final`, where SPN2 landed after following the link `url`'s redirects, is a copy of the story
- * the headline `title` names. It is when `final` is the link itself (linkParts: its scheme, the host's www., m.,
- * mobile. or amp., trailing slashes, an amp segment, tracking parameters, the order of its query and the case of its
- * path aside), that page with a slug added (/article/50123 to /article/50123/squirrel-causes-outage), or the same
- * address on another host (twitter.com to x.com: a site that moved). A redirector link is judged by its target.
- * Elsewhere, it is when a slug in its path, a segment of three words or more, carries the headline's words
- * (distinctiveWords: two of them, or the one there is): a WordPress /?p=<id> link's permalink, a renamed slug, a
- * story moved within its site. Sections, towns, tags and searches have segments of one or two words, so a page of
- * theirs never counts, nor does the site's front page or a section above the link, where a redirect sends a story
- * that is gone: the snapshot link would replay that redirect, so a run gives it N, never a Y. One limit stays: a
- * WordPress site that guesses a missing post's address (/slug/ to /slug-2/) can't be told from a renamed slug.
+ * the headline `title` names, `place` being its incident's city and region. It is when `final` is the link itself
+ * (linkParts: its scheme, the host's www., m., mobile. or amp., trailing slashes, an amp segment, tracking parameters,
+ * the order of its query and the case of its path aside), that page with a slug added (/article/50123 to
+ * /article/50123/squirrel-causes-outage), or the same address on another host (twitter.com to x.com: a site that
+ * moved). A redirector link is judged by its target. Elsewhere, it is when a slug in its path, a segment of three words
+ * or more, carries the story: two of the headline's distinctive words (distinctiveWords), not all of them the place's
+ * (its city's and region's words, or a word such as county), or else a segment of four words or more, most of them the
+ * headline's and not the place's, one of them distinctive (a one-word headline's slug, renamed). That is a WordPress
+ * /?p=<id> link's permalink, a renamed slug, a story moved within its site. A town's or a tag's page can have a segment
+ * of three words (/west-palm-beach/, /tag/east-providence-police/), but its words are the place's, and a one-word
+ * headline's one word proves nothing alone. So such a page never counts, nor does a section, the site's front page or
+ * a section above the link, where a redirect sends a story that is gone: the snapshot link would replay that redirect,
+ * so a run gives it N, never a Y. One limit stays: a WordPress site that guesses a missing post's address (/slug/ to
+ * /slug-2/) can't be told from a renamed slug.
  */
-export function sameStory(url: string, final: string, title = ""): boolean {
+export function sameStory(url: string, final: string, title = "", place: readonly string[] = []): boolean {
   const target = redirectTarget(url);
-  if (target && target !== url && sameStory(target, final, title)) return true;
+  if (target && target !== url && sameStory(target, final, title, place)) return true;
   const a = linkParts(url);
   const b = linkParts(final);
   if (!a || !b) return false;
@@ -235,14 +243,19 @@ export function sameStory(url: string, final: string, title = ""): boolean {
   if (!site && a.path === b.path && a.query === b.query) return true;
   const words = distinctiveWords(title, a.host);
   if (words.length === 0) return false;
-  const inSlugs = new Set(
-    b.path
-      .split("/")
-      .map((segment) => fold(segment).split(/[^\p{L}\p{N}]+/u).filter(Boolean))
-      .filter((segmentWords) => segmentWords.length >= 3)
-      .flat(),
-  );
-  return words.filter((w) => inSlugs.has(w)).length >= Math.min(2, words.length);
+  // A region's two-letter code (IN, ME) reads as a common word: only longer words name the place.
+  const placeWords = new Set([...place.flatMap(wordsOf).filter((w) => w.length > 2), ...PLACE_KINDS]);
+  const slugs = b.path
+    .split("/")
+    .map(wordsOf)
+    .filter((segment) => segment.length >= 3);
+  const found = words.filter((w) => slugs.some((segment) => segment.includes(w)));
+  if (found.length >= 2 && found.some((w) => !placeWords.has(w))) return true;
+  const headline = new Set(wordsOf(title));
+  return slugs.some((segment) => {
+    const shared = segment.filter((w) => headline.has(w) && !placeWords.has(w));
+    return segment.length >= 4 && 2 * shared.length > segment.length && shared.some((w) => words.includes(w));
+  });
 }
 
 /** A capture's outcome as the source's Wayback code: success is Y, a site that blocks archiving B, anything else N. */

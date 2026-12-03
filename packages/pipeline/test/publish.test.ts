@@ -431,6 +431,25 @@ test("with two unpushed commits, the advice names a queue file the earlier one d
   assert.ok(advice.includes(`fix ${INCIDENT} and git add it`), advice);
 });
 
+test("with two unpushed commits, the advice also names a queue file the later one decided, when the rebase stops in the earlier", async () => {
+  const w = world();
+  // An earlier publish's commit that never got pushed changed the incident; this publish decides a card.
+  w.s.write(w.reviewer, INCIDENT, '{\n  "title": "Squirrel cuts power to 1,200"\n}\n');
+  w.s.git(w.reviewer, "add", "--all", "data");
+  w.s.git(w.reviewer, "commit", "--quiet", "-m", "Publish: earlier");
+  // Meanwhile intake added to that card, and the incident changed on main too.
+  w.intake(() => {
+    w.s.write(w.bot, "data/queue/q-0000000001.json", queueItem("q-0000000001", ["https://a.example.com/1", "https://a.example.com/late"]));
+    w.s.write(w.bot, INCIDENT, '{\n  "title": "Squirrel cuts power to 900"\n}\n');
+  });
+  decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
+  const { deps, printed } = using(w);
+  assert.equal(await publish([], deps), 1);
+  const advice = printed.at(-1) ?? "";
+  assert.ok(advice.includes(`fix ${INCIDENT} and git add it`), advice);
+  assert.ok(advice.includes("git rm data/queue/q-0000000001.json when the rebase stops on it (your decisions stand)"), advice);
+});
+
 test("a decided queue file left unmerged by a pull's autostash is named with git rm, which keeps the decision", async () => {
   const w = world();
   decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');

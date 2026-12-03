@@ -524,10 +524,22 @@ test("a capture a redirect took elsewhere is a copy only when it is the story: t
   assert.equal(sameStory("https://a.example.com/x?p=1", "https://a.example.com/news/landis/", squirrel), false, "one of the headline's words is a town page, not the story");
   assert.equal(sameStory("https://a.example.com/story", "not a link"), false);
   // Headline words count only inside a slug (three words or more): a section's, a town's, a tag's or a search's
-  // segment has one or two, though it may hold two of the headline's words.
+  // segment mostly has one or two, though it may hold two of the headline's words; three-word ones follow below.
   const fortCollins = "http://www.coloradoan.com/story/news/local/fort-collins/2016/05/25/power-outage-southwest-fort-collins/84893838/";
   assert.equal(sameStory(fortCollins, "https://www.coloradoan.com/news/local/fort-collins/", "Hourslong power outage affects 1,500 in southwest Fort Collins"), false, "the town's section");
   assert.equal(sameStory("http://www.thestarpress.com/story/news/local/2016/02/01/outage/79635932/", "https://www.thestarpress.com/news/local/delaware-county/", "4,000-plus without power in Delaware Co."), false, "a county's section, for a one-word headline");
+  // A town's or a tag's page can have a segment of three words: the incident's own place words (and county, city…)
+  // can't make the match alone, and nor can a one-word headline's word; a slug most of whose words are the headline's can.
+  const whiteRiver = "Squirrel kills power to downtown White River Junction";
+  const vermont = ["White River Junction", "VT"];
+  assert.equal(sameStory("https://dailyuv.com/news/881236", "https://dailyuv.com/towns/white-river-junction/", whiteRiver, vermont), false, "a three-word town's page");
+  assert.equal(sameStory("https://dailyuv.com/news/881236", "https://dailyuv.com/news/squirrel-kills-power-downtown-white-river-junction/", whiteRiver, vermont), true, "the story's slug, the town in it");
+  assert.equal(sameStory("https://www.abc6.com/?p=445505", "https://www.abc6.com/tag/east-providence-police/", "Goose Causes Power Outages In East Providence", ["East Providence", "RI"]), false, "a tag holding the town's name");
+  assert.equal(sameStory("https://a.example.com/?p=1", "https://a.example.com/topics/san-luis-obispo-county/", "Outage hits San Luis Obispo County", ["San Luis Obispo", "CA"]), false, "a county's page");
+  const delaware = "4,000-plus without power in Delaware Co.";
+  const starPress = "http://www.thestarpress.com/story/news/local/2016/01/09/4000-plus-without-power-delaware-co/78554902/";
+  assert.equal(sameStory(starPress, "https://www.thestarpress.com/news/delaware-county-government/", delaware, ["Muncie", "IN"]), false, "a one-word headline's word alone");
+  assert.equal(sameStory(starPress, "https://www.thestarpress.com/story/news/local/2016/01/09/4000-plus-without-power-in-delaware-county/78554902/", delaware, ["Muncie", "IN"]), true, "its own slug, renamed: most of its words are the headline's");
   const eastProvidence = "An animal is to blame for citywide power outages in East Providence";
   assert.equal(sameStory("https://www.abc6.com/?p=2956621", "https://www.abc6.com/tag/east-providence/", eastProvidence), false, "a tag page");
   assert.equal(sameStory("https://a.example.com/?p=1", "https://a.example.com/news/east-providence/", "Goose causes power outages in East Providence"), false, "a two-word town's page");
@@ -548,15 +560,22 @@ test("a capture a redirect took elsewhere is a copy only when it is the story: t
   const moved = incident("20261202-aa11aa", "2026-12-02", [{ url: "https://www.abc6.com/?p=445505", title: squirrel }]);
   const slug = incident("20261201-aa22aa", "2026-12-01", [{ url: "https://www.ksl.com/article/50123" }]);
   const short = incident("20261130-aa44aa", "2026-11-30", [{ url: "https://salisburypost.com/?p=598775", title: "Landis experiences power outages" }]);
-  const dir = dataDir([moved, slug, short]);
+  // The incident's place reaches the check: a story gone to its town's page, the town's name three words long.
+  const town = incident("20261129-aa55aa", "2026-11-29", [{ url: "https://dailyuv.com/news/881236" }], {
+    title: "Squirrel kills power to downtown White River Junction",
+    place: { city: "White River Junction", region: "VT", country: "US" },
+  });
+  const dir = dataDir([moved, slug, short, town]);
   const finals: Record<string, string> = {
     "job-1": "https://www.abc6.com/",
     "job-2": "https://www.ksl.com/article/50123/squirrel-causes-outage",
     "job-3": "https://www.salisburypost.com/2023/04/06/landis-experiences-power-outages/",
+    "job-4": "https://dailyuv.com/towns/white-river-junction/",
   };
   const { http } = fakeWayback(c, { status: (jobId) => ({ status: "success", job_id: jobId, original_url: finals[jobId], timestamp: "20261203100000" }) });
   const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
-  assert.deepEqual([report.saved, report.failed, report.unanswered], [2, 1, 0]);
+  assert.deepEqual([report.saved, report.failed, report.unanswered], [2, 2, 0]);
+  assert.equal(read(dir, town).sources[0]?.archive?.status, "N", "its town's page");
   const n = read(dir, moved).sources[0]?.archive;
   assert.equal(n?.status, "N", "never a Y that opens the front page");
   assert.ok(n?.checked);

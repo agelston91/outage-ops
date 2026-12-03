@@ -243,9 +243,14 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
             git(["rebase", "--abort"]);
             const where = conflicts.length ? conflicts.map((c) => `${c.code} ${c.path}`).join(", ") : gitError(step.stderr);
             // A decided queue file is git rm'd (git add would keep intake's copy, and the card back on the desk): this
-            // stop's, and those an earlier commit of this branch decided, which this rebase got past already and the
-            // one by hand will stop on again.
-            const decidedHere = [...decided, ...conflicts.filter(isDecided).map((c) => c.path)];
+            // stop's, those an earlier commit of this branch decided, which this rebase got past already, and those a
+            // later one decided, which it never reached. That is every queue file these commits delete that intake
+            // changed meanwhile, as the rebase by hand stops on each. Without rename detection, as in the rebase: a big
+            // decided item's incident would look like a rename of its queue file.
+            const queuePaths = (args: string[]) => must(["diff", "--name-only", "--no-renames", ...args, "--", "data/queue"]).split("\n").filter(Boolean);
+            const changedThere = new Set(queuePaths([base, upstream]));
+            const later = queuePaths(["--diff-filter=D", base, "HEAD"]).filter((p) => QUEUE_FILE.test(p) && changedThere.has(p));
+            const decidedHere = [...new Set([...decided, ...conflicts.filter(isDecided).map((c) => c.path), ...later])];
             const moved = conflicts.flatMap((c) => {
               const to = movedTo(c);
               return to ? [{ from: c.path, to }] : [];
