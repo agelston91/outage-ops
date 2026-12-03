@@ -95,6 +95,20 @@ test("unknown fields are rejected inside place, geo, a source and its archive co
   rejects(changed({ sources: [{ ...valid.sources[0], archive: { status: "Y", note: "x" } }] }), /note/);
 });
 
+test("added is the date-time a record was first published: never a bare date", () => {
+  assert.equal(schema.safeParse(changed({ added: "2026-12-03T10:00:00Z", updated: "2026-12-03T10:00:00Z" })).success, true);
+  rejects(changed({ added: "2026-12-03" }), /added/);
+});
+
+test("a US incident's region is a state code from regions.json; absent is allowed, other countries aren't held to it", () => {
+  const at = (place: object) => changed({ place });
+  assert.equal(schema.safeParse(at({ city: "Bangor", region: "ME", country: "US" })).success, true);
+  assert.equal(schema.safeParse(at({ city: "Bangor", country: "US" })).success, true);
+  rejects(at({ city: "Bangor", region: "Maine", country: "US" }), /region.*state code/);
+  rejects(at({ city: "San Juan", region: "PR", country: "US" }), /region.*state code/);
+  assert.equal(schema.safeParse(at({ city: "Glasgow", region: "SCT", country: "GB" })).success, true);
+});
+
 test("cs1Id, incidentId and incidentPath", () => {
   assert.equal(cs1Id(18), "cs1-0018");
   assert.equal(cs1Id(2578), "cs1-2578");

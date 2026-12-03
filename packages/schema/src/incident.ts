@@ -15,6 +15,10 @@ export const IsoDate = z
 export const IsoDateOrTime = z
   .string()
   .regex(/^\d{4}-\d{2}-\d{2}(T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2}))?$/, "expected an ISO 8601 date or date-time");
+/** A date-time only, never a bare date: when a record was first published, for T5.1's feed. */
+export const IsoDateTime = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/, "expected an ISO 8601 date-time, not a bare date");
 // Not z.url(): zod 4's URL check trims the value and hands the trimmed copy to the checks after it, so
 // " https://…" would pass the http(s) test. URL.canParse checks the link as written.
 export const HttpUrl = z
@@ -122,6 +126,7 @@ export const IncidentObject = z.strictObject({
     .describe("How it got here: the CyberSquirrel1 archive, news intake, a reader's tip, a lead, or added by hand."),
   cs1_row: z.number().int().positive().optional().describe("The row in CyberSquirrel1's spreadsheet."),
   reviewed_by: z.string().min(1).optional().describe("Who approved it."),
+  added: IsoDateTime.optional().describe("When the record was first published on the site."),
   updated: IsoDateOrTime.optional().describe("When the record last changed."),
 });
 
@@ -161,5 +166,9 @@ export function makeIncidentSchema(ref: Reference) {
       if (!ref.targets[t]) issue(["targets", k], `unknown target "${t}" (add it to data/reference/targets.json)`);
     });
     if (!ref.countries[i.place.country]) issue(["place", "country"], `unknown country "${i.place.country}" (add it to data/reference/countries.json)`);
+    // T5.4 links official US reports to incidents by state code.
+    if (i.place.country === "US" && i.place.region !== undefined && !ref.regions.US?.codes[i.place.region]) {
+      issue(["place", "region"], `"${i.place.region}" is not a US region: a state code in data/reference/regions.json, such as NE`);
+    }
   });
 }

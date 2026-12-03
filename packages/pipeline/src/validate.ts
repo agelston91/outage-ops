@@ -1,8 +1,9 @@
-// npm run validate — checks every incident file and queue item against the schema and the reference lists.
+// npm run validate — checks every incident file, queue item and review log line against the schemas and the reference
+// lists.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { QueueItemSchema, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
+import { QueueItemSchema, ReviewLineSchema, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident } from "@oo/schema";
 import { qidFor } from "./intake/queue.ts";
 import { stableJson } from "./json.ts";
@@ -100,18 +101,61 @@ export function validateQueue(dataDir: string, refDir: string): ValidationResult
   return { count: files.length, errors };
 }
 
+/**
+ * Every line of data/reviews/*.jsonl (the review desk's log, T4.1): valid JSON, the ReviewLine schema with each
+ * decision's own fields, and an incident that exists for every id it names. Counts lines, not files.
+ */
+export function validateReviews(dataDir: string): ValidationResult {
+  const dir = join(dataDir, "reviews");
+  if (!existsSync(dir)) return { count: 0, errors: [] };
+  const incidentIds = new Set(listJsonFiles(join(dataDir, "incidents")).map((f) => basename(f, ".json")));
+  const files = readdirSync(dir)
+    .filter((n) => n.endsWith(".jsonl"))
+    .sort();
+  const errors: string[] = [];
+  let count = 0;
+  for (const name of files) {
+    readFileSync(join(dir, name), "utf8")
+      .split("\n")
+      .forEach((text, i) => {
+        if (!text.trim()) return;
+        count++;
+        const where = `reviews/${name}:${i + 1}`;
+        let raw: unknown;
+        try {
+          raw = JSON.parse(text);
+        } catch (error) {
+          errors.push(`${where}: not valid JSON (${(error as Error).message})`);
+          return;
+        }
+        const parsed = ReviewLineSchema.safeParse(raw);
+        if (!parsed.success) {
+          for (const issue of parsed.error.issues) errors.push(`${where}: ${issue.path.join(".") || "(line)"}: ${issue.message}`);
+          return;
+        }
+        const id = parsed.data.id;
+        if (id !== undefined && !incidentIds.has(id)) errors.push(`${where}: id: ${id} is not an incident`);
+        // Queue items in near were open at the decision and may be gone since; incidents are never deleted.
+        for (const n of parsed.data.near ?? []) if (!n.startsWith("q-") && !incidentIds.has(n)) errors.push(`${where}: near: ${n} is not an incident`);
+      });
+  }
+  return { count, errors };
+}
+
 if (isMainModule(import.meta.url)) {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
   const [dataDir, refDir] = [join(root, "data"), join(root, "data", "reference")];
   const incidents = validateIncidents(dataDir, refDir);
   const queue = validateQueue(dataDir, refDir);
-  const errors = [...incidents.errors, ...queue.errors];
+  const reviews = validateReviews(dataDir);
+  const errors = [...incidents.errors, ...queue.errors, ...reviews.errors];
   if (errors.length > 0) {
     for (const line of errors.slice(0, 100)) console.error(line);
     if (errors.length > 100) console.error(`… and ${errors.length - 100} more`);
-    console.error(`${errors.length} problem(s) in ${incidents.count} incident file(s) and ${queue.count} queue item(s).`);
+    console.error(`${errors.length} problem(s) in ${incidents.count} incident file(s), ${queue.count} queue item(s) and ${reviews.count} review line(s).`);
     process.exit(1);
   }
   console.log(`${incidents.count} incident file(s) valid.`);
   console.log(`${queue.count} queue item(s) valid.`);
+  console.log(`${reviews.count} review line(s) valid.`);
 }

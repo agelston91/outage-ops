@@ -7,7 +7,12 @@
   "exports": {
     "./build/csv": "./src/build/csv.ts",
     "./build/site-data": "./src/build/site-data.ts",
-    "./build/types": "./src/build/types.ts"
+    "./build/types": "./src/build/types.ts",
+    "./json": "./src/json.ts",
+    "./intake/queue": "./src/intake/queue.ts",
+    "./intake/types": "./src/intake/types.ts",
+    "./intake/published-index": "./src/intake/published-index.ts",
+    "./main": "./src/main.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

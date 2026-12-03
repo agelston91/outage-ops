@@ -13,7 +13,7 @@
   },
   "scripts": {
     "check": "npm run typecheck && npm test",
-    "typecheck": "tsc -p tsconfig.json && tsc -p packages/site/tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json && tsc -p packages/site/tsconfig.json && tsc -p packages/review/tsconfig.json",
     "test": "node --test \"packages/*/test/**/*.test.ts\" \"packages/site/src/**/*.test.ts\"",
     "validate": "node packages/pipeline/src/validate.ts",
     "geo:download": "node packages/pipeline/src/geo/download.ts",
@@ -26,7 +26,7 @@
     "preview": "npm run preview -w @oo/site --",
     "test:e2e": "npm run test:e2e -w @oo/site",
     "spot-check": "node scripts/spot-check.mjs",
-    "review": "node -e \"console.error('Not built yet: the review desk arrives in Phase 4 (docs/PLAN.md).');process.exit(1)\"",
+    "review": "npm run build -w @oo/review && node packages/review/server/index.ts",
     "intake": "node packages/pipeline/src/intake/run.ts",
     "eval:extract": "node packages/pipeline/src/eval/extract-eval.ts"
   },

@@ -1,6 +1,6 @@
 # Runbook
 
-How the public site is built, published, checked and rolled back. The site is static: GitHub Pages serves `packages/site/dist/`, built from the incident files in git.
+How the public site is built, published, checked and rolled back, and how news reaches it: intake, then the review desk. The site is static: GitHub Pages serves `packages/site/dist/`, built from the incident files in git.
 
 ## What runs where
 
@@ -52,6 +52,7 @@ The workflow has two jobs. `intake` installs the dependencies and reads pages fr
 - **The key:** the repository secret `ANTHROPIC_API_KEY` (Settings, Secrets and variables, Actions). To change the key, update that secret; the next run uses it. A run without the secret fails at once; one with a wrong key stops at its first story, commits its run line with the reason and fails, so GitHub emails you either way.
 - **A failing source:** GDELT refuses GitHub's machines part of the time. A source that fails while others answer is printed and kept in the run line, and the run still passes. A run fails when every source failed, when a source has failed on each of its last 8 runs (two days: down, or changed), when reading stopped, or when no story could be read.
 - **Your own commits:** the run and rejected logs merge by keeping both sides' lines (`.gitattributes`), so a run's push survives what you push to `main` meanwhile. If a push still fails three times, the run fails and its summary holds its run line. The same rule means a line you delete from a log, or an intake commit you revert, comes back if a run was in flight: switch the workflow off first (Actions, Intake, Disable workflow, or `gh workflow disable intake.yml`), let a running intake finish, make the change, then switch it back on.
+- **A reviewer's decisions:** the review desk deletes a queue file when you decide it. If a run added an article to that outage meanwhile, the run keeps your decision: its commit leaves the file deleted, a warning on the run says so, and its summary lists the articles it had added, which are then in no incident, queue file or rejected log (a later run that meets one again queues it anew).
 - **Costs:** a story costs about 0.4 cents to read (Claude Sonnet 5.5: about 4,300 tokens in, three quarters of them from the prompt cache, and 140 out; measured on 2 December 2026, when a 24-hour run read 50 stories for about $0.20). `maxArticlesPerRun` in `config/intake.json` (50) caps one run, and `monthlyTokenBudget` (20 million tokens, about 4,500 stories or $18 at today's prices) caps a month. Once this month's runs in `data/runs/` reach the budget, a run reads nothing more and says why in its line and summary; it still passes. The stories it leaves stay unseen: feed items come back while their feeds still list them (about three days), and catch-up asks GDELT for their windows again, up to three days back. A story the model declines to read (a refusal) is logged as rejected, so no later run pays for it again.
 - **When the schedule stops:** GitHub switches scheduled workflows off in a public repository after 60 days without activity. Switch it back on in the Actions tab (Intake, then Enable workflow), or with `gh workflow enable intake.yml`. The footer's "Last intake run" shows when it last ran; the daily deploy refreshes it, so it can be up to a day behind.
 - **By hand, on your own computer:** the same command, with the key handed to it (next section). GDELT refuses the owner's machine, so such a run has only the feeds. `OO_FAKE_SOURCES=1 npm run intake -- --since 1h --dry-run` runs everything on recorded sources and a canned model, in a data folder of its own in the system's temp folder: no network, no key, and nothing in `data/` read or written. CI runs it on every push.
@@ -65,6 +66,47 @@ $env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KE
 ```
 
 A run with a wrong key stops at its first article and exits 1.
+
+## Review desk
+
+News intake only queues candidates; a person publishes them. The review desk runs on your own computer:
+
+```sh
+npm run review
+```
+
+It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer only. It records your `git config user.name` as the reviewer, so set that first (`git config user.name "Your Name"`; `auto` is kept for records published without review). Ctrl+C stops it.
+
+| Key | Does |
+| --- | --- |
+| J / K (or ↓ / ↑) | next / previous card |
+| A | approve the card as it stands |
+| R, then 1–5 | reject the card, or every marked card, with a reason: not an outage, a duplicate, not enough to go on, out of scope, other |
+| X | mark or unmark the card and go to the next, to reject several at once |
+| O | open the first article |
+| F | show news and tips (the default), the leads, or all (the backfill's 291 leads come after the news) |
+| Space | scroll a long card (Shift+Space back) |
+| ? | show the keys |
+| Esc | cancel |
+
+A card shows its flags and any published incident it may repeat, every headline with its outlet and date, what the model read and the quotes it read it from, and where it was placed. One without a date, a country or a point on the map can't be approved as it stands; editing arrives with T4.2. A held key acts once (only J, K and the arrows repeat), and A waits until a card has been on screen for a moment, so a held or doubled A can't approve the card behind. If a card changed after the desk showed it (intake added to the outage, or a `git pull` brought a change), the desk refuses the decision, reloads, and shows the card as it is now.
+
+- **Approve** writes the incident to `data/incidents/YYYY/MM/<id>.json`, published, with `added` (when it was first published) and `updated` set to now, and deletes the queue file. A US incident needs a state code as its region.
+- **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.
+- **Every decision** adds a line to the review log, `data/reviews/<YYYY-MM>.jsonl`: who, when, the decision and reason, the seconds the card was on screen (only while the tab was visible, at most 10 minutes), how the item arrived, which model, effort and prompt read it, its confidence, the geocode's confidence, its articles, the incidents and queue items near it, its flags, and which fields you changed from the draft the desk filled in. It is public in the repository (not on the site) and holds no evidence quotes. T5.2 reads it to judge which items could one day skip review.
+
+Your decisions reach the site when you commit and push them:
+
+```sh
+git add data/incidents data/queue data/rejected data/reviews
+git commit -m "Review: 2 December 2026"
+git pull --rebase
+git push
+```
+
+The rejected and review logs merge by keeping both sides' lines. If the rebase stops on a queue file you decided, intake added an article to that outage after your copy was pulled. Keep your decision (`git rm data/queue/<qid>.json`, then `git rebase --continue`). The article intake added is then in no incident, queue file or rejected log, so a later intake run that meets it again queues it anew (with your incident among its possible duplicates, if you approved it); `git log -p -1 origin/main -- data/queue/<qid>.json` shows which article it was, if you'd rather add it to the incident yourself.
+
+To try the desk without touching the real queue, copy `data/` (it needs `queue/`, `incidents/` and `reference/`) and point the desk at the copy: `npm run review -- --data-dir <copy>`.
 
 ## Roll back
 

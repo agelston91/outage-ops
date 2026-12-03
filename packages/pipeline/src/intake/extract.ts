@@ -3,6 +3,7 @@
 // T3.4"); the code rules below are the ones it listed: empty strings dropped before the answer is checked, a missing
 // date filled from the publication date, fetched text that isn't the story read as no text, and agents kept to
 // data/reference/agents.json.
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
@@ -15,7 +16,9 @@ import { withoutOutlet } from "./precluster.ts";
 /** The model reads at most this much of an article. */
 export const TEXT_LIMIT = 12_000;
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
-export const PROMPT_FILE = fileURLToPath(new URL("./prompts/extract-v1.md", import.meta.url));
+/** The prompt's name, recorded on every queue item with the model (T4.1), so reviews count per prompt. */
+export const PROMPT_VERSION = "extract-v1";
+export const PROMPT_FILE = fileURLToPath(new URL(`./prompts/${PROMPT_VERSION}.md`, import.meta.url));
 /** The answer's shape, as structured outputs take it. */
 export const EXTRACTION_JSON_SCHEMA: object = zodOutputFormat(ExtractionSchema).schema;
 /** Evidence quotes are under 15 words (docs/PLAN.md, global constraints). */
@@ -81,6 +84,20 @@ export function systemPrompt(ref: Reference, template?: string): string {
     .trim();
   if (template === undefined) prompts.set(ref, filled);
   return filled;
+}
+
+const promptHashes = new WeakMap<Reference, string>();
+/**
+ * The SHA-256 of the system prompt as sent, recorded with every reading: a prompt edited in place keeps its name,
+ * and a changed agent or target list changes the prompt too.
+ */
+export function promptSha256(ref: Reference): string {
+  let hash = promptHashes.get(ref);
+  if (hash === undefined) {
+    hash = createHash("sha256").update(systemPrompt(ref)).digest("hex");
+    promptHashes.set(ref, hash);
+  }
+  return hash;
 }
 
 /** What the model is given: when and where the article ran, its headline, and its text when there is one. */

@@ -1,21 +1,58 @@
 // The review queue: one file per candidate outage in data/queue/, waiting for a person (Phase 4's desk).
 import { createHash } from "node:crypto";
 import { existsSync } from "node:fs";
-import { mkdir, readFile, readdir, rename, writeFile } from "node:fs/promises";
+import { mkdir, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { QueueItemSchema } from "@oo/schema";
-import type { QueueItem } from "@oo/schema";
+import type { Extractor, QueueItem } from "@oo/schema";
 import { stableJson } from "../json.ts";
 import { mergeExtractions, placeKey, withinADay } from "./cluster.ts";
 
 /** "q-" and the first 10 hex digits of the SHA-1 of the item's first canonical link. */
 export const qidFor = (canonical: string) => `q-${createHash("sha1").update(canonical).digest("hex").slice(0, 10)}`;
 
-/** Through a temp file and a rename, so no reader ever sees half a file. */
+/**
+ * Windows refuses a rename or a delete for a moment while another program holds the file (an indexer, antivirus,
+ * another rename onto the same name). Such an error is tried again, waiting a little longer each time, for about 1.5
+ * seconds in all; elsewhere those codes mean no permission, which waiting doesn't change.
+ */
+async function waitOutLocks<T>(op: () => Promise<T>): Promise<T> {
+  for (let wait = 25; ; wait *= 2) {
+    try {
+      return await op();
+    } catch (error) {
+      const code = (error as NodeJS.ErrnoException).code ?? "";
+      if (process.platform !== "win32" || !["EPERM", "EBUSY", "EACCES"].includes(code) || wait > 800) throw error;
+      await new Promise((done) => setTimeout(done, wait));
+    }
+  }
+}
+
+let temps = 0;
+
+/** Through a temp file and a rename, so no reader ever sees half a file. The temp file never outlives a failure. */
 export async function writeAtomic(path: string, text: string): Promise<void> {
-  const temp = `${path}.${process.pid}.${Date.now()}.tmp`;
-  await writeFile(temp, text);
-  await rename(temp, path);
+  // Two writes in the same millisecond still get two temp files.
+  const temp = `${path}.${process.pid}.${Date.now()}.${++temps}.tmp`;
+  try {
+    await writeFile(temp, text);
+    await waitOutLocks(() => rename(temp, path));
+  } catch (error) {
+    await rm(temp, { force: true }).catch(() => undefined);
+    throw error;
+  }
+}
+
+/** Deletes a file, waiting out a moment's lock on Windows. A file already gone is fine. */
+export async function removeFile(path: string): Promise<void> {
+  await waitOutLocks(() => rm(path, { force: true }));
+}
+
+/** Each setup once, in the order first seen (a queue item lists every setup that read one of its stories). */
+export function distinctExtractors(list: (Extractor | undefined)[]): Extractor[] {
+  const seen = new Map<string, Extractor>();
+  for (const e of list) if (e) seen.set(stableJson(e), e);
+  return [...seen.values()];
 }
 
 const CONFIDENCE_RANK = { high: 3, medium: 2, low: 1, none: 0 } as const;
@@ -36,8 +73,10 @@ function merge(open: QueueItem, incoming: QueueItem): QueueItem | undefined {
   const added = incoming.articles.filter((a) => !open.articles.some((b) => b.canonical === a.canonical));
   if (added.length === 0) return undefined;
   const better = CONFIDENCE_RANK[incoming.geocode.confidence] > CONFIDENCE_RANK[open.geocode.confidence];
+  const extractors = distinctExtractors([...(open.extractors ?? []), ...(incoming.extractors ?? [])]);
   return {
     ...open,
+    ...(extractors.length ? { extractors } : {}),
     articles: [...open.articles, ...added],
     extraction: mergeExtractions([open.extraction, incoming.extraction]),
     geocode: better ? incoming.geocode : open.geocode,

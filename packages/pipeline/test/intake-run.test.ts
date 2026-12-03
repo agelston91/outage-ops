@@ -15,8 +15,10 @@ import { findPossibleDuplicates } from "../src/intake/duplicates.ts";
 import { FakeLlm, LlmError } from "../src/intake/llm.ts";
 import type { LlmClient } from "../src/intake/llm.ts";
 import { loadIntakeRules } from "../src/intake/prefilter.ts";
-import { buildPublishedIndex, distanceKm } from "../src/intake/published-index.ts";
-import { qidFor, writeQueueItem } from "../src/intake/queue.ts";
+import { createHash } from "node:crypto";
+import { systemPrompt } from "../src/intake/extract.ts";
+import { buildPublishedIndex, distanceKm, indexIncidents, indexPublishedFiles } from "../src/intake/published-index.ts";
+import { qidFor, writeAtomic, writeQueueItem } from "../src/intake/queue.ts";
 import { fakeDeps, intake, parseIntakeArgs, runIntake } from "../src/intake/run.ts";
 import type { IntakeDeps, RunDeps } from "../src/intake/run.ts";
 import { loadSeen } from "../src/intake/seen.ts";
@@ -145,6 +147,18 @@ test("a candidate 20 km and one day from a published squirrel outage lists it as
   assert.deepEqual(index.near(40.0, -95.67804, "2026-12-01", "animal"), [], "100 km north is too far");
 });
 
+test("the desk's light index reads published incidents without validating them, finds any cause, and takes new ones", () => {
+  const dir = dataDirWithIncident();
+  const merged = { id: "20261130-bbbbbb", status: "merged", merged_into: "20261130-aaaaaa", date: "2026-11-30", cause: "weather", geo: { lat: 39.0989, lon: -95.8586 } };
+  writeFileSync(join(dir, "incidents", "2026", "11", "20261130-bbbbbb.json"), stableJson(merged));
+  const index = indexPublishedFiles(dir);
+  assert.deepEqual(index.near(TOPEKA.lat, TOPEKA.lon, "2026-12-01"), ["20261130-aaaaaa"], "any cause, published only");
+  assert.deepEqual(index.near(TOPEKA.lat, TOPEKA.lon, "2026-12-01", "weather"), []);
+  index.add({ id: "20261201-cccccc", date: "2026-12-01", cause: "weather", geo: { lat: TOPEKA.lat, lon: TOPEKA.lon } });
+  assert.deepEqual(index.near(TOPEKA.lat, TOPEKA.lon, "2026-12-01"), ["20261201-cccccc", "20261130-aaaaaa"], "nearest first");
+  assert.deepEqual(indexIncidents([]).near(TOPEKA.lat, TOPEKA.lon, "2026-12-01"), []);
+});
+
 const queueItem = (articles: Article[], over: Partial<QueueItem> = {}): QueueItem => ({
   qid: qidFor(articles[0]?.canonical ?? ""),
   created: "2026-12-02T12:00:00Z",
@@ -190,6 +204,18 @@ test("a later story of the same outage joins the open queue item, with its link 
   );
   assert.equal(merged.extraction.customers, 6500);
   assert.equal(merged.created, first.created);
+});
+
+test("a merged queue item keeps every reading's extractor, once each", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-queue-"));
+  const a = { model: "claude-sonnet-5-5", effort: "low", prompt: "extract-v1", prompt_sha256: "a".repeat(64) };
+  const b = { ...a, prompt_sha256: "b".repeat(64) };
+  const first = queueItem([article(1)], { extractors: [a] });
+  await writeQueueItem(first, dir);
+  assert.equal(await writeQueueItem(queueItem([article(5)], { extractors: [a] }), dir), "updated");
+  assert.equal(await writeQueueItem(queueItem([article(6)], { extractors: [b] }), dir), "updated");
+  const merged = QueueItemSchema.parse(JSON.parse(readFileSync(join(dir, "queue", `${first.qid}.json`), "utf8")));
+  assert.deepEqual(merged.extractors, [a, b]);
 });
 
 test("an outage elsewhere or of another cause gets its own queue item", async () => {
@@ -296,6 +322,11 @@ test("three syndicated copies plus a follow-up (4,000 then 6,500 customers) make
   assert.equal(q.geocode.geo?.geonames_id, OMAHA_ID);
   assert.deepEqual(q.flags, []);
   assert.equal(q.created, "2026-12-01T18:00:05Z");
+  assert.deepEqual(
+    q.extractors,
+    [{ model: "claude-sonnet-5-5", effort: "low", prompt: "extract-v1", prompt_sha256: createHash("sha256").update(systemPrompt(reference)).digest("hex") }],
+    "the model that answered, its effort, and the prompt as sent, for T5.2",
+  );
   const line = JSON.parse(readFileSync(join(dir, "runs", "2026-12.jsonl"), "utf8"));
   assert.deepEqual([line.extracted, line.queued, line.tokens, line.model], [2, 1, tokens, "claude-sonnet-5-5"]);
 });
@@ -614,4 +645,12 @@ test("loadSeen counts a queue item's links as seen, its url as well as its canon
   const seen = await loadSeen(dir);
   assert.equal(seen.has("https://old.example/a"), true);
   assert.equal(seen.has("https://old.example/a?id=7"), true);
+});
+
+test("writeAtomic: writes to one file at the same moment don't collide, and leave no temp file behind", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-atomic-"));
+  const file = join(dir, "x.json");
+  await Promise.all(Array.from({ length: 8 }, (_, i) => writeAtomic(file, `v${i}.`)));
+  assert.match(readFileSync(file, "utf8"), /^v[0-7]\.$/);
+  assert.deepEqual(readdirSync(dir), ["x.json"]);
 });

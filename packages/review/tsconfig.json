@@ -1,0 +1,16 @@
+{
+  // The desk's page (web/) runs in the browser: DOM types, JSX, and Vite's module resolution. The desk's server, the
+  // code it shares with the page, its tests and vite.config.ts are checked by the root tsconfig.json with the rest of
+  // the Node code; shared/ is checked by both, since it must run in both.
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    // Node types too, as in the site: the page imports types from @oo/schema, whose loaders read files. Types only:
+    // that code can't run in a browser.
+    "types": ["node"]
+  },
+  "include": ["web/**/*.ts", "web/**/*.tsx", "shared/**/*.ts"]
+}

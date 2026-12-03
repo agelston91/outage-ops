@@ -8,7 +8,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadReference } from "@oo/schema";
-import type { Extraction, QueueItem, Reference } from "@oo/schema";
+import type { Extraction, Extractor, QueueItem, Reference } from "@oo/schema";
 import { loadGazetteer } from "../geo/gazetteer.ts";
 import type { Gazetteer } from "../geo/gazetteer.ts";
 import { geocode, loadOverrides } from "../geo/geocode.ts";
@@ -19,7 +19,7 @@ import type { Extracted } from "./cluster.ts";
 import { loadIntakeConfig } from "./config.ts";
 import type { IntakeConfig } from "./config.ts";
 import { findPossibleDuplicates } from "./duplicates.ts";
-import { ExtractionError, extractIncident } from "./extract.ts";
+import { ExtractionError, PROMPT_VERSION, extractIncident, promptSha256 } from "./extract.ts";
 import { fetchArticleText } from "./fetch-text.ts";
 import { makeHttp, userAgent } from "./http.ts";
 import { AnthropicLlm, FakeLlm, NO_USAGE, addUsage } from "./llm.ts";
@@ -28,7 +28,7 @@ import { loadIntakeRules } from "./prefilter.ts";
 import type { IntakeRules } from "./prefilter.ts";
 import { buildPublishedIndex } from "./published-index.ts";
 import type { PublishedIndex } from "./published-index.ts";
-import { qidFor, readQueue, writeQueueItem } from "./queue.ts";
+import { distinctExtractors, qidFor, readQueue, writeQueueItem } from "./queue.ts";
 import { appendJsonLines, appendRunLine, readRunLines, screen } from "./screen.ts";
 import type { RunLine, Screened } from "./screen.ts";
 import { loadSeen } from "./seen.ts";
@@ -366,6 +366,8 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
 
   const read: Extracted[] = [];
   const flagsOf = new Map<string, string[]>();
+  /** Which setup read each article's story: the model that answered, the effort and the prompt as sent. */
+  const readerOf = new Map<string, Extractor>();
   const rejected: RejectedLine[] = [];
   let attempted = 0;
   let failure: { error: unknown } | undefined;
@@ -397,6 +399,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         for (const a of group) {
           read.push({ article: a, extraction: r.extraction, geo });
           flagsOf.set(a.canonical, r.flags);
+          readerOf.set(a.canonical, { model: r.model, effort: config.extraction.effort, prompt: PROMPT_VERSION, prompt_sha256: promptSha256(deps.ref) });
         }
       } catch (error) {
         if (!(error instanceof ExtractionError)) throw error;
@@ -426,6 +429,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         qid: qidFor((c.articles[0] as Article).canonical),
         created: at,
         articles: c.articles.map(queueArticle),
+        extractors: distinctExtractors(c.articles.map((a) => readerOf.get(a.canonical))),
         extraction: c.extraction,
         geocode: { confidence: c.geo.confidence, ...(c.geo.geo ? { geo: c.geo.geo } : {}), candidates: c.geo.candidates },
         possible_duplicates: placed ? findPossibleDuplicates(c, (index ??= buildPublishedIndex(opts.dataDir))) : [],

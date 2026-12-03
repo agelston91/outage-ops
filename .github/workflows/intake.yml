@@ -171,11 +171,43 @@ jobs:
             echo "::error::The intake job's files reach outside data/queue, data/rejected and data/runs, or aren't plain files; nothing was pushed."
             exit 1
           fi
+          intake_commit="$(git rev-parse HEAD)"
+          # A queue file a reviewer decided, and so deleted, while this run added an article to it: the decision
+          # stands. When every conflict of the rebase is one of those, keep_decisions keeps the deletions and carries
+          # on, and the summary lists the articles this run had added to them. Any other conflict stops the rebase.
+          keep_decisions() {
+            local conflicts path
+            conflicts="$(git status --porcelain=v1 --untracked-files=no | grep -E '^(DD|AU|UD|UA|DU|AA|UU) ' || true)"
+            if [ -z "${conflicts}" ] || printf '%s\n' "${conflicts}" | grep -Evq '^DU data/queue/q-[0-9a-f]{10}\.json$'; then
+              return 1
+            fi
+            while read -r _ path; do
+              git rm --quiet -- "${path}"
+              decided+=("${path}")
+            done <<< "${conflicts}"
+            GIT_EDITOR=true git -c core.hooksPath=/dev/null rebase --continue > /dev/null
+          }
+          report_decided() {
+            [ "${#decided[@]}" -gt 0 ] || return 0
+            echo "::warning::A reviewer decided ${#decided[@]} queue item(s) while this run added articles to them; the decisions stand (see the summary)."
+            {
+              echo
+              echo "### Added to queue items a reviewer had decided meanwhile"
+              echo
+              echo "The decisions stand, so these articles are in no incident, queue file or rejected log:"
+              echo
+              for path in "${decided[@]}"; do
+                echo "    ${path}"
+                git show --format= "${intake_commit}" -- "${path}" | sed -nE 's/^[+] +"url": "(.*)",?$/      \1/p' | sort -u
+              done
+            } >> "$GITHUB_STEP_SUMMARY"
+          }
           # The run and rejected logs merge by keeping both sides' lines (.gitattributes), so a commit pushed to the
           # branch meanwhile doesn't stop this one.
           for attempt in 1 2 3; do
+            decided=()
             git fetch --quiet origin "${GITHUB_REF_NAME}"
-            if git -c core.hooksPath=/dev/null rebase --quiet FETCH_HEAD; then
+            if git -c core.hooksPath=/dev/null rebase --quiet FETCH_HEAD || keep_decisions; then
               ahead="$(git rev-list --count FETCH_HEAD..HEAD)"
               if [ "${ahead}" = "0" ]; then
                 echo "This run's files are already on ${GITHUB_REF_NAME}."
@@ -186,6 +218,7 @@ jobs:
                 exit 1
               fi
               if git -c core.hooksPath=/dev/null push origin "HEAD:${GITHUB_REF_NAME}"; then
+                report_decided
                 exit 0
               fi
             else

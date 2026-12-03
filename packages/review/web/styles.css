@@ -1,0 +1,216 @@
+/* The review desk: plain, high-contrast, keyboard first. */
+:root {
+  color-scheme: light dark;
+  --fg: #1b1b1b;
+  --bg: #fafafa;
+  --muted: #555;
+  --line: #d0d0d0;
+  --accent: #1a4fa0;
+  --warn-bg: #fff4d6;
+  --warn-fg: #5a3d00;
+  --mark: #e5efff;
+  font: 15px/1.45 system-ui, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #eee;
+    --bg: #161616;
+    --muted: #b5b5b5;
+    --line: #3a3a3a;
+    --accent: #8fb6ff;
+    --warn-bg: #3a2f10;
+    --warn-fg: #ffe1a1;
+    --mark: #1f2d45;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--fg);
+  background: var(--bg);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+.desk {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+.top {
+  display: flex;
+  gap: 1rem;
+  align-items: baseline;
+  flex-wrap: wrap;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+}
+.top h1 {
+  font-size: 1.15rem;
+  margin: 0;
+}
+.filters button {
+  font: inherit;
+  padding: 0.15rem 0.6rem;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: inherit;
+  border-radius: 4px;
+}
+.filters button[aria-pressed="true"] {
+  border-color: var(--accent);
+  font-weight: 600;
+}
+.who,
+.meta {
+  color: var(--muted);
+}
+.who {
+  margin: 0;
+  margin-left: auto;
+}
+.status {
+  margin: 0;
+  padding: 0.25rem 1rem;
+  min-height: 1.8rem;
+}
+.body {
+  display: grid;
+  grid-template-columns: minmax(16rem, 1fr) 2fr;
+  gap: 0;
+  flex: 1;
+  min-height: 0;
+}
+.list {
+  overflow: auto;
+  border-right: 1px solid var(--line);
+}
+.list ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.list button {
+  display: flex;
+  gap: 0.4rem;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  padding: 0.35rem 0.75rem;
+}
+.list button.current {
+  background: var(--mark);
+  font-weight: 600;
+}
+.list button.is-marked .row-title {
+  text-decoration: underline dotted;
+}
+.row-marks {
+  width: 1.5rem;
+  flex: none;
+  color: var(--accent);
+}
+.card {
+  overflow: auto;
+  padding: 0.5rem 1.25rem 2rem;
+}
+/* The card takes the focus only so the keyboard can scroll it: it isn't a control, so no ring. */
+.card:focus {
+  outline: none;
+}
+.card h2 {
+  font-size: 1.2rem;
+  margin: 0.2rem 0 0.6rem;
+}
+.card h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.3rem;
+}
+.kind {
+  color: var(--muted);
+  margin: 0;
+}
+.articles {
+  padding-left: 1.25rem;
+  margin: 0;
+}
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.15rem 1rem;
+  margin: 0;
+}
+.facts dt {
+  color: var(--muted);
+}
+.facts dd {
+  margin: 0;
+}
+.evidence {
+  margin: 0.5rem 0 0;
+  padding-left: 1.25rem;
+}
+.warning {
+  background: var(--warn-bg);
+  color: var(--warn-fg);
+  padding: 0.4rem 0.6rem;
+  border-radius: 4px;
+}
+.badge {
+  display: inline-block;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0 0.5rem;
+  margin-right: 0.3rem;
+  font-size: 0.85rem;
+}
+.badge.marked {
+  margin-left: 0.5rem;
+  border-color: var(--accent);
+}
+.reasons,
+.help {
+  position: fixed;
+  right: 1rem;
+  top: 4rem;
+  background: var(--bg);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  z-index: 1;
+}
+/* The reasons always show above the key list (R also closes it). */
+.reasons {
+  z-index: 2;
+}
+.help dl div {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+}
+.help dd {
+  margin: 0;
+}
+.empty {
+  padding: 1rem;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+kbd {
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  padding: 0 0.3rem;
+  font: 0.85rem ui-monospace, monospace;
+}

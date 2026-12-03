@@ -497,6 +497,27 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Tests** (temp data dir): approve gives a valid incident file and removes the queue file; approve with cause "squirrel" returns 400 and leaves the queue file alone; reject writes a line with reason and reviewer; approving the same qid twice gives 409 the second time.
 
+**Added for T5.2's gate** (2 December 2026, from the Phase 5 refinement; T5.2 needs four weeks of this):
+
+- **A review log:** every decision appends one line to `data/reviews/<YYYY-MM>.jsonl` (temp file, then rename), defined by a zod schema in `packages/schema` and checked by `npm run validate`. A line holds `at`, `reviewer`, `qid`, `decision` (approve, merge or reject; T4.4 adds correct and retract), `id` (the incident written or merged into), `reason` (rejects), `seconds`, `via` (the first article's), `extractor`, the extraction's `confidence`, the geocode's confidence, the number of distinct domains among the articles, the number of possible duplicates, `flags`, and `changed`: the extracted fields the reviewer changed before approving, worked out on the server by comparing the IncidentInput with the queue item (empty: approved unchanged). No evidence quotes. The log is public in the repo, like `data/rejected`, and not shown on the site.
+- **Time per item:** the client sends `seconds`, from the card being shown to the decision.
+- **Bulk reject:** X marks cards; R then 1–5 rejects every marked card with one reason (`POST /api/queue/reject` with `{ qids, reason }`). Each card still gets its own rejected and review lines.
+- **The extractor's version:** intake writes `extractor: { model, prompt }` on each queue item (optional in QueueItemSchema, so the backfill's items still validate), and the review log copies it, so the gate counts only items read by the current model and prompt.
+- **News first:** the backfill's 291 items are all leads; the list shows news (GDELT and feeds) before tips and leads, and can be narrowed to one of them. Within each, flagged items first, then newest.
+
+**Added from the Phase 5 check** (3 December 2026, after T4.1 was built; it lands as a T4.1 follow-up, before the first real review):
+
+- **Facts, not counts, in the review log:** `articles` (`[{ url, title, published, via }]`, no quotes) instead of the number of distinct domains, and `near` (the ids of published incidents and the qids of open queue items, of any cause, within 50 km and 2 days when the decision is made, nearest first) instead of the number of possible duplicates. T5.2 counts copy groups and registrable domains itself, and a stored count can't be redone.
+- **Every reading's extractor:** intake writes `extractors: [{ model, effort, prompt, prompt_sha256 }]` on each queue item, one entry per distinct setup that read one of its stories (the model that answered, fallback included; the SHA-256 of the system prompt as sent, so a prompt edited in place, or a changed agent list, shows). It replaces `extractor`; a merged item keeps the entries of both; the log copies them.
+- **`changed` against the draft:** `draftIncident(item)` is the IncidentInput the desk fills in, the same draft auto-publishing would publish. `diffIncident(draft, approved)` names every top-level field that differs: for customers and duration_min a number, null and absent all differ; targets compare as a set; geo counts as changed only when the pin moved more than 10 km or the place became coarser than a city.
+- **Time on the card** counts only while the card is selected and the tab visible, capped at 10 minutes (the server caps it too).
+- **The reviewer** can't be empty or "auto", which is kept for machine-read records. The desk never shows, sorts or groups items by whether they'd qualify for auto-publishing, so the measurement stays blind.
+- **Readers of the log** sort it by `at` and keep the last line per qid: two reviewers append to one month's file (`merge=union`).
+- **Timestamps:** approve sets `updated` and a new optional field, `added` ("When the record was first published on the site"), to the same UTC date-time to the second. `added` never changes afterwards: merges, corrections and retractions set `updated` only. T5.1's feed orders and posts by it.
+- **Order:** tips sort with news; leads last.
+- **US regions** (from T4.2's list, since approve exists now and every US incident and queue item already passes): approve refuses a US incident whose region isn't a code in regions.json (an absent region is allowed), and `npm run validate` checks every US incident's region.
+- Deferred to T5.6: a sixth reject reason, `source_gone`.
+
 **Done when:** `npm run review` clears ten real queue items by keyboard alone.
 
 ### Task T4.2 · Review desk: edit, place, merge
@@ -513,6 +534,16 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - `POST /api/queue/:qid/merge` with `{ into: string }`: adds the item's articles as sources (de-duplicated by canonical link), keeps the larger customers and duration, sets `updated` and deletes the queue item
 
 **Tests:** "not reported" saves null and "not checked" saves no field; a merge adds two new sources and keeps the existing sources' archive status; `near` returns the three fixture incidents nearest first.
+
+**Added for T5.2's gate:** a merge goes in the review log (decision merge, with the id merged into); edits fill `changed`, and a dragged pin counts as a change to geo.
+
+**Added from the Phase 5 check** (3 December 2026):
+
+- A merge into a `cs1-*` incident is refused with a 409 that points to `data/overrides/`: `npm run migrate:cs1` regenerates those files, so a merged source would vanish at the next migration.
+- The region is picked from regions.json's codes (PR, GU and VI are countries). `PUT /api/incidents/:id` refuses a US incident with any other region, as approve already does, and a pin drag never changes the region: T5.4 links DOE reports to incidents by state code.
+- The edit form can change title, title_en, and each source's title, publisher and published date: non-English stories need title_en, and T5.6's archive-only leads arrive with a placeholder headline.
+- Never copy OpenStreetMap values (OSM ids, substation names, voltages) into incident or queue files, and never snap a pin to an OSM feature; AGENTS.md says so. This keeps the CC BY-NC-SA data apart from T5.5's ODbL grid layer.
+- Tests (a ruling, 3 December): `node:test` for the logic, kept in `.ts` files, and Playwright browser tests for the desk, as for the site, instead of Vitest and Testing Library; AGENTS.md has one test runner.
 
 **Done when:** a candidate in the wrong town can be fixed by dragging the pin and approved, and a duplicate can be merged in two keystrokes.
 
@@ -536,6 +567,16 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Tests** (fake http and fake timers): success gives Y and the snapshot link; `error:blocked` gives B; a 429 gives N and stops the run; captures are at least 8.6 seconds apart.
 
+**Added (DESIGN.md, Link rot: "B, E and N retried monthly"):** every try sets the source's `archive.checked`; B and E are tried again once `checked` is a month old, and N on the next run, then monthly with them.
+
+**Added from the Phase 5 check** (3 December 2026; it replaces the archive step in intake.yml above):
+
+- Archive results for `cs1-*` rows go to an overrides file that the migration applies (`data/overrides/archive.csv`); otherwise `npm run migrate:cs1` undoes every capture.
+- Archiving runs in its own workflow, split the way T3.6 is: the job that runs npm gets a read-only token; the job that pushes runs no npm code and checks that only `sources[].archive` changed in existing incident files, plus the overrides file. intake.yml's commit job accepts only data/queue, data/rejected and data/runs, so it would refuse the archive changes.
+- Archive writes never touch `updated` or `added`.
+- `checkAvailability(url, http?, { timestamp? })` returns the capture's status and timestamp. Only a status-200 capture counts as saved; an error field, a 5xx or a timeout throws, so the caller tries again later (captures of 404s and redirects would otherwise show as saved, and T5.6 would mark live leads dead after one failed lookup).
+- `publish` fetches and rebases before pushing (the bot pushes every 6 hours) and keeps a reviewer's deletion of a queue file on a modify/delete conflict, as intake's commit job does (cbbd50b). It stages the whole data/ folder, runs validate first, prints build:data's output with its warnings, and stops only on errors (T5.3's size check warns there; T5.4 adds data/official/).
+
 **Done when:** a published test incident's source shows status Y with a working snapshot link after the next scheduled run.
 
 ### Task T4.4 · Corrections, retractions and tips (Milestone 2)
@@ -554,6 +595,13 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 **Types:** `GitHubApi = { openIssues(label: string): Promise<Issue[]>; comment(n: number, body: string): Promise<void>; addLabel(n: number, label: string): Promise<void>; close(n: number): Promise<void> }`, backed by the REST API with the workflow's `GITHUB_TOKEN`; intake.yml gains `issues: write`.
 
 **Tests:** a retracted incident is missing from `years/*.geojson` and present in retracted.json; an issue body with a link gives one Article with that canonical link; an issue body without a link gives no Article and one comment.
+
+**Added for T5.1 and T5.2:** a retraction sets `updated` too, so the feed of published or updated incidents shows it. Corrections and retractions go in the review log (decision correct or retract, with the id and the changed fields or the reason): a fix after approval means the review missed something, and T5.2 should see it.
+
+**Added from the Phase 5 check** (3 December 2026):
+
+- Fixes to `cs1-*` rows go only through override lines in `data/overrides/` (2,570 of the 2,573 published incidents are archive rows; otherwise the next migration undoes them, this card's retraction included). The override lines gain a time column and `retract` and `merge_into` line types; the migration sets status, retraction_reason and updated from each row's newest line, and its output stays byte-identical. The existing 2 December lines get the time 2026-12-02.
+- Correct and retract lines in the review log are required, with the incident's id, so T5.2 can join them to the approvals.
 
 **Done when:** a test tip filed through the form reaches the queue on the next run, and a retraction disappears from the live map and appears on the Data page.
 

@@ -42,4 +42,5 @@
 | `origin` | one of `cs1`, `intake`, `tip`, `lead`, `manual` | always | How it got here: the CyberSquirrel1 archive, news intake, a reader's tip, a lead, or added by hand. |
 | `cs1_row` | whole number | optional | The row in CyberSquirrel1's spreadsheet. |
 | `reviewed_by` | text | optional | Who approved it. |
+| `added` | text | optional | When the record was first published on the site. |
 | `updated` | text | optional | When the record last changed. |
