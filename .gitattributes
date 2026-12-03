@@ -5,3 +5,7 @@ data/raw/** -text
 *.png binary
 *.xlsx binary
 *.zip binary
+# The run and rejected logs only gain lines: when two commits each append to one, a merge keeps both sides' lines,
+# so an intake run's push (.github/workflows/intake.yml rebases first) survives other commits to main.
+data/runs/*.jsonl merge=union
+data/rejected/*.jsonl merge=union

@@ -17,10 +17,10 @@ import type { LlmClient } from "../src/intake/llm.ts";
 import { loadIntakeRules } from "../src/intake/prefilter.ts";
 import { buildPublishedIndex, distanceKm } from "../src/intake/published-index.ts";
 import { qidFor, writeQueueItem } from "../src/intake/queue.ts";
-import { runIntake } from "../src/intake/run.ts";
-import type { RunDeps } from "../src/intake/run.ts";
+import { fakeDeps, intake, parseIntakeArgs, runIntake } from "../src/intake/run.ts";
+import type { IntakeDeps, RunDeps } from "../src/intake/run.ts";
 import { loadSeen } from "../src/intake/seen.ts";
-import type { Article } from "../src/intake/types.ts";
+import type { Article, HttpGet } from "../src/intake/types.ts";
 import { stableJson } from "../src/json.ts";
 
 const article = (n: number, over: Partial<Article> = {}): Article => ({
@@ -225,12 +225,12 @@ const answer = (over: Partial<Extraction> = {}): Extraction =>
   extraction({ place: { city: "Omaha", region: "NE", country: "US" }, duration_min: null, evidence: ["A squirrel got into a substation"], ...over });
 const storyText = "A squirrel got into a substation in Omaha on Tuesday and knocked out power to thousands of customers; crews had it back by noon. ".repeat(3);
 
-const runConfig = (maxArticlesPerRun = 50): IntakeConfig => ({
+const runConfig = (maxArticlesPerRun = 50, monthlyTokenBudget = 20_000_000): IntakeConfig => ({
   siteUrl: "https://example.org/",
   windowOverlapHours: 1,
   gdelt: { minIntervalSeconds: 5, retryAfterSeconds: 20, queries: [{ name: "gdelt-us", query: "q-us" }] },
   feeds: [],
-  extraction: { model: "claude-sonnet-5-5", effort: "low", maxArticlesPerRun },
+  extraction: { model: "claude-sonnet-5-5", effort: "low", maxArticlesPerRun, monthlyTokenBudget },
 });
 const runWindow = { since: new Date("2026-12-01T06:00:00Z"), until: new Date("2026-12-01T18:00:00Z"), now: new Date("2026-12-01T18:00:05Z") };
 function runDeps(rows: unknown[], llm: LlmClient, over: Partial<RunDeps> = {}): RunDeps {
@@ -282,7 +282,7 @@ test("three syndicated copies plus a follow-up (4,000 then 6,500 customers) make
   const tokens = { input: 2000, output: 200, cacheRead: 0, cacheWrite: 0 };
   assert.deepEqual(
     { ...report, errors: report.errors.length },
-    { articles: 4, fresh: 4, prefiltered: 0, groups: 2, extracted: 2, notOutage: 0, queued: 1, updated: 0, capped: 0, errors: 0, tokens },
+    { articles: 4, fresh: 4, prefiltered: 0, groups: 2, extracted: 2, notOutage: 0, declined: 0, queued: 1, updated: 0, capped: 0, errors: 0, tokens },
   );
   assert.equal(llm.calls.length, 2, "the three copies are read once");
   const q = onlyQueueItem(dir);
@@ -389,6 +389,206 @@ test("a story the model can't read is an error with its url and stays unseen; a 
   assert.match(stopped.stopped ?? "", /401/);
   assert.equal(existsSync(join(other, "queue")), false);
   assert.match(readFileSync(join(other, "runs", "2026-12.jsonl"), "utf8"), /"stopped":"[^"]*401/);
+});
+
+const runLine = (at: string, input: number, output: number) => `${JSON.stringify({ at, tokens: { input, output, cacheRead: 0, cacheWrite: 0 } })}\n`;
+
+test("a month already over its token budget reads nothing, says why, and leaves every story for later", async () => {
+  const dir = dataDir();
+  mkdirSync(join(dir, "runs"));
+  // Last month's tokens don't count against this month.
+  writeFileSync(join(dir, "runs", "2026-11.jsonl"), runLine("2026-11-30T18:23:00Z", 5_000_000, 0));
+  writeFileSync(join(dir, "runs", "2026-12.jsonl"), runLine("2026-12-01T00:23:00Z", 900, 100));
+  const llm = new FakeLlm([]);
+  const report = await runIntake({ ...runWindow, dataDir: dir }, { ...runDeps([...copies, followUp], llm), config: runConfig(50, 1000) });
+  assert.equal(llm.calls.length, 0);
+  assert.deepEqual([report.groups, report.extracted, report.capped], [2, 0, 2]);
+  assert.match(report.skipped ?? "", /monthly token budget: 1000 of 1000 tokens used in 2026-12/);
+  const lines = readFileSync(join(dir, "runs", "2026-12.jsonl"), "utf8").trim().split("\n");
+  assert.equal(lines.length, 2);
+  assert.match(lines[1] ?? "", /"skipped":"monthly token budget/);
+  assert.equal((await loadSeen(dir)).has("https://news1.example/story-1"), false, "the stories stay unseen");
+
+  const lastMonth = dataDir();
+  mkdirSync(join(lastMonth, "runs"));
+  writeFileSync(join(lastMonth, "runs", "2026-11.jsonl"), runLine("2026-11-30T18:23:00Z", 5_000_000, 0));
+  const fresh = await runIntake({ ...runWindow, dataDir: lastMonth }, { ...runDeps(copies, new FakeLlm([answer()])), config: runConfig(50, 1000) });
+  assert.equal(fresh.extracted, 1);
+});
+
+test("a run stops reading once its own tokens bring the month to its budget", async () => {
+  const dir = dataDir();
+  // Each fake reading costs 1,100 tokens: the first story is read, then the budget of 1,000 is spent.
+  const llm = new FakeLlm([answer(), answer()]);
+  const report = await runIntake({ ...runWindow, dataDir: dir }, { ...runDeps([...copies, followUp], llm), config: runConfig(50, 1000) });
+  assert.equal(llm.calls.length, 1);
+  assert.deepEqual([report.extracted, report.capped, report.queued], [1, 1, 1]);
+  assert.match(report.skipped ?? "", /1100 of 1000 tokens/);
+});
+
+test("OO_FAKE_SOURCES' dependencies run the CLI end to end: recorded sources, a canned model, no network, no key", async () => {
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  const printed: string[] = [];
+  const own = fakeDeps(root);
+  assert.notEqual(own.dataDir, join(root, "data"), "never the real data folder");
+  assert.ok(existsSync(join(own.dataDir, "reference", "agents.json")));
+  const deps = { ...own, dataDir: dataDir(), now: new Date("2026-12-02T20:00:00Z"), print: (l: string) => printed.push(l) };
+  assert.equal(await intake(["--since", "1h", "--dry-run"], deps), 0);
+  const read = printed.find((l) => l.startsWith("Read "));
+  assert.match(read ?? "", /^Read [1-9]\d* story group\(s\): [1-9]\d* outage\(s\)/);
+  assert.ok(printed.includes("Dry run: nothing written."));
+  for (const sub of ["queue", "rejected", "runs"]) assert.equal(existsSync(join(deps.dataDir, sub)), false, sub);
+});
+
+/** A run line as data/runs keeps it, for runs before the one under test. */
+const pastRun = (at: string, over: Record<string, unknown> = {}) =>
+  JSON.stringify({
+    at,
+    since: at,
+    until: at,
+    sources: [{ name: "gdelt-us", articles: 3 }],
+    articles: 3,
+    fresh: 0,
+    prefiltered: 0,
+    groups: 0,
+    drops: [],
+    extracted: 0,
+    notOutage: 0,
+    capped: 0,
+    queued: 0,
+    updated: 0,
+    errors: [],
+    tokens: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 },
+    ...over,
+  });
+const gdeltAsked = (asked: string[]): HttpGet => async (url) => {
+  asked.push(new URL(url).searchParams.get("startdatetime") ?? "");
+  return new Response(JSON.stringify({ articles: [] }));
+};
+
+test("with --catch-up, a GDELT query starts where its last complete run ended, less the overlap, at most 72 hours back", async () => {
+  const dir = dataDir();
+  mkdirSync(join(dir, "runs"));
+  // 00:00 read everything; at 06:00 the query failed; at 12:00 it answered but the run left stories unread.
+  writeFileSync(
+    join(dir, "runs", "2026-12.jsonl"),
+    `${[pastRun("2026-12-01T00:00:05Z"), pastRun("2026-12-01T06:00:05Z", { sources: [{ name: "gdelt-us", articles: 0, error: "GDELT: HTTP 429" }] }), pastRun("2026-12-01T12:00:05Z", { capped: 4 })].join("\n")}\n`,
+  );
+  const asked: string[] = [];
+  const deps = { ...runDeps([], new FakeLlm([])), http: { gdelt: gdeltAsked(asked), feeds: async () => new Response("") } };
+  await runIntake({ ...runWindow, dataDir: dir, catchUp: true }, deps);
+  assert.deepEqual(asked, ["20261130230005"], "from 00:00:05 less the hour of overlap");
+  const line = JSON.parse(readFileSync(join(dir, "runs", "2026-12.jsonl"), "utf8").trim().split("\n").pop() as string);
+  assert.equal(line.sources[0].since, "2026-11-30T23:00:05Z");
+
+  const plain: string[] = [];
+  await runIntake({ ...runWindow, dataDir: dir, dryRun: true }, { ...deps, http: { gdelt: gdeltAsked(plain), feeds: async () => new Response("") } });
+  assert.deepEqual(plain, ["20261201060000"], "without --catch-up, the window as given");
+
+  const old = dataDir();
+  mkdirSync(join(old, "runs"));
+  writeFileSync(join(old, "runs", "2026-11.jsonl"), `${pastRun("2026-11-25T00:00:05Z")}\n`);
+  const far: string[] = [];
+  await runIntake({ ...runWindow, dataDir: old, catchUp: true, dryRun: true }, { ...deps, http: { gdelt: gdeltAsked(far), feeds: async () => new Response("") } });
+  assert.deepEqual(far, ["20261128180005"], "never more than 72 hours back");
+});
+
+test("catch-up asks again for a window whose run couldn't read some of its stories", async () => {
+  const dir = dataDir();
+  mkdirSync(join(dir, "runs"));
+  // At 12:00 the query answered, but a story failed to read (the Claude API was down, say).
+  writeFileSync(join(dir, "runs", "2026-12.jsonl"), `${[pastRun("2026-12-01T06:00:05Z"), pastRun("2026-12-01T12:00:05Z", { errors: [{ url: "https://news9.example/x", message: "Claude API 529: Overloaded" }] })].join("\n")}\n`);
+  const asked: string[] = [];
+  await runIntake({ ...runWindow, dataDir: dir, catchUp: true, dryRun: true }, { ...runDeps([], new FakeLlm([])), http: { gdelt: gdeltAsked(asked), feeds: async () => new Response("") } });
+  assert.deepEqual(asked, ["20261201050005"], "from the end of the 06:00 run, less the overlap: the 12:00 run left a story unread");
+});
+
+test("a page that throws while it is fetched or parsed costs only that story its text, not the run", async () => {
+  const dir = dataDir();
+  const deps = runDeps(copies, new FakeLlm([answer()]), {
+    fetchText: async () => {
+      throw new RangeError("Maximum call stack size exceeded");
+    },
+  });
+  const report = await runIntake({ ...runWindow, dataDir: dir }, deps);
+  assert.deepEqual([report.extracted, report.queued, report.errors.length], [1, 1, 0]);
+  assert.deepEqual(onlyQueueItem(dir).flags, ["headline_only"]);
+});
+
+test("a run stops starting stories at its deadline, leaving the rest for a later run", async () => {
+  const dir = dataDir();
+  const llm = new FakeLlm([answer()]);
+  const report = await runIntake({ ...runWindow, dataDir: dir, deadline: 0 }, runDeps([...copies, followUp], llm));
+  assert.equal(llm.calls.length, 0);
+  assert.deepEqual([report.extracted, report.capped], [0, 2]);
+  assert.match(report.skipped ?? "", /time limit/);
+  assert.equal(parseIntakeArgs(["--since", "7h", "--max-minutes", "30"], runWindow.now).maxMinutes, 30);
+  assert.throws(() => parseIntakeArgs(["--since", "7h", "--max-minutes", "soon"], runWindow.now), /--max-minutes/);
+});
+
+test("a run that fails on an unexpected error still logs its line, with the tokens it spent, then fails", async () => {
+  const dir = dataDir();
+  const deps = runDeps(copies, new FakeLlm([answer()]), {
+    gazetteer: () => {
+      throw new Error("GeoNames isn't downloaded");
+    },
+  });
+  await assert.rejects(runIntake({ ...runWindow, dataDir: dir }, deps), /GeoNames isn't downloaded/);
+  const line = JSON.parse(readFileSync(join(dir, "runs", "2026-12.jsonl"), "utf8"));
+  assert.equal(line.tokens.input, 1000);
+  assert.match(line.stopped, /GeoNames isn't downloaded/);
+});
+
+test("a queue file that doesn't parse fails the run before the model reads anything", async () => {
+  const dir = dataDir();
+  mkdirSync(join(dir, "queue"));
+  writeFileSync(join(dir, "queue", "q-0000000000.json"), JSON.stringify({ qid: "q-0000000000", note: "not a queue item" }));
+  const llm = new FakeLlm([answer()]);
+  await assert.rejects(runIntake({ ...runWindow, dataDir: dir }, runDeps(copies, llm)), /queue\/q-0000000000\.json/);
+  assert.equal(llm.calls.length, 0);
+  assert.match(readFileSync(join(dir, "runs", "2026-12.jsonl"), "utf8"), /"stopped":"[^"]*q-0000000000/);
+});
+
+test("a story the model declines is logged as rejected, so no later run pays to read it again", async () => {
+  const dir = dataDir();
+  const llm = new FakeLlm([new LlmError("the model declined (general_harms)", { declined: true, usage: { input: 3000, output: 0, cacheRead: 0, cacheWrite: 0 } })]);
+  const report = await runIntake({ ...runWindow, dataDir: dir }, runDeps(copies, llm));
+  assert.deepEqual([report.declined, report.errors.length, report.tokens.input], [1, 0, 3000]);
+  const reasons = readFileSync(join(dir, "rejected", "2026-12.jsonl"), "utf8")
+    .trim()
+    .split("\n")
+    .map((l) => JSON.parse(l).reason);
+  assert.deepEqual(reasons, ["model:declined", "model:declined", "model:declined"]);
+  const next = new FakeLlm([]);
+  assert.equal((await runIntake({ ...runWindow, dataDir: dir }, runDeps(copies, next))).fresh, 0);
+  assert.equal(next.calls.length, 0);
+});
+
+/** A feed that answers with no stories. */
+const fixtureFeed = '<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><title>Empty</title></feed>';
+
+test("the CLI fails a run once a source has failed on each of its last 8 runs, and only then", async () => {
+  const withFeed: IntakeConfig = { ...runConfig(), feeds: [{ name: "feed-a", url: "https://feeds.example/a" }] };
+  const refused: HttpGet = async () => new Response("Too Many Requests", { status: 429 });
+  const cli = (dir: string, printed: string[]): IntakeDeps => ({
+    ...runDeps([], new FakeLlm([])),
+    config: withFeed,
+    http: { gdelt: refused, feeds: async () => new Response(fixtureFeed) },
+    dataDir: dir,
+    now: runWindow.now,
+    print: (l: string) => printed.push(l),
+  });
+  const failedBefore = (n: number) => {
+    const dir = dataDir();
+    mkdirSync(join(dir, "runs"));
+    const lines = Array.from({ length: n }, (_, i) => pastRun(`2026-12-01T0${i}:00:05Z`, { sources: [{ name: "gdelt-us", articles: 0, error: "GDELT: HTTP 429" }, { name: "feed-a", articles: 1 }] }));
+    writeFileSync(join(dir, "runs", "2026-12.jsonl"), `${lines.join("\n")}\n`);
+    return dir;
+  };
+  const printed: string[] = [];
+  assert.equal(await intake(["--since", "6h"], cli(failedBefore(7), printed)), 1, "the 8th failure in a row");
+  assert.ok(printed.some((l) => /gdelt-us has failed on each of the last 8 runs/.test(l)));
+  assert.equal(await intake(["--since", "6h"], cli(failedBefore(6), [])), 0, "the 7th is still only logged");
 });
 
 test("a dry run reads and reports but writes nothing", async () => {

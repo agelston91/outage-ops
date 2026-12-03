@@ -100,6 +100,7 @@
   "extraction": {
     "model": "claude-sonnet-5-5",
     "effort": "low",
-    "maxArticlesPerRun": 50
+    "maxArticlesPerRun": 50,
+    "monthlyTokenBudget": 20000000
   }
 }

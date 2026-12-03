@@ -81,7 +81,7 @@ jobs:
           status=0
           npx lhci autorun --collect.url="${PAGE_URL}" --collect.url="${PAGE_URL}scoreboard/" || status=$?
           node scripts/lighthouse-summary.mjs
-          exit $status
+          exit "$status"
         env:
           PAGE_URL: ${{ needs.deploy.outputs.page_url }}
       - uses: actions/upload-artifact@v7

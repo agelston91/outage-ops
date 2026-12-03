@@ -257,6 +257,50 @@ test("AnthropicLlm asks for structured output at low effort, caches the system p
   for (const absent of ["temperature", "tool_choice", "tools", "thinking"]) assert.equal(absent in (params ?? {}), false, absent);
 });
 
+test("AnthropicLlm treats a failure that isn't the API's own (no key set) as fatal for the run", async () => {
+  const noKey: AnthropicMessages = {
+    create: async () => {
+      throw new Error("Could not resolve authentication method. Expected either apiKey or authToken to be set.");
+    },
+  };
+  await assert.rejects(new AnthropicLlm({ messages: noKey }).extract({ system: "S", user: "U", schema: {}, model: "claude-sonnet-5-5" }), (e: unknown) => e instanceof LlmError && e.fatal);
+  // A connection dropped while the reply is read (undici's "terminated") is one story's bad luck, not the run's.
+  const dropped: AnthropicMessages = {
+    create: async () => {
+      throw new TypeError("terminated");
+    },
+  };
+  await assert.rejects(new AnthropicLlm({ messages: dropped }).extract({ system: "S", user: "U", schema: {}, model: "claude-sonnet-5-5" }), (e: unknown) => e instanceof LlmError && !e.fatal);
+});
+
+test("a refused request's tokens are counted, and the story is marked as declined", async () => {
+  const usage = { input_tokens: 120, output_tokens: 0, cache_read_input_tokens: 3000, cache_creation_input_tokens: 0 };
+  const refused = new AnthropicLlm({ messages: fakeMessages(reply({ stop_reason: "refusal", stop_details: { type: "refusal", category: "general_harms" }, content: [], usage })).api });
+  await assert.rejects(refused.extract({ system: "S", user: "U", schema: {}, model: "claude-sonnet-5-5" }), (e: unknown) => {
+    assert.ok(e instanceof LlmError);
+    assert.equal(e.declined, true);
+    assert.deepEqual(e.usage, { input: 3120, output: 0, cacheRead: 3000, cacheWrite: 0 });
+    return true;
+  });
+  const llm = new FakeLlm([new LlmError("the model declined (general_harms)", { declined: true, usage: { input: 3120, output: 0, cacheRead: 3000, cacheWrite: 0 } })]);
+  await assert.rejects(extractIncident(input, llm, ref), (e: unknown) => {
+    assert.ok(e instanceof ExtractionError);
+    assert.equal(e.declined, true);
+    assert.equal(e.usage.input, 3120);
+    return true;
+  });
+});
+
+test("when a fallback model read the article, the tokens of every attempt are counted", async () => {
+  const iterations = [
+    { type: "message", model: "claude-sonnet-5-5", input_tokens: 100, output_tokens: 20, cache_read_input_tokens: 3000, cache_creation_input_tokens: 0, cache_creation: null },
+    { type: "fallback_message", model: "claude-sonnet-5", input_tokens: 3200, output_tokens: 150, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, cache_creation: null },
+  ];
+  const usage = { input_tokens: 3200, output_tokens: 150, cache_read_input_tokens: 0, cache_creation_input_tokens: 0, iterations };
+  const out = await new AnthropicLlm({ messages: fakeMessages(reply({ model: "claude-sonnet-5", usage })).api }).extract({ system: "S", user: "U", schema: {}, model: "claude-sonnet-5-5" });
+  assert.deepEqual(out.usage, { input: 6300, output: 170, cacheRead: 3000, cacheWrite: 0 });
+});
+
 test("AnthropicLlm reports a refusal as an error and an answer that isn't JSON as no JSON", async () => {
   const refused = new AnthropicLlm({ messages: fakeMessages(reply({ stop_reason: "refusal", stop_details: { type: "refusal", category: "cyber" }, content: [] })).api });
   await assert.rejects(refused.extract({ system: "S", user: "U", schema: {}, model: "claude-sonnet-5-5" }), (e: unknown) => e instanceof LlmError && /declined \(cyber\)/.test(e.message));

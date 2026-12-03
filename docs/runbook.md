@@ -6,8 +6,9 @@ How the public site is built, published, checked and rolled back. The site is st
 
 | Workflow | When | What |
 | --- | --- | --- |
-| `.github/workflows/ci.yml` | every push and pull request | `npm run check`, `npm run validate`, and the browser tests against a small test build |
+| `.github/workflows/ci.yml` | every push and pull request | `npm run check`, `npm run validate`, an intake dry run on recorded sources, actionlint on the workflows, and the browser tests against a small test build |
 | `.github/workflows/deploy.yml` | pushes to `main` that touch `packages/**`, `data/incidents/**` or `data/reference/**`; daily at 05:41 UTC; by hand | check, validate, `npm run build`, publish to Pages, then the `@smoke` browser tests and Lighthouse against the live site |
+| `.github/workflows/intake.yml` | every six hours at 23 past (00, 06, 12, 18 UTC), on `main`; by hand | news intake over the last 7 hours (GDELT catching up to three days), committing `data/queue`, `data/rejected` and `data/runs` to `main` ("News intake" below) |
 
 The daily run keeps "Updated" in the footer current. GitHub switches off scheduled workflows in a public repository after 60 days without activity: if the daily deploy stops, re-enable it in the Actions tab (Deploy, then Enable workflow).
 
@@ -41,6 +42,19 @@ npm run build
 OO_E2E=archive npm run test:e2e          # the browser tests against dist/
 npx lhci autorun --collect.startServerCommand="npm run preview -- --port 4331" --collect.url=http://localhost:4331/ --collect.url=http://localhost:4331/scoreboard/
 ```
+
+## News intake
+
+`.github/workflows/intake.yml` runs `npm run intake -- --since 7h --catch-up --max-minutes 30` at 23 minutes past midnight, 06:00, 12:00 and 18:00 UTC, on `main` only, and whenever you start it (Actions, Intake, Run workflow; its `since` box takes a longer reach, such as `2d`, after a long gap). Each run reaches an hour past the previous one, and each GDELT query further back, to the end of the last run that heard from it in full and read everything it found (at most three days). So a window GDELT refused, a late or missing run, and stories left unread by the cap or the budget are asked for again, and a run skips every link already queued or rejected. It commits the new queue items (`data/queue/`), the stories the model ruled out or declined to read (`data/rejected/`) and its own line (`data/runs/<YYYY-MM>.jsonl`) to `main` as `outage-ops-bot`. Its printed report is on the run's page in the Actions tab, as the run summary. A run stops starting stories after 30 minutes and leaves the rest for the next one, so it always ends, and logs its line, inside the step's 40.
+
+The workflow has two jobs. `intake` installs the dependencies and reads pages from the web, so its token can only read. It hands its files to `commit` as a patch, named for the run's attempt. `commit` runs no npm code and is the only job that can push. It refuses a patch that changes anything but plain files under `data/queue`, `data/rejected` and `data/runs` (renames and deletions included), or that starts from a commit the branch doesn't already have. A run's requests to Claude are bounded (three tries of 90 seconds), so one stalled request can't outlast the step.
+
+- **The key:** the repository secret `ANTHROPIC_API_KEY` (Settings, Secrets and variables, Actions). To change the key, update that secret; the next run uses it. A run without the secret fails at once; one with a wrong key stops at its first story, commits its run line with the reason and fails, so GitHub emails you either way.
+- **A failing source:** GDELT refuses GitHub's machines part of the time. A source that fails while others answer is printed and kept in the run line, and the run still passes. A run fails when every source failed, when a source has failed on each of its last 8 runs (two days: down, or changed), when reading stopped, or when no story could be read.
+- **Your own commits:** the run and rejected logs merge by keeping both sides' lines (`.gitattributes`), so a run's push survives what you push to `main` meanwhile. If a push still fails three times, the run fails and its summary holds its run line. The same rule means a line you delete from a log, or an intake commit you revert, comes back if a run was in flight: switch the workflow off first (Actions, Intake, Disable workflow, or `gh workflow disable intake.yml`), let a running intake finish, make the change, then switch it back on.
+- **Costs:** a story costs about 0.4 cents to read (Claude Sonnet 5.5: about 4,300 tokens in, three quarters of them from the prompt cache, and 140 out; measured on 2 December 2026, when a 24-hour run read 50 stories for about $0.20). `maxArticlesPerRun` in `config/intake.json` (50) caps one run, and `monthlyTokenBudget` (20 million tokens, about 4,500 stories or $18 at today's prices) caps a month. Once this month's runs in `data/runs/` reach the budget, a run reads nothing more and says why in its line and summary; it still passes. The stories it leaves stay unseen: feed items come back while their feeds still list them (about three days), and catch-up asks GDELT for their windows again, up to three days back. A story the model declines to read (a refusal) is logged as rejected, so no later run pays for it again.
+- **When the schedule stops:** GitHub switches scheduled workflows off in a public repository after 60 days without activity. Switch it back on in the Actions tab (Intake, then Enable workflow), or with `gh workflow enable intake.yml`. The footer's "Last intake run" shows when it last ran; the daily deploy refreshes it, so it can be up to a day behind.
+- **By hand, on your own computer:** the same command, with the key handed to it (next section). GDELT refuses the owner's machine, so such a run has only the feeds. `OO_FAKE_SOURCES=1 npm run intake -- --since 1h --dry-run` runs everything on recorded sources and a canned model, in a data folder of its own in the system's temp folder: no network, no key, and nothing in `data/` read or written. CI runs it on every push.
 
 ## The Claude API key
 

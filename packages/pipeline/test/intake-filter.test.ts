@@ -266,7 +266,7 @@ const config: IntakeConfig = {
     ],
   },
   feeds: [],
-  extraction: { model: "claude-sonnet-5-5", effort: "low", maxArticlesPerRun: 50 },
+  extraction: { model: "claude-sonnet-5-5", effort: "low", maxArticlesPerRun: 50, monthlyTokenBudget: 20_000_000 },
 };
 /** GDELT answers the US query with the rows above; the Canadian one fails, or answers with nothing. */
 const fakeGdelt =
@@ -330,14 +330,14 @@ const notAnOutage = {
   evidence: [],
 };
 
-test("the CLI: --dry-run writes nothing, a plain run logs one line, and a failed source still logs but exits 1", async () => {
-  const deps = (caFails: boolean, dataDir: string, printed: string[]): IntakeDeps => ({
+test("the CLI: --dry-run writes nothing, a plain run logs one line, a failed source is logged, and only every source failing exits 1", async () => {
+  const deps = (caFails: boolean, dataDir: string, printed: string[], gdelt: HttpGet = fakeGdelt(caFails)): IntakeDeps => ({
     dataDir,
     config,
     rules,
     now: new Date("2026-12-01T18:00:05Z"),
     print: (l: string) => printed.push(l),
-    http: { gdelt: fakeGdelt(caFails), feeds: async () => new Response("") },
+    http: { gdelt, feeds: async () => new Response("") },
     // The two story groups (the Topeka copies, the Apagón headline), read as non-outages.
     llm: new FakeLlm([notAnOutage, notAnOutage]),
     ref: loadReference(fileURLToPath(new URL("../../../data/reference/", import.meta.url))),
@@ -359,8 +359,17 @@ test("the CLI: --dry-run writes nothing, a plain run logs one line, and a failed
   assert.equal(await intake(["--since", "12h"], deps(false, real, [])), 0);
   assert.equal(readFileSync(join(real, "runs", "2026-12.jsonl"), "utf8").trim().split("\n").length, 1);
 
+  // GDELT refuses runners part of the time (T3.6): one source failing while another answers is logged, not a failure.
   const failing = dataDirWithSeen();
-  assert.equal(await intake(["--since", "12h"], deps(true, failing, [])), 1);
+  const warned: string[] = [];
+  assert.equal(await intake(["--since", "12h"], deps(true, failing, warned)), 0);
   const logged = JSON.parse(readFileSync(join(failing, "runs", "2026-12.jsonl"), "utf8"));
   assert.equal(logged.sources[1].error, "GDELT: HTTP 503: Service Unavailable");
+  assert.ok(warned.includes("  gdelt-ca: failed: GDELT: HTTP 503: Service Unavailable"));
+
+  const down = dataDirWithSeen();
+  const refused: HttpGet = async () => new Response("Service Unavailable", { status: 503 });
+  assert.equal(await intake(["--since", "12h"], deps(true, down, [], refused)), 1, "every source failed");
+  assert.equal(await intake(["--since", "12h", "--sources-only"], deps(true, down, [], refused)), 1);
+  assert.equal(await intake(["--since", "12h", "--sources-only"], deps(true, down, [])), 0);
 });

@@ -139,6 +139,19 @@ test("fetchFeed reads a real Google Alerts capture the same way (one of the owne
   ]);
 });
 
+test("a link with a line break or other control character in it is cleaned before anything prints it", async () => {
+  // A raw line break in a printed link would start a new line in the Actions log, where "::" commands run.
+  const rows = [{ url: "https://news.example/storm\n::warning title=x::injected", title: "Storm cuts power to 5,000 homes", seendate: "20261201T100000Z", domain: "news.example" }];
+  const [fromGdelt] = await fetchGdelt("q", new Date(0), new Date(3_600_000), async () => new Response(JSON.stringify({ articles: rows })));
+  assert.ok(fromGdelt);
+  assert.doesNotMatch(fromGdelt.url, /[\u0000-\u001f\u007f]/);
+  const alert = `<?xml version="1.0"?><feed xmlns="http://www.w3.org/2005/Atom"><entry><title>Storm cuts power</title><link href="https://www.google.com/url?rct=j&amp;url=https://news.example/storm%0A::warning%20title%3Dx::injected&amp;ct=ga"/></entry></feed>`;
+  const [fromFeed] = await fetchFeed("https://www.google.com/alerts/feeds/0/0", async () => new Response(alert));
+  assert.ok(fromFeed);
+  assert.doesNotMatch(fromFeed.url, /[\u0000-\u001f\u007f]/);
+  assert.doesNotMatch(fromFeed.canonical, /[\u0000-\u001f\u007f]/);
+});
+
 test("the intake config lists the owner's Google Alerts feeds, each once and by a name of its own", () => {
   const { feeds } = loadIntakeConfig();
   assert.ok(feeds.length >= 20, `${feeds.length} feeds`);
@@ -266,8 +279,10 @@ test("the intake config names a GDELT query for the US and one for Canada, and t
     dryRun: true,
     sourcesOnly: true,
     list: false,
+    catchUp: false,
   });
   assert.equal(parseIntakeArgs(["--since", "6h", "--list"], now).list, true);
+  assert.equal(parseIntakeArgs(["--since", "7h", "--catch-up"], now).catchUp, true);
   assert.equal(parseIntakeArgs(["--since", "2026-12-01T00:00:00Z", "--until", "90m"], now).until.toISOString(), "2026-12-02T10:30:00.000Z");
   assert.throws(() => parseIntakeArgs([], now), /--since is required/);
   assert.throws(() => parseIntakeArgs(["--since", "yesterday"], now), /--since: "yesterday"/);
@@ -452,7 +467,7 @@ const config = (feeds: IntakeConfig["feeds"] = []): IntakeConfig => ({
   windowOverlapHours: 1,
   gdelt: { minIntervalSeconds: 5, retryAfterSeconds: 20, queries: [{ name: "gdelt-us", query: "q" }] },
   feeds,
-  extraction: { model: "claude-sonnet-5-5", effort: "low", maxArticlesPerRun: 50 },
+  extraction: { model: "claude-sonnet-5-5", effort: "low", maxArticlesPerRun: 50, monthlyTokenBudget: 20_000_000 },
 });
 const atomEntry = (n: string, published?: string) =>
   `<entry><title>Story ${n}</title><link href="https://feeds.example/${n}"/>${published ? `<published>${published}</published>` : ""}</entry>`;

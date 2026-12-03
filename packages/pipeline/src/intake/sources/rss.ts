@@ -1,7 +1,7 @@
 // RSS 2.0 and Atom feeds, Google Alerts' included. A small reader for the few parts intake needs, rather than an
 // XML library (T3.1 names no dependencies). Feeds are untrusted: every scan is linear (indexOf, never a regex that
 // can backtrack across the document), sizes are capped, and everything taken from a feed stays text.
-import { canonicalUrl, domainOf, unwrapRedirect } from "../canonical.ts";
+import { canonicalUrl, cleanLink, domainOf, unwrapRedirect } from "../canonical.ts";
 import { clip, decodeXml, textFromHtml } from "../text.ts";
 import type { Article, HttpGet } from "../types.ts";
 
@@ -139,7 +139,7 @@ function toArticle(item: Element, base: string | undefined): Article | undefined
     const absolute = resolve(link, itemBase);
     if (!absolute) continue;
     try {
-      url = unwrapRedirect(absolute);
+      url = cleanLink(unwrapRedirect(absolute));
       canonical = canonicalUrl(url);
       break;
     } catch {

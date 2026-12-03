@@ -1,6 +1,6 @@
 // The steps before any model call: one article per link, skip links already met, the pre-filter, and copies of
 // one story grouped. Then the run log, where every run's counts and drops are kept.
-import { mkdir, open } from "node:fs/promises";
+import { mkdir, open, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { preclusterByTitle } from "./precluster.ts";
 import { prefilter } from "./prefilter.ts";
@@ -41,15 +41,20 @@ export type RunLine = {
   at: string;
   since: string;
   until: string;
-  sources: { name: string; articles: number; warnings?: string[]; error?: string }[];
+  /** Each source's count; `since` when its window started before the run's (a GDELT query catching up). */
+  sources: { name: string; articles: number; since?: string; warnings?: string[]; error?: string }[];
   articles: number;
   fresh: number;
   prefiltered: number;
   groups: number;
   drops: Drop[];
-  /** Stories the model read, of them not outages, and story groups left unread by maxArticlesPerRun. */
+  /**
+   * Stories the model read, of them not outages, stories it declined to read, and story groups left unread by
+   * maxArticlesPerRun or the monthly token budget.
+   */
   extracted?: number;
   notOutage?: number;
+  declined?: number;
   capped?: number;
   /** Queue items written new, and open ones that gained articles. */
   queued?: number;
@@ -57,9 +62,37 @@ export type RunLine = {
   errors?: { url: string; message: string }[];
   tokens?: { input: number; output: number; cacheRead: number; cacheWrite: number };
   model?: string;
-  /** Why reading stopped early (a bad key, no access). */
+  /** Why reading stopped early: a bad key, no access, an unexpected error. */
   stopped?: string;
+  /** Why reading was cut short without an error: the month's token budget was spent. */
+  skipped?: string;
 };
+
+/**
+ * The lines of data/runs/<month>.jsonl for each month given, oldest month first, in file order. A line an
+ * interrupted run left cut off is passed over.
+ */
+export async function readRunLines(dataDir: string, months: string[]): Promise<RunLine[]> {
+  const lines: RunLine[] = [];
+  for (const month of months) {
+    let text: string;
+    try {
+      text = await readFile(join(dataDir, "runs", `${month}.jsonl`), "utf8");
+    } catch (error) {
+      if ((error as NodeJS.ErrnoException).code === "ENOENT") continue;
+      throw error;
+    }
+    for (const line of text.split("\n")) {
+      if (!line.trim()) continue;
+      try {
+        lines.push(JSON.parse(line) as RunLine);
+      } catch {
+        // cut off
+      }
+    }
+  }
+  return lines;
+}
 
 /**
  * Appends values to a .jsonl file, one line each, creating the file and its folder. The lines are one write; after

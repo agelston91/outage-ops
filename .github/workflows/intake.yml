@@ -1,0 +1,204 @@
+name: Intake
+
+# News intake every six hours (docs/runbook.md, "News intake"): GDELT and the Google Alerts feeds in
+# config/intake.json, read with Claude, placed with GeoNames and queued in data/queue/ for review. Each run reaches
+# back 7 hours, an hour over the last run, and each GDELT query further back to the end of its last complete window
+# (--catch-up, at most three days), which is safe because runs skip every link already met. Two jobs: "intake" runs
+# the dependencies' code and reads untrusted pages, so its token can only read; it hands its queue, rejected and run
+# files to "commit", which runs no npm code, checks they are only those files, and pushes them to main as
+# outage-ops-bot. GitHub switches this schedule off after 60 days without activity in the repository; the runbook
+# says how to switch it back on.
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      since:
+        description: "How far back to look, such as 7h, 2d or an ISO time"
+        required: false
+        default: "7h"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: intake
+  cancel-in-progress: false
+
+jobs:
+  intake:
+    # The queue lives on main; a run started from another branch would read and commit against the wrong data.
+    if: github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: read
+    outputs:
+      # The name of this attempt's files for the commit job; empty when the intake never ran.
+      artifact: ${{ steps.package.outputs.artifact }}
+    steps:
+      - name: The ANTHROPIC_API_KEY secret is set
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "${ANTHROPIC_API_KEY}" ]; then
+            echo "::error::The repository secret ANTHROPIC_API_KEY is not set (docs/runbook.md, News intake)."
+            exit 1
+          fi
+      - uses: actions/checkout@v7
+        with:
+          # The branch as it is now, not as it was when the run was queued or first ran (a re-run).
+          ref: ${{ github.ref_name }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: This month, for the GeoNames cache
+        id: month
+        run: echo "month=$(date -u +%Y-%m)" >> "$GITHUB_OUTPUT"
+      - name: GeoNames, kept for the month
+        id: geonames
+        uses: actions/cache@v6
+        with:
+          path: data/reference/geonames
+          key: geonames-${{ steps.month.outputs.month }}
+      - name: Download GeoNames
+        if: steps.geonames.outputs.cache-hit != 'true'
+        run: npm run geo:download
+      - name: Intake
+        id: intake
+        # The run stops starting stories after 30 minutes (--max-minutes), and a story's requests are bounded, so it
+        # ends, and logs its line, in time.
+        timeout-minutes: 45
+        # A failed run still hands over its run line, so the next steps run; the last step marks the run failed.
+        continue-on-error: true
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SINCE: ${{ inputs.since || '7h' }}
+        run: |
+          # The report prints headlines and links from the news: no line of it may run as a workflow command.
+          token="$(openssl rand -hex 16)"
+          echo "::stop-commands::${token}"
+          npm run --silent intake -- --since "${SINCE}" --catch-up --max-minutes 30 2>&1 | tee intake.txt
+          status="${PIPESTATUS[0]}"
+          echo "::${token}::"
+          exit "${status}"
+      - name: Run summary
+        if: always()
+        run: |
+          {
+            echo "### Intake"
+            echo
+            if [ -f intake.txt ]; then sed 's/^/    /' intake.txt; else echo "No output."; fi
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Package the run's files for the commit job
+        id: package
+        if: always() && steps.intake.outcome != 'skipped'
+        run: |
+          mkdir -p handoff
+          git rev-parse HEAD > handoff/base
+          for dir in data/queue data/rejected data/runs; do
+            if [ -e "$dir" ]; then git add "$dir"; fi
+          done
+          git diff --cached --no-renames --binary > handoff/intake.patch
+          echo "$(git diff --cached --no-renames --name-only | wc -l) file(s) to commit."
+          # Named for this attempt, so a re-run never picks up an earlier attempt's files.
+          echo "artifact=intake-files-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        if: always() && steps.package.outcome == 'success'
+        with:
+          name: ${{ steps.package.outputs.artifact }}
+          path: handoff/
+          retention-days: 7
+          if-no-files-found: error
+      - name: Fail the run when intake failed
+        if: steps.intake.outcome == 'failure'
+        run: |
+          echo "::error::npm run intake failed: every source failed, a source has been down for two days, reading stopped (a wrong key?) or no story could be read. The run summary has its report."
+          exit 1
+
+  commit:
+    needs: intake
+    # After the intake job, whatever its result, when it handed files over.
+    if: always() && needs.intake.outputs.artifact != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.ref_name }}
+          fetch-depth: 0
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.intake.outputs.artifact }}
+          path: handoff
+      - name: Commit and push the queue, rejected and run files
+        env:
+          ARTIFACT: ${{ needs.intake.outputs.artifact }}
+        run: |
+          if [ ! -s handoff/intake.patch ]; then
+            echo "Nothing new to commit."
+            exit 0
+          fi
+          message="Intake: run ${GITHUB_RUN_NUMBER} (${ARTIFACT})"
+          if git log -n 500 --format=%s | grep -Fxq "${message}"; then
+            echo "This run's files are already on ${GITHUB_REF_NAME}."
+            exit 0
+          fi
+          # The patch and its base come from a job that ran third-party code. The base must be a commit the branch
+          # already has, so nothing but the patch can ride along, and the patch may change only plain files under the
+          # intake's own folders: no code, workflows, links, renames or deletions.
+          base="$(cat handoff/base)"
+          if ! [[ "${base}" =~ ^[0-9a-f]{40}$ ]] || ! git merge-base --is-ancestor "${base}" HEAD; then
+            echo "::error::The intake job's base commit isn't on ${GITHUB_REF_NAME}; nothing was pushed."
+            exit 1
+          fi
+          only_intake_files() {
+            if git diff --no-renames --name-only "$1" HEAD | grep -Ev '^data/(queue|rejected|runs)/'; then return 1; fi
+            if git diff --no-renames --raw "$1" HEAD | awk '{ print $2 }' | grep -Ev '^100644$'; then return 1; fi
+            return 0
+          }
+          git config user.name "outage-ops-bot"
+          git config user.email "outage-ops-bot@users.noreply.github.com"
+          git -c core.hooksPath=/dev/null checkout --quiet --detach "${base}"
+          git apply --index handoff/intake.patch
+          git -c core.hooksPath=/dev/null commit --quiet -m "${message}"
+          if ! only_intake_files "${base}"; then
+            echo "::error::The intake job's files reach outside data/queue, data/rejected and data/runs, or aren't plain files; nothing was pushed."
+            exit 1
+          fi
+          # The run and rejected logs merge by keeping both sides' lines (.gitattributes), so a commit pushed to the
+          # branch meanwhile doesn't stop this one.
+          for attempt in 1 2 3; do
+            git fetch --quiet origin "${GITHUB_REF_NAME}"
+            if git -c core.hooksPath=/dev/null rebase --quiet FETCH_HEAD; then
+              ahead="$(git rev-list --count FETCH_HEAD..HEAD)"
+              if [ "${ahead}" = "0" ]; then
+                echo "This run's files are already on ${GITHUB_REF_NAME}."
+                exit 0
+              fi
+              if [ "${ahead}" != "1" ] || ! only_intake_files FETCH_HEAD; then
+                echo "::error::After the rebase, the commit holds more than the intake's files; nothing was pushed."
+                exit 1
+              fi
+              if git -c core.hooksPath=/dev/null push origin "HEAD:${GITHUB_REF_NAME}"; then
+                exit 0
+              fi
+            else
+              git rebase --abort 2>/dev/null || true
+            fi
+            echo "Push attempt ${attempt} failed; trying again."
+            sleep 10
+          done
+          echo "::error::This run's queue, rejected and run files could not be pushed; its run line is in the summary."
+          {
+            echo
+            echo "### Not pushed: this run's line"
+            echo
+            git show --format= HEAD -- data/runs | sed 's/^/    /'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
