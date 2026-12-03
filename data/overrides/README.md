@@ -47,7 +47,7 @@ Columns: `cs1_row,field,value,source,note,time`.
 
 The first monthly spot-check drew cs1-0885, cs1-1029 and cs1-2347. Each was checked against its cited story, or the story's new address on the same site, and against other coverage; two more readers then tried to overturn each finding. CS1 had cs1-0885 a day early (the outage began at 3:55 a.m. on Friday 21 October 2016), with the headline's rounded count. Its duration and its traffic lights come from Denver7 and CBS4. cs1-1029 had no count, though the paper gave one. Its story moved without a redirect, so the new address joins the sources.
 
-Duplicate groups (same link, date, animal and city) are found among the rows as the archive has them, before any line applies, so correcting the kept row's date or animal never brings its duplicate back onto the map.
+Duplicate groups (same link, date, animal and city) are found among the rows as the archive has them, before any line applies, so correcting the kept row's date or animal never brings its duplicate back onto the map. To keep a duplicate instead of the row the migration chose, give the kept row a `merge_into` line naming that duplicate: the two swap. No line can unmerge a duplicate the migration grouped wrongly: that needs a change to the grouping rule in `packages/pipeline/src/cs1/dedupe.ts`.
 
 ## Wayback results: archive.csv
 

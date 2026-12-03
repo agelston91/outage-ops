@@ -281,3 +281,11 @@ test("the desk's own migration of an archive row writes no report: docs/ is left
   assert.deepEqual(readdirSync(dir).filter((n) => n.endsWith(".md")), []);
   assert.equal(existsSync(join(dir, "..", "docs", "migration-report.md")), false);
 });
+
+test("an archive row an incident was merged into by hand isn't retracted until that incident points elsewhere", async () => {
+  const { dir, store } = await archiveData();
+  mkdirSync(join(dir, "incidents", "2026", "12"), { recursive: true });
+  writeFileSync(join(dir, "incidents", "2026", "12", "20261201-5d5d5d.json"), stableJson(incident("20261201-5d5d5d", { status: "merged", merged_into: "cs1-0001" })));
+  await assert.rejects(store.retract("cs1-0001", "A drill.", "Bea", { now }), refused(409, /20261201-5d5d5d is merged into cs1-0001/));
+  assert.equal(existsSync(join(dir, "overrides", "corrections.csv")), false, "nothing written");
+});

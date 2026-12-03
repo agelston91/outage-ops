@@ -248,3 +248,10 @@ test("the form's Tip: comes off the headline only as a word of its own, and a ne
   await applyTipActions([{ issue: 62, kind: "stale" }], gh);
   assert.deepEqual(gh.calls, [`comment 62: ${TIP_REPLIES.stale}`, "close 62"]);
 });
+
+test("a tip whose story failed to read on three runs is left for a person, so it stops taking a place every run", () => {
+  const tips = { articles: [], issuesOf: new Map([["https://news.example/broken", [70]]]), needLink: [], stale: [], waiting: 0 };
+  const grouped = new Set(["https://news.example/broken"]);
+  assert.deepEqual(tipActions(tips, grouped, new Set(), new Set(), new Map([["https://news.example/broken", 2]])), []);
+  assert.deepEqual(tipActions(tips, grouped, new Set(), new Set(), new Map([["https://news.example/broken", 3]])), [{ issue: 70, kind: "declined" }]);
+});

@@ -1,6 +1,6 @@
 // npm run migrate:cs1 — rebuilds data/incidents/**/cs1-*.json and docs/migration-report.md from the archive.
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { incidentPath, loadReference } from "@oo/schema";
 import type { Incident, IncidentDraft, Place } from "@oo/schema";
@@ -101,12 +101,16 @@ function summarize(placed: Placed[]): MigrationSummary {
 /** Where a row ends up: published, merged into a published incident, or retracted with a reason and its time. */
 export type RowStatus = { status: "published" } | { status: "merged"; merged_into: string } | { status: "retracted"; retraction_reason: string; updated?: string };
 
-/** An incident that isn't an archive row (a merge_into line may name one), as its file has it; undefined when none. */
-function outsideStatus(dataDir: string, id: string): RowStatus | undefined {
+/**
+ * An incident that isn't an archive row (a merge_into line may name one), as its file has it; undefined when none.
+ * Its file is in its id's month, unless a correction moved its date: then it is found by name (`elsewhere`).
+ */
+function outsideStatus(dataDir: string, id: string, elsewhere: () => Map<string, string>): RowStatus | undefined {
   const named = /^(\d{4})(\d{2})\d{2}-[0-9a-f]{6}$/.exec(id);
   if (!named) return undefined;
-  const file = join(dataDir, "incidents", named[1] as string, named[2] as string, `${id}.json`);
-  if (!existsSync(file)) return undefined;
+  const guess = join(dataDir, "incidents", named[1] as string, named[2] as string, `${id}.json`);
+  const file = existsSync(guess) ? guess : elsewhere().get(id);
+  if (!file) return undefined;
   const i = JSON.parse(readFileSync(file, "utf8")) as Partial<Incident>;
   if (i.status === "retracted") return { status: "retracted", retraction_reason: i.retraction_reason ?? "", ...(i.updated ? { updated: i.updated } : {}) };
   if (i.status === "merged" && i.merged_into) return { status: "merged", merged_into: i.merged_into };
@@ -185,10 +189,23 @@ export async function migrateCs1(opts: MigrationOptions): Promise<MigrationSumma
     return { row, original: draft, draft: applyArchiveLines(corrected, wayback), issues, alternatives, applied };
   });
   const drafts = converted.map((c) => c.draft);
-  const merges = findDuplicateGroups(converted.map((c) => c.original));
-  const mergedInto = new Map(merges.flatMap((g) => g.merge.map((id) => [id, g.keep] as const)));
   const draftById = new Map(drafts.map((d) => [d.id, d]));
-  const statusOf = statusResolver(draftById, mergedInto, (id) => outsideStatus(opts.dataDir, id));
+  // A merge_into line on a group's kept row that names one of its duplicates swaps them: that duplicate is kept.
+  const merges = findDuplicateGroups(converted.map((c) => c.original)).map((g) => {
+    const kept = draftById.get(g.keep);
+    const swap = kept?.status === "merged" && kept.merged_into && g.merge.includes(kept.merged_into) ? kept.merged_into : undefined;
+    return swap ? { ...g, keep: swap, merge: [...g.merge.filter((id) => id !== swap), g.keep].sort(), reason: `${g.reason}; kept by a merge_into line` } : g;
+  });
+  const mergedInto = new Map(merges.flatMap((g) => g.merge.map((id) => [id, g.keep] as const)));
+  // The other incidents' files by id, read once and only when a merge_into line names one outside its month.
+  let outsideFiles: Map<string, string> | undefined;
+  const elsewhere = () =>
+    (outsideFiles ??= new Map(
+      listJsonFiles(join(opts.dataDir, "incidents"))
+        .filter((f) => !/cs1-\d{4}\.json$/.test(f))
+        .map((f) => [basename(f, ".json"), f]),
+    ));
+  const statusOf = statusResolver(draftById, mergedInto, (id) => outsideStatus(opts.dataDir, id, elsewhere));
 
   const placed: Placed[] = converted.map(({ row, draft, issues, alternatives, applied }) => {
     const { place, result, fix } = locate(draft, alternatives, gz, overrides);

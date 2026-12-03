@@ -1047,15 +1047,16 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         const { file, text, incident: current } = await publishedFile(id, opts.version);
         const at = iso(opts.now ?? new Date());
         const line = ReviewLineSchema.parse({ at, reviewer, decision: "retract", id, reason: why, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }) });
+        // An incident merged into this one by hand would be left merged into a retracted incident: put it right first.
+        // (Archive rows merged into it are retracted with it, by the migration.)
+        const outside = await mergedOutside(id);
+        if (outside.length > 0) {
+          throw new StoreError(409, `${outside.join(", ")} ${outside.length === 1 ? "is" : "are"} merged into ${id}: point ${outside.length === 1 ? "it" : "them"} at another incident, or retract ${outside.length === 1 ? "it" : "them"}, before retracting ${id}`);
+        }
         if (current.origin === "cs1") {
           const source = opts.source?.trim() ?? "";
           await fixArchiveRow(id, [[String(current.cs1_row), "retract", csvField(why), csvField(source), "", at].join(",")], line);
           return;
-        }
-        // An incident merged into this one by hand would be left merged into a retracted incident: put it right first.
-        const outside = await mergedOutside(id);
-        if (outside.length > 0) {
-          throw new StoreError(409, `${outside.join(", ")} ${outside.length === 1 ? "is" : "are"} merged into ${id}: point ${outside.length === 1 ? "it" : "them"} at another incident, or retract ${outside.length === 1 ? "it" : "them"}, before retracting ${id}`);
         }
         const checked = incidentSchema.safeParse({ ...current, status: "retracted", retraction_reason: why, updated: at });
         if (!checked.success) throw invalid(issuesOf(checked.error.issues));

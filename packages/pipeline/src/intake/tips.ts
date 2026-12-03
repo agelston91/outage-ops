@@ -33,6 +33,8 @@ export const STALE_AFTER_DAYS = 14;
 /** Tips read in one run, and from one filer, at most: the rest wait for later runs, so tips can't crowd out the news. */
 export const TIPS_PER_RUN = 10;
 export const TIPS_PER_FILER = 3;
+/** A tip whose story failed to read on this many runs (without a decline) is left for a person. */
+export const TIP_MAX_FAILURES = 3;
 /** Open tip issues listed at most (five pages of 100). */
 export const MAX_TIP_ISSUES = 500;
 
@@ -160,12 +162,15 @@ export async function readTips(gh: GitHubApi, now: Date = new Date()): Promise<T
  * Each tip's answer after a run: queued when its link reached the queue; declined when the model declined to read
  * its story; known when the run had met the link before (it is in no story group: seen links are left out before
  * grouping, except a tip's that only a model had ruled out, and a tip is never pre-filtered); none for a tip not read
- * this time (an error, or the run's cap), which a later run reads. `grouped` is every link the run grouped.
+ * this time (an error, or the run's cap), which a later run reads, until its reading has failed on TIP_MAX_FAILURES
+ * runs (`failures`, from the run lines): then it is declined too, so it stops taking a place every run. `grouped` is
+ * every link the run grouped.
  */
-export function tipActions(tips: Tips, grouped: Set<string>, queued: Set<string>, declined: Set<string> = new Set()): TipAction[] {
+export function tipActions(tips: Tips, grouped: Set<string>, queued: Set<string>, declined: Set<string> = new Set(), failures: Map<string, number> = new Map()): TipAction[] {
   const actions: TipAction[] = [...tips.needLink.map((issue) => ({ issue, kind: "needs_link" as const })), ...tips.stale.map((issue) => ({ issue, kind: "stale" as const }))];
   for (const [canonical, issues] of tips.issuesOf) {
-    const kind: TipKind | undefined = queued.has(canonical) ? "queued" : declined.has(canonical) ? "declined" : grouped.has(canonical) ? undefined : "known";
+    const failedOut = (failures.get(canonical) ?? 0) >= TIP_MAX_FAILURES;
+    const kind: TipKind | undefined = queued.has(canonical) ? "queued" : declined.has(canonical) || failedOut ? "declined" : grouped.has(canonical) ? undefined : "known";
     if (kind) for (const issue of issues) actions.push({ issue, kind });
   }
   return actions.sort((a, b) => a.issue - b.issue);

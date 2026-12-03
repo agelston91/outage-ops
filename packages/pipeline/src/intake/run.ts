@@ -14,6 +14,7 @@ import type { Gazetteer } from "../geo/gazetteer.ts";
 import { geocode, loadOverrides } from "../geo/geocode.ts";
 import type { GeoResult, Override } from "../geo/geocode.ts";
 import { isMainModule } from "../main.ts";
+import { canonicalUrl } from "./canonical.ts";
 import { clusterExtractions } from "./cluster.ts";
 import type { Extracted } from "./cluster.ts";
 import { loadIntakeConfig } from "./config.ts";
@@ -649,7 +650,21 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
   const t = r.tokens;
   print(`Tokens: ${t.input} in (${t.cacheRead} from the cache), ${t.output} out; ${monthTokens} of this month's ${budget}.`);
   if (args.tips && tips) {
-    const actions = tipActions(tips, new Set(screened.groups.flat().map((a) => a.canonical)), queuedLinks, declinedTips);
+    // A tip whose story failed to read on TIP_MAX_FAILURES runs (this one included) is left for a person, like one declined.
+    const failures = new Map<string, number>();
+    const month = iso(now).slice(0, 7);
+    for (const l of await readRunLines(dataDir, [monthBefore(month), month])) {
+      for (const e of l.errors ?? []) {
+        let c: string;
+        try {
+          c = canonicalUrl(e.url);
+        } catch {
+          continue;
+        }
+        if (tips.issuesOf.has(c)) failures.set(c, (failures.get(c) ?? 0) + 1);
+      }
+    }
+    const actions = tipActions(tips, new Set(screened.groups.flat().map((a) => a.canonical)), queuedLinks, declinedTips, failures);
     const count = (kind: string) => actions.filter((a) => a.kind === kind).length;
     print(
       `Tips: ${tips.articles.length} with a link; ${count("queued")} queued, ${count("known")} already known, ${count("declined")} left for a person, ${count("needs_link")} to ask for a link, ${count("stale")} closed for want of one.` +

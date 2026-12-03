@@ -238,3 +238,21 @@ test("a merge_into line may name an incident outside the archive: retracted ther
     /loop/,
   );
 });
+
+test("a merge_into line naming its own group's duplicate swaps which row is kept; an incident a correction moved to another month is still found", async () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "oo-migrate-"));
+  await run(dataDir, overridesFile(), correctionsFile("18,merge_into,cs1-0020,,,2026-12-04T09:00:00Z\n"));
+  const [kept, swapped] = [read(dataDir, "incidents/2019/01/cs1-0020.json"), read(dataDir, "incidents/2019/01/cs1-0018.json")];
+  assert.deepEqual([kept.status, swapped.status, swapped.merged_into], ["published", "merged", "cs1-0020"]);
+  assert.deepEqual(validateIncidents(dataDir, referenceDir).errors, []);
+
+  // An intake incident named 20261201-…, whose date a desk correction moved into November.
+  const row1 = read(dataDir, "incidents/2020/11/cs1-0001.json");
+  mkdirSync(join(dataDir, "incidents", "2026", "11"), { recursive: true });
+  writeFileSync(
+    join(dataDir, "incidents", "2026", "11", "20261201-abcdef.json"),
+    stableJson({ ...row1, id: "20261201-abcdef", origin: "intake", cs1_row: undefined, date: "2026-11-30", status: "retracted", retraction_reason: "A drill.", updated: "2026-12-06T08:00:00Z" }),
+  );
+  await run(dataDir, overridesFile(), correctionsFile("1,merge_into,20261201-abcdef,,,2026-12-04T09:00:00Z\n"));
+  assert.equal(read(dataDir, "incidents/2020/11/cs1-0001.json").status, "retracted");
+});
