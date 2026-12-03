@@ -64,8 +64,9 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
   const submit = (byKey: boolean) => {
     const { input, errors: wrong } = inputFrom(form, reference);
     const moved = pinKept ? [] : placeErrors(form, draft, { typed });
-    // A long move to a pasted point is suspect only within the draft's country: across a border it is normal.
-    const all = [...wrong, ...pointErrors(point, form.geo, form.country === draft.place.country ? draft.geo : undefined), ...moved];
+    // A pasted pair whose mirror lands at the pin is refused in any country; the looser "much nearer the other way
+    // round" rule only within the draft's country, as a long move across a border is normal.
+    const all = [...wrong, ...pointErrors(point, form.geo, draft.geo, { sameCountry: form.country === draft.place.country }), ...moved];
     setErrors(all);
     setPlaceWarned(moved.length > 0 && canKeepPin(form, draft));
     if (all.length === 0) onApprove(input);

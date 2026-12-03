@@ -30,7 +30,8 @@ test.beforeEach(async ({ page }) => {
     if (m.type() === "error" && !/409|400/.test(m.text())) errors.push(m.text());
   });
   await page.goto("/");
-  await expect(page.locator(".who")).toContainText("in news and tips");
+  // The desk's first listing after it starts can take seconds on a busy machine (it reads every file once).
+  await expect(page.locator(".who")).toContainText("in news and tips", { timeout: 20_000 });
 });
 test.afterEach(() => {
   expect(errors, "no errors on the page (a CSP refusal would show here)").toEqual([]);

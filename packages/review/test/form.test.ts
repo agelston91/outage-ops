@@ -227,6 +227,22 @@ test("a pair pasted longitude first is refused: south of 57 degrees S, or far fr
   // A long move is fine when the other way round isn't near the card's place: Windsor, Colorado to Windsor, Ontario.
   const colorado: Geo = { lat: 40.47748, lon: -104.90136, precision: "city", source: "geonames" };
   assert.deepEqual(pointErrors({ lat: "42.30008", lon: "-83.01654" }, draggedTo(42.30008, -83.01654), colorado), []);
+  assert.deepEqual(pointErrors({ lat: "42.30008", lon: "-83.01654" }, draggedTo(42.30008, -83.01654), colorado, { sameCountry: false }), [], "across the border too");
+});
+
+test("across a border, a pair pasted longitude first is still refused when its mirror lands within 50 km of the pin", () => {
+  // Laufenburg DE's pin, the card moved to Laufenburg AG in Switzerland, its point pasted longitude first: 5,755 km
+  // away in the Horn of Africa, the mirror 0.6 km from the pin.
+  const baden: Geo = { lat: 47.5653, lon: 8.0647, precision: "city", source: "geonames" };
+  const across = { sameCountry: false };
+  assert.match(pointErrors({ lat: "8.06225", lon: "47.55985" }, draggedTo(8.06225, 47.55985), baden, across).join(" "), /pasted longitude first/);
+  assert.deepEqual(pointErrors({ lat: "47.55985", lon: "8.06225" }, draggedTo(47.55985, 8.06225), baden, across), [], "the right way round");
+  // Strasbourg's pin, the story in Kehl across the Rhine: the same.
+  const strasbourg: Geo = { lat: 48.58392, lon: 7.74553, precision: "city", source: "geonames" };
+  assert.match(pointErrors({ lat: "7.81506", lon: "48.57005" }, draggedTo(7.81506, 48.57005), strasbourg, across).join(" "), /pasted longitude first/);
+  // Only within the draft's country does the 5-times-nearer rule apply: a Madrid pin moved to Nairobi isn't a paste.
+  const madrid: Geo = { lat: 40.4165, lon: -3.70256, precision: "city", source: "geonames" };
+  assert.deepEqual(pointErrors({ lat: "-1.28333", lon: "36.81667" }, draggedTo(-1.28333, 36.81667), madrid, across), []);
 });
 
 test("a region that is the new country's own code is cleared: a US card with region VI moved to the Virgin Islands", () => {

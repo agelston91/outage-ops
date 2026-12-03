@@ -10,7 +10,7 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import type { Dirent } from "node:fs";
 import { mkdir, readFile, readdir } from "node:fs/promises";
-import { dirname, join, relative, sep } from "node:path";
+import { basename, dirname, join, relative, sep } from "node:path";
 import { CAUSES, ID_PATTERN, IncidentInputSchema, QueueItemSchema, REJECT_REASONS, ReviewLineSchema, incidentId, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident, IncidentInput, QueueItem, RejectReason, ReviewLine } from "@oo/schema";
 import { canonicalUrl } from "@oo/pipeline/intake/canonical";
@@ -360,33 +360,36 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     });
   }
 
+  /** The index and the incident files it was built from: one walk of them (a listing and a stat each) per decision. */
+  function incidentsNow(): { index: PublishedIndex; files: string[] } {
+    const index = publishedIndex();
+    return { index, files: [...indexedFiles.keys()] };
+  }
+
   /**
    * An approve of this card that stopped after writing its incident and before its review line (the desk stopped
-   * just then): an incident under the id the card's own date and first link give, that is the card's approval
-   * (cardsApproval). Only that one file is looked at, in its date's folder, so a decision costs no walk of the
-   * incidents; an approve whose date was edited isn't found.
+   * just then): an incident that is the card's approval (cardsApproval). An id is a date and a hash of the first
+   * link, and the desk can't change a card's links, so that file is named <some date>-<the hash>.json whatever date
+   * the approve gave it: the card's own, one edited, or the one a card without a date got. `files` is the listing
+   * incidentsNow took for this decision, so a bulk reject walks the incidents once, not once per card.
    */
-  async function stoppedApprove(q: QueueItem): Promise<Decided | undefined> {
+  async function stoppedApprove(q: QueueItem, files: string[]): Promise<Decided | undefined> {
     const first = q.articles[0];
-    const date = q.extraction.date;
-    if (!first || !date) return undefined;
-    let id: string;
-    try {
-      id = incidentId(date, first.url);
-    } catch {
-      return undefined;
+    if (!first) return undefined;
+    const tail = `-${incidentId("2000-01-01", first.url).slice("20000101-".length)}.json`;
+    for (const file of files) {
+      if (!file.endsWith(tail)) continue;
+      let text: string;
+      try {
+        text = await readFile(file, "utf8");
+      } catch {
+        continue;
+      }
+      if (!cardsApproval(text, q)) continue;
+      const added = (JSON.parse(text) as { added?: unknown }).added;
+      return { decision: "approve", at: typeof added === "string" ? added : "earlier", id: basename(file, ".json") };
     }
-    const named = /^(\d{4})(\d{2})/.exec(id);
-    if (!named) return undefined;
-    let text: string;
-    try {
-      text = await readFile(join(dataDir, "incidents", named[1] as string, named[2] as string, `${id}.json`), "utf8");
-    } catch {
-      return undefined;
-    }
-    if (!cardsApproval(text, q)) return undefined;
-    const added = (JSON.parse(text) as { added?: unknown }).added;
-    return { decision: "approve", at: typeof added === "string" ? added : "earlier", id };
+    return undefined;
   }
 
   /**
@@ -400,7 +403,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
    * an incident: incident files are never deleted (review lines, queue items and the site may name them), and a
    * wrong approval is retracted instead.
    */
-  async function onlyToFinish(q: QueueItem, decision: Decided["decision"], id?: string): Promise<boolean> {
+  async function onlyToFinish(q: QueueItem, decision: Decided["decision"], id: string | undefined, files: string[]): Promise<boolean> {
     const qid = q.qid;
     const logged = decidedBefore(qid);
     const inPlace = async (d: Decided) =>
@@ -409,7 +412,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         : d.decision === "merge"
           ? Boolean(d.id && (await holdsArticles(d.id, d.urls ?? q.articles.map((a) => a.url))))
           : rejectedLinesFor(qid, d.at);
-    const before = logged && (await inPlace(logged)) ? logged : await stoppedApprove(q);
+    const before = logged && (await inPlace(logged)) ? logged : await stoppedApprove(q, files);
     if (!before) return false;
     const incidentFile = before.id ? await incidentFileOf(before.id) : undefined;
     const links = before.urls ?? q.articles.map((a) => a.url);
@@ -502,11 +505,11 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   async function rejectItems(cards: { item: QueueItem; seconds?: number }[], reason: RejectReason, reviewer: string, now?: Date): Promise<void> {
     const at = iso(now ?? new Date());
     const rejected: RejectedLine[] = cards.flatMap(({ item }) => item.articles.map((a) => ({ canonical: a.canonical, url: a.url, title: a.title, reason, at, by: reviewer, qid: item.qid })));
-    const finishing = new Set<string>();
-    for (const { item } of cards) if (await onlyToFinish(item, "reject")) finishing.add(item.qid);
-    const open = await openItems();
     // One walk of the incident files for every card (each walk lists and stats them all).
-    const index = publishedIndex();
+    const { index, files } = incidentsNow();
+    const finishing = new Set<string>();
+    for (const { item } of cards) if (await onlyToFinish(item, "reject", undefined, files)) finishing.add(item.qid);
+    const open = await openItems();
     // Every line is checked before the first is written.
     const reviews = cards.map(({ item, seconds }) => ReviewLineSchema.parse({ at, reviewer, decision: "reject", reason, ...(seconds === undefined ? {} : { seconds }), ...about(item, nearOf(item, open, index)) }));
     const rejectedFile = rejectedLog(at);
@@ -569,7 +572,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         } catch (error) {
           throw invalid([`date: ${(error as Error).message}`]);
         }
-        const finishing = await onlyToFinish(q, "approve", id);
+        const { index, files } = incidentsNow();
+        const finishing = await onlyToFinish(q, "approve", id, files);
         // First published now: added is set once and never changes; later merges and fixes move only updated.
         const candidate = { ...fields, id, status: "published", origin: via === "tip" ? "tip" : via === "lead" ? "lead" : "intake", reviewed_by: reviewer, added: at, updated: at };
         const checked = incidentSchema.safeParse(candidate);
@@ -577,7 +581,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         const incident: Incident = checked.data;
         // Checked before the first write: a line that can't be logged must not leave a published incident behind.
         // Not itself: a retry after a restart finds the first try's incident already published.
-        const near = nearOf(q, await openItems()).filter((n) => n !== id);
+        const near = nearOf(q, await openItems(), index).filter((n) => n !== id);
         const changed = diffIncident(draftIncident(q), fields);
         const line = ReviewLineSchema.parse({ at, reviewer, decision: "approve", id, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), ...about(q, near), changed });
         const file = join(dataDir, incidentPath(incident));
@@ -653,7 +657,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         if (target.status !== "published") {
           throw new StoreError(409, `${into} is ${target.status}${target.merged_into ? ` into ${target.merged_into}` : ""}: merge into a published incident`);
         }
-        const finishing = await onlyToFinish(q, "merge", into);
+        const { index, files } = incidentsNow();
+        const finishing = await onlyToFinish(q, "merge", into, files);
         const at = iso(opts.now ?? new Date());
         // Each story once: an article whose link (as intake recognises links) is a source already isn't added again.
         const have = new Set(target.sources.flatMap((s) => (s.url ? [canonicalOf(s.url)] : [])));
@@ -667,7 +672,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         const duration = larger(target.duration_min, q.extraction.duration_min);
         const changes = added.length > 0 || customers !== target.customers || duration !== target.duration_min;
         // Checked before the first write, as for approve.
-        const line = ReviewLineSchema.parse({ at, reviewer, decision: "merge", id: into, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), ...about(q, nearOf(q, await openItems())) });
+        const line = ReviewLineSchema.parse({ at, reviewer, decision: "merge", id: into, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), ...about(q, nearOf(q, await openItems(), index)) });
         let wrote = false;
         if (changes) {
           const merged: Record<string, unknown> = {

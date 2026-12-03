@@ -356,6 +356,41 @@ test("an edited approval that stopped before its review line is kept, never deci
   assert.equal(existsSync(queueFile), false);
 });
 
+test("an approve that stopped before its review line is found whatever date it gave the card: an id ends in its first link's hash", async () => {
+  const refused = (id: string) => (e: unknown) => e instanceof StoreError && e.status === 409 && new RegExp(`already approved as ${id}`).test(e.message);
+  // The date corrected at the desk: the incident is 20261130-…, not the 20261201-… the card's own date gives.
+  const q = item(103);
+  const dir = dataDir(q);
+  const store = makeStore(dir);
+  const queueFile = join(dir, "queue", `${q.qid}.json`);
+  const log = join(dir, "reviews", "2026-12.jsonl");
+  const edited = { ...draftIncident(q), date: "2026-11-30", customers: 400 };
+  const id = await store.approve(q.qid, edited, "Ann", { now });
+  assert.match(id, /^20261130-/);
+  rmSync(log);
+  writeFileSync(queueFile, stableJson(q));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), refused(id), "as it stands it would publish the story again, under 20261201-…");
+  await assert.rejects(store.reject(q.qid, "duplicate", "Ann", { now }), refused(id));
+  await assert.rejects(store.merge(q.qid, id, "Ann", { now }), refused(id));
+  assert.equal(existsSync(log), false, "nothing logged meanwhile");
+  assert.equal(await store.approve(q.qid, edited, "Ann", { now }), id, "the identical approve finishes it");
+  assert.deepEqual(jsonl(log).map((l) => [l.decision, l.id]), [["approve", id]]);
+
+  // A card that had no date: every approve of it gives one.
+  const base = item(104);
+  const undated: QueueItem = { ...base, extraction: { ...base.extraction } };
+  delete (undated.extraction as { date?: string }).date;
+  const dir2 = dataDir(undated);
+  const store2 = makeStore(dir2);
+  const dated = { ...draftIncident(undated), date: "2026-12-01" };
+  const id2 = await store2.approve(undated.qid, dated, "Ann", { now });
+  rmSync(join(dir2, "reviews", "2026-12.jsonl"));
+  writeFileSync(join(dir2, "queue", `${undated.qid}.json`), stableJson(undated));
+  await assert.rejects(store2.reject(undated.qid, "duplicate", "Ann", { now }), refused(id2));
+  await assert.rejects(store2.merge(undated.qid, id2, "Ann", { now }), refused(id2));
+  assert.equal(await store2.approve(undated.qid, dated, "Ann", { now }), id2);
+});
+
 test("an incident added by hand under the card's id is the same story: the approve says so, and a reject as a duplicate goes through", async () => {
   const q = item(102);
   const dir = dataDir(q);

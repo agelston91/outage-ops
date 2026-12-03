@@ -252,14 +252,17 @@ export function pointFrom(t: PointText): { lat: number; lon: number } | undefine
 
 /**
  * A pair pasted longitude first that the bounds let through (Paris as 2.35, 48.86, off Somalia): the point is more
- * than 1,000 km from the draft's pin, and the other way round it is at least 5 times nearer the pin. That holds when
- * the pin is only the region's town or the capital too (Bradford on Tone, pinned at London: the point is 6,800 km
- * away, its mirror 230 km). A real move that far whose mirror lands that much nearer the card's pin isn't one a
- * reviewer makes. EditForm asks only while the country is still the draft's: across a border a long move is normal.
+ * than 1,000 km from the draft's pin, and the other way round it lands within 50 km of the pin, in any country (a
+ * Laufenburg DE pin, the card moved to Laufenburg AG: the mirror is 0.6 km away). While the country is still the
+ * draft's (`sameCountry`), a mirror at least 5 times nearer the pin than the point gives it away too, which holds
+ * when the pin is only the region's town or the capital (Bradford on Tone, pinned at London: the point is 6,800 km
+ * away, its mirror 230 km). Across a border that rule would refuse real long moves (a Madrid pin moved to Nairobi),
+ * so there only the 50 km mirror counts.
  */
-function looksSwapped(p: { lat: number; lon: number }, draftGeo: Geo): boolean {
+function looksSwapped(p: { lat: number; lon: number }, draftGeo: Geo, sameCountry: boolean): boolean {
   const far = km(p, draftGeo);
-  return Math.abs(p.lon) <= 90 && far > 1000 && 5 * km({ lat: p.lon, lon: p.lat }, draftGeo) < far;
+  const mirror = km({ lat: p.lon, lon: p.lat }, draftGeo);
+  return Math.abs(p.lon) <= 90 && far > 1000 && (mirror <= 50 || (sameCountry && 5 * mirror < far));
 }
 
 /** "39.80172, -89.64371" pasted into one field, as map sites copy a point: the two fields it fills. Both need decimals, so "-89,9" isn't a pair. */
@@ -271,9 +274,10 @@ export function splitPair(text: string): PointText | undefined {
 /**
  * What is wrong with the typed point, against the pin the form will publish: fields that don't make a point, a
  * point the pin isn't at (the pin follows the fields only while they parse, so a half-typed point would be
- * published), or a pair pasted longitude first, by the bounds or, given the draft's pin, by looksSwapped.
+ * published), or a pair pasted longitude first, by the bounds or, given the draft's pin, by looksSwapped
+ * (`sameCountry`: whether the form's country is still the draft's; it is unless said otherwise).
  */
-export function pointErrors(t: PointText, geo: Geo | undefined, draftGeo?: Geo): string[] {
+export function pointErrors(t: PointText, geo: Geo | undefined, draftGeo?: Geo, opts: { sameCountry?: boolean } = {}): string[] {
   const lat = degrees(t.lat);
   if (lat !== undefined && lat > MAP_MAX_LAT && lat <= 90) return ["latitude beyond 85° N: the map can't show it. Was the pair pasted longitude first?"];
   if (lat !== undefined && lat < MIN_LAT && lat >= -90) return ["latitude south of 57° S: no outage is placed there. Was the pair pasted longitude first?"];
@@ -281,7 +285,7 @@ export function pointErrors(t: PointText, geo: Geo | undefined, draftGeo?: Geo):
   if (!p) return [t.lat.trim() || t.lon.trim() ? "latitude and longitude: two numbers in degrees, such as 39.80 and -89.64" : "the point on the map: drag the pin, or type its latitude and longitude"];
   // Within the 5 places a dragged or typed point is rounded to.
   if (!geo || Math.abs(p.lat - geo.lat) > 1e-5 || Math.abs(p.lon - geo.lon) > 1e-5) return ["latitude and longitude don't match the pin: type them again, or drag the pin"];
-  if (draftGeo && looksSwapped(p, draftGeo)) {
+  if (draftGeo && looksSwapped(p, draftGeo, opts.sameCountry !== false)) {
     return ["the point is far from the card's pin, and much nearer it the other way round: was the pair pasted longitude first? Type the latitude, then the longitude"];
   }
   return [];

@@ -121,10 +121,10 @@ A card shows its flags and any published incident it may repeat, every headline 
 - **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.
 - **Every decision** adds a line to the review log, `data/reviews/<YYYY-MM>.jsonl`: who, when, the decision and reason, the seconds the card was on screen (only while the tab was visible, at most 10 minutes), how the item arrived, which model, effort and prompt read it, its confidence, the geocode's confidence, its articles, the incidents and queue items near it, its flags, and which fields you changed from the draft the desk filled in. It is public in the repository (not on the site) and holds no evidence quotes. T5.2 reads it to judge which items could one day skip review.
 
-Your decisions reach the site when you commit and push them (`git add data` takes every change under `data/`, the deleted queue files too, whichever of its folders exist yet):
+Your decisions reach the site when you commit and push them:
 
 ```sh
-git add data
+git add data/incidents data/queue data/rejected data/reviews
 git commit -m "Review: 2 December 2026"
 git pull --rebase -X no-renames
 git push
