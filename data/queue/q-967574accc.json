@@ -1,0 +1,77 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.sfgate.com/news/bayarea/article/seaside-update-power-outage-caused-by-22559922.php",
+      "published": "2026-12-02T17:12:17Z",
+      "publisher": "sfgate.com",
+      "title": "Seaside: Update: Power Outage Caused By Collision, Driver Seriously Injured - SFGATE",
+      "url": "https://www.sfgate.com/news/bayarea/article/seaside-update-power-outage-caused-by-22559922.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://hoodline.com/2026/12/seaside-crash-near-laguna-grande-park-knocks-out-power-injures-driver",
+      "published": "2026-12-02T17:20:26Z",
+      "publisher": "hoodline.com",
+      "title": "Seaside Crash Near Laguna Grande Park Knocks Out Power, Injures Driver - Hoodline",
+      "url": "https://hoodline.com/2026/12/seaside-crash-near-laguna-grande-park-knocks-out-power-injures-driver/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.97,
+    "customers": 3394,
+    "date": "2026-12-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "damaged a major PG&E transformer, triggering a widespread power outage across the city",
+      "PG&E reported that 3,394 customers were without power",
+      "the crash happened Tuesday"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Seaside",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5394136,
+        "lat": 36.61107,
+        "lon": -121.85162,
+        "name": "Seaside",
+        "population": 33025,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5394136,
+      "lat": 36.61107,
+      "lon": -121.85162,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-967574accc"
+}

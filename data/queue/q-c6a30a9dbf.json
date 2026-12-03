@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.witn.com/video/2026/12/01/early-morning-rollover-crash-leaves-hookerton-customers-without-power",
+      "published": "2026-12-02T02:42:41Z",
+      "publisher": "witn.com",
+      "title": "Early morning rollover crash leaves Hookerton customers without power - WITN",
+      "url": "https://www.witn.com/video/2026/12/01/early-morning-rollover-crash-leaves-hookerton-customers-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=j9SXGtUgZeQ",
+      "published": "2026-12-02T16:33:07Z",
+      "publisher": "youtube.com",
+      "title": "Early morning rollover crash leaves Hookerton customers without power - YouTube",
+      "url": "https://www.youtube.com/watch?v=j9SXGtUgZeQ",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-01",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Early morning rollover crash leaves Hookerton customers without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Hookerton",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4460243,
+      "lat": 35.22709,
+      "lon": -80.84313,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c6a30a9dbf"
+}

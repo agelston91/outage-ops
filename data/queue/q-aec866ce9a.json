@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ca.news.yahoo.com/overnight-power-outage-bonne-bay-134931504.html",
+      "published": "2026-12-02T13:54:12Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Overnight power outage in Bonne Bay stretches on, as warming centre sets up in Gros Morne",
+      "url": "https://ca.news.yahoo.com/overnight-power-outage-bonne-bay-134931504.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "tree",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Plunged into darkness at 5:30 p.m. on Tuesday",
+      "residents of several area communities",
+      "downed trees across the conductor in a hard-to-reach section"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Woody Point",
+      "country": "CA",
+      "region": "NL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6324733,
+      "lat": 47.56494,
+      "lon": -52.70931,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-aec866ce9a"
+}

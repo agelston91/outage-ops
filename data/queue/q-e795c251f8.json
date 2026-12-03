@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.delcotimes.com/2026/12/02/shots-fired-vehicle-crash-then-chester-power-outage",
+      "published": "2026-12-02T15:52:24Z",
+      "publisher": "delcotimes.com",
+      "title": "Shots fired, vehicle crash, then Chester power outage - Delco Times",
+      "url": "https://www.delcotimes.com/2026/12/02/shots-fired-vehicle-crash-then-chester-power-outage/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-02",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Shots fired, vehicle crash, then Chester power outage"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Chester",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4557137,
+        "lat": 39.84753,
+        "lon": -75.35785,
+        "name": "Chester",
+        "population": 34092,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4557137,
+      "lat": 39.84753,
+      "lon": -75.35785,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e795c251f8"
+}

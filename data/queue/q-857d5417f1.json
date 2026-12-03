@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/world/articles/kyiv-electricity-operators-website-hacked-130814367.html",
+      "published": "2026-12-02T13:36:39Z",
+      "publisher": "yahoo.com",
+      "title": "Kyiv electricity operator's website hacked amid widespread power outage - Yahoo",
+      "url": "https://www.yahoo.com/news/world/articles/kyiv-electricity-operators-website-hacked-130814367.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "cause": "other",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "energy crews in Kyiv work around the clock to deal with widespread power cuts",
+      "emergency outages were in effect in Kyiv, Kyiv Oblast, and Kharkiv Oblast",
+      "following a massive Russian daytime attack on the capital on Dec. 1"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kyiv",
+      "country": "UA"
+    },
+    "targets": [
+      "internet"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "UA",
+        "geonames_id": 703448,
+        "lat": 50.45466,
+        "lon": 30.5238,
+        "name": "Kyiv",
+        "population": 2952301,
+        "region": "Kyiv City"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 703448,
+      "lat": 50.45466,
+      "lon": 30.5238,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-857d5417f1"
+}

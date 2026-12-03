@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://kmph.com/news/local/copper-wire-theft-leaves-assemblymember-david-tangipas-office-without-power",
+      "published": "2026-12-02T13:09:45Z",
+      "publisher": "kmph.com",
+      "title": "Copper wire theft leaves Assemblymember David Tangipa's office without power - KMPH",
+      "url": "https://kmph.com/news/local/copper-wire-theft-leaves-assemblymember-david-tangipas-office-without-power",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "copper_theft",
+    "cause": "vandalism",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-11-17",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "our office hasn't had power for the last two weeks",
+      "Our office had its electrical panel and copper wire stolen almost two weeks ago"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fresno",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": [
+      "government"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5350937,
+        "lat": 36.74773,
+        "lon": -119.77237,
+        "name": "Fresno",
+        "population": 542107,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5350937,
+      "lat": 36.74773,
+      "lon": -119.77237,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-55937bc117"
+}

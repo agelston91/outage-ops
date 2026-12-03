@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "canonical": "https://nunavutnews.com/2026/12/01/power-fully-restored-in-rankin-inlet-after-three-days-of-outages",
+      "published": "2026-12-02T07:17:11Z",
+      "publisher": "nunavutnews.com",
+      "title": "Power fully restored in Rankin Inlet after three days of outages - Nunavut News",
+      "url": "https://nunavutnews.com/2026/12/01/power-fully-restored-in-rankin-inlet-after-three-days-of-outages/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": null,
+    "date": "2026-11-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Power is back on in Rankin Inlet after a weekend where residents had to…",
+      "the power supply problems began at about 10:22 a.m. on Nov. 28, when generator…",
+      "The district education authority closed schools to students"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rankin Inlet",
+      "country": "CA",
+      "region": "NU"
+    },
+    "targets": [
+      "school",
+      "university",
+      "hospital",
+      "post_office",
+      "airport",
+      "government",
+      "prison",
+      "courthouse",
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6116548,
+        "lat": 62.80906,
+        "lon": -92.08534,
+        "name": "Rankin Inlet",
+        "population": 2975,
+        "region": "Nunavut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6116548,
+      "lat": 62.80906,
+      "lon": -92.08534,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e507cdf8bb"
+}

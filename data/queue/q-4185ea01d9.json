@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/ameren-ceo-apologizes-prolonged-power-003122695.html",
+      "published": "2026-12-02T01:19:30Z",
+      "publisher": "yahoo.com",
+      "title": "Ameren CEO apologizes for prolonged power outages after Thanksgiving winter storm",
+      "url": "https://www.yahoo.com/news/weather-news/articles/ameren-ceo-apologizes-prolonged-power-003122695.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wisevoter.com/world/us/mo/2026/12/02/ameren-apologizes-thanksgiving-storm-outages",
+      "published": "2026-12-02T13:21:13Z",
+      "publisher": "wisevoter.com",
+      "title": "Ameren Apologizes for Thanksgiving Storm Outage Response - Wisevoter",
+      "url": "https://wisevoter.com/world/us/mo/2026/12/02/ameren-apologizes-thanksgiving-storm-outages",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://fox2now.com/news/missouri/ameren-ceo-apologizes-for-prolonged-power-outages-after-thanksgiving-winter-storm",
+      "published": "2026-12-02T15:34:47Z",
+      "publisher": "fox2now.com",
+      "title": "Ameren CEO apologizes for prolonged power outages after Thanksgiving winter storm",
+      "url": "https://fox2now.com/news/missouri/ameren-ceo-apologizes-for-prolonged-power-outages-after-thanksgiving-winter-storm/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 125000,
+    "date": "2026-11-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "crews restored power to nearly 200,000 customers in Missouri and Illinois",
+      "Ameren reported around 125,000 outages across Missouri and Illinois",
+      "Wet, heavy snow and wind contributed to many of the outages"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "St. Louis",
+      "country": "US",
+      "region": "MO"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4407066,
+        "lat": 38.62727,
+        "lon": -90.19789,
+        "name": "St. Louis",
+        "population": 279695,
+        "region": "Missouri"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4407066,
+      "lat": 38.62727,
+      "lon": -90.19789,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4185ea01d9"
+}

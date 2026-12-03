@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.portageonline.com/articles/rescheduled-home-move-associated-power-outages-happening-tuesday-and-wednesday",
+      "published": "2026-12-02T01:03:10Z",
+      "publisher": "portageonline.com",
+      "title": "Rescheduled home move, associated power outages happening Tuesday and Wednesday",
+      "url": "https://www.portageonline.com/articles/rescheduled-home-move-associated-power-outages-happening-tuesday-and-wednesday",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "maintenance",
+    "cause": "planned",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-01",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the 27-foot tall home will require outages along the route from Winkler to Arden",
+      "The outages are expected to be brief",
+      "Crews will be working as quickly as possible to restore power."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Winkler",
+      "country": "CA",
+      "region": "MB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6183204,
+        "lat": 49.1817,
+        "lon": -97.94104,
+        "name": "Winkler",
+        "population": 12660,
+        "region": "Manitoba"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6183204,
+      "lat": 49.1817,
+      "lon": -97.94104,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-729e3413e9"
+}

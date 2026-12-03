@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctinsider.com/news/article/ct-power-outages-monday-wind-22557523.php",
+      "published": "2026-12-02T03:41:28Z",
+      "publisher": "ctinsider.com",
+      "title": "Connecticut power outages mostly restored after high winds - CT Insider",
+      "url": "https://www.ctinsider.com/news/article/ct-power-outages-monday-wind-22557523.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thehour.com/news/article/ct-power-outages-monday-wind-22557523.php",
+      "published": "2026-12-02T15:28:04Z",
+      "publisher": "thehour.com",
+      "title": "Connecticut power outages mostly restored after high winds - TheHour",
+      "url": "https://www.thehour.com/news/article/ct-power-outages-monday-wind-22557523.php",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-03T19:14:33Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-01",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Connecticut power outages mostly restored after high winds"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5282804,
+      "lat": 41.17923,
+      "lon": -73.18945,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ac28854c5a"
+}
