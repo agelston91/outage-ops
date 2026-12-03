@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { keyAction } from "../web/keys.ts";
 import type { KeyPress } from "../web/keys.ts";
-import { clockSeconds, pauseClock, resumeClock, startClock } from "../web/clock.ts";
+import { MIN_SHOWN_MS, clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock } from "../web/clock.ts";
 import { bulkTimes, nextAfter, pruneMarks, unmark } from "../web/marks.ts";
 
 const press = (key: string, over: Partial<KeyPress> = {}): KeyPress => ({ key, repeat: false, ctrlKey: false, metaKey: false, altKey: false, target: { tagName: "BODY" }, ...over });
@@ -88,4 +88,14 @@ test("time on a card counts only while the tab is visible, from when the card wa
   assert.equal(clockSeconds(startClock("q-3:v1", 0, true), "q-3:v1", 3_600_000), 600);
   assert.equal(clockSeconds(startClock("q-4:v1", 0, false), "q-4:v1", 9000), 0, "shown in a hidden tab: not seen yet");
   assert.equal(pauseClock(pauseClock(c, 70_000), 80_000).seenMs, pauseClock(c, 70_000).seenMs, "pausing twice counts once");
+});
+
+test("A and X act only on the card committed to the screen, once it has been in sight for 400 ms", () => {
+  assert.equal(MIN_SHOWN_MS, 400);
+  const shown = startClock("q-1:v1", 1000, true);
+  assert.equal(shownLongEnough(shown, "q-1:v1", 1399), false, "a doubled key press lands on the card that slid in");
+  assert.equal(shownLongEnough(shown, "q-1:v1", 1400), true);
+  assert.equal(shownLongEnough(shown, "q-2:v1", 5000), false, "another card than the one the clock is on");
+  assert.equal(shownLongEnough(shown, "q-1:v2", 5000), false, "the same card, changed since it was shown");
+  assert.equal(shownLongEnough(startClock("q-1:v1", 1000, false), "q-1:v1", 9000), false, "time while the tab is hidden doesn't count");
 });

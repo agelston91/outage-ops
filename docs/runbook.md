@@ -89,7 +89,7 @@ It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer
 | ? | show the keys |
 | Esc | cancel |
 
-A card shows its flags and any published incident it may repeat, every headline with its outlet and date, what the model read and the quotes it read it from, and where it was placed. One without a date, a country or a point on the map can't be approved as it stands; editing arrives with T4.2. A held key acts once (only J, K and the arrows repeat), and A waits until a card has been on screen for a moment, so a held or doubled A can't approve the card behind. If a card changed after the desk showed it (intake added to the outage, or a `git pull` brought a change), the desk refuses the decision, reloads, and shows the card as it is now.
+A card shows its flags and any published incident it may repeat, every headline with its outlet and date, what the model read and the quotes it read it from, and where it was placed. One without a date, a country or a point on the map can't be approved as it stands; editing arrives with T4.2. A held key acts once (only J, K and the arrows repeat), and A and X wait until a card has been on screen for a moment, so a held or doubled A can't approve the card behind, nor a doubled X mark it. If a card changed after the desk showed it (intake added to the outage, or a `git pull` brought a change), the desk refuses the decision, reloads, and shows the card as it is now.
 
 - **Approve** writes the incident to `data/incidents/YYYY/MM/<id>.json`, published, with `added` (when it was first published) and `updated` set to now, and deletes the queue file. A US incident needs a state code as its region.
 - **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.
@@ -100,11 +100,11 @@ Your decisions reach the site when you commit and push them:
 ```sh
 git add data/incidents data/queue data/rejected data/reviews
 git commit -m "Review: 2 December 2026"
-git pull --rebase
+git pull --rebase -X no-renames
 git push
 ```
 
-The rejected and review logs merge by keeping both sides' lines. If the rebase stops on a queue file you decided, intake added an article to that outage after your copy was pulled. Keep your decision (`git rm data/queue/<qid>.json`, then `git rebase --continue`). The article intake added is then in no incident, queue file or rejected log, so a later intake run that meets it again queues it anew (with your incident among its possible duplicates, if you approved it); `git log -p -1 origin/main -- data/queue/<qid>.json` shows which article it was, if you'd rather add it to the incident yourself.
+`-X no-renames` matters: an incident approved from a queue item with many articles shares most of its lines, so without it git can take the two files for one renamed file and put the conflict inside your incident instead. The rebase remembers the option, so `git rebase --continue` needs nothing more. The rejected and review logs merge by keeping both sides' lines. If the rebase stops on a queue file you decided, intake added an article to that outage after your copy was pulled. Keep your decision (`git rm data/queue/<qid>.json`, then `git rebase --continue`). The article intake added is then in no incident, queue file or rejected log, so a later intake run that meets it again queues it anew (with your incident among its possible duplicates, if you approved it); `git log -p -1 origin/main -- data/queue/<qid>.json` shows which article it was, if you'd rather add it to the incident yourself.
 
 To try the desk without touching the real queue, copy `data/` (it needs `queue/`, `incidents/` and `reference/`) and point the desk at the copy: `npm run review -- --data-dir <copy>`.
 
