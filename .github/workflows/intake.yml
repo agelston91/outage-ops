@@ -178,17 +178,20 @@ jobs:
           # The rebase runs without rename detection: an approved item's incident shares most of a large queue file's
           # lines, and taken for a rename, the deletion would become a conflict in the incident file (or a clean merge
           # of this run's article into it) instead of the delete the reviewer made.
+          # A decision kept in an attempt whose push then failed is still reported: the next attempt's rebase no longer
+          # meets it, so the list is kept across attempts, and a path joins it only once its rebase has gone on.
           keep_decisions() {
-            local conflicts path
+            local conflicts path kept=()
             conflicts="$(git status --porcelain=v1 --untracked-files=no | grep -E '^(DD|AU|UD|UA|DU|AA|UU) ' || true)"
             if [ -z "${conflicts}" ] || printf '%s\n' "${conflicts}" | grep -Evq '^DU data/queue/q-[0-9a-f]{10}\.json$'; then
               return 1
             fi
             while read -r _ path; do
               git rm --quiet -- "${path}"
-              decided+=("${path}")
+              kept+=("${path}")
             done <<< "${conflicts}"
-            GIT_EDITOR=true git -c core.hooksPath=/dev/null rebase --continue > /dev/null
+            GIT_EDITOR=true git -c core.hooksPath=/dev/null rebase --continue > /dev/null || return 1
+            decided+=("${kept[@]}")
           }
           report_decided() {
             [ "${#decided[@]}" -gt 0 ] || return 0
@@ -207,8 +210,8 @@ jobs:
           }
           # The run and rejected logs merge by keeping both sides' lines (.gitattributes), so a commit pushed to the
           # branch meanwhile doesn't stop this one.
+          decided=()
           for attempt in 1 2 3; do
-            decided=()
             git fetch --quiet origin "${GITHUB_REF_NAME}"
             if git -c core.hooksPath=/dev/null rebase --quiet -X no-renames FETCH_HEAD || keep_decisions; then
               ahead="$(git rev-list --count FETCH_HEAD..HEAD)"
