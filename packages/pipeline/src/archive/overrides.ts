@@ -46,45 +46,24 @@ export const isTime = (s: string) => {
   return Number.isFinite(t) && new Date(t).toISOString() === s.replace("Z", ".000Z");
 };
 
-/** How long a source that wasn't saved (B, E or N) waits before it is tried again. */
-export const RETRY_AFTER_MS = 30 * 86_400_000;
 /**
- * A new story's first days on the site (from its incident's `added`): an N checked in them is tried again on the next
- * run, so a page that failed for a moment just after it was approved gets those runs, while one that is gone costs a
- * few captures, not a month of them. Archive rows have no `added`, so their Ns wait RETRY_AFTER_MS, as B does.
+ * How long a source that wasn't saved waits after its `checked` before it is tried again (the owner's decisions of 3
+ * December 2026, PLAN.md T4.3): an N (gone, refused, too slow) a week, whatever its story's age; a B (the site blocks
+ * archiving) or CS1's E (excluded) a month. A Y is final.
  */
-export const NEW_STORY_MS = 2 * 86_400_000;
-/** How soon such an N is due again: the next run (runs are six hours apart), never twice in one run. */
-export const RETRY_SOON_MS = 3_600_000;
+export const RETRY_AFTER_MS: Readonly<Record<"B" | "E" | "N", number>> = { B: 30 * 86_400_000, E: 30 * 86_400_000, N: 7 * 86_400_000 };
 
 /**
- * When an incident last became new on the site: the later of its `added` (approved) and `updated` (a merge added a
- * source to it, say; archive writes touch neither), so a source merged into an older incident gets the new story's
- * retry too. Archive rows have neither: undefined.
+ * Whether a source is due at `now`: never checked here, or not saved and checked at least RETRY_AFTER_MS ago (an N a
+ * week, a B or E a month). A Y is never due. The run picks its sources by this; the commit job's check refuses a result
+ * for a source that wasn't due when it says it was checked.
  */
-export function storySince(i: { added?: unknown; updated?: unknown }): string | undefined {
-  const times = [i.added, i.updated].filter((t): t is string => typeof t === "string" && Number.isFinite(Date.parse(t)));
-  return times.sort((a, b) => Date.parse(b) - Date.parse(a))[0];
-}
-
-/** Whether this N was checked in its story's first two days on the site (NEW_STORY_MS), so the next run tries it again. */
-export function soonAgain(archive: Archive | undefined, added: string | undefined): boolean {
-  if (archive?.status !== "N" || !archive.checked || added === undefined) return false;
-  const since = Date.parse(archive.checked) - Date.parse(added);
-  return Number.isFinite(since) && since >= 0 && since < NEW_STORY_MS;
-}
-
-/**
- * Whether a source is due at `now`: never checked here, or not saved and checked long enough ago: an hour for a new
- * story's N (soonAgain, given its incident's `added`), 30 days otherwise. A Y is never due. The run picks its sources
- * by this; the commit job's check refuses a result for a source that wasn't due when it says it was checked.
- */
-export function isDue(archive: Archive | undefined, now: number, added?: string): boolean {
+export function isDue(archive: Archive | undefined, now: number): boolean {
   if (!archive) return true;
   if (archive.status === "Y") return false;
   if (!archive.checked) return true;
   const at = Date.parse(archive.checked);
-  return !Number.isFinite(at) || now - at >= (soonAgain(archive, added) ? RETRY_SOON_MS : RETRY_AFTER_MS);
+  return !Number.isFinite(at) || now - at >= RETRY_AFTER_MS[archive.status];
 }
 
 /** The archive field a line gives its source. */

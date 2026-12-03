@@ -20,7 +20,7 @@ import type { HttpGet } from "../intake/types.ts";
 import { stableJson } from "../json.ts";
 import { isMainModule } from "../main.ts";
 import { listJsonFiles } from "../validate.ts";
-import { NEW_STORY_MS, RETRY_AFTER_MS, RETRY_SOON_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, soonAgain, storySince, upsertLine } from "./overrides.ts";
+import { RETRY_AFTER_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, upsertLine } from "./overrides.ts";
 import type { Archive, RunStatus } from "./overrides.ts";
 import { CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
 import type { CaptureStatus, IaKeys } from "./wayback.ts";
@@ -32,11 +32,10 @@ export const POLL_INTERVAL_MS = 5_000;
 /** How long a job may stay pending before the run moves on: SPN2 gives a capture 2 minutes at most. */
 export const CAPTURE_WAIT_MS = 180_000;
 /**
- * B, E and N are tried again once their check is RETRY_AFTER_MS old: "retried monthly" (DESIGN.md, Link rot); a new
- * story's N, checked in its first NEW_STORY_MS on the site, after RETRY_SOON_MS: on the next run. In overrides.ts,
- * which the commit job's check shares.
+ * An N is tried again a week after its check, a B or E a month after (RETRY_AFTER_MS; DESIGN.md, Link rot; the owner's
+ * decisions of 3 December 2026). In overrides.ts, which the commit job's check shares.
  */
-export { NEW_STORY_MS, RETRY_AFTER_MS, RETRY_SOON_MS, isDue };
+export { RETRY_AFTER_MS, isDue };
 /** Links in a row without an answer before the run takes the Wayback Machine to be down, and stops. */
 export const SILENT_IN_A_ROW = 3;
 
@@ -76,13 +75,13 @@ export type ArchiveOptions = {
   print?: (line: string) => void;
 };
 
-// isDue (overrides.ts): not checked, or never tried here (CS1's B, E and N): now. Y: never again. B, E and N once
-// `checked` is a month old, and a new story's N on the next run. `checked` is when the Wayback Machine last answered
-// about the page, so a run that got no answer (a 429 from archive.org, a 5xx, a capture still pending) leaves it, and
-// the source is tried on the next run.
+// isDue (overrides.ts): not checked, or never tried here (CS1's B, E and N): now. Y: never again. N once `checked` is
+// a week old, B and E once it is a month old. `checked` is when the Wayback Machine last answered about the page, so a
+// run that got no answer (a 429 from archive.org, a 5xx, a capture still pending) leaves it, and the source is tried on
+// the next run.
 
 /** A source due, with what the run needs: its headline (or the incident's), to tell its story from where a redirect lands. */
-type Due = { file: string; id: string; row?: number; index: number; url: string; title: string; archive?: Archive; date: string; published?: string; added?: string };
+type Due = { file: string; id: string; row?: number; index: number; url: string; title: string; archive?: Archive; date: string; published?: string };
 type Outcome =
   | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean }
   | { kind: "none"; reason: string }
@@ -98,8 +97,8 @@ const hostOf = (url: string) => {
   }
 };
 const order = (a: string, b: string) => (a < b ? -1 : a > b ? 1 : 0);
-/** Never tried, or a new story's N (soonAgain): new stories (0) before CS1's (1); then the monthly retries (2). */
-const rank = (d: Due) => (d.archive?.checked ? (soonAgain(d.archive, d.added) ? 0 : 2) : d.row === undefined ? 0 : 1);
+/** Never tried: new stories (0) before CS1's (1); then the retries (2). */
+const rank = (d: Due) => (d.archive?.checked ? 2 : d.row === undefined ? 0 : 1);
 
 /** Every published incident's sources that are due, in the order to try them. */
 function dueSources(dataDir: string, now: number): Due[] {
@@ -109,12 +108,10 @@ function dueSources(dataDir: string, now: number): Due[] {
     if (!parsed.success) throw new Error(`${relative(dataDir, file).split(sep).join("/")} is not a valid incident: run npm run validate`);
     const i: Incident = parsed.data;
     if (i.status !== "published") continue;
-    // A new story's retry counts from its approval, or from a later merge (storySince).
-    const since = storySince(i);
     i.sources.forEach((s, index) => {
       // A #! link's story is in its fragment, which the browser keeps: the Wayback Machine would copy the site's front
       // page, and a Y would link to it for good. The source keeps the code it has.
-      if (s.url === undefined || s.url.includes("#!") || !isDue(s.archive, now, since)) return;
+      if (s.url === undefined || s.url.includes("#!") || !isDue(s.archive, now)) return;
       due.push({
         file,
         id: i.id,
@@ -125,7 +122,6 @@ function dueSources(dataDir: string, now: number): Due[] {
         ...(s.archive ? { archive: s.archive } : {}),
         date: i.date,
         ...(s.published ? { published: s.published } : {}),
-        ...(since ? { added: since } : {}),
       });
     });
   }
@@ -190,7 +186,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     } catch (error) {
       if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
       // A failed lookup says nothing either way, and a capture now could miss the copy from the story's own date (and
-      // a capture's answer is final for a month, a Y's for good): the source waits for the next run.
+      // a capture's answer stands for a week or a month, a Y's for good): the source waits for the next run.
       return { kind: "none", reason: `the availability lookup failed (${(error as Error).message})` };
     }
     const wait = lastCapture + CAPTURE_SPACING_MS - now();

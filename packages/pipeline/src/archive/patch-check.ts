@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { isDeepStrictEqual } from "node:util";
 import { stableJson } from "../json.ts";
 import { isMainModule } from "../main.ts";
-import { archiveOf, formatArchiveCsv, isDue, isTime, parseArchiveCsv, snapshotTimestamp, storySince } from "./overrides.ts";
+import { archiveOf, formatArchiveCsv, isDue, isTime, parseArchiveCsv, snapshotTimestamp } from "./overrides.ts";
 import type { Archive, ArchiveLine } from "./overrides.ts";
 
 /** How far ahead of the check's own clock a run's `checked` may be: the two jobs' clocks, a few minutes apart at most. */
@@ -28,10 +28,10 @@ const withoutArchives = (i: Json) => ({ ...i, sources: Array.isArray(i.sources) 
 
 /**
  * Why a source's new archive field isn't one a run writes, or undefined when it is. A run never tries a #! link, writes
- * only a source that is due (isDue, given storySince(incident): never a Y, a new story's N an hour after its check,
- * any other result a month after), and stamps `checked` with its own clock.
+ * only a source that is due (isDue: never a Y, an N a week after its check, a B or E a month after), and stamps
+ * `checked` with its own clock.
  */
-function notOurs(source: Json, before: unknown, now: number, added: string | undefined): string | undefined {
+function notOurs(source: Json, before: unknown, now: number): string | undefined {
   if (typeof source.url === "string" && source.url.includes("#!")) return "a run never tries a #! link: its copy would be of the site's front page";
   const a = source.archive;
   if (!isObject(a)) return "its archive field was removed or isn't an object";
@@ -42,7 +42,7 @@ function notOurs(source: Json, before: unknown, now: number, added: string | und
   if (at > now + CLOCK_SLACK_MS) return "its archive's checked is later than now";
   const old = isObject(before) ? (before as Archive) : undefined;
   if (old?.status === "Y") return "it replaces a saved copy (Y), which a run never tries again";
-  if (!isDue(old, at, added)) return "it changes a result before a run tries it again (a new story's N an hour after its check, any other a month after)";
+  if (!isDue(old, at)) return "it changes a result before a run tries it again (an N a week after its check, a B a month after)";
   if (a.status !== "Y") return "url" in a ? "only a Y has a snapshot link" : undefined;
   if (typeof a.url !== "string" || typeof source.url !== "string" || !snapshotTimestamp(a.url, source.url)) return "its snapshot link isn't https://web.archive.org/web/<timestamp>/<its own link>";
   return undefined;
@@ -124,11 +124,9 @@ export function checkArchivePatch(from: string, git: Git = realGit, now: number 
     }
     const cs1 = /\/cs1-(\d{4})\.json$/.exec(path);
     const old = sourcesOf(before);
-    // As the run counts it: from the incident's approval or a later merge (an archive write moves neither).
-    const added = storySince(after);
     sourcesOf(after).forEach((source, k) => {
       if (isDeepStrictEqual(source.archive, old[k]?.archive)) return;
-      const why = notOurs(source, old[k]?.archive, now, added);
+      const why = notOurs(source, old[k]?.archive, now);
       if (why) problems.push(`${path}: source ${k + 1}: ${why}`);
       else if (cs1 && !lines.some((l) => l.row === Number(cs1[1]) && l.url === source.url && isDeepStrictEqual(archiveOf(l), source.archive))) {
         problems.push(`${path}: source ${k + 1}: an archive row's result needs its line in ${ARCHIVE_CSV}, or the next migration undoes it`);

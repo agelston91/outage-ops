@@ -161,43 +161,40 @@ test("results a run never writes are refused: a saved copy replaced, a future or
   r.put(withArchive(get("20261201-aaaaa3"), 0, { status: "N", checked: "2026-02-31T25:61:61Z" }));
   const impossible = r.commit("Forged: no such time");
   assert.match(r.check(future).join(" "), /isn't a real UTC time/);
-  // aaaaa6 was N, checked 2026-10-01: due again from 2026-10-31, not 19 days later.
-  r.put(withArchive(get("20261201-aaaaa6"), 0, { status: "N", checked: "2026-10-20T00:00:00Z" }));
+  // aaaaa6 was N, checked 2026-10-01: due again from 2026-10-08, not 5 days later.
+  r.put(withArchive(get("20261201-aaaaa6"), 0, { status: "N", checked: "2026-10-06T00:00:00Z" }));
   r.commit("Forged: not due yet");
   assert.match(r.check(impossible).join(" "), /changes a result before a run tries it again/);
-  r.put(withArchive(get("20261201-aaaaa6"), 0, { status: "B", checked: "2026-11-05T00:00:00Z" }));
-  r.commit("Archive: a month on");
-  assert.deepEqual(r.check(impossible), [], "35 days after its check, a result for it is a run's");
+  r.put(withArchive(get("20261201-aaaaa6"), 0, { status: "B", checked: "2026-10-08T00:00:00Z" }));
+  r.commit("Archive: a week on");
+  assert.deepEqual(r.check(impossible), [], "a week after its check, a result for it is a run's");
 });
 
-test("a new story's N may be tried again an hour after its check, in its first two days on the site; a #! link's result is refused", () => {
+test("an N may be tried again a week after its check, a new story's too, and a B a month after; a #! link's result is refused", () => {
   const r = based();
   const get = (id: string) => r.incidents.get(id) as Incident;
-  // aaaaa1 went on the site at 2026-12-01T09:00:00Z, the fixture's added.
+  // aaaaa1 went on the site at 2026-12-01T09:00:00Z, the fixture's added: its N waits a week, as any other does.
   r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "N", checked: "2026-12-01T10:00:05Z" }));
   const first = r.commit("Archive: run 1");
   assert.deepEqual(r.check(r.base), []);
-  r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "N", checked: "2026-12-01T10:30:00Z" }));
-  r.commit("Forged: half an hour on");
-  assert.match(r.check(first).join(" "), /changes a result before a run tries it again/);
-  r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "Y", url: snapshot(link(1)), checked: "2026-12-01T16:47:10Z" }));
-  r.commit("Archive: run 2");
-  assert.deepEqual(r.check(first), [], "the next run's answer");
-  // Checked after the story's first two days, an N waits a month.
-  r.put(withArchive(get("20261201-aaaaa2"), 0, { status: "N", checked: "2026-12-03T10:00:05Z" }));
-  const late = r.commit("Archive: run 9");
-  r.put(withArchive(get("20261201-aaaaa2"), 0, { status: "N", checked: "2026-12-03T16:47:10Z" }));
+  r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "N", checked: "2026-12-01T16:47:10Z" }));
   r.commit("Forged: the next run");
-  assert.match(r.check(late).join(" "), /changes a result before a run tries it again/);
-
-  // A source merged into an older incident: its retry counts from the merge (updated), not from added.
-  const r3 = repo();
-  const older = incident("20261001-ccccc1", [{ url: link(40) }, { url: link(41), archive: { status: "N", checked: "2026-12-01T10:00:05Z" } }], { added: "2026-10-01T09:00:00Z", updated: "2026-12-01T09:00:00Z" });
-  r3.put(older);
-  const merged = r3.commit("Base: merged this morning, its new link checked once");
-  r3.put(withArchive(older, 1, { status: "Y", url: snapshot(link(41)), checked: "2026-12-01T16:47:10Z" }));
-  r3.commit("Archive: the next run");
-  assert.deepEqual(r3.check(merged), [], "the next run's answer for a merged source");
+  assert.match(r.check(first).join(" "), /changes a result before a run tries it again \(an N a week after its check, a B a month after\)/);
+  r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "Y", url: snapshot(link(1)), checked: "2026-12-08T10:00:04Z" }));
+  r.commit("Forged: a second early");
+  assert.match(r.check(first).join(" "), /changes a result before a run tries it again/);
+  r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "Y", url: snapshot(link(1)), checked: "2026-12-08T10:00:05Z" }));
+  r.commit("Archive: a week on");
+  assert.deepEqual(r.check(first), [], "a week after its check");
+  // A B waits a month: the site blocks archiving.
+  r.put(withArchive(get("20261201-aaaaa2"), 0, { status: "B", checked: "2026-12-01T10:00:05Z" }));
+  const blocked = r.commit("Archive: a B");
+  r.put(withArchive(get("20261201-aaaaa2"), 0, { status: "N", checked: "2026-12-08T10:00:05Z" }));
+  r.commit("Forged: a week on");
+  assert.match(r.check(blocked).join(" "), /changes a result before a run tries it again/);
+  r.put(withArchive(get("20261201-aaaaa2"), 0, { status: "B", checked: "2026-12-31T10:00:05Z" }));
+  r.commit("Archive: a month on");
+  assert.deepEqual(r.check(blocked, Date.parse("2026-12-31T10:05:00Z")), [], "a month after its check");
 
   const r2 = repo();
   const bang = incident("20261201-bbbbb1", [{ url: "http://m.nbc12.com/#!/newsDetail/24026577" }]);

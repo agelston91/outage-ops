@@ -254,9 +254,9 @@ export function toArchiveStatus(r: CaptureStatus): "Y" | "B" | "N" {
 
 /**
  * SPN2's reason when the page's own site sends Save Page Now a 429 (SPN2's docs): about that host, not about us. The
- * link gets N with the time it was checked, like any page not saved (a new story's N comes back on the next run, any
- * other a month later), and the host's other links wait for the next run. Stopping the run on it held the whole
- * backlog behind one refusing site (twitter.com); leaving the link due would put it at the head of every run.
+ * link gets N with the time it was checked, like any page not saved (tried again a week later), and the host's other
+ * links wait for the next run. Stopping the run on it held the whole backlog behind one refusing site (twitter.com);
+ * leaving the link due would put it at the head of every run.
  */
 export const HOST_REFUSES = "error:too-many-requests";
 

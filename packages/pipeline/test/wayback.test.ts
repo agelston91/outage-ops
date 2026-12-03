@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { incidentPath } from "@oo/schema";
 import type { Incident, Source } from "@oo/schema";
-import { NEW_STORY_MS, RETRY_SOON_MS, applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv, storySince } from "../src/archive/overrides.ts";
+import { RETRY_AFTER_MS, applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv } from "../src/archive/overrides.ts";
 import { CAPTURE_SPACING_MS, archiveCli, archivePending, isDue } from "../src/archive/run.ts";
 import type { WaybackHttp } from "../src/archive/run.ts";
 import { CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
@@ -164,11 +164,9 @@ test("a 429 gives N and stops the run, leaving the sources due for the next run"
 test("a site that refuses Save Page Now gives that link N, its other links wait for the next run, and no other site's link is held up", async () => {
   const c = clock();
   const refusing = (n: number) => `https://x.example.com/status/${n}`;
-  // Stories on the site for weeks: their N waits a month (a new story's would come back on the next run).
-  const weeks = { added: "2026-11-01T09:00:00Z", updated: "2026-11-01T09:00:00Z" };
-  const first = incident("20261202-e1e2e3", "2026-12-02", [{ url: refusing(1) }], weeks);
-  const second = incident("20261202-e4e5e6", "2026-12-02", [{ url: refusing(2) }], weeks);
-  const other = incident("20261201-f1f2f3", "2026-12-01", [{ url: B }], weeks);
+  const first = incident("20261202-e1e2e3", "2026-12-02", [{ url: refusing(1) }]);
+  const second = incident("20261202-e4e5e6", "2026-12-02", [{ url: refusing(2) }]);
+  const other = incident("20261201-f1f2f3", "2026-12-01", [{ url: B }]);
   const dir = dataDir([first, second, other]);
   // SPN2's docs: error:too-many-requests is the page's own site sending Save Page Now a 429.
   const refuse = (url: string) => (url.startsWith("https://x.example.com/") ? json({ status: "error", status_ext: "error:too-many-requests", message: "The target host has received too many requests from SPN." }) : undefined);
@@ -177,12 +175,12 @@ test("a site that refuses Save Page Now gives that link N, its other links wait 
   assert.deepEqual(report, { checked: 2, saved: 1, blocked: 0, failed: 1, unanswered: 0, skipped: 1, stoppedEarly: false, due: 3 }, "the skipped link doesn't use up maxPerRun");
   const refused = [read(dir, first), read(dir, second)].find((i) => i.sources[0]?.archive) as Incident;
   const waiting = [read(dir, first), read(dir, second)].find((i) => !i.sources[0]?.archive) as Incident;
-  assert.equal(refused.sources[0]?.archive?.status, "N", "an answer about the page: tried again in a month");
+  assert.equal(refused.sources[0]?.archive?.status, "N", "an answer about the page: tried again in a week");
   assert.ok(refused.sources[0]?.archive?.checked);
   assert.ok(waiting, "the site's other link is left due");
   assert.equal(read(dir, other).sources[0]?.archive?.status, "Y");
-  // The next run reaches the waiting link, though its site may refuse again.
-  c.sleep(6 * 3_600_000);
+  // The next run reaches the waiting link, though its site may refuse again; the refused link's N waits its week.
+  await c.sleep(6 * 3_600_000);
   const run2 = fakeWayback(c, { submit: refuse });
   const next = await archivePending(dir, KEYS, { maxPerRun: 2, http: run2.http, now: c.now, sleep: c.sleep });
   assert.deepEqual([next.checked, next.failed, next.skipped, next.due], [1, 1, 0, 1]);
@@ -317,7 +315,7 @@ test("a copy the Wayback Machine already has is used, with no capture", async ()
   assert.deepEqual(read(dir, old).sources[0]?.archive, { status: "Y", url: `https://web.archive.org/web/20240608010203/${A}`, checked: "2026-12-03T10:00:00Z" });
 });
 
-test("which sources are due: never tried first, new stories before CS1's; Y never again; B, E and N a month after their check", async () => {
+test("which sources are due: never tried first, new stories before CS1's; Y never again; B and E a month after their check, N a week", async () => {
   const now = START;
   const daysAgo = (n: number) => new Date(now - n * 86_400_000).toISOString().replace(/\.\d{3}Z$/, "Z");
   assert.equal(isDue(undefined, now), true);
@@ -325,10 +323,12 @@ test("which sources are due: never tried first, new stories before CS1's; Y neve
   assert.equal(isDue({ status: "B" }, now), true, "CS1's B, never tried here");
   assert.equal(isDue({ status: "Y" }, now), false);
   assert.equal(isDue({ status: "Y", url: `https://web.archive.org/web/20260101000000/${A}`, checked: daysAgo(400) }, now), false);
-  for (const status of ["B", "E", "N"] as const) {
+  for (const status of ["B", "E"] as const) {
     assert.equal(isDue({ status, checked: daysAgo(29) }, now), false, `${status} checked 29 days ago`);
     assert.equal(isDue({ status, checked: daysAgo(30) }, now), true, `${status} checked 30 days ago`);
   }
+  assert.equal(isDue({ status: "N", checked: daysAgo(6) }, now), false, "N checked 6 days ago");
+  assert.equal(isDue({ status: "N", checked: daysAgo(7) }, now), true, "N checked 7 days ago");
   assert.equal(isDue({ status: "N", checked: "2026-11-01" }, now), true, "a bare date counts from midnight UTC");
 
   const c = clock();
@@ -339,7 +339,7 @@ test("which sources are due: never tried first, new stories before CS1's; Y neve
     incident("cs1-0004", "2018-01-02", [{ url: "https://cs1.example.com/b", archive: { status: "B", checked: daysAgo(10) } }]),
     incident("20261130-b0b0b0", "2026-11-30", [{ url: "https://new.example.com/older" }]),
     incident("20261202-c0c0c0", "2026-12-02", [{ url: "https://new.example.com/newer" }, { title: "A headline without a link" }]),
-    incident("20250101-d0d0d0", "2025-01-01", [{ url: "https://new.example.com/n", archive: { status: "N", checked: daysAgo(31) } }]),
+    incident("20250101-d0d0d0", "2025-01-01", [{ url: "https://new.example.com/n", archive: { status: "N", checked: daysAgo(8) } }]),
     incident("cs1-0005", "2017-01-01", [{ url: "https://cs1.example.com/merged" }], { status: "merged", merged_into: "cs1-0001" }),
   ];
   const dir = dataDir(incidents);
@@ -351,8 +351,8 @@ test("which sources are due: never tried first, new stories before CS1's; Y neve
     calls.filter((x) => x.kind === "available").map((x) => new URL(x.url).searchParams.get("url")),
     ["https://new.example.com/newer", "https://new.example.com/older", "https://cs1.example.com/n", "https://cs1.example.com/alt", "https://cs1.example.com/e"],
   );
-  // The sixth, N checked 31 days ago, waits for the next run; B checked 10 days ago and every Y aren't due.
-  assert.deepEqual(read(dir, incidents[6] as Incident).sources[0]?.archive, { status: "N", checked: daysAgo(31) });
+  // The sixth, N checked 8 days ago, waits for the next run; B checked 10 days ago and every Y aren't due.
+  assert.deepEqual(read(dir, incidents[6] as Incident).sources[0]?.archive, { status: "N", checked: daysAgo(8) });
 });
 
 test("an answer about the page sets checked; no answer leaves the source as it was, and three in a row stop the run", async () => {
@@ -601,9 +601,8 @@ test("a link that gets no answer holds off its site's other links for the run: t
 
 test("SPN2's own proxy error is no answer about the page; a page too slow for its browser is N", async () => {
   const c = clock();
-  const weeks = { added: "2026-11-01T09:00:00Z", updated: "2026-11-01T09:00:00Z" };
-  const proxied = incident("20261202-cc11cc", "2026-12-02", [{ url: A }], weeks);
-  const heavy = incident("20261201-cc22cc", "2026-12-01", [{ url: B }], weeks);
+  const proxied = incident("20261202-cc11cc", "2026-12-02", [{ url: A }]);
+  const heavy = incident("20261201-cc22cc", "2026-12-01", [{ url: B }]);
   const dir = dataDir([proxied, heavy]);
   const { http } = fakeWayback(c, {
     status: (jobId) => (jobId === "job-1" ? { status: "error", status_ext: "error:proxy-error", message: "SPN back-end proxy error" } : { status: "error", status_ext: "error:browsing-timeout", message: "Headless browser timed out" }),
@@ -635,50 +634,38 @@ test("a failed availability lookup is no answer: no capture, the source left for
   assert.match(printed.at(-1) ?? "", /; 1 skipped, their site refused Save Page Now or got no answer earlier in this run; tried again next run\.$/);
 });
 
-test("a new story's N is tried again on the next run in its first two days on the site; other Ns, archive rows' too, wait a month", async () => {
-  const added = "2026-12-03T09:00:00Z";
-  const at = (iso: string) => Date.parse(iso);
-  const n = (checked: string) => ({ status: "N" as const, checked });
-  assert.equal(RETRY_SOON_MS, 3_600_000);
-  assert.equal(NEW_STORY_MS, 2 * 86_400_000);
-  assert.equal(isDue(n("2026-12-03T10:00:05Z"), at("2026-12-03T10:30:00Z"), added), false, "not twice in one run");
-  assert.equal(isDue(n("2026-12-03T10:00:05Z"), at("2026-12-03T11:00:05Z"), added), true, "the next run");
-  assert.equal(isDue(n("2026-12-05T08:00:00Z"), at("2026-12-05T14:00:00Z"), added), true, "checked inside the two days: the run after still tries");
-  assert.equal(isDue(n("2026-12-05T10:00:00Z"), at("2026-12-05T16:00:00Z"), added), false, "checked after them: a month");
-  assert.equal(isDue(n("2026-12-03T10:00:05Z"), at("2026-12-03T16:00:00Z")), false, "an archive row has no added: a month");
-  assert.equal(isDue({ status: "B", checked: "2026-12-03T10:00:05Z" }, at("2026-12-03T16:00:00Z"), added), false, "a site that blocks archiving: a month");
-  assert.equal(isDue(n("2026-11-01T10:00:00Z"), at("2026-11-01T16:00:00Z"), added), false, "checked before the story went on the site: no such retry");
+test("an N is tried again a week after its check, not before, a new story's too; B and E wait a month", async () => {
+  const day = 86_400_000;
+  const checked = "2026-12-03T10:00:05Z";
+  const week = Date.parse(checked) + 7 * day;
+  assert.deepEqual(RETRY_AFTER_MS, { B: 30 * day, E: 30 * day, N: 7 * day });
+  assert.equal(isDue({ status: "N", checked }, Date.parse("2026-12-03T16:47:00Z")), false, "not on the next run");
+  assert.equal(isDue({ status: "N", checked }, week - 1_000), false, "not a second before the week is up");
+  assert.equal(isDue({ status: "N", checked }, week), true, "a week after its check");
+  for (const status of ["B", "E"] as const) {
+    assert.equal(isDue({ status, checked }, week), false, `${status}: not a week on`);
+    assert.equal(isDue({ status, checked }, Date.parse(checked) + 30 * day), true, `${status}: a month after its check`);
+  }
 
-  // On the next run it comes first, before the archive rows never tried.
+  // A story approved this morning whose page failed: the next run leaves its N, and the first run a week on tries it.
   const c = clock();
-  const fresh = incident("20261203-ee11ee", "2026-12-03", [{ url: A }], { added });
+  const fresh = incident("20261203-ee11ee", "2026-12-03", [{ url: A }], { added: "2026-12-03T09:00:00Z" });
   const row = incident("cs1-0007", "2020-01-01", [{ url: "https://cs1.example.com/never" }]);
   const dir = dataDir([fresh, row]);
-  const run1 = fakeWayback(c, { status: () => ({ status: "error", status_ext: "error:service-unavailable", message: "The site answered 503" }) });
-  await archivePending(dir, KEYS, { maxPerRun: 1, http: run1.http, now: c.now, sleep: c.sleep });
-  assert.equal(read(dir, fresh).sources[0]?.archive?.status, "N");
+  const failing = fakeWayback(c, { status: () => ({ status: "error", status_ext: "error:service-unavailable", message: "The site answered 503" }) });
+  await archivePending(dir, KEYS, { maxPerRun: 1, http: failing.http, now: c.now, sleep: c.sleep });
+  const first = read(dir, fresh).sources[0]?.archive;
+  assert.equal(first?.status, "N");
   await c.sleep(6 * 3_600_000);
-  const report = await archivePending(dir, KEYS, { maxPerRun: 1, http: fakeWayback(c).http, now: c.now, sleep: c.sleep });
-  assert.equal(report.due, 2);
-  assert.equal(read(dir, fresh).sources[0]?.archive?.status, "Y", "tried first, and saved");
-  assert.equal(read(dir, row).sources[0]?.archive, undefined, "the archive row waits its turn");
-});
-
-test("a source merged into an older incident gets the new story's retry from the merge: the later of added and updated counts", async () => {
-  assert.equal(storySince({ added: "2026-11-01T09:00:00Z", updated: "2026-12-03T09:30:00Z" }), "2026-12-03T09:30:00Z");
-  assert.equal(storySince({ added: "2026-11-01T09:00:00Z" }), "2026-11-01T09:00:00Z");
-  assert.equal(storySince({ added: "2026-12-01T09:00:00Z", updated: "2026-11-01T09:00:00Z" }), "2026-12-01T09:00:00Z");
-  assert.equal(storySince({}), undefined, "an archive row: no retry before a month");
-  const c = clock();
-  // On the site since November; a follow-up merged into it this morning, its link not yet saved.
-  const saved = { status: "Y" as const, url: `https://web.archive.org/web/20261101100000/${A}`, checked: "2026-11-01T10:00:00Z" };
-  const old = incident("20261101-ff11ff", "2026-11-01", [{ url: A, archive: saved }, { url: B }], { added: "2026-11-01T09:00:00Z", updated: "2026-12-03T09:30:00Z" });
-  const dir = dataDir([old]);
-  const busy = fakeWayback(c, { status: () => ({ status: "error", status_ext: "error:service-unavailable", message: "The site answered 503" }) });
-  await archivePending(dir, KEYS, { maxPerRun: 5, http: busy.http, now: c.now, sleep: c.sleep });
-  assert.equal(read(dir, old).sources[1]?.archive?.status, "N");
-  await c.sleep(6 * 3_600_000);
-  const report = await archivePending(dir, KEYS, { maxPerRun: 5, http: fakeWayback(c).http, now: c.now, sleep: c.sleep });
-  assert.equal(report.due, 1, "the merged source comes back on the next run");
-  assert.equal(read(dir, old).sources[1]?.archive?.status, "Y");
+  const next = await archivePending(dir, KEYS, { maxPerRun: 1, http: fakeWayback(c).http, now: c.now, sleep: c.sleep });
+  assert.equal(next.due, 1, "the next run: only the archive row is due");
+  assert.equal(read(dir, row).sources[0]?.archive?.status, "Y");
+  assert.deepEqual(read(dir, fresh).sources[0]?.archive, first, "the new story's N waits its week");
+  await c.sleep(Date.parse(first?.checked as string) + 7 * day - 60_000 - c.now());
+  const early = await archivePending(dir, KEYS, { maxPerRun: 1, http: fakeWayback(c).http, now: c.now, sleep: c.sleep });
+  assert.equal(early.due, 0, "a minute before the week is up");
+  await c.sleep(60_000);
+  const weekOn = await archivePending(dir, KEYS, { maxPerRun: 1, http: fakeWayback(c).http, now: c.now, sleep: c.sleep });
+  assert.equal(weekOn.due, 1);
+  assert.equal(read(dir, fresh).sources[0]?.archive?.status, "Y", "a week on, tried again and saved");
 });
