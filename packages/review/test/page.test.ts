@@ -2,7 +2,8 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { keyAction } from "../web/keys.ts";
 import type { KeyPress } from "../web/keys.ts";
-import { MIN_SHOWN_MS, clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock } from "../web/clock.ts";
+import { MIN_SHOWN_MS, clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock, totalMs } from "../web/clock.ts";
+import { nearNotes, placeNotes } from "../web/place.ts";
 import { bulkTimes, nextAfter, pruneMarks, unmark } from "../web/marks.ts";
 
 const press = (key: string, over: Partial<KeyPress> = {}): KeyPress => ({ key, repeat: false, ctrlKey: false, metaKey: false, altKey: false, target: { tagName: "BODY" }, ...over });
@@ -98,4 +99,38 @@ test("A and X act only on the card committed to the screen, once it has been in 
   assert.equal(shownLongEnough(shown, "q-2:v1", 5000), false, "another card than the one the clock is on");
   assert.equal(shownLongEnough(shown, "q-1:v2", 5000), false, "the same card, changed since it was shown");
   assert.equal(shownLongEnough(startClock("q-1:v1", 1000, false), "q-1:v1", 9000), false, "time while the tab is hidden doesn't count");
+});
+
+test("a card's seconds add up over its visits, while A's and X's floor counts only this visit", () => {
+  const first = startClock("q-1:v1", 0, true);
+  const again = startClock("q-1:v1", 50_000, true, totalMs(first, 40_000));
+  assert.equal(clockSeconds(again, "q-1:v1", 51_000), 41, "40 s on the first visit, 1 s now");
+  assert.equal(shownLongEnough(again, "q-1:v1", 50_100), false, "back on it for 100 ms: a doubled key can't act on it yet");
+  assert.equal(shownLongEnough(again, "q-1:v1", 50_400), true);
+  assert.equal(totalMs(pauseClock(again, 52_000), 90_000), 42_000, "a hidden tab adds nothing");
+  assert.equal(clockSeconds(startClock("q-1:v1", 0, true, 599_000), "q-1:v1", 5_000), 600, "still at most 10 minutes");
+});
+
+const place = (name: string, region: string, lat: number, lon: number) => ({ name, region, country: "US", lat, lon, geonames_id: 1, population: 100 });
+const pin = (precision: "city" | "region" | "country") => ({ lat: 38.2542, lon: -85.7594, precision, source: "geonames" as const });
+
+test("the map section names what the pin is, and lists the other places of that name with their points", () => {
+  const ambiguous = placeNotes({ confidence: "medium", geo: pin("city"), candidates: [place("Red Hill", "SC", 33.8, -79.01), place("Red Hill", "SC", 34.02, -79.2)] });
+  assert.match(ambiguous.pin, /^The pin is Red Hill, SC, US \(33\.8000, -79\.0100\), the most populous/);
+  assert.deepEqual(ambiguous.others, { label: "Also with that name in the region", places: ["Red Hill, SC, US (34.0200, -79.2000)"] });
+  const low = placeNotes({ confidence: "low", geo: pin("region"), candidates: [place("Pulaski", "TN", 35.2, -87.03), place("Pulaski", "VA", 37.05, -80.78)] });
+  assert.match(low.pin, /whole region/);
+  assert.deepEqual(low.others?.label, "Same name elsewhere, none of them the pin");
+  assert.equal(low.others?.places.length, 2, "every candidate, since none is the pin");
+  assert.match(placeNotes({ confidence: "low", geo: pin("country"), candidates: [] }).pin, /whole country.*capital/);
+  assert.equal(placeNotes({ confidence: "low", geo: pin("country"), candidates: [] }).others, undefined);
+  assert.match(placeNotes({ confidence: "high", geo: { ...pin("city"), source: "override" }, candidates: [] }).pin, /override/);
+  assert.match(placeNotes({ confidence: "none", candidates: [place("Springfield", "IL", 39.8, -89.64)] }).pin, /^Not placed/);
+});
+
+test("the Check section names what is near the card that intake's duplicates don't already list", () => {
+  assert.equal(nearNotes(["20261130-aaaaaa", "q-0123456789"], ["20261130-aaaaaa"]), "Near it, within 50 km and 2 days and of any cause: q-0123456789 (in the queue).");
+  assert.equal(nearNotes(["20261130-aaaaaa", "q-0123456789"], []), "Near it, within 50 km and 2 days and of any cause: 20261130-aaaaaa (published), q-0123456789 (in the queue).");
+  assert.equal(nearNotes(["20261130-aaaaaa"], ["20261130-aaaaaa"]), undefined);
+  assert.equal(nearNotes(undefined, []), undefined);
 });

@@ -209,6 +209,31 @@ export function reviewerName(raw: string): string {
 }
 
 /** The reviewer: git config user.name, checked by reviewerName. */
+/** The branch and commit a checkout is on; undefined where git can't say (not a clone, or no commit yet). */
+export function checkoutOf(cwd: string): { branch: string; commit: string } | undefined {
+  const git = (...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+  try {
+    const branch = git("rev-parse", "--abbrev-ref", "HEAD");
+    const commit = git("rev-parse", "--short", "HEAD");
+    return branch && commit ? { branch, commit } : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
+/**
+ * What the desk prints when it starts. For the repo's own data it names the branch and commit, and warns off main:
+ * decisions reach the site only from main, and an old checkout shows cards as they were (docs/runbook.md).
+ */
+export function startupLines(o: { url: string; reviewer: string; dataDir: string; checkout?: { branch: string; commit: string } }): string[] {
+  const at = o.checkout ? `, ${o.checkout.branch} at ${o.checkout.commit}` : "";
+  const lines = [`Review desk: ${o.url} (reviewing as ${o.reviewer}, data in ${o.dataDir}${at}). Ctrl+C stops it.`];
+  if (o.checkout && o.checkout.branch !== "main") {
+    lines.push(`Warning: this checkout is on ${o.checkout.branch}, not main, and the site is built from main. Stop the desk (Ctrl+C), then git switch main and git pull --rebase -X no-renames, and start it again.`);
+  }
+  return lines;
+}
+
 export function gitUserName(cwd: string): string {
   let name = "";
   try {
@@ -269,8 +294,10 @@ if (isMainModule(import.meta.url)) {
     store.prepare();
     // OO_DESK_MAP_STYLE: another style URL, or "offline" (the browser tests).
     const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist"), port, mapStyle: process.env.OO_DESK_MAP_STYLE || DEFAULT_MAP_STYLE });
+    // The branch only for the repo's own data: a copy given with --data-dir is no checkout's.
+    const checkout = dataDir === join(root, "data") ? checkoutOf(root) : undefined;
     serve({ fetch: app.fetch, hostname: HOST, port }, (info) => {
-      console.log(`Review desk: http://${HOST}:${info.port}/ (reviewing as ${reviewer}, data in ${dataDir}). Ctrl+C stops it.`);
+      for (const line of startupLines({ url: `http://${HOST}:${info.port}/`, reviewer, dataDir, ...(checkout ? { checkout } : {}) })) console.log(line);
     });
   } catch (error) {
     console.error((error as Error).message);

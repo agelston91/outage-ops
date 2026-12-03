@@ -9,6 +9,7 @@ import type { QueueItem } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
 import { canonicalUrl } from "@oo/pipeline/intake/canonical";
 import { qidFor } from "@oo/pipeline/intake/queue";
+import { draftIncident } from "../shared/input.ts";
 import { StoreError, makeStore, versionOf } from "../server/store.ts";
 
 const refDir = fileURLToPath(new URL("../../../data/reference/", import.meta.url));
@@ -210,4 +211,23 @@ test("near lists published incidents within 50 km and 2 days, nearest first, wit
     ["20261201-000001", "20261201-000003"],
     "narrowed to one cause",
   );
+});
+
+test("a merge that didn't finish (its queue file is still there) is finished by the same merge, and refuses any other decision", async () => {
+  const q = item(9);
+  const dir = dataDir([q], [incident("20261201-aaaaaa"), incident("20261201-bbbbbb")]);
+  const store = makeStore(dir);
+  const queueFile = join(dir, "queue", `${q.qid}.json`);
+  const refused = (e: unknown) => e instanceof StoreError && e.status === 409 && /already merged into 20261201-aaaaaa.*press M and pick 20261201-aaaaaa/.test(e.message);
+  await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now });
+  const merged = readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8");
+  writeFileSync(queueFile, stableJson(q));
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Bea", { now }), refused, "its articles are already the incident's sources");
+  await assert.rejects(store.reject(q.qid, "duplicate", "Bea", { now }), refused);
+  await assert.rejects(store.merge(q.qid, "20261201-bbbbbb", "Bea", { now }), refused);
+  assert.equal(readFileSync(incidentFile(dir, "20261201-bbbbbb"), "utf8"), stableJson(incident("20261201-bbbbbb")));
+  assert.equal(await store.merge(q.qid, "20261201-aaaaaa", "Bea", { now }), "20261201-aaaaaa");
+  assert.equal(readFileSync(incidentFile(dir, "20261201-aaaaaa"), "utf8"), merged, "nothing added twice");
+  assert.equal(existsSync(queueFile), false);
+  assert.equal(jsonl(join(dir, "reviews", "2026-12.jsonl")).length, 1);
 });

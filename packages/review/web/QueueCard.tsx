@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import type { QueueItem } from "@oo/schema";
 import { viaGroup } from "../shared/input.ts";
+import { nearNotes, placeNotes } from "./place.ts";
 
 /** http(s) links only: a link from a feed could be javascript:. */
 const safeHref = (url: string) => (/^https?:\/\//i.test(url) ? url : undefined);
@@ -22,10 +23,12 @@ export function missing(q: QueueItem): string[] {
  * One card. The desk mounts a new one for each card shown; it takes the focus, so Space and Page Down scroll it, and
  * takes it back when the edit form inside it (`children`) closes, whose field had the focus.
  */
-export function QueueCard({ item, marked, children }: { item: QueueItem; marked: boolean; children?: ReactNode }) {
+export function QueueCard({ item, marked, children }: { item: QueueItem & { near?: string[] }; marked: boolean; children?: ReactNode }) {
   const e = item.extraction;
   const lacks = missing(item);
   const g = item.geocode;
+  const nearLine = nearNotes(item.near, item.possible_duplicates);
+  const pin = placeNotes(g);
   const self = useRef<HTMLElement | null>(null);
   const open = Boolean(children);
   useEffect(() => {
@@ -49,7 +52,7 @@ export function QueueCard({ item, marked, children }: { item: QueueItem; marked:
 
       {children}
 
-      {item.flags.length || item.possible_duplicates.length ? (
+      {item.flags.length || item.possible_duplicates.length || nearLine ? (
         <section aria-labelledby="h-check">
           <h3 id="h-check">Check</h3>
           {item.flags.length ? (
@@ -62,6 +65,7 @@ export function QueueCard({ item, marked, children }: { item: QueueItem; marked:
             </p>
           ) : null}
           {item.possible_duplicates.length ? <p>May repeat {item.possible_duplicates.join(", ")}, already published.</p> : null}
+          {nearLine ? <p>{nearLine}</p> : null}
         </section>
       ) : null}
 
@@ -135,12 +139,10 @@ export function QueueCard({ item, marked, children }: { item: QueueItem; marked:
         <p>
           {g.geo ? `${g.geo.lat.toFixed(4)}, ${g.geo.lon.toFixed(4)}, ${g.geo.precision} precision (${g.geo.source})` : "not placed"} · geocode {g.confidence}
         </p>
-        {g.candidates.length > 1 ? (
+        <p className="meta">{pin.pin}</p>
+        {pin.others ? (
           <p className="meta">
-            Also: {g.candidates
-              .slice(1)
-              .map((c) => [c.name, c.region, c.country].filter(Boolean).join(", "))
-              .join("; ")}
+            {pin.others.label}: {pin.others.places.join("; ")}
           </p>
         ) : null}
       </section>

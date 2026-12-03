@@ -87,13 +87,15 @@ A run with a wrong key stops at its first article and exits 1.
 
 ## Review desk
 
-News intake only queues candidates; a person publishes them. The review desk runs on your own computer:
+News intake only queues candidates; a person publishes them. The review desk runs on your own computer, on an up-to-date `main` (intake adds to the queue every six hours, and decisions reach the site only from `main`):
 
 ```sh
+git switch main
+git pull --rebase -X no-renames
 npm run review
 ```
 
-It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer only. It records your `git config user.name` as the reviewer, so set that first (`git config user.name "Your Name"`; `auto` is kept for records published without review). Ctrl+C stops it.
+It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer only. Its first line names the branch and commit it reviews, with a warning when that isn't `main`. It records your `git config user.name` as the reviewer, so set that first (`git config user.name "Your Name"`; `auto` is kept for records published without review). Ctrl+C stops it.
 
 | Key | Does |
 | --- | --- |

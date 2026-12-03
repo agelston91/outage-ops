@@ -12,7 +12,7 @@ import { EditForm } from "./EditForm.tsx";
 import type { FormReference } from "./form.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
-import { clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock } from "./clock.ts";
+import { clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock, totalMs } from "./clock.ts";
 import type { Clock } from "./clock.ts";
 import { bulkTimes, nextAfter, pruneMarks, unmark } from "./marks.ts";
 import type { Marks } from "./marks.ts";
@@ -82,6 +82,8 @@ export function App() {
    * key can land). It counts only while the tab is visible, up to 10 minutes.
    */
   const clock = useRef<Clock>(startClock("", 0, false));
+  /** Each card's time in sight on earlier visits (by qid:version), so its seconds add up when the reviewer comes back. */
+  const seenBefore = useRef(new Map<string, number>());
   /** The time spent choosing a bulk reject's reason, counted the same way: only while the tab is visible. */
   const choosing = useRef<Clock>(startClock("", 0, false));
   // A ref as well as state: a second key press must not send a second decision before the page re-renders.
@@ -135,7 +137,10 @@ export function App() {
   const current = items[index];
   const currentKey = cardKey(current);
   useLayoutEffect(() => {
-    clock.current = startClock(currentKey, performance.now(), document.visibilityState === "visible");
+    const now = performance.now();
+    const left = clock.current;
+    if (left.key) seenBefore.current.set(left.key, totalMs(left, now));
+    clock.current = startClock(currentKey, now, document.visibilityState === "visible", seenBefore.current.get(currentKey) ?? 0);
     // The form and the merge list belong to the card they were opened on.
     setEditing(false);
     setMerging(null);

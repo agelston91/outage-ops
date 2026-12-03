@@ -7,15 +7,16 @@
 // it will write before it writes anything, and one retried after a failure partway (a file locked on Windows, Ctrl+C)
 // finishes the job without writing any line twice.
 import { createHash } from "node:crypto";
-import { existsSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
+import type { Dirent } from "node:fs";
 import { mkdir, readFile, readdir } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { CAUSES, ID_PATTERN, IncidentInputSchema, QueueItemSchema, REJECT_REASONS, ReviewLineSchema, incidentId, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident, IncidentInput, QueueItem, RejectReason, ReviewLine } from "@oo/schema";
 import { canonicalUrl } from "@oo/pipeline/intake/canonical";
 import { stableJson } from "@oo/pipeline/json";
-import { NEAR_DAYS, NEAR_KM, daysApart, distanceKm, indexPublishedFiles } from "@oo/pipeline/intake/published-index";
-import type { PublishedIndex } from "@oo/pipeline/intake/published-index";
+import { NEAR_DAYS, NEAR_KM, daysApart, distanceKm, indexIncidents, indexedFile } from "@oo/pipeline/intake/published-index";
+import type { Indexed, PublishedIndex } from "@oo/pipeline/intake/published-index";
 import { removeFile, writeAtomic } from "@oo/pipeline/intake/queue";
 import type { RejectedLine } from "@oo/pipeline/intake/types";
 import { diffIncident, draftIncident, queueOrder } from "../shared/input.ts";
@@ -199,8 +200,112 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     return entry;
   }
 
+  // The published incidents, kept in step with the files at each use: a git pull can bring or take incidents while the
+  // desk runs, and a review line may only name incidents that are files (npm run validate checks). A file is read
+  // again only when its size or time changed.
   let published: PublishedIndex | undefined;
-  const publishedIndex = () => (published ??= indexPublishedFiles(dataDir));
+  let indexedFiles = new Map<string, { mtimeMs: number; size: number; indexed: Indexed | undefined }>();
+  function publishedIndex(): PublishedIndex {
+    let entries: Dirent[] = [];
+    try {
+      entries = readdirSync(join(dataDir, "incidents"), { recursive: true, withFileTypes: true });
+    } catch {
+      // no incidents yet
+    }
+    const now = new Map<string, { mtimeMs: number; size: number; indexed: Indexed | undefined }>();
+    let changed = false;
+    for (const entry of entries) {
+      if (!entry.isFile() || !entry.name.endsWith(".json")) continue;
+      const path = join(entry.parentPath, entry.name);
+      let st: { mtimeMs: number; size: number };
+      try {
+        st = statSync(path);
+      } catch {
+        continue;
+      }
+      const known = indexedFiles.get(path);
+      if (known && known.mtimeMs === st.mtimeMs && known.size === st.size) {
+        now.set(path, known);
+        continue;
+      }
+      now.set(path, { mtimeMs: st.mtimeMs, size: st.size, indexed: indexedFile(path) });
+      changed = true;
+    }
+    if (now.size !== indexedFiles.size) changed = true;
+    indexedFiles = now;
+    if (changed || !published) published = indexIncidents([...now.values()].flatMap((f) => (f.indexed ? [f.indexed] : [])));
+    return published;
+  }
+
+  type Decided = { decision: "approve" | "reject" | "merge"; at: string; id?: string; reason?: string };
+  const reviewLogs = new Map<string, { mtimeMs: number; size: number; byQid: Map<string, Decided> }>();
+  /** The last decision the review logs hold for a queue item, if any. Each month's log is read again only when it changed. */
+  function decidedBefore(qid: string): Decided | undefined {
+    const dir = join(dataDir, "reviews");
+    let names: string[] = [];
+    try {
+      names = readdirSync(dir).filter((n) => n.endsWith(".jsonl")).sort();
+    } catch {
+      return undefined;
+    }
+    let last: Decided | undefined;
+    for (const name of names) {
+      const path = join(dir, name);
+      let st: { mtimeMs: number; size: number; isFile(): boolean };
+      try {
+        st = statSync(path);
+      } catch {
+        continue;
+      }
+      if (!st.isFile()) continue;
+      let log = reviewLogs.get(path);
+      if (!log || log.mtimeMs !== st.mtimeMs || log.size !== st.size) {
+        let content: string;
+        try {
+          content = readFileSync(path, "utf8");
+        } catch {
+          continue; // a log that can't be read now fails the decision's own write, which says why
+        }
+        const byQid = new Map<string, Decided>();
+        for (const text of content.split("\n")) {
+          if (!text.trim()) continue;
+          let l: Partial<ReviewLine>;
+          try {
+            l = JSON.parse(text) as Partial<ReviewLine>;
+          } catch {
+            continue; // npm run validate names a broken line
+          }
+          if (typeof l.qid !== "string" || typeof l.at !== "string" || (l.decision !== "approve" && l.decision !== "reject" && l.decision !== "merge")) continue;
+          byQid.set(l.qid, { decision: l.decision, at: l.at, ...(l.id ? { id: l.id } : {}), ...(l.reason ? { reason: l.reason } : {}) });
+        }
+        log = { mtimeMs: st.mtimeMs, size: st.size, byQid };
+        reviewLogs.set(path, log);
+      }
+      last = log.byQid.get(qid) ?? last;
+    }
+    return last;
+  }
+
+  /**
+   * A queue item the review log already has a decision for, whose queue file is still here: that decision didn't
+   * finish (the file couldn't be removed, or the desk stopped). Only the same decision may finish it, since another
+   * would contradict what was written: a published incident, links in the rejected log. An approve undone by hand,
+   * its incident deleted, no longer counts.
+   */
+  async function onlyToFinish(qid: string, decision: Decided["decision"], id?: string): Promise<void> {
+    const before = decidedBefore(qid);
+    if (!before) return;
+    if (before.decision === "approve" && !(before.id && (await incidentFileOf(before.id)))) return;
+    if (before.decision === decision && (decision === "reject" || before.id === id)) return;
+    const what = before.decision === "approve" ? `approved as ${before.id}` : before.decision === "merge" ? `merged into ${before.id}` : `rejected as ${before.reason}`;
+    const how =
+      before.decision === "approve"
+        ? `its incident is published, so delete data/queue/${qid}.json to finish it`
+        : before.decision === "merge"
+          ? `press M and pick ${before.id} to finish it`
+          : "reject it again with the same reason to finish it";
+    throw new StoreError(409, `${qid} was already ${what} (${before.at}), but its queue file is still here, so that decision didn't finish: ${how}`);
+  }
 
   /** Every open queue item, for the near lists (a file gone meanwhile is skipped). */
   async function openItems(): Promise<QueueEntry[]> {
@@ -266,6 +371,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   async function rejectItems(cards: { item: QueueItem; seconds?: number }[], reason: RejectReason, reviewer: string, now?: Date): Promise<void> {
     const at = iso(now ?? new Date());
     const rejected: RejectedLine[] = cards.flatMap(({ item }) => item.articles.map((a) => ({ canonical: a.canonical, url: a.url, title: a.title, reason, at, by: reviewer, qid: item.qid })));
+    for (const { item } of cards) await onlyToFinish(item.qid, "reject");
     const open = await openItems();
     // Every line is checked before the first is written.
     const reviews = cards.map(({ item, seconds }) => ReviewLineSchema.parse({ at, reviewer, decision: "reject", reason, ...(seconds === undefined ? {} : { seconds }), ...about(item, nearOf(item, open)) }));
@@ -280,7 +386,11 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     },
 
     list() {
-      return serial(async () => queueOrder(await openItems()));
+      return serial(async () => {
+        const open = await openItems();
+        // What is near each card, as its decision's review line will record it: published incidents and open queue items.
+        return queueOrder(open).map((q) => ({ ...q, near: nearOf(q, open) }));
+      });
     },
 
     get(qid) {
@@ -311,6 +421,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         } catch (error) {
           throw invalid([`date: ${(error as Error).message}`]);
         }
+        await onlyToFinish(qid, "approve", id);
         // First published now: added is set once and never changes; later merges and fixes move only updated.
         const candidate = { ...fields, id, status: "published", origin: via === "tip" ? "tip" : via === "lead" ? "lead" : "intake", reviewed_by: reviewer, added: at, updated: at };
         const checked = incidentSchema.safeParse(candidate);
@@ -340,8 +451,6 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
           throw error;
         }
         await removeFile(queueFile(qid));
-        // An index built later reads the file itself.
-        published?.add({ id, date: incident.date, cause: incident.cause, geo: fields.geo });
         return id;
       });
     },
@@ -386,6 +495,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         if (target.status !== "published") {
           throw new StoreError(409, `${into} is ${target.status}${target.merged_into ? ` into ${target.merged_into}` : ""}: merge into a published incident`);
         }
+        await onlyToFinish(qid, "merge", into);
         const at = iso(opts.now ?? new Date());
         // Each story once: an article whose link (as intake recognises links) is a source already isn't added again.
         const have = new Set(target.sources.flatMap((s) => (s.url ? [canonicalOf(s.url)] : [])));

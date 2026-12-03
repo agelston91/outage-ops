@@ -7,7 +7,8 @@ import type { Geo, IncidentInput, Place, QueueItem } from "@oo/schema";
  * made on, and the server refuses it when the file has changed since (intake added to the outage), so nobody
  * publishes a card they didn't see.
  */
-export type QueueEntry = QueueItem & { version: string };
+/** A queue item as the desk lists it: its file's version, and (from the list) what is near it, as nearOf finds it. */
+export type QueueEntry = QueueItem & { version: string; near?: string[] };
 
 /** How a queue item reached intake, by its first article: news (GDELT, feeds), a reader's tip, or a lead. */
 export type ViaGroup = "news" | "tips" | "leads";

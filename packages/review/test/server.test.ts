@@ -7,7 +7,7 @@ import { fileURLToPath } from "node:url";
 import type { QueueItem } from "@oo/schema";
 import { stableJson } from "@oo/pipeline/json";
 import { qidFor } from "@oo/pipeline/intake/queue";
-import { dataDirOf, deskArgs, makeApp, reviewerName } from "../server/index.ts";
+import { checkoutOf, dataDirOf, deskArgs, makeApp, reviewerName, startupLines } from "../server/index.ts";
 import { makeStore, versionOf } from "../server/store.ts";
 import { draftIncident } from "../shared/input.ts";
 
@@ -256,4 +256,15 @@ test("the page's files are served with their types, MapLibre's module worker inc
   const worker = await desk.request("/assets/maplibre-gl-worker-x.mjs", { headers: local });
   assert.equal(worker.headers.get("content-type"), "text/javascript; charset=utf-8");
   assert.equal((await desk.request("/", { headers: local })).headers.get("content-type"), "text/html; charset=utf-8");
+});
+
+test("the desk's first line names the branch and commit of the repo's data, and warns when that isn't main", () => {
+  const base = { url: "http://127.0.0.1:4322/", reviewer: "Ann", dataDir: "C:/repo/data" };
+  assert.deepEqual(startupLines({ ...base, checkout: { branch: "main", commit: "abc1234" } }), ["Review desk: http://127.0.0.1:4322/ (reviewing as Ann, data in C:/repo/data, main at abc1234). Ctrl+C stops it."]);
+  const off = startupLines({ ...base, checkout: { branch: "phase-4/desk", commit: "abc1234" } });
+  assert.equal(off.length, 2);
+  assert.match(off[1] ?? "", /^Warning: this checkout is on phase-4\/desk, not main.*git switch main.*git pull --rebase -X no-renames/);
+  assert.deepEqual(startupLines(base), ["Review desk: http://127.0.0.1:4322/ (reviewing as Ann, data in C:/repo/data). Ctrl+C stops it."], "a copy of the data names no branch");
+  assert.match(checkoutOf(fileURLToPath(new URL("../../../", import.meta.url)))?.commit ?? "", /^[0-9a-f]{7,}$/, "this repo's own checkout");
+  assert.equal(checkoutOf(tmpdir()), undefined, "not a clone");
 });
