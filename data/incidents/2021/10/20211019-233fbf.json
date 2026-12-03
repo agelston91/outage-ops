@@ -1,0 +1,37 @@
+{
+  "added": "2026-12-03T13:27:24Z",
+  "agent": "unidentified",
+  "cause": "animal",
+  "customers": 2900,
+  "date": "2021-10-19",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 5100619,
+    "lat": 40.30428,
+    "lon": -73.99236,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20211019-233fbf",
+  "origin": "lead",
+  "place": {
+    "city": "Long Branch",
+    "country": "US",
+    "region": "NJ"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2021-10-19T20:25:26Z",
+      "publisher": "Long Branch-Eatontown, NJ Patch",
+      "title": "Power Outage Impacted 2,900 Long Branch Residents Tuesday",
+      "url": "https://patch.com/new-jersey/longbranch/power-outage-impacted-2-900-long-branch-residents-tuesday"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Power Outage Impacted 2,900 Long Branch Residents Tuesday",
+  "updated": "2026-12-03T13:27:24Z"
+}

@@ -1,0 +1,37 @@
+{
+  "added": "2026-12-03T13:25:39Z",
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": 3200,
+  "date": "2026-06-16",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 4588718,
+    "lat": 33.68906,
+    "lon": -78.88669,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20260616-0ef689",
+  "origin": "lead",
+  "place": {
+    "city": "Myrtle Beach",
+    "country": "US",
+    "region": "SC"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2026-06-16T13:46:58Z",
+      "publisher": "Yahoo News Canada",
+      "title": "Update: Squirrel causes Myrtle Beach power outage, leaving thousands in the dark",
+      "url": "https://ca.news.yahoo.com/squirrel-causes-myrtle-beach-power-134658333.html"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Update: Squirrel causes Myrtle Beach power outage, leaving thousands in the dark",
+  "updated": "2026-12-03T13:25:39Z"
+}

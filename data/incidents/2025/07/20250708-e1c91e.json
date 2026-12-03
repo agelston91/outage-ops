@@ -1,0 +1,39 @@
+{
+  "added": "2026-12-03T13:24:45Z",
+  "agent": "bird",
+  "cause": "animal",
+  "customers": 3000,
+  "date": "2025-07-08",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 4957280,
+    "lat": 44.79884,
+    "lon": -68.77265,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20250708-e1c91e",
+  "origin": "lead",
+  "place": {
+    "city": "Bangor",
+    "country": "US",
+    "region": "ME"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2025-07-09T10:46:41.000Z",
+      "publisher": "I-95 FM",
+      "title": "Lights Out In Bangor As Over 3,000 Residents Faced An Unexpected Blackout",
+      "url": "https://i95rocks.com/versant-outage-bangor-area/"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "traffic_signals"
+  ],
+  "title": "Lights Out In Bangor As Over 3,000 Residents Faced An Unexpected Blackout",
+  "updated": "2026-12-03T13:24:45Z"
+}

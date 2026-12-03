@@ -1,0 +1,37 @@
+{
+  "added": "2026-12-03T13:25:53Z",
+  "agent": "bird",
+  "cause": "animal",
+  "customers": 1630,
+  "date": "2021-06-13",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 6086673,
+    "lat": 50.22892,
+    "lon": -99.46642,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20210613-7498b2",
+  "origin": "lead",
+  "place": {
+    "city": "Neepawa",
+    "country": "CA",
+    "region": "MB"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2021-06-14T03:35:12Z",
+      "publisher": "CTVNews",
+      "title": "Crow causes power outage in southwestern Manitoba",
+      "url": "https://www.ctvnews.ca/winnipeg/article/crow-causes-power-outage-in-southwestern-manitoba/"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Crow causes power outage in southwestern Manitoba",
+  "updated": "2026-12-03T13:25:53Z"
+}

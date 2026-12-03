@@ -4,22 +4,26 @@
 import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 import { loadReference } from "@oo/schema";
 import type { Incident, Place } from "@oo/schema";
 import { isMainModule } from "../main.ts";
 import { listJsonFiles, validateIncidents } from "../validate.ts";
 import { incidentsCsv } from "./csv.ts";
+import { formatBytes, measureMapData, scaleLine, scaleWarnings } from "./scale.ts";
+import type { MapDataSize } from "./scale.ts";
 import { buildStats } from "./stats.ts";
 import type { IncidentProps, PointCollection, PointFeature, Published, SiteIndex } from "./types.ts";
 
-export type BuildSummary = { total: number; years: number; warnings: string[] };
+/** `scale`: the map data the home page loads at start, measured from the files written (T5.3). */
+export type BuildSummary = { total: number; years: number; warnings: string[]; scale: MapDataSize };
 export type BuildOptions = {
   dataDir: string;
   outDir: string;
   now: Date;
   /** Defaults to <dataDir>/reference. */
   referenceDir?: string;
-  /** A year file bigger than this gives a warning: the map loads whole year files. */
+  /** A year file over this many bytes gzipped gives a warning: the map loads whole year files. */
   maxYearBytes?: number;
 };
 
@@ -112,7 +116,6 @@ const point = <P>(i: Published, properties: P): PointFeature<P> => ({
 const collection = <P>(features: PointFeature<P>[]): PointCollection<P> => ({ type: "FeatureCollection", features });
 const pretty = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
 const compact = (value: unknown) => `${JSON.stringify(value)}\n`;
-const mb = (bytes: number) => `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
 export async function buildSiteData(opts: BuildOptions): Promise<BuildSummary> {
   const referenceDir = opts.referenceDir ?? join(opts.dataDir, "reference");
@@ -138,8 +141,9 @@ export async function buildSiteData(opts: BuildOptions): Promise<BuildSummary> {
     const file = `years/${year}.geojson`;
     const text = compact(collection(incidents.map((i) => point(i, incidentProps(i)))));
     writeFileSync(join(opts.outDir, file), text);
-    const bytes = Buffer.byteLength(text);
-    if (bytes > maxYearBytes) warnings.push(`${file} is ${mb(bytes)}, over the ${mb(maxYearBytes)} a year file should stay under (see T5.3)`);
+    // Gzipped, as Pages serves it (T5.3).
+    const gzip = gzipSync(text).length;
+    if (gzip > maxYearBytes) warnings.push(`${file} is ${formatBytes(gzip)} gzipped, over the ${formatBytes(maxYearBytes)} a year file should stay under (see T5.3)`);
     years.push({ year, count: incidents.length, file });
   }
 
@@ -149,7 +153,10 @@ export async function buildSiteData(opts: BuildOptions): Promise<BuildSummary> {
   writeFileSync(join(opts.outDir, "stats.json"), pretty(buildStats(published, ref, asOf)));
   writeFileSync(join(opts.outDir, "outages.csv"), incidentsCsv(published));
   writeFileSync(join(opts.outDir, "outages.geojson"), compact(collection(published.map((i) => point(i, i)))));
-  return { total: published.length, years: years.length, warnings };
+  // Against the scale-up trigger: it warns, and never fails the build (T5.3).
+  const scale = measureMapData(opts.outDir);
+  warnings.push(...scaleWarnings(scale));
+  return { total: published.length, years: years.length, warnings, scale };
 }
 
 if (isMainModule(import.meta.url)) {
@@ -172,5 +179,6 @@ if (isMainModule(import.meta.url)) {
     ...(flag("--reference-dir") ? { referenceDir: flag("--reference-dir") as string } : {}),
   });
   console.log(`${summary.total} published incidents in ${summary.years} year files, written to ${outDir}`);
+  console.log(scaleLine(summary.scale));
   for (const warning of summary.warnings) console.warn(`warning: ${warning}`);
 }

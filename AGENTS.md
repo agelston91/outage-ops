@@ -64,6 +64,7 @@ An open, public map of power outages and what caused them: squirrels, birds, sto
 ## The site (packages/site)
 
 - Astro 7, static output. Pages read the files from `npm run build:data` at build time (`src/lib/data.ts`); folders come from `site.config.mjs`, so a test build can point at its own.
+- Size never fails a test, a build or a deploy; it warns from 80% of a limit (T5.3, `packages/pipeline/src/build/scale.ts`): `npm run build:data` prints the map data against the scale-up trigger (50,000 outages, or 2 MB gzipped of the year files the home page loads when it opens), and each deploy's summary has the size table (`docs/runbook.md`, Deploy). A change to what loads at start changes `measureMapData` too.
 - Every link goes through `href()` in `src/lib/url.ts`: on a GitHub Pages project site the whole site lives under `/<repo>/`.
 - `.astro` files aren't type-checked: `@astrojs/check` needs TypeScript 5 or 6 and this repo uses 7. Keep logic in `src/**/*.ts` (checked and unit-tested) and the templates thin; the browser tests cover them.
 - Browser tests are tagged: `@fixture` needs the test data, `@archive` the real archive, `@smoke` is safe against the live site.

@@ -1,0 +1,37 @@
+{
+  "added": "2026-12-03T13:24:55Z",
+  "agent": "bird",
+  "cause": "animal",
+  "customers": 35000,
+  "date": "2022-10-13",
+  "date_precision": "day",
+  "duration_min": 215,
+  "fire": false,
+  "geo": {
+    "geonames_id": 2208032,
+    "lat": -37.68611,
+    "lon": 176.16667,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20221013-a1742d",
+  "origin": "lead",
+  "place": {
+    "city": "Tauranga",
+    "country": "NZ",
+    "region": "Bay of Plenty"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2022-10-14T03:21:30Z",
+      "publisher": "NZ Herald (Bay of Plenty Times)",
+      "title": "Fowl play: 'Culprit' for city's major power outage revealed",
+      "url": "https://www.nzherald.co.nz/bay-of-plenty-times/news/tauranga-power-outage-likely-caused-by-a-birds-nest/LXXGNPXOMMXXIZINEXUDI5YHBA/"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Fowl play: 'Culprit' for city's major power outage revealed",
+  "updated": "2026-12-03T13:24:55Z"
+}

@@ -1,0 +1,40 @@
+{
+  "added": "2026-12-03T13:24:54Z",
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": 5000,
+  "date": "2025-02-05",
+  "date_precision": "day",
+  "duration_min": 180,
+  "fire": false,
+  "geo": {
+    "geonames_id": 6167865,
+    "lat": 43.65333,
+    "lon": -79.38389,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20250205-03cbb2",
+  "origin": "lead",
+  "place": {
+    "city": "Toronto",
+    "country": "CA",
+    "region": "ON"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2025-02-05T19:43:28.893Z",
+      "publisher": "CBC",
+      "title": "Squirrel to blame for power outage in part of downtown Toronto, Hydro One says",
+      "url": "https://www.cbc.ca/news/canada/toronto/power-outage-part-of-downtown-toronto-1.7451413"
+    }
+  ],
+  "status": "published",
+  "targets": [
+    "university",
+    "media"
+  ],
+  "title": "Squirrel to blame for power outage in part of downtown Toronto, Hydro One says",
+  "updated": "2026-12-03T13:24:54Z"
+}

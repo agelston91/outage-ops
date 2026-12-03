@@ -1,0 +1,37 @@
+{
+  "added": "2026-12-03T13:25:33Z",
+  "agent": "squirrel",
+  "cause": "animal",
+  "customers": 58,
+  "date": "2023-10-02",
+  "date_precision": "day",
+  "duration_min": null,
+  "fire": false,
+  "geo": {
+    "geonames_id": 4644312,
+    "lat": 35.84562,
+    "lon": -86.39027,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20231002-08cb4c",
+  "origin": "lead",
+  "place": {
+    "city": "Murfreesboro",
+    "country": "US",
+    "region": "TN"
+  },
+  "reviewed_by": "agelston91",
+  "sources": [
+    {
+      "published": "2023-10-02",
+      "publisher": "WGNS Radio",
+      "title": "Squirrel Cut Power To 58 'Boro Homes Monday AM",
+      "url": "https://www.wgnsradio.com/article/83464/squirrel-cut-power-to-58-boro-homes-monday-am"
+    }
+  ],
+  "status": "published",
+  "targets": [],
+  "title": "Squirrel Cut Power To 58 'Boro Homes Monday AM",
+  "updated": "2026-12-03T13:25:33Z"
+}
