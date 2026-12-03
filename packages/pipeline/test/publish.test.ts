@@ -139,7 +139,7 @@ test("a queue file the reviewer decided while intake added to it: the decision s
   assert.equal(await publish([], deps), 0, printed.join("\n"));
   assert.equal(onOrigin(w, "data/queue/q-0000000001.json"), undefined);
   assert.match(onOrigin(w, "data/rejected/2026-12.jsonl") ?? "", /"reason":"not_outage"/);
-  const warning = printed.findIndex((l) => l.startsWith("warning: intake added articles to 1 queue item(s)"));
+  const warning = printed.findIndex((l) => l.startsWith("warning: intake changed 1 queue item(s) after you decided them"));
   assert.ok(warning >= 0, printed.join("\n"));
   assert.deepEqual(printed.slice(warning + 1, warning + 3), ["  data/queue/q-0000000001.json", "    https://a.example.com/late"]);
   assert.equal(w.s.git(w.reviewer, "status", "--porcelain").trim(), "");
@@ -221,7 +221,7 @@ test("an approved item with many articles is a decided queue file, not a rename 
   assert.equal(await publish([], deps), 0, printed.join("\n"));
   assert.equal(onOrigin(w, path), undefined);
   assert.equal(onOrigin(w, incidentPath), incident, "the incident as the reviewer wrote it, with nothing of intake's merged in");
-  const warning = printed.findIndex((l) => l.startsWith("warning: intake added articles to 1 queue item(s)"));
+  const warning = printed.findIndex((l) => l.startsWith("warning: intake changed 1 queue item(s) after you decided them"));
   assert.ok(warning >= 0, printed.join("\n"));
   assert.deepEqual(printed.slice(warning + 1, warning + 3), [`  ${path}`, "    https://late.example.com/storm"]);
 });

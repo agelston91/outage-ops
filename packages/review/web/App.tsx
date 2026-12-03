@@ -3,7 +3,7 @@
 // on, so a card that changed meanwhile is shown again instead of being decided unseen.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { IncidentInput } from "@oo/schema";
-import { VIEWS, draftIncident, inView, translatorUrl } from "../shared/input.ts";
+import { VIEWS, draftIncident, inView, translateTarget, translatorUrl } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
 import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
 import type { NearIncident } from "./api.ts";
@@ -39,7 +39,7 @@ const KEYS: [string, string][] = [
   ["X", "mark or unmark the card and go to the next, to reject several at once"],
   ["P", "correct or retract a published incident, found by its id or headline words (Esc goes back)"],
   ["O", "open the first article"],
-  ["T", "open the first article in another language through Google Translate, in a new tab: it sends the article's link to Google from this browser, so with your Google sign-in (O, or the browser's own Translate, does without; Firefox translates on the device)"],
+  ["T", "open the first article in another language (or the first article, while its English isn't checked yet) through Google Translate, in a new tab: it sends the article's link to Google from this browser, so with your Google sign-in (O, or the browser's own Translate, does without; Firefox translates on the device)"],
   ["F", "show news and tips, the leads, or all"],
   ["Space", "scroll a long card (Shift+Space back)"],
   ["?", "show or hide these keys"],
@@ -412,9 +412,10 @@ export function App() {
             if (url && /^https?:\/\//i.test(url)) window.open(url, "_blank", "noopener,noreferrer");
           },
           t: () => {
-            const url = current?.articles.find((a) => typeof a.title_en === "string")?.url;
+            // The first article in another language, or the first article while its English is still unchecked.
+            const url = current ? translateTarget(current.articles) : undefined;
             if (url && /^https?:\/\//i.test(url)) window.open(translatorUrl(url), "_blank", "noopener,noreferrer");
-            else setStatus("No article of this card has a headline in another language: O opens the first one.");
+            else if (current) setStatus("Every headline of this card is in English: O opens the first article.");
           },
           f: () => choose(FILTERS[(FILTERS.indexOf(filter) + 1) % FILTERS.length] ?? "news"),
           "?": () => setHelp((h) => !h),

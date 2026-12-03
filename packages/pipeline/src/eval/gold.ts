@@ -192,12 +192,13 @@ export function failures(gold: Gold[], answers: EvalAnswer[]): string[] {
 }
 
 /**
- * The English an extract-v2 run gave (T4.1b): on the gold set's non-English outages, how many have a title_en and how
- * many have every quote's English; on the English rows, how many have either, which should be none.
+ * The English an extract-v2 run gave (T4.1b): on the gold set's non-English outages, how many have a title_en, how
+ * many have quotes and every quote's English (`quoted`), and how many have no quotes at all (`unquoted`), so an answer
+ * without quotes isn't counted as translated; on the English rows, how many have either, which should be none.
  */
 export function englishCounts(gold: Gold[], answers: EvalAnswer[]) {
   const byId = new Map(answers.map((a) => [a.id, a]));
-  const c = { foreign: 0, titled: 0, quoted: 0, english: 0, englishTitled: 0, englishQuoted: 0 };
+  const c = { foreign: 0, titled: 0, quoted: 0, unquoted: 0, english: 0, englishTitled: 0, englishQuoted: 0 };
   for (const g of gold) {
     const a = byId.get(g.id);
     if (!a?.ok || !a.extraction) continue;
@@ -210,7 +211,8 @@ export function englishCounts(gold: Gold[], answers: EvalAnswer[]) {
     } else if (g.is_power_outage) {
       c.foreign++;
       if (typeof a.titleEn === "string") c.titled++;
-      if (e.evidence.every(english)) c.quoted++;
+      if (e.evidence.length === 0) c.unquoted++;
+      else if (e.evidence.every(english)) c.quoted++;
     }
   }
   return c;

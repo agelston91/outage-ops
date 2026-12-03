@@ -1,14 +1,18 @@
 // npm run translate:queue (T4.1b): the English of what is waiting, filled in where it is unchecked.
 import assert from "node:assert/strict";
-import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { QueueItemSchema } from "@oo/schema";
 import type { Extraction, QueueItem } from "@oo/schema";
+import { lastIntakeRun } from "../src/build/site-data.ts";
 import { FakeLlm, LlmError } from "../src/intake/llm.ts";
+import type { LlmClient } from "../src/intake/llm.ts";
+import { tokensInMonth } from "../src/intake/run.ts";
+import { appendRunLine } from "../src/intake/screen.ts";
 import { qidFor, writeQueueItem } from "../src/intake/queue.ts";
-import { TRANSLATE_PROMPT_SHA256, parseTranslateArgs, translateQueue, uncheckedOf } from "../src/intake/translate.ts";
+import { TRANSLATE_PROMPT_SHA256, parseTranslateArgs, translateQueue, translateRunLine, triedBefore, uncheckedOf } from "../src/intake/translate.ts";
 import { stableJson } from "../src/json.ts";
 
 const extraction = (over: Partial<Extraction> = {}): Extraction => ({
@@ -107,4 +111,66 @@ test("translate:queue: an English line is null, one the answer leaves out stays 
 
   assert.deepEqual(parseTranslateArgs(["--data-dir", "x", "--limit", "5", "--dry-run"]), { dataDir: "x", limit: 5, dryRun: true });
   assert.throws(() => parseTranslateArgs(["--limit", "0"]), /unknown argument --limit/);
+});
+
+/** A model that, while it answers, does what a reviewer or intake does to the item's file meanwhile. */
+const meanwhile = (act: () => void, answer: unknown): LlmClient => ({
+  async extract() {
+    act();
+    return { json: answer, usage: { input: 500, output: 50, cacheRead: 0, cacheWrite: 0 }, model: "claude-sonnet-5-5" };
+  },
+});
+const leadAnswer = { titles: [{ title: "Iguana causa apagón en Corozal", en: "Iguana causes blackout in Corozal" }], quotes: [] };
+
+test("an item decided or changed while its English was asked for is left alone: a decision is never undone", async () => {
+  const decided = queueDir(lead);
+  const file = join(decided, "queue", `${lead.qid}.json`);
+  const r1 = await translateQueue(decided, meanwhile(() => rmSync(file), leadAnswer), opts);
+  assert.deepEqual([r1.asked, r1.changed, r1.skipped, existsSync(file)], [1, 0, 1, false], "the reviewer's delete stands");
+
+  const changed = queueDir(lead);
+  const intake = stableJson({ ...lead, articles: [...lead.articles, { url: "https://c.example/3", canonical: "https://c.example/3", title: "Otra iguana en Corozal", via: "rss" }] });
+  const r2 = await translateQueue(changed, meanwhile(() => writeFileSync(join(changed, "queue", `${lead.qid}.json`), intake), leadAnswer), opts);
+  assert.deepEqual([r2.changed, r2.skipped], [0, 1]);
+  assert.equal(readFileSync(join(changed, "queue", `${lead.qid}.json`), "utf8"), intake, "intake's change stands; the next run asks again");
+});
+
+test("translateQueue never throws and never starts an item past its deadline; items earlier runs got no English for wait behind the rest", async () => {
+  const other = { ...lead, qid: qidFor("https://b.example/9"), articles: [{ url: "https://b.example/9", canonical: "https://b.example/9", title: "Ardilla deja sin luz a Ponce", via: "rss" as const }] };
+  const dir = queueDir(lead, other);
+  const late = await translateQueue(dir, new FakeLlm([]), { ...opts, deadline: Date.now() - 1 });
+  assert.deepEqual([late.asked, late.timedOut], [0, true]);
+
+  // The first by name was tried before: with a cap of one, the other is asked.
+  const [firstName, secondName] = [lead.qid, other.qid].sort() as [string, string];
+  const asked: string[] = [];
+  const llm: LlmClient = {
+    async extract(args) {
+      asked.push(args.user);
+      return { json: { titles: [], quotes: [] }, usage: { input: 1, output: 1, cacheRead: 0, cacheWrite: 0 }, model: "m" };
+    },
+  };
+  const r = await translateQueue(dir, llm, { ...opts, limit: 1, tried: new Set([firstName]) });
+  const secondTitle = read(dir, secondName).articles[0]?.title as string;
+  assert.ok(asked[0]?.includes(secondTitle), "the untried item first");
+  assert.deepEqual(r.untranslated, [secondName], "an answer that fills nothing is recorded, for later runs");
+
+  // A queue file that doesn't parse is that item's error; the rest go on and the usage comes back.
+  writeFileSync(join(dir, "queue", `${firstName}.json`), "{ broken");
+  const r3 = await translateQueue(dir, new FakeLlm([leadAnswer], { repeat: true }), opts);
+  assert.match(r3.errors[0]?.message ?? "", /couldn't read queue/);
+  assert.equal(r3.asked, 1);
+  assert.ok(r3.usage.input > 0);
+});
+
+test("translate:queue by hand logs a run line the budget counts, which intake's checks and the site's last run pass over", async () => {
+  const dir = queueDir(lead);
+  const r = await translateQueue(dir, new FakeLlm([{ titles: [], quotes: [] }]), opts);
+  const now = new Date("2026-12-03T12:00:00Z");
+  const line = translateRunLine(r, now, "claude-sonnet-5-5");
+  assert.deepEqual([line.translate, line.sources, line.untranslated, line.tokens?.input], [true, [], [lead.qid], 1000]);
+  await appendRunLine(dir, line);
+  assert.equal(await tokensInMonth(dir, "2026-12"), 1100, "the month's budget counts it");
+  assert.deepEqual([...(await triedBefore(dir, now))], [lead.qid]);
+  assert.equal(lastIntakeRun(dir), undefined, "not an intake run");
 });

@@ -69,6 +69,12 @@ export type RunLine = {
   stopped?: string;
   /** Why reading was cut short without an error: the month's token budget was spent. */
   skipped?: string;
+  /** Queue items whose English the run filled in (translate:queue, T4.1b). */
+  translated?: number;
+  /** Queue items asked about that got no English: later runs ask them after the others. */
+  untranslated?: string[];
+  /** A line of npm run translate:queue run by hand: no sources, logged so the month's budget counts its tokens. */
+  translate?: boolean;
 };
 
 /**

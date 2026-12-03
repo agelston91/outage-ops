@@ -280,7 +280,7 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
           print(`warning: ${unresolved(stashed)}`);
         }
         if (decided.length > 0) {
-          print(`warning: intake added articles to ${decided.length} queue item(s) after you decided them. Your decisions stand, so these articles are in no incident, queue file or rejected log (a later intake run that meets one queues it anew):`);
+          print(`warning: intake changed ${decided.length} queue item(s) after you decided them, adding an article or only filling in its English. Your decisions stand. Under each are the articles intake added, now in no incident, queue file or rejected log (a later intake run that meets one queues it anew); an item with none listed only had its English filled in, and nothing is lost:`);
           for (const path of decided) {
             const before = new Set(articleUrls(base, path));
             print(`  ${path}`);

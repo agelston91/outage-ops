@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { IncidentInput } from "@oo/schema";
-import { diffIncident, draftIncident, translatorUrl } from "../shared/input.ts";
+import { diffIncident, draftIncident, translateTarget, translatorUrl } from "../shared/input.ts";
 
 const draft: IncidentInput = {
   date: "2026-12-01",
@@ -77,4 +77,11 @@ test("draftIncident copies the first headline's English into title_en, and only 
 
 test("translatorUrl: Google Translate's site proxy, to English, with the article's link encoded", () => {
   assert.equal(translatorUrl("https://elvocero.example/iguana?id=7&x=1"), "https://translate.google.com/translate?sl=auto&tl=en&u=https%3A%2F%2Felvocero.example%2Figuana%3Fid%3D7%26x%3D1");
+});
+
+test("translateTarget: T opens the first article in another language, else the first while any headline is unchecked, none when all are English", () => {
+  const a = (url: string, title_en?: string | null) => ({ url, ...(title_en === undefined ? {} : { title_en }) });
+  assert.equal(translateTarget([a("https://x.example/1", null), a("https://x.example/2", "Squirrel in Ponce")]), "https://x.example/2");
+  assert.equal(translateTarget([a("https://x.example/1"), a("https://x.example/2", null)]), "https://x.example/1", "a card not checked yet is what T is for");
+  assert.equal(translateTarget([a("https://x.example/1", null), a("https://x.example/2", null)]), undefined);
 });

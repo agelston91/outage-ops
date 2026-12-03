@@ -144,7 +144,7 @@ async function main(): Promise<void> {
   console.log(`\nTokens: ${s.usage.input} in (${s.usage.cacheRead} read from the cache, ${s.usage.cacheWrite} written to it), ${s.usage.output} out; $${s.cost.toFixed(2)} in all.`);
   const en = englishCounts(gold, answers);
   console.log(
-    `English (T4.1b): of the ${en.foreign} non-English outages, ${en.titled} have a title_en and ${en.quoted} every quote's English; of the ${en.english} English articles, ${en.englishTitled} have a title_en and ${en.englishQuoted} a quote's English (both should be 0).`,
+    `English (T4.1b): of the ${en.foreign} non-English outages, ${en.titled} have a title_en and ${en.quoted} every quote's English (${en.unquoted} have no quotes); of the ${en.english} English articles, ${en.englishTitled} have a title_en and ${en.englishQuoted} a quote's English (both should be 0).`,
   );
   const gates = gateResults(s);
   console.log("");

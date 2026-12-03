@@ -108,11 +108,12 @@ test("scores: precision and recall over every article, fields over those both ca
   assert.ok(s.cost > 0);
 });
 
-test("the English a run gave: on the non-English outages a title_en and every quote's English, on the English rows none", () => {
+test("the English a run gave: on the non-English outages a title_en and every quote's English (an answer without quotes counted apart), on the English rows none", () => {
   const gold = [
     row({ id: "es1", language: "Spanish", title: "Iguana provoca apagón en Corozal" }),
     row({ id: "de1", language: "German", title: "Marder legt Strom in Ludwigsburg lahm" }),
     row({ id: "es2", language: "Spanish", is_power_outage: false }),
+    row({ id: "fr1", language: "French", title: "Un écureuil coupe le courant à Lyon" }),
     row({ id: "en1" }),
   ];
   const quote = "Una iguana provocó un apagón";
@@ -120,9 +121,10 @@ test("the English a run gave: on the non-English outages a title_en and every qu
     { ...ok("es1", extraction({ evidence: [quote], evidence_en: { [quote]: "An iguana caused a blackout" } })), titleEn: "Iguana causes blackout in Corozal" },
     { ...ok("de1", extraction({ evidence: ["Ein Marder"], evidence_en: {} })), titleEn: "Marten shuts down power in Ludwigsburg" },
     { ...ok("es2", extraction({ is_power_outage: false })), titleEn: "Something else" },
+    { ...ok("fr1", extraction({ evidence: [] })), titleEn: "A squirrel cuts the power in Lyon" },
     { ...ok("en1", extraction({ evidence: ["A squirrel"], evidence_en: { "A squirrel": null } })), titleEn: null },
   ];
-  assert.deepEqual(englishCounts(gold, answers), { foreign: 2, titled: 2, quoted: 1, english: 1, englishTitled: 0, englishQuoted: 0 });
+  assert.deepEqual(englishCounts(gold, answers), { foreign: 3, titled: 3, quoted: 1, unquoted: 1, english: 1, englishTitled: 0, englishQuoted: 0 });
 });
 
 test("against an earlier run, field by field: what was right then and is wrong now, and the other way round; wrong both times is neither", () => {

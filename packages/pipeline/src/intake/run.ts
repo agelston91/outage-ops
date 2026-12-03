@@ -34,7 +34,7 @@ import { distinctExtractors, qidFor, readQueue, writeQueueItem } from "./queue.t
 import { appendJsonLines, appendRunLine, readRunLines, screen } from "./screen.ts";
 import type { RunLine, Screened } from "./screen.ts";
 import { loadSeen } from "./seen.ts";
-import { PER_RUN, translateQueue } from "./translate.ts";
+import { PER_RUN, translateQueue, triedBefore } from "./translate.ts";
 import { fetchGdelt } from "./sources/gdelt.ts";
 import { fetchFeed } from "./sources/rss.ts";
 import { makeGitHubApi, readTips, tipActions } from "./tips.ts";
@@ -231,6 +231,8 @@ export type RunReport = {
    */
   translated?: number;
   translateErrors?: { qid: string; message: string }[];
+  /** Items asked about that got no English: later runs ask them after the others (translateQueue's `tried`). */
+  untranslated?: string[];
 };
 
 /** "2026-01" → "2025-12". */
@@ -510,13 +512,21 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       if (!opts.dryRun && (outcome === "written" || outcome === "updated")) for (const a of item.articles) queuedLinks.add(a.canonical);
     }
     // The English of what is still unchecked (items read before extract-v2, leads, items that joined a lead), at most
-    // PER_RUN items a run, so the waiting queue fills on its own. Not in a dry run, after a bad key, or once the month's
-    // budget is spent.
-    if (!opts.dryRun && report.stopped === undefined && spent() < budget) {
-      const t = await translateQueue(opts.dataDir, deps.llm, { model: config.extraction.model, effort: config.extraction.effort, limit: PER_RUN });
+    // PER_RUN items a run, so the waiting queue fills on its own; items earlier runs got no English for go last. Not in
+    // a dry run, after a bad key, once the month's budget is spent, or past the deadline (none is started after it).
+    const timeUp = opts.deadline !== undefined && Date.now() >= opts.deadline;
+    if (!opts.dryRun && report.stopped === undefined && spent() < budget && !timeUp) {
+      const t = await translateQueue(opts.dataDir, deps.llm, {
+        model: config.extraction.model,
+        effort: config.extraction.effort,
+        limit: PER_RUN,
+        tried: await triedBefore(opts.dataDir, now),
+        ...(opts.deadline !== undefined ? { deadline: opts.deadline } : {}),
+      });
       report.tokens = addUsage(report.tokens, t.usage);
       if (t.changed) report.translated = t.changed;
       if (t.errors.length) report.translateErrors = t.errors;
+      if (t.untranslated.length) report.untranslated = t.untranslated;
       if (t.stopped) report.stopped = `translate:queue: ${t.stopped}`;
     }
   } catch (error) {
@@ -537,6 +547,8 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
     model: config.extraction.model,
     ...(report.stopped ? { stopped: report.stopped } : {}),
     ...(report.skipped ? { skipped: report.skipped } : {}),
+    ...(report.translated ? { translated: report.translated } : {}),
+    ...(report.untranslated ? { untranslated: report.untranslated } : {}),
   };
   if (!opts.dryRun) {
     await appendJsonLines(join(opts.dataDir, "rejected", `${month}.jsonl`), rejected);

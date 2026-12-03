@@ -132,3 +132,14 @@ export function diffIncident(draft: IncidentInput, approved: IncidentInput): str
  * the alternative.
  */
 export const translatorUrl = (url: string) => `https://translate.google.com/translate?sl=auto&tl=en&u=${encodeURIComponent(url)}`;
+
+/**
+ * The article T opens: the first whose headline has an English (another language), else, while some headline is
+ * unchecked (no English asked for yet: a card read before extract-v2, or a lead), the first article, since those are
+ * the cards T is for. Undefined only when every headline is known to be English.
+ */
+export function translateTarget(articles: { url: string; title_en?: string | null }[]): string | undefined {
+  const foreign = articles.find((a) => typeof a.title_en === "string");
+  if (foreign) return foreign.url;
+  return articles.some((a) => a.title_en === undefined) ? articles[0]?.url : undefined;
+}

@@ -30,8 +30,8 @@ export type BuildOptions = {
 export const MAX_YEAR_BYTES = 2 * 1024 * 1024;
 
 /**
- * When news intake last ran: the latest `at` among the lines of <dataDir>/runs/*.jsonl, or undefined when there are
- * none. A line an interrupted run left cut off is passed over.
+ * When news intake last ran: the latest `at` among the lines of <dataDir>/runs/*.jsonl (not translate:queue's own,
+ * marked `translate`), or undefined when there are none. A line an interrupted run left cut off is passed over.
  */
 export function lastIntakeRun(dataDir: string): string | undefined {
   const dir = join(dataDir, "runs");
@@ -48,7 +48,10 @@ export function lastIntakeRun(dataDir: string): string | undefined {
       if (!line.trim()) continue;
       let at: unknown;
       try {
-        at = (JSON.parse(line) as { at?: unknown }).at;
+        const parsed = JSON.parse(line) as { at?: unknown; translate?: unknown };
+        // A translate:queue run by hand isn't an intake run.
+        if (parsed.translate === true) continue;
+        at = parsed.at;
       } catch {
         continue;
       }
