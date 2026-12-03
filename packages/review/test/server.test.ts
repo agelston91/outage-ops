@@ -196,6 +196,7 @@ test("the form's lists come from the reference data: causes, agents with their c
   assert.deepEqual(ref.agents.squirrel, { label: "Squirrel", cause: "animal" });
   assert.equal(ref.targets.school, "School");
   assert.equal(ref.countries.US, "United States");
+  assert.deepEqual([ref.countries.VI, ref.countries.AS, ref.countries.MP], ["U.S. Virgin Islands", "American Samoa", "Northern Mariana Islands"], "US territories that aren't US regions, as PR and GU");
   assert.ok(ref.regions.US?.includes("NE"));
   assert.equal(ref.regions.US?.includes("PR"), false);
 });
@@ -234,6 +235,9 @@ test("--port runs the desk on another port, and the page may load the map's styl
   assert.deepEqual(deskArgs([], root, root), { dataDir: join(root, "data"), port: 4322 });
   assert.throws(() => deskArgs(["--port", "80"], root, root), /port/);
   assert.throws(() => deskArgs(["--port"], root, root), /port/);
+  // A second desk on the same data folder would race the first one's writes: it runs on a copy.
+  assert.throws(() => deskArgs(["--port", "4399"], root, root), /second desk runs on a copy: add --data-dir/);
+  assert.deepEqual(deskArgs(["--port", "4399", "--data-dir", "data"], root, root), { dataDir: join(root, "data"), port: 4399 }, "said outright, the repo's own data is allowed");
   const { app: desk } = app();
   const csp = (await desk.request("/api/meta", { headers: local })).headers.get("content-security-policy") ?? "";
   assert.match(csp, /connect-src 'self' https:\/\/tiles\.openfreemap\.org/);

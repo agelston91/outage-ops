@@ -82,8 +82,8 @@ It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer
 | J / K (or ↓ / ↑) | next / previous card |
 | A | approve the card as it stands |
 | E | edit the card (the town, the pin, the counts, the headline…), then approve it with Ctrl+Enter (a plain Enter does nothing); Esc leaves the form |
-| M, then 1–9 | merge the card into a published incident near it: its articles join that incident's sources |
-| R, then 1–5 | reject the card, or every marked card, with a reason: not an outage, a duplicate, not enough to go on, out of scope, other |
+| M, then 1–9 | merge the card into a published incident near it: its articles join that incident's sources (R there switches to the reasons) |
+| R, then 1–5 | reject the card, or every marked card, with a reason: not an outage, a duplicate, not enough to go on, out of scope, other (M there switches to the merge list) |
 | X | mark or unmark the card and go to the next, to reject several at once |
 | O | open the first article |
 | F | show news and tips (the default), the leads, or all (the backfill's 291 leads come after the news) |
@@ -91,7 +91,7 @@ It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer
 | ? | show the keys |
 | Esc | cancel |
 
-A card shows its flags and any published incident it may repeat, every headline with its outlet and date, what the model read and the quotes it read it from, and where it was placed. One without a date, a country or a point on the map can't be approved as it stands: press E to add what it lacks. In the form, drag the pin to where the outage was (or type the point); a count can be a number, "not reported" or "not checked". A card that repeats a published incident is merged with M and the incident's number; an archive row (cs1-…) can't take a merge, so reject such a card as a duplicate. A held key acts once (only J, K and the arrows repeat), and A and X wait until a card has been on screen for a moment, so a held or doubled A can't approve the card behind, nor a doubled X mark it. If a card changed after the desk showed it (intake added to the outage, or a `git pull` brought a change), the desk refuses the decision, reloads, and shows the card as it is now.
+A card shows its flags and any published incident it may repeat, every headline with its outlet and date, what the model read and the quotes it read it from, and where it was placed. One without a date, a country or a point on the map can't be approved as it stands: press E to add what it lacks. In the form, drag the pin to where the outage was (or type the point); after a slip, "Put the pin back" restores it. If you change the town, region or country, move the pin too: the desk asks, and Ctrl+Enter again keeps the pin where it is (a spelling fix). A count can be a number, "not reported" or "not checked", and a duration can be a fraction of a minute (0.17 is ten seconds). A card that repeats a published incident is merged with M and the incident's number; an archive row (cs1-…) can't take a merge, so reject such a card as a duplicate. A held key acts once (only J, K and the arrows repeat), and A, X, M and R wait until a card has been on screen for a moment, so a held or doubled key can't act on the card behind. If a card changed after the desk showed it (intake added to the outage, or a `git pull` brought a change), the desk refuses the decision, reloads, and shows the card as it is now.
 
 - **Approve** writes the incident to `data/incidents/YYYY/MM/<id>.json`, published, with `added` (when it was first published) and `updated` set to now, and deletes the queue file. A US incident needs a state code as its region.
 - **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.

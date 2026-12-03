@@ -1,10 +1,11 @@
 // Fix a card before approving it (T4.2): every field of the draft the desk filled in, with the cause's agents, the
 // targets, the countries and the region codes regions.json lists to pick from, three answers for each count, and the
 // pin on a map. The rules live in form.ts; this only draws them. Esc cancels and Ctrl+Enter approves, wherever the
-// focus is; a plain Enter in a field does nothing (only the button and Ctrl+Enter approve).
+// focus is; a plain Enter in a field does nothing (only the button and Ctrl+Enter approve). The focus stays on the card
+// when the form opens, so a held or doubled E has no field to type into.
 import { useEffect, useRef, useState } from "react";
 import type { IncidentInput } from "@oo/schema";
-import { agentsFor, draggedTo, formFrom, inputFrom, pointErrors, pointFrom, regionsFor, splitPair, withCountry } from "./form.ts";
+import { agentsFor, formFrom, inputFrom, isDraftPin, placeErrors, placeKey, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "./form.ts";
 import type { CountChoice, CountField, FormReference, FormState, PointText } from "./form.ts";
 import { PinMap } from "./PinMap.tsx";
 
@@ -25,7 +26,8 @@ function CountInput({ label, name, field, onChange }: { label: string; name: str
           <input type="radio" name={name} checked={field.choice === choice} onChange={() => onChange({ ...field, choice })} /> {text}
         </label>
       ))}
-      <input aria-label={`${label}: the number`} inputMode="numeric" value={field.value} disabled={field.choice !== "number"} onChange={(e) => onChange({ choice: "number", value: e.target.value })} />
+      {/* The number is kept for switching back, but not shown while it isn't the answer. */}
+      <input aria-label={`${label}: the number`} inputMode="decimal" value={field.choice === "number" ? field.value : ""} disabled={field.choice !== "number"} onChange={(e) => onChange({ choice: "number", value: e.target.value })} />
     </fieldset>
   );
 }
@@ -34,12 +36,16 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
   const [form, setForm] = useState<FormState>(() => formFrom(draft));
   const [errors, setErrors] = useState<string[]>([]);
   const [point, setPoint] = useState<PointText>(() => ({ lat: draft.geo ? String(draft.geo.lat) : "", lon: draft.geo ? String(draft.geo.lon) : "" }));
+  /** The place the reviewer chose to keep the draft's pin for: asked once, the same place again keeps it. */
+  const [keepPinFor, setKeepPinFor] = useState<string>();
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
 
   const submit = () => {
     const { input, errors: wrong } = inputFrom(form, reference);
-    const all = [...wrong, ...pointErrors(point, form.geo)];
+    const moved = keepPinFor === placeKey(form) ? [] : placeErrors(form, draft);
+    const all = [...wrong, ...pointErrors(point, form.geo), ...moved];
     setErrors(all);
+    setKeepPinFor(moved.length ? placeKey(form) : undefined);
     if (all.length === 0) onApprove(input);
   };
   // On the window, not the form: a click on the card's text or a link moves the focus out of the form, and the two
@@ -65,12 +71,18 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
     const texts = splitPair(next.lat) ?? splitPair(next.lon) ?? next;
     setPoint(texts);
     const p = pointFrom(texts);
-    if (p) set("geo", draggedTo(p.lat, p.lon));
+    if (p) set("geo", pointOrDraft(p.lat, p.lon, draft.geo));
   };
   const dragged = (lat: number, lon: number) => {
-    const geo = draggedTo(lat, lon);
+    const geo = pointOrDraft(lat, lon, draft.geo);
     set("geo", geo);
     setPoint({ lat: String(geo.lat), lon: String(geo.lon) });
+  };
+  /** After a slip of the pin: the draft's own point, with its precision and GeoNames id. */
+  const pinBack = () => {
+    if (!draft.geo) return;
+    set("geo", draft.geo);
+    setPoint({ lat: String(draft.geo.lat), lon: String(draft.geo.lon) });
   };
 
   const regions = regionsFor(reference, form.country);
@@ -90,7 +102,7 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
       ) : null}
 
       <label className="wide">
-        Headline <input autoFocus value={form.title} onChange={(e) => set("title", e.target.value)} />
+        Headline <input value={form.title} onChange={(e) => set("title", e.target.value)} />
       </label>
       <label className="wide">
         Headline in English, when it isn't <input value={form.title_en} onChange={(e) => set("title_en", e.target.value)} />
@@ -181,6 +193,11 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
             Longitude <input inputMode="decimal" value={point.lon} onChange={(e) => typedPoint({ ...point, lon: e.target.value })} />
           </label>
           <span className="meta">{form.geo ? `${form.geo.precision}, ${form.geo.source}` : "no point yet"}</span>
+          {draft.geo && !isDraftPin(form.geo, draft.geo) ? (
+            <button type="button" onClick={pinBack}>
+              Put the pin back
+            </button>
+          ) : null}
         </div>
       </fieldset>
 

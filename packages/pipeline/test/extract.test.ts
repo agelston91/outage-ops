@@ -161,17 +161,20 @@ test("targets, countries and quotes are kept to what the queue accepts, with fla
   const llm = new FakeLlm([
     answer({
       targets: ["school", "Traffic lights", "moon"],
-      place: { city: "Charlotte Amalie", country: "vi" },
+      place: { city: "Tórshavn", country: "fo" },
       evidence: ["first quote", long, "third quote", "fourth quote"],
     }),
   ]);
   const { extraction, flags } = await extractIncident(input, llm, ref);
   assert.deepEqual(extraction.targets, ["school", "traffic_signals"]);
-  assert.deepEqual(extraction.place, { city: "Charlotte Amalie" });
+  assert.deepEqual(extraction.place, { city: "Tórshavn" });
   assert.equal(extraction.evidence.length, 3);
   assert.ok(extraction.evidence.every((q) => q.split(/\s+/).length < 15));
   assert.equal(extraction.evidence[1], "one two three four five six seven eight nine ten eleven twelve thirteen fourteen…");
-  assert.deepEqual(flags, ["target_unlisted:moon", "country_unlisted:VI"]);
+  assert.deepEqual(flags, ["target_unlisted:moon", "country_unlisted:FO"]);
+  // The US Virgin Islands are a country of their own in countries.json, as Puerto Rico and Guam are.
+  const vi = await extractIncident(input, new FakeLlm([answer({ place: { city: "Charlotte Amalie", country: "vi" } })]), ref);
+  assert.deepEqual(vi.extraction.place, { city: "Charlotte Amalie", country: "VI" });
 
   const lower = await extractIncident(input, new FakeLlm([answer({ place: { city: "Topeka", country: "us" } })]), ref);
   assert.deepEqual(lower.extraction.place, { city: "Topeka", country: "US" });

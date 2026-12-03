@@ -77,21 +77,32 @@ function wholeNumber(text: string): number | undefined {
 }
 
 /**
+ * Minutes, fractions allowed ("0.17" is ten seconds, as the prompt and the gold set have it), thousands separators
+ * too ("1,440"); undefined for anything else. A decimal comma isn't one: "0,17" is refused, not read as 17.
+ */
+function minutes(text: string): number | undefined {
+  const t = text.replace(/\s/g, "");
+  if (/^\d+(\.\d+)?$/.test(t)) return Number(t);
+  if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(t)) return Number(t.replace(/,/g, ""));
+  return undefined;
+}
+
+/**
  * The incident the form holds, or what is wrong with it. Counts become a number, null or nothing; blank optional
  * texts are left out. With `ref`, an agent that doesn't belong to the chosen cause is dropped.
  */
 export function inputFrom(form: FormState, ref?: FormReference): { input: IncidentInput; errors: string[] } {
   const errors: string[] = [];
-  const count = (field: "customers" | "duration_min", label: string): number | null | undefined => {
+  const count = (field: "customers" | "duration_min", label: string, parse: (text: string) => number | undefined, what: string): number | null | undefined => {
     const f = form[field];
     if (f.choice === "absent") return undefined;
     if (f.choice === "null") return null;
-    const n = wholeNumber(f.value);
-    if (n === undefined) errors.push(`${label}: a whole number, or "not reported" or "not checked"`);
+    const n = parse(f.value);
+    if (n === undefined) errors.push(`${label}: ${what}, or "not reported" or "not checked"`);
     return n;
   };
-  const customers = count("customers", "customers");
-  const duration = count("duration_min", "duration (minutes)");
+  const customers = count("customers", "customers", wholeNumber, "a whole number");
+  const duration = count("duration_min", "duration (minutes)", minutes, "a number of minutes (0.17 for ten seconds)");
   let deaths: number | undefined;
   if (form.deaths.trim() !== "") {
     deaths = wholeNumber(form.deaths);
@@ -159,7 +170,33 @@ export function withCountry(ref: FormReference, form: FormState, country: string
 /** Where a dragged pin lands: a manual point, to 5 decimal places (about a metre). The region never moves with it. */
 export function draggedTo(lat: number, lon: number): Geo {
   const round = (x: number) => Math.round(x * 1e5) / 1e5;
-  return { lat: round(lat), lon: round(lon), precision: "point", source: "manual" };
+  // MapLibre hands back an unwrapped longitude for a pin dropped across 180 from the map's centre.
+  const wrapped = ((((lon + 180) % 360) + 360) % 360) - 180;
+  return { lat: round(lat), lon: round(wrapped), precision: "point", source: "manual" };
+}
+
+/** A dragged or typed point, or the draft's own pin when it is back on it: the town's GeoNames point keeps its precision and id. */
+export function pointOrDraft(lat: number, lon: number, draftGeo: Geo | undefined): Geo {
+  const g = draggedTo(lat, lon);
+  return draftGeo && Math.abs(g.lat - draftGeo.lat) <= 1e-5 && Math.abs(g.lon - draftGeo.lon) <= 1e-5 ? draftGeo : g;
+}
+
+/** The draft's pin, compared by value: the page rebuilds the draft, as a new object, whenever the queue reloads. */
+export const isDraftPin = (geo: Geo | undefined, draftGeo: Geo | undefined): boolean =>
+  Boolean(geo && draftGeo && geo.lat === draftGeo.lat && geo.lon === draftGeo.lon && geo.precision === draftGeo.precision && geo.source === draftGeo.source);
+
+/** The place as the form compares it: the trimmed town and region, and the country. */
+export const placeKey = (p: { city: string; region: string; country: string }): string => JSON.stringify([p.city.trim(), p.region.trim(), p.country]);
+
+/**
+ * A town, region or country changed while the pin is still the draft's own, so the incident would be published at
+ * the old place (Springfield, Missouri's point under Springfield, Illinois). Refused until the pin is dragged or
+ * typed to the new place, or kept on purpose (EditForm: Ctrl+Enter again, for a spelling fix).
+ */
+export function placeErrors(form: FormState, draft: IncidentInput): string[] {
+  if (!draft.geo || form.geo?.source === "manual") return [];
+  if (placeKey(form) === placeKey({ city: draft.place.city ?? "", region: draft.place.region ?? "", country: draft.place.country })) return [];
+  return ["the town, region or country changed but the pin didn't: drag the pin to the new place, or type its point, or press Ctrl+Enter again to keep the pin where it is"];
 }
 
 /** The latitude and longitude fields, as typed. */

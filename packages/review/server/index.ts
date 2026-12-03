@@ -222,7 +222,7 @@ export function gitUserName(cwd: string): string {
 /**
  * The desk's options: the data folder, the repo's data/ or the one given by --data-dir <folder> (or
  * --data-dir=<folder>), from the folder the command was typed in: a copy, to try the desk without touching the real
- * queue; and --port <n> (4322 by default), to run a second desk. Any other argument is refused, so a typo can't
+ * queue; and --port <n> (4322 by default), to run a second desk, which needs a --data-dir of its own. Any other argument is refused, so a typo can't
  * quietly open the real data. Nor can a missing --: npm then keeps --data-dir <folder> for itself (it reaches the desk
  * only as the npm_config_data_dir variable, or leaves the bare folder as an argument).
  */
@@ -230,6 +230,7 @@ export function deskArgs(args: string[], root: string, cwd: string, env: Record<
   if (env.npm_config_data_dir !== undefined) throw new Error("npm took --data-dir for itself: put -- before --data-dir (npm run review -- --data-dir <folder>)");
   let dir: string | undefined;
   let port = PORT;
+  let portGiven = false;
   const valueOf = (arg: string, name: string, next: () => string | undefined) => {
     const value = arg === name ? next() : arg.slice(name.length + 1);
     if (value === undefined || value === "" || value.startsWith("-")) throw new Error(`${name} needs a ${name === "--port" ? "port" : "folder"}`);
@@ -242,10 +243,15 @@ export function deskArgs(args: string[], root: string, cwd: string, env: Record<
     } else if (arg === "--port" || arg.startsWith("--port=")) {
       const value = valueOf(arg, "--port", () => args[++i]);
       port = /^\d+$/.test(value) ? Number(value) : Number.NaN;
+      portGiven = true;
       if (!(port >= 1024 && port <= 65535)) throw new Error("--port needs a port from 1024 to 65535");
     } else {
       throw new Error(`Unknown argument "${arg}". The desk takes --data-dir <folder> and --port <n>, after a --: npm run review -- --data-dir <folder>`);
     }
+  }
+  // Two desks on one folder would overwrite each other's lines: each makes its own writes one at a time, not the other's.
+  if (portGiven && dir === undefined) {
+    throw new Error(`a second desk runs on a copy: add --data-dir <folder> (npm run review -- --port ${port} --data-dir <copy>). Name the repo's own data (--data-dir data) only when no other desk uses it`);
   }
   return { dataDir: dir === undefined ? join(root, "data") : resolve(cwd, dir), port };
 }

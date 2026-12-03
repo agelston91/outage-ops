@@ -1,6 +1,7 @@
 {
   "AL": { "name": "Albania", "aliases": ["albania"] },
   "AR": { "name": "Argentina", "aliases": ["argentina"] },
+  "AS": { "name": "American Samoa", "aliases": ["american samoa"] },
   "AT": { "name": "Austria", "aliases": ["austria"] },
   "AU": { "name": "Australia", "aliases": ["australia"], "region_names": { "tasmania": "TAS" } },
   "BB": { "name": "Barbados", "aliases": ["barbados"] },
@@ -38,6 +39,7 @@
   "LI": { "name": "Liechtenstein", "aliases": ["liechtenstein"] },
   "LK": { "name": "Sri Lanka", "aliases": ["sri lanka"] },
   "MA": { "name": "Morocco", "aliases": ["morocco"] },
+  "MP": { "name": "Northern Mariana Islands", "aliases": ["northern mariana islands"] },
   "MX": { "name": "Mexico", "aliases": ["mexico"] },
   "MY": { "name": "Malaysia", "aliases": ["malaysia"] },
   "NG": { "name": "Nigeria", "aliases": ["nigeria"] },
@@ -58,6 +60,7 @@
   "UA": { "name": "Ukraine", "aliases": ["ukraine"] },
   "US": { "name": "United States", "aliases": ["united states", "usa", "us", "united states of america"] },
   "VC": { "name": "Saint Vincent and the Grenadines", "aliases": ["saint vincent and the grenadines", "st. vincent", "st vincent", "saint vincent"] },
+  "VI": { "name": "U.S. Virgin Islands", "aliases": ["us virgin islands", "u.s. virgin islands", "united states virgin islands"] },
   "VN":{ "name": "Vietnam", "aliases": ["vietnam"] },
   "ZA": { "name": "South Africa", "aliases": ["south africa"] },
   "ZM": { "name": "Zambia", "aliases": ["zambia"] },

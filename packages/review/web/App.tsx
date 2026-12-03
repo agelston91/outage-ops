@@ -33,8 +33,8 @@ const KEYS: [string, string][] = [
   ["J / K", "next / previous card (or ↓ / ↑)"],
   ["A", "approve the card as it stands"],
   ["E", "edit the card, then approve it (Ctrl+Enter)"],
-  ["M, then 1–9", "merge the card into a published incident near it"],
-  ["R, then 1–5", "reject the card, or every marked card, with a reason"],
+  ["M, then 1–9", "merge the card into a published incident near it (R switches to the reasons)"],
+  ["R, then 1–5", "reject the card, or every marked card, with a reason (M switches to the merge list)"],
   ["X", "mark or unmark the card and go to the next, to reject several at once"],
   ["O", "open the first article"],
   ["F", "show news and tips, the leads, or all"],
@@ -213,6 +213,11 @@ export function App() {
   /** M: the merge list, the published incidents near the card. */
   const startMerge = () => {
     if (!current || sending.current) return;
+    // As for A: a chord typed again while the last decision saved mustn't act on the card that slid in.
+    if (!shownLongEnough(clock.current, cardKey(current), performance.now())) {
+      setStatus("That card has only just appeared: read it, then press M again.");
+      return;
+    }
     const g = current.geocode.geo;
     const date = current.extraction.date;
     if (!g || !date) {
@@ -256,8 +261,13 @@ export function App() {
 
   const startReject = () => {
     if (!current || sending.current) return;
-    setHelp(false);
     const bulk = marked.size > 0;
+    // The card on screen only: a bulk reject acts on the marked cards, each marked after the same wait.
+    if (!bulk && !shownLongEnough(clock.current, cardKey(current), performance.now())) {
+      setStatus("That card has only just appeared: read it, then press R again.");
+      return;
+    }
+    setHelp(false);
     choosing.current = startClock("choosing", performance.now(), document.visibilityState === "visible");
     setRejecting({ qids: bulk ? [...marked.keys()] : [current.qid], bulk, key: cardKey(current) });
   };
@@ -325,7 +335,15 @@ export function App() {
     editing
       ? {}
       : merging
-        ? { ...digits(doMerge), Escape: () => setMerging(null) }
+        ? {
+            ...digits(doMerge),
+            // R and M switch between the two lists, so the digit that follows goes where the reviewer chose.
+            r: () => {
+              setMerging(null);
+              startReject();
+            },
+            Escape: () => setMerging(null),
+          }
         : rejecting
       ? {
           "1": () => doReject(1),
@@ -333,6 +351,10 @@ export function App() {
           "3": () => doReject(3),
           "4": () => doReject(4),
           "5": () => doReject(5),
+          m: () => {
+            setRejecting(null);
+            startMerge();
+          },
           Escape: () => setRejecting(null),
         }
       : {

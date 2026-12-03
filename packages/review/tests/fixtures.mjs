@@ -45,6 +45,13 @@ export const ITEMS = {
   // Left undecided: the keys test opens and closes the form and the merge list on it.
   spare: item({ n: 7, title: "Test fixture: spare card for the keys test", agent: "raccoon", city: "Springfield", at: SPRINGFIELD, created: "2026-12-02T10:00:00Z" }),
   duplicate: item({ n: 6, title: "Test fixture: squirrel outage hits Springfield again", city: "Springfield", at: { lat: 39.81, lon: -89.65 }, created: "2026-12-02T04:00:00Z", customers: 3500 }),
+  // Near the Shelbyville incident: M then R then 1 rejects the first, R then M then 1 merges the second.
+  mergeThenReject: item({ n: 8, title: "Test fixture: owl blamed for Shelbyville outage", agent: "bird", city: "Shelbyville", at: SHELBYVILLE, created: "2026-12-02T03:00:00Z" }),
+  rejectThenMerge: item({ n: 9, title: "Test fixture: hawk blamed for Shelbyville outage", agent: "bird", city: "Shelbyville", at: SHELBYVILLE, created: "2026-12-02T02:00:00Z" }),
+  // The town misspelled, the pin right: fixed by typing, the pin kept.
+  misspelled: item({ n: 10, title: "Test fixture: squirrel outage in Springfeld", city: "Springfeld", at: SPRINGFIELD, created: "2026-12-02T01:00:00Z" }),
+  // Left undecided: the test of keys pressed as a card appears switches to it.
+  spare2: item({ n: 11, title: "Test fixture: second spare card", agent: "raccoon", city: "Springfield", at: SPRINGFIELD, created: "2026-12-02T00:30:00Z" }),
 };
 
 const springfieldIncident = (id, over) => ({
@@ -79,4 +86,16 @@ export const INCIDENTS = [
     updated: "2026-11-30T12:00:00Z",
   }),
   springfieldIncident("cs1-0999", { sources: [{ url: "https://cs1.example/springfield", title: "Test fixture: archive row in Springfield" }], origin: "cs1", cs1_row: 1000 }),
+  springfieldIncident("20261130-b00002", {
+    title: "Test fixture: bird outage in Shelbyville",
+    agent: "bird",
+    place: { city: "Shelbyville", region: "IL", country: "US" },
+    geo: { ...SHELBYVILLE, precision: "city", source: "geonames" },
+    customers: 800,
+    sources: [{ url: "https://old.example/shelbyville", title: "Test fixture: bird outage in Shelbyville" }],
+    origin: "intake",
+    reviewed_by: "Ann",
+    added: "2026-11-30T12:00:00Z",
+    updated: "2026-11-30T12:00:00Z",
+  }),
 ];

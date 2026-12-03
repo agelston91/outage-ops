@@ -36,7 +36,8 @@ export function PinMap({ geo, mapStyle, onDrag }: Props) {
     marker.getElement().setAttribute("aria-label", "The outage's pin: drag it to where the outage was");
     marker.getElement().dataset.testid = "pin";
     marker.on("dragend", () => {
-      const p = marker.getLngLat();
+      // wrap(): a pin dropped across 180 from the map's centre comes back unwrapped (-185.2 for Auckland).
+      const p = marker.getLngLat().wrap();
       dragged.current(p.lat, p.lng);
     });
     pin.current = marker;
@@ -50,7 +51,12 @@ export function PinMap({ geo, mapStyle, onDrag }: Props) {
   }, [mapStyle]);
 
   useEffect(() => {
-    if (geo && pin.current) pin.current.setLngLat([geo.lon, geo.lat]);
+    if (!geo || !pin.current) return;
+    pin.current.setLngLat([geo.lon, geo.lat]);
+    // A typed or pasted point off the map is brought into view, so the reviewer sees where it is (a dragged pin
+    // is always in view, so a drag never moves the map).
+    const m = map.current;
+    if (m && !m.getBounds().contains([geo.lon, geo.lat])) m.jumpTo({ center: [geo.lon, geo.lat], zoom: Math.max(m.getZoom(), 10) });
   }, [geo?.lat, geo?.lon]);
 
   return <div className="pin-map" ref={box} data-testid="pin-map" />;

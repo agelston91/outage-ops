@@ -166,6 +166,78 @@ test("a typed point that doesn't parse stops the approve with a reason, and a pa
   await expect(form.getByLabel("Latitude")).toHaveValue("40.1");
   await expect(form.getByLabel("Longitude")).toHaveValue("-89.9");
   await expect(form.getByText("point, manual")).toBeVisible();
+  // About 40 km from the card's town, off the map at its zoom: the map follows the point.
+  await expect
+    .poll(async () => {
+      const [m, p] = [await form.getByTestId("pin-map").boundingBox(), await page.getByTestId("pin").boundingBox()];
+      return Boolean(m && p && p.x >= m.x && p.x + p.width <= m.x + m.width && p.y >= m.y && p.y + p.height <= m.y + m.height);
+    })
+    .toBe(true);
+  // A count that isn't a number shows no number in its box.
+  await form.getByRole("radio", { name: "not reported" }).first().check();
+  await expect(form.getByLabel("Customers: the number")).toHaveValue("");
   await page.keyboard.press("Escape");
   await expect(form).toHaveCount(0);
+});
+
+test("in the merge list R switches to the reasons, and in the reasons M switches to the merge list: the digit goes where the reviewer chose", async ({ page }) => {
+  const shelbyville = () => (incidentFiles("11").find((i) => i.id === "20261130-b00002") as { sources: { url: string }[] }).sources.map((s) => s.url);
+  const owl = "Test fixture: owl blamed for Shelbyville outage";
+  await show(page, owl);
+  await page.keyboard.press("m");
+  const list = page.getByRole("dialog", { name: "Merge into a published incident" });
+  await expect(list.locator("ol li").first()).toContainText("20261130-b00002");
+  await page.keyboard.press("r");
+  await expect(list).toHaveCount(0);
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toContainText("Reject this card");
+  await page.keyboard.press("1");
+  await expect(status(page)).toContainText("Rejected: not an outage report.");
+  expect(shelbyville(), "nothing merged").toEqual(["https://old.example/shelbyville"]);
+  const hawk = "Test fixture: hawk blamed for Shelbyville outage";
+  await show(page, hawk);
+  await page.keyboard.press("r");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toBeVisible();
+  await page.keyboard.press("m");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toHaveCount(0);
+  await expect(list.locator("ol li").first()).toContainText("20261130-b00002");
+  await page.keyboard.press("1");
+  await expect(status(page)).toContainText("Merged into 20261130-b00002.");
+  expect(shelbyville()).toEqual(["https://old.example/shelbyville", "https://news9.example/story-9"]);
+  expect(reviewLines().some((l) => l.decision === "reject" && (l.articles as { title: string }[])[0]?.title === hawk), "and nothing rejected").toBe(false);
+});
+
+test("a town fixed without moving the pin is asked about, and Ctrl+Enter again keeps the pin; a doubled E types nothing", async ({ page }) => {
+  const title = "Test fixture: squirrel outage in Springfeld";
+  await show(page, title);
+  await page.keyboard.press("e");
+  const form = page.getByRole("form", { name: "Edit, then approve" });
+  await expect(form).toBeVisible();
+  // The focus stays on the card, not in the headline, so a second E has nowhere to type.
+  await page.keyboard.press("e");
+  await expect(form.getByLabel("Headline", { exact: true })).toHaveValue(title);
+  await form.getByLabel("Town or city").fill("Springfield");
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await expect(form.getByRole("alert")).toContainText("changed but the pin didn't");
+  await form.getByLabel("Town or city").press("Control+Enter");
+  await expect(status(page)).toContainText("Approved as 20261201-");
+  const incident = incidentFiles("12").find((i) => i.title === title) as { place: { city: string }; geo: { precision: string; source: string; lat: number } };
+  expect(incident.place.city).toBe("Springfield");
+  expect(incident.geo).toMatchObject({ precision: "city", source: "geonames", lat: 39.80172 });
+});
+
+test("M and R wait, as A and X do, until a card has been on screen for a moment", async ({ page }) => {
+  await show(page, "Test fixture: spare card for the keys test");
+  // Each key right after a card appears: a click, then the key.
+  await page.getByRole("button", { name: "Test fixture: second spare card" }).click();
+  await page.keyboard.press("m");
+  await expect(status(page)).toContainText("only just appeared: read it, then press M again");
+  await expect(page.getByRole("dialog", { name: "Merge into a published incident" })).toHaveCount(0);
+  await page.getByRole("button", { name: "Test fixture: spare card for the keys test" }).click();
+  await page.keyboard.press("r");
+  await expect(status(page)).toContainText("only just appeared: read it, then press R again");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toHaveCount(0);
+  await page.waitForTimeout(450);
+  await page.keyboard.press("r");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toBeVisible();
+  await page.keyboard.press("Escape");
 });

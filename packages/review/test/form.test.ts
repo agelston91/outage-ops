@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { IncidentInput } from "@oo/schema";
-import { agentsFor, draggedTo, formFrom, inputFrom, pointErrors, pointFrom, regionsFor, splitPair, withCountry } from "../web/form.ts";
+import { agentsFor, draggedTo, formFrom, inputFrom, placeErrors, pointErrors, pointFrom, pointOrDraft, regionsFor, splitPair, withCountry } from "../web/form.ts";
 import type { FormReference } from "../web/form.ts";
 
 const draft: IncidentInput = {
@@ -126,4 +126,42 @@ test("approving with a typed point that doesn't parse, or doesn't match the pin,
   assert.match(pointErrors({ lat: "40.1, -89.9", lon: "-95.94043" }, geo).join(" "), /latitude and longitude: two numbers/);
   assert.match(pointErrors({ lat: "40.1", lon: "-89.9" }, geo).join(" "), /don't match the pin/);
   assert.match(pointErrors({ lat: "", lon: "" }, undefined).join(" "), /drag the pin, or type/);
+});
+
+test("a duration can be a fraction of a minute, as the schema, the prompt and the gold set have it", () => {
+  for (const minutes of [0.17, 3.67, 90]) {
+    const form = formFrom({ ...draft, duration_min: minutes });
+    assert.deepEqual(inputFrom(form), { input: { ...draft, duration_min: minutes }, errors: [] }, `${minutes} round-trips`);
+  }
+  const form = formFrom(draft);
+  assert.equal(inputFrom({ ...form, duration_min: { choice: "number", value: " 1,234.5 " } }).input.duration_min, 1234.5);
+  assert.match(inputFrom({ ...form, duration_min: { choice: "number", value: "0,17" } }).errors.join(" "), /duration \(minutes\): a number of minutes/, "a decimal comma isn't read as 17");
+  assert.match(inputFrom({ ...form, duration_min: { choice: "number", value: "-5" } }).errors.join(" "), /duration/);
+  assert.match(inputFrom({ ...form, customers: { choice: "number", value: "4,000.5" } }).errors.join(" "), /customers/, "customers stay whole");
+});
+
+test("a changed town, region or country with the draft's pin still in place is refused until the pin moves or is kept", () => {
+  // Springfield with no region: the geocoder took Missouri's; the story is about Illinois.
+  const springfield: IncidentInput = { ...draft, place: { city: "Springfield", country: "US" }, geo: { lat: 37.21533, lon: -93.29824, precision: "city", source: "geonames", geonames_id: 4409896 } };
+  const form = formFrom(springfield);
+  assert.deepEqual(placeErrors(form, springfield), [], "nothing changed");
+  const toIllinois = { ...form, region: "IL" };
+  assert.match(placeErrors(toIllinois, springfield).join(" "), /changed but the pin didn't.*Ctrl\+Enter again to keep the pin/);
+  assert.deepEqual(placeErrors({ ...toIllinois, geo: draggedTo(39.80172, -89.64371) }, springfield), [], "moved to the new place");
+  assert.match(placeErrors({ ...form, city: "Branson" }, springfield).join(" "), /changed but the pin didn't/);
+  assert.match(placeErrors({ ...form, country: "CA" }, springfield).join(" "), /changed but the pin didn't/);
+  assert.deepEqual(placeErrors({ ...form, city: " Springfield " }, springfield), [], "spaces aren't a change");
+  const unplaced = { ...draft, geo: undefined };
+  delete unplaced.geo;
+  assert.deepEqual(placeErrors({ ...formFrom(unplaced), city: "Lincoln" }, unplaced), [], "no draft pin: the point check asks for one");
+});
+
+test("a dragged pin's longitude is wrapped into -180 to 180, and a point back on the draft's is the draft's own", () => {
+  assert.equal(draggedTo(-36.85, -185.2).lon, 174.8, "dropped across 180 from the map's centre");
+  assert.equal(draggedTo(-16.8, 539.9).lon, 179.9);
+  const geo = draft.geo as NonNullable<IncidentInput["geo"]>;
+  assert.equal(pointOrDraft(41.25626, -95.94043, geo), geo, "the draft's point keeps its precision, source and GeoNames id");
+  assert.equal(pointOrDraft(41.256264, -95.940432, geo), geo, "within the 5 places a point is rounded to");
+  assert.deepEqual(pointOrDraft(41.3, -95.94043, geo), draggedTo(41.3, -95.94043));
+  assert.deepEqual(pointOrDraft(41.3, -95.9, undefined), draggedTo(41.3, -95.9));
 });

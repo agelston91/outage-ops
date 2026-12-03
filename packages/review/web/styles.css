@@ -253,6 +253,10 @@ kbd {
 .edit input[type="radio"] {
   width: auto;
 }
+/* A count's number box while the answer is "not reported" or "not checked": plainly not in use. */
+.edit input:disabled {
+  opacity: 0.5;
+}
 .edit fieldset {
   border: 1px solid var(--line);
   border-radius: 4px;
