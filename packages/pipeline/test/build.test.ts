@@ -4,10 +4,10 @@ import { tmpdir } from "node:os";
 import { join, relative, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { gzipSync } from "node:zlib";
 import { CAUSES } from "@oo/schema";
 import { countField, csvField } from "../src/build/csv.ts";
 import { usFederalHoliday } from "../src/build/holidays.ts";
+import { measureMapData } from "../src/build/scale.ts";
 import { buildSiteData } from "../src/build/site-data.ts";
 import type { BuildOptions } from "../src/build/site-data.ts";
 import { listJsonFiles } from "../src/validate.ts";
@@ -65,7 +65,7 @@ function parseCsv(text: string): string[][] {
 
 test("the fixture gives index.json a total of 4 across two years; merged and retracted are left out", async () => {
   const { summary, outDir } = await build();
-  assert.deepEqual(summary, { total: 4, years: 2, warnings: [] });
+  assert.deepEqual(summary, { total: 4, years: 2, warnings: [], scale: measureMapData(outDir) });
   assert.deepEqual(readJson(outDir, "index.json"), {
     asOf: "2026-12-01T05:41:00Z",
     total: 4,
@@ -273,8 +273,6 @@ test("on the real data, the stats count every published incident, and the archiv
   assert.equal(archive.filter((i) => i.fire === true).length, 154, "the archive's fires");
   assert.equal(deaths(archive), 8, "the archive's deaths");
   assert.ok(existsSync(join(outDir, "years/1937.geojson")));
-  assert.deepEqual(summary.warnings, []);
-  // T2.7: the map loads whole year files, so the largest must stay under 1 MB gzipped.
-  const gzipped = readdirSync(join(outDir, "years")).map((f) => gzipSync(readFileSync(join(outDir, "years", f))).length);
-  assert.ok(Math.max(...gzipped) < 1_000_000, `largest year file is ${Math.max(...gzipped)} bytes gzipped`);
+  // Size only warns (T5.3), so the archive's growth never fails this test.
+  assert.equal(summary.scale.incidents, published.length);
 });

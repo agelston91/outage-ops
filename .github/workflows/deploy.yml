@@ -36,11 +36,23 @@ jobs:
       - run: npm run check
       - run: npm run validate
       - name: Build
-        run: npm run build
+        id: build
+        # Timed for the size table: 600 s is our own budget for the build (T5.3).
+        run: |
+          start="${SECONDS}"
+          npm run build
+          echo "seconds=$((SECONDS - start))" >> "$GITHUB_OUTPUT"
         env:
           # The Pages address, with the repository's path for a project site (https://<owner>.github.io/<repo>/).
           SITE_URL: ${{ steps.pages.outputs.base_url }}/
           PUBLIC_REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+      - name: Size of the map data and the site (docs/runbook.md, Deploy)
+        # The last step before the upload, so it measures everything that ships. Its table goes to the run's summary,
+        # with a warning for each measure that has a limit at 80% of it or more; size never fails a deploy (T5.3).
+        continue-on-error: true
+        env:
+          BUILD_SECONDS: ${{ steps.build.outputs.seconds }}
+        run: node packages/pipeline/src/build/scale.ts --dist packages/site/dist --build-seconds "${BUILD_SECONDS}"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: packages/site/dist
@@ -56,9 +68,26 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     outputs:
       page_url: ${{ steps.deployment.outputs.page_url }}
+    # Shell only around the deployment: this job runs no npm code.
     steps:
+      - name: Start the clock
+        id: clock
+        run: echo "start=$(date +%s)" >> "$GITHUB_OUTPUT"
       - id: deployment
         uses: actions/deploy-pages@v5
+      - name: Pages deployment time (docs/runbook.md, Deploy)
+        # Pages allows a deployment 10 minutes: this warns from 8 (T5.3), and reports even when the deployment failed.
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        env:
+          START: ${{ steps.clock.outputs.start }}
+        run: |
+          now="$(date +%s)"
+          seconds=$((now - START))
+          echo "Pages deployment: ${seconds} s of 600" >> "$GITHUB_STEP_SUMMARY"
+          if [ "${seconds}" -ge 480 ]; then
+            echo "::warning title=Size::The Pages deployment took ${seconds} s of the 600 s Pages allows (T5.3; docs/runbook.md, Deploy)."
+          fi
 
   check:
     needs: deploy
