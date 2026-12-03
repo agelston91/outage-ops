@@ -34,6 +34,8 @@ Version 1 is the archive site plus live news intake, with a person approving eve
 
 **Not in v1:** live utility outage feeds; social-media monitoring; telecom and internet outages unless a power outage caused them; accounts, comments, apps, forecasts.
 
+**After Milestone 2** (decided with the owner, 3 December 2026): the U.S. Department of Energy's Form DOE-417 reports, kept apart from our own data: a "DOE reports (US)" map layer, off by default, and an `/official/` page, with each link to a news incident confirmed at the desk, and the reports never counted in our totals; no EAGLE-I (T5.4). A power-grid layer of the lines, cables, substations and plants OpenStreetMap volunteers have mapped in the US and Canada, served from GitHub Pages, off by default, with no labels, and rebuilt every quarter (T5.5).
+
 **Anti-goals:** a confident map of mistakes; republished article text or photos; anything that reads as CyberSquirrel1 itself or as endorsed by its authors; restricted (CEII) or other non-public grid data; depending on one free service.
 
 ## Approach
@@ -122,7 +124,7 @@ Each agent belongs to exactly one cause in `data/reference/agents.json`, so a sq
 2. Live coverage at launch: start with the US and Canada.
 3. Who reviews, and when: two named reviewers and a daily 20-minute slot.
 4. Telecom and internet outages: out of scope unless a power outage caused them.
-5. Auto-publishing: not until T5.2's accuracy gate is met.
-6. Eaton rows: leads only, after a rights check.
+5. Auto-publishing: not until T5.2's gate is met. Its bar was set on 3 December 2026: at least 95% approved unchanged, over at least four weeks and at least 100 qualifying decisions. How qualifying items reach the map is decided when the gate is met (T5.2b).
+6. Eaton rows: the animal rows only, as leads, on the owner's own reading, with no letter (decided 3 December 2026; T5.6).
 7. Accounts and keys: GitHub, a Claude API key with a monthly budget, archive.org keys.
-8. Write to Space Rogue before launch, as a courtesy.
+8. Dropped by the owner on 3 December 2026 (it was: write to Space Rogue before launch, as a courtesy).
