@@ -122,7 +122,8 @@ export function makeHttp(opts: HttpOptions): HttpGet {
       } catch (error) {
         // The caller's own cancel is passed through as it is; a body over the cap won't shrink on retry.
         if (caller?.aborted) throw caller.reason;
-        if (error instanceof TooLarge) throw error;
+        // A refused address (guard.ts) is refused again on every try.
+        if (error instanceof TooLarge || (error as Error).name === "BlockedAddress") throw error;
         if (attempt >= retries) throw new Error(`${hostOf(url)}: ${reason(error)} after ${attempt + 1} tries`, { cause: error });
         await pause(retryAfterMs * 2 ** attempt, caller);
         continue;
