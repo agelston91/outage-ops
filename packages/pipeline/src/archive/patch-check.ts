@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { isDeepStrictEqual } from "node:util";
 import { stableJson } from "../json.ts";
 import { isMainModule } from "../main.ts";
-import { archiveOf, formatArchiveCsv, isDue, isTime, parseArchiveCsv, snapshotTimestamp } from "./overrides.ts";
+import { archiveOf, formatArchiveCsv, isDue, isTime, parseArchiveCsv, snapshotTimestamp, storySince } from "./overrides.ts";
 import type { Archive, ArchiveLine } from "./overrides.ts";
 
 /** How far ahead of the check's own clock a run's `checked` may be: the two jobs' clocks, a few minutes apart at most. */
@@ -28,7 +28,7 @@ const withoutArchives = (i: Json) => ({ ...i, sources: Array.isArray(i.sources) 
 
 /**
  * Why a source's new archive field isn't one a run writes, or undefined when it is. A run never tries a #! link, writes
- * only a source that is due (isDue, given the incident's `added`: never a Y, a new story's N an hour after its check,
+ * only a source that is due (isDue, given storySince(incident): never a Y, a new story's N an hour after its check,
  * any other result a month after), and stamps `checked` with its own clock.
  */
 function notOurs(source: Json, before: unknown, now: number, added: string | undefined): string | undefined {
@@ -124,7 +124,8 @@ export function checkArchivePatch(from: string, git: Git = realGit, now: number 
     }
     const cs1 = /\/cs1-(\d{4})\.json$/.exec(path);
     const old = sourcesOf(before);
-    const added = typeof after.added === "string" ? after.added : undefined;
+    // As the run counts it: from the incident's approval or a later merge (an archive write moves neither).
+    const added = storySince(after);
     sourcesOf(after).forEach((source, k) => {
       if (isDeepStrictEqual(source.archive, old[k]?.archive)) return;
       const why = notOurs(source, old[k]?.archive, now, added);

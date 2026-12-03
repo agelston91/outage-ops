@@ -57,6 +57,16 @@ export const NEW_STORY_MS = 2 * 86_400_000;
 /** How soon such an N is due again: the next run (runs are six hours apart), never twice in one run. */
 export const RETRY_SOON_MS = 3_600_000;
 
+/**
+ * When an incident last became new on the site: the later of its `added` (approved) and `updated` (a merge added a
+ * source to it, say; archive writes touch neither), so a source merged into an older incident gets the new story's
+ * retry too. Archive rows have neither: undefined.
+ */
+export function storySince(i: { added?: unknown; updated?: unknown }): string | undefined {
+  const times = [i.added, i.updated].filter((t): t is string => typeof t === "string" && Number.isFinite(Date.parse(t)));
+  return times.sort((a, b) => Date.parse(b) - Date.parse(a))[0];
+}
+
 /** Whether this N was checked in its story's first two days on the site (NEW_STORY_MS), so the next run tries it again. */
 export function soonAgain(archive: Archive | undefined, added: string | undefined): boolean {
   if (archive?.status !== "N" || !archive.checked || added === undefined) return false;

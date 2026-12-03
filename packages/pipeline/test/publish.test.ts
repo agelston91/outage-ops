@@ -326,7 +326,7 @@ test("publish never commits a deleted incident file or a change to the archive a
   assert.equal(await publish([], deps), 1);
   assert.match(
     printed.at(-1) ?? "",
-    /^publish: some changes under data\/ are never published, so nothing was committed \(data\/ is unstaged again\): D data\/incidents\/2026\/12\/20261202-aaaaaa\.json, A data\/raw\/cs1\/CyberSquirrel-map_data\.csv\. Incident files are never deleted/,
+    /^publish: some changes under data\/ are never published, so nothing was committed \(data\/ is unstaged again\): 1 deleted incident file and 1 change under data\/raw\/cs1\/ \(D data\/incidents\/2026\/12\/20261202-aaaaaa\.json, A data\/raw\/cs1\/CyberSquirrel-map_data\.csv\)\. Incident files are never deleted/,
   );
   assert.equal(w.s.git(w.reviewer, "diff", "--cached", "--name-only").trim(), "", "nothing left staged");
   assert.equal(w.s.git(w.reviewer, "log", "-1", "--format=%s").trim(), "Seed");
@@ -353,7 +353,7 @@ test("when the rebase stops on decided queue files and something else, the advic
   assert.equal(await publish([], deps), 1);
   assert.match(
     printed.at(-1) ?? "",
-    /Resolve it by hand: git pull --rebase --autostash -X no-renames, then git rm data\/queue\/q-0000000001\.json \(your decisions stand\), fix data\/incidents\/2026\/12\/20261202-aaaaaa\.json and git add it, git rebase --continue, then npm run publish again\.$/,
+    /Resolve it by hand: git pull --rebase --autostash -X no-renames, then git rm data\/queue\/q-0000000001\.json when the rebase stops on it \(your decisions stand\), fix data\/incidents\/2026\/12\/20261202-aaaaaa\.json and git add it, git rebase --continue, then npm run publish again\.$/,
   );
 });
 
@@ -394,4 +394,51 @@ test("a push refused every time says so once, without promising another try", as
   assert.match(fails[2] ?? "", /^Push 3 of 3 failed \(! \[rejected\] HEAD -> main \(fetch first\); error: failed to push some refs to .*\)\.$/);
   assert.doesNotMatch(fails[2] ?? "", /trying again/, "the last one promises nothing");
   assert.equal(raced.printed.at(-1), "publish: the push failed 3 times; your commit is still on main. Run npm run publish again.");
+});
+
+test("a long list of refused changes is cut to five, with the count of each kind, so the first words stay on screen", async () => {
+  const w = world();
+  // As an interrupted npm run migrate:cs1 leaves them: incident files gone, committed earlier or not.
+  for (let n = 1; n <= 6; n++) w.s.write(w.reviewer, `data/incidents/2026/12/2026120${n}-bbbbb${n}.json`, '{\n  "title": "x"\n}\n');
+  w.s.git(w.reviewer, "add", "data");
+  w.s.git(w.reviewer, "commit", "--quiet", "-m", "Six incidents");
+  rmSync(join(w.reviewer, "data/incidents"), { recursive: true, force: true });
+  w.s.write(w.reviewer, "data/raw/cs1/CyberSquirrel-map_data.csv", "saved again by a spreadsheet\n");
+  const { deps, printed } = using(w);
+  assert.equal(await publish([], deps), 1);
+  const line = printed.at(-1) ?? "";
+  assert.match(line, /^publish: some changes under data\/ are never published, so nothing was committed \(data\/ is unstaged again\): 7 deleted incident files and 1 change under data\/raw\/cs1\/ \(/);
+  assert.match(line, /, and 3 more\)\./);
+  assert.ok(line.length < 1200, `${line.length} characters`);
+});
+
+test("with two unpushed commits, the advice names a queue file the earlier one decided as well", async () => {
+  const w = world();
+  // An earlier publish's commit that never got pushed (its fetch failed), then the day's next one.
+  decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
+  w.s.git(w.reviewer, "add", "--all", "data");
+  w.s.git(w.reviewer, "commit", "--quiet", "-m", "Publish: earlier");
+  // Meanwhile intake added to that card, and changed the incident this publish changes too.
+  w.intake(() => {
+    w.s.write(w.bot, "data/queue/q-0000000001.json", queueItem("q-0000000001", ["https://a.example.com/1", "https://a.example.com/late"]));
+    w.s.write(w.bot, INCIDENT, '{\n  "title": "Squirrel cuts power to 900"\n}\n');
+  });
+  w.s.write(w.reviewer, INCIDENT, '{\n  "title": "Squirrel cuts power to 1,200"\n}\n');
+  const { deps, printed } = using(w);
+  assert.equal(await publish([], deps), 1);
+  const advice = printed.at(-1) ?? "";
+  assert.ok(advice.includes("git rm data/queue/q-0000000001.json when the rebase stops on it (your decisions stand)"), advice);
+  assert.ok(advice.includes(`fix ${INCIDENT} and git add it`), advice);
+});
+
+test("a decided queue file left unmerged by a pull's autostash is named with git rm, which keeps the decision", async () => {
+  const w = world();
+  decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
+  w.intake(() => w.s.write(w.bot, "data/queue/q-0000000001.json", queueItem("q-0000000001", ["https://a.example.com/1", "https://a.example.com/late"])));
+  // A pull with --autostash fast-forwards, then can't put the deletion back over intake's change.
+  w.s.run(w.reviewer, ["pull", "--rebase", "--autostash", "-X", "no-renames"]);
+  assert.match(w.s.git(w.reviewer, "status", "--porcelain"), /^(UD|DU) data\/queue\/q-0000000001\.json$/m);
+  const { deps, printed } = using(w);
+  assert.equal(await publish([], deps), 1);
+  assert.match(printed.at(-1) ?? "", /git rm data\/queue\/q-0000000001\.json \(your decision stands\)/);
 });

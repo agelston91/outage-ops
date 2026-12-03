@@ -20,7 +20,7 @@ import type { HttpGet } from "../intake/types.ts";
 import { stableJson } from "../json.ts";
 import { isMainModule } from "../main.ts";
 import { listJsonFiles } from "../validate.ts";
-import { NEW_STORY_MS, RETRY_AFTER_MS, RETRY_SOON_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, soonAgain, upsertLine } from "./overrides.ts";
+import { NEW_STORY_MS, RETRY_AFTER_MS, RETRY_SOON_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, soonAgain, storySince, upsertLine } from "./overrides.ts";
 import type { Archive, RunStatus } from "./overrides.ts";
 import { CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
 import type { CaptureStatus, IaKeys } from "./wayback.ts";
@@ -109,10 +109,12 @@ function dueSources(dataDir: string, now: number): Due[] {
     if (!parsed.success) throw new Error(`${relative(dataDir, file).split(sep).join("/")} is not a valid incident: run npm run validate`);
     const i: Incident = parsed.data;
     if (i.status !== "published") continue;
+    // A new story's retry counts from its approval, or from a later merge (storySince).
+    const since = storySince(i);
     i.sources.forEach((s, index) => {
       // A #! link's story is in its fragment, which the browser keeps: the Wayback Machine would copy the site's front
       // page, and a Y would link to it for good. The source keeps the code it has.
-      if (s.url === undefined || s.url.includes("#!") || !isDue(s.archive, now, i.added)) return;
+      if (s.url === undefined || s.url.includes("#!") || !isDue(s.archive, now, since)) return;
       due.push({
         file,
         id: i.id,
@@ -123,7 +125,7 @@ function dueSources(dataDir: string, now: number): Due[] {
         ...(s.archive ? { archive: s.archive } : {}),
         date: i.date,
         ...(s.published ? { published: s.published } : {}),
-        ...(i.added ? { added: i.added } : {}),
+        ...(since ? { added: since } : {}),
       });
     });
   }

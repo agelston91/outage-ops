@@ -182,8 +182,8 @@ const decoded = (s: string) => {
 };
 
 /**
- * A link as two are compared: the host without a leading www., m. or amp.; the path decoded and lower-cased, without
- * trailing slashes or an amp segment (/amp/... or .../amp); the query without NOT_THE_STORY pairs, in order.
+ * A link as two are compared: the host without a leading www., m., mobile. or amp.; the path decoded and lower-cased,
+ * without trailing slashes or an amp segment (/amp/... or .../amp); the query without NOT_THE_STORY pairs, in order.
  */
 function linkParts(s: string) {
   if (!URL.canParse(s)) return undefined;
@@ -196,30 +196,53 @@ function linkParts(s: string) {
     .filter((pair) => pair !== "" && !NOT_THE_STORY.test(decoded(pair.split("=", 1)[0] ?? "")) && pair.toLowerCase() !== "outputtype=amp")
     .sort()
     .join("&");
-  return { host: u.hostname.replace(/^(www|m|amp)\./, ""), port: u.port, path, query };
+  return { host: u.hostname.replace(/^(www|m|mobile|amp)\./, ""), port: u.port, path, query };
+}
+
+/** Query keys a redirector link (Google's /url?…&url=<target>, a site's ?targetUrl=<target>) puts its target under. */
+const TARGET_KEY = /^(url|u|q|target|targeturl|dest|destination|redirect)$/i;
+/** The http(s) link a redirector link points to, or undefined for an ordinary link. */
+function redirectTarget(url: string): string | undefined {
+  if (!URL.canParse(url)) return undefined;
+  for (const [key, value] of new URL(url).searchParams) {
+    if (TARGET_KEY.test(key) && /^https?:\/\//i.test(value) && URL.canParse(value)) return value;
+  }
+  return undefined;
 }
 
 /**
  * Whether a capture of `final`, where SPN2 landed after following the link `url`'s redirects, is a copy of the story
- * the headline `title` names. It is when `final` is the link itself (linkParts: its scheme, the host's www., m. or
- * amp., trailing slashes, an amp segment, tracking parameters, the order of its query and the case of its path
- * aside) or that page with a slug added (/article/50123 to /article/50123/squirrel-causes-outage). Elsewhere, it is
- * when its path carries the headline's words (distinctiveWords: two of them, or the one there is): a WordPress
- * /?p=<id> link's permalink, a slug renamed, a site moved. It never is the site's front page or a section above the
- * link, where a redirect sends a story that is gone: the snapshot link would replay that redirect, so a run gives
- * it N, never a Y.
+ * the headline `title` names. It is when `final` is the link itself (linkParts: its scheme, the host's www., m.,
+ * mobile. or amp., trailing slashes, an amp segment, tracking parameters, the order of its query and the case of its
+ * path aside), that page with a slug added (/article/50123 to /article/50123/squirrel-causes-outage), or the same
+ * address on another host (twitter.com to x.com: a site that moved). A redirector link is judged by its target.
+ * Elsewhere, it is when a slug in its path, a segment of three words or more, carries the headline's words
+ * (distinctiveWords: two of them, or the one there is): a WordPress /?p=<id> link's permalink, a renamed slug, a
+ * story moved within its site. Sections, towns, tags and searches have segments of one or two words, so a page of
+ * theirs never counts, nor does the site's front page or a section above the link, where a redirect sends a story
+ * that is gone: the snapshot link would replay that redirect, so a run gives it N, never a Y. One limit stays: a
+ * WordPress site that guesses a missing post's address (/slug/ to /slug-2/) can't be told from a renamed slug.
  */
 export function sameStory(url: string, final: string, title = ""): boolean {
+  const target = redirectTarget(url);
+  if (target && target !== url && sameStory(target, final, title)) return true;
   const a = linkParts(url);
   const b = linkParts(final);
   if (!a || !b) return false;
   const site = a.host === b.host && a.port === b.port;
   if (site && a.query === b.query && (a.path === b.path || (a.path !== "" && b.path.startsWith(`${a.path}/`)))) return true;
   if (b.path === "" || (site && a.path.startsWith(`${b.path}/`))) return false;
+  if (!site && a.path === b.path && a.query === b.query) return true;
   const words = distinctiveWords(title, a.host);
   if (words.length === 0) return false;
-  const inPath = new Set(fold(b.path).split(/[^\p{L}\p{N}]+/u).filter(Boolean));
-  return words.filter((w) => inPath.has(w)).length >= Math.min(2, words.length);
+  const inSlugs = new Set(
+    b.path
+      .split("/")
+      .map((segment) => fold(segment).split(/[^\p{L}\p{N}]+/u).filter(Boolean))
+      .filter((segmentWords) => segmentWords.length >= 3)
+      .flat(),
+  );
+  return words.filter((w) => inSlugs.has(w)).length >= Math.min(2, words.length);
 }
 
 /** A capture's outcome as the source's Wayback code: success is Y, a site that blocks archiving B, anything else N. */

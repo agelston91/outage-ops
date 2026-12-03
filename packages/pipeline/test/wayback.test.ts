@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { incidentPath } from "@oo/schema";
 import type { Incident, Source } from "@oo/schema";
-import { NEW_STORY_MS, RETRY_SOON_MS, applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv } from "../src/archive/overrides.ts";
+import { NEW_STORY_MS, RETRY_SOON_MS, applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv, storySince } from "../src/archive/overrides.ts";
 import { CAPTURE_SPACING_MS, archiveCli, archivePending, isDue } from "../src/archive/run.ts";
 import type { WaybackHttp } from "../src/archive/run.ts";
 import { CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
@@ -165,7 +165,7 @@ test("a site that refuses Save Page Now gives that link N, its other links wait 
   const c = clock();
   const refusing = (n: number) => `https://x.example.com/status/${n}`;
   // Stories on the site for weeks: their N waits a month (a new story's would come back on the next run).
-  const weeks = { added: "2026-11-01T09:00:00Z" };
+  const weeks = { added: "2026-11-01T09:00:00Z", updated: "2026-11-01T09:00:00Z" };
   const first = incident("20261202-e1e2e3", "2026-12-02", [{ url: refusing(1) }], weeks);
   const second = incident("20261202-e4e5e6", "2026-12-02", [{ url: refusing(2) }], weeks);
   const other = incident("20261201-f1f2f3", "2026-12-01", [{ url: B }], weeks);
@@ -518,10 +518,31 @@ test("a capture a redirect took elsewhere is a copy only when it is the story: t
   assert.equal(sameStory("https://www.ksl.com/news/2017/squirrel-landis", "https://www.ksl.com/news/", squirrel), false, "a section above the link");
   assert.equal(sameStory("https://www.ksl.com/article/50123", "https://www.ksl.com/article/501234"), false, "not at a segment boundary, and no headline words");
   assert.equal(sameStory("https://a.example.com/story?id=1", "https://a.example.com/story?id=2", squirrel), false, "another story's query");
-  assert.equal(sameStory("https://a.example.com/story", "https://b.example.com/story", squirrel), false, "another site, without the story's words");
+  assert.equal(sameStory("https://a.example.com/story/123", "https://b.example.com/", squirrel), false, "another site's front page");
+  assert.equal(sameStory("https://a.example.com/story/123", "https://b.example.com/other/9", squirrel), false, "another site, without the story's words");
   assert.equal(sameStory("https://news.yahoo.com/squirrel-landis-123.html", "https://consent.yahoo.com/v2/collectConsent?sessionId=3_cc", squirrel), false, "a consent page");
   assert.equal(sameStory("https://a.example.com/x?p=1", "https://a.example.com/news/landis/", squirrel), false, "one of the headline's words is a town page, not the story");
   assert.equal(sameStory("https://a.example.com/story", "not a link"), false);
+  // Headline words count only inside a slug (three words or more): a section's, a town's, a tag's or a search's
+  // segment has one or two, though it may hold two of the headline's words.
+  const fortCollins = "http://www.coloradoan.com/story/news/local/fort-collins/2016/05/25/power-outage-southwest-fort-collins/84893838/";
+  assert.equal(sameStory(fortCollins, "https://www.coloradoan.com/news/local/fort-collins/", "Hourslong power outage affects 1,500 in southwest Fort Collins"), false, "the town's section");
+  assert.equal(sameStory("http://www.thestarpress.com/story/news/local/2016/02/01/outage/79635932/", "https://www.thestarpress.com/news/local/delaware-county/", "4,000-plus without power in Delaware Co."), false, "a county's section, for a one-word headline");
+  const eastProvidence = "An animal is to blame for citywide power outages in East Providence";
+  assert.equal(sameStory("https://www.abc6.com/?p=2956621", "https://www.abc6.com/tag/east-providence/", eastProvidence), false, "a tag page");
+  assert.equal(sameStory("https://a.example.com/?p=1", "https://a.example.com/news/east-providence/", "Goose causes power outages in East Providence"), false, "a two-word town's page");
+  assert.equal(sameStory("https://a.example.com/?p=1", "https://a.example.com/search/squirrel%20landis/", squirrel), false, "a search page");
+  assert.equal(sameStory("https://news.yahoo.com/squirrel-landis-123.html", "https://www.yahoo.com/news/squirrel-knocks-out-power-landis-123.html", squirrel), true, "a story moved within its site, slug and all");
+  assert.equal(sameStory("https://www.nzherald.co.nz/story/123", "https://www.nzherald.co.nz/nz/squirrel-knocks-out-power-in-landis/ABCDEF123/", squirrel), true, "a slug before an id");
+  // A site that moved host with the same address: twitter.com to x.com, mobile.abc.net.au to www.abc.net.au.
+  assert.equal(sameStory("https://twitter.com/AEPOhio/status/871383725870809088", "https://x.com/AEPOhio/status/871383725870809088"), true);
+  assert.equal(sameStory("https://twitter.com/AEPOhio/status/871383725870809088", "https://x.com/i/flow/login"), false, "a login page instead");
+  assert.equal(sameStory("http://mobile.abc.net.au/news/2016-01-07/possum-blackout/7072624", "https://www.abc.net.au/news/2016-01-07/possum-blackout/7072624"), true);
+  // A redirector link (Google's url?…&url=, a site's targetUrl=) is judged by its target.
+  const target = "https://www.wsfa.com/story/30123456/squirrel-cuts-power-to-thousands/";
+  assert.equal(sameStory(`https://www.google.com/url?sa=t&url=${encodeURIComponent(target)}&usg=AFQ`, target, "Squirrel cuts power to thousands"), true);
+  assert.equal(sameStory(`http://m.wsfa.com/wsfa/site?targetUrl=${encodeURIComponent("http://www.wsfa.com/story/555/owl-outage")}`, "http://www.wsfa.com/story/555/owl-outage"), true);
+  assert.equal(sameStory(`https://www.google.com/url?url=${encodeURIComponent(target)}`, "https://www.wsfa.com/"), false, "its target gone to the front page");
 
   const c = clock();
   const moved = incident("20261202-aa11aa", "2026-12-02", [{ url: "https://www.abc6.com/?p=445505", title: squirrel }]);
@@ -580,7 +601,7 @@ test("a link that gets no answer holds off its site's other links for the run: t
 
 test("SPN2's own proxy error is no answer about the page; a page too slow for its browser is N", async () => {
   const c = clock();
-  const weeks = { added: "2026-11-01T09:00:00Z" };
+  const weeks = { added: "2026-11-01T09:00:00Z", updated: "2026-11-01T09:00:00Z" };
   const proxied = incident("20261202-cc11cc", "2026-12-02", [{ url: A }], weeks);
   const heavy = incident("20261201-cc22cc", "2026-12-01", [{ url: B }], weeks);
   const dir = dataDir([proxied, heavy]);
@@ -641,4 +662,23 @@ test("a new story's N is tried again on the next run in its first two days on th
   assert.equal(report.due, 2);
   assert.equal(read(dir, fresh).sources[0]?.archive?.status, "Y", "tried first, and saved");
   assert.equal(read(dir, row).sources[0]?.archive, undefined, "the archive row waits its turn");
+});
+
+test("a source merged into an older incident gets the new story's retry from the merge: the later of added and updated counts", async () => {
+  assert.equal(storySince({ added: "2026-11-01T09:00:00Z", updated: "2026-12-03T09:30:00Z" }), "2026-12-03T09:30:00Z");
+  assert.equal(storySince({ added: "2026-11-01T09:00:00Z" }), "2026-11-01T09:00:00Z");
+  assert.equal(storySince({ added: "2026-12-01T09:00:00Z", updated: "2026-11-01T09:00:00Z" }), "2026-12-01T09:00:00Z");
+  assert.equal(storySince({}), undefined, "an archive row: no retry before a month");
+  const c = clock();
+  // On the site since November; a follow-up merged into it this morning, its link not yet saved.
+  const saved = { status: "Y" as const, url: `https://web.archive.org/web/20261101100000/${A}`, checked: "2026-11-01T10:00:00Z" };
+  const old = incident("20261101-ff11ff", "2026-11-01", [{ url: A, archive: saved }, { url: B }], { added: "2026-11-01T09:00:00Z", updated: "2026-12-03T09:30:00Z" });
+  const dir = dataDir([old]);
+  const busy = fakeWayback(c, { status: () => ({ status: "error", status_ext: "error:service-unavailable", message: "The site answered 503" }) });
+  await archivePending(dir, KEYS, { maxPerRun: 5, http: busy.http, now: c.now, sleep: c.sleep });
+  assert.equal(read(dir, old).sources[1]?.archive?.status, "N");
+  await c.sleep(6 * 3_600_000);
+  const report = await archivePending(dir, KEYS, { maxPerRun: 5, http: fakeWayback(c).http, now: c.now, sleep: c.sleep });
+  assert.equal(report.due, 1, "the merged source comes back on the next run");
+  assert.equal(read(dir, old).sources[1]?.archive?.status, "Y");
 });

@@ -558,16 +558,16 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - `checkAvailability(url: string, http?: HttpGet): Promise<{ archived: boolean; snapshotUrl?: string }>`, using the Wayback availability API (confirm its current URL in archive.org's docs)
 - `submitCapture(url: string, keys: IaKeys, http?: HttpGet): Promise<{ jobId: string }>`: POST to `https://web.archive.org/save` with the header `Authorization: LOW <access>:<secret>`
 - `pollCapture(jobId: string, keys: IaKeys, http?: HttpGet): Promise<{ status: 'success' | 'pending' | 'error'; timestamp?: string; statusExt?: string }>`, reading `https://web.archive.org/save/status/<jobId>`
-- `toArchiveStatus(r): 'Y' | 'B' | 'N'`: success → Y with `https://web.archive.org/web/<timestamp>/<url>`; `error:blocked` or `error:blocked-url` → B; anything else → N, retried as "Ruled after the review" below says
+- `toArchiveStatus(r): 'Y' | 'B' | 'N'`: success → Y with `https://web.archive.org/web/<timestamp>/<url>`; `error:blocked` or `error:blocked-url` → B; anything else → N, retried as "Proposed after the review" below says
 - `archivePending(dataDir: string, keys: IaKeys, opts: { maxPerRun: number }): Promise<ArchiveReport>`: sources not yet Y, B or E; at most 7 captures a minute; the run stops on archive.org's HTTP 429 (a site's own `error:too-many-requests` is ruled below)
 
 **Types:** `IaKeys = { access: string; secret: string }`; `ArchiveReport = { checked: number; saved: number; blocked: number; failed: number; stoppedEarly: boolean }`.
 
 **Secrets:** `IA_ACCESS_KEY` and `IA_SECRET_KEY`, from archive.org/account/s3.php.
 
-**Tests** (fake http and fake timers): success gives Y and the snapshot link; `error:blocked` gives B; a 429 gives N and stops the run; captures are at least 8.6 seconds apart.
+**Tests** (fake http and fake timers): success gives Y and the snapshot link; `error:blocked` gives B; archive.org's HTTP 429 stops the run and leaves the sources as they were, while a site's own `error:too-many-requests` gives that link N and holds off its site ("Proposed after the review" below); captures are at least 8.6 seconds apart.
 
-**Added (DESIGN.md, Link rot: "B, E and N retried monthly"):** every try sets the source's `archive.checked`; B and E are tried again once `checked` is a month old, and N on the next run, then monthly with them (ruled below: the next run is for a new story's N).
+**Added (DESIGN.md, Link rot: "B, E and N retried monthly"):** every try sets the source's `archive.checked`; B and E are tried again once `checked` is a month old, and N on the next run, then monthly with them (proposed below: the next run is for a new story's N).
 
 **Added from the Phase 5 check** (3 December 2026; it replaces the archive step in intake.yml above):
 
@@ -577,12 +577,12 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - `checkAvailability(url, http?, { timestamp? })` returns the capture's status and timestamp. Only a status-200 capture counts as saved; an error field, a 5xx or a timeout throws, so the caller tries again later (captures of 404s and redirects would otherwise show as saved, and T5.6 would mark live leads dead after one failed lookup).
 - `publish` fetches and rebases before pushing (the bot pushes every 6 hours) and keeps a reviewer's deletion of a queue file on a modify/delete conflict, as intake's commit job does (cbbd50b). It stages the whole data/ folder, runs validate first, prints build:data's output with its warnings, and stops only on errors (T5.3's size check warns there; T5.4 adds data/official/).
 
-**Ruled after the review** (3 December 2026: the parent session's review of the build; the lines above point here):
+**Proposed after the review, as built** (3 December 2026: the parent session's review of the build; the lines above point here). The parent session is putting the first two points, and the pace of 50 links a run, to the owner; their answers will be recorded here with their date, and until then the build follows these points:
 
-- An N is an answer about the page (gone, refused, too slow) and waits a month, as B and E do, except a new story's: an N checked in its story's first two days on the site (its incident's `added`) is tried again on the next run. Trying every N again on the next run would spend each run's captures on pages that are gone; archive rows, which have no `added`, are the backlog. DESIGN.md's Link rot row says so.
+- An N is an answer about the page (gone, refused, too slow) and waits a month, as B and E do, except a new story's: an N checked in its story's first two days on the site (from its incident's `added`, or its `updated` when a merge added the source later) is tried again on the next run. Trying every N again on the next run would spend each run's captures on pages that are gone; archive rows, which have neither, are the backlog. DESIGN.md's Link rot row changes with the owner's answer.
 - A site's own `error:too-many-requests` gives that link N, and the site's other links wait for the next run. Only archive.org's 429 and SPN2's limits on us (`error:user-session-limit`, the daily bandwidth) stop the run: stopping on one site's refusal held the whole backlog behind it.
 - No answer (archive.org's 5xx or a timeout, a failed availability lookup, a capture still pending after 3 minutes, SPN2's own trouble such as `error:proxy-error`) leaves the source due and holds off its site for the rest of the run, so the three silent links in a row that stop a run are three sites.
-- A success is a Y only when it is a capture of the story: SPN2's `original_url` is the page after redirects. That is the link itself (give or take its scheme, www., amp pages, tracking parameters), the link with a slug added, or a page whose path carries the headline's words (a WordPress `/?p=<id>` link's permalink, a renamed slug). A story that is gone redirects to the site's front page or a section, so those, and any page without the headline's words, are N.
+- A success is a Y only when it is a capture of the story: SPN2's `original_url` is the page after redirects. That is the link itself (give or take its scheme, www., m., mobile., amp pages, tracking parameters), the link with a slug added, the same address on another host (twitter.com to x.com), a redirector link's target, or a page with a slug (a path segment of three words or more) holding the headline's words (a WordPress `/?p=<id>` link's permalink, a renamed slug). A story that is gone redirects to the site's front page or a section, whose segments have one or two words, so those, and any page without the headline's words in a slug, are N. A WordPress site that guesses a missing post's address (/slug/ to /slug-2/) can't be told from a renamed slug.
 - `#!` links are never tried: their story is in the fragment, which the Wayback Machine drops, so the copy would be the front page.
 - `publish` publishes data only: it stops on a branch that tracks another one (a card branch made from `origin/main` tracks main) and on commits that change anything outside `data/`, and it never commits a deleted incident file or a change to `data/raw/cs1/`.
 

@@ -190,6 +190,15 @@ test("a new story's N may be tried again an hour after its check, in its first t
   r.commit("Forged: the next run");
   assert.match(r.check(late).join(" "), /changes a result before a run tries it again/);
 
+  // A source merged into an older incident: its retry counts from the merge (updated), not from added.
+  const r3 = repo();
+  const older = incident("20261001-ccccc1", [{ url: link(40) }, { url: link(41), archive: { status: "N", checked: "2026-12-01T10:00:05Z" } }], { added: "2026-10-01T09:00:00Z", updated: "2026-12-01T09:00:00Z" });
+  r3.put(older);
+  const merged = r3.commit("Base: merged this morning, its new link checked once");
+  r3.put(withArchive(older, 1, { status: "Y", url: snapshot(link(41)), checked: "2026-12-01T16:47:10Z" }));
+  r3.commit("Archive: the next run");
+  assert.deepEqual(r3.check(merged), [], "the next run's answer for a merged source");
+
   const r2 = repo();
   const bang = incident("20261201-bbbbb1", [{ url: "http://m.nbc12.com/#!/newsDetail/24026577" }]);
   r2.put(bang);

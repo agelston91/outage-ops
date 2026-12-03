@@ -78,14 +78,27 @@ const gitError = (text: string) => {
 /**
  * What to do about files left unmerged outside a rebase, in commands that work on an unmerged path (git checkout --
  * refuses one, and a fixed file stays unmerged until it is restored or added). git keeps a clean copy of the work it
- * couldn't put back in its stash.
+ * couldn't put back in its stash. A queue file the reviewer decided (deleted) while intake changed it is git rm'd:
+ * either of the other two ways would keep intake's copy, and the card would be back on the desk.
  */
-export function unresolved(files: string[]): string {
-  const list = files.join(" ");
-  return (
-    `${files.join(", ")} ${files.length === 1 ? "is" : "are"} unmerged: your uncommitted work there conflicted with the branch when a rebase put it back, and git keeps a clean copy in its stash (git stash list). ` +
-    `To keep your version: fix the conflict markers, then git restore --staged ${list}, then git stash drop. To set it aside for now: git checkout HEAD -- ${list}, and keep the stash (git stash pop brings it back).`
-  );
+export function unresolved(files: { code: string; path: string }[]): string {
+  const decided = files.filter((f) => QUEUE_FILE.test(f.path) && (f.code === "UD" || f.code === "DU")).map((f) => f.path);
+  const others = files.filter((f) => !decided.includes(f.path)).map((f) => f.path);
+  const parts: string[] = [];
+  if (decided.length > 0) {
+    parts.push(
+      `${decided.join(", ")} ${decided.length === 1 ? "is a card" : "are cards"} you decided that intake changed meanwhile: git rm ${decided.join(" ")} (your decision stands)` +
+        (others.length === 0 ? ", then git stash drop (the stash keeps a copy of your uncommitted work, which is in place now)." : "."),
+    );
+  }
+  if (others.length > 0) {
+    const list = others.join(" ");
+    parts.push(
+      `${others.join(", ")} ${others.length === 1 ? "is" : "are"} unmerged: your uncommitted work there conflicted with the branch when a rebase put it back, and git keeps a clean copy in its stash (git stash list). ` +
+        `To keep your version: fix the conflict markers, then git restore --staged ${list}, then git stash drop. To set it aside for now: git checkout HEAD -- ${list}, and keep the stash (git stash pop brings it back).`,
+    );
+  }
+  return parts.join(" ");
 }
 
 /**
@@ -143,7 +156,7 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
     const busy = inProgress();
     if (busy) throw new Stop(`${busy.what} is in progress here: finish it (${busy.command} --continue) or abort it (${busy.command} --abort) first.`);
     // A file left unmerged (by an earlier publish's autostash, say) would stop the rebase from stashing it.
-    const left = unmerged().map((c) => c.path);
+    const left = unmerged();
     if (left.length > 0) throw new Stop(`${unresolved(left)} Then run npm run publish again; nothing was committed.`);
     const head = git(["symbolic-ref", "--quiet", "--short", "HEAD"]);
     if (head.status !== 0) throw new Stop("HEAD isn't on a branch: check out main first.");
@@ -182,8 +195,13 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
     const never = rows.filter(([s, p]) => (s.startsWith("D") && p.startsWith("data/incidents/") && !kept.has(fileName(p))) || p.startsWith("data/raw/cs1/"));
     if (never.length > 0) {
       must(["restore", "--staged", "--", "data"]);
+      // An interrupted migration deletes thousands: the counts first, then five of them, so the first words stay on screen.
+      const gone = never.filter(([, p]) => p.startsWith("data/incidents/")).length;
+      const raw = never.length - gone;
+      const kinds = [gone ? `${gone} deleted incident file${gone === 1 ? "" : "s"}` : "", raw ? `${raw} change${raw === 1 ? "" : "s"} under data/raw/cs1/` : ""].filter(Boolean).join(" and ");
+      const some = `${never.slice(0, 5).map(([s, p]) => `${s} ${p}`).join(", ")}${never.length > 5 ? `, and ${never.length - 5} more` : ""}`;
       throw new Stop(
-        `some changes under data/ are never published, so nothing was committed (data/ is unstaged again): ${never.map(([s, p]) => `${s} ${p}`).join(", ")}. ` +
+        `some changes under data/ are never published, so nothing was committed (data/ is unstaged again): ${kinds} (${some}). ` +
           "Incident files are never deleted: merge or retract them, and if npm run migrate:cs1 stopped partway, run it again. " +
           "data/raw/cs1/ is the archive as released: git checkout -- data/raw/cs1 puts back a changed file, and a file added there is removed by hand.",
       );
@@ -195,7 +213,7 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
     }
 
     /** Files the autostash couldn't put back cleanly: the publish still pushes, then says so and returns 1. */
-    let leftInStash: string[] = [];
+    let leftInStash: { code: string; path: string }[] = [];
     for (let attempt = 1; attempt <= PUSH_TRIES; attempt++) {
       const fetched = git(["fetch", "--quiet", remote]);
       if (fetched.status !== 0) {
@@ -224,15 +242,17 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
               c.code === "UD" && c.path.startsWith("data/incidents/") ? indexed.find((f) => f.path !== c.path && f.name === fileName(c.path))?.path : undefined;
             git(["rebase", "--abort"]);
             const where = conflicts.length ? conflicts.map((c) => `${c.code} ${c.path}`).join(", ") : gitError(step.stderr);
-            // A decided queue file is git rm'd (git add would keep intake's copy, and the card back on the desk).
-            const decided = conflicts.filter(isDecided).map((c) => c.path);
+            // A decided queue file is git rm'd (git add would keep intake's copy, and the card back on the desk): this
+            // stop's, and those an earlier commit of this branch decided, which this rebase got past already and the
+            // one by hand will stop on again.
+            const decidedHere = [...decided, ...conflicts.filter(isDecided).map((c) => c.path)];
             const moved = conflicts.flatMap((c) => {
               const to = movedTo(c);
               return to ? [{ from: c.path, to }] : [];
             });
             const others = conflicts.filter((c) => !isDecided(c) && !movedTo(c)).map((c) => c.path);
             const removals = [
-              ...(decided.length ? [`git rm ${decided.join(" ")} (your decisions stand)`] : []),
+              ...(decidedHere.length ? [`git rm ${decidedHere.length === 1 ? decidedHere[0] : `each of ${decidedHere.join(" ")}`} when the rebase stops on it (your decisions stand)`] : []),
               ...moved.map((m) => `git rm ${m.from} (it moved to ${m.to}, and the move stands; git log -p ${remote}/${target} -- ${m.from} shows what main changed in it: an archive result comes back with the next archive run, anything else make in ${m.to} too)`),
             ];
             const steps =
@@ -249,7 +269,7 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
         }
         // The rebase went through, so anything unmerged now is the autostash: work outside data/ that conflicted with
         // the fetched branch when the rebase put it back. git keeps a clean copy in the stash; the commit is fine.
-        const stashed = unmerged().map((c) => c.path);
+        const stashed = unmerged();
         if (stashed.length > 0) {
           leftInStash = stashed;
           print(`warning: ${unresolved(stashed)}`);
@@ -270,7 +290,7 @@ export async function publish(argv: string[], deps: PublishDeps): Promise<number
         const sha = must(["rev-parse", "--short", "HEAD"]).trim();
         print(`Published: ${sha} is on ${remote}/${target}.${target === "main" ? " The deploy puts it on the site in a few minutes." : ` (The site deploys from main, not ${target}.)`}`);
         if (leftInStash.length > 0) {
-          print(`publish: published, but ${leftInStash.join(", ")} still need you (see the warning above).`);
+          print(`publish: published, but ${leftInStash.map((f) => f.path).join(", ")} still need you (see the warning above).`);
           return 1;
         }
         return 0;
