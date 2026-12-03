@@ -42,6 +42,11 @@ export const QueueItemSchema = z.strictObject({
       }),
     )
     .min(1),
+  /**
+   * The model and prompt that read the item (written by intake since T4.1; the backfill's items have none), so a
+   * reviewer's decisions can be counted for one model and prompt at a time.
+   */
+  extractor: z.strictObject({ model: z.string().min(1), prompt: z.string().min(1) }).optional(),
   extraction: ExtractionSchema,
   geocode: z.strictObject({
     confidence: z.enum(CONFIDENCES),

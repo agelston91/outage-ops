@@ -19,7 +19,7 @@ import type { Extracted } from "./cluster.ts";
 import { loadIntakeConfig } from "./config.ts";
 import type { IntakeConfig } from "./config.ts";
 import { findPossibleDuplicates } from "./duplicates.ts";
-import { ExtractionError, extractIncident } from "./extract.ts";
+import { ExtractionError, PROMPT_VERSION, extractIncident } from "./extract.ts";
 import { fetchArticleText } from "./fetch-text.ts";
 import { makeHttp, userAgent } from "./http.ts";
 import { AnthropicLlm, FakeLlm, NO_USAGE, addUsage } from "./llm.ts";
@@ -426,6 +426,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         qid: qidFor((c.articles[0] as Article).canonical),
         created: at,
         articles: c.articles.map(queueArticle),
+        extractor: { model: config.extraction.model, prompt: PROMPT_VERSION },
         extraction: c.extraction,
         geocode: { confidence: c.geo.confidence, ...(c.geo.geo ? { geo: c.geo.geo } : {}), candidates: c.geo.candidates },
         possible_duplicates: placed ? findPossibleDuplicates(c, (index ??= buildPublishedIndex(opts.dataDir))) : [],

@@ -4,7 +4,16 @@
     "allowJs": true,
     "checkJs": false
   },
-  "include": ["packages/*/src/**/*.ts", "packages/*/test/**/*.ts", "packages/*/scripts/**/*.ts", "scripts/**/*.mjs"],
-  // The site runs in the browser and has its own config (DOM types, Astro's module resolution).
-  "exclude": ["packages/site/**"]
+  "include": [
+    "packages/*/src/**/*.ts",
+    "packages/*/test/**/*.ts",
+    "packages/*/scripts/**/*.ts",
+    "packages/review/server/**/*.ts",
+    "packages/review/shared/**/*.ts",
+    "packages/review/vite.config.ts",
+    "scripts/**/*.mjs"
+  ],
+  // The site and the review desk's page run in the browser and have their own configs (DOM types, JSX, Astro's and
+  // Vite's module resolution).
+  "exclude": ["packages/site/**", "packages/review/web/**"]
 }

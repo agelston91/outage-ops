@@ -16,7 +16,7 @@ import { FakeLlm, LlmError } from "../src/intake/llm.ts";
 import type { LlmClient } from "../src/intake/llm.ts";
 import { loadIntakeRules } from "../src/intake/prefilter.ts";
 import { buildPublishedIndex, distanceKm } from "../src/intake/published-index.ts";
-import { qidFor, writeQueueItem } from "../src/intake/queue.ts";
+import { qidFor, writeAtomic, writeQueueItem } from "../src/intake/queue.ts";
 import { fakeDeps, intake, parseIntakeArgs, runIntake } from "../src/intake/run.ts";
 import type { IntakeDeps, RunDeps } from "../src/intake/run.ts";
 import { loadSeen } from "../src/intake/seen.ts";
@@ -296,6 +296,7 @@ test("three syndicated copies plus a follow-up (4,000 then 6,500 customers) make
   assert.equal(q.geocode.geo?.geonames_id, OMAHA_ID);
   assert.deepEqual(q.flags, []);
   assert.equal(q.created, "2026-12-01T18:00:05Z");
+  assert.deepEqual(q.extractor, { model: "claude-sonnet-5-5", prompt: "extract-v1" }, "which model and prompt read it, for T5.2");
   const line = JSON.parse(readFileSync(join(dir, "runs", "2026-12.jsonl"), "utf8"));
   assert.deepEqual([line.extracted, line.queued, line.tokens, line.model], [2, 1, tokens, "claude-sonnet-5-5"]);
 });
@@ -614,4 +615,12 @@ test("loadSeen counts a queue item's links as seen, its url as well as its canon
   const seen = await loadSeen(dir);
   assert.equal(seen.has("https://old.example/a"), true);
   assert.equal(seen.has("https://old.example/a?id=7"), true);
+});
+
+test("writeAtomic: writes to one file at the same moment don't collide, and leave no temp file behind", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-atomic-"));
+  const file = join(dir, "x.json");
+  await Promise.all(Array.from({ length: 8 }, (_, i) => writeAtomic(file, `v${i}.`)));
+  assert.match(readFileSync(file, "utf8"), /^v[0-7]\.$/);
+  assert.deepEqual(readdirSync(dir), ["x.json"]);
 });

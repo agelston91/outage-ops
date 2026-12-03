@@ -15,3 +15,6 @@ playwright-report/
 .DS_Store
 # Lighthouse CI results
 .lighthouseci/
+
+# A write the desk or intake was making when it was stopped (writeAtomic cleans up after any failure it sees).
+data/**/*.tmp

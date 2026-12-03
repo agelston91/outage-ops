@@ -1,6 +1,6 @@
 # Runbook
 
-How the public site is built, published, checked and rolled back. The site is static: GitHub Pages serves `packages/site/dist/`, built from the incident files in git.
+How the public site is built, published, checked and rolled back, and how news reaches it: intake, then the review desk. The site is static: GitHub Pages serves `packages/site/dist/`, built from the incident files in git.
 
 ## What runs where
 
@@ -65,6 +65,47 @@ $env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KE
 ```
 
 A run with a wrong key stops at its first article and exits 1.
+
+## Review desk
+
+News intake only queues candidates; a person publishes them. The review desk runs on your own computer:
+
+```sh
+npm run review
+```
+
+It builds its page, then serves it at <http://127.0.0.1:4322/>, to this computer only. It records your `git config user.name` as the reviewer, so set that first (`git config user.name "Your Name"`). Ctrl+C stops it.
+
+| Key | Does |
+| --- | --- |
+| J / K (or ↓ / ↑) | next / previous card |
+| A | approve the card as it stands |
+| R, then 1–5 | reject the card, or every marked card, with a reason: not an outage, a duplicate, not enough to go on, out of scope, other |
+| X | mark or unmark the card and go to the next, to reject several at once |
+| O | open the first article |
+| F | show news, tips, leads or all (news first: the backfill's 291 leads come after) |
+| Space | scroll a long card (Shift+Space back) |
+| ? | show the keys |
+| Esc | cancel |
+
+A card shows its flags and any published incident it may repeat, every headline with its outlet and date, what the model read and the quotes it read it from, and where it was placed. One without a date, a country or a point on the map can't be approved as it stands; editing arrives with T4.2. A held key acts once (only J, K and the arrows repeat), and A waits until a card has been on screen for a moment, so a held or doubled A can't approve the card behind. If a card changed after the desk showed it (intake added to the outage, or a `git pull` brought a change), the desk refuses the decision, reloads, and shows the card as it is now.
+
+- **Approve** writes the incident to `data/incidents/YYYY/MM/<id>.json`, published, and deletes the queue file.
+- **Reject** writes each article's link, with the reason, to `data/rejected/<YYYY-MM>.jsonl`, so intake never reads it again, and deletes the queue file.
+- **Every decision** adds a line to the review log, `data/reviews/<YYYY-MM>.jsonl`: who, when, the decision and reason, the seconds the card was shown, how the item arrived, the extractor's version and confidence, the geocode's confidence, how many sites reported it, its flags, and which extracted fields you changed. It is public in the repository (not on the site) and holds no evidence quotes. T5.2 reads it to judge which items could one day skip review.
+
+Your decisions reach the site when you commit and push them:
+
+```sh
+git add data/incidents data/queue data/rejected data/reviews
+git commit -m "Review: 2 December 2026"
+git pull --rebase
+git push
+```
+
+The rejected and review logs merge by keeping both sides' lines. If the rebase stops on a queue file you decided, intake added an article to that outage after your copy was pulled. Keep your decision (`git rm data/queue/<qid>.json`, then `git rebase --continue`). The article intake added is then in no incident, queue file or rejected log, so a later intake run that meets it again queues it anew (with your incident among its possible duplicates, if you approved it); `git log -p -1 origin/main -- data/queue/<qid>.json` shows which article it was, if you'd rather add it to the incident yourself.
+
+To try the desk without touching the real queue, copy `data/` (it needs `queue/`, `incidents/` and `reference/`) and point the desk at the copy: `npm run review -- --data-dir <copy>`.
 
 ## Roll back
 

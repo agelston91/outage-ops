@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { qidFor } from "../src/intake/queue.ts";
 import { stableJson } from "../src/json.ts";
-import { validateIncidents, validateQueue } from "../src/validate.ts";
+import { validateIncidents, validateQueue, validateReviews } from "../src/validate.ts";
 
 const refDir = fileURLToPath(new URL("../../../data/reference/", import.meta.url));
 const valid = JSON.parse(
@@ -94,4 +94,28 @@ test("queue files are checked too: valid ones pass, and each problem is reported
   assert.match(all, /queue\/q-misnamed\.json: extraction\.evidence: a quote of 15 words or more/);
   assert.match(all, /queue\/q-misnamed\.json: possible_duplicates: cs1-9999 is not an incident/);
   assert.match(all, /queue\/q-broken\.json: extraction\.is_power_outage/);
+});
+
+test("review log lines are checked: the schema, each decision's own fields, and an incident that exists", () => {
+  const dataDir = mkdtempSync(join(tmpdir(), "oo-validate-"));
+  put(dataDir, "incidents/2026/12/20261201-aaaaaa.json", "{}");
+  const ok = { at: "2026-12-03T10:00:00Z", reviewer: "Ann", qid: "q-0123456789", decision: "approve", id: "20261201-aaaaaa", seconds: 12, changed: [] };
+  const rejected = { at: "2026-12-03T10:01:00Z", reviewer: "Ann", qid: "q-0123456780", decision: "reject", reason: "not_outage" };
+  put(dataDir, "reviews/2026-12.jsonl", `${JSON.stringify(ok)}\n${JSON.stringify(rejected)}\n`);
+  assert.deepEqual(validateReviews(dataDir), { count: 2, errors: [] });
+  const bad = [
+    { ...ok, id: "20261201-bbbbbb" },
+    { ...rejected, reason: "boring" },
+    { ...ok, changed: undefined },
+    { ...ok, evidence: ["a quote"] },
+  ];
+  put(dataDir, "reviews/2026-11.jsonl", `${bad.map((l) => JSON.stringify(l)).join("\n")}\nnot json\n`);
+  const { count, errors } = validateReviews(dataDir);
+  const all = errors.join("\n");
+  assert.equal(count, 7);
+  assert.match(all, /reviews\/2026-11\.jsonl:1: id: 20261201-bbbbbb is not an incident/);
+  assert.match(all, /reviews\/2026-11\.jsonl:2: reason: a reject's reason is one of/);
+  assert.match(all, /reviews\/2026-11\.jsonl:3: changed: changed is required for a approve/);
+  assert.match(all, /reviews\/2026-11\.jsonl:4: .*evidence/);
+  assert.match(all, /reviews\/2026-11\.jsonl:5: not valid JSON/);
 });

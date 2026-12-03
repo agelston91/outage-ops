@@ -15,7 +15,9 @@ import { withoutOutlet } from "./precluster.ts";
 /** The model reads at most this much of an article. */
 export const TEXT_LIMIT = 12_000;
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
-export const PROMPT_FILE = fileURLToPath(new URL("./prompts/extract-v1.md", import.meta.url));
+/** The prompt's name, recorded on every queue item with the model (T4.1), so reviews count per prompt. */
+export const PROMPT_VERSION = "extract-v1";
+export const PROMPT_FILE = fileURLToPath(new URL(`./prompts/${PROMPT_VERSION}.md`, import.meta.url));
 /** The answer's shape, as structured outputs take it. */
 export const EXTRACTION_JSON_SCHEMA: object = zodOutputFormat(ExtractionSchema).schema;
 /** Evidence quotes are under 15 words (docs/PLAN.md, global constraints). */

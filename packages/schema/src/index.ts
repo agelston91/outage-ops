@@ -19,5 +19,7 @@ export {
 export type { Candidate, Geo, Incident, IncidentDraft, Place, Precision, Source } from "./incident.ts";
 export { CONFIDENCES, ExtractionSchema, QueueItemSchema } from "./queue.ts";
 export type { Confidence, Extraction, QueueItem } from "./queue.ts";
+export { IncidentInputSchema, REJECT_REASONS, REVIEW_DECISIONS, ReviewLineSchema } from "./review.ts";
+export type { IncidentInput, RejectReason, ReviewDecision, ReviewLine } from "./review.ts";
 export { ReferenceSchema, loadReference } from "./reference.ts";
 export type { AgentDef, Reference, RegionDef } from "./reference.ts";

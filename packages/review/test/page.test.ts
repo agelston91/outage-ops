@@ -1,0 +1,77 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { keyAction } from "../web/keys.ts";
+import type { KeyPress } from "../web/keys.ts";
+import { bulkTimes, nextAfter, pruneMarks, unmark } from "../web/marks.ts";
+
+const press = (key: string, over: Partial<KeyPress> = {}): KeyPress => ({ key, repeat: false, ctrlKey: false, metaKey: false, altKey: false, target: { tagName: "BODY" }, ...over });
+
+test("a held key acts once, except moving: holding A can't approve the cards behind this one", () => {
+  let approved = 0;
+  let moved = 0;
+  const keys = { a: () => approved++, j: () => moved++, ArrowDown: () => moved++, "?": () => undefined };
+  const act = (p: KeyPress) => {
+    const action = keyAction(keys, p);
+    if (typeof action === "function") action();
+    return action;
+  };
+  act(press("a"));
+  assert.equal(act(press("a", { repeat: true })), "swallow", "a repeat is swallowed, not passed to the page");
+  act(press("A", { repeat: true }));
+  assert.equal(approved, 1);
+  act(press("j", { repeat: true }));
+  act(press("ArrowDown", { repeat: true }));
+  assert.equal(moved, 2);
+  assert.equal(typeof keyAction(keys, press("A")), "function", "Caps Lock or Shift still reach the key");
+  assert.equal(typeof keyAction(keys, press("?")), "function");
+});
+
+test("keys typed into a field, with Ctrl, Alt or the command key, or not the desk's are left alone", () => {
+  const keys = { a: () => undefined };
+  assert.equal(keyAction(keys, press("a", { ctrlKey: true })), undefined);
+  assert.equal(keyAction(keys, press("a", { altKey: true })), undefined);
+  assert.equal(keyAction(keys, press("a", { metaKey: true })), undefined);
+  assert.equal(keyAction(keys, press("a", { target: { tagName: "INPUT" } })), undefined);
+  assert.equal(keyAction(keys, press("a", { target: { tagName: "DIV", isContentEditable: true } })), undefined);
+  assert.equal(keyAction(keys, press("b")), undefined);
+  assert.equal(keyAction(keys, press("toString")), undefined, "only the map's own keys");
+});
+
+const marks = new Map([
+  ["q-aaaaaaaaaa", { version: "1111111111111111", seconds: 10 }],
+  ["q-bbbbbbbbbb", { version: "2222222222222222", seconds: 5 }],
+]);
+
+test("a bulk reject gives each card the time it was shown before it was marked, plus a share of choosing the reason", () => {
+  assert.deepEqual(bulkTimes(marks, ["q-aaaaaaaaaa", "q-bbbbbbbbbb"], 2), [
+    { qid: "q-aaaaaaaaaa", version: "1111111111111111", seconds: 11 },
+    { qid: "q-bbbbbbbbbb", version: "2222222222222222", seconds: 6 },
+  ]);
+  assert.deepEqual(bulkTimes(marks, [], 2), []);
+});
+
+test("after a reload, a mark stays only on a card that is still there and unchanged since it was marked", () => {
+  const listed = [
+    { qid: "q-aaaaaaaaaa", version: "1111111111111111" },
+    { qid: "q-bbbbbbbbbb", version: "9999999999999999" },
+  ];
+  const { still, changed } = pruneMarks(marks, listed);
+  assert.deepEqual([...still.keys()], ["q-aaaaaaaaaa"]);
+  assert.deepEqual(changed, ["q-bbbbbbbbbb"]);
+  assert.deepEqual(pruneMarks(marks, []).changed, [], "a card that's gone was decided, not changed");
+  assert.equal(pruneMarks(marks, [...listed.slice(0, 1), { qid: "q-bbbbbbbbbb", version: "2222222222222222" }]).still, marks, "unchanged marks keep the same map");
+});
+
+test("a bulk reject that takes the card on screen shows the next card that stays, else the nearest before it", () => {
+  const list = ["q-1", "q-2", "q-3", "q-4", "q-5", "q-6"].map((qid) => ({ qid }));
+  assert.equal(nextAfter(list, 2, ["q-1", "q-2", "q-3"]), "q-4");
+  assert.equal(nextAfter(list, 3, ["q-1", "q-2", "q-3"]), "q-4", "the card on screen stays when it isn't rejected");
+  assert.equal(nextAfter(list, 5, ["q-5", "q-6"]), "q-4");
+  assert.equal(nextAfter(list, 0, list.map((q) => q.qid)), undefined);
+});
+
+test("a bulk reject unmarks only the cards it rejected: a card marked while it was saving stays marked", () => {
+  const more = new Map([...marks, ["q-cccccccccc", { version: "3333333333333333", seconds: 1 }]]);
+  assert.deepEqual([...unmark(more, ["q-aaaaaaaaaa", "q-bbbbbbbbbb"]).keys()], ["q-cccccccccc"]);
+  assert.equal(unmark(marks, []), marks);
+});
