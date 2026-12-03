@@ -375,3 +375,40 @@ test("a point typed 600 m from the pin places it, though a drag that short would
   expect(incident.place.city).toBe("Sherman");
   expect(incident.geo).toEqual({ lat: 39.80712, lon: -89.64371, precision: "point", source: "manual" });
 });
+
+test("a card in another language shows its English, labelled, in the list row, the heading, the headlines, the quotes and M's list; T opens the translator", async ({ page, context }) => {
+  // Nothing leaves the machine: the translator's address answers from here.
+  await context.route("https://translate.google.com/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<p>translator stub</p>" }));
+  const english = "Test: squirrel leaves Ogdenville without power";
+  const original = "Prueba: ardilla deja sin luz a Ogdenville";
+  const row = page.getByRole("button", { name: english });
+  await expect(row).toContainText("machine-translated");
+  await expect(row.locator(".row-title")).toHaveAttribute("title", original);
+  await row.click();
+  const heading = page.locator("#card-title");
+  await expect(heading).toContainText(english);
+  await expect(heading.locator(".badge.mt")).toHaveText("machine-translated");
+  await expect(heading.locator(".original")).toHaveText(original);
+  await page.waitForTimeout(500);
+  const card = page.locator("article.card");
+  await expect(card.locator(".articles li").nth(1)).toContainText("Test: another squirrel in Ogdenville");
+  await expect(card.locator(".articles li").nth(1).locator(".original")).toHaveText("Prueba: otra ardilla en Ogdenville");
+  await expect(card.locator(".evidence li")).toContainText("a squirrel damaged the transformer");
+  await expect(card.locator(".evidence li .badge.mt")).toHaveText("machine-translated");
+
+  // T: the first article whose headline has English, through Google Translate's site proxy, in a new tab.
+  const popup = page.waitForEvent("popup");
+  await page.keyboard.press("t");
+  const tab = await popup;
+  await tab.waitForLoadState();
+  expect(tab.url()).toBe(`https://translate.google.com/translate?sl=auto&tl=en&u=${encodeURIComponent("https://news16.example/story-16")}`);
+  await tab.close();
+
+  await page.keyboard.press("m");
+  const list = page.getByRole("dialog", { name: "Merge into a published incident" });
+  await expect(list.locator("ol li").first()).toContainText("Test: squirrel in Ogdenville");
+  await expect(list.locator("ol li").first().locator(".badge.mt")).toHaveText("machine-translated");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("?");
+  await expect(page.getByRole("dialog", { name: "Keys" })).toContainText("Can't read a card? J skips it; it stays in the queue.");
+});

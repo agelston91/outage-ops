@@ -68,7 +68,7 @@ export type Store = {
 };
 
 /** A published incident as the desk's merge list shows it. */
-export type NearIncident = { id: string; km: number; date: string; title: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
+export type NearIncident = { id: string; km: number; date: string; title: string; title_en?: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
 /** The edit form's lists: causes, agents with their cause, targets, countries, and the region codes of the countries regions.json lists. */
 export type DeskReference = {
   causes: string[];
@@ -714,6 +714,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
             km: Math.round(n.km * 10) / 10,
             date: i.date,
             title: i.title,
+            // An intake story's English (T4.1b); archive rows have none, and keep their titles.
+            ...(i.title_en ? { title_en: i.title_en } : {}),
             cause: i.cause,
             ...(i.agent ? { agent: i.agent } : {}),
             place: [i.place.city, i.place.region, i.place.country].filter(Boolean).join(", "),

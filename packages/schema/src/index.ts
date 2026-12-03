@@ -17,7 +17,7 @@ export {
   makeIncidentSchema,
 } from "./incident.ts";
 export type { Candidate, Geo, Incident, IncidentDraft, Place, Precision, Source } from "./incident.ts";
-export { CONFIDENCES, ExtractionSchema, ExtractorSchema, QueueItemSchema } from "./queue.ts";
+export { CONFIDENCES, ExtractionSchema, ExtractorSchema, MAX_QUOTE_WORDS, QueueItemSchema } from "./queue.ts";
 export type { Confidence, Extraction, Extractor, QueueItem } from "./queue.ts";
 export { IncidentInputSchema, REJECT_REASONS, REVIEW_DECISIONS, ReviewLineSchema } from "./review.ts";
 export type { IncidentInput, RejectReason, ReviewDecision, ReviewLine } from "./review.ts";

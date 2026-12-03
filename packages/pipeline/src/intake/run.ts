@@ -20,10 +20,12 @@ import { loadIntakeConfig } from "./config.ts";
 import type { IntakeConfig } from "./config.ts";
 import { findPossibleDuplicates } from "./duplicates.ts";
 import { ExtractionError, PROMPT_VERSION, extractIncident, promptSha256 } from "./extract.ts";
+import type { Reading } from "./extract.ts";
 import { fetchArticleText } from "./fetch-text.ts";
 import { makeHttp, userAgent } from "./http.ts";
 import { AnthropicLlm, FakeLlm, NO_USAGE, addUsage } from "./llm.ts";
 import type { LlmClient, LlmUsage } from "./llm.ts";
+import { titleWords } from "./precluster.ts";
 import { loadIntakeRules } from "./prefilter.ts";
 import type { IntakeRules } from "./prefilter.ts";
 import { buildPublishedIndex } from "./published-index.ts";
@@ -32,6 +34,7 @@ import { distinctExtractors, qidFor, readQueue, writeQueueItem } from "./queue.t
 import { appendJsonLines, appendRunLine, readRunLines, screen } from "./screen.ts";
 import type { RunLine, Screened } from "./screen.ts";
 import { loadSeen } from "./seen.ts";
+import { PER_RUN, translateQueue } from "./translate.ts";
 import { fetchGdelt } from "./sources/gdelt.ts";
 import { fetchFeed } from "./sources/rss.ts";
 import type { Article, HttpGet, RejectedLine } from "./types.ts";
@@ -205,6 +208,12 @@ export type RunReport = {
   stopped?: string;
   /** Why reading was cut short without an error: the month's token budget was spent. */
   skipped?: string;
+  /**
+   * Queue items whose English this run filled in after reading (translate:queue, at most PER_RUN: items read before
+   * extract-v2, leads and items that joined a lead), and the items it couldn't answer for. Neither fails the run.
+   */
+  translated?: number;
+  translateErrors?: { qid: string; message: string }[];
 };
 
 /** "2026-01" → "2025-12". */
@@ -306,10 +315,15 @@ async function readable(group: Article[], fetchText: RunDeps["fetchText"]): Prom
   return { article: group[0] as Article };
 }
 
-const queueArticle = (a: Article): QueueItem["articles"][number] => ({
+/** Two headlines with the same words (titleWords). */
+const sameWords = (x: Set<string>, y: Set<string>) => x.size === y.size && [...x].every((w) => y.has(w));
+
+/** An article as the queue stores it, with its headline's English when the reading gave one (absent: not checked). */
+const queueArticle = (a: Article, titleEn?: string | null): QueueItem["articles"][number] => ({
   url: a.url,
   canonical: a.canonical,
   title: a.title,
+  ...(titleEn !== undefined ? { title_en: titleEn } : {}),
   publisher: a.domain,
   ...(a.published ? { published: a.published } : {}),
   via: a.via,
@@ -368,6 +382,8 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
   const flagsOf = new Map<string, string[]>();
   /** Which setup read each article's story: the model that answered, the effort and the prompt as sent. */
   const readerOf = new Map<string, Extractor>();
+  /** Each article's headline in English from its reading: null when English; no entry when the reading gave none. */
+  const titleEnOf = new Map<string, string | null>();
   const rejected: RejectedLine[] = [];
   let attempted = 0;
   let failure: { error: unknown } | undefined;
@@ -385,8 +401,24 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       }
       attempted++;
       const { article, text } = await readable(group, deps.fetchText);
+      // A copy whose headline has the read one's words (titleWords: "3,000" and "3000", "high - school", title case
+      // and curly quotes alike) gets the read one's English; each other distinct headline goes in the same call for
+      // its own, so no headline of an item read here is left unchecked.
+      const readWords = titleWords(article);
+      const others: Article[] = [];
+      for (const a of group) {
+        const words = titleWords(a);
+        if (!sameWords(words, readWords) && !others.some((o) => sameWords(titleWords(o), words))) others.push(a);
+      }
       try {
-        const input = { url: article.url, title: article.title, domain: article.domain, ...(text !== undefined ? { text } : {}), ...(article.published ? { published: article.published } : {}) };
+        const input = {
+          url: article.url,
+          title: article.title,
+          domain: article.domain,
+          ...(text !== undefined ? { text } : {}),
+          ...(article.published ? { published: article.published } : {}),
+          otherTitles: others.map((o) => o.title),
+        };
         const r = await extractIncident(input, deps.llm, deps.ref, { model: config.extraction.model, timeZoneOf });
         report.tokens = addUsage(report.tokens, r.usage);
         report.extracted++;
@@ -397,6 +429,10 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         }
         const geo = placeOf(r.extraction.place);
         for (const a of group) {
+          const words = titleWords(a);
+          const like = sameWords(words, readWords) ? undefined : others.find((o) => sameWords(titleWords(o), words));
+          const en = like === undefined ? r.titleEn : r.titlesEn.get(like.title);
+          if (en !== undefined) titleEnOf.set(a.canonical, en);
           read.push({ article: a, extraction: r.extraction, geo });
           flagsOf.set(a.canonical, r.flags);
           readerOf.set(a.canonical, { model: r.model, effort: config.extraction.effort, prompt: PROMPT_VERSION, prompt_sha256: promptSha256(deps.ref) });
@@ -428,7 +464,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       const item: QueueItem = {
         qid: qidFor((c.articles[0] as Article).canonical),
         created: at,
-        articles: c.articles.map(queueArticle),
+        articles: c.articles.map((a) => queueArticle(a, titleEnOf.get(a.canonical))),
         extractors: distinctExtractors(c.articles.map((a) => readerOf.get(a.canonical))),
         extraction: c.extraction,
         geocode: { confidence: c.geo.confidence, ...(c.geo.geo ? { geo: c.geo.geo } : {}), candidates: c.geo.candidates },
@@ -438,6 +474,16 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       const outcome = await writeQueueItem(item, opts.dataDir, { dryRun: opts.dryRun });
       if (outcome === "written") report.queued++;
       else if (outcome === "updated") report.updated++;
+    }
+    // The English of what is still unchecked (items read before extract-v2, leads, items that joined a lead), at most
+    // PER_RUN items a run, so the waiting queue fills on its own. Not in a dry run, after a bad key, or once the month's
+    // budget is spent.
+    if (!opts.dryRun && report.stopped === undefined && spent() < budget) {
+      const t = await translateQueue(opts.dataDir, deps.llm, { model: config.extraction.model, effort: config.extraction.effort, limit: PER_RUN });
+      report.tokens = addUsage(report.tokens, t.usage);
+      if (t.changed) report.translated = t.changed;
+      if (t.errors.length) report.translateErrors = t.errors;
+      if (t.stopped) report.stopped = `translate:queue: ${t.stopped}`;
     }
   } catch (error) {
     failure = { error };
@@ -524,6 +570,8 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
   if (r.skipped) print(`  Reading stopped: ${r.skipped}. ${r.capped} story group(s) left unread for a later run.`);
   else if (r.capped) print(`  ${r.capped} story group(s) left unread: maxArticlesPerRun is ${config.extraction.maxArticlesPerRun} (config/intake.json).`);
   for (const e of r.errors) print(`  not read: ${e.message}`);
+  if (r.translated) print(`Filled in the English of ${r.translated} queue item(s) that had none (translate:queue).`);
+  for (const e of r.translateErrors ?? []) print(`  no English for ${e.qid}: ${e.message}`);
   if (r.stopped) print(`Stopped reading: ${r.stopped}`);
   const t = r.tokens;
   print(`Tokens: ${t.input} in (${t.cacheRead} from the cache), ${t.output} out; ${monthTokens} of this month's ${budget}.`);
@@ -567,7 +615,7 @@ export function realDeps(root: string): IntakeDeps {
 }
 
 /** What the fake model says about every story: a squirrel outage in Omaha, placed with the mini gazetteer. */
-const CANNED: Extraction = {
+const CANNED: Reading = {
   is_power_outage: true,
   cause: "animal",
   agent: "squirrel",
@@ -578,6 +626,8 @@ const CANNED: Extraction = {
   targets: [],
   fire: false,
   confidence: 0.9,
+  title_en: null,
+  titles_en: [],
   evidence: [],
 };
 

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { IncidentInput } from "@oo/schema";
-import { diffIncident } from "../shared/input.ts";
+import { diffIncident, draftIncident, translatorUrl } from "../shared/input.ts";
 
 const draft: IncidentInput = {
   date: "2026-12-01",
@@ -55,4 +55,26 @@ test("every other field that differs is named too: the headline, its translation
   assert.deepEqual(diffIncident(draft, edit({ sources: [{ url: "https://news.example/a", title: "A better title", publisher: "news.example" }] })), ["sources"]);
   assert.deepEqual(diffIncident(draft, edit({ cause: "weather", agent: "wind", date: "2026-11-30", date_precision: "month" })), ["date", "date_precision", "cause", "agent"]);
   assert.deepEqual(diffIncident(draft, edit({ place: { city: "Omaha", country: "US" } })), ["place"]);
+});
+
+test("draftIncident copies the first headline's English into title_en, and only a string: null is an English headline", () => {
+  const item = (title_en?: string | null) => ({
+    qid: "q-0123456789",
+    created: "2026-12-03T10:00:00Z",
+    articles: [
+      { url: "https://a.example/1", canonical: "https://a.example/1", title: "Iguana provoca apagón en Corozal", via: "rss" as const, ...(title_en === undefined ? {} : { title_en }) },
+      { url: "https://b.example/2", canonical: "https://b.example/2", title: "Iguana deja sin luz a Corozal", title_en: "Iguana leaves Corozal without power", via: "rss" as const },
+    ],
+    extraction: { is_power_outage: true, cause: "animal" as const, agent: "iguana", date: "2026-12-01", date_basis: "text" as const, place: { city: "Corozal", country: "PR" }, targets: [], fire: false, confidence: 0.9, evidence: [] },
+    geocode: { confidence: "none" as const, candidates: [] },
+    possible_duplicates: [],
+    flags: [],
+  });
+  assert.equal(draftIncident(item("Iguana causes blackout in Corozal")).title_en, "Iguana causes blackout in Corozal");
+  assert.equal("title_en" in draftIncident(item(null)), false, "an English headline has no translation");
+  assert.equal("title_en" in draftIncident(item()), false, "not checked: nothing to copy");
+});
+
+test("translatorUrl: Google Translate's site proxy, to English, with the article's link encoded", () => {
+  assert.equal(translatorUrl("https://elvocero.example/iguana?id=7&x=1"), "https://translate.google.com/translate?sl=auto&tl=en&u=https%3A%2F%2Felvocero.example%2Figuana%3Fid%3D7%26x%3D1");
 });

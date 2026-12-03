@@ -31,6 +31,8 @@ export type EvalAnswer = {
   id: string;
   ok: boolean;
   extraction?: Extraction;
+  /** The headline's English (extract-v2): null when the headline is English; absent from v1 runs. */
+  titleEn?: string | null;
   flags?: string[];
   error?: string;
   attempts: number;
@@ -148,6 +150,21 @@ export function scoreTable(label: string, s: EvalScore): string {
   return [`| ${head.join(" | ")} |`, `| ${head.map(() => "---").join(" | ")} |`, `| ${cells.join(" | ")} |`].join("\n");
 }
 
+/** Each field as the label has it and as the answer gives it, for showing a wrong one. */
+function shownOf(g: Gold, e: Extraction): Record<Field, [string, string]> {
+  return {
+    cause: [g.cause, e.cause],
+    agent: [g.agent, e.agent ?? ""],
+    date: [g.date, `${e.date ?? ""} (${e.date_basis})`],
+    city: [g.city, e.place.city ?? ""],
+    region: [g.region, e.place.region ?? ""],
+    country: [g.country, e.place.country ?? ""],
+    place: [`${g.city}, ${g.country}`, `${e.place.city ?? ""}, ${e.place.country ?? ""}`],
+    customers: [g.customers, String(e.customers)],
+    duration: [g.duration_min, String(e.duration_min)],
+  };
+}
+
 /** Every wrong answer, for reading the failures. */
 export function failures(gold: Gold[], answers: EvalAnswer[]): string[] {
   const byId = new Map(answers.map((a) => [a.id, a]));
@@ -167,19 +184,60 @@ export function failures(gold: Gold[], answers: EvalAnswer[]): string[] {
     }
     if (!g.is_power_outage) continue;
     const c = compareFields(g, e);
-    const shown: Record<Field, [string, string]> = {
-      cause: [g.cause, e.cause],
-      agent: [g.agent, e.agent ?? ""],
-      date: [g.date, `${e.date ?? ""} (${e.date_basis})`],
-      city: [g.city, e.place.city ?? ""],
-      region: [g.region, e.place.region ?? ""],
-      country: [g.country, e.place.country ?? ""],
-      place: ["", ""],
-      customers: [g.customers, String(e.customers)],
-      duration: [g.duration_min, String(e.duration_min)],
-    };
+    const shown = shownOf(g, e);
     const wrong = FIELDS.filter((f) => f !== "place" && !c[f]).map((f) => `${f} gold "${shown[f][0]}", model "${shown[f][1]}"`);
     if (wrong.length) out.push(`${head}: ${wrong.join("; ")}${a.flags?.length ? ` [${a.flags.join(", ")}]` : ""}`);
   }
   return out;
+}
+
+/**
+ * The English an extract-v2 run gave (T4.1b): on the gold set's non-English outages, how many have a title_en and how
+ * many have every quote's English; on the English rows, how many have either, which should be none.
+ */
+export function englishCounts(gold: Gold[], answers: EvalAnswer[]) {
+  const byId = new Map(answers.map((a) => [a.id, a]));
+  const c = { foreign: 0, titled: 0, quoted: 0, english: 0, englishTitled: 0, englishQuoted: 0 };
+  for (const g of gold) {
+    const a = byId.get(g.id);
+    if (!a?.ok || !a.extraction) continue;
+    const e = a.extraction;
+    const english = (q: string) => typeof e.evidence_en?.[q] === "string";
+    if (g.language === "English") {
+      c.english++;
+      if (typeof a.titleEn === "string") c.englishTitled++;
+      if (e.evidence.some(english)) c.englishQuoted++;
+    } else if (g.is_power_outage) {
+      c.foreign++;
+      if (typeof a.titleEn === "string") c.titled++;
+      if (e.evidence.every(english)) c.quoted++;
+    }
+  }
+  return c;
+}
+
+/**
+ * Two runs compared article by article and field by field: `worse` holds what was right then and is wrong now (an
+ * outage verdict, or a field of an article both runs and the label call an outage), `better` the other way round. An
+ * article wrong in both runs, whatever its answer, is in neither. A new prompt is accepted only when each line in
+ * `worse` is explained.
+ */
+export function changes(gold: Gold[], before: EvalAnswer[], after: EvalAnswer[]): { worse: string[]; better: string[] } {
+  const then = new Map(before.map((a) => [a.id, a.extraction]));
+  const now = new Map(after.map((a) => [a.id, a.extraction]));
+  const worse: string[] = [];
+  const better: string[] = [];
+  for (const g of gold) {
+    if (!then.has(g.id) || !now.has(g.id)) continue;
+    const [a, b] = [then.get(g.id), now.get(g.id)];
+    const head = `${g.id} "${g.title.slice(0, 80)}"`;
+    const right = (e: Extraction | undefined) => e !== undefined && e.is_power_outage === g.is_power_outage;
+    if (right(a) !== right(b)) (right(b) ? better : worse).push(`${head}: is_power_outage gold ${g.is_power_outage}, then ${a?.is_power_outage ?? "no reading"}, now ${b?.is_power_outage ?? "no reading"}`);
+    if (!g.is_power_outage || !a?.is_power_outage || !b?.is_power_outage) continue;
+    const [ca, cb, sa, sb] = [compareFields(g, a), compareFields(g, b), shownOf(g, a), shownOf(g, b)];
+    for (const f of FIELDS) {
+      if (ca[f] !== cb[f]) (cb[f] ? better : worse).push(`${head}: ${f} gold "${sa[f][0]}", then "${sa[f][1]}", now "${sb[f][1]}"`);
+    }
+  }
+  return { worse, better };
 }

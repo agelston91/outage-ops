@@ -316,3 +316,17 @@ kbd {
   color: var(--warn-fg);
   font-weight: 600;
 }
+/* T4.1b: an English the model gave, labelled, with the original after it. */
+.badge.mt {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.original {
+  color: var(--muted);
+}
+.row-mt {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: normal;
+  color: var(--accent);
+}

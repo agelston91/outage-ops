@@ -172,9 +172,10 @@ jobs:
             exit 1
           fi
           intake_commit="$(git rev-parse HEAD)"
-          # A queue file a reviewer decided, and so deleted, while this run added an article to it: the decision
-          # stands. When every conflict of the rebase is one of those, keep_decisions keeps the deletions and carries
-          # on, and the summary lists the articles this run had added to them. Any other conflict stops the rebase.
+          # A queue file a reviewer decided, and so deleted, while this run changed it (an article added, or English
+          # filled in): the decision stands. When every conflict of the rebase is one of those, keep_decisions keeps the
+          # deletions and carries on, and the summary lists the articles this run had added to them. Any other conflict
+          # stops the rebase.
           # The rebase runs without rename detection: an approved item's incident shares most of a large queue file's
           # lines, and taken for a rename, the deletion would become a conflict in the incident file (or a clean merge
           # of this run's article into it) instead of the delete the reviewer made.
@@ -193,17 +194,19 @@ jobs:
             GIT_EDITOR=true git -c core.hooksPath=/dev/null rebase --continue > /dev/null || return 1
             decided+=("${kept[@]}")
           }
+          # An item can be changed by English alone (translate:queue filling in what was unchecked): only the links of
+          # articles this run added are lost, so only those are listed.
           report_decided() {
             [ "${#decided[@]}" -gt 0 ] || return 0
-            echo "::warning::A reviewer decided ${#decided[@]} queue item(s) while this run added articles to them; the decisions stand (see the summary)."
+            echo "::warning::A reviewer decided ${#decided[@]} queue item(s) that this run changed meanwhile (an article added, or English filled in); the decisions stand (see the summary)."
             {
               echo
-              echo "### Added to queue items a reviewer had decided meanwhile"
+              echo "### Queue items a reviewer decided that this run changed meanwhile"
               echo
-              echo "The decisions stand, so these articles are in no incident, queue file or rejected log:"
+              echo "The decisions stand. Under each item are the articles this run added to it, now in no incident, queue file or rejected log; an item with none listed only had its English filled in, and nothing is lost:"
               echo
               for path in "${decided[@]}"; do
-                echo "    ${path}"
+                echo "    ${path}: changed by this run"
                 git show --format= "${intake_commit}" -- "${path}" | sed -nE 's/^[+] +"url": "(.*)",?$/      \1/p' | sort -u
               done
             } >> "$GITHUB_STEP_SUMMARY"

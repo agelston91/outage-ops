@@ -52,7 +52,7 @@ export const reject = (card: QueueEntry, reason: string, seconds: number) => cal
 export const rejectMany = (cards: { qid: string; version: string; seconds: number }[], reason: string) => call<void>("/api/queue/reject", post({ items: cards, reason }));
 
 /** A published incident as the merge list shows it (GET /api/incidents/near). */
-export type NearIncident = { id: string; km: number; date: string; title: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
+export type NearIncident = { id: string; km: number; date: string; title: string; title_en?: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
 
 export const getReference = () => call<FormReference>("/api/reference");
 export const getNear = (lat: number, lon: number, date: string) => call<NearIncident[]>(`/api/incidents/near?lat=${lat}&lon=${lon}&date=${encodeURIComponent(date)}`);

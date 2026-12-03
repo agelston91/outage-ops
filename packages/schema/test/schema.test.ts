@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import {
   CAUSES,
   ExtractionSchema,
+  QueueItemSchema,
   cs1Id,
   incidentId,
   incidentPath,
@@ -159,4 +160,42 @@ test("an extraction keeps confidence within 0..1 and at most 3 evidence quotes",
   assert.equal(ExtractionSchema.safeParse(extraction).success, true);
   assert.equal(ExtractionSchema.safeParse({ ...extraction, confidence: 1.2 }).success, false);
   assert.equal(ExtractionSchema.safeParse({ ...extraction, evidence: ["a", "b", "c", "d"] }).success, false);
+});
+
+test("a queue item's English: a headline's is 1 to 300 characters or null, a quote's is keyed by one of its quotes and under 15 words", () => {
+  const quote = "una ardilla dañó un transformador";
+  const item = {
+    qid: "q-0123456789",
+    created: "2026-12-03T10:00:00Z",
+    articles: [{ url: "https://a.example.com/1", canonical: "https://a.example.com/1", title: "Ardilla deja sin luz a Bangor", via: "rss", title_en: "Squirrel leaves Bangor without power" }],
+    extraction: {
+      is_power_outage: true,
+      cause: "animal",
+      agent: "squirrel",
+      date_basis: "text",
+      place: { city: "Bangor", region: "ME", country: "US" },
+      targets: [],
+      fire: false,
+      confidence: 0.9,
+      evidence: [quote],
+      evidence_en: { [quote]: "a squirrel damaged a transformer" },
+    },
+    geocode: { confidence: "none", candidates: [] },
+    possible_duplicates: [],
+    flags: [],
+  };
+  const withArticle = (over: Record<string, unknown>) => ({ ...item, articles: [{ ...item.articles[0], ...over }] });
+  const withEnglish = (evidence_en: Record<string, unknown>) => ({ ...item, extraction: { ...item.extraction, evidence_en } });
+  assert.equal(QueueItemSchema.safeParse(item).success, true);
+  assert.equal(QueueItemSchema.safeParse(withArticle({ title_en: null })).success, true, "null: checked, English already");
+  assert.equal(QueueItemSchema.safeParse(withEnglish({ [quote]: null })).success, true);
+  assert.equal(QueueItemSchema.safeParse(withEnglish({})).success, true, "no key: not checked");
+  assert.equal(QueueItemSchema.safeParse(withArticle({ title_en: "" })).success, false);
+  assert.equal(QueueItemSchema.safeParse(withArticle({ title_en: "x".repeat(301) })).success, false);
+  const stray = QueueItemSchema.safeParse(withEnglish({ "another quote": "another" }));
+  assert.equal(stray.success, false, "a key that isn't one of the quotes");
+  assert.match(JSON.stringify(stray.error?.issues), /isn't one of the evidence quotes/);
+  const long = QueueItemSchema.safeParse(withEnglish({ [quote]: "one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen" }));
+  assert.equal(long.success, false, "an English quote of 15 words");
+  assert.match(JSON.stringify(long.error?.issues), /15 words or more/);
 });

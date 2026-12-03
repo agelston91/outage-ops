@@ -92,7 +92,12 @@ export const IncidentObject = z.strictObject({
   date: IsoDate.describe("The local date where the outage began (YYYY-MM-DD)."),
   date_precision: z.enum(["day", "month", "year"]).describe("How much of the date is known."),
   title: z.string().min(1).max(300).describe("Headline as published (for archive rows, CyberSquirrel1's Article Title)."),
-  title_en: z.string().min(1).max(300).optional().describe("English translation of the headline, when it isn't in English."),
+  title_en: z
+    .string()
+    .min(1)
+    .max(300)
+    .optional()
+    .describe("The headline in English, when it isn't in English: a machine translation, which, like the headline, belongs to its publisher and is outside our licence."),
   cause: z.enum(CAUSES).describe("What kind of thing cut the power. Each agent belongs to exactly one cause."),
   agent: z
     .string()

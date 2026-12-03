@@ -1,9 +1,11 @@
 // npm run eval:extract [-- --gold <csv>] [--texts <dir>] [--model <id>] [--concurrency 4] [--failures]
-//                         [--rescore <answers.jsonl>]
+//                         [--rescore <answers.jsonl>] [--against <answers.jsonl>]
 // Reads every article of the evaluation set (data/eval/gold.csv) with the extractor and scores the answers against
 // the labels (docs/PLAN.md T3.4). Article texts come from data/cache/article-text/<id>.txt; a missing one is fetched
-// and kept there. The answers, which hold evidence quotes, go to data/cache/eval-extract/ (git-ignored), and
-// --rescore scores a saved file again without calling the model. Exits 1 when a gate of T3.4's card is missed.
+// and kept there. The answers, which hold evidence quotes and their English, go to data/cache/eval-extract/
+// (git-ignored), named by the prompt, and --rescore scores a saved file again without calling the model. --against
+// compares with an earlier run, article by article (T4.1b: a new prompt is accepted when no score drops by more than
+// one article and every new failure is explained). Exits 1 when a gate of T3.4's card is missed.
 //
 // Needs ANTHROPIC_API_KEY in this process's environment only (docs/runbook.md).
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -15,15 +17,15 @@ import { loadGazetteer } from "../geo/gazetteer.ts";
 import { geocode, loadOverrides } from "../geo/geocode.ts";
 import { isMainModule } from "../main.ts";
 import { loadIntakeConfig } from "../intake/config.ts";
-import { ExtractionError, extractIncident } from "../intake/extract.ts";
+import { ExtractionError, PROMPT_VERSION, extractIncident } from "../intake/extract.ts";
 import { fetchArticleText } from "../intake/fetch-text.ts";
 import { AnthropicLlm } from "../intake/llm.ts";
-import { failures, gateResults, readGold, scoreAnswers, scoreTable } from "./gold.ts";
-import type { EvalAnswer, Gold } from "./gold.ts";
+import { FIELDS, changes, englishCounts, failures, gateResults, readGold, scoreAnswers, scoreTable } from "./gold.ts";
+import type { EvalAnswer, EvalScore, Gold } from "./gold.ts";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
 
-type Args = { gold: string; texts: string; model?: string; concurrency: number; failures: boolean; rescore?: string };
+type Args = { gold: string; texts: string; model?: string; concurrency: number; failures: boolean; rescore?: string; against?: string };
 
 export function parseEvalArgs(argv: string[]): Args {
   const args: Args = { gold: join(root, "data/eval/gold.csv"), texts: join(root, "data/cache/article-text"), concurrency: 4, failures: false };
@@ -38,9 +40,10 @@ export function parseEvalArgs(argv: string[]): Args {
     else if (flag === "--texts") args.texts = value();
     else if (flag === "--model") args.model = value();
     else if (flag === "--rescore") args.rescore = value();
+    else if (flag === "--against") args.against = value();
     else if (flag === "--concurrency") args.concurrency = Math.max(1, Number(value()) || 1);
     else if (flag === "--failures") args.failures = true;
-    else throw new Error(`unknown argument "${flag}"; use --gold, --texts, --model, --concurrency, --failures or --rescore`);
+    else throw new Error(`unknown argument "${flag}"; use --gold, --texts, --model, --concurrency, --failures, --rescore or --against`);
   }
   return args;
 }
@@ -93,7 +96,7 @@ async function readAll(args: Args, model: string): Promise<EvalAnswer[]> {
       const text = texts.get(g.id);
       try {
         const r = await extractIncident({ url: g.url, title: g.title, ...(text !== undefined ? { text } : {}), ...(g.published ? { published: g.published } : {}), domain: hostOf(g.url) }, llm, ref, { model, timeZoneOf });
-        answers.push({ id: g.id, ok: true, extraction: r.extraction, flags: r.flags, attempts: r.attempts, usage: r.usage, model: r.model, hadText: r.hadText, ms: Date.now() - started });
+        answers.push({ id: g.id, ok: true, extraction: r.extraction, ...(r.titleEn !== undefined ? { titleEn: r.titleEn } : {}), flags: r.flags, attempts: r.attempts, usage: r.usage, model: r.model, hadText: r.hadText, ms: Date.now() - started });
         process.stdout.write(".");
       } catch (error) {
         if (!(error instanceof ExtractionError)) throw error;
@@ -109,32 +112,53 @@ async function readAll(args: Args, model: string): Promise<EvalAnswer[]> {
   return answers;
 }
 
+/** A saved run's answers, one JSON line each. */
+const readAnswers = (file: string): EvalAnswer[] =>
+  readFileSync(file, "utf8")
+    .split("\n")
+    .filter(Boolean)
+    .map((line) => JSON.parse(line) as EvalAnswer);
+
+/** Each score in articles, then and now: precision and recall over every article, fields over those both call an outage. */
+const deltas = (a: EvalScore, b: EvalScore) =>
+  [`outage precision ${a.tp}/${a.tp + a.fp} → ${b.tp}/${b.tp + b.fp}`, `recall ${a.tp}/${a.tp + a.fn} → ${b.tp}/${b.tp + b.fn}`, ...FIELDS.map((f) => `${f} ${a.right[f]}/${a.both} → ${b.right[f]}/${b.both}`)].join("; ");
+
 async function main(): Promise<void> {
   const args = parseEvalArgs(process.argv.slice(2));
   const model = args.model ?? loadIntakeConfig().extraction.model;
   const gold = readGold(args.gold);
   let answers: EvalAnswer[];
-  if (args.rescore) {
-    answers = readFileSync(args.rescore, "utf8")
-      .split("\n")
-      .filter(Boolean)
-      .map((line) => JSON.parse(line) as EvalAnswer);
-  } else {
+  if (args.rescore) answers = readAnswers(args.rescore);
+  else {
     answers = await readAll(args, model);
     const dir = join(root, "data/cache/eval-extract");
     mkdirSync(dir, { recursive: true });
-    const file = join(dir, `${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}-${model}.jsonl`);
+    const file = join(dir, `${new Date().toISOString().replace(/[-:]/g, "").slice(0, 15)}-${model}-${PROMPT_VERSION}.jsonl`);
     writeFileSync(file, answers.map((a) => JSON.stringify(a)).join("\n") + "\n");
-    console.log(`Answers kept in ${file} (git-ignored: they hold evidence quotes).`);
+    console.log(`Answers kept in ${file} (git-ignored: they hold evidence quotes and their English).`);
   }
   const s = scoreAnswers(gold, answers, model);
   const real = gold.filter((g) => g.is_power_outage).length;
   console.log(`\n${gold.length} gold articles: ${real} power outages, ${gold.length - real} not. Fields are scored on the ${s.both} both call an outage.\n`);
-  console.log(scoreTable(`${model}, extract-v1`, s));
+  console.log(scoreTable(`${model}, ${args.rescore ? `rescored ${args.rescore.split(/[\\/]/).at(-1)}` : PROMPT_VERSION}`, s));
   console.log(`\nTokens: ${s.usage.input} in (${s.usage.cacheRead} read from the cache, ${s.usage.cacheWrite} written to it), ${s.usage.output} out; $${s.cost.toFixed(2)} in all.`);
+  const en = englishCounts(gold, answers);
+  console.log(
+    `English (T4.1b): of the ${en.foreign} non-English outages, ${en.titled} have a title_en and ${en.quoted} every quote's English; of the ${en.english} English articles, ${en.englishTitled} have a title_en and ${en.englishQuoted} a quote's English (both should be 0).`,
+  );
   const gates = gateResults(s);
   console.log("");
   for (const g of gates) console.log(`${g.ok ? "pass" : "FAIL"}  ${g.name}: ${g.value.toFixed(2)} (at least ${g.min.toFixed(2)})`);
+  if (args.against) {
+    const before = readAnswers(args.against);
+    const then = scoreAnswers(gold, before, model);
+    const c = changes(gold, before, answers);
+    console.log(`\nAgainst ${args.against}:\n${scoreTable("then", then)}\nIn articles: ${deltas(then, s)}.`);
+    console.log(`\nWrong now, not then (${c.worse.length}; each must be explained):`);
+    for (const line of c.worse) console.log(`- ${line}`);
+    console.log(`\nWrong then, not now (${c.better.length}):`);
+    for (const line of c.better) console.log(`- ${line}`);
+  }
   if (args.failures) {
     console.log("\nWrong answers:");
     for (const line of failures(gold, answers)) console.log(`- ${line}`);

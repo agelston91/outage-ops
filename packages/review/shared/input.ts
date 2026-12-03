@@ -46,6 +46,8 @@ export function draftIncident(q: QueueItem): IncidentInput {
     date: e.date ?? "",
     date_precision: "day",
     title: first?.title ?? "",
+    // The first headline's English (T4.1b), which the site shows labelled as a machine translation.
+    ...(typeof first?.title_en === "string" ? { title_en: first.title_en } : {}),
     cause: e.cause,
     ...(e.agent ? { agent: e.agent } : {}),
     place,
@@ -113,3 +115,10 @@ export function diffIncident(draft: IncidentInput, approved: IncidentInput): str
     return canonical(d[k]) !== canonical(a[k]);
   });
 }
+
+/**
+ * T's address (T4.1b): an article through Google Translate's site proxy, into English. Opening it sends the article's
+ * link to Google from the reviewer's own browser, so with their Google sign-in; O and the browser's own Translate are
+ * the alternative.
+ */
+export const translatorUrl = (url: string) => `https://translate.google.com/translate?sl=auto&tl=en&u=${encodeURIComponent(url)}`;

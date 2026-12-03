@@ -72,7 +72,7 @@ One record per outage keeps CS1's 15 columns and adds cause, coordinates and pro
 | id | cs1-0001 to cs1-2578 for archive rows; date plus a hash of the first source for new ones (20261201-a3f9c2) | row number |
 | status | published, merged (with merged_into) or retracted (with retraction_reason) | — |
 | date, date_precision | Local date the outage began; day, month or year | Date |
-| title, title_en | Headline as published; English translation when it isn't in English | Article Title |
+| title, title_en | Headline as published; its English, a machine translation, when it isn't in English | Article Title |
 | cause | One of the 10 causes below | (always an animal) |
 | agent, species | What did it: an animal for cause animal, otherwise wind, lightning, transformer, car and so on; species detail | Opperative, Species |
 | place | City, region, ISO 3166 country code | City/Town, State/Provence, Country |
@@ -99,7 +99,7 @@ One record per outage keeps CS1's 15 columns and adds cause, coordinates and pro
 
 Each agent belongs to exactly one cause in `data/reference/agents.json`, so a squirrel can never be filed under weather.
 
-**Queue item** (a candidate waiting for review): the articles found (link, headline, publisher, date), the fields Claude extracted with a confidence score, up to three short evidence quotes for the reviewer (kept in the queue files in the repository, not published on the site), geocoding candidates, possible duplicates and flags.
+**Queue item** (a candidate waiting for review): the articles found (link, headline, publisher, date), the fields Claude extracted with a confidence score, up to three short evidence quotes for the reviewer (kept in the queue files in the repository, not published on the site), the English of each headline and quote that isn't in English (T4.1b), geocoding candidates, possible duplicates and flags.
 
 **Files the site reads**, rebuilt on every push: `/data/index.json` (as-of date, total, years with counts, last intake run); `/data/years/<YYYY>.geojson`; `/data/stats.json`; `/data/outages.csv` and `/data/outages.geojson`; `/data/retracted.json`; and `/feed.xml` in Phase 5.
 
@@ -109,7 +109,7 @@ Each agent belongs to exactly one cause in `data/reference/agents.json`, so a sq
 | --- | --- |
 | Licence (CC BY-NC-SA 4.0): ads, sponsorship or a paid tier could count as commercial use; adapted data must stay share-alike | Keep the site non-commercial; publish the whole dataset under CC BY-NC-SA 4.0; credit CS1 and note "changes made". The archive.org usage field says BY-SA 4.0 while the files say BY-NC-SA, so follow the stricter one. Not legal advice |
 | Name and endorsement | Own name and artwork; CS1 credited as the data source |
-| News copyright | Headline, link and our own fields only; evidence quotes stay in the queue files, not published on the site; headlines and quotes belong to their publishers and aren't covered by our licence (DATA_LICENSE.md) |
+| News copyright | Headline, link and our own fields only; evidence quotes stay in the queue files, not published on the site; headlines and quotes, and their English, belong to their publishers and aren't covered by our licence (DATA_LICENSE.md) |
 | Wrong data at scale | A person approves every item in v1; an evaluation set; duplicate suggestions; public corrections and retractions |
 | Review load | Start coverage narrow; keyboard desk; bulk reject; time per item measured |
 | Free services change | Each behind one adapter or config value; staleness shown on the site |

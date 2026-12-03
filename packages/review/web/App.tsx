@@ -3,7 +3,7 @@
 // on, so a card that changed meanwhile is shown again instead of being decided unseen.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { IncidentInput } from "@oo/schema";
-import { VIEWS, draftIncident, inView } from "../shared/input.ts";
+import { VIEWS, draftIncident, inView, translatorUrl } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
 import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
 import type { NearIncident } from "./api.ts";
@@ -37,11 +37,15 @@ const KEYS: [string, string][] = [
   ["R, then 1–5", "reject the card, or every marked card, with a reason (M switches to the merge list)"],
   ["X", "mark or unmark the card and go to the next, to reject several at once"],
   ["O", "open the first article"],
+  ["T", "open the first article in another language through Google Translate, in a new tab: it sends the article's link to Google from this browser, so with your Google sign-in (O, or the browser's own Translate, does without; Firefox translates on the device)"],
   ["F", "show news and tips, the leads, or all"],
   ["Space", "scroll a long card (Shift+Space back)"],
   ["?", "show or hide these keys"],
   ["Esc", "cancel"],
 ];
+
+/** For a card a reviewer can't read, in the help and the reject dialog (T4.1b). */
+const CANT_READ = "Can't read a card? J skips it; it stays in the queue. Don't reject it or mark it with X: a reject drops the outage and its links for good, and the desk can't undo it.";
 
 /**
  * What a reject acts on, fixed when R is pressed: the marked cards, or the card shown (`key`: the card on screen
@@ -392,6 +396,11 @@ export function App() {
             const url = current?.articles[0]?.url;
             if (url && /^https?:\/\//i.test(url)) window.open(url, "_blank", "noopener,noreferrer");
           },
+          t: () => {
+            const url = current?.articles.find((a) => typeof a.title_en === "string")?.url;
+            if (url && /^https?:\/\//i.test(url)) window.open(translatorUrl(url), "_blank", "noopener,noreferrer");
+            else setStatus("No article of this card has a headline in another language: O opens the first one.");
+          },
           f: () => choose(FILTERS[(FILTERS.indexOf(filter) + 1) % FILTERS.length] ?? "news"),
           "?": () => setHelp((h) => !h),
           Escape: () => setHelp(false),
@@ -437,6 +446,7 @@ export function App() {
             ))}
           </ol>
           <p className="meta">Press 1–5, or Esc to cancel.</p>
+          <p className="meta">{CANT_READ}</p>
         </div>
       ) : null}
       {merging && current ? <Duplicates card={current} near={merging.near} /> : null}
@@ -452,6 +462,7 @@ export function App() {
               </div>
             ))}
           </dl>
+          <p className="meta">{CANT_READ}</p>
         </div>
       ) : null}
       <main className="body">
