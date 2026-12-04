@@ -16,7 +16,7 @@ An open, public map of power outages and what caused them: squirrels, birds, sto
 
 | Command | Does |
 | --- | --- |
-| `npm install` | Installs the dependencies (zod, date-holidays, Astro, MapLibre GL JS, pmtiles, Playwright, TypeScript and Node types) and links the workspaces. For the browser tests, also `npx playwright install chromium` once |
+| `npm install` | Installs the dependencies (zod, date-holidays, Astro, MapLibre GL JS, pmtiles, Playwright, TypeScript and Node types, and sax, which the feed's tests parse it with) and links the workspaces. For the browser tests, also `npx playwright install chromium` once |
 | `npm run check` | `tsc` typecheck (the pipeline and the review desk's server, then the site with its own `packages/site/tsconfig.json`, then the desk's page with `packages/review/tsconfig.json`), then every `packages/*/test/**/*.test.ts` |
 | `npm run validate` | Checks every incident file, queue item and review log line against the schema and reference data |
 | `npm run geo:download` | Downloads the GeoNames gazetteer into `data/reference/geonames/` (git-ignored). `-- --from <dir>` copies already-downloaded files instead |
@@ -90,6 +90,8 @@ An open, public map of power outages and what caused them: squirrels, birds, sto
 - `.astro` files aren't type-checked: `@astrojs/check` needs TypeScript 5 or 6 and this repo uses 7. Keep logic in `src/**/*.ts` (checked and unit-tested) and the templates thin; the browser tests cover them.
 - Browser tests are tagged: `@fixture` needs the test data, `@archive` the real archive, `@smoke` is safe against the live site. The fixture build's map runs offline: `PUBLIC_MAP_STYLE` names `tests/fixtures/map-style.json` (a background, no tiles or glyphs), and its power grid is `tests/fixtures/grid/`, CI's `grid` job's output.
 - The power-grid layer (T5.5) is off by default, and nothing of it loads until a reader turns it on (`src/map/grid.ts`, imported then, with `pmtiles`). The deploy takes the newest `grid-<date>` release into `public/grid/` (git-ignored) as `<file>.gz`, which Pages sends untouched; without one the site has no toggle. Optional layers sit in the Layers control in the map's key, written to the address as `layers=` (`src/map/url.ts`), outside the filters. The grid is ODbL 1.0 OpenStreetMap data from the two `OSM_HOSTS` only (no utility, HIFLD, EIA or FERC file), with only `kind` and `kv` in its tiles; it draws below the labels and the outage dots, has no labels and can't be clicked, and carries "© OpenStreetMap contributors (ODbL)" with its date while on.
+- The Atom feed (`/feed.xml`, `src/lib/feed.ts`, T5.1): its ids are `tag:` URIs from `FEED_TAG`, set once and never changed, and never from SITE_URL, so a new domain changes the links and not the ids (a reader would show every outage again). It lists the latest 100 published or retracted incidents by `updated`, so whatever changes an incident sets `updated`; archive writes don't.
+- The monthly pages (`/monthly/`, `src/lib/monthly.ts`) come from stats.json's `byMonth`; the line is `monthLine` in `@oo/pipeline/build/monthly`. `ALL_CAUSES_FROM` is the date of the first intake run: months that begin before it carry the coverage note.
 
 ## Archiving sources (packages/pipeline/src/archive)
 

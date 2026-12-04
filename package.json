@@ -40,6 +40,8 @@
   "devDependencies": {
     "@lhci/cli": "^0.16.1",
     "@types/node": "^26.6.3",
+    "@types/sax": "^1.2.7",
+    "sax": "^1.6.1",
     "typescript": "^7.0.2"
   }
 }
