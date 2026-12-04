@@ -33,6 +33,7 @@
     "translate:queue": "node packages/pipeline/src/intake/translate.ts",
     "leads:eaton": "node packages/pipeline/src/leads/eaton.ts",
     "eval:extract": "node packages/pipeline/src/eval/extract-eval.ts",
+    "gate:auto": "node packages/pipeline/src/gate/report.ts",
     "test:e2e:desk": "npm run test:e2e -w @oo/review"
   },
   "devDependencies": {

@@ -12,3 +12,5 @@ data/runs/*.jsonl merge=union
 data/rejected/*.jsonl merge=union
 data/reviews/*.jsonl merge=union
 data/leads/*.jsonl merge=union
+# Each full eval run appends its scores (T5.2); two branches that both ran it keep both lines.
+data/eval/scores.jsonl merge=union
