@@ -1,4 +1,4 @@
-// npm run gate:auto [-- --data-dir <dir>] [--sample <n>]
+// npm run gate:auto [-- --data-dir <dir>] [--sample <n>] [--seed <n>]
 // T5.2: whether machine-read items could skip a person. Reads the review log, the incident files, the eval's scores
 // and the reference lists, and prints the four conditions (pass or FAIL) and the figures. Read-only: no writes, no
 // network, no model. It covers decided items only, never an open queue item, so the desk stays blind (T4.1). Exits 0
@@ -110,7 +110,10 @@ function readLog(dataDir: string, ids: Set<string>): Logged[] {
   return out.sort((a, b) => a.t - b.t || (a.text < b.text ? -1 : a.text > b.text ? 1 : 0));
 }
 
-/** The newest line of <dataDir>/eval/scores.jsonl for this setup and the gold.csv beside it. */
+/**
+ * The newest line of <dataDir>/eval/scores.jsonl for this setup and the gold.csv beside it, among those where every
+ * article got a valid reading: a failed reading counts as no outage, so a partial run can only flatter precision.
+ */
 function evalLine(dataDir: string, setup: Extractor): ScoreLine | undefined {
   const file = join(dataDir, "eval/scores.jsonl");
   const gold = join(dataDir, "eval/gold.csv");
@@ -124,7 +127,7 @@ function evalLine(dataDir: string, setup: Extractor): ScoreLine | undefined {
       const parsed = ScoreLineSchema.safeParse(JSON.parse(text));
       if (!parsed.success) throw new Error(`eval/scores.jsonl:${i + 1}: ${parsed.error.issues.map((x) => `${x.path.join(".") || "(line)"}: ${x.message}`).join("; ")}`);
       const s = parsed.data;
-      if (sameExtractor(s.extractor, setup) && s.gold_sha256 === goldSha && (!best || timeOf(s.at) >= timeOf(best.at))) best = s;
+      if (sameExtractor(s.extractor, setup) && s.gold_sha256 === goldSha && s.valid === s.n && (!best || timeOf(s.at) >= timeOf(best.at))) best = s;
     });
   return best;
 }
@@ -190,7 +193,8 @@ export async function gateReport(dataDir: string, config: IntakeConfig = loadInt
     const cosmetic = new Set<string>(COSMETIC);
     if ((d.line.changed ?? []).some((x) => !cosmetic.has(x))) return false;
     const incident = incidents.get(d.line.id);
-    if (!incident) return false;
+    // Retracted (at any time) or merged away: it didn't stand.
+    if (!incident || incident.status !== "published") return false;
     const kept = new Set(incident.sources.flatMap((s) => (s.url ? [canonicalUrl(s.url)] : [])));
     for (const a of d.line.articles ?? []) {
       if (domains.platforms.has(registrableDomain(a.url, domains.suffixes))) continue;
@@ -235,7 +239,9 @@ export async function gateReport(dataDir: string, config: IntakeConfig = loadInt
 
   const seconds = (list: Logged[]) => list.flatMap((d) => (d.line.seconds === undefined ? [] : [d.line.seconds]));
   const sum = (xs: number[]) => xs.reduce((a, b) => a + b, 0);
-  const days = new Set(log.map((l) => l.line.at.slice(0, 10))).size;
+  // Days with decisions, and their time: a day of corrections only isn't a review day.
+  const decided = log.filter((l) => l.line.qid !== undefined);
+  const days = new Set(decided.map((l) => l.line.at.slice(0, 10))).size;
   const n = eligible.length;
   const lastHundred = eligible.slice(-100);
   const evalScore = evalLine(dataDir, setup);
@@ -283,7 +289,7 @@ export async function gateReport(dataDir: string, config: IntakeConfig = loadInt
       eligibleMedian: quantile(seconds(eligible.map((j) => j.d)), 0.5),
       eligibleP90: quantile(seconds(eligible.map((j) => j.d)), 0.9),
     },
-    minutesPerDay: days > 0 ? sum(seconds(log)) / 60 / days : 0,
+    minutesPerDay: days > 0 ? sum(seconds(decided)) / 60 / days : 0,
     eligibleShare: decisions.length > 0 ? n / decisions.length : 0,
     eligibleMinutesPerDay: days > 0 ? sum(seconds(eligible.map((j) => j.d))) / 60 / days : 0,
     eligibleUnchanged: eligible
@@ -303,8 +309,30 @@ const listed = (counts: Record<string, number>) =>
     .map(([k, v]) => `${k} ${v}`)
     .join(", ") || "none";
 
+/** A small seeded generator (mulberry32): the same seed, the same sample. */
+export function mulberry32(seed: number): () => number {
+  let a = seed >>> 0;
+  return () => {
+    a = (a + 0x6d2b79f5) >>> 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4_294_967_296;
+  };
+}
+
+/** The sample's seed when none is given: from the eligible unchanged approvals' qids, so the same data gives the same sample. */
+export const sampleSeed = (r: Pick<GateReport, "eligibleUnchanged">) =>
+  Number.parseInt(
+    createHash("sha256")
+      .update(r.eligibleUnchanged.map((u) => u.qid).join("\n"))
+      .digest("hex")
+      .slice(0, 8),
+    16,
+  );
+
 /** `n` items picked at random, without repeats. */
-export function pick<T>(list: readonly T[], n: number, rand: () => number = Math.random): T[] {
+export function pick<T>(list: readonly T[], n: number, rand: () => number): T[] {
   const copy = [...list];
   for (let i = copy.length - 1; i > 0; i--) {
     const j = Math.floor(rand() * (i + 1));
@@ -314,7 +342,7 @@ export function pick<T>(list: readonly T[], n: number, rand: () => number = Math
 }
 
 /** The report as Markdown: the four conditions, pass or FAIL, then the figures, then the sample when asked. */
-export function formatReport(r: GateReport, opts: { sample?: number; rand?: () => number } = {}): string {
+export function formatReport(r: GateReport, opts: { sample?: number; seed?: number } = {}): string {
   const s = r.setup;
   const condition: Record<Condition, string> = {
     eval:
@@ -323,7 +351,7 @@ export function formatReport(r: GateReport, opts: { sample?: number; rand?: () =
         : `outage precision on the gold set: ${two(r.evalPrecision)} (at least ${two(r.bar.minEvalPrecision)}; scored ${r.evalAt})`,
     days: `days between the first and last eligible decisions: ${Math.floor(r.days)} (at least ${r.bar.minDays})`,
     eligible: `eligible decisions: ${r.eligible.n} (at least ${r.bar.minEligible})`,
-    unchanged: `eligible approvals left unchanged: ${r.eligible.n > 0 ? pct(r.eligible.rate) : "none yet"} (at least ${pct(r.bar.minRate)})`,
+    unchanged: `eligible decisions left unchanged (a reject or merge counts as changed): ${r.eligible.n > 0 ? pct(r.eligible.rate) : "none yet"} (at least ${pct(r.bar.minRate)})`,
   };
   const out = [
     "# Auto-publish gate",
@@ -352,18 +380,19 @@ export function formatReport(r: GateReport, opts: { sample?: number; rand?: () =
     `- Eligible approvals corrected or retracted within ${FIX_WINDOW_DAYS} days: ${r.fixedLater}.`,
     `- Live outage precision among eligible decisions: ${r.livePrecision !== undefined ? two(r.livePrecision) : "none yet"}; on the gold set: ${r.evalPrecision !== undefined ? two(r.evalPrecision) : "no score"}.`,
     `- Seconds per decision: median ${r.seconds.median.toFixed(1)}, 90th percentile ${r.seconds.p90.toFixed(1)} (counted); median ${r.seconds.eligibleMedian.toFixed(1)}, 90th percentile ${r.seconds.eligibleP90.toFixed(1)} (eligible).`,
-    `- Review minutes per day with decisions: ${r.minutesPerDay.toFixed(1)}; eligible share of decisions ${pct(r.eligibleShare)}; eligible decisions' minutes per day ${r.eligibleMinutesPerDay.toFixed(1)}, the most auto-publishing could save.`,
+    `- Review minutes per day with decisions (approve, reject and merge lines, every one): ${r.minutesPerDay.toFixed(1)}; eligible share of decisions ${pct(r.eligibleShare)}; eligible decisions' minutes per day ${r.eligibleMinutesPerDay.toFixed(1)}, the most auto-publishing could save.`,
   ];
   if (opts.sample !== undefined && opts.sample > 0) {
-    const chosen = pick(r.eligibleUnchanged, opts.sample, opts.rand);
-    out.push("", `## Re-check sample (${chosen.length} of ${r.eligibleUnchanged.length} eligible unchanged approvals, at random)`, "");
+    const seed = opts.seed ?? sampleSeed(r);
+    const chosen = pick(r.eligibleUnchanged, opts.sample, mulberry32(seed)).sort((a, b) => timeOf(a.at) - timeOf(b.at) || (a.qid < b.qid ? -1 : 1));
+    out.push("", `## Re-check sample (${chosen.length} of ${r.eligibleUnchanged.length} eligible unchanged approvals, at random with seed ${seed}; --seed ${seed} picks them again)`, "");
     for (const u of chosen) out.push(`- ${u.at} ${u.qid} incident/${u.id}/${u.url ? ` ${u.url}` : ""}`);
   }
   return `${out.join("\n")}\n`;
 }
 
-export function parseGateArgs(argv: string[]): { dataDir: string; sample?: number } {
-  const args: { dataDir: string; sample?: number } = { dataDir: fileURLToPath(new URL("../../../../data/", import.meta.url)) };
+export function parseGateArgs(argv: string[]): { dataDir: string; sample?: number; seed?: number } {
+  const args: { dataDir: string; sample?: number; seed?: number } = { dataDir: fileURLToPath(new URL("../../../../data/", import.meta.url)) };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = () => {
@@ -376,7 +405,11 @@ export function parseGateArgs(argv: string[]): { dataDir: string; sample?: numbe
       const n = Number(value());
       if (!Number.isInteger(n) || n < 1) throw new Error("--sample needs a whole number of 1 or more");
       args.sample = n;
-    } else throw new Error(`unknown argument "${flag}"; use --data-dir or --sample`);
+    } else if (flag === "--seed") {
+      const n = Number(value());
+      if (!Number.isInteger(n) || n < 0 || n > 0xffffffff) throw new Error("--seed needs a whole number from 0 to 4294967295");
+      args.seed = n;
+    } else throw new Error(`unknown argument "${flag}"; use --data-dir, --sample or --seed`);
   }
   return args;
 }
@@ -385,7 +418,7 @@ if (isMainModule(import.meta.url)) {
   try {
     const args = parseGateArgs(process.argv.slice(2));
     const report = await gateReport(args.dataDir);
-    process.stdout.write(formatReport(report, args.sample !== undefined ? { sample: args.sample } : {}));
+    process.stdout.write(formatReport(report, { ...(args.sample !== undefined ? { sample: args.sample } : {}), ...(args.seed !== undefined ? { seed: args.seed } : {}) }));
     process.exitCode = report.met ? 0 : 1;
   } catch (error) {
     console.error((error as Error).message);

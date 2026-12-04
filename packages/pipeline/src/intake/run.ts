@@ -24,7 +24,7 @@ import type { Extracted } from "./cluster.ts";
 import { loadIntakeConfig } from "./config.ts";
 import type { IntakeConfig } from "./config.ts";
 import { findPossibleDuplicates } from "./duplicates.ts";
-import { ExtractionError, PROMPT_VERSION, extractIncident, promptSha256 } from "./extract.ts";
+import { ExtractionError, currentExtractor, extractIncident } from "./extract.ts";
 import type { Reading } from "./extract.ts";
 import { fetchArticleText } from "./fetch-text.ts";
 import { makeHttp, userAgent } from "./http.ts";
@@ -542,7 +542,8 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
           // A tip read again because a model had ruled its link out before says so (T4.4).
           const again = hasTip(group) && group.some((g) => screened.rereadTips.has(g.canonical)) ? ["tip_rejected_before"] : [];
           flagsOf.set(a.canonical, [...r.flags, ...(tipNotOutage ? ["tip_not_outage"] : []), ...again, ...(a.via === "lead" && leadKeys.has(a.canonical) ? [LEAD_FLAG] : [])]);
-          readerOf.set(a.canonical, { model: r.model, effort: config.extraction.effort, prompt: PROMPT_VERSION, prompt_sha256: promptSha256(deps.ref) });
+          // The setup T5.2 counts by, with the model that answered (a fallback model's reading is never counted).
+          readerOf.set(a.canonical, { ...currentExtractor(config, deps.ref), model: r.model });
         }
       } catch (error) {
         if (!(error instanceof ExtractionError)) throw error;

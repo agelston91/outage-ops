@@ -32,9 +32,20 @@ export function registrableDomain(url: string, suffixes: Set<string>): string {
   return labels.slice(-keep).join(".");
 }
 
+/** Headline words of one story's copies: the same words, or one's 5 words or more all in the other. */
+const SUBSET_MIN_WORDS = 5;
+function sameStory(x: Set<string>, y: Set<string>): boolean {
+  const [small, big] = x.size <= y.size ? [x, y] : [y, x];
+  if (small.size === 0) return false;
+  if (small.size < SUBSET_MIN_WORDS && small.size !== big.size) return false;
+  for (const w of small) if (!big.has(w)) return false;
+  return true;
+}
+
 /**
  * The item's independent sources. Articles are grouped as copies of one headline (preclusterByTitle, each with its
- * link's domain), and headlines with the same words share a group however short. Groups are taken in that order: a
+ * link's domain), and headlines with the same words share a group however short, as do a headline and a longer one
+ * holding all its 5 words or more (a copy that gained a tail). Groups are taken in that order: a
  * group is one source when one of its domains hasn't been counted yet, and then all its domains count as seen.
  * Platforms' links and tips' links never count.
  */
@@ -43,18 +54,17 @@ export function independentSources(articles: NonNullable<ReviewLine["articles"]>
     const domain = registrableDomain(a.url, d.suffixes);
     return { url: a.url, canonical: a.url, title: a.title, domain, via: a.via, ...(a.published ? { published: a.published } : {}) };
   });
-  // Copy groups, then any two whose headlines have the same words joined.
-  const groups = preclusterByTitle(items).map((g) => ({ members: g, keys: new Set(g.map((a) => [...titleWords(a)].sort().join(" "))) }));
+  // Copy groups, then any two joined where a headline of one has the same words as one of the other, or, with 5
+  // words or more, only words of it: a copy that gained a tail ("… in northeast Wisconsin") is still the copy.
+  const groups = preclusterByTitle(items).map((g) => ({ members: g, words: g.map((a) => titleWords(a)) }));
   const parent = groups.map((_, i) => i);
   const find = (i: number): number => (parent[i] === i ? i : (parent[i] = find(parent[i] as number)));
-  const owner = new Map<string, number>();
-  groups.forEach((g, i) => {
-    for (const k of g.keys) {
-      const o = owner.get(k);
-      if (o === undefined) owner.set(k, i);
-      else parent[find(i)] = find(o);
+  for (let i = 0; i < groups.length; i++) {
+    for (let j = i + 1; j < groups.length; j++) {
+      const copies = (groups[i]?.words ?? []).some((x) => (groups[j]?.words ?? []).some((y) => sameStory(x, y)));
+      if (copies) parent[find(j)] = find(i);
     }
-  });
+  }
   // In the order of each joined group's first copy group.
   const joined = new Map<number, Article[]>();
   groups.forEach((g, i) => joined.set(find(i), [...(joined.get(find(i)) ?? []), ...g.members]));

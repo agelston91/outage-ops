@@ -224,7 +224,7 @@ npm.cmd run gate:auto
 1. **Outage precision on the gold set:** the newest line of `data/eval/scores.jsonl` for the current setup and the current `gold.csv` (at least 0.95). "No score" means the model, effort, prompt or reference lists changed since the last eval, or `gold.csv` did: run the eval (below).
 2. **Days between the first and last eligible decisions:** at least 28.
 3. **Eligible decisions:** at least 100.
-4. **Eligible approvals left unchanged:** at least 95%.
+4. **Eligible decisions left unchanged:** at least 95%. A reject or a merge counts as changed: the machine would have published something a person turned down.
 
 A decision is **counted** when it is an approve, reject or merge read only by the current setup (model, effort, prompt and the prompt's hash, which changes with the cause, agent and target lists), with no lead among its articles. A new setup starts the count again, so the report says "0 counted" after any such change. A counted decision is **eligible** when its reading had confidence 0.9 or more, a high geocode, no flags, nothing near, 2 independent sources (copies of one headline, platforms and tips don't count), and its incident isn't a cyberattack or vandalism, has no deaths, a full date and a pin at city or point. An eligible approval is **unchanged** when the reviewer changed only the title, its English, species, holiday, notes or sources, the incident still lists every article's link, and no correction of another field or retraction followed within 90 days.
 
@@ -238,7 +238,7 @@ The figures below the conditions show where the rate comes from: by confidence, 
 $env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User"); npm.cmd run eval:extract; Remove-Item Env:ANTHROPIC_API_KEY
 ```
 
-**When it first says met:** run it again with `--sample 20`. It lists 20 eligible unchanged approvals at random, each with its incident and first link. Check each against its sources as for the spot-check, and send the report and what the re-check found to the owner, for T5.2b's questions (how qualifying items reach the map and how the site shows them).
+**When it first says met:** run it again with `--sample 20`. It lists 20 eligible unchanged approvals at random, by date, each with its incident and first link. The seed comes from the data, so the same log gives the same sample; the heading names it, and `--seed <n>` picks another. Check each against its sources as for the spot-check, and send the report and what the re-check found to the owner, for T5.2b's questions (how qualifying items reach the map and how the site shows them).
 
 ```powershell
 npm.cmd run gate:auto -- --sample 20
