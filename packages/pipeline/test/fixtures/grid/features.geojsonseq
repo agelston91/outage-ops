@@ -1,0 +1,26 @@
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.8,38.5]},"properties":{"name":"Line node 1","operator":"Test Power","ref":"N1"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.6,38.5]},"properties":{"power":"tower","name":"Tower 2","operator":"Test Power","ref":"T2"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.4,38.5]},"properties":{"name":"Line node 3","operator":"Test Power","ref":"N3"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.8,38.4]},"properties":{"name":"Minor node 4","operator":"Test Co-op","ref":"N4"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.6,38.4]},"properties":{"name":"Minor node 5","operator":"Test Co-op","ref":"N5"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.8,38.3]},"properties":{"name":"Cable node 6","operator":"Test Power","ref":"N6"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.6,38.3]},"properties":{"name":"Cable node 7","operator":"Test Power","ref":"N7"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.455,38.445]},"properties":{"name":"Fence 10","operator":"Test Power","ref":"F10"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.445,38.445]},"properties":{"name":"Fence 11","operator":"Test Power","ref":"F11"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.445,38.455]},"properties":{"name":"Fence 12","operator":"Test Power","ref":"F12"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.455,38.455]},"properties":{"name":"Fence 13","operator":"Test Power","ref":"F13"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.452,38.448]},"properties":{"name":"Bus node 14","operator":"Test Power","ref":"B14"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.448,38.448]},"properties":{"name":"Bus node 15","operator":"Test Power","ref":"B15"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.455,38.345]},"properties":{"name":"Plant corner 20","operator":"Test Wind","ref":"P20"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.445,38.345]},"properties":{"name":"Plant corner 21","operator":"Test Wind","ref":"P21"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.445,38.355]},"properties":{"name":"Plant corner 22","operator":"Test Wind","ref":"P22"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.455,38.355]},"properties":{"name":"Plant corner 23","operator":"Test Wind","ref":"P23"}}
+{"type":"Feature","geometry":{"type":"Point","coordinates":[-97.4,38.35]},"properties":{"power":"generator","generator:source":"wind","name":"Turbine 30","operator":"Test Wind","ref":"G30"}}
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-97.8,38.5],[-97.6,38.5],[-97.4,38.5]]},"properties":{"power":"line","voltage":"345000","name":"Test 345 kV line","operator":"Test Power","ref":"L100"}}
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-97.8,38.4],[-97.6,38.4]]},"properties":{"power":"minor_line","voltage":"12470","name":"Test feeder","operator":"Test Co-op","ref":"M101"}}
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-97.8,38.3],[-97.6,38.3]]},"properties":{"power":"cable","voltage":"138000","location":"underground","name":"Test cable","operator":"Test Power","ref":"C102"}}
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-97.455,38.445],[-97.445,38.445],[-97.445,38.455],[-97.455,38.455],[-97.455,38.445]]},"properties":{"power":"substation","voltage":"345000;138000","name":"Test substation","operator":"Test Power","ref":"S103"}}
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-97.452,38.448],[-97.448,38.448]]},"properties":{"power":"line","line":"busbar","voltage":"345000","name":"Test busbar","operator":"Test Power","ref":"B104"}}
+{"type":"Feature","geometry":{"type":"LineString","coordinates":[[-97.455,38.345],[-97.445,38.345],[-97.445,38.355],[-97.455,38.355],[-97.455,38.345]]},"properties":{"power":"plant","plant:source":"wind","name":"Test wind farm","operator":"Test Wind","ref":"P105"}}
+{"type":"Feature","geometry":{"type":"MultiPolygon","coordinates":[[[[-97.455,38.445],[-97.445,38.445],[-97.445,38.455],[-97.455,38.455],[-97.455,38.445]]]]},"properties":{"power":"substation","voltage":"345000;138000","name":"Test substation","operator":"Test Power","ref":"S103"}}
+{"type":"Feature","geometry":{"type":"MultiPolygon","coordinates":[[[[-97.455,38.345],[-97.445,38.345],[-97.445,38.355],[-97.455,38.355],[-97.455,38.345]]]]},"properties":{"power":"plant","plant:source":"wind","name":"Test wind farm","operator":"Test Wind","ref":"P105"}}

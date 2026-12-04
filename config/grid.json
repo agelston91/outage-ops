@@ -1,0 +1,30 @@
+{
+  "sources": [
+    {
+      "name": "Geofabrik",
+      "regions": [
+        { "id": "us-midwest", "url": "https://download.geofabrik.de/north-america/us-midwest/us-midwest-latest.osm.pbf" },
+        { "id": "us-northeast", "url": "https://download.geofabrik.de/north-america/us-northeast/us-northeast-latest.osm.pbf" },
+        { "id": "us-pacific", "url": "https://download.geofabrik.de/north-america/us-pacific/us-pacific-latest.osm.pbf" },
+        { "id": "us-south", "url": "https://download.geofabrik.de/north-america/us-south/us-south-latest.osm.pbf" },
+        { "id": "us-west", "url": "https://download.geofabrik.de/north-america/us-west/us-west-latest.osm.pbf" },
+        { "id": "puerto-rico", "url": "https://download.geofabrik.de/north-america/us/puerto-rico/puerto-rico-latest.osm.pbf" },
+        { "id": "canada", "url": "https://download.geofabrik.de/north-america/canada/canada-latest.osm.pbf" }
+      ]
+    },
+    {
+      "name": "OpenStreetMap France",
+      "regions": [
+        { "id": "us-midwest", "url": "https://download.openstreetmap.fr/extracts/north-america/us-midwest.osm.pbf" },
+        { "id": "us-northeast", "url": "https://download.openstreetmap.fr/extracts/north-america/us-northeast.osm.pbf" },
+        { "id": "us-south", "url": "https://download.openstreetmap.fr/extracts/north-america/us-south.osm.pbf" },
+        { "id": "us-west", "url": "https://download.openstreetmap.fr/extracts/north-america/us-west.osm.pbf" },
+        { "id": "canada", "url": "https://download.openstreetmap.fr/extracts/north-america/canada.osm.pbf" }
+      ]
+    }
+  ],
+  "maxzoom": 13,
+  "lowMinzoom": 10,
+  "kinds": ["line", "minor_line", "cable", "substation", "plant"],
+  "maxBytes": 780000000
+}

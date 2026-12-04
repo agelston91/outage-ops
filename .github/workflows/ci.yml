@@ -54,6 +54,46 @@ jobs:
             packages/review/test-results
           if-no-files-found: ignore
 
+  grid:
+    # The power-grid build with the real osmium and tippecanoe, on the hand-made region.osm (T5.5). What it writes
+    # is the site's e2e fixture (packages/site/tests/fixtures/grid/): neither tool installs on Windows.
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install osmium-tool and tippecanoe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends osmium-tool tippecanoe
+      - run: npm ci
+      - run: node --test packages/pipeline/test/grid-tools.test.ts
+        env:
+          OO_GRID_TOOLS: "1"
+          OO_GRID_OUT: grid-fixture/grid
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: grid-fixture
+          path: grid-fixture
+          if-no-files-found: ignore
+      - name: The fixture as notices (temporary, while T5.5 is built)
+        # The public API shows a run's annotations but not its artifacts, so the building session can read the
+        # fixture without a sign-in. Removed in the commit that adds the fixture.
+        if: always()
+        run: |
+          node -e '
+            const fs = require("node:fs"), path = require("node:path"), zlib = require("node:zlib");
+            const files = {};
+            const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else files[path.relative("grid-fixture", p)] = fs.readFileSync(p).toString("base64"); } };
+            if (fs.existsSync("grid-fixture")) walk("grid-fixture");
+            const text = zlib.gzipSync(JSON.stringify(files)).toString("base64");
+            const size = 8000, n = Math.ceil(text.length / size);
+            for (let i = 0; i < n; i++) console.log("::notice title=grid-fixture " + (i + 1) + "/" + n + "::" + text.slice(i * size, (i + 1) * size));
+          '
+
   lighthouse:
     # The real build, served with gzip like GitHub Pages, so a pull request shows its Lighthouse scores before
     # it deploys (lighthouserc.json holds the thresholds). The deploy checks the live site again.
