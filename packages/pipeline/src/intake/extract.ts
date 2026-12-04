@@ -8,8 +8,9 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
 import { CAUSES, ExtractionSchema, MAX_QUOTE_WORDS } from "@oo/schema";
-import type { Extraction, Reference } from "@oo/schema";
+import type { Extraction, Extractor, Reference } from "@oo/schema";
 import { z } from "zod";
+import type { IntakeConfig } from "./config.ts";
 import { LlmError, NO_USAGE, addUsage } from "./llm.ts";
 import type { LlmClient, LlmUsage } from "./llm.ts";
 import { withoutOutlet } from "./precluster.ts";
@@ -121,6 +122,15 @@ export function promptSha256(ref: Reference): string {
     promptHashes.set(ref, hash);
   }
   return hash;
+}
+
+/**
+ * The setup intake reads with now (T5.2): the config's model and effort, the prompt's version and the SHA-256 of the
+ * prompt as filled from the reference lists. A reading counts toward the auto-publish gate only when its setup is
+ * this one: a new model, effort or prompt, or a changed cause, agent or target list, starts the count again.
+ */
+export function currentExtractor(config: IntakeConfig, ref: Reference): Extractor {
+  return { model: config.extraction.model, effort: config.extraction.effort, prompt: PROMPT_VERSION, prompt_sha256: promptSha256(ref) };
 }
 
 /**

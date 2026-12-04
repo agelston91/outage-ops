@@ -21,5 +21,9 @@ export { CONFIDENCES, ExtractionSchema, ExtractorSchema, MAX_QUOTE_WORDS, QueueI
 export type { Confidence, Extraction, Extractor, QueueItem } from "./queue.ts";
 export { IncidentInputSchema, REJECT_REASONS, REVIEW_DECISIONS, ReviewLineSchema } from "./review.ts";
 export type { IncidentInput, RejectReason, ReviewDecision, ReviewLine } from "./review.ts";
+export { LEAD_STATUSES, LeadLineSchema } from "./leads.ts";
+export type { LeadLine, LeadStatus } from "./leads.ts";
 export { ReferenceSchema, loadReference } from "./reference.ts";
 export type { AgentDef, Reference, RegionDef } from "./reference.ts";
+export { ScoreLineSchema } from "./eval.ts";
+export type { ScoreLine } from "./eval.ts";

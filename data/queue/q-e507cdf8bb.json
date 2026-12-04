@@ -7,14 +7,23 @@
       "title": "Power fully restored in Rankin Inlet after three days of outages - Nunavut News",
       "url": "https://nunavutnews.com/2026/12/01/power-fully-restored-in-rankin-inlet-after-three-days-of-outages/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://arabcanadanews.ca/en/article/power-outages-recur-in-rankin-inlet-amid-generator-failures-and-severe-cold",
+      "published": "2026-12-02T19:07:45Z",
+      "publisher": "arabcanadanews.ca",
+      "title": "Power outages recur in Rankin Inlet amid generator failures and severe cold",
+      "url": "https://arabcanadanews.ca/en/article/power-outages-recur-in-rankin-inlet-amid-generator-failures-and-severe-cold",
+      "via": "rss"
     }
   ],
   "created": "2026-12-03T19:14:33Z",
   "extraction": {
+    "agent": "human_error",
     "cause": "equipment",
     "confidence": 0.97,
     "customers": null,
-    "date": "2026-11-28",
+    "date": "2026-11-27",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
@@ -38,7 +47,8 @@
       "government",
       "prison",
       "courthouse",
-      "business"
+      "business",
+      "broadcast"
     ]
   },
   "extractors": [

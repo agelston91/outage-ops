@@ -8,7 +8,7 @@ How the public site is built, published, checked and rolled back, and how news r
 | --- | --- | --- |
 | `.github/workflows/ci.yml` | every push and pull request | `npm run check`, `npm run validate`, an intake dry run on recorded sources, actionlint on the workflows, and the browser tests against a small test build |
 | `.github/workflows/deploy.yml` | pushes to `main` that touch `packages/**`, `data/incidents/**` or `data/reference/**`; daily at 05:41 UTC; by hand | check, validate, `npm run build`, publish to Pages, then the `@smoke` browser tests and Lighthouse against the live site |
-| `.github/workflows/intake.yml` | every six hours at 23 past (00, 06, 12, 18 UTC), on `main`; by hand | news intake over the last 7 hours (GDELT catching up to three days), committing `data/queue`, `data/rejected` and `data/runs` to `main` ("News intake" below) |
+| `.github/workflows/intake.yml` | every six hours at 23 past (00, 06, 12, 18 UTC), on `main`; by hand | news intake over the last 7 hours (GDELT catching up to three days), and up to 20 Eaton leads checked ("Eaton leads" below), committing `data/queue`, `data/rejected`, `data/runs` and `data/leads/*.jsonl` to `main` ("News intake" below) |
 | `.github/workflows/archive.yml` | every six hours at 47 past, on `main`; by hand | Wayback Machine copies of published incidents' sources, committing their `sources[].archive` and `data/overrides/archive.csv` to `main` ("Archiving sources" below) |
 
 The daily run keeps "Updated" in the footer current. GitHub switches off scheduled workflows in a public repository after 60 days without activity: if the daily deploy stops, re-enable it in the Actions tab (Deploy, then Enable workflow).
@@ -145,6 +145,16 @@ Before the commit, look at what `git status` lists: never commit a `D` under `da
 
 To try the desk without touching the real queue, copy `data/` (it needs `queue/`, `incidents/` and `reference/`) and point the desk at the copy: `npm run review -- --data-dir <copy>`. A desk on a copy says so at the top of the page, in its tab's title and as it starts. Stop it when you're done trying it: while it holds port 4322, a desk started for the real data can't start, and the trial desk's tab would still take decisions.
 
+## Eaton leads
+
+Leads to animal outages of 2008–2017 that the map lacks, from the links in the CyberSquirrel1 workbook's Eaton Import tab (T5.6). The owner decided on 3 December 2026 to use the animal rows as leads, copying nothing of Eaton's; that decision is the `rights` entry in `config/leads.json`. **To stop the leads**, remove that entry and push: intake leaves the source out and L refuses.
+
+**How they arrive.** Each intake run checks up to 20 waiting leads, newest first, until the day's room is used: at most 5 leads a UTC day reach the desk (`dailyCap`), none while 20 or more items of open work wait (`maxOpenWork`; the header shows the count), and while leads with only a Wayback copy wait, 2 of the day's 5 are left for L (`archiveShare`). A lead whose article still reads goes through intake like any story and arrives as a card in the Leads view (F), flagged `lead:eaton`, unless the model rules it out. A lead whose article is gone but has a Wayback copy waits for L.
+
+**L** releases the newest lead that has only a copy: the desk opens the copy once from your machine and makes a card from the lead's row. Pull first (`git pull --rebase -X no-renames`): the desk counts the day's leads and the open work from your checkout, which lags the bot's commits until you pull. A copy that doesn't open is passed over for the rest of the desk's session, so the next L takes the next lead; a copy that is gone (404 or 410), too large or redirecting in a loop marks its lead dead. It needs GeoNames on that machine (`npm run geo:download`). The card says "Not read by the model": nothing on it is checked. Press O to open the copy, then E and correct every field from the copy (date, town, cause, title): the desk refuses A, and an approve whose headline is still the link's words, until you have typed the article's headline (M asks for it too, before you pick the incident); a card whose copy doesn't show the outage is rejected (R, then 1, or R, then 6 when neither the article nor the copy reads). The stub lives in `data/leads/local/` on your machine only (git-ignored): approve, reject or merge it on the machine that released it. An archive row (`cs1-*`) can't be merged into, so a lead that repeats one is rejected as a duplicate.
+
+**How it's going.** `npm run leads:eaton -- --status` counts the leads' states and the decisions on them, with the median seconds per lead, read by the model and archive-only apart. `-- --survey 100` checks a fixed sample (about 10 minutes, at one lookup every 5 seconds) and writes nothing.
+
 ## Archiving sources
 
 `.github/workflows/archive.yml` saves a Wayback Machine copy of every published incident's sources, so an outage can still be checked after the story's page goes. It runs `npm run archive` every six hours at 47 minutes past, on `main`, and whenever you start it (Actions, Archive, Run workflow; its `max` box sets how many links a run tries, 50 by default). For each source due, it asks the Wayback Machine's availability API for a copy of the page as it was when the story ran, and otherwise has Save Page Now capture it, at most 7 captures a minute. The source's code then says what happened: Y with the copy's link, B when the site blocks archiving, N when the page couldn't be saved (gone, refused, too slow, or a link that now leads to another page, as a story that is gone leads to the site's front page or its section: a capture is a copy only when it is of the story, which is the link itself, the same address on a site that moved, or a page its redirect led to whose address has a slug with the headline's words, more of them than the place's name). An N is tried again a week after it was checked, however new its story, and B and E a month after. A Y is final. A run that gets no answer about a page (archive.org's 429 or 5xx, a lookup that failed, a timeout, a capture still pending after three minutes, Save Page Now's own trouble) leaves the source as it was for the next run, and holds off that site's other links until then. archive.org's 429 stops the run, and so do three links in a row without an answer. A site that refuses Save Page Now itself (its error:too-many-requests) gets N for that link, and the site's other links wait for the next run. A `#!` link (old mobile sites keep the story after the `#`) is never tried: its copy would be the site's front page, so it keeps CS1's code.
@@ -198,3 +208,40 @@ Fix anything wrong in the data, never by hand in `dist/`. For an archive row, co
 When the source is gone, its Wayback copy stands in. If neither can be read, say so in the issue rather than guessing.
 
 Last, read the size table in the summary of the latest Deploy run (Actions, Deploy; "Size" under Deploy above). A warning there goes to the owner with its numbers.
+
+Then run the auto-publish gate's report (below) and keep its figures with the spot-check's notes.
+
+## Auto-publish gate
+
+`npm run gate:auto` says whether machine-read items could skip a person (T5.2). It only reads: the review log (`data/reviews/`), the incident files, `data/eval/` and the reference lists. It writes nothing, calls no model and says nothing about open queue items, so the desk stays blind. It exits 0 only when the gate is met. It publishes nothing either way: what happens once it is met is T5.2b, and the owner decides it.
+
+```powershell
+npm.cmd run gate:auto
+```
+
+**Reading it.** The four lines at the top are the conditions, each `pass` or `FAIL`, with the owner's bar from `gate` in `config/intake.json`:
+
+1. **Outage precision on the gold set:** the newest line of `data/eval/scores.jsonl` for the current setup and the current `gold.csv` (at least 0.95). "No score" means the model, effort, prompt or reference lists changed since the last eval, or `gold.csv` did: run the eval (below).
+2. **Days between the first and last eligible decisions:** at least 28.
+3. **Eligible decisions:** at least 100.
+4. **Eligible decisions left unchanged:** at least 95%. A reject or a merge counts as changed: the machine would have published something a person turned down.
+
+A decision is **counted** when it is an approve, reject or merge read only by the current setup (model, effort, prompt and the prompt's hash, which changes with the cause, agent and target lists), with no lead among its articles. A new setup starts the count again, so the report says "0 counted" after any such change. A counted decision is **eligible** when its reading had confidence 0.9 or more, a high geocode, no flags, nothing near, 2 independent sources (copies of one headline, platforms and tips don't count), and its incident isn't a cyberattack or vandalism, has no deaths, a full date and a pin at city or point. An eligible approval is **unchanged** when the reviewer changed only the title, its English, species, holiday, notes or sources, the incident still lists every article's link, and no correction of another field or retraction followed within 90 days.
+
+The figures below the conditions show where the rate comes from: by confidence, by reviewer (with approvals made in under 5 seconds, which say the card wasn't read), the fields changed, the reject reasons, missed duplicates, approvals fixed later, live outage precision, seconds per decision, and the review minutes a day that auto-publishing could save at most.
+
+**Monthly**, with the spot-check: run it and keep its figures with the notes. While it isn't met, nothing is to be done; a figure that gets worse (more under-5-second approvals, more fields changed) goes to the owner.
+
+**After any change of setup or gold.csv** (a new model or effort in `config/intake.json`, a new prompt, an edit to the cause, agent or target lists, or new gold labels): run the whole eval once, which appends a line to `data/eval/scores.jsonl`, and commit that line. A `--rescore` or `--gold` run appends nothing.
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User"); npm.cmd run eval:extract; Remove-Item Env:ANTHROPIC_API_KEY
+```
+
+**When it first says met:** run it again with `--sample 20`. It lists 20 eligible unchanged approvals at random, by date, each with its incident and first link. The seed comes from the data, so the same log gives the same sample; the heading names it, and `--seed <n>` picks another. Check each against its sources as for the spot-check, and send the report and what the re-check found to the owner, for T5.2b's questions (how qualifying items reach the map and how the site shows them).
+
+```powershell
+npm.cmd run gate:auto -- --sample 20
+```
+
+A line of the log that fails its schema, or names an incident that doesn't exist, stops the report with its file and line: `npm run validate` says the same, and the line is fixed like any other data.

@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.whas11.com/article/news/community/thousands-without-power-as-lge-investigates-substation-issue-louisville/417-d5eefb26-75d8-4a56-9d33-0d3da4ea9f71",
+      "published": "2026-12-04T04:20:55Z",
+      "publisher": "whas11.com",
+      "title": "Thousands without power as LG&E investigates substation issue in Louisville | whas11.com",
+      "url": "https://www.whas11.com/article/news/community/thousands-without-power-as-lge-investigates-substation-issue-louisville/417-d5eefb26-75d8-4a56-9d33-0d3da4ea9f71",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": 7500,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "About 7,500 LG&E customers are without power",
+      "the utility investigates an issue at a substation"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Louisville",
+      "country": "US",
+      "region": "KY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4299276,
+        "lat": 38.25424,
+        "lon": -85.75941,
+        "name": "Louisville",
+        "population": 624444,
+        "region": "Kentucky"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4299276,
+      "lat": 38.25424,
+      "lon": -85.75941,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-47f4719642"
+}

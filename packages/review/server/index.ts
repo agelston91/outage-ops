@@ -10,8 +10,17 @@ import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import type { Context } from "hono";
 import { CAUSES, REJECT_REASONS } from "@oo/schema";
-import type { IncidentInput, RejectReason } from "@oo/schema";
+import { loadReference } from "@oo/schema";
+import type { IncidentInput, QueueItem, RejectReason } from "@oo/schema";
+import { loadGazetteer } from "@oo/pipeline/geo/gazetteer";
+import { loadOverrides } from "@oo/pipeline/geo/geocode";
+import { loadIntakeConfig } from "@oo/pipeline/intake/config";
+import { userAgent } from "@oo/pipeline/intake/http";
+import { leadHttp } from "@oo/pipeline/leads/check";
+import { loadLeadsConfig } from "@oo/pipeline/leads/eaton";
+import { releaseArchived, sessionRelease } from "@oo/pipeline/leads/release";
 import { isMainModule } from "@oo/pipeline/main";
+import { openWork } from "@oo/pipeline/workload";
 import { StoreError, makeStore } from "./store.ts";
 import type { Store } from "./store.ts";
 
@@ -60,7 +69,17 @@ export const DEFAULT_MAP_STYLE = "https://tiles.openfreemap.org/styles/positron"
  * `data`: the folder the desk reviews, and whether it is a copy (not the repo's own data/), which the page shows, so a
  * tab on a trial desk can't be taken for the real one.
  */
-export type AppOptions = { reviewer: string; webDir?: string; port?: number; mapStyle?: string; data?: { dir: string; copy: boolean } };
+/**
+ * `leads` (T5.6): L's release of an archive-only lead, and the open work in every desk list, which the header shows.
+ */
+export type AppOptions = {
+  reviewer: string;
+  webDir?: string;
+  port?: number;
+  mapStyle?: string;
+  data?: { dir: string; copy: boolean };
+  leads?: { release: () => Promise<QueueItem | { held: string }>; openWork: () => Promise<{ total: number; lists: Record<string, number> }> };
+};
 
 export function makeApp(store: Store, opts: AppOptions): Hono {
   const port = opts.port ?? PORT;
@@ -141,7 +160,20 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     return body as Record<string, unknown>;
   };
 
-  app.get("/api/meta", (c) => c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS, mapStyle, desk: deskId, ...(opts.data ? { data: opts.data } : {}) }));
+  app.get("/api/meta", async (c) => {
+    const work = opts.leads ? await opts.leads.openWork() : undefined;
+    return c.json({ reviewer: opts.reviewer, reasons: REJECT_REASONS, mapStyle, desk: deskId, ...(opts.data ? { data: opts.data } : {}), ...(work ? { openWork: work.total } : {}) });
+  });
+
+  // L (T5.6): the newest archive-only lead waiting, released as a card, or a 409 saying why it was held.
+  app.post("/api/leads/release", async (c) => {
+    await bodyOf(c);
+    const leads = opts.leads;
+    if (!leads) throw new StoreError(409, "this desk has no leads set up");
+    const out = await store.inTurn(() => leads.release());
+    if ("held" in out) throw new StoreError(409, out.held);
+    return c.json((await store.get(out.qid)) ?? out);
+  });
 
   // The edit form's lists (T4.2).
   app.get("/api/reference", (c) => c.json(store.reference()));
@@ -230,7 +262,8 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
   app.post("/api/queue/:qid/merge", async (c) => {
     const body = await bodyOf(c);
     if (typeof body.into !== "string") throw new StoreError(400, "into is the id of the published incident to merge into");
-    const id = await store.merge(c.req.param("qid"), body.into, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds) });
+    if (body.title !== undefined && typeof body.title !== "string") throw new StoreError(400, "title is the article's headline, typed from its copy");
+    const id = await store.merge(c.req.param("qid"), body.into, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds), ...(typeof body.title === "string" ? { title: body.title } : {}) });
     return c.json({ id });
   });
 
@@ -399,8 +432,26 @@ if (isMainModule(import.meta.url)) {
     // On a copy, the store's messages name the copy's files, never the repo's data/.
     const store = makeStore(dataDir, undefined, { copy });
     store.prepare();
+    // L's leads (T5.6): the copy is opened from this machine, and the stub placed with this machine's GeoNames.
+    const ref = loadReference(join(dataDir, "reference"));
+    let gazetteer: ReturnType<typeof loadGazetteer> | undefined;
+    const leads = {
+      release: sessionRelease((skip) =>
+        releaseArchived(
+          { dataDir, now: new Date(), skip },
+          {
+            config: loadLeadsConfig(join(root, "config/leads.json")),
+            ref,
+            http: leadHttp(userAgent(loadIntakeConfig().siteUrl)),
+            gazetteer: () => (gazetteer ??= loadGazetteer(join(root, "data/reference/geonames"), ref.regions)),
+            overrides: loadOverrides(join(root, "data/overrides/geocode.csv")),
+          },
+        ),
+      ),
+      openWork: () => openWork(dataDir),
+    };
     // OO_DESK_MAP_STYLE: another style URL, or "offline" (the browser tests).
-    const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist"), port, mapStyle: process.env.OO_DESK_MAP_STYLE || DEFAULT_MAP_STYLE, data: { dir: dataDir, copy } });
+    const app = makeApp(store, { reviewer, webDir: join(root, "packages/review/dist"), port, mapStyle: process.env.OO_DESK_MAP_STYLE || DEFAULT_MAP_STYLE, data: { dir: dataDir, copy }, leads });
     // The branch only for the repo's own data: a copy given with --data-dir is no checkout's.
     const checkout = copy ? undefined : checkoutOf(root);
     const server = serve({ fetch: app.fetch, hostname: HOST, port }, (info) => {

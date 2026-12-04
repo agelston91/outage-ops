@@ -5,30 +5,78 @@
 // and kept there. The answers, which hold evidence quotes and their English, go to data/cache/eval-extract/
 // (git-ignored), named by the prompt, and --rescore scores a saved file again without calling the model. --against
 // compares with an earlier run, article by article (T4.1b: a new prompt is accepted when no score drops by more than
-// one article and every new failure is explained). Exits 1 when a gate of T3.4's card is missed.
+// one article and every new failure is explained). Exits 1 when a gate of T3.4's card is missed. A run on the whole
+// default gold.csv also appends one line to data/eval/scores.jsonl (T5.2: the setup, gold.csv's SHA-256 and the
+// counts, never an answer or a quote), which the auto-publish gate reads; --rescore and --gold runs append nothing.
 //
 // Needs ANTHROPIC_API_KEY in this process's environment only (docs/runbook.md).
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { createHash } from "node:crypto";
+import { appendFileSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { loadReference } from "@oo/schema";
-import type { Extraction } from "@oo/schema";
+import { ScoreLineSchema, loadReference } from "@oo/schema";
+import type { Extraction, Extractor, ScoreLine } from "@oo/schema";
 import { loadGazetteer } from "../geo/gazetteer.ts";
 import { geocode, loadOverrides } from "../geo/geocode.ts";
 import { isMainModule } from "../main.ts";
 import { loadIntakeConfig } from "../intake/config.ts";
-import { ExtractionError, PROMPT_VERSION, extractIncident } from "../intake/extract.ts";
+import { ExtractionError, PROMPT_VERSION, currentExtractor, extractIncident } from "../intake/extract.ts";
 import { fetchArticleText } from "../intake/fetch-text.ts";
 import { AnthropicLlm } from "../intake/llm.ts";
 import { FIELDS, changes, englishCounts, failures, gateResults, readGold, scoreAnswers, scoreTable } from "./gold.ts";
 import type { EvalAnswer, EvalScore, Gold } from "./gold.ts";
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
+export const DEFAULT_GOLD = join(root, "data/eval/gold.csv");
+export const DEFAULT_TEXTS = join(root, "data/cache/article-text");
+export const SCORES_FILE = join(root, "data/eval/scores.jsonl");
 
-type Args = { gold: string; texts: string; model?: string; concurrency: number; failures: boolean; rescore?: string; against?: string };
+/** One scores line: the setup, the gold set's SHA-256 and the counts, with how many readings were valid, at `now`. */
+export function scoreLineFor(setup: Extractor, goldFile: string, counts: { n: number; valid: number; tp: number; fp: number; fn: number; tn: number }, now = new Date()): ScoreLine {
+  return ScoreLineSchema.parse({
+    at: now.toISOString().replace(/\.\d{3}Z$/, "Z"),
+    extractor: setup,
+    gold_sha256: createHash("sha256").update(readFileSync(goldFile)).digest("hex"),
+    n: counts.n,
+    valid: counts.valid,
+    tp: counts.tp,
+    fp: counts.fp,
+    fn: counts.fn,
+    tn: counts.tn,
+  });
+}
+
+/**
+ * Whether a run earns a line in data/eval/scores.jsonl, and the line. Only a run that read the whole default gold.csv
+ * with the model, from the default texts, with a valid reading of every article, every one answered by the setup's
+ * own model. A failed reading counts as no outage, so it can only raise precision; and an answer from the API's
+ * fallback model isn't the setup's (intake makes such a reading ineligible too).
+ */
+export function scoreToRecord(
+  args: Pick<Args, "gold" | "goldGiven" | "texts" | "rescore">,
+  run: { gold: Gold[]; answers: EvalAnswer[]; score: Pick<EvalScore, "n" | "valid" | "tp" | "fp" | "fn" | "tn">; setup: Extractor; now?: Date },
+  defaults: { gold: string; texts: string } = { gold: DEFAULT_GOLD, texts: DEFAULT_TEXTS },
+): { line: ScoreLine } | { why: string } {
+  if (args.rescore !== undefined) return { why: "a --rescore run is never recorded" };
+  if (args.goldGiven || resolve(args.gold) !== resolve(defaults.gold)) return { why: "a --gold run is never recorded" };
+  if (resolve(args.texts) !== resolve(defaults.texts)) return { why: "a --texts run is never recorded" };
+  const n = run.gold.length;
+  if (run.score.n !== n || run.score.valid !== n) return { why: `${n - Math.min(run.score.valid, n)} of ${n} articles had no reading` };
+  const others = run.answers.filter((a) => a.model !== run.setup.model);
+  if (others.length > 0) return { why: `${others.length} of ${n} answers came from another model (${[...new Set(others.map((a) => a.model))].sort().join(", ")})` };
+  return { line: scoreLineFor(run.setup, args.gold, run.score, run.now) };
+}
+
+/** Appends a line to data/eval/scores.jsonl. */
+export function recordScore(line: ScoreLine, file = SCORES_FILE): void {
+  mkdirSync(dirname(file), { recursive: true });
+  appendFileSync(file, `${JSON.stringify(line)}\n`);
+}
+
+type Args = { gold: string; goldGiven: boolean; texts: string; model?: string; concurrency: number; failures: boolean; rescore?: string; against?: string };
 
 export function parseEvalArgs(argv: string[]): Args {
-  const args: Args = { gold: join(root, "data/eval/gold.csv"), texts: join(root, "data/cache/article-text"), concurrency: 4, failures: false };
+  const args: Args = { gold: DEFAULT_GOLD, goldGiven: false, texts: DEFAULT_TEXTS, concurrency: 4, failures: false };
   for (let i = 0; i < argv.length; i++) {
     const flag = argv[i];
     const value = () => {
@@ -36,8 +84,10 @@ export function parseEvalArgs(argv: string[]): Args {
       if (v === undefined || v.startsWith("--")) throw new Error(`${flag} needs a value`);
       return v;
     };
-    if (flag === "--gold") args.gold = value();
-    else if (flag === "--texts") args.texts = value();
+    if (flag === "--gold") {
+      args.gold = value();
+      args.goldGiven = true;
+    } else if (flag === "--texts") args.texts = value();
     else if (flag === "--model") args.model = value();
     else if (flag === "--rescore") args.rescore = value();
     else if (flag === "--against") args.against = value();
@@ -147,6 +197,12 @@ async function main(): Promise<void> {
     `English (T4.1b): of the ${en.foreign} non-English outages, ${en.titled} have a title_en and ${en.quoted} every quote's English (${en.unquoted} have no quotes); of the ${en.english} English articles, ${en.englishTitled} have a title_en and ${en.englishQuoted} a quote's English (both should be 0).`,
   );
   const gates = gateResults(s);
+  const setup = { ...currentExtractor(loadIntakeConfig(), loadReference(join(root, "data/reference"))), model };
+  const record = scoreToRecord(args, { gold, answers, score: s, setup });
+  if ("line" in record) {
+    recordScore(record.line);
+    console.log(`\nScores line added to ${SCORES_FILE} (commit it: the auto-publish gate reads it).`);
+  } else console.log(`\nScores line not recorded: ${record.why}.`);
   console.log("");
   for (const g of gates) console.log(`${g.ok ? "pass" : "FAIL"}  ${g.name}: ${g.value.toFixed(2)} (at least ${g.min.toFixed(2)})`);
   if (args.against) {

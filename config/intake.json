@@ -102,5 +102,11 @@
     "effort": "low",
     "maxArticlesPerRun": 50,
     "monthlyTokenBudget": 20000000
+  },
+  "gate": {
+    "minDays": 28,
+    "minEligible": 100,
+    "minRate": 0.95,
+    "minEvalPrecision": 0.95
   }
 }

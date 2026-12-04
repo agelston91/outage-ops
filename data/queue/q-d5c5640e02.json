@@ -1,0 +1,58 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.owensborotimes.com/news/2026/12/dcso-lonesome-pine-trail-closed-after-injury-crash-damages-utility-pole",
+      "published": "2026-12-04T05:04:33Z",
+      "publisher": "owensborotimes.com",
+      "title": "DCSO: Lonesome Pine Trail closed after injury crash damages utility pole",
+      "url": "https://www.owensborotimes.com/news/2026/12/dcso-lonesome-pine-trail-closed-after-injury-crash-damages-utility-pole/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "a crash that injured one person and interrupted power in the area",
+      "struck a utility pole and trees",
+      "Kenergy crews are on scene"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "KY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4299276,
+      "lat": 38.25424,
+      "lon": -85.75941,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d5c5640e02"
+}

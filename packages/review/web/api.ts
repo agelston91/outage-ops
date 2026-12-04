@@ -41,11 +41,13 @@ const post = (body: unknown): RequestInit => ({ method: "POST", body: JSON.strin
 
 /** The desk's own facts; `data` names the folder it reviews, and whether that is a copy of the repo's data. */
 export const getMeta = async () => {
-  const meta = await call<{ reviewer: string; reasons: string[]; mapStyle: string; desk?: string; data?: { dir: string; copy: boolean } }>("/api/meta");
+  const meta = await call<{ reviewer: string; reasons: string[]; mapStyle: string; desk?: string; data?: { dir: string; copy: boolean }; openWork?: number }>("/api/meta");
   deskId = meta.desk;
   return meta;
 };
 export const getQueue = () => call<QueueEntry[]>("/api/queue");
+/** L (T5.6): the newest archive-only lead, released as a card; a 409 says why it was held. */
+export const releaseLead = () => call<QueueEntry>("/api/leads/release", post({}));
 export const approve = (card: QueueEntry, incident: IncidentInput, seconds: number) =>
   call<{ id: string }>(`/api/queue/${card.qid}/approve`, post({ incident, seconds, version: card.version }));
 export const reject = (card: QueueEntry, reason: string, seconds: number) => call<void>(`/api/queue/${card.qid}/reject`, post({ reason, seconds, version: card.version }));
@@ -56,7 +58,9 @@ export type NearIncident = { id: string; km: number; date: string; title: string
 
 export const getReference = () => call<FormReference>("/api/reference");
 export const getNear = (lat: number, lon: number, date: string) => call<NearIncident[]>(`/api/incidents/near?lat=${lat}&lon=${lon}&date=${encodeURIComponent(date)}`);
-export const merge = (card: QueueEntry, into: string, seconds: number) => call<{ id: string }>(`/api/queue/${card.qid}/merge`, post({ into, seconds, version: card.version }));
+/** `title`: an unread lead's headline, typed from its copy (T5.6). */
+export const merge = (card: QueueEntry, into: string, seconds: number, title?: string) =>
+  call<{ id: string }>(`/api/queue/${card.qid}/merge`, post({ into, seconds, version: card.version, ...(title === undefined ? {} : { title }) }));
 
 /** A published incident as P's search lists it (GET /api/incidents/search, T4.4). */
 export type SearchHit = { id: string; date: string; title: string; title_en?: string; place: string; cause: string };

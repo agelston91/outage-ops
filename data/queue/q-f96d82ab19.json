@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://nunatsiaq.com/stories/article/rankin-inlet-endures-another-outage-as-power-plant-repairs-continue",
+      "published": "2026-12-03T05:07:49Z",
+      "publisher": "nunatsiaq.com",
+      "title": "Rankin Inlet endures another outage as power plant repairs continue - Nunatsiaq News",
+      "url": "https://nunatsiaq.com/stories/article/rankin-inlet-endures-another-outage-as-power-plant-repairs-continue/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": null,
+    "date": "2026-12-02",
+    "date_basis": "text",
+    "duration_min": 240,
+    "evidence": [
+      "Rankin Inlet is partially without electricity again Wednesday.",
+      "The community lost power for four hours Wednesday before it was partially restored.",
+      "problems with all four of the community’s main generators forced QEC to impose rotating…"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rankin Inlet",
+      "country": "CA",
+      "region": "NU"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6116548,
+        "lat": 62.80906,
+        "lon": -92.08534,
+        "name": "Rankin Inlet",
+        "population": 2975,
+        "region": "Nunavut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6116548,
+      "lat": 62.80906,
+      "lon": -92.08534,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f96d82ab19"
+}

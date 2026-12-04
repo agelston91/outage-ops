@@ -105,7 +105,8 @@ jobs:
         run: |
           mkdir -p handoff
           git rev-parse HEAD > handoff/base
-          for dir in data/queue data/rejected data/runs; do
+          # data/leads: the Eaton leads' state lines (T5.6); its local/ stubs are git-ignored, so git add leaves them out.
+          for dir in data/queue data/rejected data/runs data/leads; do
             if [ -e "$dir" ]; then git add "$dir"; fi
           done
           git diff --cached --no-renames --binary > handoff/intake.patch
@@ -166,7 +167,7 @@ jobs:
             exit 1
           fi
           only_intake_files() {
-            if git diff --no-renames --name-only "$1" HEAD | grep -Ev '^data/(queue|rejected|runs)/'; then return 1; fi
+            if git diff --no-renames --name-only "$1" HEAD | grep -Ev '^data/(queue|rejected|runs)/|^data/leads/[^/]+\.jsonl$'; then return 1; fi
             if git diff --no-renames --raw "$1" HEAD | awk '{ print $2 }' | grep -Ev '^100644$'; then return 1; fi
             return 0
           }
@@ -176,7 +177,7 @@ jobs:
           git apply --index handoff/intake.patch
           git -c core.hooksPath=/dev/null commit --quiet -m "${message}"
           if ! only_intake_files "${base}"; then
-            echo "::error::The intake job's files reach outside data/queue, data/rejected and data/runs, or aren't plain files; nothing was pushed."
+            echo "::error::The intake job's files reach outside data/queue, data/rejected, data/runs and data/leads/*.jsonl, or aren't plain files; nothing was pushed."
             exit 1
           fi
           intake_commit="$(git rev-parse HEAD)"

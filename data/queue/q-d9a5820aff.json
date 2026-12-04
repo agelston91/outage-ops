@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/south-portland-crash-downs-utility-224127712.html",
+      "published": "2026-12-04T02:38:26Z",
+      "publisher": "yahoo.com",
+      "title": "South Portland crash downs utility pole, leaving hundreds without power - Yahoo",
+      "url": "https://www.yahoo.com/news/weather-news/articles/south-portland-crash-downs-utility-224127712.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news-center-maine-524552/5046540322241-south-portland-crash-downs-utility-pole-leaving-hundreds-without-power",
+      "published": "2026-12-04T03:21:13Z",
+      "publisher": "newsbreak.com",
+      "title": "South Portland crash downs utility pole, leaving hundreds without power - NewsBreak",
+      "url": "https://www.newsbreak.com/news-center-maine-524552/5046540322241-south-portland-crash-downs-utility-pole-leaving-hundreds-without-power",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newscentermaine.com/article/traffic/incidents/south-portland-crash-downs-utility-pole-leaving-hundreds-without-power/97-0173000f-2352-4d53-8b4b-b66123a4341d",
+      "published": "2026-12-04T04:43:33Z",
+      "publisher": "newscentermaine.com",
+      "title": "South Portland crash downs utility pole, leaving hundreds without power | newscentermaine.com",
+      "url": "https://www.newscentermaine.com/article/traffic/incidents/south-portland-crash-downs-utility-pole-leaving-hundreds-without-power/97-0173000f-2352-4d53-8b4b-b66123a4341d",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.97,
+    "customers": 542,
+    "date": "2026-12-03",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "More than 500 people are without power after a crash downed a utility pole",
+      "the power outage is affecting 542 nearby customers",
+      "crash on Ocean Street around 4:40 p.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "South Portland",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4979244,
+        "lat": 43.64147,
+        "lon": -70.24088,
+        "name": "South Portland",
+        "population": 25556,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4979244,
+      "lat": 43.64147,
+      "lon": -70.24088,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d9a5820aff"
+}

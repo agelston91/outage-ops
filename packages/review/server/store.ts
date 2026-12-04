@@ -22,7 +22,7 @@ import { removeFile, writeAtomic } from "@oo/pipeline/intake/queue";
 import type { RejectedLine } from "@oo/pipeline/intake/types";
 import { CORRECTABLE, CORRECTIONS_HEADER, parseCorrections } from "@oo/pipeline/cs1/corrections";
 import { migrateCs1 } from "@oo/pipeline/cs1/migrate";
-import { BOOKKEEPING, diffIncident, draftIncident, incidentInput, queueOrder } from "../shared/input.ts";
+import { BOOKKEEPING, UNREAD_LEAD_APPROVE, UNREAD_LEAD_MERGE, diffIncident, typedHeadline, draftIncident, incidentInput, queueOrder } from "../shared/input.ts";
 import type { QueueEntry } from "../shared/input.ts";
 
 /**
@@ -44,7 +44,8 @@ export class StoreError extends Error {
  * `version` is the card's version as the page listed it: a decision on a card whose file has changed since is
  * refused with 409. Left out (as in tests), it isn't checked.
  */
-export type DecisionOptions = { seconds?: number; now?: Date; version?: string };
+/** `title`: a merge's typed headline, which an unread lead (T5.6) needs: its card has only the link's words. */
+export type DecisionOptions = { seconds?: number; now?: Date; version?: string; title?: string };
 /** A correction's or a retraction's options (T4.4): an archive row's line needs the story that shows the fix, and a note. */
 /** `version`: the incident file's as the page opened it; a fix of a file changed since is refused (409). */
 export type FixOptions = { seconds?: number; now?: Date; source?: string; note?: string; version?: string };
@@ -90,6 +91,8 @@ export type Store = {
   near(lat: number, lon: number, date: string, cause?: string): Promise<NearIncident[]>;
   /** The lists the edit form picks from. */
   reference(): DeskReference;
+  /** Runs an operation in turn with the decisions, so a lead's release (T5.6) never interleaves with one. */
+  inTurn<T>(op: () => Promise<T>): Promise<T>;
 };
 
 /** A published incident as the desk's merge list shows it. */
@@ -224,7 +227,14 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   const ref = loadReference(referenceDir);
   const incidentSchema = makeIncidentSchema(ref);
   const queueDir = join(dataDir, "queue");
-  const queueFile = (qid: string) => join(queueDir, `${qid}.json`);
+  /** This machine's stubs of archive-only leads (T5.6, git-ignored): read and decided as queue files are. */
+  const stubDir = join(dataDir, "leads", "local");
+  /** Where a card's file is: the queue, or the stubs. */
+  const queueFile = (qid: string) => {
+    const queued = join(queueDir, `${qid}.json`);
+    const stub = join(stubDir, `${qid}.json`);
+    return !existsSync(queued) && existsSync(stub) ? stub : queued;
+  };
   const reviewLog = (at: string) => join(dataDir, "reviews", `${at.slice(0, 7)}.jsonl`);
   const rejectedLog = (at: string) => join(dataDir, "rejected", `${at.slice(0, 7)}.jsonl`);
   const copy = opts.copy === true;
@@ -264,21 +274,26 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
 
   /** A queue file with its version; undefined when it isn't there (decided meanwhile, or removed by a git pull). */
   async function readEntry(name: string): Promise<QueueEntry | undefined> {
-    let text: string;
-    try {
-      text = await readFile(join(queueDir, name), "utf8");
-    } catch (error) {
-      if (missingFile(error)) return undefined;
-      throw error;
+    let text: string | undefined;
+    let where = `queue/${name}`;
+    for (const dir of [queueDir, stubDir]) {
+      try {
+        text = await readFile(join(dir, name), "utf8");
+        where = relative(dataDir, join(dir, name)).split(sep).join("/");
+        break;
+      } catch (error) {
+        if (!missingFile(error)) throw error;
+      }
     }
+    if (text === undefined) return undefined;
     let raw: unknown;
     try {
       raw = JSON.parse(text);
     } catch (error) {
-      throw new Error(`queue/${name} isn't valid JSON (${(error as Error).message}): fix or restore that file`);
+      throw new Error(`${where} isn't valid JSON (${(error as Error).message}): fix or restore that file`);
     }
     const parsed = QueueItemSchema.safeParse(raw);
-    if (!parsed.success) throw new Error(`queue/${name}: ${issuesOf(parsed.error.issues).join("; ")}`);
+    if (!parsed.success) throw new Error(`${where}: ${issuesOf(parsed.error.issues).join("; ")}`);
     return { ...parsed.data, version: versionOf(text) };
   }
 
@@ -478,7 +493,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     if (before.decision === "approve") {
       throw new StoreError(
         409,
-        `${stopped(`approved as ${before.id}`)} To keep it, delete ${shown("queue", `${qid}.json`)} (its incident is ${copy ? "written in this copy" : "published"}). ` +
+        `${stopped(`approved as ${before.id}`)} To keep it, delete ${shownFile(queueFile(qid))} (its incident is ${copy ? "written in this copy" : "published"}). ` +
           "An approval isn't undone by deleting its incident: incident files are never deleted, as other review lines, queue items and the site may name them. A wrong approval is retracted instead (docs/runbook.md, Review desk).",
       );
     }
@@ -498,8 +513,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
 
   /** Every open queue item, for the near lists (a file gone meanwhile is skipped). */
   async function openItems(): Promise<QueueEntry[]> {
-    if (!existsSync(queueDir)) return [];
-    const names = (await readdir(queueDir)).filter((n) => n.endsWith(".json")).sort();
+    const names = [...new Set([queueDir, stubDir].flatMap((dir) => (existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith(".json")) : [])))].sort();
     const entries: QueueEntry[] = [];
     for (const name of names) {
       const entry = await readEntry(name);
@@ -519,6 +533,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     const found = index.nearby(g.lat, g.lon, date);
     for (const o of open) {
       const og = o.geocode.geo;
+      // A stub's point and date are its Eaton row's, which no review line may give away (T5.6).
+      if (o.flags.includes("lead_archive_only")) continue;
       if (o.qid === q.qid || !og || !o.extraction.date || daysApart(o.extraction.date, date) > NEAR_DAYS) continue;
       const km = distanceKm(g.lat, g.lon, og.lat, og.lon);
       if (km <= NEAR_KM) found.push({ id: o.qid, km, date: o.extraction.date });
@@ -526,17 +542,24 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     return found.sort((a, b) => a.km - b.km || a.id.localeCompare(b.id)).map((f) => f.id);
   }
 
-  /** What every review line says about the item, besides the decision itself. No evidence quotes. */
-  const about = (q: QueueItem, near: string[]) => ({
-    qid: q.qid,
-    ...(q.articles[0] ? { via: q.articles[0].via } : {}),
-    ...(q.extractors?.length ? { extractors: q.extractors } : {}),
-    confidence: q.extraction.confidence,
-    geocode: q.geocode.confidence,
-    articles: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.published ? { published: a.published } : {}), via: a.via })),
-    near,
-    flags: q.flags,
-  });
+  /**
+   * What every review line says about the item, besides the decision itself. No evidence quotes. An archive-only
+   * lead's stub leaves out near and geocode: they come from its row, which never reaches git (T5.6).
+   */
+  const about = (q: QueueItem, near: string[]) => {
+    const fromRow = q.flags.includes("lead_archive_only");
+    return {
+      qid: q.qid,
+      ...(q.articles[0] ? { via: q.articles[0].via } : {}),
+      ...(q.extractors?.length ? { extractors: q.extractors } : {}),
+      confidence: q.extraction.confidence,
+      ...(fromRow ? {} : { geocode: q.geocode.confidence }),
+      articles: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.published ? { published: a.published } : {}), via: a.via })),
+      ...(fromRow ? {} : { near }),
+      // A stub's geocode flags and date mismatch come from its row's place and date.
+      flags: fromRow ? q.flags.filter((f) => !f.startsWith("geocode_") && f !== "lead_date_mismatch") : q.flags,
+    };
+  };
 
   /** An incident's file: in its date's folder (a new incident's id starts with its date), else wherever it is. */
   async function incidentFileOf(id: string): Promise<string | undefined> {
@@ -832,6 +855,16 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         const parsed = IncidentInputSchema.safeParse(input);
         if (!parsed.success) throw invalid(issuesOf(parsed.error.issues));
         const fields = parsed.data;
+        // An unread lead's card holds the Eaton row's date, place and animal, unchecked, under a headline made from its
+        // link's words: it is approved only once the reviewer has typed the article's headline from the copy (T5.6).
+        // What the reviewer changed, before the server gives the source the typed headline below.
+        const changed = diffIncident(draftIncident(q), fields);
+        if (q.flags.includes("lead_unread")) {
+          if (!typedHeadline(q, fields.title)) throw new StoreError(400, UNREAD_LEAD_APPROVE);
+          const first = fields.sources[0];
+          // The source still has the link's words for a headline: give it the one typed.
+          if (first && first.title === q.articles[0]?.title) fields.sources[0] = { ...first, title: fields.title.slice(0, 300) };
+        }
         const at = iso(opts.now ?? new Date());
         const firstUrl = fields.sources[0]?.url;
         if (!firstUrl) throw invalid(["sources.0.url: the first source needs a link, for the incident's id"]);
@@ -853,7 +886,6 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         // Checked before the first write: a line that can't be logged must not leave a published incident behind.
         // Not itself: a retry after a restart finds the first try's incident already published.
         const near = nearOf(q, await openItems(), index).filter((n) => n !== id);
-        const changed = diffIncident(draftIncident(q), fields);
         const line = ReviewLineSchema.parse({ at, reviewer, decision: "approve", id, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), ...about(q, near), changed });
         const file = join(dataDir, incidentPath(incident));
         let wrote = false;
@@ -866,7 +898,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
             if (cardsApproval(text, q)) {
               throw new StoreError(
                 409,
-                `${qid} was already approved as ${id}, with other fields than these (an edit, the first time or now): to keep that approval, delete ${shown("queue", `${qid}.json`)}. A wrong approval is retracted instead (docs/runbook.md, Review desk).`,
+                `${qid} was already approved as ${id}, with other fields than these (an edit, the first time or now): to keep that approval, delete ${shownFile(queueFile(qid))}. A wrong approval is retracted instead (docs/runbook.md, Review desk).`,
               );
             }
             throw new StoreError(409, `incident ${id} already exists, with this card's date and first link: the same story, so reject this card as a duplicate (or merge it into ${id}, for its other links)`);
@@ -921,6 +953,9 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
           );
         }
         const q = await itemOf(qid, opts.version);
+        // An unread lead's article has the link's words for a headline: a merge needs the one typed from its copy.
+        const unread = q.flags.includes("lead_unread");
+        if (unread && !typedHeadline(q, opts.title)) throw new StoreError(400, UNREAD_LEAD_MERGE);
         const file = await incidentFileOf(into);
         if (!file) throw new StoreError(409, `${into} is not an incident`);
         const before = await readFile(file, "utf8");
@@ -948,7 +983,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         if (changes) {
           const merged: Record<string, unknown> = {
             ...target,
-            sources: [...target.sources, ...added.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}) }))],
+            sources: [...target.sources, ...added.map((a) => ({ url: a.url, title: unread && a === q.articles[0] ? (opts.title as string).trim().slice(0, 300) : a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}), ...(a.archive ? { archive: a.archive } : {}) }))],
             updated: at,
           };
           if (customers !== undefined) merged.customers = customers;
@@ -1105,6 +1140,10 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         }
         return found;
       });
+    },
+
+    inTurn(op) {
+      return serial(op);
     },
 
     reference() {
