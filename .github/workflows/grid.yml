@@ -24,6 +24,8 @@ jobs:
     timeout-minutes: 180
     permissions:
       contents: read
+    outputs:
+      artifact: ${{ steps.name.outputs.artifact }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -42,10 +44,14 @@ jobs:
       - run: npm ci
       - name: Build the grid
         run: npm run grid:build -- --out grid-out
+      - name: Name the artifact
+        id: name
+        # The attempt that built it, as intake.yml does: the release job reads the name from this job's outputs, so
+        # "Re-run failed jobs" after only the release failed still finds the files the build uploaded.
+        run: echo "artifact=grid-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
         with:
-          # One name per attempt, as intake.yml and archive.yml do, so a re-run never meets an earlier attempt's files.
-          name: grid-${{ github.run_attempt }}
+          name: ${{ steps.name.outputs.artifact }}
           path: grid-out/
           # PMTiles and .osm.pbf are compressed already.
           compression-level: 0
@@ -69,7 +75,7 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v7
         with:
-          name: grid-${{ github.run_attempt }}
+          name: ${{ needs.build.outputs.artifact }}
           path: grid-out
       - name: Check the files
         id: check
@@ -86,10 +92,10 @@ jobs:
             fail "The manifest names no power-<YYYY-MM-DD>.pmtiles file."
           fi
           date="${BASH_REMATCH[1]}"
-          # The build's own date: today, or yesterday for a build that started before midnight UTC. A date in the future
-          # would stay the newest release and hide every later one.
-          if [ "$date" != "$(date -u +%F)" ] && [ "$date" != "$(date -u -d yesterday +%F)" ]; then
-            fail "The file's date isn't today's or yesterday's (UTC)."
+          # Not after today (UTC), and at most 7 days old, which leaves room to re-run only this job later. A date in the
+          # future would stay the newest release and hide every later one.
+          if [[ "$date" > "$(date -u +%F)" ]] || [[ "$date" < "$(date -u -d '7 days ago' +%F)" ]]; then
+            fail "The file's date is after today or more than 7 days old (UTC)."
           fi
           pbf="$(jq -r .pbf.file "$manifest")"
           expected="$(printf '%s\n' manifest.json "power-${date}.osm.pbf" "power-${date}.pmtiles" | sort)"

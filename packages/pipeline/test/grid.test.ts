@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildGrid, checkOutDir } from "../src/grid/build.ts";
+import { ExecError, buildGrid, checkOutDir } from "../src/grid/build.ts";
 import type { Exec } from "../src/grid/build.ts";
 import { GRID_KINDS, checkExtractUrl, loadGridConfig, parseVoltage, readFeatures, toGridFeature } from "../src/grid/features.ts";
 import type { GridConfig, OsmFeature } from "../src/grid/features.ts";
@@ -35,8 +35,9 @@ test("parseVoltage reads OSM's volts as kV, the highest of a list, and nothing e
   assert.equal(parseVoltage("115 kV"), undefined);
   assert.equal(parseVoltage("-345000"), undefined);
   assert.equal(parseVoltage("9".repeat(400)), undefined, "Infinity, written as null");
-  assert.equal(parseVoltage("2000001"), undefined);
-  assert.equal(parseVoltage("2000000"), 2000);
+  assert.equal(parseVoltage("1247000"), undefined, "1,247 kV: a 12.47 kV line written wrong");
+  assert.equal(parseVoltage("1200001"), undefined);
+  assert.equal(parseVoltage("1200000"), 1200);
   assert.equal(parseVoltage("99999999;500000"), 500, "an impossible part is ignored, not the list");
 });
 
@@ -151,11 +152,17 @@ type FakeOptions = {
   emptySum?: (url: string) => boolean;
   /** Where Geofabrik's -latest link redirects (default: its dated file, over http, on the same host). */
   redirect?: (url: string) => string;
+  /** curl's whole output (headers, then -w's line) for a HEAD request of this URL, instead of the default. */
+  head?: (url: string) => string | undefined;
+  /** The extract download fails with this curl exit code. */
+  downloadExit?: number;
   /** osmium tags-filter fails. */
   filterFails?: boolean;
   tilesBytes?: number;
   timestamp?: string;
 };
+/** The -w value the build gives a HEAD request: the final status and redirect address on a line after the headers. */
+const HEAD_FORMAT = "\\n%{http_code} %{redirect_url}";
 /** Geofabrik's -latest links answer 307 with an http Location for the dated file; its dated files and OSM France's answer 200. */
 const dated = (url: string) => url.replace("-latest.osm.pbf", "-261203.osm.pbf").replace("https://", "http://");
 function fakeTools(opts: FakeOptions): Fake {
@@ -166,7 +173,11 @@ function fakeTools(opts: FakeOptions): Fake {
     const url = args.at(-1)!;
     if (args[0] === "--version") return cmd === "osmium" ? { stdout: "osmium version 1.19.0\nlibosmium version 2.22.0\n", stderr: "" } : { stdout: "", stderr: "tippecanoe v2.53.0\n" };
     if (cmd === "curl" && args.includes("-I")) {
+      // The status line exists only because of -w: a fake that printed it anyway would test nothing.
+      if (args[args.indexOf("-w") + 1] !== HEAD_FORMAT) throw new Error(`a HEAD request without -w ${HEAD_FORMAT}`);
       events.push(`head ${url}`);
+      const scripted = opts.head?.(url);
+      if (scripted !== undefined) return { stdout: scripted, stderr: "" };
       if (url.endsWith("-latest.osm.pbf")) {
         const location = (opts.redirect ?? dated)(url);
         return { stdout: `HTTP/1.1 307 Temporary Redirect\r\nLocation: ${location}\r\nContent-Length: 273\r\n\r\n\n307 ${location}`, stderr: "" };
@@ -184,6 +195,7 @@ function fakeTools(opts: FakeOptions): Fake {
       const others = readdirSync(opts.workDir).filter((f) => f.endsWith("-extract.osm.pbf"));
       events.push(`download ${url} with ${others.length} other extracts on disk`);
       writeFileSync(out(args), `extract of ${url}`);
+      if (opts.downloadExit !== undefined) throw new ExecError("curl -fsSL failed: curl: (23) Failure writing output to destination", opts.downloadExit);
       return { stdout: "", stderr: "" };
     }
     if (cmd === "osmium" && args[0] === "fileinfo") return { stdout: `${opts.timestamp ?? "2026-12-03T21:21:02Z"}\n`, stderr: "" };
@@ -250,12 +262,61 @@ test("buildGrid takes the regions one at a time over https, following Geofabrik'
   assert.equal(filter.at(-1), "nwr/power=line,minor_line,cable,substation,plant");
 });
 
-test("a redirect to another host moves every region to the second source", async () => {
+test("a redirect to another host, even the other OpenStreetMap host, moves every region to the second source", async () => {
   const dirs = setup();
-  const fake = fakeTools({ workDir: dirs.workDir, redirect: (url) => url.replace("download.geofabrik.de", "mirror.example.com") });
+  // download.openstreetmap.fr passes checkExtractUrl, so only the same-host rule refuses this redirect.
+  const elsewhere = (url: string) => dated(url).replace("download.geofabrik.de", "download.openstreetmap.fr");
+  const fake = fakeTools({ workDir: dirs.workDir, redirect: elsewhere });
   const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
   assert.equal(manifest.source, "OpenStreetMap France");
-  assert.equal(fake.events.some((e) => e.includes("example.com")), false, "nothing is fetched from the other host");
+  assert.equal(fake.events.some((e) => e.includes("openstreetmap.fr/north-america/")), false, "the redirect's target is never fetched");
+  assert.deepEqual(manifest.extracts.map((e) => e.url), TEST_CONFIG.sources[1]!.regions.map((r) => r.url));
+});
+
+const head = (status: string, headers: string[]) => `HTTP/1.1 ${status}\r\n${headers.map((h) => `${h}\r\n`).join("")}\r\n`;
+
+test("a HEAD request that curl retried reads the size from the final response only", async () => {
+  const dirs = setup();
+  const retried = (url: string) =>
+    url.endsWith("-261203.osm.pbf") ? `${head("503 Service Unavailable", ["Content-Length: 299"])}${head("200 OK", ["Content-Length: 1000"])}\n200 ` : undefined;
+  const fake = fakeTools({ workDir: dirs.workDir, head: retried });
+  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
+  assert.equal(manifest.source, "Geofabrik");
+});
+
+test("a relative Location is followed on the same host, over https", async () => {
+  const dirs = setup();
+  const relative = (url: string) =>
+    url.endsWith("-latest.osm.pbf") ? `${head("302 Found", [`Location: ${new URL(dated(url)).pathname}`])}\n302 ${dated(url)}` : undefined;
+  const fake = fakeTools({ workDir: dirs.workDir, head: relative });
+  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
+  assert.equal(manifest.source, "Geofabrik");
+  assert.equal(manifest.extracts[0]!.url, `${GF}/us-west/us-west-261203.osm.pbf`);
+});
+
+test("a redirect with no Location, a redirect loop and a 404 each move every region to the second source", async () => {
+  const cases: [string, (url: string) => string | undefined, number][] = [
+    ["no Location", (url) => (url.includes("geofabrik") ? `${head("307 Temporary Redirect", [])}\n307 ` : undefined), 1],
+    ["a loop", (url) => (url.includes("geofabrik") ? `${head("302 Found", [`Location: ${url}`])}\n302 ${url}` : undefined), 4],
+    ["a 404", (url) => (url.includes("geofabrik") ? `${head("404 Not Found", ["Content-Length: 9"])}\n404 ` : undefined), 1],
+  ];
+  for (const [what, script, heads] of cases) {
+    const dirs = setup();
+    const fake = fakeTools({ workDir: dirs.workDir, head: script });
+    const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
+    assert.equal(manifest.source, "OpenStreetMap France", what);
+    // Two tries of the first region, each of `heads` HEAD requests, then the next source.
+    assert.equal(fake.events.filter((e) => e.startsWith(`head ${GF}`)).length, 2 * heads, what);
+    assert.equal(fake.events.some((e) => e.startsWith(`download ${GF}`)), false, what);
+  }
+});
+
+test("a disk that fills during the download (curl exit 23) stops the build instead of trying the next source", async () => {
+  const dirs = setup();
+  const fake = fakeTools({ workDir: dirs.workDir, downloadExit: 23 });
+  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /disk filled/);
+  assert.equal(fake.events.some((e) => e.includes("openstreetmap.fr")), false);
+  assert.deepEqual(readdirSync(dirs.workDir).filter((f) => f.endsWith("-extract.osm.pbf")), [], "the partial file is deleted");
 });
 
 test("a checksum that doesn't match twice deletes the extract, filters nothing and moves to the second source", async () => {
@@ -283,6 +344,7 @@ test("an osmium failure after a good download stops the build instead of trying 
   await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /tags-filter failed/);
   assert.equal(fake.events.some((e) => e.includes("openstreetmap.fr")), false);
   assert.equal(fake.events.filter((e) => e.startsWith("download")).length, 1, "not downloaded again");
+  assert.deepEqual(readdirSync(dirs.workDir).filter((f) => f.endsWith("-extract.osm.pbf")), [], "the extract is deleted all the same");
 });
 
 test("--out is refused when emptying it would take the repository, the work folder or the --from files with it", async () => {
@@ -293,6 +355,8 @@ test("--out is refused when emptying it would take the repository, the work fold
   assert.throws(() => checkOutDir(root, join(root, "work")), /work folder/);
   assert.throws(() => checkOutDir(join(root, "work"), join(root, "work")), /work folder/);
   assert.throws(() => checkOutDir(join(root, "in"), join(root, "work"), join(root, "in", "extracts")), /--from/);
+  assert.throws(() => checkOutDir(root, join(root, "..cache")), /work folder/, 'a folder named "..cache" is inside it');
+  checkOutDir(join(root, "work-out"), join(root, "work"));
   assert.throws(() => checkOutDir(resolve("/"), join(root, "work")), /root/);
   checkOutDir(join(root, "work", "out"), join(root, "work"));
   const fake = fakeTools({ workDir: join(root, "work") });

@@ -8,7 +8,7 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream, createWriteStream, existsSync, readdirSync } from "node:fs";
 import { mkdir, rm, stat, statfs, writeFile } from "node:fs/promises";
-import { dirname, isAbsolute, join, relative, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -81,11 +81,23 @@ export const defaultExec: Exec = async (cmd, args) => {
     const result = await run(cmd, args, { maxBuffer: 64 * 1024 * 1024, windowsHide: true });
     return { stdout: String(result.stdout), stderr: String(result.stderr) };
   } catch (error) {
-    const e = error as Error & { stderr?: unknown };
+    const e = error as Error & { stderr?: unknown; code?: unknown };
     const detail = String(e.stderr ?? "").trim().split("\n").slice(-5).join(" / ");
-    throw new Error(`${cmd} ${args[0] ?? ""} failed: ${detail || e.message}`, { cause: error });
+    throw new ExecError(`${cmd} ${args[0] ?? ""} failed: ${detail || e.message}`, typeof e.code === "number" ? e.code : undefined, error);
   }
 };
+
+/** A program that failed, with its exit code when it ran at all. */
+export class ExecError extends Error {
+  readonly exitCode: number | undefined;
+  constructor(message: string, exitCode: number | undefined, cause?: unknown) {
+    super(message, { cause });
+    this.exitCode = exitCode;
+  }
+}
+
+/** curl's exit code for a failed write: the disk filled during the download, which no other source can fix. */
+const CURL_WRITE_ERROR = 23;
 
 export async function diskFree(dir: string): Promise<number> {
   const s = await statfs(dir);
@@ -107,16 +119,20 @@ async function toolVersion(exec: Exec, tool: string): Promise<string> {
   return match[1]!;
 }
 
-/** The Content-Length of one response's headers, or undefined. */
+/**
+ * The Content-Length of the final response, from a HEAD request's headers. curl prints a block of headers for every
+ * response it gets, a retried 503 included, so only the last block counts; undefined when it has none, or two.
+ */
 function contentLength(headers: string): number | undefined {
-  const lengths = [...headers.matchAll(/^content-length:\s*(\d+)\s*$/gim)].map((m) => Number(m[1]));
+  const blocks = headers.split(/\r?\n\r?\n/).map((b) => b.trim()).filter(Boolean);
+  const lengths = [...(blocks.at(-1) ?? "").matchAll(/^content-length:\s*(\d+)\s*$/gim)].map((m) => Number(m[1]));
   return lengths.length === 1 ? lengths[0] : undefined;
 }
 
-/** True when `child` is `parent` or inside it. */
+/** True when `child` is `parent` or inside it (a folder named "..cache" inside it counts). */
 function isWithin(child: string, parent: string): boolean {
   const rel = relative(parent, child);
-  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+  return rel === "" || (rel !== ".." && !rel.startsWith(`..${sep}`) && !isAbsolute(rel));
 }
 
 /** The repository's root, which --out must never empty. */
@@ -176,6 +192,9 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
       return await step();
     } catch (error) {
       if (error instanceof DownloadFailed) throw error;
+      if (error instanceof ExecError && error.exitCode === CURL_WRITE_ERROR) {
+        throw new Error(`${what}: the disk filled during the download (curl exit 23): ${error.message}`, { cause: error });
+      }
       throw new DownloadFailed(`${what}: ${(error as Error).message}`);
     }
   };
@@ -190,12 +209,14 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     let current = url;
     for (let hop = 0; hop <= 3; hop++) {
       const { stdout } = await fetching("the HEAD request", () => exec("curl", [...curlHead, current]));
-      const lines = stdout.trimEnd().split(/\r?\n/);
-      const status = /^(\d{3}) ?(\S*)$/.exec(lines.pop() ?? "");
+      // The headers, then -w's line: the final response's status and redirect address.
+      const text = stdout.trimEnd();
+      const cut = text.lastIndexOf("\n");
+      const status = /^(\d{3}) ?(\S*)$/.exec(text.slice(cut + 1).trim());
       if (!status) throw new DownloadFailed("the HEAD request gave no status");
       const code = Number(status[1]);
       if (code === 200) {
-        const size = contentLength(lines.join("\n"));
+        const size = contentLength(cut === -1 ? "" : text.slice(0, cut));
         if (size === undefined) throw new DownloadFailed("the HEAD request gave no size");
         return { url: current, size };
       }
@@ -244,10 +265,14 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
       if (!verified) await rm(path, { force: true });
     }
     if (!verified) throw new DownloadFailed(`${region.id}: ${problem}`);
-    const timestamp = await timestampOf(path);
-    await filter(region.id, path);
-    await rm(path, { force: true });
-    return { id: region.id, url: verified.url, md5: verified.md5, timestamp };
+    try {
+      const timestamp = await timestampOf(path);
+      await filter(region.id, path);
+      return { id: region.id, url: verified.url, md5: verified.md5, timestamp };
+    } finally {
+      // Gone before the next download, whether osmium read it or failed on it.
+      await rm(path, { force: true });
+    }
   };
 
   let source: string | undefined;

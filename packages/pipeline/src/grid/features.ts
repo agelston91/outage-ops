@@ -86,12 +86,12 @@ export type GridFeature = {
   tippecanoe: { minzoom: number };
 };
 
-/** No power line carries more than 1,200 kV; a part over 2,000,000 V is a mistake in the data, ignored. */
-const MAX_VOLTS = 2_000_000;
+/** No power line carries more than 1,200 kV: a part over 1,200,000 V (1247000, a 12.47 kV line written wrong) is ignored. */
+const MAX_VOLTS = 1_200_000;
 
 /**
  * OSM's voltage in volts as kV, to one decimal; for a `;` list, the highest. Anything else (0, "115 kV", a negative
- * number, a part over 2,000,000 V) is ignored, and a voltage with no usable part is undefined.
+ * number, a part over 1,200,000 V) is ignored, and a voltage with no usable part is undefined.
  */
 export function parseVoltage(raw: string | undefined): number | undefined {
   if (raw === undefined) return undefined;
