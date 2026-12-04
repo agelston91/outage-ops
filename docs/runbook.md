@@ -205,6 +205,15 @@ The map's optional Power grid layer (T5.5) shows the power lines, cables, substa
 - **Too big** (`over maxBytes`, or tippecanoe stopping on a tile over its limits): in `config/grid.json`, raise `lowMinzoom` from 10 to 12 first; if that isn't enough, take `"minor_line"` out of `kinds`. Commit, then run the workflow by hand.
 - **A source failed**: the build job's log says which region and why; the build tries the second source by itself, and the release job warns ("Grid") when it publishes the fallback. If both fail, run it again later. Only a download (an address, a size, a checksum or the file itself) moves the build to the next source; osmium's errors and a full disk stop it.
 - **Disk**: the build stops before a download when the runner has less than the extract's size plus 1 GB free.
+- **Out of time**: the build job has 350 minutes, of the 360 GitHub gives a job on its own runners. Grid #1 (4 December 2026) ran out the 180 it had then inside "Build the grid" and published nothing.
+
+**Where the time goes.** The build prints a line with the time (UTC) for each stage:
+- for each region, its address and size, then its download (with the speed), md5 and filter;
+- then the merge, the export, the counts of each kind, and tippecanoe's start and finish.
+
+A long stage adds a line every 5 minutes saying how far it has got: the bytes downloaded so far, or tippecanoe's latest progress line. tippecanoe's own lines are printed as they come, at most one progress line a minute.
+
+On GitHub the stage lines also go into "Grid timing" notices, every 40 minutes and once at the end. A run that is cancelled or times out posts its last notice when GitHub's stop signal reaches the build; if it doesn't, the latest 40-minute notice is what's left. Either way, the last notice names the stage that was running and how far it had got. Unlike the log, notices can be read without signing in: on the run's page, or at `https://api.github.com/repos/<owner>/<repo>/check-runs/<job id>/annotations` (the job id is the number after `/job/` in the job's address).
 
 **`maxBytes`** is T5.3's 80% line (800,000,000 bytes) less the site's `dist/` without the grid, rounded down to 10 MB: 780,000,000 from 16,121,062 bytes on 4 December 2026. Reset it whenever the size table's "Site without the grid" row has grown past that.
 

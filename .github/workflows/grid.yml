@@ -21,7 +21,11 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-26.04
-    timeout-minutes: 180
+    # 350 of the 360 minutes GitHub gives a job on its own runners, which leaves room for the upload. Grid #1 (4 December
+    # 2026) ran out the 180 it had then inside "Build the grid". The build prints a timed line for each stage and posts
+    # "Grid timing" notices, which can be read without signing in, so a run cut off again still says where its time
+    # went (docs/runbook.md, "Power grid").
+    timeout-minutes: 350
     permissions:
       contents: read
     outputs:

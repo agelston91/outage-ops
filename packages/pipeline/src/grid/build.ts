@@ -4,23 +4,31 @@
 // a manifest. .github/workflows/grid.yml runs it every quarter and publishes the three files as a `grid-<date>`
 // release, the ODbL offer that goes with the method in this repository. Needs osmium-tool and tippecanoe (from apt
 // on Ubuntu; neither installs on Windows) and curl.
-import { execFile } from "node:child_process";
+import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream, createWriteStream, existsSync, readdirSync } from "node:fs";
 import { mkdir, rm, stat, statfs, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
-import { promisify } from "node:util";
 import { loadIntakeConfig } from "../intake/config.ts";
 import { userAgent } from "../intake/http.ts";
 import { stableJson } from "../json.ts";
 import { isMainModule } from "../main.ts";
 import { GRID_KINDS, checkExtractUrl, loadGridConfig, readFeatures, toGridFeature } from "./features.ts";
 import type { GridConfig, GridKind } from "./features.ts";
+import { createTimingLog } from "./timing.ts";
+import type { TimingLogger } from "./timing.ts";
 
-/** Runs a program without a shell; the tests fake it. Rejects when the program exits non-zero. */
-export type Exec = (cmd: string, args: string[]) => Promise<{ stdout: string; stderr: string }>;
+export type ExecOptions = {
+  /** Called with each line the program writes to stderr, as it comes; a "\r" ends a line too (progress meters). */
+  onStderrLine?: (line: string) => void;
+};
+/**
+ * Runs a program without a shell; the tests fake it. Rejects when the program exits non-zero. stdout comes back
+ * whole; stderr only its last 64 KB, so a program that writes a lot there is never stopped for it.
+ */
+export type Exec = (cmd: string, args: string[], options?: ExecOptions) => Promise<{ stdout: string; stderr: string }>;
 
 export type GridManifest = {
   /** power-<YYYY-MM-DD>.pmtiles */
@@ -53,6 +61,10 @@ export type BuildGridOptions = {
   freeBytes?: (dir: string) => Promise<number>;
   /** Sent with every download (the intake's, "OutageOps/0.1 (+<site URL>/about/)", by default). */
   userAgent?: string;
+  /** Where the time goes: each stage's line (nothing by default; the command prints them with the time). */
+  log?: TimingLogger;
+  /** How often a long stage says how far it has got (5 minutes by default). */
+  heartbeatMs?: number;
 };
 
 /** The ODbL credit the tiles carry (tippecanoe's --attribution). */
@@ -75,17 +87,55 @@ export const EXPORT_CONFIG = {
 /** A download or checksum that failed twice: the build moves every region to the next source. */
 class DownloadFailed extends Error {}
 
-const run = promisify(execFile);
-export const defaultExec: Exec = async (cmd, args) => {
-  try {
-    const result = await run(cmd, args, { maxBuffer: 64 * 1024 * 1024, windowsHide: true });
-    return { stdout: String(result.stdout), stderr: String(result.stderr) };
-  } catch (error) {
-    const e = error as Error & { stderr?: unknown; code?: unknown };
-    const detail = String(e.stderr ?? "").trim().split("\n").slice(-5).join(" / ");
-    throw new ExecError(`${cmd} ${args[0] ?? ""} failed: ${detail || e.message}`, typeof e.code === "number" ? e.code : undefined, error);
-  }
-};
+/** stdout's limit (execFile's maxBuffer, before); stderr keeps only its tail. */
+const STDOUT_MAX = 64 * 1024 * 1024;
+const STDERR_TAIL = 64 * 1024;
+const LINE_END = /\r\n|\r|\n/;
+export const defaultExec: Exec = (cmd, args, options = {}) =>
+  new Promise((resolvePromise, reject) => {
+    const child = spawn(cmd, args, { stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
+    const out: Buffer[] = [];
+    let outBytes = 0;
+    let tail = "";
+    let partial = "";
+    let settled = false;
+    const fail = (detail: string, exitCode: number | undefined, cause?: unknown) => {
+      if (settled) return;
+      settled = true;
+      reject(new ExecError(`${cmd} ${args[0] ?? ""} failed: ${detail}`, exitCode, cause));
+    };
+    const hand = (lines: string[]) => {
+      for (const line of lines) if (line.trim() !== "") options.onStderrLine?.(line);
+    };
+    child.stdout.on("data", (chunk: Buffer) => {
+      outBytes += chunk.length;
+      if (outBytes <= STDOUT_MAX) out.push(chunk);
+      else {
+        child.kill();
+        fail(`its output passed ${STDOUT_MAX} bytes`, undefined);
+      }
+    });
+    child.stderr.setEncoding("utf8");
+    child.stderr.on("data", (text: string) => {
+      tail = (tail + text).slice(-STDERR_TAIL);
+      if (!options.onStderrLine) return;
+      const lines = (partial + text).split(LINE_END);
+      partial = lines.pop() ?? "";
+      hand(lines);
+    });
+    child.on("error", (error) => fail(error.message, undefined, error));
+    child.on("close", (code, signal) => {
+      hand([partial]);
+      partial = "";
+      if (code !== 0) {
+        const detail = tail.trim().split(LINE_END).slice(-5).join(" / ");
+        fail(detail || (signal ? `stopped by ${signal}` : `exit ${code}`), code ?? undefined);
+      } else if (!settled) {
+        settled = true;
+        resolvePromise({ stdout: Buffer.concat(out).toString("utf8"), stderr: tail });
+      }
+    });
+  });
 
 /** A program that failed, with its exit code when it ran at all. */
 export class ExecError extends Error {
@@ -95,6 +145,9 @@ export class ExecError extends Error {
     this.exitCode = exitCode;
   }
 }
+
+const count = (n: number) => n.toLocaleString("en-US");
+const seconds = (ms: number) => count(Math.round(ms / 1000));
 
 /** curl's exit code for a failed write: the disk filled during the download, which no other source can fix. */
 const CURL_WRITE_ERROR = 23;
@@ -158,6 +211,29 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
   const exec = opts.exec ?? defaultExec;
   const freeBytes = opts.freeBytes ?? diskFree;
   const agent = opts.userAgent ?? userAgent(loadIntakeConfig().siteUrl);
+  const log: TimingLogger = opts.log ?? (() => undefined);
+  const heartbeatMs = opts.heartbeatMs ?? 5 * 60 * 1000;
+  /**
+   * Runs one stage, timed. While it runs it says, every heartbeatMs, how long it has taken and, from `progress`, how
+   * far it has got: a run cut off by its timeout still shows where it was.
+   */
+  const timed = async <T>(what: string, step: () => Promise<T>, progress?: () => Promise<string | undefined>): Promise<{ value: T; ms: number }> => {
+    const started = Date.now();
+    let running = true;
+    log(what, "detail");
+    const timer = setInterval(() => {
+      void (async () => {
+        const detail = await progress?.().catch(() => undefined);
+        if (running) log(`still ${what} after ${seconds(Date.now() - started)} s${detail ? `: ${detail}` : ""}`, "progress");
+      })();
+    }, heartbeatMs);
+    try {
+      return { value: await step(), ms: Date.now() - started };
+    } finally {
+      running = false;
+      clearInterval(timer);
+    }
+  };
   for (const source of config.sources) for (const region of source.regions) checkExtractUrl(region.url);
   const workDir = resolve(opts.workDir);
   const outDir = resolve(opts.outDir);
@@ -169,6 +245,7 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
   await mkdir(outDir, { recursive: true });
 
   const tools = { osmium: await toolVersion(exec, "osmium"), tippecanoe: await toolVersion(exec, "tippecanoe") };
+  log(`tools: osmium ${tools.osmium}, tippecanoe ${tools.tippecanoe}`, "stage");
   // https only, redirects included: curl never lets --proto-redir allow what --proto denies. Geofabrik's -latest links
   // redirect to their dated file with an http Location on the same host, so resolveExtract follows that one hop
   // itself, over https.
@@ -184,6 +261,10 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     const output = join(filteredDir, `${id}.osm.pbf`);
     await exec("osmium", ["tags-filter", "-t", "-O", "-o", output, input, POWER_FILTER]);
     return output;
+  };
+  const filterTimed = async (id: string, input: string) => {
+    const { ms } = await timed(`filtering ${id}`, () => filter(id, input));
+    log(`${id}: filtered in ${seconds(ms)} s`, "stage");
   };
 
   /** Runs a download step; its failure is a DownloadFailed, which a second try or the next source may get past. */
@@ -246,6 +327,7 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     for (let attempt = 1; attempt <= 2 && !verified; attempt++) {
       try {
         const target = await resolveExtract(region.url);
+        log(`${region.id}: ${count(target.size)} bytes at ${target.url}`, "stage");
         const free = await freeBytes(workDir);
         if (free < target.size + SPARE_BYTES) {
           throw new Error(`Not enough disk for ${region.id}: ${free} bytes free, ${target.size + SPARE_BYTES} needed (the extract and 1 GB)`);
@@ -253,8 +335,11 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
         const sum = await fetching("the .md5", () => exec("curl", [...curl, `${target.url}.md5`]));
         const md5 = /^([0-9a-f]{32})\b/i.exec(sum.stdout.trim())?.[1]?.toLowerCase();
         if (!md5) throw new DownloadFailed("the .md5 file has no checksum");
-        await fetching("the extract", () => exec("curl", [...curl, "-o", path, target.url]));
-        const got = await hashFile(path, "md5");
+        const sofar = async () => `${count((await stat(path)).size)} of ${count(target.size)} bytes`;
+        const download = await timed(`downloading ${region.id}`, () => fetching("the extract", () => exec("curl", [...curl, "-o", path, target.url])), sofar);
+        log(`${region.id}: downloaded in ${seconds(download.ms)} s (${(target.size / Math.max(download.ms, 1) / 1000).toFixed(1)} MB/s)`, "stage");
+        const { value: got, ms } = await timed(`checking ${region.id}'s md5`, () => hashFile(path, "md5"));
+        log(`${region.id}: md5 ${got === md5 ? "matched" : "didn't match"} in ${seconds(ms)} s`, "stage");
         if (got === md5) verified = { url: target.url, md5 };
         else problem = `checksum ${got}, expected ${md5}`;
       } catch (error) {
@@ -267,7 +352,7 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     if (!verified) throw new DownloadFailed(`${region.id}: ${problem}`);
     try {
       const timestamp = await timestampOf(path);
-      await filter(region.id, path);
+      await filterTimed(region.id, path);
       return { id: region.id, url: verified.url, md5: verified.md5, timestamp };
     } finally {
       // Gone before the next download, whether osmium read it or failed on it.
@@ -281,30 +366,35 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     const first = config.sources[0]!;
     await rm(filteredDir, { recursive: true, force: true });
     await mkdir(filteredDir, { recursive: true });
+    const started = Date.now();
     for (const region of first.regions) {
       const input = [".osm.pbf", ".osm"].map((ext) => join(opts.from!, `${region.id}${ext}`)).find((p) => existsSync(p));
       if (!input) throw new Error(`${opts.from} has no ${region.id}.osm.pbf or ${region.id}.osm`);
-      const md5 = await hashFile(input, "md5");
+      const { value: md5, ms } = await timed(`checking ${region.id}'s md5`, () => hashFile(input, "md5"));
+      log(`${region.id}: md5 read in ${seconds(ms)} s`, "stage");
       const timestamp = await timestampOf(input);
-      await filter(region.id, input);
+      await filterTimed(region.id, input);
       extracts.push({ id: region.id, url: region.url, md5, timestamp });
     }
     source = first.name;
+    log(`${source}: every region in ${seconds(Date.now() - started)} s`, "stage");
   } else {
     const failures: string[] = [];
     for (const candidate of config.sources) {
       await rm(filteredDir, { recursive: true, force: true });
       await mkdir(filteredDir, { recursive: true });
+      const started = Date.now();
       try {
         const got: GridManifest["extracts"] = [];
         for (const region of candidate.regions) got.push(await fetchRegion(region));
         extracts = got;
         source = candidate.name;
+        log(`${source}: every region in ${seconds(Date.now() - started)} s`, "stage");
         break;
       } catch (error) {
         if (!(error instanceof DownloadFailed)) throw error;
         failures.push(`${candidate.name}: ${error.message}`);
-        console.warn(`${candidate.name} failed (${error.message}); trying the next source`);
+        log(`${candidate.name} failed (${error.message}); trying the next source`, "stage");
       }
     }
     if (source === undefined) throw new Error(`No source gave every region: ${failures.join("; ")}`);
@@ -313,30 +403,48 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
   const pbfName = `power-${date}.osm.pbf`;
   const pbf = join(outDir, pbfName);
   const filtered = extracts.map((e) => join(filteredDir, `${e.id}.osm.pbf`));
-  await exec("osmium", ["merge", "-O", "-o", pbf, ...filtered]);
+  const merged = await timed("merging", () => exec("osmium", ["merge", "-O", "-o", pbf, ...filtered]));
+  log(`merged in ${seconds(merged.ms)} s`, "stage");
 
   const exportConfig = join(workDir, "export-config.json");
   await writeFile(exportConfig, `${JSON.stringify(EXPORT_CONFIG, null, 2)}\n`);
   const exported = join(workDir, "power.geojsonseq");
-  await exec("osmium", ["export", "-O", "-c", exportConfig, "-f", "geojsonseq", "-o", exported, pbf]);
+  const exporting = await timed("exporting", () => exec("osmium", ["export", "-O", "-c", exportConfig, "-f", "geojsonseq", "-o", exported, pbf]));
+  log(`exported in ${seconds(exporting.ms)} s`, "stage");
 
   const counts = Object.fromEntries(GRID_KINDS.map((k) => [k, 0])) as Record<GridKind, number>;
   const features = join(workDir, "grid.geojsonseq");
-  const out = createWriteStream(features, { encoding: "utf8" });
-  for await (const f of readFeatures(exported)) {
-    const g = toGridFeature(f, config);
-    if (!g) continue;
-    counts[g.properties.kind]++;
-    if (!out.write(`${JSON.stringify(g)}\n`)) await once(out, "drain");
-  }
-  out.end();
-  await once(out, "finish");
+  const reading = await timed("reading the features", async () => {
+    const out = createWriteStream(features, { encoding: "utf8" });
+    for await (const f of readFeatures(exported)) {
+      const g = toGridFeature(f, config);
+      if (!g) continue;
+      counts[g.properties.kind]++;
+      if (!out.write(`${JSON.stringify(g)}\n`)) await once(out, "drain");
+    }
+    out.end();
+    await once(out, "finish");
+  }, async () => GRID_KINDS.map((k) => `${k} ${count(counts[k])}`).join(", "));
+  log(`features: ${GRID_KINDS.map((k) => `${k} ${count(counts[k])}`).join(", ")} in ${seconds(reading.ms)} s`, "stage");
 
   const file = `power-${date}.pmtiles`;
   const tiles = join(outDir, file);
+  // tippecanoe's own lines are passed on as they come, after a prefix (a line from it never starts the log line),
+  // and the latest one goes into the heartbeat. --progress-interval keeps its progress to one line a minute.
+  let said: string | undefined;
+  const onStderrLine = (line: string) => {
+    said = line.trim();
+    log(`tippecanoe: ${line.trimEnd()}`, "detail");
+  };
+  log("tippecanoe: started", "stage");
   // No -as, -pd, -pf or -pk: a tile over tippecanoe's limits fails the build instead of losing features quietly.
-  await exec("tippecanoe", ["-o", tiles, `-z${config.maxzoom}`, "-r1", "-l", "power", "--attribution", GRID_TILE_ATTRIBUTION, "--force", features]);
+  const tiling = await timed(
+    "running tippecanoe",
+    () => exec("tippecanoe", ["-o", tiles, `-z${config.maxzoom}`, "-r1", "-l", "power", "--attribution", GRID_TILE_ATTRIBUTION, "--progress-interval=60", "--force", features], { onStderrLine }),
+    async () => said,
+  );
   const bytes = (await stat(tiles)).size;
+  log(`tippecanoe: finished in ${seconds(tiling.ms)} s, ${count(bytes)} bytes`, "stage");
   if (bytes > config.maxBytes) {
     throw new Error(
       `${file} is ${bytes} bytes, over maxBytes (${config.maxBytes}). Raise lowMinzoom in config/grid.json (10, then 12), then take minor_line out of kinds (docs/runbook.md, "Power grid").`,
@@ -375,14 +483,29 @@ if (isMainModule(import.meta.url)) {
   const from = argValue(args, "--from");
   const outDir = argValue(args, "--out") ?? join(workDir, "out");
   const started = Date.now();
+  // Every stage's line, with the time. On GitHub Actions, a "Grid timing" notice every 40 minutes (8 at most, by
+  // 320 minutes) and one at the end, however it ends: the job's 350 minutes leave room for the upload after it.
+  const timing = createTimingLog({ write: (line) => console.log(line), github: process.env.GITHUB_ACTIONS === "true" });
+  const notices = setInterval(() => timing.notice(), 40 * 60 * 1000);
+  notices.unref();
+  for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143]] as const) {
+    process.once(signal, () => {
+      timing.finish(`stopped by ${signal} after ${seconds(Date.now() - started)} s`);
+      process.exit(code);
+    });
+  }
   try {
-    const manifest = await buildGrid({ config: loadGridConfig(), workDir, outDir, now: new Date(), ...(from ? { from: resolve(from) } : {}) });
+    const manifest = await buildGrid({ config: loadGridConfig(), workDir, outDir, now: new Date(), log: timing.log, ...(from ? { from: resolve(from) } : {}) });
     const listed = readdirSync(outDir).sort().join(", ");
     console.log(`Grid ${manifest.file}: ${manifest.bytes} bytes, as of ${manifest.asOf}, from ${manifest.source}`);
     console.log(`Counts: ${GRID_KINDS.map((k) => `${k} ${manifest.counts[k]}`).join(", ")}`);
-    console.log(`In ${outDir}: ${listed} (${Math.round((Date.now() - started) / 1000)} s)`);
+    console.log(`In ${outDir}: ${listed}`);
+    timing.finish(`finished in ${seconds(Date.now() - started)} s`);
   } catch (error) {
-    console.error((error as Error).message);
+    // Through the timing line, like every other: an error can quote a program's or a download's words.
+    timing.finish(`failed after ${seconds(Date.now() - started)} s: ${(error as Error).message}`);
     process.exitCode = 1;
+  } finally {
+    clearInterval(notices);
   }
 }
