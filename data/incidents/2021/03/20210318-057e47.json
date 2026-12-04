@@ -24,12 +24,21 @@
   "reviewed_by": "agelston91",
   "sources": [
     {
+      "archive": {
+        "checked": "2026-12-04T13:31:45Z",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20210319164605/https://patch.com/rhode-island/eastprovidence/goose-causes-power-outages-east-providence"
+      },
       "published": "2021-03-19T16:11:32Z",
       "publisher": "East Providence Patch",
       "title": "Goose Causes Power Outages In East Providence",
       "url": "https://patch.com/rhode-island/eastprovidence/goose-causes-power-outages-east-providence"
     },
     {
+      "archive": {
+        "checked": "2026-12-04T13:34:10Z",
+        "status": "N"
+      },
       "published": "2021-03-19",
       "publisher": "ABC6",
       "title": "Goose causes nearly 6,000 to lose power in East Providence",
