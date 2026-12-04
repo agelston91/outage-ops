@@ -5,13 +5,13 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from "node:path";
 import { Oe417YearFileSchema, loadUsAnchors } from "@oo/schema";
 import type { Anchor, Incident, Oe417Event, Oe417YearFile } from "@oo/schema";
-import { linkedPairs } from "../official/decisions.ts";
+import { keptId, linkedPairs } from "../official/decisions.ts";
 import { csvField, countField } from "./csv.ts";
 
 /** An event as the site needs it, with the published incidents linked to it. */
 export type Oe417Props = Oe417Event & { incidents: string[] };
-/** `retrieved`: the newest download date of the files read, for the credit. */
-export type OfficialData = { years: number[]; anchors: Record<string, Anchor>; events: Oe417Props[]; retrieved?: string };
+/** `retrieved`: the newest download date of the files read, for the credit; `retrievedOn`: each year's own. */
+export type OfficialData = { years: number[]; anchors: Record<string, Anchor>; events: Oe417Props[]; retrieved?: string; retrievedOn: Record<string, string> };
 
 export const OFFICIAL_FILE = "official/oe417.json";
 export const OFFICIAL_CSV = "official/oe417.csv";
@@ -29,23 +29,16 @@ export function readOe417Files(dataDir: string): Oe417YearFile[] {
     .map((n) => Oe417YearFileSchema.parse(JSON.parse(readFileSync(join(dir, n), "utf8"))));
 }
 
-/** The published incident an id stands for now: itself, or the one it was merged into (down the chain); else none. */
-export function keptId(id: string, byId: Map<string, Incident>): string | undefined {
-  const seen = new Set<string>();
-  for (let cur = byId.get(id); cur; cur = cur.merged_into ? byId.get(cur.merged_into) : undefined) {
-    if (seen.has(cur.id)) return undefined;
-    seen.add(cur.id);
-    if (cur.status === "published") return cur.id;
-    if (cur.status !== "merged") return undefined;
-  }
-  return undefined;
-}
+export { keptId };
 
 export const OE417_CSV_COLUMNS = ["id", "year", "began", "began_time", "restored", "restored_time", "area", "states", "nerc", "alert", "event_type", "cause", "outage", "demand_mw", "customers", "incidents"] as const;
 
-/** Every row, with our states, cause and outage, and the linked incidents joined with ";". A null is DOE's Unknown. */
+/**
+ * Every row, with our states, cause and outage, and the linked incidents joined with ";". A null is DOE's Unknown, or
+ * DOE's own words where it wrote a figure that isn't one number.
+ */
 export function oe417Csv(events: Oe417Props[]): string {
-  const unknown = (v: number | null) => (v === null ? "Unknown" : countField(v));
+  const unknown = (v: number | null, text?: string) => (v === null ? csvField(text ?? "Unknown") : countField(v));
   const lines = events.map((e) =>
     [
       e.id,
@@ -61,8 +54,8 @@ export function oe417Csv(events: Oe417Props[]): string {
       csvField(e.event_type),
       e.cause,
       String(e.outage),
-      unknown(e.demand_mw),
-      unknown(e.customers),
+      unknown(e.demand_mw, e.demand_text),
+      unknown(e.customers, e.customers_text),
       e.incidents.join(";"),
     ].join(","),
   );
@@ -82,7 +75,7 @@ export function buildOfficialData(opts: { dataDir: string; referenceDir: string;
   const ids = new Set(events.map((e) => e.id));
   const links = new Map<string, Set<string>>();
   const warnings: string[] = [];
-  for (const p of linkedPairs(opts.dataDir)) {
+  for (const p of linkedPairs(opts.dataDir, byId)) {
     if (!ids.has(p.event)) {
       warnings.push(`the link ${p.event} → ${p.id} names an event the import no longer produces: left out, and ${p.id} is proposed again`);
       continue;
@@ -92,7 +85,8 @@ export function buildOfficialData(opts: { dataDir: string; referenceDir: string;
     links.set(p.event, (links.get(p.event) ?? new Set()).add(kept));
   }
   const props: Oe417Props[] = events.map((e) => ({ ...e, incidents: [...(links.get(e.id) ?? [])].sort() }));
-  const data: OfficialData = { years: files.map((f) => f.year), anchors, events: props, ...(retrieved ? { retrieved } : {}) };
+  const retrievedOn = Object.fromEntries(files.flatMap((f) => (f.source.retrieved ? [[String(f.year), f.source.retrieved]] : [])));
+  const data: OfficialData = { years: files.map((f) => f.year), anchors, events: props, ...(retrieved ? { retrieved } : {}), retrievedOn };
   mkdirSync(join(opts.outDir, "official"), { recursive: true });
   writeFileSync(join(opts.outDir, OFFICIAL_FILE), JSON.stringify(data));
   writeFileSync(join(opts.outDir, OFFICIAL_CSV), oe417Csv(props));

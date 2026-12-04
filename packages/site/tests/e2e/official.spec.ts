@@ -58,12 +58,18 @@ test("/?layers=official opens with the layer on; a badge's popup lists its repor
   await mapReady(page, "./?layers=official");
   await expect(page.getByRole("checkbox", { name: BOX })).toBeChecked();
   await expect.poll(() => badges(page), { timeout: 15_000 }).toContain("ME 1");
-  await page.evaluate(() => {
+  // Close in on Maine's badge, away from the Bangor dot: a click where a news dot is over a badge stays the dot's.
+  await page.evaluate(async () => {
     const map = window.__ooMap?.map;
     if (!map) throw new Error("no test hook");
+    const near = map.queryRenderedFeatures({ layers: ["oe417-badges"] }).find((x) => x.properties.code === "ME");
+    if (!near || near.geometry.type !== "Point") throw new Error("no ME badge");
+    map.jumpTo({ center: near.geometry.coordinates as [number, number], zoom: 9 });
+    await new Promise((resolve) => map.once("idle", resolve));
     const f = map.queryRenderedFeatures({ layers: ["oe417-badges"] }).find((x) => x.properties.code === "ME");
-    if (!f || f.geometry.type !== "Point") throw new Error("no ME badge");
-    map.fire("click", { lngLat: { lng: f.geometry.coordinates[0], lat: f.geometry.coordinates[1] }, point: map.project(f.geometry.coordinates as [number, number]), features: [f] } as never);
+    if (!f || f.geometry.type !== "Point") throw new Error("no ME badge at zoom 9");
+    const point = map.project(f.geometry.coordinates as [number, number]);
+    map.fire("click", { lngLat: map.unproject(point), point, features: [f] } as never);
   });
   const popup = page.locator(".maplibregl-popup");
   await expect(popup).toContainText("ME: 1 DOE report");

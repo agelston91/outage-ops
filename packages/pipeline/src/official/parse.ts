@@ -51,7 +51,7 @@ export const headerKey = (s: string | undefined) =>
     .replace(/(\s*(\d+|\[\d+\]|[*†‡]))+$/u, "")
     .trim();
 
-const NULLS = new Set(["", "unknown", "unk", "n/a", "na", "-", "--", "none reported", "not reported", "tbd"]);
+const NULLS = new Set(["", "unknown", "unk", "n/a", "na", "-", "--", "none reported", "not reported", "tbd", "ongoing"]);
 
 /** Excel's 1900 date system: day 25569 is 1970-01-01 (Excel counts the fictional 29 February 1900). */
 const fromSerial = (n: number) => new Date(Math.round((n - 25569) * 86_400_000));
@@ -61,7 +61,7 @@ const fromSerial = (n: number) => new Date(Math.round((n - 25569) * 86_400_000))
  * or undefined. `year` reads EIA's restoration times that name only a month and day ("5:00 p.m. January 14").
  */
 export function readDate(cell: string | undefined, year?: number): string | undefined {
-  const s = collapse(cell);
+  const s = collapse(cell).replace(/^(approx\.?|approximately|about|around|est\.?)\s+/i, "");
   if (NULLS.has(s.toLowerCase())) return undefined;
   if (/^\d+(\.\d+)?(e-?\d+)?$/i.test(s)) {
     const n = Number(s);
@@ -97,8 +97,13 @@ function valid(y: number, m: number, d: number): string | undefined {
 
 /** A time from an Excel day fraction (or a date-time number) or text (8:50 AM, 20:50, 0850 hours): HH:MM, or undefined. */
 export function readTime(cell: string | undefined): string | undefined {
-  const s = collapse(cell).toLowerCase();
+  const s = collapse(cell)
+    .toLowerCase()
+    .replace(/^(approx\.?|approximately|about|around|est\.?)\s+/, "")
+    .replace(/\.{2,}$/, ".");
   if (NULLS.has(s)) return undefined;
+  if (/^(12(:00)?\s*)?noon\b/.test(s)) return "12:00";
+  if (/^(12(:00)?\s*)?midnight\b/.test(s)) return "00:00";
   if (/^\d*\.\d+(e-?\d+)?$|^0$|^\d(\.\d+)?e-\d+$/.test(s) || /^\d+\.\d+$/.test(s)) {
     const n = Number(s);
     const frac = n - Math.floor(n);
@@ -108,7 +113,9 @@ export function readTime(cell: string | undefined): string | undefined {
   // A time first, as in "8:50 AM" or "2:00 p.m.", or in EIA's "5:00 p.m. January 14" and "1/26/03, 2:00 a.m." (whose
   // date is readDate's).
   const text = s.replace(/^\d{1,2}\/\d{1,2}\/\d{2,4},?\s*/, "");
-  const m = /^(\d{1,2}):?(\d{2})(?::\d{2})?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?(?:\s*(?:hours|hrs|[a-z]{1,4}t))?(?=$|\s+[a-z]{3,}\.? \d{1,2}$)/.exec(text);
+  if (/^12(:00)?\s*noon\b/.test(text)) return "12:00";
+  if (/^12(:00)?\s*midnight\b/.test(text)) return "00:00";
+  const m = /^(\d{1,2}):?\s?(\d{2})(?::\d{2})?\s*(a\.?\s?m\.?|p\.?\s?m\.?)?(?:\s*(?:hours|hrs|[a-z]{1,4}t))?(?=$|\s+[a-z]{3,}\.? \d{1,2}$)/.exec(text);
   if (!m) return undefined;
   let h = Number(m[1]);
   const min = Number(m[2]);
@@ -130,7 +137,7 @@ export function readCount(cell: string | undefined): number | null | undefined {
   // "85,000 at peak", "102,842 (Georgia)". Anything else ("Under 50,000", two figures, a utility's name) isn't read.
   const plain = s
     .replace(/^(approx\.?|approximately|about|~|>|up to|over|more than|greater than|at least|nearly|almost|est\.?|estimated|peak)\s*/, "")
-    .replace(/\s*(\([^()0-9]*\)|at peak,?|mw,?|customers?)\s*$/, "")
+    .replace(/\s*(\((?![^()]*(utilit|compan|industrial|plant))[^()0-9]*\)|at peak,?|mw,?|customers?)\s*$/, "")
     .replace(/\+$/, "")
     .replace(/,/g, "")
     .replace(/^(\d+(?:\.\d+)?)\s*(?:-|–|to)\s*\d+(?:\.\d+)?$/, "$1");
@@ -146,6 +153,7 @@ const plainCount = (cell: string | undefined) => {
 };
 
 const LETTER = /[a-z]/;
+const TERRITORIES = new Set(["PR", "GU", "VI", "AS", "MP"]);
 /** The longest area name ending at `end` (exclusive) in the lower-cased text, as a whole word. */
 function nameEndingAt(lower: string, end: number, names: string[]): string | undefined {
   for (const name of names) {
@@ -166,8 +174,11 @@ const notTheState = (rest: string) => /^\s*(county|parish|d\.?\s?c\b)/.test(rest
  * names in the list are never read as states. Older free text is searched for names and aliases from
  * oe417-areas.json as whole words. Regions such as "WECC" give nothing.
  */
-export function parseArea(area: string, ref: Pick<Oe417Ref, "areas">): string[] {
+export function parseArea(area: string, ref: Pick<Oe417Ref, "areas"> & Partial<Pick<Oe417Ref, "exact">>): string[] {
   const lower = collapse(area).toLowerCase();
+  // Areas whose county lists name states (PECO's "Bucks, Chester, Delaware, … Counties, Pennsylvania"), by hand.
+  const exact = ref.exact?.[lower];
+  if (exact) return [...exact];
   const names = Object.keys(ref.areas).sort((a, b) => b.length - a.length);
   const out: string[] = [];
   const add = (name: string) => {
@@ -187,17 +198,24 @@ export function parseArea(area: string, ref: Pick<Oe417Ref, "areas">): string[] 
     return out;
   }
   // Free text: every name or alias as a whole word, earliest first, longest at each place, and a state's code written
-  // after a comma, as in "Central Valley, CA".
-  const codes = new Set(Object.values(ref.areas));
+  // after a comma, as in "Central Valley, CA" (never a territory's: Minnesota Power is "MP"). A name followed by
+  // County, Counties, Parish or River is that county or river ("Mississippi County, Arkansas"), and what follows
+  // "Counties:" is a list of counties ("Oregon Counties: Multnomah, Clackamas, Washington").
+  const codes = new Set(Object.values(ref.areas).filter((c) => !TERRITORIES.has(c)));
   const abbreviated = new Map<number, string>();
   for (const m of collapse(area).matchAll(/,\s*([A-Z]{2})\b(?![.'-]?[A-Za-z])/g)) if (codes.has(m[1] as string)) abbreviated.set(m.index ?? 0, m[1] as string);
-  for (let i = 0; i < lower.length; i++) {
+  const text = lower.replace(/\b(counties|parishes)\s*:[^;]*/g, (m) => " ".repeat(m.length));
+  for (let i = 0; i < text.length; i++) {
     const code = abbreviated.get(i);
     if (code && !out.includes(code)) out.push(code);
-    if (i > 0 && LETTER.test(lower[i - 1] as string)) continue;
-    const name = names.find((n) => lower.startsWith(n, i) && !LETTER.test(lower[i + n.length] ?? " "));
+    if (i > 0 && LETTER.test(text[i - 1] as string)) continue;
+    const name = names.find((n) => text.startsWith(n, i) && !LETTER.test(text[i + n.length] ?? " "));
     if (!name) continue;
-    if (name === "washington" && notTheState(lower.slice(i + name.length))) continue;
+    const rest = text.slice(i + name.length);
+    if (/^\s*(county|counties|parish|parishes|river)\b/.test(rest) || (name === "washington" && notTheState(rest))) {
+      i += name.length - 1;
+      continue;
+    }
     add(name);
     i += name.length - 1;
   }
@@ -308,8 +326,18 @@ export function parseOe417Rows(rows: string[][], file: string, ref: Oe417Ref): {
     const began = readDate(get("began"), year);
     if (collapse(get("began")) && !began) issues.push(`${where}: date began "${collapse(get("began"))}" isn't a date`);
     const beganTime = readTime(get("began_time")) ?? readTime(fractionOf(get("began")));
-    const restored = readDate(get("restored"), year);
+    // EIA's "2:25 p.m. January 06" for an event that began on 30 December is in the next year.
+    let restored = readDate(get("restored"), year);
+    if (restored && began && restored < began && readDate(get("restored")) === undefined) restored = readDate(get("restored"), year + 1);
+    if (restored && began && restored < began) issues.push(`${where}: restored ${restored}, before the event began on ${began}: kept as DOE gives it`);
     const restoredTime = readTime(get("restored_time")) ?? readTime(fractionOf(get("restored"))) ?? (columns.has("restored_time") ? undefined : readTime(get("restored")));
+    const unread = (label: string, cell: string | undefined, read: string | undefined) => {
+      // A whole day number in a time column gives the day only: no time, and nothing wrong.
+      if (read === undefined && !NULLS.has(collapse(cell).toLowerCase()) && !/^\d+$/.test(collapse(cell))) issues.push(`${where}: ${label} "${collapse(cell)}" isn't read`);
+    };
+    unread("time began", get("began_time"), beganTime);
+    unread("restoration", get("restored"), restored);
+    if (columns.has("restored_time")) unread("time restored", get("restored_time"), restoredTime);
     /** A count, and DOE's words for it when they aren't a plain number (kept as written, shown with the figure). */
     const count = (f: Field, label: string): { value: number | null; text?: string } => {
       const raw = get(f);
@@ -328,7 +356,8 @@ export function parseOe417Rows(rows: string[][], file: string, ref: Oe417Ref): {
     const alert = collapse(get("alert")) || undefined;
     const nerc = collapse(get("nerc")) || undefined;
     // A figure kept as DOE's words ("Under 50,000", "93,000 at peak 133,000 cumulative") still says some were cut off.
-    const someText = [demandRead.text, customersRead.text].some((t) => t !== undefined && /[1-9]/.test(t));
+    // "All" (EIA's 2004 island-wide outage in Puerto Rico) is an outage too.
+    const someText = [demandRead.text, customersRead.text].some((t) => t !== undefined && (/[1-9]/.test(t) || /^all$/i.test(t)));
     const outage = (customers ?? 0) > 0 || (demand ?? 0) > 0 || someText || (alert !== undefined && OUTAGE_CRITERIA.test(alert));
     const base = { ...(began ? { began } : {}), ...(beganTime ? { began_time: beganTime } : {}), area, event_type: eventType };
     const id0 = oe417Id({ ...base, year });
@@ -340,7 +369,8 @@ export function parseOe417Rows(rows: string[][], file: string, ref: Oe417Ref): {
       ...base,
       ...(restored ? { restored } : {}),
       ...(restoredTime ? { restored_time: restoredTime } : {}),
-      states: parseArea(area, ref),
+      // EIA writes Puerto Rico's own areas ("North Part of the Island") with PR as the region.
+      states: ((st) => (st.length === 0 && nerc === "PR" ? ["PR"] : st))(parseArea(area, ref)),
       ...(nerc ? { nerc } : {}),
       ...(alert ? { alert } : {}),
       cause: type.cause,

@@ -23,7 +23,7 @@ mkdirSync(join(E2E_DATA, "leads", "local"), { recursive: true });
 writeFileSync(join(E2E_DATA, "leads", "local", `${LEAD_STUB.qid}.json`), stableJson(LEAD_STUB));
 // T5.4: one DOE report, with its incident below, for the DOE view.
 mkdirSync(join(E2E_DATA, "official", "oe417"), { recursive: true });
-writeFileSync(join(E2E_DATA, "official", "oe417", "2026.json"), stableJson({ year: 2026, source: { file: "2026_Annual_Summary.xlsx", sha256: "0".repeat(64) }, events: [DOE.event] }));
+writeFileSync(join(E2E_DATA, "official", "oe417", "2026.json"), stableJson({ year: 2026, source: { file: "2026_Annual_Summary.xlsx", sha256: "0".repeat(64) }, events: [DOE.event, DOE.second] }));
 for (const i of [...INCIDENTS, DOE.incident]) {
   const [y, m] = i.date.split("-");
   mkdirSync(join(E2E_DATA, "incidents", y, m), { recursive: true });

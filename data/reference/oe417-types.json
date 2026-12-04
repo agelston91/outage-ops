@@ -1229,8 +1229,12 @@
   "fuel supply emergencies, interruption, or deficiency; generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.": {
     "cause": "demand",
     "match": [
+      "animal",
       "weather",
+      "equipment",
+      "vehicle",
       "demand",
+      "other",
       "unknown"
     ]
   },
@@ -1394,53 +1398,56 @@
     ]
   },
   "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.": {
-    "cause": "demand",
-    "match": [
-      "weather",
-      "demand",
-      "unknown"
-    ]
-  },
-  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; additional information/comments (limit 250 characters):": {
-    "cause": "demand",
-    "match": [
-      "weather",
-      "demand",
-      "unknown"
-    ]
-  },
-  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; failure at high voltage substation or switchyard; additional information/comments (limit 250 characters):": {
-    "cause": "demand",
+    "cause": "equipment",
     "match": [
       "animal",
       "weather",
       "equipment",
       "vehicle",
-      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; additional information/comments (limit 250 characters):": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; failure at high voltage substation or switchyard; additional information/comments (limit 250 characters):": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
       "other",
       "unknown"
     ]
   },
   "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; transmission equipment failure (not including substation or switchyard)": {
-    "cause": "demand",
+    "cause": "equipment",
     "match": [
       "animal",
       "weather",
       "equipment",
       "vehicle",
-      "demand",
       "other",
       "unknown"
     ]
   },
   "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; transmission equipment failure (not including substation or switchyard); failure at high voltage substation or switchyard": {
-    "cause": "demand",
+    "cause": "equipment",
     "match": [
       "animal",
       "weather",
       "equipment",
       "vehicle",
-      "demand",
       "other",
       "unknown"
     ]
@@ -2581,9 +2588,12 @@
   "physical attack; - ballistic; - explosive device; vandalism; suspicious activity; - aircraft or unmanned aerial system (uas); - other; generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; additional information/comments (limit 250 characters):": {
     "cause": "vandalism",
     "match": [
+      "animal",
       "weather",
-      "demand",
+      "equipment",
+      "vehicle",
       "vandalism",
+      "other",
       "unknown"
     ]
   },
@@ -4873,12 +4883,9 @@
     ]
   },
   "wild land fire": {
-    "cause": "equipment",
+    "cause": "weather",
     "match": [
-      "animal",
       "weather",
-      "equipment",
-      "vehicle",
       "other",
       "unknown"
     ]

@@ -263,6 +263,7 @@
       "nerc": "WSCC",
       "outage": true,
       "restored": "2002-11-10",
+      "restored_time": "12:00",
       "states": [
         "CA"
       ],

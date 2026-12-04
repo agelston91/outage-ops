@@ -102,6 +102,7 @@
       "nerc": "MAIN",
       "outage": false,
       "restored": "2003-04-29",
+      "restored_time": "12:00",
       "states": [
         "WI"
       ],
@@ -119,6 +120,7 @@
       "nerc": "SERC",
       "outage": true,
       "restored": "2003-05-04",
+      "restored_time": "12:00",
       "states": [
         "SC"
       ],
@@ -455,23 +457,6 @@
       "year": 2003
     },
     {
-      "area": "Geographic areas for MISO Reliability Coordination footprint: Michigan and Ohio",
-      "began": "2003-08-14",
-      "cause": "unknown",
-      "customers": null,
-      "demand_mw": null,
-      "demand_text": "Approx. 18,500 MW, in MISO area: First Energy 7,500 Detroit Edison 9,200 Consumers Energy 1,800",
-      "event_type": "Unknown *",
-      "id": "oe417-20030814-0a52b9",
-      "nerc": "ECAR",
-      "outage": true,
-      "states": [
-        "MI",
-        "OH"
-      ],
-      "year": 2003
-    },
-    {
       "area": "New York- Buffalo to Albany; Ontario, Canada to Pennsylvania",
       "began": "2003-08-14",
       "began_time": "16:10",
@@ -527,6 +512,26 @@
       "year": 2003
     },
     {
+      "area": "Geographic areas for MISO Reliability Coordination footprint: Michigan and Ohio",
+      "began": "2003-08-14",
+      "began_time": "15:00",
+      "cause": "unknown",
+      "customers": null,
+      "demand_mw": null,
+      "demand_text": "Approx. 18,500 MW, in MISO area: First Energy 7,500 Detroit Edison 9,200 Consumers Energy 1,800",
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-46bbd4",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-08-17",
+      "restored_time": "17:00",
+      "states": [
+        "MI",
+        "OH"
+      ],
+      "year": 2003
+    },
+    {
       "area": "New York State",
       "began": "2003-08-14",
       "began_time": "16:10",
@@ -574,6 +579,8 @@
       "id": "oe417-20030814-d3f868",
       "nerc": "MAAC",
       "outage": true,
+      "restored": "2003-08-15",
+      "restored_time": "06:00",
       "states": [
         "NJ",
         "PA"
@@ -612,6 +619,7 @@
       "nerc": "MAAC",
       "outage": true,
       "restored": "2003-08-29",
+      "restored_time": "12:00",
       "states": [
         "MD"
       ],
@@ -641,7 +649,7 @@
       "began": "2003-09-07",
       "began_time": "05:19",
       "cause": "equipment",
-      "customers": 4,
+      "customers": null,
       "customers_text": "4 (industrial)",
       "demand_mw": 310,
       "event_type": "Transmission Equipment",
@@ -652,23 +660,6 @@
       "restored_time": "18:00",
       "states": [
         "MI"
-      ],
-      "year": 2003
-    },
-    {
-      "area": "Central Maryland (Baltimore City, Baltimore County, Anne Arundel County, Hartford County, Montgomery County, Calvert County, Prince George's County, Carroll County and Howard County)",
-      "began": "2003-09-18",
-      "cause": "weather",
-      "customers": 650000,
-      "demand_mw": 2000,
-      "event_type": "Hurricane Isabel",
-      "id": "oe417-20030918-22a173",
-      "nerc": "MAAC",
-      "outage": true,
-      "restored": "2003-09-26",
-      "restored_time": "22:50",
-      "states": [
-        "MD"
       ],
       "year": 2003
     },
@@ -749,6 +740,24 @@
       "year": 2003
     },
     {
+      "area": "Central Maryland (Baltimore City, Baltimore County, Anne Arundel County, Hartford County, Montgomery County, Calvert County, Prince George's County, Carroll County and Howard County)",
+      "began": "2003-09-18",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 650000,
+      "demand_mw": 2000,
+      "event_type": "Hurricane Isabel",
+      "id": "oe417-20030918-8871ea",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-09-26",
+      "restored_time": "22:50",
+      "states": [
+        "MD"
+      ],
+      "year": 2003
+    },
+    {
       "area": "Eastern North Carolina",
       "began": "2003-09-18",
       "began_time": "11:45",
@@ -762,6 +771,7 @@
       "nerc": "SERC",
       "outage": true,
       "restored": "2003-09-18",
+      "restored_time": "00:00",
       "states": [
         "NC"
       ],
@@ -779,6 +789,7 @@
       "nerc": "MAAC",
       "outage": true,
       "restored": "2003-09-24",
+      "restored_time": "00:00",
       "states": [
         "MD",
         "WV",
@@ -996,7 +1007,7 @@
       "began": "2003-12-04",
       "began_time": "22:34",
       "cause": "equipment",
-      "customers": 6,
+      "customers": null,
       "customers_text": "6 (utilities)",
       "demand_mw": 650,
       "event_type": "Fault on 138 KV line",

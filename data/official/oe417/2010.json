@@ -1261,7 +1261,6 @@
       "restored": "2010-07-30",
       "restored_time": "23:30",
       "states": [
-        "WA",
         "DC"
       ],
       "year": 2010
@@ -2216,7 +2215,7 @@
       "id": "oe417-20101230-02b3c6",
       "nerc": "RFC",
       "outage": true,
-      "restored": "2010-01-12",
+      "restored": "2011-01-12",
       "restored_time": "06:00",
       "states": [
         "NY"

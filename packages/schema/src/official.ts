@@ -1,7 +1,7 @@
 // T5.4: the U.S. Department of Energy's reports of major power disturbances (Form DOE-417 annual summaries), as read
 // from DOE's files, and the three reference lists that read them. Public domain, credited to DOE; never counted in
 // our totals.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { z } from "zod";
 import { CAUSES } from "./causes.ts";
@@ -72,12 +72,26 @@ export type Anchor = z.infer<typeof AnchorSchema>;
 /** data/reference/us-anchors.json: where each state's and territory's badge sits, checked by a person. */
 export const UsAnchorsSchema = z.record(Code, AnchorSchema);
 
-export type Oe417Ref = { types: Record<string, { cause: (typeof CAUSES)[number]; match: (typeof CAUSES)[number][] }>; areas: Record<string, string> };
+/** data/reference/oe417-area-exact.json: whole areas (lower-case, spaces collapsed) read by hand, as their codes. */
+export const Oe417AreaExactSchema = z.record(
+  z.string().refine((s) => s === s.toLowerCase().trim() && s.length > 0, "keys are lower-case and trimmed"),
+  z.array(Code).min(1),
+);
+export type Oe417Ref = {
+  types: Record<string, { cause: (typeof CAUSES)[number]; match: (typeof CAUSES)[number][] }>;
+  areas: Record<string, string>;
+  exact?: Record<string, string[]>;
+};
 
 /** Reads and checks data/reference/oe417-types.json and oe417-areas.json. */
 export function loadOe417Ref(dir: string): Oe417Ref {
   const read = (name: string): unknown => JSON.parse(readFileSync(join(dir, `${name}.json`), "utf8"));
-  return { types: Oe417TypesSchema.parse(read("oe417-types")), areas: Oe417AreasSchema.parse(read("oe417-areas")) };
+  const exactFile = join(dir, "oe417-area-exact.json");
+  return {
+    types: Oe417TypesSchema.parse(read("oe417-types")),
+    areas: Oe417AreasSchema.parse(read("oe417-areas")),
+    ...(existsSync(exactFile) ? { exact: Oe417AreaExactSchema.parse(read("oe417-area-exact")) } : {}),
+  };
 }
 
 /** Reads and checks data/reference/us-anchors.json. */

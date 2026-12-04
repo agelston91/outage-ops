@@ -201,4 +201,18 @@ export const DOE = {
     demand_mw: null,
     customers: 52000,
   },
+  /** A second report that day, so a held Y meets another card. */
+  second: {
+    id: "oe417-20261110-0b0b0b",
+    year: 2026,
+    began: "2026-11-10",
+    began_time: "09:40",
+    area: "Maine: Penobscot County;",
+    states: ["ME"],
+    event_type: "Transmission Interruption",
+    cause: "equipment",
+    outage: true,
+    demand_mw: 40,
+    customers: 51000,
+  },
 };

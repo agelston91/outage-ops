@@ -1,7 +1,7 @@
 // T5.4: DOE's Form DOE-417 summaries: reading, places, ids, the download, the import and the candidates.
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -366,4 +366,159 @@ test("validate: a link line without an event, an approve line with one, and a DO
   const r = validateOfficial(dataDir, join(repo, "data/reference"));
   assert.match(r.errors.join("\n"), /official\/oe417\/2018\.json: should be 2019\.json/);
   assert.match(r.errors.join("\n"), /duplicate id oe417-20190116-aaaaaa/);
+});
+
+// ---------------------------------------------------------------------------------------------------------------
+// The other layouts, on real rows: EIA's 2003 and 2006 tables, DOE's 2012 columns and 2024's names
+
+function realRows(year: number): string[][] {
+  const fx = JSON.parse(readFileSync(new URL(`./fixtures/oe417/${year}-rows.json`, import.meta.url), "utf8")) as { rows: [number, string[]][] };
+  const rows: string[][] = [];
+  for (const [n, cells] of fx.rows) rows[n - 1] = cells;
+  return Array.from(rows, (r) => r ?? []);
+}
+
+test("EIA's 2003 table: a page's title, '(Continued)' and header again are skipped; a wrapped count and restoration join their record", () => {
+  const { events, issues } = parseOe417Rows(realRows(2003), "2003_Annual_Summary.xls", ref);
+  assert.equal(events.length, 6);
+  const blackout = events[3] as Oe417Event;
+  assert.equal(blackout.began, "2003-08-14");
+  assert.equal(blackout.began_time, "15:00", "Approximately 3:00 p.m.");
+  assert.equal(blackout.restored, "2003-08-17", "Approximately, then 8/17/03, 5:00 p.m. on the next row");
+  assert.equal(blackout.restored_time, "17:00");
+  assert.deepEqual(blackout.states, ["MI", "OH"]);
+  assert.equal(blackout.demand_mw, null);
+  assert.equal(blackout.demand_text, "Approx. 18,500 MW, in MISO area: First Energy 7,500 Detroit Edison 9,200 Consumers Energy 1,800");
+  assert.equal(blackout.outage, true);
+  assert.deepEqual(issues, [`2003_Annual_Summary.xls: row 59: demand loss "${blackout.demand_text}" isn't one number, kept as DOE's text`]);
+  const [claudette] = events as [Oe417Event];
+  assert.deepEqual([claudette.demand_mw, claudette.demand_text, claudette.customers], [230, "230-300", 108_000]);
+  assert.equal(claudette.restored, "2003-07-21");
+  assert.equal(claudette.restored_time, "10:30");
+});
+
+test("EIA's 2006 table: a December storm restored in January is restored in the next year; county lists and Puerto Rico's region", () => {
+  const { events } = parseOe417Rows(realRows(2006), "2006_Annual_Summary.xls", ref);
+  assert.equal(events.length, 5);
+  const [multnomah, yamhill, , island, nebraska] = events as [Oe417Event, Oe417Event, Oe417Event, Oe417Event, Oe417Event];
+  assert.deepEqual(multnomah.states, ["OR"], "Washington in 'Oregon Counties: …' is a county");
+  assert.deepEqual(yamhill.states, ["OR"]);
+  assert.deepEqual(island.states, ["PR"], "North Part of the Island, region PR");
+  assert.equal(nebraska.began, "2006-12-30");
+  assert.equal(nebraska.restored, "2007-01-06", "2:25 p.m. January 06");
+  assert.equal(nebraska.restored_time, "14:25");
+});
+
+test("DOE's 2012 columns: the header repeated mid-sheet is skipped; UNK and N/A are unknown", () => {
+  const { events } = parseOe417Rows(realRows(2012), "2012_Annual_Summary.xls", ref);
+  assert.deepEqual(events.map((e) => e.began), ["2012-01-04", "2012-01-05", "2012-02-28", "2012-02-28", "2012-03-02"]);
+  assert.deepEqual(events.map((e) => e.outage), [false, false, true, false, true]);
+  assert.deepEqual((events[4] as Oe417Event).states, ["AL", "TN"]);
+  assert.equal((events[4] as Oe417Event).customers, null);
+});
+
+test("2024's names: 'End of report' and the totals are skipped; spaceless areas; a generator's failure is equipment", () => {
+  const { events } = parseOe417Rows(realRows(2024), "2024_Annual_Summary.xlsx", ref);
+  assert.equal(events.length, 5);
+  assert.deepEqual(events.map((e) => e.states), [["AR"], ["PR"], ["MS", "LA", "TX"], ["AL", "GA"], ["AR"]], "Mississippi County, Arkansas is AR alone");
+  assert.equal((events[1] as Oe417Event).cause, "equipment");
+  assert.equal((events[0] as Oe417Event).began_time, "00:00");
+  assert.equal((events[2] as Oe417Event).restored, undefined, "N/A");
+  assert.equal(ref.types["generator loss or failure not due to fuel supply interruption or deficiency or transmission failure."]?.cause, "equipment");
+  assert.equal(ref.types["wild land fire"]?.cause, "weather");
+});
+
+test("parseArea: a name before County, Counties, Parish or River isn't the state; PECO's lists; no territory from a code", () => {
+  const cases: [string, string[]][] = [
+    ["Bucks, Chester, Delaware, Montgomery, and Philadelphia Counties, Pennsylvania", ["PA"]],
+    ["Washington, DC, Montgomery and Prince Georges Counties, Maryland", ["DC", "MD"]],
+    ["Oregon Counties: Multnomah, Clackamas, Washington, Marion", ["OR"]],
+    ["San Juan County, Utah", ["UT"]],
+    ["San Juan County, New Mexico", ["NM"]],
+    ["Mississippi County, Arkansas", ["AR"]],
+    ["Miami County, Kansas", ["KS"]],
+    ["Nevada County, California", ["CA"]],
+    ["Lower Colorado River Authority", []],
+    ["Manitoba, Minnesota, North Dakota. Midwest ISO's Market subregions: OTP, NSP, GRE, ALTW, MP", ["MN", "ND"]],
+    ["Island Wide", ["PR"]],
+    ["LUMA Energy", ["PR"]],
+    ["Fort Washington, Maryland", ["MD"]],
+  ];
+  for (const [area, want] of cases) assert.deepEqual(parseArea(area, ref), want, area);
+});
+
+test("times and counts: noon, midnight, a space after the colon, two dots; '6 (utilities)' isn't six customers; All is an outage", () => {
+  assert.equal(readTime("4/29/03, 12:00 noon"), "12:00");
+  assert.equal(readTime("Midnight"), "00:00");
+  assert.equal(readTime("12:00 midnight"), "00:00");
+  assert.equal(readTime("9: 52 a.m."), "09:52");
+  assert.equal(readTime("8:00 p.m.."), "20:00");
+  assert.equal(readCount("6 (utilities)"), undefined);
+  assert.equal(readCount("200,000 (Peak)"), 200_000);
+  const header = rows2019[1] as string[];
+  const all = ["October", "10/10/2004", "5:09 PM", "", "", "Island Wide", "PR", "", "Breaker Failure", "All", "All"];
+  const e = parseOe417Rows([header, all], FILE, ref).events[0] as Oe417Event;
+  assert.equal(e.outage, true);
+  assert.deepEqual(e.states, ["PR"]);
+  const odd = ["October", "10/10/2004", "Evening", "", "", "Texas:", "TRE", "", "Severe Weather", "0", "0"];
+  assert.match(parseOe417Rows([header, odd], FILE, ref).issues.join("\n"), /row 2: time began "Evening" isn't read/);
+});
+
+test("download: an HTTP error is 'couldn't ask', apart from changes; a saved year DOE no longer posts is gone", async () => {
+  const rawDir = join(mkdtempSync(join(tmpdir(), "oo-oe417-")), "raw/oe417");
+  const now = new Date("2026-12-04T10:00:00Z");
+  await downloadOe417({ rawDir, http: fakeHttp({ "2019_Annual_Summary.xls": OLE }).http, years: [2019], check: false, now });
+  const down = async (url: string) => (url.includes("2018") ? new Response("busy", { status: 503 }) : new Response(new Uint8Array(HTML), { status: 200 }));
+  const r = await downloadOe417({ rawDir, http: down, years: [2018, 2019], check: true, now });
+  assert.deepEqual(r.failed, ["https://doe417.pnnl.gov/summaries/2018_Annual_Summary.xlsx: HTTP 503"]);
+  assert.deepEqual(r.gone, [2019]);
+  assert.deepEqual([r.added, r.changed, r.notPosted], [[], [], []]);
+  const thrown = await downloadOe417({ rawDir, http: async () => Promise.reject(new Error("socket hang up")), years: [2020], check: true, now });
+  assert.deepEqual(thrown.failed, ["https://doe417.pnnl.gov/summaries/2020_Annual_Summary.xlsx: socket hang up"]);
+});
+
+test("decisions: in one second the later line wins; a merged incident's link and the kept one's dismiss are one pair; a gone event's link can be dismissed; a bad line is skipped", async () => {
+  const { decisionAllowed, officialLists, pairDecisions } = await import("../src/official/decisions.ts");
+  const { buildOfficialData } = await import("../src/build/official.ts");
+  const { readIncidents } = await import("../src/build/site-data.ts");
+  const refDir = join(repo, "data/reference");
+  const sameSecond = { at: "2026-12-04T10:00:00Z" };
+  // A link, then a dismiss in the same second: "dismiss" sorts before "link", but the file's order decides.
+  const a = folder([{ ...decide(1, "link", "oe417-20190116-aaaaaa", "cs1-0018"), ...sameSecond }, { ...decide(1, "dismiss", "oe417-20190116-aaaaaa", "cs1-0018"), ...sameSecond }]);
+  assert.equal(pairDecisions(a).get("oe417-20190116-aaaaaa cs1-0018")?.decision, "dismiss");
+  // A link to cs1-0020 (merged into cs1-0018), then N on the kept incident: unlinked, in the desk and the build.
+  const b = folder([decide(1, "link", "oe417-20190116-aaaaaa", "cs1-0020"), decide(2, "dismiss", "oe417-20190116-aaaaaa", "cs1-0018")]);
+  const lists = officialLists(b, refDir);
+  assert.deepEqual(lists.linked, []);
+  assert.deepEqual(lists.candidates, [], "decided, by the kept incident");
+  const incidents = readIncidents(b, refDir).map((f) => f.incident);
+  assert.equal(buildOfficialData({ dataDir: b, referenceDir: refDir, outDir: join(b, "out"), incidents }).linked, 0);
+  // A link to an event the import no longer has is listed, and N may dismiss it.
+  const c = folder([decide(1, "link", "oe417-20190116-cccccc", "cs1-0018")]);
+  const gone = officialLists(c, refDir).linked;
+  assert.deepEqual(gone.map((x) => [x.event.id, x.event.event_type, x.incident.id]), [["oe417-20190116-cccccc", "No longer in DOE's files", "cs1-0018"]]);
+  assert.equal(decisionAllowed({ candidates: [], linked: gone }, "oe417-20190116-cccccc", "cs1-0018", "dismiss"), true);
+  // A line that fails its schema is skipped (validate reports it), and the rest still count.
+  const d = folder([decide(1, "link", "oe417-20190116-aaaaaa", "cs1-0018")]);
+  appendFileSync(join(d, "reviews/2026-12.jsonl"), `${JSON.stringify({ at: at(2), decision: "dismiss", id: "cs1-0018" })}\nnot json "link"\n`);
+  assert.equal(pairDecisions(d).get("oe417-20190116-aaaaaa cs1-0018")?.decision, "link");
+});
+
+test("validate: a stored cause that oe417-types.json no longer gives, and a state without an anchor, are errors", async () => {
+  const { validateOfficial } = await import("../src/validate.ts");
+  const dataDir = folder();
+  const file = join(dataDir, "official/oe417/2019.json");
+  const year = JSON.parse(readFileSync(file, "utf8"));
+  year.events[0].cause = "weather";
+  year.events[1].states = ["ZZ"];
+  writeFileSync(file, `${JSON.stringify(year, null, 2)}\n`);
+  const r = validateOfficial(dataDir, join(repo, "data/reference"));
+  assert.match(r.errors.join("\n"), /oe417-20190116-aaaaaa: cause weather, but oe417-types\.json says equipment: re-run npm run official:import/);
+  assert.match(r.errors.join("\n"), /oe417-20190116-bbbbbb: state ZZ has no anchor in us-anchors\.json/);
+});
+
+test("the CSV writes DOE's words where it gave a figure that isn't one number", async () => {
+  const { oe417Csv } = await import("../src/build/official.ts");
+  const csv = oe417Csv([{ ...meEvent("oe417-20190116-aaaaaa", { demand_mw: null, demand_text: "Approx. 18,500 MW, in MISO area:", customers: null }), incidents: [] }]);
+  assert.match(csv.split("\n")[1] as string, /,"Approx\. 18,500 MW, in MISO area:",Unknown,$/);
 });

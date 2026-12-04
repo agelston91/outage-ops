@@ -7,7 +7,7 @@ import { formatCount } from "../lib/format.ts";
 import { href } from "../lib/url.ts";
 import { escapeHtml } from "./escape.ts";
 import type { FilterState } from "./filters.ts";
-import { LAYERS, OFFICIAL_LAYER_IDS, OFFICIAL_SOURCE } from "./layers.ts";
+import { INCIDENT_LAYERS, LAYERS, OFFICIAL_LAYER_IDS, OFFICIAL_SOURCE } from "./layers.ts";
 
 /** The places DOE's reports cover: a country filter set to anything else shows no badges. */
 export const DOE_COUNTRIES = ["US", "PR", "GU", "VI", "AS", "MP"] as const;
@@ -52,17 +52,22 @@ export function officialBadges(data: OfficialData, s: FilterState): { badges: Ba
     if (!passes(e, s)) continue;
     for (const code of e.states) if (kept(code)) counts.set(code, (counts.get(code) ?? 0) + 1);
   }
+  // DOE's event types never name an animal: an outage an animal caused is in DOE's equipment types.
+  const animalsOnly = counts.size === 0 && s.causes.length > 0 && s.causes.every((c) => c === "animal" || c === "vehicle" || c === "planned" || c === "other");
   const features = [...counts]
     .sort(([a], [b]) => a.localeCompare(b))
     .flatMap(([code, count]) => {
       const a = data.anchors[code];
       return a ? [{ type: "Feature" as const, geometry: { type: "Point" as const, coordinates: [a.lon, a.lat] as [number, number] }, properties: { code, count, label: `${code} ${formatCount(count)}` } }] : [];
     });
-  return { badges: { type: "FeatureCollection", features } };
+  return {
+    badges: { type: "FeatureCollection", features },
+    ...(animalsOnly ? { note: "DOE's reports name no animals or vehicles: an outage one caused is among DOE's equipment types. Choose Equipment, or no cause, to see them." } : {}),
+  };
 }
 
 const MAX_LISTED = 8;
-const doeCount = (n: number | null) => (n === null ? "Unknown" : formatCount(n));
+const doeCount = (n: number | null, text?: string) => (n === null ? (text ?? "Unknown") : formatCount(n));
 
 /** The popup of a state's badge: its events (date, type, DOE's customers), each linked to its row, and the linked incidents. */
 export function officialPopupHtml(code: string, events: Oe417Props[], base?: string): string {
@@ -70,7 +75,7 @@ export function officialPopupHtml(code: string, events: Oe417Props[], base?: str
   const items = events.slice(0, MAX_LISTED).map((ev) => {
     const row = href(`official/${ev.year}/#${ev.id}`, base);
     const linked = ev.incidents.map((id) => `<a href="${e(href(`incident/${id}/`, base))}">${e(id)}</a>`).join(", ");
-    return `<li><a href="${e(row)}">${e(ev.began ?? "")} · ${e(ev.event_type)}</a> · ${e(ev.area)} · customers ${e(doeCount(ev.customers))}${linked ? ` · our ${ev.incidents.length === 1 ? "incident" : "incidents"}: ${linked}` : ""}</li>`;
+    return `<li><a href="${e(row)}">${e(ev.began ?? "")} · ${e(ev.event_type)}</a> · ${e(ev.area)} · customers ${e(doeCount(ev.customers, ev.customers_text))}${linked ? ` · our ${ev.incidents.length === 1 ? "incident" : "incidents"}: ${linked}` : ""}</li>`;
   });
   const more = events.length > MAX_LISTED ? `<p>And ${formatCount(events.length - MAX_LISTED)} more on <a href="${e(href("official/", base))}">the DOE reports pages</a>.</p>` : "";
   return `<div class="oo-popup oo-doe"><h3>${e(code)}: ${formatCount(events.length)} DOE ${events.length === 1 ? "report" : "reports"}</h3><ul>${items.join("")}</ul>${more}<p class="oo-doe-credit">U.S. Department of Energy, Form DOE-417. ${e(OFFICIAL_NOTE)} Customers are DOE's figure, everyone affected during the event.</p></div>`;
@@ -122,6 +127,9 @@ export function addOfficialLayer(map: MapLibreMap, badges: BadgeCollection, opts
     before,
   );
   map.on("click", OFFICIAL_LAYER_IDS.badges, (e) => {
+    // A news dot or cluster drawn over the badge is what the reader clicked: its own popup or zoom opens.
+    const news = [LAYERS.clusters, ...INCIDENT_LAYERS].filter((id) => map.getLayer(id));
+    if (news.length > 0 && map.queryRenderedFeatures(e.point, { layers: news }).length > 0) return;
     const f = e.features?.[0];
     const code = f?.properties?.code;
     if (typeof code === "string") opts.onClick?.(code, [e.lngLat.lng, e.lngLat.lat]);

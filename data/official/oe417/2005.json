@@ -293,11 +293,12 @@
     {
       "area": "Cleveland, Ohio and northeast Ohio",
       "began": "2005-04-01",
+      "began_time": "00:00",
       "cause": "weather",
       "customers": 211000,
       "demand_mw": null,
       "event_type": "Winter Storm",
-      "id": "oe417-20050401-d6c9f9",
+      "id": "oe417-20050401-5d3870",
       "nerc": "ECAR",
       "outage": true,
       "restored": "2005-04-06",
@@ -504,7 +505,6 @@
       "restored": "2005-06-07",
       "restored_time": "22:00",
       "states": [
-        "DE",
         "PA"
       ],
       "year": 2005
@@ -724,7 +724,6 @@
       "restored": "2005-07-26",
       "restored_time": "10:50",
       "states": [
-        "WA",
         "DC",
         "MD"
       ],
@@ -762,7 +761,6 @@
       "restored": "2005-07-30",
       "restored_time": "21:07",
       "states": [
-        "WA",
         "DC",
         "MD"
       ],
@@ -782,7 +780,6 @@
       "restored": "2005-07-28",
       "restored_time": "21:24",
       "states": [
-        "DE",
         "PA"
       ],
       "year": 2005
@@ -1308,6 +1305,7 @@
       "nerc": "PR",
       "outage": true,
       "restored": "2005-10-18",
+      "restored_time": "15:37",
       "states": [
         "PR"
       ],
@@ -1334,11 +1332,12 @@
     {
       "area": "South Florida, Naples, Ft. Myers, Miami, Ft. Lauderdale, West Palm Beach and Martin county",
       "began": "2005-10-23",
+      "began_time": "20:00",
       "cause": "weather",
       "customers": 3241437,
       "demand_mw": 10000,
       "event_type": "Hurricane Wilma",
-      "id": "oe417-20051023-da0e9a",
+      "id": "oe417-20051023-83bde0",
       "nerc": "FRCC",
       "outage": true,
       "restored": "2005-10-24",
@@ -1379,9 +1378,7 @@
       "outage": true,
       "restored": "2005-10-24",
       "restored_time": "16:00",
-      "states": [
-        "FL"
-      ],
+      "states": [],
       "year": 2005
     },
     {

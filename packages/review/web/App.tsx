@@ -167,7 +167,8 @@ export function App() {
   }, [filter, load]);
 
   const current = items[index];
-  const currentKey = cardKey(current);
+  // Only while the queue is on screen: the DOE view (V) pauses the card's clock.
+  const currentKey = view === "queue" ? cardKey(current) : "";
   useLayoutEffect(() => {
     const now = performance.now();
     const left = clock.current;
@@ -487,10 +488,11 @@ export function App() {
       <header className="top">
         <h1>Review desk</h1>
         <div className="filters" role="group" aria-label="View">
-          <button type="button" aria-pressed={view === "queue"} onClick={() => setView("queue")}>
+          {/* Not while a form, a correction, the reasons or the merge list is open: switching would drop it. */}
+          <button type="button" aria-pressed={view === "queue"} disabled={editing || fixing || rejecting !== null || merging !== null} onClick={() => setView("queue")}>
             Queue
           </button>
-          <button type="button" aria-pressed={view === "doe"} onClick={() => setView("doe")}>
+          <button type="button" aria-pressed={view === "doe"} disabled={editing || fixing || rejecting !== null || merging !== null} onClick={() => setView("doe")}>
             DOE reports
           </button>
         </div>

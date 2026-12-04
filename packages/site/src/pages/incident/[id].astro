@@ -97,8 +97,8 @@ const reports = incident.status === "published" ? reportsFor(officialData(), inc
                   <div><dt>Began (DOE)</dt><dd><a href={href(`official/${e.year}/#${e.id}`)}>{doeWhen(e.began, e.began_time)}</a></dd></div>
                   <div><dt>Area (DOE)</dt><dd>{e.area || "Not given"}</dd></div>
                   <div><dt>Event type (DOE)</dt><dd>{e.event_type}</dd></div>
-                  <div><dt>Demand loss (DOE)</dt><dd>{doeFigure(e.demand_mw, "MW")}</dd></div>
-                  <div><dt>Customers affected (DOE)</dt><dd>{doeFigure(e.customers, "customers")}</dd></div>
+                  <div><dt>Demand loss (DOE)</dt><dd>{doeFigure(e.demand_mw, "MW", e.demand_text)}</dd></div>
+                  <div><dt>Customers affected (DOE)</dt><dd>{doeFigure(e.customers, "customers", e.customers_text)}</dd></div>
                 </dl>
               ))}
             </section>

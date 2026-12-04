@@ -104,6 +104,8 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
     return out.badges;
   };
   const loadOfficial = () => {
+    // A new try clears the last one's error.
+    if (!officialLoading) officialError?.setAttribute("hidden", "");
     officialLoading ??= (async () => {
       if (!config.official) return;
       official = await import("./official.ts");
@@ -120,7 +122,6 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
   const showOfficial = async () => {
     const on = layers.includes("official");
     officialKey?.toggleAttribute("hidden", !on);
-    officialError?.setAttribute("hidden", "");
     if (on) await loadOfficial();
     const badges = officialBadges();
     if (!map || !official || !badges) return;
@@ -137,8 +138,11 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
     // Read again: the reader may have turned it off while it loaded.
     mod.setOfficialVisible(handle.map, layers.includes("official"));
   };
+  // The two layers load on their own: the grid never waits for DOE's file, nor DOE's for the grid.
   const showLayers = async () => {
-    await showOfficial().catch((error: unknown) => console.error("The DOE reports could not load", error));
+    await Promise.all([showOfficial().catch((error: unknown) => console.error("The DOE reports could not load", error)), showGrid()]);
+  };
+  const showGrid = async () => {
     const gridOn = layers.includes("grid");
     gridCredit?.toggleAttribute("hidden", !gridOn);
     gridError?.setAttribute("hidden", "");

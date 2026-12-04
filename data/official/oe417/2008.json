@@ -13,9 +13,7 @@
       "outage": true,
       "restored": "2008-01-04",
       "restored_time": "16:30",
-      "states": [
-        "CA"
-      ],
+      "states": [],
       "year": 2008
     },
     {
@@ -542,7 +540,6 @@
       "restored": "2008-03-10",
       "restored_time": "13:44",
       "states": [
-        "DE",
         "PA"
       ],
       "year": 2008
@@ -960,7 +957,6 @@
       "restored": "2008-06-14",
       "restored_time": "15:59",
       "states": [
-        "DE",
         "PA"
       ],
       "year": 2008
@@ -1328,7 +1324,7 @@
       "area": "Santa Barbara County, California, near Goleta",
       "began": "2008-07-02",
       "began_time": "19:16",
-      "cause": "equipment",
+      "cause": "weather",
       "customers": 200000,
       "demand_mw": 208,
       "event_type": "Wild Land Fire",
@@ -1697,7 +1693,9 @@
       "outage": true,
       "restored": "2008-08-19",
       "restored_time": "18:44",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2008
     },
     {
@@ -2636,7 +2634,7 @@
       "id": "oe417-20081227-7a669f",
       "nerc": "RFC",
       "outage": true,
-      "restored": "2008-01-01",
+      "restored": "2009-01-01",
       "restored_time": "23:30",
       "states": [
         "MI"

@@ -10,8 +10,10 @@ import { useKeys } from "./useKeys.ts";
 
 type Which = "candidates" | "linked";
 const keyOf = (c: OfficialCard | undefined) => (c ? `${c.event.id} ${c.incident.id}` : "");
+/** A card's clock is the list's and the pair's: an unlink counts only the time seen as linked. */
+const clockKey = (which: Which, c: OfficialCard | undefined) => (c ? `${which} ${keyOf(c)}` : "");
 const safeHref = (url: string | undefined) => (url && /^https?:\/\//i.test(url) ? url : undefined);
-const doe = (n: number | null, unit: string) => (n === null ? "Unknown (DOE)" : `${n.toLocaleString("en-GB")} ${unit} (DOE's figure)`);
+const doe = (n: number | null, unit: string, text?: string) => (n === null ? (text ? `DOE wrote: ${text}` : "Unknown (DOE)") : `${n.toLocaleString("en-GB")} ${unit} (DOE's figure)`);
 const ours = (n: number | null | undefined, unit: string) => (n === undefined ? "not checked" : n === null ? "not reported" : `${n.toLocaleString("en-GB")} ${unit}`);
 const when = (date?: string, time?: string) => (date ? `${date}${time ? ` ${time}` : ""}` : "no date");
 const apart = (days: number) => (days === 0 ? "the same day" : `${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"} ${days > 0 ? "after" : "before"} DOE's report began`);
@@ -24,25 +26,34 @@ export function OfficialView({ active, onStatus, onDecided }: { active: boolean;
   const [index, setIndex] = useState(0);
   const [busy, setBusy] = useState(false);
   const sending = useRef(false);
+  /** Each load's number: a slower answer for the list shown before F was pressed is dropped. */
+  const loads = useRef(0);
+  const whichNow = useRef<Which>(which);
+  whichNow.current = which;
   const clock = useRef<Clock>(startClock("", 0, false));
   const seenBefore = useRef(new Map<string, number>());
 
   const load = useCallback(async (w: Which, keep?: string) => {
+    const seq = ++loads.current;
     const list = await getOfficial(w);
+    if (seq !== loads.current || w !== whichNow.current) return;
     setItems(list);
     setLoaded(true);
     const kept = keep === undefined ? -1 : list.findIndex((c) => keyOf(c) === keep);
     setIndex((i) => (kept >= 0 ? kept : Math.min(i, Math.max(0, list.length - 1))));
   }, []);
+  // Loaded afresh whenever the view is opened (V) or the list switched (F): decisions at the queue, a merge or a git
+  // pull may have changed it.
   useEffect(() => {
+    if (!active) return;
     setItems([]);
     setLoaded(false);
     setIndex(0);
     load(which).catch((error: unknown) => onStatus(`Couldn't load the DOE list: ${(error as Error).message}`));
-  }, [which, load, onStatus]);
+  }, [active, which, load, onStatus]);
 
   const current = items[index];
-  const currentKey = active ? keyOf(current) : "";
+  const currentKey = active ? clockKey(which, current) : "";
   useLayoutEffect(() => {
     const now = performance.now();
     const left = clock.current;
@@ -63,10 +74,10 @@ export function OfficialView({ active, onStatus, onDecided }: { active: boolean;
     const card = current;
     if (!card || sending.current) return;
     // As A: nothing in a card's first 400 ms on screen, so a doubled key can't act on the card that slides in.
-    if (!shownLongEnough(clock.current, keyOf(card), performance.now())) return;
+    if (!shownLongEnough(clock.current, clockKey(which, card), performance.now())) return;
     sending.current = true;
     setBusy(true);
-    const seconds = clockSeconds(clock.current, keyOf(card), performance.now());
+    const seconds = clockSeconds(clock.current, clockKey(which, card), performance.now());
     try {
       await decideOfficial(card.event.id, card.incident.id, decision, seconds);
       onStatus(decision === "link" ? `Linked ${card.event.id} to ${card.incident.id}.` : which === "linked" ? `Unlinked ${card.event.id} from ${card.incident.id}.` : `Dismissed ${card.event.id} and ${card.incident.id}.`);
@@ -94,7 +105,10 @@ export function OfficialView({ active, onStatus, onDecided }: { active: boolean;
             const url = safeHref(current?.incident.url);
             if (url) window.open(url, "_blank", "noopener,noreferrer");
           },
-          f: () => setWhich((w) => (w === "candidates" ? "linked" : "candidates")),
+          // Not while a decision is on its way: its reload belongs to the list it was made in.
+          f: () => {
+            if (!sending.current) setWhich((w) => (w === "candidates" ? "linked" : "candidates"));
+          },
         },
   );
 
@@ -156,9 +170,9 @@ export function OfficialView({ active, onStatus, onDecided }: { active: boolean;
                   </>
                 ) : null}
                 <dt>Demand loss</dt>
-                <dd>{doe(e.demand_mw, "MW")}</dd>
+                <dd>{doe(e.demand_mw, "MW", e.demand_text)}</dd>
                 <dt>Customers</dt>
-                <dd>{doe(e.customers, "customers, everyone affected during the event")}</dd>
+                <dd>{doe(e.customers, "customers, everyone affected during the event", e.customers_text)}</dd>
               </dl>
               <p className="meta">{e.id}</p>
             </section>

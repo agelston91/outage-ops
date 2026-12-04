@@ -35,29 +35,46 @@ export function savedFiles(rawDir: string, year: number): string[] {
     .sort((a, b) => (re.exec(a)?.[2] ?? "").localeCompare(re.exec(b)?.[2] ?? "") || a.localeCompare(b));
 }
 
-export type DownloadResult = { added: string[]; changed: string[]; unchanged: string[]; notPosted: number[] };
+/**
+ * `gone`: years we keep that DOE no longer posts (a change, for --check). `failed`: what couldn't be asked (an HTTP
+ * error other than 404, or no answer), reported apart from added or changed files.
+ */
+export type DownloadResult = { added: string[]; changed: string[]; unchanged: string[]; notPosted: number[]; gone: number[]; failed: string[] };
 
 /**
  * One pass over the years. `check` writes nothing; otherwise new and changed files are saved. `changed` names the
  * years whose newest saved file differs from DOE's now (saved, when not checking, under a dated name).
  */
 export async function downloadOe417(opts: { rawDir: string; http: HttpGet; years: number[]; check: boolean; now: Date }): Promise<DownloadResult> {
-  const result: DownloadResult = { added: [], changed: [], unchanged: [], notPosted: [] };
+  const result: DownloadResult = { added: [], changed: [], unchanged: [], notPosted: [], gone: [], failed: [] };
   const today = opts.now.toISOString().slice(0, 10);
   for (const year of opts.years) {
     let got: { ext: string; url: string; body: Uint8Array; lastModified: string } | undefined;
+    let failed = false;
     for (const ext of EXTENSIONS) {
       const url = SUMMARY_URL(year, ext);
-      const res = await opts.http(url);
+      let res: Response;
+      try {
+        res = await opts.http(url);
+      } catch (error) {
+        result.failed.push(`${url}: ${(error as Error).message}`);
+        failed = true;
+        break;
+      }
       const body = new Uint8Array(await res.arrayBuffer());
       if (res.status === 200 && isSpreadsheet(body)) {
         got = { ext, url, body, lastModified: res.headers.get("last-modified") ?? "" };
         break;
       }
-      if (res.status !== 200 && res.status !== 404) throw new Error(`${url}: HTTP ${res.status}`);
+      if (res.status !== 200 && res.status !== 404) {
+        result.failed.push(`${url}: HTTP ${res.status}`);
+        failed = true;
+        break;
+      }
     }
+    if (failed) continue;
     if (!got) {
-      result.notPosted.push(year);
+      (savedFiles(opts.rawDir, year).length > 0 ? result.gone : result.notPosted).push(year);
       continue;
     }
     const saved = savedFiles(opts.rawDir, year);
@@ -95,9 +112,11 @@ if (isMainModule(import.meta.url)) {
     const verb = check ? "DOE has" : "Saved";
     for (const f of r.added) console.log(`${verb} a year we lack: ${f}`);
     for (const f of r.changed) console.log(`${check ? "Changed at DOE" : "Changed, saved beside the old one"}: ${f}`);
+    for (const y of r.gone) console.log(`DOE no longer posts ${y}, which we keep: look at its site before changing anything`);
+    for (const f of r.failed) console.log(`Couldn't ask DOE: ${f}`);
     console.log(`${r.unchanged.length} file(s) as saved; not posted: ${r.notPosted.join(", ") || "none"}.`);
     if (!check && (r.added.length || r.changed.length)) console.log("Convert any new .xls to .xlsx (docs/runbook.md, \"DOE reports, once a year\"), then npm run official:import.");
-    process.exitCode = check && (r.added.length || r.changed.length) ? 1 : 0;
+    process.exitCode = r.failed.length || (check && (r.added.length || r.changed.length || r.gone.length)) ? 1 : 0;
   } catch (error) {
     console.error((error as Error).message);
     process.exitCode = 1;

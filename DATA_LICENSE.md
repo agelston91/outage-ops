@@ -18,7 +18,7 @@ The U.S. Department of Energy's Form DOE-417 annual summaries of major power dis
 
 > Source: U.S. Department of Energy (CESER), Electric Emergency Incident and Disturbance Report, Form DOE-417 (formerly OE-417), annual summaries \<years>, doe417.pnnl.gov, retrieved \<date>. Public domain. Not endorsed by DOE; the links to news reports are ours.
 
-This project is not endorsed by DOE. Our links between DOE's events and our incidents (the review log's `link` lines, and the `incidents` field and column built from them), our states, causes and outage flags for each event, and the anchors in `data/reference/us-anchors.json` are ours, under CC BY-NC-SA 4.0 like the rest of the data. DOE's reports never count in our totals.
+This project is not endorsed by DOE. Our links between DOE's events and our incidents (the review log's `link` lines, and the `incidents` field and column built from them) and the anchors in `data/reference/us-anchors.json` are ours, under CC BY-NC-SA 4.0 like the rest of the data. DOE's reports never count in our totals.
 
 ## Coordinates
 

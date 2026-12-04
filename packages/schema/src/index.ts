@@ -30,6 +30,7 @@ export type { ScoreLine } from "./eval.ts";
 export {
   AnchorSchema,
   OE417_ID_PATTERN,
+  Oe417AreaExactSchema,
   Oe417AreasSchema,
   Oe417EventSchema,
   Oe417TypesSchema,

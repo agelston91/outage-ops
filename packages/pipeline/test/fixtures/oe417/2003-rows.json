@@ -1,0 +1,197 @@
+{
+  "note": "Real rows of DOE's 2003 summary (public domain), as readSheet reads its .xlsx: [row number, cells], rows 1–4 and 50–64; rows between them are blank.",
+  "rows": [
+    [
+      1,
+      [
+        "Table B.2.",
+        "Major Disturbances and Unusual Occurrences, 2003"
+      ]
+    ],
+    [
+      2,
+      [
+        "Date",
+        "NERC Region",
+        "Time",
+        "Area Affected",
+        "Type of Disturbance",
+        "Loss (megawatts)",
+        "Number of Customers Affected 1",
+        "Restoration"
+      ]
+    ],
+    [
+      3,
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Date/Time"
+      ]
+    ],
+    [
+      4,
+      [
+        "January"
+      ]
+    ],
+    [
+      50,
+      [
+        "37817",
+        "ERCOT",
+        "8:24 a.m.",
+        "Texas",
+        "Hurricane Claudette",
+        "230-300",
+        "108000",
+        "7/21/03, 10:30 a.m."
+      ]
+    ],
+    [
+      51,
+      [
+        "37823",
+        "MAAC",
+        "5:15 p.m.",
+        "Pennsylvania",
+        "Severe Storms",
+        "500-1000",
+        "185000",
+        "7/24/03, 5:33 a.m."
+      ]
+    ],
+    [
+      52,
+      [
+        "37830",
+        "WECC",
+        "6:55 p.m.",
+        "Arizona",
+        "Breaker Closed",
+        "440",
+        "90000",
+        "7/28/03, 8:35 p.m."
+      ]
+    ],
+    [
+      53,
+      []
+    ],
+    [
+      54,
+      []
+    ],
+    [
+      55,
+      [
+        "Table B.2.",
+        "Major Disturbances and Unusual Occurrences, 2003"
+      ]
+    ],
+    [
+      56,
+      [
+        "(Continued)"
+      ]
+    ],
+    [
+      57,
+      [
+        "Date",
+        "NERC Region",
+        "Time",
+        "Area",
+        "Type of Disturbance",
+        "Loss (megawatts)",
+        "Number of Customers Affected 1",
+        "Restoration Time"
+      ]
+    ],
+    [
+      58,
+      [
+        "August"
+      ]
+    ],
+    [
+      59,
+      [
+        "37847",
+        "ECAR",
+        "Approximately 3:00 p.m.",
+        "Geographic areas for MISO Reliability Coordination footprint:  Michigan and Ohio",
+        "Unknown *",
+        "Approx. 18,500 MW, in MISO area:",
+        "NA",
+        "Approximately "
+      ]
+    ],
+    [
+      60,
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "First Energy 7,500",
+        "",
+        "8/17/03, 5:00 p.m."
+      ]
+    ],
+    [
+      61,
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Detroit Edison 9,200"
+      ]
+    ],
+    [
+      62,
+      [
+        "",
+        "",
+        "",
+        "",
+        "",
+        "Consumers Energy 1,800"
+      ]
+    ],
+    [
+      63,
+      [
+        "37847",
+        "ECAR",
+        "4:09 p.m.",
+        "Southeastern Michigan including all of Detroit",
+        "Unknown *",
+        "11000",
+        "2100000",
+        "8/16/03, 7:00 a.m."
+      ]
+    ],
+    [
+      64,
+      [
+        "37847",
+        "ECAR",
+        "4:09 p.m.",
+        "Southern Lower  Michigan and small areas near Flint, Alma, Saginaw, and Lansing Michigan",
+        "Unknown *",
+        "1007",
+        "101000",
+        "8/16/03, 1:03 p.m."
+      ]
+    ]
+  ]
+}

@@ -15,7 +15,8 @@ const year = Number(Astro.params.year);
 const data = officialData();
 if (!data) throw new Error("no DOE reports in this build");
 const events = data.events.filter((e) => e.year === year);
-const credit = officialCredit({ years: [year], ...(data.retrieved ? { retrieved: data.retrieved } : {}) });
+const retrieved = data.retrievedOn[String(year)];
+const credit = officialCredit({ years: [year], ...(retrieved ? { retrieved } : {}) });
 const label = (c: string) => CAUSE_LABELS[c as keyof typeof CAUSE_LABELS] ?? c;
 ---
 
@@ -27,6 +28,7 @@ const label = (c: string) => CAUSE_LABELS[c as keyof typeof CAUSE_LABELS] ?? c;
       cause is how we read DOE's event type. <a href={href("official/")}>About DOE's reports</a>.
     </p>
     <p class="notice" data-testid="official-credit">{credit}</p>
+    <div class="table-scroll">
     <table class="official-table" data-testid="official-rows">
       <thead>
         <tr>
@@ -53,8 +55,8 @@ const label = (c: string) => CAUSE_LABELS[c as keyof typeof CAUSE_LABELS] ?? c;
                 <td>{e.event_type}</td>
                 <td>{w.cause}</td>
                 <td>{w.outage}</td>
-                <td class="count">{doeFigure(e.demand_mw, "MW")}</td>
-                <td class="count">{doeFigure(e.customers, "")}</td>
+                <td class="count">{doeFigure(e.demand_mw, "MW", e.demand_text)}</td>
+                <td class="count">{doeFigure(e.customers, "", e.customers_text)}</td>
                 <td>
                   {e.incidents.length === 0
                     ? "None linked"
@@ -71,6 +73,7 @@ const label = (c: string) => CAUSE_LABELS[c as keyof typeof CAUSE_LABELS] ?? c;
         }
       </tbody>
     </table>
+    </div>
     <p class="hint">
       DOE's customers are everyone affected during the event, not the most out at one time, and are never copied into
       an incident. <a href={href("data/official/oe417.csv")} download>Download every year as CSV</a>. {credit}

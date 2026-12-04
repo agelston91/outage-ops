@@ -5624,7 +5624,9 @@
       "outage": true,
       "restored": "2023-12-15",
       "restored_time": "14:17",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5675,7 +5677,9 @@
       "outage": true,
       "restored": "2023-12-16",
       "restored_time": "02:29",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5692,7 +5696,9 @@
       "outage": true,
       "restored": "2023-12-16",
       "restored_time": "02:29",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5709,7 +5715,9 @@
       "outage": true,
       "restored": "2023-12-17",
       "restored_time": "10:57",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5726,7 +5734,9 @@
       "outage": true,
       "restored": "2023-12-17",
       "restored_time": "10:57",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5743,7 +5753,9 @@
       "outage": true,
       "restored": "2023-12-18",
       "restored_time": "13:23",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5792,7 +5804,9 @@
       "outage": true,
       "restored": "2023-12-19",
       "restored_time": "00:47",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5826,7 +5840,9 @@
       "outage": true,
       "restored": "2023-12-23",
       "restored_time": "00:48",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5860,7 +5876,9 @@
       "outage": true,
       "restored": "2023-12-25",
       "restored_time": "20:01",
-      "states": [],
+      "states": [
+        "PR"
+      ],
       "year": 2023
     },
     {
@@ -5930,9 +5948,7 @@
       "outage": false,
       "restored": "2023-12-30",
       "restored_time": "06:48",
-      "states": [
-        "CO"
-      ],
+      "states": [],
       "year": 2023
     },
     {

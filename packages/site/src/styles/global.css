@@ -1006,8 +1006,6 @@ a.button-secondary {
 }
 
 .official-year .official-table {
-  display: block;
-  overflow-x: auto;
   font-size: 0.875rem;
 }
 

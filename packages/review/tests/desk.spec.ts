@@ -490,23 +490,53 @@ test("an unread lead (T5.6): its note and heading, A refused, O opens the copy, 
   expect("near" in (line ?? {}) || "geocode" in (line ?? {})).toBe(false);
 });
 
-test("DOE reports (T5.4): V opens the DOE view, Y links the fixture pair after a moment on screen, F lists it as linked, V goes back", async ({ page }) => {
+test("DOE reports (T5.4): V opens the view; a held Y links once; Y waits 400 ms on a new card; N dismisses; F lists the linked pair, N unlinks it; O opens the source; the header counts the open work", async ({ page, context }) => {
+  const work = async () => Number(/(\d+) open in all lists/.exec((await page.locator(".who").textContent()) ?? "")?.[1]);
+  const before = await work();
   await page.keyboard.press("v");
   const card = page.getByTestId("doe-card");
   await expect(card).toContainText("Transmission Interruption");
   await expect(card).toContainText("Maine: Penobscot County;");
   await expect(card).toContainText("52,000 customers, everyone affected during the event (DOE's figure)");
   await expect(card).toContainText("Test fixture: squirrel outage in Bangor");
-  // As A: Y does nothing in a card's first 400 ms on screen (clock.ts's shownLongEnough).
+  // O opens the incident's first source (answered by a stub: the tests never reach the network).
+  await context.route("https://old.example/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<p>source stub</p>" }));
+  const opened = page.waitForEvent("popup");
+  await page.keyboard.press("o");
+  const source = await opened;
+  expect(source.url()).toBe("https://old.example/bangor");
+  await source.close();
+  // A held Y: the first press links, the repeats act on nothing, so the second card isn't linked behind it.
   await page.waitForTimeout(500);
-  await page.keyboard.press("y");
+  await page.keyboard.down("y");
+  await page.keyboard.down("y");
+  await page.keyboard.down("y");
+  await page.keyboard.up("y");
   await expect(status(page)).toContainText("Linked oe417-20261110-0a0a0a to 20261110-f00006.");
-  const line = reviewLines().find((l) => l.decision === "link");
-  expect(line).toMatchObject({ reviewer: "Desk Test", decision: "link", event: "oe417-20261110-0a0a0a", id: "20261110-f00006" });
-  expect(typeof line?.seconds).toBe("number");
+  await expect(card).toContainText("51,000 customers");
+  // A Y the moment the second card is on screen does nothing: it must have been seen for 400 ms first.
+  await page.keyboard.press("y");
+  await page.waitForTimeout(300);
+  expect(reviewLines().filter((l) => l.decision === "link")).toHaveLength(1);
+  await expect.poll(work).toBe(before - 1);
+  await page.waitForTimeout(500);
+  await page.keyboard.press("n");
+  await expect(status(page)).toContainText("Dismissed oe417-20261110-0b0b0b and 20261110-f00006.");
   await expect(page.locator(".empty")).toContainText("No DOE candidates to decide");
+  await expect.poll(work).toBe(before - 2);
+  // F: the linked pair; N unlinks it.
   await page.keyboard.press("f");
   await expect(page.getByTestId("doe-card")).toContainText("Linked");
+  await page.waitForTimeout(500);
+  await page.keyboard.press("n");
+  await expect(status(page)).toContainText("Unlinked oe417-20261110-0a0a0a from 20261110-f00006.");
+  const lines = reviewLines().filter((l) => l.decision === "link" || l.decision === "dismiss");
+  expect(lines.map((l) => [l.decision, l.event, l.id, l.reviewer])).toEqual([
+    ["link", "oe417-20261110-0a0a0a", "20261110-f00006", "Desk Test"],
+    ["dismiss", "oe417-20261110-0b0b0b", "20261110-f00006", "Desk Test"],
+    ["dismiss", "oe417-20261110-0a0a0a", "20261110-f00006", "Desk Test"],
+  ]);
+  for (const l of lines) expect(typeof l.seconds).toBe("number");
   await page.keyboard.press("v");
   await expect(page.locator(".who")).toContainText("in news and tips");
 });

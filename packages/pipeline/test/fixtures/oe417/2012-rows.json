@@ -1,0 +1,121 @@
+{
+  "note": "Real rows of DOE's 2012 summary (public domain), as readSheet reads its .xlsx: [row number, cells], rows 1–5 and 30–34; rows between them are blank.",
+  "rows": [
+    [
+      1,
+      [
+        "OE-417 Electric Emergency and Disturbance (OE-417) Events, 20121"
+      ]
+    ],
+    [
+      2,
+      [
+        "Date Event Began",
+        "Time Event Began",
+        "Date of Restoration",
+        "Time of Restoration",
+        "Area Affected",
+        "NERC Region",
+        "Event Type",
+        "Demand Loss (MW)",
+        "Number of Customers Affected"
+      ]
+    ],
+    [
+      3,
+      [
+        "January  "
+      ]
+    ],
+    [
+      4,
+      [
+        "40912",
+        "0.50972222222222219",
+        "40912",
+        "0.50972222222222219",
+        "Tacoma, Washington",
+        "WECC",
+        "Suspected physical attack",
+        "N/A",
+        "N/A"
+      ]
+    ],
+    [
+      5,
+      [
+        "40913",
+        "0.44097222222222227",
+        "40913",
+        "0.51736111111111105",
+        "CSWS/AEP West territory, Oklahoma",
+        "SPP",
+        "Sabotage",
+        "0",
+        "0"
+      ]
+    ],
+    [
+      30,
+      [
+        "40967",
+        "0.12430555555555556",
+        "40967",
+        "0.25833333333333336",
+        "Sacramento, California",
+        "WECC",
+        "Electrical System Separation (Islanding)",
+        "1",
+        "1"
+      ]
+    ],
+    [
+      31,
+      [
+        "40967",
+        "0.29166666666666669",
+        "40967",
+        "0.29166666666666669",
+        "Coos County Oregon",
+        "WECC",
+        "Suspected Physical Attack",
+        "UNK",
+        "UNK"
+      ]
+    ],
+    [
+      32,
+      [
+        "Date Event Began",
+        "Time Event Began",
+        "Date of Restoration",
+        "Time of Restoration",
+        "Area Affected",
+        "NERC Region",
+        "Event Type",
+        "Demand Loss (MW)",
+        "Number of Customers Affected"
+      ]
+    ],
+    [
+      33,
+      [
+        "March"
+      ]
+    ],
+    [
+      34,
+      [
+        "40970",
+        "0.52569444444444446",
+        "40973",
+        "0.50069444444444444",
+        "Northern Alabama; Southeast Tennessee",
+        "SERC",
+        "Severe Weather - Tornadoes ",
+        "500",
+        "UNK"
+      ]
+    ]
+  ]
+}
