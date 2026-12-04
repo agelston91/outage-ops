@@ -21,6 +21,13 @@ In the JSON files a missing field means not checked, and `null` means looked for
 
 `outages.csv` has one row per published outage, oldest first: `id`, `date`, `title`, `cause`, `agent`, `species`, `city`, `region`, `country`, `lat`, `lon`, `precision`, `customers`, `duration_min`, `targets` (separated by `;`), `fire`, `deaths`, `notes` and `sources` (links separated by ` | `, or the headline where the link was lost). It is UTF-8. `outages.geojson` holds every field of every published outage, as listed below.
 
+## Follow
+
+- **[The Atom feed](../feed.xml)** lists the latest 100 new or changed outages, newest first. A correction brings an outage back to the top under the same id, and a retraction shows as "Retracted:" with the reason. Add it to any feed reader.
+- **[The monthly reports](../monthly/)** give each month a line in CyberSquirrel1's style, like "Jul '17: 79 outages; animals 79 (squirrels 25); 9 countries", and a page with its causes, animals, countries and outages.
+
+Before news intake began, only animal outages and confirmed cyberattacks were collected, so other causes are incomplete in the months before it.
+
 ## Change log
 
 - **1 December 2026**: first release. The 2,578 rows of the CyberSquirrel1 archive (2,570 outages, and 8 rows merged into the outage they repeated), placed with GeoNames, and 3 confirmed cyberattacks that cut power in Ukraine in 2015 and 2016.

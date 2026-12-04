@@ -47,6 +47,7 @@ const nav = [
     {canonical && <link rel="canonical" href={canonical} />}
     {canonical && <meta property="og:url" content={canonical} />}
     <link rel="icon" type="image/svg+xml" href={href("favicon.svg")} />
+    <link rel="alternate" type="application/atom+xml" title={`${SITE_NAME}: new and changed outages`} href={href("feed.xml")} />
     <slot name="head" />
   </head>
   <body>
@@ -79,6 +80,8 @@ const nav = [
       {lastIntakeRun && <p data-testid="last-intake-run">Last intake run: <time datetime={lastIntakeRun}>{formatDateTime(lastIntakeRun)}</time>.</p>}
       <ul class="footer-links">
         <li><a href={href("data/#licence")}>Licence and downloads</a></li>
+        <li><a href={href("feed.xml")} data-testid="feed-link">Feed of new outages</a></li>
+        <li><a href={href("monthly/")}>Monthly reports</a></li>
         <li><a href={href("methodology/")}>How the data is made</a></li>
         <li><a href={href("about/")}>About and contact</a></li>
       </ul>

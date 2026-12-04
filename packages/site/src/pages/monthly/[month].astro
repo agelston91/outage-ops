@@ -1,0 +1,99 @@
+---
+// /monthly/<YYYY-MM>/ (T5.1): one page for every month with an outage. Titles from sources are escaped by Astro.
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import { allIncidentProps, allIncidents, referenceLabels, siteStats } from "../../lib/data.ts";
+import { formatCount } from "../../lib/format.ts";
+import { monthPoints, monthView } from "../../lib/monthly.ts";
+import { href } from "../../lib/url.ts";
+
+export const getStaticPaths = (() => siteStats().byMonth.map((m) => ({ params: { month: m.month } }))) satisfies GetStaticPaths;
+
+const { month } = Astro.params as { month: string };
+const view = monthView(month, siteStats(), monthPoints(allIncidentProps(), allIncidents()), referenceLabels());
+---
+
+<Base title={view.heading} description={view.line}>
+  <div class="page monthly">
+    <h1>{view.heading}</h1>
+    <p class="hero-line" data-testid="month-line">{view.line}</p>
+    <p data-testid="as-of">{view.asOfText}.</p>
+    {view.coverageNote && <p class="notice" role="note" data-testid="coverage-note">{view.coverageNote}</p>}
+    {
+      view.counts && (
+        <div class="two-up" data-testid="month-counts">
+          <section aria-labelledby="by-cause">
+            <h2 id="by-cause">By cause</h2>
+            <table>
+              <thead>
+                <tr><th scope="col">Cause</th><th scope="col" class="count">Outages</th></tr>
+              </thead>
+              <tbody>
+                {view.counts.causes.map((c) => <tr><th scope="row">{c.label}</th><td class="count">{formatCount(c.count)}</td></tr>)}
+              </tbody>
+            </table>
+          </section>
+          {view.counts.animals.length > 0 && (
+            <section aria-labelledby="by-animal">
+              <h2 id="by-animal">Commonest animals</h2>
+              <table>
+                <thead>
+                  <tr><th scope="col">Animal</th><th scope="col" class="count">Outages</th></tr>
+                </thead>
+                <tbody>
+                  {view.counts.animals.map((a) => <tr><th scope="row">{a.label}</th><td class="count">{formatCount(a.count)}</td></tr>)}
+                </tbody>
+              </table>
+            </section>
+          )}
+          <section aria-labelledby="by-country">
+            <h2 id="by-country">Commonest countries</h2>
+            <table>
+              <thead>
+                <tr><th scope="col">Country</th><th scope="col" class="count">Outages</th></tr>
+              </thead>
+              <tbody>
+                {view.counts.countries.map((c) => <tr><th scope="row">{c.label}</th><td class="count">{formatCount(c.count)}</td></tr>)}
+              </tbody>
+            </table>
+          </section>
+        </div>
+      )
+    }
+    <section aria-labelledby="outages">
+      <h2 id="outages">Outages</h2>
+      <table class="month-outages" data-testid="month-outages">
+        <thead>
+          <tr>
+            <th scope="col">Date</th>
+            <th scope="col">Headline</th>
+            <th scope="col">Place</th>
+            <th scope="col">Cause</th>
+            <th scope="col" class="count">Customers</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            view.outages.map((o) => (
+              <tr data-id={o.id}>
+                <td><time datetime={o.date}>{o.dateText}</time></td>
+                <td><a href={o.href}>{o.title}</a></td>
+                <td>{o.place}</td>
+                <td>{o.cause}</td>
+                <td class="count">{o.customers}</td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </section>
+    <p><a href={view.mapHref} data-testid="month-map">Show on the map</a></p>
+    <nav class="month-nav" aria-label="Months">
+      <ul>
+        {view.prev && <li><a href={view.prev.href} rel="prev">← {view.prev.label}</a></li>}
+        <li><a href={href("monthly/")}>All months</a></li>
+        {view.next && <li><a href={view.next.href} rel="next">{view.next.label} →</a></li>}
+      </ul>
+    </nav>
+  </div>
+</Base>

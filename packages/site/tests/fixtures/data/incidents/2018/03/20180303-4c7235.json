@@ -1,4 +1,5 @@
 {
+  "added": "2026-12-01T08:00:00Z",
   "agent": "squirrel",
   "cause": "animal",
   "date": "2018-03-03",
@@ -29,5 +30,6 @@
     }
   ],
   "status": "retracted",
-  "title": "Squirrel blamed for TV blackout"
+  "title": "Squirrel blamed for TV blackout",
+  "updated": "2026-12-03T14:05:09Z"
 }

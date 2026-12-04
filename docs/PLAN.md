@@ -767,6 +767,15 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - **Built:** the tests pass, and `npm run build` on the real data gives a page for every month in stats.json, whose totals add up to its total; on 3 December 2026's data, `/monthly/2017-07/` reads `Jul '17: 79 outages; animals 79 (squirrels 25); 9 countries`.
 - **In service:** after the first deploy, the live feed passes the W3C Feed Validator with at most warnings (NonSpecificMediaType is expected) and opens in a feed reader, and the next approval tops it after its deploy; noted in the handoff.
 
+**Where this departs from the card (as built):**
+
+- `FEED_TAG` is `agelston91.github.io,2026-12`: the feed first ships in December 2026, not the example's January 2027.
+- `ALL_CAUSES_FROM` is `2026-12-03`, the date of the first line in `data/runs/` on main (19:14:33 UTC), as the rule says; the card's "4 December 2026" was only its example of the wording.
+- `monthView` takes an optional `base` (as `incidentView` does), and `monthPoints(points, incidents)` drops year-only incidents from the year files' points, so a month's list matches its `byMonth` count (the site fixtures hold one, 20170101-5b9e2d, so the browser test of January 2017 catches a list that includes it). It also carries each point's `date_precision`: an outage known only to its month reads "March 2020", as its page does, after the dated ones. `monthIndex(stats)` builds `/monthly/`.
+- A retracted entry has no `related` link: its page, retracted.json and the Data page show none of its sources, and a retraction may be a hoax's. The summary's English headline reads "In English (machine translation):", as the incident page does.
+- `src/lib/site.ts` reads `import.meta.env?.PUBLIC_REPO_URL`, as `url.ts` already did, so the feed's tests can load it under plain Node.
+- The footer also links `/monthly/`.
+
 ### Task T5.1b · Post new outages to Bluesky (after the site's name)
 
 **Needs:** T5.1; the site's name (open decision 1), which the account carries: nothing is created or built before it is settled; the account and its secrets (owner actions). **Ships:** after each deploy, new outages and each month's line posted to the site's bot-labelled Bluesky account, at most 5 a day and never twice.

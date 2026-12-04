@@ -46,6 +46,9 @@ export type SiteIndex = {
   official?: { file: string; events: number; linked: number };
 };
 
+/** One month's numbers (T5.1): by outage date, `month` as YYYY-MM. */
+export type MonthStats = { month: string; total: number; byCause: Record<Cause, number>; squirrels: number; countries: number };
+
 /** stats.json: everything the scoreboard shows, counted over published incidents. */
 export type SiteStats = {
   asOf: string;
@@ -54,6 +57,8 @@ export type SiteStats = {
   byCause: Record<Cause, number>;
   byAgent: { agent: string; label: string; count: number }[];
   byYear: { year: number; total: number; byCause: Record<Cause, number> }[];
+  /** Every month with an outage, oldest first, by outage date; an incident known only to its year counts in byYear alone. */
+  byMonth: MonthStats[];
   byCountry: { country: string; count: number }[];
   byUsRegion: { region: string; count: number }[];
   /** Facilities hit. */
