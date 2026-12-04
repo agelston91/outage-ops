@@ -19,6 +19,9 @@ const fixtureEnv = {
   OO_OUT_DIR: here("./.e2e/dist"),
   SITE_URL: `http://127.0.0.1:${FIXTURE_PORT}/oo-test/`,
   PUBLIC_OO_TEST: "true",
+  // A background-only style with no tiles or glyphs (tests/fixtures/map-style.json), so the map tests run offline;
+  // the @smoke tests cover the live basemap.
+  PUBLIC_MAP_STYLE: `http://127.0.0.1:${FIXTURE_PORT}/oo-test/map-style.json`,
 };
 
 function target() {

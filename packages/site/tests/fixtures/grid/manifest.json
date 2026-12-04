@@ -1,0 +1,32 @@
+{
+  "asOf": "2026-12-04",
+  "built": "2026-12-04T07:44:41Z",
+  "bytes": 4828,
+  "counts": {
+    "cable": 1,
+    "line": 1,
+    "minor_line": 1,
+    "plant": 1,
+    "substation": 1
+  },
+  "extracts": [
+    {
+      "id": "region",
+      "md5": "5512ec69347a322b5f62eaae20a9fea3",
+      "timestamp": "2026-12-04T00:00:00Z",
+      "url": "https://download.geofabrik.de/test/region.osm.pbf"
+    }
+  ],
+  "file": "power-2026-12-04.pmtiles",
+  "pbf": {
+    "bytes": 597,
+    "file": "power-2026-12-04.osm.pbf",
+    "sha256": "da1fdc8774ccdc15f71633f416f09de36fa6edd2d3fab237ad0544f5200e5217"
+  },
+  "sha256": "641d26aaab471705ff0e74088da5fe9b43fad44a760a13395aaa38b6b155cb75",
+  "source": "Test fixture (region.osm)",
+  "tools": {
+    "osmium": "1.19.0",
+    "tippecanoe": "2.53.0"
+  }
+}

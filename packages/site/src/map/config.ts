@@ -5,11 +5,25 @@ import type { Labels } from "./popup.ts";
 /** OpenFreeMap's Positron style; PUBLIC_MAP_STYLE replaces it. Only open-licensed map layers. */
 export const DEFAULT_STYLE = "https://tiles.openfreemap.org/styles/positron";
 
+/** The power-grid layer the build has (src/lib/grid.ts reads it from public/grid/; T5.5). */
+export type GridInfo = {
+  /** The PMTiles file's path on the site (with the base path): grid/power-<YYYY-MM-DD>.pmtiles.gz as deployed. */
+  url: string;
+  /** The oldest extract's date (YYYY-MM-DD). */
+  asOf: string;
+  /** The release the file came from: grid-<YYYY-MM-DD>. */
+  tag: string;
+  /** The extracts' source in config/grid.json (Geofabrik, or OpenStreetMap France). */
+  source: string;
+};
+
 export type MapConfig = {
   styleUrl: string;
   /** Years with published incidents, oldest first (index.json). */
   years: number[];
   labels: Labels;
+  /** Absent when the build has no power grid: then there is no toggle. */
+  grid?: GridInfo;
 };
 
 export type ExplorerConfig = MapConfig & {
