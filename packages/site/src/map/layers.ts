@@ -13,6 +13,9 @@ export const LAYERS = {
 } as const;
 /** Layers whose features are single incidents. */
 export const INCIDENT_LAYERS = [LAYERS.points, LAYERS.acorns];
+/** T5.4's DOE badges: below the news dots, above T5.5's grid. */
+export const OFFICIAL_SOURCE = "oe417-badges";
+export const OFFICIAL_LAYER_IDS = { badges: "oe417-badges" } as const;
 export const ACORN_ICON = "oo-acorn";
 /**
  * Clusters hold together up to the map's last zoom, so incidents that share a town's coordinates never stack

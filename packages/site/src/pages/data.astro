@@ -4,7 +4,8 @@ import { join } from "node:path";
 import { Content as Dictionary } from "../content/generated/data-dictionary.md";
 import { Content as DataText } from "../content/pages/data.md";
 import Base from "../layouts/Base.astro";
-import { allIncidents, paths, siteIndex } from "../lib/data.ts";
+import { allIncidents, officialData, paths, siteIndex } from "../lib/data.ts";
+import { officialCredit } from "../lib/official.ts";
 import { readGridInfo } from "../lib/grid.ts";
 import { formatCount, formatDate } from "../lib/format.ts";
 import { REPO_URL } from "../lib/site.ts";
@@ -21,6 +22,9 @@ const downloads = [
 ].map((d) => ({ ...d, size: size(d.file) }));
 // The power grid, when the deploy found a release (T5.5).
 const grid = readGridInfo(paths.publicDir);
+// DOE's reports (T5.4), when the build has them.
+const official = officialData();
+const officialCsv = official ? size("official/oe417.csv") : undefined;
 const retracted = allIncidents()
   .filter((i) => i.status === "retracted")
   .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -74,6 +78,26 @@ const retracted = allIncidents()
             No outage was placed or described from the grid: outages are placed from what their sources say, with
             GeoNames.
           </p>
+        </section>
+      )
+    }
+
+    {
+      official && (
+        <section aria-labelledby="doe-reports" data-testid="doe-reports">
+          <h2 id="doe-reports">DOE reports</h2>
+          <p>
+            The U.S. Department of Energy's reports of major power disturbances (Form DOE-417) are a separate layer on
+            the map, off by default, and on <a href={href("official/")}>their own pages</a>. They never count in our
+            totals or in the outage downloads above.
+          </p>
+          <ul class="downloads">
+            <li>
+              <a href={href("data/official/oe417.csv")} download>oe417.csv</a> ({officialCsv}): every report, with our states, cause and whether it
+              was an outage, and the incidents a person linked to it.
+            </li>
+          </ul>
+          <p class="hint">{officialCredit(official)}</p>
         </section>
       )
     }

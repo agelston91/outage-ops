@@ -24,6 +24,9 @@ import { CORRECTABLE, CORRECTIONS_HEADER, parseCorrections } from "@oo/pipeline/
 import { migrateCs1 } from "@oo/pipeline/cs1/migrate";
 import { BOOKKEEPING, UNREAD_LEAD_APPROVE, UNREAD_LEAD_MERGE, diffIncident, typedHeadline, draftIncident, incidentInput, queueOrder } from "../shared/input.ts";
 import type { QueueEntry } from "../shared/input.ts";
+import { officialIncident } from "../shared/official.ts";
+import type { OfficialCard, OfficialDecision } from "../shared/official.ts";
+import { decisionAllowed, officialLists } from "@oo/pipeline/official/decisions";
 
 /**
  * A request the desk refuses: 400 for what the reviewer sent, 404 for an incident that isn't there, 409 for an item
@@ -93,6 +96,13 @@ export type Store = {
   reference(): DeskReference;
   /** Runs an operation in turn with the decisions, so a lead's release (T5.6) never interleaves with one. */
   inTurn<T>(op: () => Promise<T>): Promise<T>;
+  /** DOE's reports (T5.4): the undecided candidates, best first, or the linked pairs, newest decision first. */
+  official(which: "candidates" | "linked"): Promise<OfficialCard[]>;
+  /**
+   * Links a DOE event to a published incident, or dismisses the pair, with a link or dismiss line in the review log
+   * (nothing is written to incident files). 409 unless the pair is an undecided candidate or, for a dismiss, linked.
+   */
+  decideOfficial(event: string, id: string, decision: OfficialDecision, reviewer: string, opts?: { seconds?: number; now?: Date }): Promise<void>;
 };
 
 /** A published incident as the desk's merge list shows it. */
@@ -1144,6 +1154,24 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
 
     inTurn(op) {
       return serial(op);
+    },
+
+    official(which) {
+      return serial(async () => {
+        const lists = officialLists(dataDir, referenceDir);
+        return lists[which].map((c) => ({ event: c.event, incident: officialIncident(c.incident), days: c.days }));
+      });
+    },
+
+    decideOfficial(event, id, decision, reviewer, opts = {}) {
+      return serial(async () => {
+        if (!decisionAllowed(officialLists(dataDir, referenceDir), event, id, decision)) {
+          throw new StoreError(409, decision === "link" ? `${event} and ${id} aren't an undecided pair: reload the DOE list` : `${event} and ${id} are neither an undecided pair nor linked: reload the DOE list`);
+        }
+        const at = iso(opts.now ?? new Date());
+        const line = ReviewLineSchema.parse({ at, reviewer, decision, event, id, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }) });
+        await appendLines(reviewLog(at), [line], () => undefined);
+      });
     },
 
     reference() {

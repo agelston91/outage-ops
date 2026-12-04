@@ -1,0 +1,3138 @@
+{
+  "events": [
+    {
+      "area": "Denton, Maryland",
+      "began": "2013-01-07",
+      "began_time": "10:43",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130107-c90284",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-01-07",
+      "restored_time": "10:43",
+      "states": [
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Webster County, Iowa",
+      "began": "2013-01-16",
+      "began_time": "07:41",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20130116-0029c4",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2013-01-17",
+      "restored_time": "10:58",
+      "states": [
+        "IA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "San Juan County, New Mexico",
+      "began": "2013-01-16",
+      "began_time": "16:45",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20130116-421ad9",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-01-16",
+      "restored_time": "19:26",
+      "states": [
+        "PR",
+        "NM"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Denton, Maryland",
+      "began": "2013-01-16",
+      "began_time": "14:25",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130116-b94162",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-01-16",
+      "restored_time": "14:25",
+      "states": [
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Elizabeth City, North Carolina",
+      "began": "2013-01-17",
+      "began_time": "20:35",
+      "cause": "equipment",
+      "customers": 12000,
+      "demand_mw": 40,
+      "event_type": "Distribution Interruption",
+      "id": "oe417-20130117-2e3461",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-01-17",
+      "restored_time": "21:20",
+      "states": [
+        "NC"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Northeast Tennessee",
+      "began": "2013-01-17",
+      "began_time": "19:02",
+      "cause": "weather",
+      "customers": 80000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20130117-658af8",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-01-19",
+      "restored_time": "18:00",
+      "states": [
+        "TN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Southwest Virginia, Southern West Virginia",
+      "began": "2013-01-17",
+      "began_time": "18:07",
+      "cause": "weather",
+      "customers": 127000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20130117-abc074",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-01-20",
+      "restored_time": "19:30",
+      "states": [
+        "VA",
+        "WV"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2013-01-20",
+      "began_time": "03:30",
+      "cause": "weather",
+      "customers": 146500,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Wind Storm",
+      "id": "oe417-20130120-5757c8",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-01-23",
+      "restored_time": "06:15",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Tacoma Narrows Crossing, Washington",
+      "began": "2013-01-28",
+      "began_time": "16:46",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20130128-8261ff",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-01-28",
+      "restored_time": "18:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central and Eastern Virginia",
+      "began": "2013-01-31",
+      "began_time": "03:05",
+      "cause": "weather",
+      "customers": 119000,
+      "demand_mw": 188,
+      "event_type": "Severe Weather - Wind Storm",
+      "id": "oe417-20130131-561c24",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-01-31",
+      "restored_time": "04:48",
+      "states": [
+        "VA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Connecticut",
+      "began": "2013-01-31",
+      "began_time": "06:30",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": 75,
+      "event_type": "Severe Weather - Wind Storm",
+      "id": "oe417-20130131-7f619e",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-01-31",
+      "restored_time": "10:00",
+      "states": [
+        "CT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "El Paso, New Mexico",
+      "began": "2013-02-02",
+      "began_time": "21:15",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130202-734b26",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-02-02",
+      "restored_time": "22:15",
+      "states": [
+        "NM"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Cincinnati, Ohio",
+      "began": "2013-02-07",
+      "began_time": "08:32",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130207-4051e0",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-02-07",
+      "restored_time": "09:47",
+      "states": [
+        "OH"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Boston area and Southeast Massachusetts",
+      "began": "2013-02-08",
+      "began_time": "20:55",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter Storm Nemo",
+      "id": "oe417-20130208-3ff028",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-02-12",
+      "restored_time": "04:00",
+      "states": [
+        "MA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central and eastern Massachusetts; Rhode Island",
+      "began": "2013-02-08",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter Storm Nemo",
+      "id": "oe417-20130208-6ec2c7",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-02-11",
+      "restored_time": "20:30",
+      "states": [
+        "MA",
+        "RI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "District of Columbia; Prince George's County Maryland",
+      "began": "2013-02-08",
+      "began_time": "11:38",
+      "cause": "equipment",
+      "customers": 52000,
+      "demand_mw": 140,
+      "event_type": "Equipment Trip & Failure",
+      "id": "oe417-20130208-8eeb8f",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-02-08",
+      "restored_time": "14:17",
+      "states": [
+        "DC",
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "El Paso, New Mexico",
+      "began": "2013-02-09",
+      "began_time": "08:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism; Equipment Fault",
+      "id": "oe417-20130209-abcdb8",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-02-09",
+      "restored_time": "15:00",
+      "states": [
+        "NM"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Puerto Rico",
+      "began": "2013-02-10",
+      "began_time": "19:46",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 350,
+      "event_type": "Generator Trip; Voltage Reduction",
+      "id": "oe417-20130210-5a77a6",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2013-02-10",
+      "restored_time": "20:15",
+      "states": [
+        "PR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Eastern Massachusetts",
+      "began": "2013-02-13",
+      "began_time": "17:39",
+      "cause": "demand",
+      "customers": 1,
+      "demand_mw": 1,
+      "event_type": "Fuel Supply Emergency - Petroleum",
+      "id": "oe417-20130213-657869",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-02-15",
+      "restored_time": "17:50",
+      "states": [
+        "MA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Fort Washington, Maryland",
+      "began": "2013-02-13",
+      "began_time": "09:30",
+      "cause": "vandalism",
+      "customers": 1,
+      "demand_mw": 1,
+      "event_type": "Vandalism",
+      "id": "oe417-20130213-d0ee69",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-02-13",
+      "restored_time": "09:30",
+      "states": [
+        "WA",
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Tuxedo, Maryland",
+      "began": "2013-02-15",
+      "began_time": "00:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130215-da61e3",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-02-15",
+      "restored_time": "00:01",
+      "states": [
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Prince George's County Maryland",
+      "began": "2013-02-16",
+      "began_time": "07:54",
+      "cause": "vandalism",
+      "customers": 1,
+      "demand_mw": 1,
+      "event_type": "Vandalism",
+      "id": "oe417-20130216-58d51b",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-02-16",
+      "restored_time": "07:54",
+      "states": [
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Stockton, California",
+      "began": "2013-02-19",
+      "began_time": "16:01",
+      "cause": "equipment",
+      "customers": 6810,
+      "demand_mw": 13850,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20130219-b184e3",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-02-20",
+      "restored_time": "12:55",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Las Cruces, New Mexico",
+      "began": "2013-02-21",
+      "began_time": "11:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130221-d78f4c",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-02-21",
+      "restored_time": "11:30",
+      "states": [
+        "NM"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Northern Missouri",
+      "began": "2013-02-26",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 56444,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter Storm Nemo",
+      "id": "oe417-20130226-b00ced",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-03-01",
+      "restored_time": "10:00",
+      "states": [
+        "MO"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Tacoma Park, Maryland",
+      "began": "2013-03-03",
+      "began_time": "16:27",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130303-27dcb7",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-03-03",
+      "restored_time": "18:20",
+      "states": [
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Merced County, California",
+      "began": "2013-03-03",
+      "began_time": "06:39",
+      "cause": "equipment",
+      "customers": 58850,
+      "demand_mw": 300,
+      "event_type": "Transmission System Interruption",
+      "id": "oe417-20130303-33be8f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-03-03",
+      "restored_time": "10:29",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Metropolitan area Puerto Rico",
+      "began": "2013-03-04",
+      "began_time": "09:49",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Equipment Failure; Transmission System Interruption",
+      "id": "oe417-20130304-e2b0b4",
+      "nerc": "N/A",
+      "outage": false,
+      "restored": "2013-03-04",
+      "restored_time": "22:00",
+      "states": [
+        "PR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Northwest Virginia",
+      "began": "2013-03-06",
+      "began_time": "08:22",
+      "cause": "weather",
+      "customers": 233000,
+      "demand_mw": 400,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20130306-a4afd7",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-03-07",
+      "restored_time": "10:27",
+      "states": [
+        "VA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "North/Central Alabama; Georgia",
+      "began": "2013-03-18",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 240000,
+      "demand_mw": 800,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130318-140a3d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-03-20",
+      "restored_time": "14:30",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Northeast Florida",
+      "began": "2013-03-18",
+      "began_time": "17:50",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20130318-39865c",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2013-03-18",
+      "restored_time": "18:07",
+      "states": [
+        "FL"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Systemwide Puerto Rico",
+      "began": "2013-03-18",
+      "began_time": "05:21",
+      "cause": "equipment",
+      "customers": 262937,
+      "demand_mw": 350,
+      "event_type": "Generator Trip; Load Shed",
+      "id": "oe417-20130318-cdeca4",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2013-03-18",
+      "restored_time": "05:41",
+      "states": [
+        "PR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Connecticut",
+      "began": "2013-03-23",
+      "began_time": "07:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130323-9e94bd",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-03-23",
+      "restored_time": "09:00",
+      "states": [
+        "CT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Western Massachusetts",
+      "began": "2013-03-27",
+      "began_time": "10:25",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130327-3451fd",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-03-27",
+      "restored_time": "12:19",
+      "states": [
+        "MA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Wilmington, Delaware",
+      "began": "2013-03-28",
+      "began_time": "13:01",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130328-039c3f",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-03-28",
+      "restored_time": "13:02",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Maryland",
+      "began": "2013-03-29",
+      "began_time": "10:16",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20130329-1fc08b",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-03-29",
+      "restored_time": "10:17",
+      "states": [
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Connecticut",
+      "began": "2013-04-01",
+      "began_time": "08:40",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism - Copper Wire Theft",
+      "id": "oe417-20130401-f6b652",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-04-01",
+      "restored_time": "08:41",
+      "states": [
+        "CT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Colorado Springs, Colorado",
+      "began": "2013-04-03",
+      "began_time": "11:05",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage; Vandalism",
+      "id": "oe417-20130403-347f21",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-04-03",
+      "restored_time": "14:00",
+      "states": [
+        "CO"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Delaware City, Delaware",
+      "began": "2013-04-09",
+      "began_time": "11:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130409-e87a86",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-04-09",
+      "restored_time": "11:31",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "California",
+      "began": "2013-04-16",
+      "began_time": "01:47",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": null,
+      "event_type": "Loss of Part of a High Voltage Substation, Physical Attack",
+      "id": "oe417-20130416-cc2b5b",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-04-18",
+      "restored_time": "15:25",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Colbert Steam Plant in Cherokee, Alabama",
+      "began": "2013-04-17",
+      "began_time": "15:36",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20130417-575c9d",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2013-04-17",
+      "restored_time": "16:53",
+      "states": [
+        "AL"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Southeast Michigan, Michigan",
+      "began": "2013-04-18",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 99188,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Storms and Wind",
+      "id": "oe417-20130418-971091",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-04-21",
+      "restored_time": "03:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "East Tennessee",
+      "began": "2013-04-21",
+      "began_time": "02:11",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20130421-39fe2a",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2013-04-21",
+      "restored_time": "12:30",
+      "states": [
+        "TN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "South of Humboldt, California",
+      "began": "2013-04-23",
+      "began_time": "00:49",
+      "cause": "equipment",
+      "customers": 1,
+      "demand_mw": 80,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20130423-94f835",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-04-23",
+      "restored_time": "04:04",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2013-04-23",
+      "began_time": "11:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130423-ebf9f2",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-04-23",
+      "restored_time": "11:01",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Sunol, California",
+      "began": "2013-04-25",
+      "began_time": "16:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20130425-efe79b",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-04-26",
+      "restored_time": "10:55",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Northeast Colorado",
+      "began": "2013-05-01",
+      "began_time": "09:22",
+      "cause": "equipment",
+      "customers": 35230,
+      "demand_mw": 123,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20130501-214b7a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-05-01",
+      "restored_time": "09:24",
+      "states": [
+        "CO"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Unknown",
+      "began": "2013-05-02",
+      "began_time": "06:52",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20130502-2e7207",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-05-02",
+      "restored_time": "10:07",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Alberta, Canada; Washington State",
+      "began": "2013-05-09",
+      "began_time": "13:21",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20130509-dd2d38",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-05-09",
+      "restored_time": "16:21",
+      "states": [
+        "WA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central California",
+      "began": "2013-05-13",
+      "began_time": "12:52",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 176,
+      "event_type": "Fuel Supply Emergency - Hydro",
+      "id": "oe417-20130513-06d4d4",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "New Hampshire",
+      "began": "2013-05-14",
+      "began_time": "10:25",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130514-1e52e0",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-05-14",
+      "restored_time": "11:42",
+      "states": [
+        "NH"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Portland, Oregon",
+      "began": "2013-05-14",
+      "began_time": "00:01",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism/Theft",
+      "id": "oe417-20130514-abd8eb",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-05-14",
+      "restored_time": "13:59",
+      "states": [
+        "OR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Wilmington, Delaware",
+      "began": "2013-05-15",
+      "began_time": "14:11",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130515-c73e3a",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-05-15",
+      "restored_time": "14:12",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Newcastle, Delaware",
+      "began": "2013-05-17",
+      "began_time": "08:35",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130517-b08be3",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-05-17",
+      "restored_time": "08:36",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Gonzales Area Louisiana",
+      "began": "2013-05-20",
+      "began_time": "17:22",
+      "cause": "equipment",
+      "customers": 21800,
+      "demand_mw": 103,
+      "event_type": "Generator Trip; Load Shed 100+ MW",
+      "id": "oe417-20130520-549c7d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-05-20",
+      "restored_time": "21:09",
+      "states": [
+        "LA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Moore, Oklahoma",
+      "began": "2013-05-20",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 41306,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Tornados",
+      "id": "oe417-20130520-7dddcb",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2013-05-22",
+      "restored_time": "17:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "System wide Puerto Rico",
+      "began": "2013-05-22",
+      "began_time": "10:51",
+      "cause": "demand",
+      "customers": 197287,
+      "demand_mw": 280,
+      "event_type": "System Wide Voltage Reduction",
+      "id": "oe417-20130522-42e321",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2013-05-22",
+      "restored_time": "10:57",
+      "states": [
+        "PR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Maine",
+      "began": "2013-05-28",
+      "began_time": "13:00",
+      "cause": "vandalism",
+      "customers": null,
+      "customers_text": "None",
+      "demand_mw": null,
+      "demand_text": "None",
+      "event_type": "Vandalism/Theft",
+      "id": "oe417-20130528-310dc6",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-05-28",
+      "restored_time": "18:00",
+      "states": [
+        "ME"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central and Eastern New York",
+      "began": "2013-05-29",
+      "began_time": "20:58",
+      "cause": "weather",
+      "customers": 61795,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130529-4e22f4",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-05-31",
+      "restored_time": "14:53",
+      "states": [
+        "NY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Wilmington, Delaware",
+      "began": "2013-05-29",
+      "began_time": "09:52",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism/Theft",
+      "id": "oe417-20130529-735942",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-05-29",
+      "restored_time": "09:53",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Henrico County, Virginia",
+      "began": "2013-05-29",
+      "began_time": "00:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20130529-e052e1",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2013-05-29",
+      "restored_time": "00:02",
+      "states": [
+        "VA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Saranac, New York",
+      "began": "2013-05-30",
+      "began_time": "10:15",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20130530-2731c5",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-05-30",
+      "restored_time": "10:16",
+      "states": [
+        "NY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Maumelle, Arkansas",
+      "began": "2013-05-31",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Lightning",
+      "id": "oe417-20130531-31e930",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2013-05-31",
+      "restored_time": "01:30",
+      "states": [
+        "AR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Southeast Kansas, Northeast Oklahoma",
+      "began": "2013-05-31",
+      "began_time": "19:07",
+      "cause": "equipment",
+      "customers": 6300,
+      "demand_mw": 102,
+      "event_type": "Transmission System Interruption",
+      "id": "oe417-20130531-7dfc8d",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2013-06-01",
+      "restored_time": "14:15",
+      "states": [
+        "KS",
+        "OK"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "El Reno, S. Oklahoma City, Oklahoma",
+      "began": "2013-05-31",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 127000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Tornados",
+      "id": "oe417-20130531-83a3e1",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2013-06-04",
+      "restored_time": "10:30",
+      "states": [
+        "OK"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "St. Louis Metro Area Missouri",
+      "began": "2013-05-31",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 100000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130531-da9575",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-06-01",
+      "restored_time": "20:00",
+      "states": [
+        "MO"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Alberta, Canada",
+      "began": "2013-06-03",
+      "began_time": "12:50",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20130603-f4a45e",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-06-03",
+      "restored_time": "13:36",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Central and Eastern North Carolina",
+      "began": "2013-06-13",
+      "began_time": "17:45",
+      "cause": "weather",
+      "customers": 53000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130613-021a56",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-06-14",
+      "restored_time": "18:30",
+      "states": [
+        "NC"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Southern Company Territory",
+      "began": "2013-06-13",
+      "began_time": "20:47",
+      "cause": "weather",
+      "customers": 165798,
+      "demand_mw": 550,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130613-12c5f3",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-06-14",
+      "restored_time": "22:47",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Western Piedmont North Carolina",
+      "began": "2013-06-13",
+      "began_time": "13:17",
+      "cause": "weather",
+      "customers": 175000,
+      "demand_mw": 1000,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130613-4bc074",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-06-14",
+      "restored_time": "17:35",
+      "states": [
+        "NC"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Ohio; Virginia; West Virginia",
+      "began": "2013-06-13",
+      "began_time": "15:20",
+      "cause": "weather",
+      "customers": 90247,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130613-80e96e",
+      "nerc": "RFC; SERC",
+      "outage": true,
+      "restored": "2013-06-14",
+      "restored_time": "21:10",
+      "states": [
+        "OH",
+        "VA",
+        "WV"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Richmond Metro area, Virginia",
+      "began": "2013-06-13",
+      "began_time": "16:08",
+      "cause": "weather",
+      "customers": 283000,
+      "demand_mw": 900,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130613-a0d2b1",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-06-14",
+      "restored_time": "17:16",
+      "states": [
+        "VA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "District of Columbia; Maryland",
+      "began": "2013-06-13",
+      "began_time": "15:30",
+      "cause": "equipment",
+      "customers": 40000,
+      "demand_mw": 700,
+      "event_type": "Loss of 300+ MW Load; Severe Weather - Thunderstorms",
+      "id": "oe417-20130613-c928ae",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-06-13",
+      "restored_time": "16:00",
+      "states": [
+        "DC",
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Hillsborough County Florida",
+      "began": "2013-06-17",
+      "began_time": "16:17",
+      "cause": "demand",
+      "customers": 37,
+      "demand_mw": 180,
+      "event_type": "Load Shed of 100+ MW Under Emergency Operational Policy",
+      "id": "oe417-20130617-ef01d4",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2013-06-17",
+      "restored_time": "18:49",
+      "states": [
+        "FL"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Wyoming",
+      "began": "2013-06-18",
+      "began_time": "15:51",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 6,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20130618-be8ab5",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-06-18",
+      "restored_time": "16:23",
+      "states": [
+        "WY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Alberta, Canada",
+      "began": "2013-06-19",
+      "began_time": "19:57",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20130619-425774",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-06-19",
+      "restored_time": "20:09",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Richie Station (No. 123), Maryland",
+      "began": "2013-06-20",
+      "began_time": "18:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130620-b0c014",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-06-21",
+      "restored_time": "10:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Pahrump Nevada",
+      "began": "2013-06-21",
+      "began_time": "07:40",
+      "cause": "vandalism",
+      "customers": 1100,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism & Sabotage",
+      "id": "oe417-20130621-15adc5",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-06-21",
+      "restored_time": "12:14",
+      "states": [
+        "NV"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Minnesota",
+      "began": "2013-06-21",
+      "began_time": "03:00",
+      "cause": "weather",
+      "customers": 193000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hailstorm",
+      "id": "oe417-20130621-22ac60",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2013-06-26",
+      "restored_time": "12:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Minneapolis/St. Paul area Minnesota",
+      "began": "2013-06-21",
+      "began_time": "17:39",
+      "cause": "weather",
+      "customers": 400000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hailstorm",
+      "id": "oe417-20130621-817d6d",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2013-06-24",
+      "restored_time": "06:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Michigan, Iowa",
+      "began": "2013-06-21",
+      "began_time": "08:31",
+      "cause": "cyber",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Cyber Attack",
+      "id": "oe417-20130621-9d6a4c",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2013-10-30",
+      "restored_time": "14:09",
+      "states": [
+        "MI",
+        "IA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "New Castle Delaware",
+      "began": "2013-06-21",
+      "began_time": "23:14",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130621-df91f0",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-06-21",
+      "restored_time": "23:15",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Medford Oregon",
+      "began": "2013-06-22",
+      "began_time": "04:59",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130622-d3c2d7",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-06-22",
+      "restored_time": "21:28",
+      "states": [
+        "OR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Eastern Montana",
+      "began": "2013-06-22",
+      "began_time": "16:12",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20130622-e0ac3c",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-06-22",
+      "restored_time": "17:45",
+      "states": [
+        "MT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central Coast California",
+      "began": "2013-06-23",
+      "began_time": "21:20",
+      "cause": "weather",
+      "customers": 148000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Fog",
+      "id": "oe417-20130623-2cb39a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-06-24",
+      "restored_time": "01:35",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Indiana",
+      "began": "2013-06-24",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 86615,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130624-74e86d",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-06-26",
+      "restored_time": "17:00",
+      "states": [
+        "IN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Illinois",
+      "began": "2013-06-24",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 283451,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130624-b7f13f",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-06-25",
+      "restored_time": "17:46",
+      "states": [
+        "IL"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Richie Substation,Seat Pleasant, Maryland",
+      "began": "2013-06-27",
+      "began_time": "01:10",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130627-950db7",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-06-27",
+      "restored_time": "02:45",
+      "states": [
+        "MD"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "South Eastern Michigan",
+      "began": "2013-06-27",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 138000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130627-af01a7",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-06-28",
+      "restored_time": "00:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Los Angeles and Orange Counties, California",
+      "began": "2013-06-28",
+      "began_time": "18:02",
+      "cause": "equipment",
+      "customers": 65255,
+      "demand_mw": 240,
+      "event_type": "Equipment Failure",
+      "id": "oe417-20130628-42085c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-06-28",
+      "restored_time": "20:46",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "New Castle Delaware",
+      "began": "2013-06-28",
+      "began_time": "17:14",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130628-6f2044",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-06-28",
+      "restored_time": "17:15",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Vermont",
+      "began": "2013-06-28",
+      "began_time": "13:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130628-81fb77",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-06-28",
+      "restored_time": "13:01",
+      "states": [
+        "VT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Alberta, Canada",
+      "began": "2013-07-02",
+      "began_time": "14:20",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 200,
+      "event_type": "Load Shed 100+MW",
+      "id": "oe417-20130702-539682",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-07-05",
+      "restored_time": "15:30",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Sacramento California",
+      "began": "2013-07-03",
+      "began_time": "09:34",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20130703-d64553",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-07-03",
+      "restored_time": "10:52",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "System-wide Puerto Rico",
+      "began": "2013-07-03",
+      "began_time": "12:04",
+      "cause": "demand",
+      "customers": 393000,
+      "demand_mw": 480,
+      "event_type": "Voltage Reduction; Line and Generator Trip",
+      "id": "oe417-20130703-e7f1c5",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2013-07-03",
+      "restored_time": "12:48",
+      "states": [
+        "PR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "California",
+      "began": "2013-07-05",
+      "began_time": "00:05",
+      "cause": "vandalism",
+      "customers": 2500,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130705-0a89a7",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-07-05",
+      "restored_time": "01:51",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "AEP Ohio Power Footprint",
+      "began": "2013-07-10",
+      "began_time": "17:30",
+      "cause": "weather",
+      "customers": 122314,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130710-493461",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-07-11",
+      "restored_time": "20:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Boston, Massachusetts",
+      "began": "2013-07-10",
+      "began_time": "14:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Copper Theft",
+      "id": "oe417-20130710-5b345e",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-07-10",
+      "restored_time": "14:45",
+      "states": [
+        "MA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Arizona",
+      "began": "2013-07-11",
+      "began_time": "23:20",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": 455,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130711-bf1a0c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-07-14",
+      "restored_time": "15:22",
+      "states": [
+        "AZ"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Washington",
+      "began": "2013-07-12",
+      "began_time": "10:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130712-f4ee2d",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-07-12",
+      "restored_time": "10:01",
+      "states": [
+        "WA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Holtsville, New York",
+      "began": "2013-07-17",
+      "began_time": "15:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 417,
+      "event_type": "Fuel Supply Emergency (Natural Gas)",
+      "id": "oe417-20130717-9efdb4",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-07-19",
+      "restored_time": "06:45",
+      "states": [
+        "NY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Upstate New York",
+      "began": "2013-07-18",
+      "began_time": "11:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Public Appeal - Heatwave",
+      "id": "oe417-20130718-066e9c",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-07-19",
+      "restored_time": "17:30",
+      "states": [
+        "NY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Utah",
+      "began": "2013-07-18",
+      "began_time": "03:15",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130718-30e975",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-07-18",
+      "restored_time": "03:59",
+      "states": [
+        "UT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Southern Orange County California",
+      "began": "2013-07-18",
+      "began_time": "23:45",
+      "cause": "equipment",
+      "customers": 123000,
+      "demand_mw": 200,
+      "event_type": "Equipment Failure",
+      "id": "oe417-20130718-466933",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-07-19",
+      "restored_time": "10:05",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "New York",
+      "began": "2013-07-19",
+      "began_time": "22:30",
+      "cause": "weather",
+      "customers": 74300,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130719-41a8d4",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-07-21",
+      "restored_time": "20:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Michigan",
+      "began": "2013-07-19",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 156627,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130719-a0c889",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-07-20",
+      "restored_time": "09:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "California",
+      "began": "2013-07-22",
+      "began_time": "07:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130722-8315a9",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-07-22",
+      "restored_time": "15:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Tulsa, Oklahoma",
+      "began": "2013-07-23",
+      "began_time": "23:38",
+      "cause": "weather",
+      "customers": 92748,
+      "demand_mw": 500,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130723-4bcb5b",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2013-07-25",
+      "restored_time": "04:30",
+      "states": [
+        "OK"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Polk Substation, Tacoma Washington",
+      "began": "2013-07-25",
+      "began_time": "13:10",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130725-7b82cb",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-07-25",
+      "restored_time": "13:15",
+      "states": [
+        "WA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Daytona Beach Florida",
+      "began": "2013-08-01",
+      "began_time": "23:19",
+      "cause": "equipment",
+      "customers": 104498,
+      "demand_mw": 297,
+      "event_type": "Loss of 300+ MW Load",
+      "id": "oe417-20130801-55e551",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2013-08-02",
+      "restored_time": "00:49",
+      "states": [
+        "FL"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Newburgh, New York",
+      "began": "2013-08-01",
+      "began_time": "11:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Copper Theft",
+      "id": "oe417-20130801-5cd240",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-08-01",
+      "restored_time": "16:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Western British Columbia",
+      "began": "2013-08-01",
+      "began_time": "18:54",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 420,
+      "event_type": "Electrical System Separation (Islanding",
+      "id": "oe417-20130801-dd4ef8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-08-01",
+      "restored_time": "19:37",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Utah",
+      "began": "2013-08-04",
+      "began_time": "03:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20130804-230bcd",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-08-04",
+      "restored_time": "04:00",
+      "states": [
+        "UT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Vancouver, British Columbia",
+      "began": "2013-08-05",
+      "began_time": "18:35",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Electrical System Separation (Islanding); Severe Weather",
+      "id": "oe417-20130805-9005b4",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-08-05",
+      "restored_time": "18:45",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Holloman Air Force Base, New Mexico",
+      "began": "2013-08-06",
+      "began_time": "16:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130806-91524f",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-08-06",
+      "restored_time": "17:32",
+      "states": [
+        "NM"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Green Bay, Wisconsin",
+      "began": "2013-08-07",
+      "began_time": "07:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Emergency (Natural Gas & Fuel Oil)",
+      "id": "oe417-20130807-213d21",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2013-08-07",
+      "restored_time": "09:14",
+      "states": [
+        "WI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Arlington, Oregon",
+      "began": "2013-08-07",
+      "began_time": "14:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130807-646a8a",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-08-08",
+      "restored_time": "13:00",
+      "states": [
+        "OR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Eastern Central Wisconsin",
+      "began": "2013-08-07",
+      "began_time": "00:15",
+      "cause": "weather",
+      "customers": 51160,
+      "demand_mw": 220,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130807-8c8d8b",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2013-08-07",
+      "restored_time": "21:27",
+      "states": [
+        "WI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Portland, Oregon",
+      "began": "2013-08-12",
+      "began_time": "11:55",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20130812-ca6a84",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-08-12",
+      "restored_time": "11:59",
+      "states": [
+        "OR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Houston Service Area Texas",
+      "began": "2013-08-16",
+      "began_time": "16:58",
+      "cause": "weather",
+      "customers": 219681,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130816-3583ce",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2013-08-17",
+      "restored_time": "23:58",
+      "states": [
+        "TX"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central California",
+      "began": "2013-08-19",
+      "began_time": "19:06",
+      "cause": "weather",
+      "customers": 124000,
+      "demand_mw": 685,
+      "event_type": "Severe Weather - Lightning Strike",
+      "id": "oe417-20130819-3a0457",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-08-20",
+      "restored_time": "06:02",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Cabot, Arkansas",
+      "began": "2013-08-21",
+      "began_time": "14:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Sabotage",
+      "id": "oe417-20130821-e3306e",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2013-08-21",
+      "restored_time": "14:01",
+      "states": [
+        "AR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Gila River, Arizona",
+      "began": "2013-08-22",
+      "began_time": "08:40",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Sabotage",
+      "id": "oe417-20130822-2a9844",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-08-22",
+      "restored_time": "11:49",
+      "states": [
+        "AZ"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "New Castle, Delaware",
+      "began": "2013-08-22",
+      "began_time": "12:55",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130822-c03235",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-08-22",
+      "restored_time": "14:45",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "New Castle, Delaware",
+      "began": "2013-08-23",
+      "began_time": "07:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130823-c00b1c",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-08-23",
+      "restored_time": "07:31",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Tacoma Washington",
+      "began": "2013-08-26",
+      "began_time": "20:15",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130826-e51e57",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-08-26",
+      "restored_time": "20:16",
+      "states": [
+        "WA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Sweetwater County Wyoming",
+      "began": "2013-08-28",
+      "began_time": "09:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130828-0c1466",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-08-28",
+      "restored_time": "09:31",
+      "states": [
+        "WY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Ashland, Wisconsin",
+      "began": "2013-08-29",
+      "began_time": "14:57",
+      "cause": "equipment",
+      "customers": 7000,
+      "demand_mw": 15,
+      "event_type": "Electrical System Separation (Islanding); Severe Weather",
+      "id": "oe417-20130829-cda309",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2013-08-29",
+      "restored_time": "15:29",
+      "states": [
+        "WI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Joplin, Missouri",
+      "began": "2013-08-29",
+      "began_time": "09:50",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Vandalism",
+      "id": "oe417-20130829-d71dad",
+      "nerc": "N/A",
+      "outage": false,
+      "restored": "2013-08-29",
+      "restored_time": "09:50",
+      "states": [
+        "MO"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Entire ComEd territory Illinois",
+      "began": "2013-08-30",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 157000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130830-d511ea",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-08-31",
+      "restored_time": "01:30",
+      "states": [
+        "IL"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Erie, Pennsylvania",
+      "began": "2013-09-10",
+      "began_time": "17:42",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 105,
+      "event_type": "Load Shed of 100+ MW",
+      "id": "oe417-20130910-2e9b1b",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-09-11",
+      "restored_time": "00:02",
+      "states": [
+        "PA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2013-09-11",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": 400,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20130911-68504d",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-09-15",
+      "restored_time": "16:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Cabot Arkansas",
+      "began": "2013-09-29",
+      "began_time": "00:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physcial Attack; Sabotage",
+      "id": "oe417-20130929-69e6d6",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2013-09-29",
+      "restored_time": "01:00",
+      "states": [
+        "AR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Jacksonville, Arkansas",
+      "began": "2013-10-06",
+      "began_time": "07:25",
+      "cause": "vandalism",
+      "customers": 9200,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20131006-a79ad0",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2013-10-06",
+      "restored_time": "09:15",
+      "states": [
+        "AR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Keo, Arkansas",
+      "began": "2013-10-11",
+      "began_time": "14:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20131011-b88827",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2013-10-11",
+      "restored_time": "18:30",
+      "states": [
+        "AR"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Roxboro Plant, North Carolina",
+      "began": "2013-10-16",
+      "began_time": "11:15",
+      "cause": "cyber",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Cyber Event with Potential to Cause Impact",
+      "id": "oe417-20131016-d91675",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2013-10-16",
+      "restored_time": "18:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "California",
+      "began": "2013-10-19",
+      "began_time": "14:32",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20131019-ee3fd6",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-10-19",
+      "restored_time": "22:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Location Unknown",
+      "began": "2013-10-21",
+      "began_time": "05:18",
+      "cause": "equipment",
+      "customers": 433,
+      "demand_mw": 115,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20131021-30b59f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-10-21",
+      "restored_time": "05:33",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Arizona",
+      "began": "2013-10-26",
+      "began_time": "07:13",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20131026-344b99",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-10-26",
+      "restored_time": "07:14",
+      "states": [
+        "AZ"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Houston, Texas",
+      "began": "2013-10-27",
+      "began_time": "04:27",
+      "cause": "weather",
+      "customers": 171117,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hail Storm",
+      "id": "oe417-20131027-605be2",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2013-10-27",
+      "restored_time": "22:27",
+      "states": [
+        "TX"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Wilmington, Delaware",
+      "began": "2013-11-01",
+      "began_time": "13:26",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack - Vandalism",
+      "id": "oe417-20131101-3e4885",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-11-01",
+      "restored_time": "13:27",
+      "states": [
+        "DE"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "King, Whatcom, and Skagit, Washington",
+      "began": "2013-11-02",
+      "began_time": "00:00",
+      "cause": "weather",
+      "customers": 105000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Heavy Winds",
+      "id": "oe417-20131102-3222fb",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-11-04",
+      "restored_time": "06:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Salt Lake City, Utah",
+      "began": "2013-11-02",
+      "began_time": "08:25",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack - Vandalism",
+      "id": "oe417-20131102-84abba",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-11-02",
+      "restored_time": "08:26",
+      "states": [
+        "UT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Connecicut",
+      "began": "2013-11-04",
+      "began_time": "09:04",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack - Vandalism",
+      "id": "oe417-20131104-9eb14e",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2013-11-04",
+      "restored_time": "09:05",
+      "states": [],
+      "year": 2013
+    },
+    {
+      "area": "Indiana",
+      "began": "2013-11-05",
+      "began_time": "10:10",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20131105-760651",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2013-11-07",
+      "restored_time": "10:10",
+      "states": [
+        "IN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Valle, California",
+      "began": "2013-11-12",
+      "began_time": "14:04",
+      "cause": "equipment",
+      "customers": 48400,
+      "demand_mw": 55,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20131112-8e7637",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-11-12",
+      "restored_time": "14:05",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Eastern Central New Mexico",
+      "began": "2013-11-12",
+      "began_time": "09:14",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Loss of Power from Wholesale Provider; Major Distribution Disruption",
+      "id": "oe417-20131112-f7b592",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2013-11-12",
+      "restored_time": "10:30",
+      "states": [
+        "NM"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Salt Lake County, Utah",
+      "began": "2013-11-16",
+      "began_time": "15:15",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack - Vandalism",
+      "id": "oe417-20131116-af5f16",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-11-16",
+      "restored_time": "15:16",
+      "states": [
+        "UT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Entire Lower Peninsula Michigan",
+      "began": "2013-11-17",
+      "began_time": "16:45",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20131117-1c9c83",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-11-21",
+      "restored_time": "16:45",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Entire ComEd Territory Illinois",
+      "began": "2013-11-17",
+      "began_time": "14:31",
+      "cause": "weather",
+      "customers": 190000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20131117-720be4",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-11-17",
+      "restored_time": "22:30",
+      "states": [
+        "IL"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central Missouri, Central Illinois",
+      "began": "2013-11-17",
+      "began_time": "12:35",
+      "cause": "weather",
+      "customers": 200000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Tornadoes",
+      "id": "oe417-20131117-827008",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-11-20",
+      "restored_time": "11:00",
+      "states": [
+        "MO",
+        "IL"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central Indiana",
+      "began": "2013-11-17",
+      "began_time": "16:47",
+      "cause": "weather",
+      "customers": 61705,
+      "demand_mw": 535,
+      "event_type": "Severe Weather - Tornadoes",
+      "id": "oe417-20131117-8cd654",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-11-20",
+      "restored_time": "11:59",
+      "states": [
+        "IN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Rochelle, Indiana",
+      "began": "2013-11-17",
+      "began_time": "12:35",
+      "cause": "demand",
+      "customers": 7500,
+      "demand_mw": 38,
+      "event_type": "System-wide voltage reductions of 3 percent or more",
+      "id": "oe417-20131117-8ee573",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-11-17",
+      "restored_time": "13:40",
+      "states": [
+        "IN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Michigan",
+      "began": "2013-11-17",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 325325,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Ice and Snow Storm",
+      "id": "oe417-20131117-91dbd2",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-11-20",
+      "restored_time": "18:54",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "North Central Indiana",
+      "began": "2013-11-17",
+      "began_time": "13:06",
+      "cause": "weather",
+      "customers": 75065,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20131117-9ed432",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-11-20",
+      "restored_time": "13:06",
+      "states": [
+        "IN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Indiana, Michigan",
+      "began": "2013-11-17",
+      "began_time": "16:19",
+      "cause": "weather",
+      "customers": 77346,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20131117-c0a339",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-11-18",
+      "restored_time": "18:00",
+      "states": [
+        "IN",
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central Indiana",
+      "began": "2013-11-17",
+      "began_time": "16:47",
+      "cause": "weather",
+      "customers": 61705,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20131117-d87088",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-11-20",
+      "restored_time": "16:47",
+      "states": [
+        "IN"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Salt Lake County Utah",
+      "began": "2013-11-20",
+      "began_time": "03:08",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack - Vandalism",
+      "id": "oe417-20131120-d8b8cb",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-11-20",
+      "restored_time": "03:09",
+      "states": [
+        "UT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Northern California",
+      "began": "2013-11-21",
+      "began_time": "19:45",
+      "cause": "weather",
+      "customers": 89500,
+      "demand_mw": 150,
+      "event_type": "Severe Weather - Wind Storm",
+      "id": "oe417-20131121-cbe881",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-11-22",
+      "restored_time": "03:20",
+      "states": [
+        "CA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Salt Lake County Utah",
+      "began": "2013-11-24",
+      "began_time": "07:38",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack - Vandalism",
+      "id": "oe417-20131124-02c1c1",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-11-24",
+      "restored_time": "07:39",
+      "states": [
+        "UT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Idaho Falls Area Idaho, Utah-Idaho Border Utah",
+      "began": "2013-12-04",
+      "began_time": "05:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 150,
+      "event_type": "Load Shed 100+ MW",
+      "id": "oe417-20131204-ec8a0a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2013-12-04",
+      "restored_time": "16:17",
+      "states": [
+        "ID",
+        "UT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Saratoga, Utah",
+      "began": "2013-12-06",
+      "began_time": "08:47",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack - Vandalism, Theft",
+      "id": "oe417-20131206-a08881",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-12-06",
+      "restored_time": "08:49",
+      "states": [
+        "UT"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Greater Houston, Texas",
+      "began": "2013-12-06",
+      "began_time": "01:51",
+      "cause": "weather",
+      "customers": 881000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Ice/Snow",
+      "id": "oe417-20131206-e9f559",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2013-12-11",
+      "restored_time": "12:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Virginia Service Territory",
+      "began": "2013-12-09",
+      "began_time": "06:54",
+      "cause": "weather",
+      "customers": 88000,
+      "demand_mw": 293,
+      "event_type": "Severe Weather - Ice/Snow",
+      "id": "oe417-20131209-a6f87c",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2013-12-09",
+      "restored_time": "14:22",
+      "states": [
+        "VA"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Arizona",
+      "began": "2013-12-10",
+      "began_time": "01:01",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20131210-2aa9e0",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-12-11",
+      "restored_time": "01:01",
+      "states": [
+        "AZ"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Texas",
+      "began": "2013-12-13",
+      "began_time": "11:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Emergencies (Coal)",
+      "id": "oe417-20131213-8a96d7",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2013-12-27",
+      "restored_time": "11:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Texas",
+      "began": "2013-12-13",
+      "began_time": "11:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Emergencies (Coal)",
+      "id": "oe417-20131213-8a96d7-2",
+      "nerc": "TE",
+      "outage": false,
+      "restored": "2013-12-27",
+      "restored_time": "11:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Michigan",
+      "began": "2013-12-22",
+      "began_time": "06:30",
+      "cause": "weather",
+      "customers": 140735,
+      "demand_mw": 350,
+      "event_type": "Severe Weather - Ice/Snow",
+      "id": "oe417-20131222-39d561",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-12-25",
+      "restored_time": "05:12",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Southern Lower Penninsula, Michigan",
+      "began": "2013-12-22",
+      "began_time": "03:28",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Ice/Snow",
+      "id": "oe417-20131222-a86376",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2013-12-28",
+      "restored_time": "23:45",
+      "states": [
+        "MI"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Frontier/Genesee/Northern New York",
+      "began": "2013-12-22",
+      "began_time": "06:16",
+      "cause": "weather",
+      "customers": 59000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Ice/Snow",
+      "id": "oe417-20131222-fff819",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-12-24",
+      "restored_time": "23:59",
+      "states": [
+        "NY"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Central Maine Maine",
+      "began": "2013-12-23",
+      "began_time": "15:20",
+      "cause": "weather",
+      "customers": 52500,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Ice/Snow",
+      "id": "oe417-20131223-7679b4",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2013-12-25",
+      "restored_time": "11:32",
+      "states": [
+        "ME"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Gilabend Arizona",
+      "began": "2013-12-27",
+      "began_time": "09:43",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20131227-4d96a1",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-12-27",
+      "restored_time": "12:43",
+      "states": [
+        "AZ"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "North of Roosevelt lake Arizona",
+      "began": "2013-12-30",
+      "began_time": "11:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20131230-4d9746",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2014-01-01",
+      "restored_time": "08:00",
+      "states": [
+        "AZ"
+      ],
+      "year": 2013
+    },
+    {
+      "area": "Salt Lake County Utah",
+      "began": "2013-12-30",
+      "began_time": "11:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20131230-c1c4a0",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2013-12-30",
+      "restored_time": "11:01",
+      "states": [
+        "UT"
+      ],
+      "year": 2013
+    }
+  ],
+  "source": {
+    "file": "2013_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "b48fadf55a897dc7056ff6a0f1b704f1e160275f10f4594201615febf8e969a5"
+  },
+  "year": 2013
+}

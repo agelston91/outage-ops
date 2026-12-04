@@ -9,6 +9,9 @@ on:
       - "packages/**"
       - "data/incidents/**"
       - "data/reference/**"
+      # DOE's reports and the review log's links to them (T5.4).
+      - "data/official/**"
+      - "data/reviews/**"
   # Daily, so "Updated" on the site stays current.
   schedule:
     - cron: "41 5 * * *"

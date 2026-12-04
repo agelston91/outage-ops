@@ -1,7 +1,7 @@
 // npm run build:data [-- --data-dir <dir>] [--reference-dir <dir>] [--out-dir <dir>]
 // Builds the files the site reads (docs/DESIGN.md › Files the site reads) from data/incidents/
 // into packages/site/public/data/ (git-ignored). Same incidents and same `now`: same bytes.
-import { mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join, relative, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
@@ -10,6 +10,7 @@ import type { Incident, Place } from "@oo/schema";
 import { isMainModule } from "../main.ts";
 import { listJsonFiles, validateIncidents } from "../validate.ts";
 import { incidentsCsv } from "./csv.ts";
+import { OFFICIAL_FILE, buildOfficialData } from "./official.ts";
 import { formatBytes, measureMapData, scaleLine, scaleWarnings } from "./scale.ts";
 import type { MapDataSize } from "./scale.ts";
 import { buildStats } from "./stats.ts";
@@ -172,8 +173,16 @@ export async function buildSiteData(opts: BuildOptions): Promise<BuildSummary> {
     years.push({ year, count: incidents.length, file });
   }
 
+  // DOE's reports (T5.4), when the import has run: their own files, loaded only when a reader turns their layer on.
+  let official: SiteIndex["official"];
+  if (existsSync(join(opts.dataDir, "official", "oe417"))) {
+    const built = buildOfficialData({ dataDir: opts.dataDir, referenceDir, outDir: opts.outDir, incidents: files.map((f) => f.incident) });
+    warnings.push(...built.warnings);
+    official = { file: OFFICIAL_FILE, events: built.events, linked: built.linked };
+  } else rmSync(join(opts.outDir, "official"), { recursive: true, force: true });
+
   const lastRun = lastIntakeRun(opts.dataDir);
-  const index: SiteIndex = { asOf, total: published.length, years, ...(lastRun ? { lastIntakeRun: lastRun } : {}) };
+  const index: SiteIndex = { asOf, total: published.length, years, ...(lastRun ? { lastIntakeRun: lastRun } : {}), ...(official ? { official } : {}) };
   writeFileSync(join(opts.outDir, "index.json"), pretty(index));
   writeFileSync(join(opts.outDir, "stats.json"), pretty(buildStats(published, ref, asOf)));
   writeFileSync(join(opts.outDir, "retracted.json"), pretty(retractedIncidents(files)));

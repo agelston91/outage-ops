@@ -6,7 +6,7 @@ The outage data is licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/
 - **don't use it commercially**: no ads, paid products or sponsorship built on it.
 - **share alike**: release what you make from it under the same licence.
 
-Coordinates come from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit GeoNames wherever you show them. This page sums the licences up; it isn't legal advice, and the licence texts are what count.
+Coordinates come from [GeoNames](https://www.geonames.org/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): credit GeoNames wherever you show them. The U.S. Department of Energy's DOE-417 reports, below, are public domain and credited to DOE; our links between them and our incidents are CC BY-NC-SA 4.0 like the rest. This page sums the licences up; it isn't legal advice, and the licence texts are what count.
 
 ## Blank, "-" and missing
 

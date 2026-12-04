@@ -1,0 +1,4967 @@
+{
+  "- cyber event (information technology)": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "- failure at high voltage substation or switchyard": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "- failure at high voltage substation or switchyard - other": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "- failure at high voltage substation or switchyard - weather or natural disaster": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "- fuel supply emergency": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "- generator loss or failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "- other": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "- physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- physical attack - generator loss or failure": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "- physical attack - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- physical attack - vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- physical attack - vandalism - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- physical attack - vandalism - suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- physical attack - vandalism - theft - suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- suspicious activity - transmission equipment failure": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "- theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- theft - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- theft - suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- threat of physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- transmission equipment failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "- unknown": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "- unknown - failure at high voltage substation or switchyard": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "- unknown - vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- vandalism - suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- vandalism - theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- vandalism - theft - suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- vandalism - theft - suspicious activity - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "- weather or natural disaster": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "- weather or natural disaster - other": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "actual physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "actual physical attack/vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "actual physical event": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "additional information/comments (limit 250 characters):": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "breaker closed": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "breaker failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "breaker protection cable accidentally cut": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "breakers tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "brush fire/lines loss/transmission emergency declared": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "brush fire/load shedding": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "brush fire/load shedding/implemented emergency alert": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "brush fire/shed firm load": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "ca iso stage 2 -initiated interruption of air conditioner cycling interruptible load program": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "cable failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "cable tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "caiso determined there was inadequate electric resources to serve load. public appeals and a shedding of interruptible and firm load occurred.": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "caiso initiated interruption of interruptible and firm load due to declaration of transmission emergency in southern california": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "cold weather event": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "complete electric system failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "cyber attack": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event (information technology)": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event (information technology); cyber event (operational technology)": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event (operational technology)": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event (operational technology); generator loss or failure": {
+    "cause": "cyber",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "cyber event (operational technology); operator action(s)": {
+    "cause": "cyber",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "cyber event with potential to cause impact": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event; - information technology; - operational technology": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event; - information technology; - operational technology; additional information/comments (limit 250 characters):": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event; - information technology; additional information/comments (limit 250 characters):": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event; - operational technology": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber event; - operational technology; additional information/comments (limit 250 characters):": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "cyber threat from internet": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "declared energy emergency alert 1/heat wave": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "declared energy emergency alert 1/made public appeals": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "declared energy emergency alert 2/heat wave": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "declared energy emergency alert2/heat wave": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "declared stage 1 electric emergency/made public appeal": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "distribution interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "distribution interruption - unknown cause": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "distribution system interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "earthquake": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "earthquakes": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "electric system separation": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electric system separation/severe lightning storms": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical fault at generator": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical separation/load shedding/made public appeal": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system islanding": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation (islanding": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation (islanding)": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation (islanding); severe weather": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation - islanding": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation-islanding": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation/load shedding/ implemented emergency alert/ severe storms": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation/load shedding/ implemented emergency alert/severe storms": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation/severe lightning storms": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "electrical system separation/severe thunderstorms": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "energy deficiency alert": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "equipment failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "equipment failure/made public appeal": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "equipment failure; transmission system interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "equipment faulted": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "equipment malfunction": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "equipment trip & failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "exciter faulted": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "failure at high voltage substation or switchyard": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "failure at high voltage substation or switchyard; additional information/comments (limit 250 characters):": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "failure at high voltage substation or switchyard; operator action(s)": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "failure at high voltage substation or switchyard; weather or natural disaster": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "failure of computer hardware used for monitoring": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "fault at barre substation": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "fault on 138 kv line": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "fault on line": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "faulty switch": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "fire": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "fire/breaker failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "fire/load shedding": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "fire/substation multiple public appeals": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "firm load shed": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "firm system load loss": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "firm system load shed": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "flood": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "flooding and uncontrolled loss": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "forced outage equipment failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "fuel supply - deficiency coal rail transporation interruption": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply - deficiency coal rail transportation interruption": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply curtailed": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply deficiency": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply deficiency (coal)": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply deficiency (hydro)": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply deficiency (natural gas)": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply deficiency (water)": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply deficiency - williams company: event for trans continental gas pipeline": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "fuel supply deficiency/coal rail transportation interruption": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "fuel supply defiency": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergencies (coal)": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergencies, interruption, or deficiency": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergencies, interruption, or deficiency; additional information/comments (limit 250 characters):": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergencies, interruption, or deficiency; generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergencies, interruption, or deficiency; other": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency (natural gas & fuel oil)": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency (natural gas)": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency - coal": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency - hydro": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency - natural gas": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency - petroleum": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency due to severe weather - cold": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency-low coal inventory levels": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency; generator loss or failure": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "fuel supply emergency; weather or natural disaster": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generation inadequacy": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "generation inadequacy/load shed": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "generation inadequacy; load shed": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "generation inadequacy; load shed; electrical system separation (islanding)": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; additional information/comments (limit 250 characters):": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; failure at high voltage substation or switchyard; additional information/comments (limit 250 characters):": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; transmission equipment failure (not including substation or switchyard)": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; transmission equipment failure (not including substation or switchyard); failure at high voltage substation or switchyard": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure; other": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure; transmission equipment failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss or failure; transmission equipment failure; weather or natural disaster": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator loss/voltage reduction": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator trip; load shed": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator trip; load shed 100+ mw": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator trip; voltage reduction": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "generator tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "heat storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "heat wave/potential fire threat/made public appeals": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "heavy rain and wind storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "heavy snow storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "heavy snow, high winds and rain/major distribution system interruption": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "high temperatures/made public appeals": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "high wind gusts": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "high winds - severe storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "high winds and flooding": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "high winds and heavy rains": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "high winds and rain": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "high winds/rain": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "high winds/tornados": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "highwinds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane charley": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane claudette": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane dennis": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane dolly": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane frances": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane gustav": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane humberto": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane ike": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane isabel": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane ivan": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane jeanne": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane katrina": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane katrina disrupted fuel supply in the gulf of mexico. public appeals for conservation were issued.": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane katrina disrupted normal gas allotment through natural gas pipelines (fgt & gulf stream). public appeals for conservation were issued.": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane katrina disrupted normal gas supplies distribution. public appeals for conservation were issued.": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane lily": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane ophelia": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane rita": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane rita disrupted fuel supply in the gulf of mexico. public appeals for conservation were issued.": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane rita disrupted normal gas allotment through natural gas pipelines (fgt & gulf stream). public appeals for conservation were issued.": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "hurricane wilma": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "ice": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "ice storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "ice storm/electrical system separation": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "ice/snow storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "ice/wind storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "inadequate electric resources to serve load": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "inadequate resources": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "indequate electric resources to serve load": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "indequate electric resources to serve load/public appeal": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "interruptible load shed": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "interruptible load shed/made public appeals": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "interruption of firm load": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "interruption of firm power": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "interruption of firm power (unit tripped)": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "islanding": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "lightning": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "lightning stirke/uncontrolled loss of load": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "lightning storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "lightning storms/tripped lines": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "lightning strike": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "lightning struck intertie breaker": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "lightning/transmission equipment damage": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "lines loss/transmission": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "load reduction/public appeals made": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed 100+ mw": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed 100+mw": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed of 100+ mw": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed of 100+ mw under emergency operational policy": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed/ automatic undervoltage relay action": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "load shed/ declared eecp": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed/declared eecp": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed/made public appeals": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shed/made public appeals/rolling blackouts": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "load shed/severe weather - lightning storm": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "load shedding": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shedding of 100 megawatts": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shedding, inadequate electric resources to serve load": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "load shedding/voltage reduction": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "loss of 300+ mw load": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "loss of 300+ mw load; severe weather - thunderstorms": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "loss of load": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "loss of part of a high voltage substation, physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "loss of part of substation": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "loss of power from wholesale provider; major distribution disruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "loss of transmission equipment": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "low flying helicopter": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "made public appeal": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "made public appeal - system drill": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "made public appeal/transmission equipment failure": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "made public appeals": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "made public appeals/heat wave": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "main power transformer failure/voltage reduction/fire": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "major freezing rain and ice storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "major snow storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "major storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "major storms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "major storms/tornadoes": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "major system interruption/load shed": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "major transmission distribution system interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "major transmission line tripped due to lightning strike": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "major wind storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "major windstorm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "natural disaster": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "natural disaster/transmission interruption": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "operational failure of electrical system": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "operational failure/equipment malfunction": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "operational failure; storm damage": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "operator action(s)": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "operator action(s); additional information/comments (limit 250 characters):": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "other": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "other; additional information/comments (limit 250 characters):": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "physcial attack; sabotage": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physcial attack; vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack - sabatoge": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack - suspcious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack - vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack - vandalism, theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - arson; - explosive device; threat of physical attack; vandalism; cyber event; - operational technology": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; - ballistic": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - ballistic; - arson; - explosive device": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - ballistic; - explosive device; vandalism; suspicious activity; - aircraft or unmanned aerial system (uas); - other; generator loss or failure not due to fuel supply interruption or deficiency or transmission failure.; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "weather",
+      "demand",
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - ballistic; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - ballistic; threat of physical attack; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - ballistic; threat of physical attack; vandalism; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - ballistic; vandalism; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - ballistic; vandalism; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - explosive device": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - explosive device; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - explosive device; threat of physical attack; vandalism; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - other; theft; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - other; threat of physical attack; suspicious activity; - other; other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - other; vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - other; vandalism; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; - other; vandalism; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; copper theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; cyber event (information technology)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; cyber event (information technology); cyber event (operational technology)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; cyber event (information technology); cyber event (operational technology); other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; cyber event (operational technology)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; cyber event (operational technology); failure at high voltage substation or switchyard": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "physical attack; cyber event; - operational technology": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; fuel supply emergency": {
+    "cause": "vandalism",
+    "match": [
+      "weather",
+      "demand",
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; suspicious activity; cyber event (information technology); cyber event (operational technology)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; suspicious activity; cyber event (operational technology)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; theft; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; theft; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; theft; suspicious activity; cyber event (operational technology)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; threat of physical attack; vandalism; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; threat of physical attack; vandalism; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; threat of physical attack; vandalism; suspicious activity; - other; failure at high voltage substation or switchyard; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "physical attack; transmission equipment failure": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism & sabotage": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; cyber event (information technology); cyber event (operational technology)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; generator loss or failure": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; suspicious activity; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; theft; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "physical attack; vandalism; theft; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "plant tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "potential physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "public appeal": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "public appeal - heatwave": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "public appeal due to severe weather - cold": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "public appeal to reduce electricity usage": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "public appeal to reduce electricity usage - wild fires": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "public appeal to reduce electricity usage; load shed of 100 mw": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "public appeal to reduce energy usage": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "public appeal to reduce load": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "public appeal/breaker failure and fire": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "public appeals": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "rain and high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "relaying malfunction": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "sabotage": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "sabotage - operator action(s)": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "sabotage; vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "sever weather": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe lightning storms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe snow storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe storm with high wind gusts": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe storms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe storms (3) (many customers experienced multiple outages.)": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe storms with strong winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe thunderstorm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe thunderstorm/ snow/ice storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe thunderstorms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe thunderstorms with strong winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - cold": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - cold front, high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - dust storm; load shed event": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - fog": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - hail storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - hailstorm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - heavy winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - hurricane isaac": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - hurricane sandy": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - ice": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - ice and snow storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - ice/snow": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - lightning": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - lightning strike": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - nor'easter": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - snow/ice": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - storms and wind": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - thunderstorm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - thunderstorms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - thunderstorms/high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - tornadoes": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - tornados": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - ts isaac": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - wind": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - wind & rain": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - wind & storms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - wind storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - winter": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - winter storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather - winter storm nemo": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather- high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather/ tornadoes": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather/distribution interruption": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather/line relayed": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather/public appeals made/voltage reduction": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather/transmisison interruption": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather/transmission fault-units tripped": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather/transmission interruption": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe weather; equipment failure": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe wind storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe windstorm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "severe winter storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "shed firm load": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "shed firm load/ reduced voltage": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "shed firm load/reduced voltage": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "shed firm load/voltage reduction": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "shed interruptible load, wildfire": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "shed load": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "snow and high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "snow storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "storm with high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "strong thunderstorm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "strong thunderstorm/high winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "strong thunderstorms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "strong winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "strong winds, tornadoes": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "substation load interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "suspected cyber attack": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "suspected physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspected physical attack - suspcious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspected physical attack - vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspected sabotage": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspected telecommunications attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - aircraft or unmanned aerial system (uas)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - aircraft or unmanned aerial system (uas); - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - aircraft or unmanned aerial system (uas); - surveillance": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - aircraft or unmanned aerial system (uas); - surveillance; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - aircraft or unmanned aerial system (uas); - trespassing or non-destructive intrusion; - surveillance": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - surveillance": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - surveillance; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - surveillance; cyber event; - information technology; - operational technology; other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - surveillance; other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - trespassing or non-destructive intrusion": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - trespassing or non-destructive intrusion; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "suspicious activity; - trespassing or non-destructive intrusion; cyber event; - operational technology": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "suspicious activity; cyber event (information technology); cyber event (operational technology)": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "suspicious activity; cyber event; - information technology; - operational technology": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "suspicious activity; cyber event; - operational technology": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "suspicious activity; other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "switch error concerning breakers": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "switching failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "system operations": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "system wide voltage reduction": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "system-wide voltage reductions of 3 percent or more": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "theft; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "theft; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "threat of physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "threat of physical attack; suspicious activity; - aircraft or unmanned aerial system (uas); - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "threat of physical attack; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "threat of physical attack; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "threat of physical attack; suspicious activity; - other; cyber event; - operational technology": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "cyber",
+      "unknown"
+    ]
+  },
+  "threat of physical attack; suspicious activity; - other; fuel supply emergencies, interruption, or deficiency; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "weather",
+      "demand",
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "threat of physical attack; suspicious activity; - surveillance; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "threat of physical attack; vandalism; suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "threat of physical attack; vandalism; theft; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "thunderstorms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "thunderstorms/uncontrolled loss of load": {
+    "cause": "weather",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "tornado": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "transformer faulted/unit tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transformer outage": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission disruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission equipment": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission equipment failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission equipment failure (not including substation or switchyard)": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission equipment failure/fire": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission equipment failure/interruptible load shed": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission equipment failure/load shedding": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission equipment/fire": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission equipment/firm system load": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission interruption/distribution interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission level interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission level outage": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission system interruption": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "transmission/distribution interruption; load shed; generation inadequacy": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "trip of a unit": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical depression ike": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical storm bill": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical storm cindy": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical storm ernesto": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical storm fay": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical storm gaston": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical storm hanna": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "tropical storm ida": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "two large units tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "uncontrolled loss": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "uncontrolled loss of 300 megawatts": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "under frequency/load shedding": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "unit shut down": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "unit tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "units tripped": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "unknown": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "unknown *": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "unknown; additional information/comments (limit 250 characters):": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "unknown; cyber event (information technology); cyber event (operational technology)": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "unknown; cyber event (operational technology)": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "unknown; cyber event; - operational technology": {
+    "cause": "cyber",
+    "match": [
+      "cyber",
+      "unknown"
+    ]
+  },
+  "unknown; generator loss or failure": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "unknown; other": {
+    "cause": "unknown",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "planned",
+      "demand",
+      "vandalism",
+      "cyber",
+      "other",
+      "unknown"
+    ]
+  },
+  "unknown; physical attack": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "unknown; suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "unknown; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "unknown; transmission equipment failure (not including substation or switchyard)": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "unknown; weather or natural disaster": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "unknown; weather or natural disaster; additional information/comments (limit 250 characters):": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "unplanned generator outage/high loads made public appeal": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "vandalism": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism - copper wire theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism/ insulators": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "vandalism/theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; equipment fault": {
+    "cause": "vandalism",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "vandalism",
+      "other",
+      "unknown"
+    ]
+  },
+  "vandalism; other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; suspicious activity; - other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; suspicious activity; - other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; suspicious activity; - other; other; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; suspicious activity; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; theft": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; theft; additional information/comments (limit 250 characters):": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; theft; other": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; theft; suspicious activity": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalism; theft; suspicious activity; - trespassing or non-destructive intrusion": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "vandalsim": {
+    "cause": "vandalism",
+    "match": [
+      "vandalism",
+      "unknown"
+    ]
+  },
+  "voltage reduction": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "voltage reduction (system test)": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "voltage reduction due to severe weather - cold": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "voltage reduction/load shed": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "voltage reduction/made public appeal": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "voltage reduction/made public appeal/fuel deficiency": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "voltage reduction/shed load": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "unknown"
+    ]
+  },
+  "voltage reduction; line and generator trip": {
+    "cause": "demand",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "voltage reduction; public appeal due to severe weather - cold": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "voltage reduction; public appeal; load shed 100+mw due to severe weather - cold": {
+    "cause": "demand",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "weather": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "weather or natural disaster": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "weather or natural disaster - other": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "weather or natural disaster; additional information/comments (limit 250 characters):": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "weather or natural disaster; other": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "weather or natural disaster; other; additional information/comments (limit 250 characters):": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "wet snow/winds": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "widespread heat wave/caiso implementation of stage 2 electrical emergency plan": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "widespread heat wave/public appeals made": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "wild fire": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "wild fire – transmission equipment": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "wild land fire": {
+    "cause": "equipment",
+    "match": [
+      "animal",
+      "weather",
+      "equipment",
+      "vehicle",
+      "other",
+      "unknown"
+    ]
+  },
+  "wildfire": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "wildfire/shed interruptible load": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "demand",
+      "other",
+      "unknown"
+    ]
+  },
+  "wind storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "wind storms": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "wind/ice storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "wind/snow storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "windstorm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "winter ice storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "winter snow/ice storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  },
+  "winter storm": {
+    "cause": "weather",
+    "match": [
+      "weather",
+      "other",
+      "unknown"
+    ]
+  }
+}

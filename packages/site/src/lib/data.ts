@@ -2,6 +2,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { readIncidents } from "@oo/pipeline/build/site-data";
+import type { OfficialData } from "@oo/pipeline/build/official";
 import type { IncidentProps, PointCollection, SiteIndex, SiteStats } from "@oo/pipeline/build/types";
 import type { Incident } from "@oo/schema";
 import type { Cause } from "./causes.ts";
@@ -24,6 +25,11 @@ function readBuilt<T>(name: string): T {
 
 export const siteIndex = () => readBuilt<SiteIndex>("index.json");
 export const siteStats = () => readBuilt<SiteStats>("stats.json");
+/** DOE's reports (T5.4), when the build has them. */
+export const officialData = (): OfficialData | undefined => {
+  const official = siteIndex().official;
+  return official ? readBuilt<OfficialData>(official.file) : undefined;
+};
 
 export type ReferenceLabels = {
   agents: Record<string, string>;

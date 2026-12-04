@@ -1,0 +1,422 @@
+{
+  "events": [
+    {
+      "area": "Metropolitan Kansas City Area",
+      "began": "2002-01-29",
+      "cause": "weather",
+      "customers": 270000,
+      "demand_mw": 500,
+      "demand_text": "500-600",
+      "event_type": "Ice Storm",
+      "id": "oe417-20020129-dc980d",
+      "nerc": "SPP",
+      "outage": true,
+      "states": [
+        "KS"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Oklahoma",
+      "began": "2002-01-30",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 1881134,
+      "demand_mw": 500,
+      "event_type": "Ice Storm",
+      "id": "oe417-20020130-0374ea",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2002-02-07",
+      "restored_time": "12:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Missouri",
+      "began": "2002-01-30",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 95000,
+      "demand_mw": 210,
+      "event_type": "Ice Storm",
+      "id": "oe417-20020130-3af30e",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2002-02-10",
+      "restored_time": "21:00",
+      "states": [
+        "MO"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "California",
+      "began": "2002-02-27",
+      "began_time": "10:48",
+      "cause": "equipment",
+      "customers": 255000,
+      "demand_mw": 300,
+      "event_type": "Interruption of Firm Load",
+      "id": "oe417-20020227-a5db6e",
+      "nerc": "WSCC",
+      "outage": true,
+      "restored": "2002-02-27",
+      "restored_time": "11:35",
+      "states": [
+        "CA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Lower Peninsula of Michigan",
+      "began": "2002-03-09",
+      "began_time": "00:00",
+      "cause": "weather",
+      "customers": 190000,
+      "demand_mw": 190,
+      "event_type": "Severe Weather",
+      "id": "oe417-20020309-b4d3fc",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2002-03-11",
+      "restored_time": "12:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Arizona",
+      "began": "2002-04-08",
+      "began_time": "15:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism/ Insulators",
+      "id": "oe417-20020408-44f4eb",
+      "nerc": "WSCC",
+      "outage": false,
+      "restored": "2002-04-09",
+      "states": [
+        "AZ"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "California",
+      "began": "2002-07-09",
+      "began_time": "12:27",
+      "cause": "equipment",
+      "customers": null,
+      "customers_text": "1 PG&E",
+      "demand_mw": 240,
+      "event_type": "Interruption of Firm Power",
+      "id": "oe417-20020709-fcaf2f",
+      "nerc": "WSCC",
+      "outage": true,
+      "restored": "2002-07-09",
+      "restored_time": "19:54",
+      "states": [
+        "CA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "California",
+      "began": "2002-07-19",
+      "began_time": "11:51",
+      "cause": "equipment",
+      "customers": null,
+      "customers_text": "1 PG&E",
+      "demand_mw": 240,
+      "event_type": "Interruption of Firm Power (Unit Tripped)",
+      "id": "oe417-20020719-99ce45",
+      "nerc": "WSCC",
+      "outage": true,
+      "restored": "2002-07-19",
+      "restored_time": "16:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "New York",
+      "began": "2002-07-20",
+      "began_time": "12:40",
+      "cause": "equipment",
+      "customers": 63500,
+      "demand_mw": 278,
+      "event_type": "Fire",
+      "id": "oe417-20020720-fa3ee6",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2002-07-20",
+      "restored_time": "20:12",
+      "states": [
+        "NY"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Illinois",
+      "began": "2002-08-02",
+      "began_time": "12:43",
+      "cause": "equipment",
+      "customers": 53565,
+      "demand_mw": 232,
+      "event_type": "Interruption of Firm Power",
+      "id": "oe417-20020802-a0f854",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2002-08-02",
+      "restored_time": "18:36",
+      "states": [
+        "IL"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Florida",
+      "began": "2002-08-09",
+      "began_time": "08:23",
+      "cause": "equipment",
+      "customers": 25000,
+      "demand_mw": 51,
+      "event_type": "Interruption of Firm Power",
+      "id": "oe417-20020809-35930c",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2002-08-09",
+      "restored_time": "12:13",
+      "states": [
+        "FL"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "California",
+      "began": "2002-08-25",
+      "began_time": "03:41",
+      "cause": "equipment",
+      "customers": null,
+      "customers_text": "1 PG&E",
+      "demand_mw": 120,
+      "event_type": "Interruption of Firm Power",
+      "id": "oe417-20020825-b3fc38",
+      "nerc": "WSCC",
+      "outage": true,
+      "restored": "2002-08-25",
+      "restored_time": "09:17",
+      "states": [
+        "CA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Florida",
+      "began": "2002-08-28",
+      "began_time": "14:09",
+      "cause": "weather",
+      "customers": 25000,
+      "demand_mw": 67.6,
+      "event_type": "Severe Weather",
+      "id": "oe417-20020828-fd60f7",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2002-08-28",
+      "restored_time": "15:38",
+      "states": [
+        "FL"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Coastal Areas of Southern Louisiana",
+      "began": "2002-10-03",
+      "began_time": "03:33",
+      "cause": "weather",
+      "customers": 242910,
+      "demand_mw": null,
+      "event_type": "Hurricane Lily",
+      "id": "oe417-20021003-bef4a4",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2002-10-12",
+      "states": [
+        "LA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Northern and Central California",
+      "began": "2002-11-06",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 939000,
+      "demand_mw": 270,
+      "event_type": "Winter Storm",
+      "id": "oe417-20021106-b9ca3a",
+      "nerc": "WSCC",
+      "outage": true,
+      "restored": "2002-11-10",
+      "states": [
+        "CA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Northport, NY Norwalk, CT",
+      "began": "2002-11-17",
+      "began_time": "15:48",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Cable Tripped",
+      "id": "oe417-20021117-0a88be",
+      "nerc": "NPPC",
+      "outage": false,
+      "states": [
+        "NY",
+        "CT"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Northwest and North Central Connecticut",
+      "began": "2002-11-17",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 224912,
+      "demand_mw": null,
+      "event_type": "Ice Storm",
+      "id": "oe417-20021117-d21e53",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2002-11-21",
+      "restored_time": "08:00",
+      "states": [
+        "CT"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Arkansas",
+      "began": "2002-12-03",
+      "began_time": "18:30",
+      "cause": "weather",
+      "customers": 43000,
+      "demand_mw": null,
+      "event_type": "Ice Storm",
+      "id": "oe417-20021203-71563d",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2002-12-09",
+      "restored_time": "22:30",
+      "states": [
+        "AR"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Northern Virginia to Fredericksburg Staunton to Harrisonburg",
+      "began": "2002-12-11",
+      "began_time": "13:09",
+      "cause": "weather",
+      "customers": 130000,
+      "demand_mw": 63,
+      "event_type": "Winter Storm",
+      "id": "oe417-20021211-40ee92",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2002-12-13",
+      "restored_time": "22:00",
+      "states": [
+        "VA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Northern and Central California",
+      "began": "2002-12-14",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 1500000,
+      "customers_text": "1.5 million",
+      "demand_mw": 180,
+      "event_type": "Winter Storm",
+      "id": "oe417-20021214-81ba5b",
+      "nerc": "WSCC",
+      "outage": true,
+      "restored": "2002-12-19",
+      "restored_time": "16:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Northern and Central California",
+      "began": "2002-12-19",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 385000,
+      "demand_mw": 56,
+      "event_type": "Winter Storm",
+      "id": "oe417-20021219-79d4a3",
+      "nerc": "WSCC",
+      "outage": true,
+      "restored": "2002-12-21",
+      "restored_time": "17:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Eastern Pennsylvania",
+      "began": "2002-12-25",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 106000,
+      "demand_mw": 250,
+      "event_type": "Winter Storm",
+      "id": "oe417-20021225-004251",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2002-12-26",
+      "restored_time": "05:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2002
+    },
+    {
+      "area": "Reading, York, Hanover, Hamburg Pennsylvania",
+      "began": "2002-12-25",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 95630,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20021225-551474",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2002-12-27",
+      "restored_time": "08:30",
+      "states": [
+        "PA"
+      ],
+      "year": 2002
+    }
+  ],
+  "source": {
+    "file": "2002_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "04c56cdd02915f23d6101d8ae50b4d4b73a8c511a26566d831cf6e13f1e1ab87"
+  },
+  "year": 2002
+}

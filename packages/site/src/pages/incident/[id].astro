@@ -4,7 +4,8 @@
 import type { GetStaticPaths } from "astro";
 import type { Incident } from "@oo/schema";
 import Base from "../../layouts/Base.astro";
-import { allIncidents, referenceLabels } from "../../lib/data.ts";
+import { allIncidents, officialData, referenceLabels } from "../../lib/data.ts";
+import { doeFigure, doeWhen, reportsFor } from "../../lib/official.ts";
 import { incidentView } from "../../lib/incident.ts";
 import { href } from "../../lib/url.ts";
 
@@ -15,6 +16,8 @@ const { incident } = Astro.props as { incident: Incident };
 const labels = referenceLabels();
 const view = incidentView(incident, labels);
 const keptPath = incident.merged_into ? `incident/${incident.merged_into}/` : undefined;
+// DOE's reports a person linked to this incident (T5.4), each linked to its row on the year's page.
+const reports = incident.status === "published" ? reportsFor(officialData(), incident.id) : [];
 ---
 
 {
@@ -79,6 +82,28 @@ const keptPath = incident.merged_into ? `incident/${incident.merged_into}/` : un
             }
           </ol>
         </section>
+
+        {
+          reports.length > 0 && (
+            <section aria-labelledby="doe-report" data-testid="doe-report">
+              <h2 id="doe-report">DOE report</h2>
+              <p class="hint">
+                The U.S. Department of Energy's report of a major power disturbance (Form DOE-417) that a person checked
+                this outage was, or was part of. DOE's figures are its own: its customers are everyone affected during the
+                event.
+              </p>
+              {reports.map((e) => (
+                <dl class="facts doe-facts">
+                  <div><dt>Began (DOE)</dt><dd><a href={href(`official/${e.year}/#${e.id}`)}>{doeWhen(e.began, e.began_time)}</a></dd></div>
+                  <div><dt>Area (DOE)</dt><dd>{e.area || "Not given"}</dd></div>
+                  <div><dt>Event type (DOE)</dt><dd>{e.event_type}</dd></div>
+                  <div><dt>Demand loss (DOE)</dt><dd>{doeFigure(e.demand_mw, "MW")}</dd></div>
+                  <div><dt>Customers affected (DOE)</dt><dd>{doeFigure(e.customers, "customers")}</dd></div>
+                </dl>
+              ))}
+            </section>
+          )
+        }
 
         <p class="hint">
           {view.cs1Row !== undefined ? <>From the CyberSquirrel1 archive, row {view.cs1Row}. </> : null}

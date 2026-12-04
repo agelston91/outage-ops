@@ -171,3 +171,34 @@ export const LEAD_STUB = (() => {
     flags: ["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"],
   };
 })();
+
+/**
+ * T5.4: a DOE report and the published incident it may be, in Maine, far from every card, so no other test's merge
+ * list or search meets them. V opens them at the desk and Y links them.
+ */
+export const DOE = {
+  incident: springfieldIncident("20261110-f00006", {
+    date: "2026-11-10",
+    title: "Test fixture: squirrel outage in Bangor",
+    place: { city: "Bangor", region: "ME", country: "US" },
+    geo: { lat: 44.80118, lon: -68.77781, precision: "city", source: "geonames" },
+    sources: [{ url: "https://old.example/bangor", title: "Test fixture: squirrel outage in Bangor" }],
+    origin: "intake",
+    reviewed_by: "Ann",
+    added: "2026-11-10T12:00:00Z",
+    updated: "2026-11-10T12:00:00Z",
+  }),
+  event: {
+    id: "oe417-20261110-0a0a0a",
+    year: 2026,
+    began: "2026-11-10",
+    began_time: "08:50",
+    area: "Maine: Penobscot County;",
+    states: ["ME"],
+    event_type: "Transmission Interruption",
+    cause: "equipment",
+    outage: true,
+    demand_mw: null,
+    customers: 52000,
+  },
+};

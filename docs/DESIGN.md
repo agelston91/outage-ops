@@ -103,6 +103,8 @@ Each agent belongs to exactly one cause in `data/reference/agents.json`, so a sq
 
 **Files the site reads**, rebuilt on every push: `/data/index.json` (as-of date, total, years with counts, last intake run); `/data/years/<YYYY>.geojson`; `/data/stats.json`; `/data/outages.csv` and `/data/outages.geojson`; `/data/retracted.json`; and `/feed.xml` in Phase 5.
 
+**DOE's reports (T5.4)** are kept apart from the outages: `data/raw/oe417/` holds DOE's files as downloaded (with `SHA256SUMS` and `VERSION`), `data/official/oe417/<YYYY>.json` the events read from them (public domain), and the review log's `link` and `dismiss` lines the pairs a person decided. Nothing is written to an incident file. The build writes `/data/official/oe417.json` and `oe417.csv`, which the map's "DOE reports (US)" layer loads only when it is turned on; none of it counts in the index, the stats or `outages.csv`.
+
 ## Risks
 
 | Risk | Mitigation |

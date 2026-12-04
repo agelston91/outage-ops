@@ -1,0 +1,1131 @@
+{
+  "events": [
+    {
+      "area": "Cincinnati, Ohio",
+      "began": "2003-01-25",
+      "began_time": "14:00",
+      "cause": "cyber",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Cyber Threat From Internet",
+      "id": "oe417-20030125-346593",
+      "nerc": "ECAR",
+      "outage": false,
+      "restored": "2003-01-26",
+      "restored_time": "02:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Piedmont, North Carolina",
+      "began": "2003-02-27",
+      "began_time": "11:32",
+      "cause": "weather",
+      "customers": 340000,
+      "customers_text": "over 340,000",
+      "demand_mw": 1000,
+      "event_type": "Winter Ice Storm",
+      "id": "oe417-20030227-691151",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2003-03-01",
+      "restored_time": "08:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Lower Michigan Peninsula",
+      "began": "2003-04-03",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 425000,
+      "demand_mw": 300,
+      "event_type": "Ice Storm",
+      "id": "oe417-20030403-13e3ef",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-04-06",
+      "restored_time": "17:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "New York, Upstate New York",
+      "began": "2003-04-04",
+      "began_time": "03:11",
+      "cause": "weather",
+      "customers": 160000,
+      "demand_mw": 200,
+      "demand_text": "200-250",
+      "event_type": "Severe Storm",
+      "id": "oe417-20030404-5e6a10",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2003-04-05",
+      "restored_time": "14:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Cities of Bryan, College Station and surrounding areas",
+      "began": "2003-04-15",
+      "began_time": "11:00",
+      "cause": "equipment",
+      "customers": 68530,
+      "demand_mw": 212,
+      "event_type": "Relaying Malfunction",
+      "id": "oe417-20030415-a0e41e",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2003-04-15",
+      "restored_time": "14:06",
+      "states": [],
+      "year": 2003
+    },
+    {
+      "area": "County of Waukesha, Wisconsin, Town of Lisbon, Wisconsin",
+      "began": "2003-04-28",
+      "began_time": "15:41",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20030428-664c89",
+      "nerc": "MAIN",
+      "outage": false,
+      "restored": "2003-04-29",
+      "states": [
+        "WI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Piedmont, North and South Carolina",
+      "began": "2003-05-02",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 139000,
+      "demand_mw": 1500,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030502-7aef62",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2003-05-04",
+      "states": [
+        "SC"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Central Georgia, Alabama",
+      "began": "2003-05-02",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "102,842 (Georgia) 12,897 (Alabama)",
+      "demand_mw": 130,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030502-d4c128",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2003-05-03",
+      "restored_time": "08:00",
+      "states": [
+        "GA",
+        "AL"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Upper Michigan Peninsula",
+      "began": "2003-05-15",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 2,
+      "demand_mw": 240,
+      "event_type": "Flood",
+      "id": "oe417-20030515-38f883",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-06-16",
+      "restored_time": "14:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "North Texas",
+      "began": "2003-05-15",
+      "began_time": "02:52",
+      "cause": "equipment",
+      "customers": 192000,
+      "demand_mw": 476,
+      "event_type": "Interruption of Firm Power",
+      "id": "oe417-20030515-53894e",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2003-05-15",
+      "restored_time": "03:29",
+      "states": [
+        "TX"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Idaho",
+      "began": "2003-06-15",
+      "began_time": "15:12",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Public Appeal",
+      "id": "oe417-20030615-27f8e5",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2003-06-16",
+      "restored_time": "17:00",
+      "states": [
+        "ID"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Coastal areas of Southwest Louisiana entire New Orleans metropolitan area",
+      "began": "2003-06-30",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 179299,
+      "demand_mw": null,
+      "event_type": "Tropical Storm Bill",
+      "id": "oe417-20030630-ed3cbf",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2003-06-30",
+      "restored_time": "00:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Phoenix, Arizona",
+      "began": "2003-07-01",
+      "began_time": "15:15",
+      "cause": "equipment",
+      "customers": 47000,
+      "demand_mw": 1000,
+      "event_type": "Breaker Failure",
+      "id": "oe417-20030701-0c9a66",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2003-07-01",
+      "restored_time": "15:50",
+      "states": [
+        "AZ"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northern California",
+      "began": "2003-07-02",
+      "began_time": "13:54",
+      "cause": "equipment",
+      "customers": 1,
+      "demand_mw": 200,
+      "event_type": "Unit Tripped",
+      "id": "oe417-20030702-9ba4f0",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2003-07-02",
+      "restored_time": "15:59",
+      "states": [
+        "CA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Southeast Wisconsin",
+      "began": "2003-07-04",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 52000,
+      "demand_mw": 150,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030704-34358f",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-07-04",
+      "restored_time": "10:00",
+      "states": [
+        "WI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Lower Michigan Peninsula",
+      "began": "2003-07-04",
+      "began_time": "09:00",
+      "cause": "weather",
+      "customers": 131000,
+      "demand_mw": 75,
+      "demand_text": "75-90",
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030704-b3a65e",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-07-06",
+      "restored_time": "16:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Southwest Ohio, portions of Indiana",
+      "began": "2003-07-04",
+      "began_time": "23:41",
+      "cause": "weather",
+      "customers": 55142,
+      "demand_mw": 200,
+      "event_type": "Severe Storms",
+      "id": "oe417-20030704-ed36bf",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-07-06",
+      "restored_time": "21:00",
+      "states": [
+        "OH",
+        "IN"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2003-07-05",
+      "began_time": "03:00",
+      "cause": "weather",
+      "customers": 130000,
+      "demand_mw": 80,
+      "event_type": "Severe Storms",
+      "id": "oe417-20030705-60aace",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-07-05",
+      "restored_time": "07:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2003-07-07",
+      "began_time": "09:00",
+      "cause": "weather",
+      "customers": 72000,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030707-e693aa",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-07-07",
+      "restored_time": "15:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Ohio",
+      "began": "2003-07-08",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 134500,
+      "demand_mw": 11000,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030708-792990",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-07-11",
+      "restored_time": "16:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northern Central and Eastern Virginia",
+      "began": "2003-07-09",
+      "began_time": "17:14",
+      "cause": "weather",
+      "customers": 80000,
+      "demand_mw": 120,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030709-f3fd6c",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2003-07-09",
+      "restored_time": "19:09",
+      "states": [
+        "VA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Texas",
+      "began": "2003-07-15",
+      "began_time": "08:24",
+      "cause": "weather",
+      "customers": 108000,
+      "demand_mw": 230,
+      "demand_text": "230-300",
+      "event_type": "Hurricane Claudette",
+      "id": "oe417-20030715-2e54c5",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2003-07-21",
+      "restored_time": "10:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Pennsylvania",
+      "began": "2003-07-21",
+      "began_time": "17:15",
+      "cause": "weather",
+      "customers": 185000,
+      "demand_mw": 500,
+      "demand_text": "500-1000",
+      "event_type": "Severe Storms",
+      "id": "oe417-20030721-6b0f64",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-07-24",
+      "restored_time": "05:33",
+      "states": [
+        "PA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Arizona",
+      "began": "2003-07-28",
+      "began_time": "18:55",
+      "cause": "equipment",
+      "customers": 90000,
+      "demand_mw": 440,
+      "event_type": "Breaker Closed",
+      "id": "oe417-20030728-4112de",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2003-07-28",
+      "restored_time": "20:35",
+      "states": [
+        "AZ"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Entire Con Edison System (five boroughs of NYC and Westchester County)",
+      "began": "2003-08-14",
+      "began_time": "16:11",
+      "cause": "unknown",
+      "customers": 3125350,
+      "demand_mw": 11202,
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-061ccb",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2003-08-15",
+      "restored_time": "21:03",
+      "states": [
+        "NY"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Geographic areas for MISO Reliability Coordination footprint: Michigan and Ohio",
+      "began": "2003-08-14",
+      "cause": "unknown",
+      "customers": null,
+      "demand_mw": null,
+      "demand_text": "Approx. 18,500 MW, in MISO area: First Energy 7,500 Detroit Edison 9,200 Consumers Energy 1,800",
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-0a52b9",
+      "nerc": "ECAR",
+      "outage": true,
+      "states": [
+        "MI",
+        "OH"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "New York- Buffalo to Albany; Ontario, Canada to Pennsylvania",
+      "began": "2003-08-14",
+      "began_time": "16:10",
+      "cause": "unknown",
+      "customers": 840137,
+      "demand_mw": null,
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-4038eb",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2003-08-14",
+      "restored_time": "23:48",
+      "states": [
+        "NY",
+        "PA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Southern Lower Michigan and small areas near Flint, Alma, Saginaw, and Lansing Michigan",
+      "began": "2003-08-14",
+      "began_time": "16:09",
+      "cause": "unknown",
+      "customers": 101000,
+      "demand_mw": 1007,
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-40564d",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-08-16",
+      "restored_time": "13:03",
+      "states": [
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northeast, Ohio",
+      "began": "2003-08-14",
+      "began_time": "16:10",
+      "cause": "unknown",
+      "customers": 1203000,
+      "demand_mw": 7000,
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-4561d3",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-08-16",
+      "restored_time": "20:27",
+      "states": [
+        "OH"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "New York State",
+      "began": "2003-08-14",
+      "began_time": "16:10",
+      "cause": "unknown",
+      "customers": null,
+      "demand_mw": 22934,
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-77934d",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2003-08-18",
+      "restored_time": "00:03",
+      "states": [
+        "NY"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Southeastern Michigan including all of Detroit",
+      "began": "2003-08-14",
+      "began_time": "16:09",
+      "cause": "unknown",
+      "customers": 2100000,
+      "demand_mw": 11000,
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-b637a3",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-08-16",
+      "restored_time": "07:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northern New Jersey Erie, Pennsylvania area",
+      "began": "2003-08-14",
+      "began_time": "16:10",
+      "cause": "unknown",
+      "customers": null,
+      "demand_mw": null,
+      "demand_text": "4,100 MW (Northern NJ) and 400 MW, (Erie, PA) area",
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-d3f868",
+      "nerc": "MAAC",
+      "outage": true,
+      "states": [
+        "NJ",
+        "PA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Southwestern Connecticut and a small portion of Western Massachusetts and Vermont",
+      "began": "2003-08-14",
+      "began_time": "16:10",
+      "cause": "unknown",
+      "customers": null,
+      "demand_mw": 2500,
+      "event_type": "Unknown *",
+      "id": "oe417-20030814-e162c6",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2003-08-16",
+      "states": [
+        "CT",
+        "MA",
+        "VT"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Maryland: Anne Arundel County, Baltimore County, Calvert County, Carroll County, Howard County, Montgomery County, Prince George's and Baltimore City.",
+      "began": "2003-08-26",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "93,000 at peak 133,000 cumulative",
+      "demand_mw": 625,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030826-9997cf",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-08-29",
+      "states": [
+        "MD"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Washington, D.C., Montgomery County, Prince Georges County, Maryland",
+      "began": "2003-08-26",
+      "began_time": "16:22",
+      "cause": "weather",
+      "customers": 153000,
+      "demand_mw": 1500,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20030826-e949f5",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-08-31",
+      "restored_time": "18:00",
+      "states": [
+        "DC",
+        "MD"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Upper Michigan Peninsula",
+      "began": "2003-09-07",
+      "began_time": "05:19",
+      "cause": "equipment",
+      "customers": 4,
+      "customers_text": "4 (industrial)",
+      "demand_mw": 310,
+      "event_type": "Transmission Equipment",
+      "id": "oe417-20030907-963af4",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-09-07",
+      "restored_time": "18:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Central Maryland (Baltimore City, Baltimore County, Anne Arundel County, Hartford County, Montgomery County, Calvert County, Prince George's County, Carroll County and Howard County)",
+      "began": "2003-09-18",
+      "cause": "weather",
+      "customers": 650000,
+      "demand_mw": 2000,
+      "event_type": "Hurricane Isabel",
+      "id": "oe417-20030918-22a173",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-09-26",
+      "restored_time": "22:50",
+      "states": [
+        "MD"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "All PPL including: Williamsport, Harrisburg, Lancaster, Scranton and Allentown areas",
+      "began": "2003-09-18",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 425000,
+      "demand_mw": 1300,
+      "event_type": "Hurricane Isabel",
+      "id": "oe417-20030918-389d2a",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-09-21",
+      "restored_time": "17:00",
+      "states": [],
+      "year": 2003
+    },
+    {
+      "area": "Triangle and Tridad (Greensboro – High Point) Areas North Carolina - Northern Region",
+      "began": "2003-09-18",
+      "began_time": "15:32",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "Under 50,000",
+      "demand_mw": 500,
+      "demand_text": "500-700",
+      "event_type": "Hurricane Isabel",
+      "id": "oe417-20030918-39549b",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2003-09-19",
+      "restored_time": "17:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "North Eastern North Carolina, Eastern Central , and Northern Virginia",
+      "began": "2003-09-18",
+      "began_time": "08:20",
+      "cause": "weather",
+      "customers": 1800000,
+      "customers_text": "1.8 million",
+      "demand_mw": 6512,
+      "event_type": "Hurricane Isabel",
+      "id": "oe417-20030918-4d161f",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2003-09-29",
+      "restored_time": "22:42",
+      "states": [
+        "NC",
+        "VA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "District of Columbia, Montgomery and Prince George's Counties, Maryland",
+      "began": "2003-09-18",
+      "began_time": "16:20",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "Over 530,000 peak on 9/19/03",
+      "demand_mw": null,
+      "event_type": "Hurricane Isabel",
+      "id": "oe417-20030918-6fc6ce",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-09-28",
+      "restored_time": "18:00",
+      "states": [
+        "DC",
+        "MD"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Eastern North Carolina",
+      "began": "2003-09-18",
+      "began_time": "11:45",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "peak 320,00 9/18/03 7:00 p.m.",
+      "demand_mw": 1655,
+      "demand_text": "peak 1655",
+      "event_type": "Hurricane Isabel",
+      "id": "oe417-20030918-b2ea92",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2003-09-18",
+      "states": [
+        "NC"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Maryland, West Virginia, Virginia and Pennsylvania",
+      "began": "2003-09-18",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 237366,
+      "demand_mw": 3085,
+      "event_type": "Hurricane Isabel",
+      "id": "oe417-20030918-f1fe6d",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-09-24",
+      "states": [
+        "MD",
+        "WV",
+        "VA",
+        "PA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "San Diego County, California",
+      "began": "2003-10-26",
+      "began_time": "01:44",
+      "cause": "weather",
+      "customers": 108000,
+      "customers_text": "108,000 (Dist. And Trans. Combined)",
+      "demand_mw": null,
+      "event_type": "Wild Fire",
+      "id": "oe417-20031026-625b05",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2003-11-18",
+      "states": [
+        "CA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Maryland/Virginia border",
+      "began": "2003-11-05",
+      "began_time": "15:16",
+      "cause": "weather",
+      "customers": 1,
+      "demand_mw": 350,
+      "event_type": "Tornado",
+      "id": "oe417-20031105-37d78b",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-11-05",
+      "restored_time": "15:54",
+      "states": [
+        "MD",
+        "VA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2003-11-12",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 160000,
+      "demand_mw": 75,
+      "demand_text": "Est. 75",
+      "event_type": "Storm with High Winds",
+      "id": "oe417-20031112-662680",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-11-16",
+      "restored_time": "17:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Lower Michigan Peninsula",
+      "began": "2003-11-12",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 245000,
+      "demand_mw": 75,
+      "demand_text": "75-90",
+      "event_type": "Wind Storm",
+      "id": "oe417-20031112-96911d",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2003-11-16",
+      "restored_time": "18:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2003-11-12",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 51000,
+      "demand_mw": 371.1,
+      "demand_text": "Est. 371.1",
+      "event_type": "High Winds",
+      "id": "oe417-20031112-c009cf",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-11-12",
+      "restored_time": "19:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Washington, D.C., Montgomery County, Prince Georges County, Md",
+      "began": "2003-11-13",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "104,195 at 5:23 p.m. 11/13/03",
+      "demand_mw": 400,
+      "demand_text": "Est. 400",
+      "event_type": "Major Wind Storm",
+      "id": "oe417-20031113-25f3c8",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-11-14",
+      "restored_time": "07:30",
+      "states": [
+        "DC"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "New York",
+      "began": "2003-11-13",
+      "began_time": "07:30",
+      "cause": "weather",
+      "customers": 50280,
+      "demand_mw": 180,
+      "demand_text": "Approx. 180",
+      "event_type": "Storm with High Winds",
+      "id": "oe417-20031113-a533c2",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2003-11-14",
+      "restored_time": "06:30",
+      "states": [
+        "NY"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northern Virginia, Richmond area, Eastern Virginia",
+      "began": "2003-11-13",
+      "began_time": "13:40",
+      "cause": "weather",
+      "customers": 67000,
+      "demand_mw": 300,
+      "event_type": "Wind Storm",
+      "id": "oe417-20031113-dea22b",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2003-11-13",
+      "restored_time": "15:51",
+      "states": [
+        "VA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Central Maryland (Baltimore City, Baltimore County, Anne Arundel County, Harford County, Montgomery County, Calvert County, Prince George's County, Carroll County and Howard County)",
+      "began": "2003-11-13",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 110000,
+      "demand_mw": 375,
+      "event_type": "High Winds",
+      "id": "oe417-20031113-e8323d",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2003-11-16",
+      "restored_time": "16:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Cape Cod and part of SE Massachusetts",
+      "began": "2003-12-01",
+      "began_time": "18:16",
+      "cause": "weather",
+      "customers": 300000,
+      "demand_mw": 630,
+      "event_type": "Wild Fire – Transmission Equipment",
+      "id": "oe417-20031201-6361b7",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2003-12-01",
+      "restored_time": "20:11",
+      "states": [
+        "MA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Eastern portions of King County and Pierce County",
+      "began": "2003-12-04",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 200000,
+      "customers_text": "200,000 (Peak)",
+      "demand_mw": 175,
+      "event_type": "High Winds",
+      "id": "oe417-20031204-24d81f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2003-12-08",
+      "restored_time": "07:00",
+      "states": [],
+      "year": 2003
+    },
+    {
+      "area": "Northeast Wisconsin and Central/Western Upper Peninsula of Michigan",
+      "began": "2003-12-04",
+      "began_time": "22:34",
+      "cause": "equipment",
+      "customers": 6,
+      "customers_text": "6 (utilities)",
+      "demand_mw": 650,
+      "event_type": "Fault on 138 KV line",
+      "id": "oe417-20031204-3cc0ae",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-12-07",
+      "restored_time": "08:30",
+      "states": [
+        "WI",
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Upper Peninsula of Michigan and Northeastern Wisconsin",
+      "began": "2003-12-04",
+      "began_time": "22:15",
+      "cause": "equipment",
+      "customers": 36000,
+      "demand_mw": 500,
+      "event_type": "Fault on 138 KV line",
+      "id": "oe417-20031204-c2dafa",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-12-08",
+      "restored_time": "08:30",
+      "states": [
+        "MI",
+        "WI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "State of Florida - Dade County",
+      "began": "2003-12-05",
+      "began_time": "04:49",
+      "cause": "equipment",
+      "customers": 16500,
+      "demand_mw": 27,
+      "event_type": "Transmission Equipment",
+      "id": "oe417-20031205-53a6a9",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2003-12-05",
+      "restored_time": "06:25",
+      "states": [
+        "FL"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northeast Wisconsin and Central/Western Upper Peninsula of Michigan",
+      "began": "2003-12-05",
+      "began_time": "07:00",
+      "cause": "equipment",
+      "customers": 2,
+      "demand_mw": 14,
+      "event_type": "Transmission Equipment",
+      "id": "oe417-20031205-a71aaf",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2003-12-05",
+      "restored_time": "20:00",
+      "states": [
+        "WI",
+        "MI"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "San Francisco, California",
+      "began": "2003-12-20",
+      "began_time": "15:51",
+      "cause": "equipment",
+      "customers": 120000,
+      "demand_mw": 150,
+      "event_type": "Cable Failure",
+      "id": "oe417-20031220-b0baff",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2003-12-21",
+      "restored_time": "23:45",
+      "states": [
+        "CA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Central California Coast",
+      "began": "2003-12-22",
+      "began_time": "11:15",
+      "cause": "weather",
+      "customers": 109750,
+      "demand_mw": 220,
+      "event_type": "Earthquake",
+      "id": "oe417-20031222-a7e55c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2003-12-22",
+      "restored_time": "11:16",
+      "states": [
+        "CA"
+      ],
+      "year": 2003
+    },
+    {
+      "area": "Northern California",
+      "began": "2003-12-28",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 241000,
+      "demand_mw": 160,
+      "event_type": "Winter Storm",
+      "id": "oe417-20031228-bf0675",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-01-01",
+      "restored_time": "11:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2003
+    }
+  ],
+  "source": {
+    "file": "2003_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "3352f3ca73039a34d4d2e9949bbc67b11cf2261ec35e786cff580fdcc6731595"
+  },
+  "year": 2003
+}

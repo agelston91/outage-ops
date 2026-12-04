@@ -1,0 +1,2835 @@
+{
+  "events": [
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Florida: Martin County;",
+      "began": "2017-01-05",
+      "began_time": "16:56",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20170105-b032b2",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2017-01-05",
+      "restored_time": "16:57",
+      "states": [
+        "FL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "California",
+      "began": "2017-01-08",
+      "began_time": "23:59",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20170108-b40205",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California",
+      "began": "2017-01-08",
+      "began_time": "09:07",
+      "cause": "weather",
+      "customers": 106000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170108-e6123a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-01-13",
+      "restored_time": "14:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California",
+      "began": "2017-01-10",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 87000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170110-937d6c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-01-13",
+      "restored_time": "14:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California: Los Angeles County;",
+      "began": "2017-01-15",
+      "began_time": "06:35",
+      "cause": "equipment",
+      "customers": 126000,
+      "demand_mw": 176,
+      "event_type": "Transmission Disruption",
+      "id": "oe417-20170115-78c4a9",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-01-15",
+      "restored_time": "07:44",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "Oklahoma: Harper County;",
+      "began": "2017-01-15",
+      "began_time": "09:27",
+      "cause": "weather",
+      "customers": 788,
+      "demand_mw": 1,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170115-853fc2",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2017-01-17",
+      "restored_time": "01:58",
+      "states": [
+        "OK"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California",
+      "began": "2017-01-18",
+      "began_time": "18:05",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170118-40d43b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-01-19",
+      "restored_time": "00:05",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "California",
+      "began": "2017-01-22",
+      "began_time": "06:00",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20170122-29c266",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Alabama: Georgia: Mississippi: Florida:",
+      "began": "2017-01-22",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 29965,
+      "demand_mw": 100,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170122-4e5d29",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-01-23",
+      "restored_time": "03:26",
+      "states": [
+        "AL",
+        "GA",
+        "MS",
+        "FL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California",
+      "began": "2017-01-22",
+      "began_time": "04:15",
+      "cause": "weather",
+      "customers": 64000,
+      "demand_mw": 97,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170122-729298",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-01-24",
+      "restored_time": "14:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "New Mexico: Bernalillo County;",
+      "began": "2017-02-02",
+      "began_time": "01:11",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 400,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20170202-1df2a5",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "NM"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "New Mexico: Bernalillo County, Santa Fe County;",
+      "began": "2017-02-02",
+      "began_time": "01:04",
+      "cause": "equipment",
+      "customers": 149223,
+      "demand_mw": 396,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20170202-55251b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-02-02",
+      "restored_time": "05:00",
+      "states": [
+        "NM"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington: Skagit County, King County, Kitsap County;",
+      "began": "2017-02-06",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 103000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170206-c01820",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-02-06",
+      "restored_time": "19:30",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Connecticut: Massachusetts: Rhode Island:",
+      "began": "2017-02-09",
+      "began_time": "16:05",
+      "cause": "weather",
+      "customers": 11525,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170209-59f11a",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2017-02-10",
+      "restored_time": "05:15",
+      "states": [
+        "CT",
+        "MA",
+        "RI"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Utah",
+      "began": "2017-02-11",
+      "began_time": "15:46",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20170211-32d2f5",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-02-11",
+      "restored_time": "15:50",
+      "states": [
+        "UT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "North Carolina: Union County;",
+      "began": "2017-02-13",
+      "began_time": "13:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170213-a92bed",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2017-02-15",
+      "restored_time": "13:35",
+      "states": [
+        "NC"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California",
+      "began": "2017-02-17",
+      "began_time": "08:09",
+      "cause": "weather",
+      "customers": 169250,
+      "demand_mw": 254,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170217-46f83f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-02-22",
+      "restored_time": "19:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Cyber event that could potentially impact electric power system adequacy or reliability",
+      "area": "Missouri: Arkansas: Oklahoma: Texas:",
+      "began": "2017-02-17",
+      "began_time": "04:32",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20170217-5074e9",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2017-02-17",
+      "restored_time": "05:02",
+      "states": [
+        "MO",
+        "AR",
+        "OK",
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Nevada: Clark County;",
+      "began": "2017-02-17",
+      "began_time": "13:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170217-7dd339",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-02-17",
+      "restored_time": "13:15",
+      "states": [
+        "NV"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California: Los Angeles County;",
+      "began": "2017-02-17",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 111591,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170217-bd9753",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-02-20",
+      "restored_time": "11:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Tennessee: Kentucky:",
+      "began": "2017-03-01",
+      "began_time": "08:30",
+      "cause": "weather",
+      "customers": 58000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170301-810551",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-03-01",
+      "restored_time": "14:00",
+      "states": [
+        "TN",
+        "KY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Kentucky: West Virginia:",
+      "began": "2017-03-01",
+      "began_time": "11:49",
+      "cause": "weather",
+      "customers": 98575,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170301-d2c3e7",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2017-03-02",
+      "restored_time": "21:30",
+      "states": [
+        "KY",
+        "WV"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Connecticut: Maine: Massachusetts: New Hampshire: Rhode Island: Vermont:",
+      "began": "2017-03-02",
+      "began_time": "12:20",
+      "cause": "weather",
+      "customers": 54316,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170302-b438a1",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2017-03-02",
+      "restored_time": "23:45",
+      "states": [
+        "CT",
+        "ME",
+        "MA",
+        "NH",
+        "RI",
+        "VT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Missouri: Jackson County, Platte County, Cass County, Lafayette County, Chariton County, Carroll County, Clay County, Johnson County;",
+      "began": "2017-03-06",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 97734,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170306-705e08",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-03-07",
+      "restored_time": "01:00",
+      "states": [
+        "MO"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "New York",
+      "began": "2017-03-08",
+      "began_time": "13:30",
+      "cause": "weather",
+      "customers": 106869,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20170308-18c286",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2017-03-08",
+      "restored_time": "16:30",
+      "states": [
+        "NY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan: Jackson County, Calhoun County, Ingham County, Hillsdale County, Washtenaw County, Kent County, Ottawa County, Midland County, Saginaw County;",
+      "began": "2017-03-08",
+      "began_time": "09:30",
+      "cause": "weather",
+      "customers": 343000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170308-269030",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2017-03-11",
+      "restored_time": "05:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Ohio",
+      "began": "2017-03-08",
+      "began_time": "11:30",
+      "cause": "weather",
+      "customers": 71012,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170308-4b6a1f",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2017-03-08",
+      "restored_time": "19:52",
+      "states": [
+        "OH"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan",
+      "began": "2017-03-08",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 800000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170308-713530",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2017-03-11",
+      "restored_time": "11:31",
+      "states": [
+        "MI"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "New York",
+      "began": "2017-03-08",
+      "began_time": "15:33",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170308-f58e92",
+      "nerc": "NPCC",
+      "outage": true,
+      "states": [
+        "NY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "California: Imperial County;",
+      "began": "2017-03-12",
+      "began_time": "09:56",
+      "cause": "vandalism",
+      "customers": 1,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170312-f1c93d",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-03-12",
+      "restored_time": "11:20",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Connecticut: Massachusetts: Rhode Island: New Hampshire: Maine: Vermont:",
+      "began": "2017-03-14",
+      "began_time": "12:32",
+      "cause": "weather",
+      "customers": 69647,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170314-7c1295",
+      "nerc": "NPCC",
+      "outage": true,
+      "states": [
+        "CT",
+        "MA",
+        "RI",
+        "NH",
+        "ME",
+        "VT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Georgia",
+      "began": "2017-03-21",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 257000,
+      "demand_mw": 857,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170321-fd3e83",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-03-22",
+      "restored_time": "09:15",
+      "states": [
+        "GA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Oregon: Clatsop County;",
+      "began": "2017-03-24",
+      "began_time": "06:29",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20170324-fa22e9",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-03-24",
+      "restored_time": "07:13",
+      "states": [
+        "OR"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Oregon: Josephine County;",
+      "began": "2017-03-28",
+      "began_time": "16:07",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20170328-9df70f",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-03-28",
+      "restored_time": "16:08",
+      "states": [
+        "OR"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas",
+      "began": "2017-03-29",
+      "began_time": "03:30",
+      "cause": "weather",
+      "customers": 175000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170329-0c4d86",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2017-03-31",
+      "restored_time": "06:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Mississippi: DeSoto County;",
+      "began": "2017-03-31",
+      "began_time": "19:15",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170331-33d865",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2017-03-31",
+      "restored_time": "21:07",
+      "states": [
+        "MS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Alabama, Georgia",
+      "began": "2017-04-03",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 86330,
+      "demand_mw": 290,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170403-09e488",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-04-03",
+      "restored_time": "20:00",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California",
+      "began": "2017-04-06",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 100000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170406-5fa9a1",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Oregon",
+      "began": "2017-04-07",
+      "began_time": "04:33",
+      "cause": "weather",
+      "customers": 64852,
+      "demand_mw": 100,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170407-8579f8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-04-07",
+      "restored_time": "08:20",
+      "states": [
+        "OR"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "California: Fresno County",
+      "began": "2017-04-07",
+      "began_time": "04:16",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20170407-c814fe",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Oregon: Multnomah County, Washington County, Marion County, Clackamas County",
+      "began": "2017-04-07",
+      "began_time": "08:15",
+      "cause": "weather",
+      "customers": 153867,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170407-d9dfb7",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-04-08",
+      "restored_time": "00:14",
+      "states": [
+        "OR"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that causes major interruptions or impacts to critical infrastructure facilities or to operations",
+      "area": "Washington: Pierce County",
+      "began": "2017-04-13",
+      "began_time": "07:50",
+      "cause": "vandalism",
+      "customers": 10000,
+      "demand_mw": 53,
+      "event_type": "Sabotage",
+      "id": "oe417-20170413-4b481f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-04-13",
+      "restored_time": "08:07",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Utah: Emery County",
+      "began": "2017-04-17",
+      "began_time": "09:25",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20170417-9e918a",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-04-17",
+      "restored_time": "09:26",
+      "states": [
+        "UT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Wyoming: Converse County",
+      "began": "2017-04-20",
+      "began_time": "16:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170420-5787c7",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-04-20",
+      "restored_time": "18:00",
+      "states": [
+        "WY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California: San Francisco, City and County of[10]",
+      "began": "2017-04-21",
+      "began_time": "09:06",
+      "cause": "equipment",
+      "customers": 88000,
+      "demand_mw": 130,
+      "event_type": "System Operations",
+      "id": "oe417-20170421-93b573",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-04-21",
+      "restored_time": "17:45",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Kentucky: Bullitt County",
+      "began": "2017-04-21",
+      "began_time": "10:34",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170421-e60e61",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2017-04-21",
+      "restored_time": "15:55",
+      "states": [
+        "KY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Oregon: Multnomah County",
+      "began": "2017-04-23",
+      "began_time": "23:55",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170423-2f3c30",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-04-23",
+      "restored_time": "23:56",
+      "states": [
+        "OR"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "North Carolina: Mecklenburg County",
+      "began": "2017-04-24",
+      "began_time": "05:32",
+      "cause": "weather",
+      "customers": 74698,
+      "demand_mw": 240,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170424-a1dfeb",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-04-24",
+      "restored_time": "06:33",
+      "states": [
+        "NC"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Arkansas, Louisiana, Mississippi",
+      "began": "2017-04-30",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 145174,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170430-ffdb00",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-04-30",
+      "restored_time": "17:45",
+      "states": [
+        "AR",
+        "LA",
+        "MS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Ohio",
+      "began": "2017-05-01",
+      "began_time": "23:14",
+      "cause": "weather",
+      "customers": 92390,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170501-4016a0",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2017-05-01",
+      "restored_time": "23:34",
+      "states": [
+        "OH"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Pennsylvania: Philadelphia County, Montgomery County",
+      "began": "2017-05-03",
+      "began_time": "23:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170503-3f53c0",
+      "nerc": "RFC",
+      "outage": false,
+      "states": [
+        "PA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Load shedding of 100 Megawatts or more implemented under emergency operational policy",
+      "area": "California",
+      "began": "2017-05-03",
+      "began_time": "19:05",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 878,
+      "event_type": "Generation Inadequacy",
+      "id": "oe417-20170503-43584a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-05-03",
+      "restored_time": "21:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Load shedding of 100 Megawatts or more implemented under emergency operational policy",
+      "area": "California",
+      "began": "2017-05-03",
+      "began_time": "18:58",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 572,
+      "event_type": "Generation Inadequacy",
+      "id": "oe417-20170503-b056ff",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-05-03",
+      "restored_time": "21:15",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Alabama: Georgia",
+      "began": "2017-05-04",
+      "began_time": "05:00",
+      "cause": "weather",
+      "customers": 60377,
+      "demand_mw": 200,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170504-c084e7",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-05-04",
+      "restored_time": "22:00",
+      "states": [
+        "AL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity for purposes of maintaining the continuity of the electric power system",
+      "area": "Kentucky: Daviess County",
+      "began": "2017-05-07",
+      "began_time": "23:30",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 80,
+      "event_type": "Generation Inadequacy",
+      "id": "oe417-20170507-61a8e9",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-05-08",
+      "restored_time": "05:00",
+      "states": [
+        "KY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "California: Fresno County",
+      "began": "2017-05-07",
+      "began_time": "05:15",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20170507-6be087",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Washington: Yakima County",
+      "began": "2017-05-11",
+      "began_time": "11:05",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170511-1128d3",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-05-11",
+      "restored_time": "13:05",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Missouri: St. Louis County",
+      "began": "2017-05-19",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": 70696,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170519-7834ba",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "MO"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Idaho: Lincoln County, Jerome County",
+      "began": "2017-05-21",
+      "began_time": "16:44",
+      "cause": "vandalism",
+      "customers": 9598,
+      "demand_mw": 21,
+      "event_type": "Vandalism",
+      "id": "oe417-20170521-6ccf24",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-05-21",
+      "restored_time": "17:43",
+      "states": [
+        "ID"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Tennessee: Davidson County",
+      "began": "2017-05-23",
+      "began_time": "05:02",
+      "cause": "vandalism",
+      "customers": 4700,
+      "demand_mw": 10,
+      "event_type": "Vandalism",
+      "id": "oe417-20170523-00984d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-05-23",
+      "restored_time": "08:40",
+      "states": [
+        "TN"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Tennessee: Shelby County",
+      "began": "2017-05-27",
+      "began_time": "23:10",
+      "cause": "weather",
+      "customers": 188000,
+      "demand_mw": 391,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170527-4c0291",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "TN"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Tennessee: Shelby County, Putnam County, Knox County, Davidson County, Hamilton County; Alabama: Madison County",
+      "began": "2017-05-27",
+      "began_time": "23:00",
+      "cause": "weather",
+      "customers": 116000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170527-95d280",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "TN",
+        "AL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Nevada: Clark County",
+      "began": "2017-05-28",
+      "began_time": "16:27",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170528-8cdfa1",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-05-28",
+      "restored_time": "16:28",
+      "states": [
+        "NV"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Louisiana: Texas",
+      "began": "2017-05-28",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 103000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170528-9ad31c",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-05-29",
+      "restored_time": "22:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas: Louisiana",
+      "began": "2017-05-28",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 103000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170528-d37914",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2017-05-29",
+      "restored_time": "22:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Washington: Yakima County",
+      "began": "2017-06-07",
+      "began_time": "13:12",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170607-900647",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-06-07",
+      "restored_time": "13:13",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Wisconsin",
+      "began": "2017-06-11",
+      "began_time": "13:25",
+      "cause": "weather",
+      "customers": 53610,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170611-244570",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2017-06-11",
+      "restored_time": "19:15",
+      "states": [
+        "WI"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Minnesota",
+      "began": "2017-06-11",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170611-3e44f4",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2017-06-11",
+      "restored_time": "11:22",
+      "states": [
+        "MN"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "Michigan",
+      "began": "2017-06-11",
+      "began_time": "14:39",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 63,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20170611-b751b9",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2017-06-11",
+      "restored_time": "17:55",
+      "states": [
+        "MI"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Alabama, Georgia",
+      "began": "2017-06-15",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 82713,
+      "demand_mw": 275,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170615-7a62e6",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-06-15",
+      "restored_time": "22:00",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Arkansas",
+      "began": "2017-06-16",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 76000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170616-02bea4",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-06-17",
+      "restored_time": "06:00",
+      "states": [
+        "AR"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Nebraska: Cass County, Douglas County, Sarpy County",
+      "began": "2017-06-16",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 76000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170616-407f0f",
+      "nerc": "MRO",
+      "outage": true,
+      "states": [
+        "NE"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Kansas, Missouri: Jackson County, Platte County, Clay County, Cass County",
+      "began": "2017-06-17",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 84737,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170617-a05a88",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2017-06-18",
+      "restored_time": "07:00",
+      "states": [
+        "MO"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Oregon: Baker County",
+      "began": "2017-06-21",
+      "began_time": "00:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20170621-d92313",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-06-21",
+      "restored_time": "01:00",
+      "states": [
+        "OR"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan: Wayne County, Monroe County",
+      "began": "2017-06-22",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 118631,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170622-e1e524",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2017-06-25",
+      "restored_time": "12:45",
+      "states": [
+        "MI"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Louisiana: Orleans Parish",
+      "began": "2017-06-29",
+      "began_time": "04:00",
+      "cause": "vandalism",
+      "customers": 6467,
+      "demand_mw": 130,
+      "event_type": "Vandalism",
+      "id": "oe417-20170629-d5b245",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "LA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Idaho: Ada County",
+      "began": "2017-06-30",
+      "began_time": "07:45",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170630-3092e0",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-06-30",
+      "restored_time": "07:46",
+      "states": [
+        "ID"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Idaho: Jerome County",
+      "began": "2017-07-06",
+      "began_time": "00:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170706-a793e3",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "ID"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan: Kent County, Ottawa County, Muskegon County, Barry County, Oceana County, Eaton County",
+      "began": "2017-07-07",
+      "began_time": "03:30",
+      "cause": "weather",
+      "customers": 160000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170707-0e9c62",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2017-07-08",
+      "restored_time": "19:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "California: Los Angeles County",
+      "began": "2017-07-08",
+      "began_time": "18:52",
+      "cause": "equipment",
+      "customers": 176867,
+      "demand_mw": 645,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20170708-e8ef39",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-07-09",
+      "restored_time": "08:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Minnesota",
+      "began": "2017-07-11",
+      "began_time": "10:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170711-a4c437",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2017-07-11",
+      "restored_time": "12:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Tennessee: Shelby County",
+      "began": "2017-07-12",
+      "began_time": "12:25",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20170712-222db0",
+      "nerc": "SERC",
+      "outage": false,
+      "states": [
+        "TN"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Tennessee",
+      "began": "2017-07-12",
+      "began_time": "12:25",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170712-c25c2a",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2017-07-15",
+      "restored_time": "09:00",
+      "states": [
+        "TN"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "Nevada",
+      "began": "2017-07-18",
+      "began_time": "16:23",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170718-3a383a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-07-18",
+      "restored_time": "18:39",
+      "states": [
+        "NV"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Missouri",
+      "began": "2017-07-18",
+      "began_time": "04:03",
+      "cause": "vandalism",
+      "customers": 700,
+      "demand_mw": null,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20170718-f0b62b",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "MO"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Utah: Beaver County",
+      "began": "2017-07-20",
+      "began_time": "01:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170720-08b9bb",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-07-20",
+      "restored_time": "09:46",
+      "states": [
+        "UT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Missouri",
+      "began": "2017-07-22",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 131000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170722-1fd154",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "MO"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Missouri",
+      "began": "2017-07-22",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 115000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170722-1fd154-2",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "MO"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Missouri: Clay County, Jackson County, Lafayette County, Platte County; Kansas: Johnson County, Miami County, Wyandotte County",
+      "began": "2017-07-22",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 112540,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170722-cd84a6",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-07-23",
+      "restored_time": "12:00",
+      "states": [
+        "MO",
+        "KS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Missouri: Illinois",
+      "began": "2017-07-23",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 82000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170723-2dc47c",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "MO"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "California: Butte County",
+      "began": "2017-07-27",
+      "began_time": "06:00",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20170727-36e2ce",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-07-27",
+      "restored_time": "11:29",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "California: Humboldt County;",
+      "began": "2017-08-05",
+      "began_time": "13:20",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20170805-4bb406",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-08-05",
+      "restored_time": "14:20",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "California: Plumas County;",
+      "began": "2017-08-21",
+      "began_time": "23:41",
+      "cause": "equipment",
+      "customers": 2,
+      "demand_mw": 1,
+      "event_type": "System Operations",
+      "id": "oe417-20170821-2319e0",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-08-22",
+      "restored_time": "00:21",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas:",
+      "began": "2017-08-25",
+      "began_time": "18:30",
+      "cause": "weather",
+      "customers": 330000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170825-1c0264",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2017-09-05",
+      "restored_time": "17:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas: Matagorda County, Nueces County, Aransas County, Refugio County, San Patricio County, Calhoun County, Victoria County, Jackson County, Live Oak County, Jim Wells County, Bee County, Lavaca County;",
+      "began": "2017-08-25",
+      "began_time": "18:17",
+      "cause": "weather",
+      "customers": 220400,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170825-22386c",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2017-09-02",
+      "restored_time": "17:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "Texas:",
+      "began": "2017-08-26",
+      "began_time": "00:39",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170826-bf4937",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2017-08-26",
+      "restored_time": "00:52",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas:",
+      "began": "2017-08-26",
+      "began_time": "06:26",
+      "cause": "weather",
+      "customers": 1076868,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170826-d3e516",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2017-09-08",
+      "restored_time": "00:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas: Harris County;",
+      "began": "2017-08-27",
+      "began_time": "05:10",
+      "cause": "weather",
+      "customers": 1076868,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170827-4442b5",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2017-09-08",
+      "restored_time": "00:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas:",
+      "began": "2017-08-30",
+      "began_time": "02:15",
+      "cause": "weather",
+      "customers": 78500,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170830-e942bc",
+      "nerc": "TRE",
+      "outage": true,
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Load shedding of 100 Megawatts or more implemented under emergency operational policy",
+      "area": "California: Los Angeles County;",
+      "began": "2017-08-31",
+      "began_time": "14:49",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 100,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170831-ad034f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-08-31",
+      "restored_time": "17:14",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Load shedding of 100 Megawatts or more implemented under emergency operational policy",
+      "area": "California:",
+      "began": "2017-09-01",
+      "began_time": "15:41",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 337,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170901-364d0c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-09-01",
+      "restored_time": "20:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Florida:",
+      "began": "2017-09-09",
+      "began_time": "12:30",
+      "cause": "weather",
+      "customers": 3500000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170909-7b7df8",
+      "nerc": "FRCC",
+      "outage": true,
+      "states": [
+        "FL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Florida: Hillsborough County, Pasco County, Polk County;",
+      "began": "2017-09-09",
+      "began_time": "00:00",
+      "cause": "weather",
+      "customers": 425000,
+      "demand_mw": 1275,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170909-c7a1f4",
+      "nerc": "FRCC",
+      "outage": true,
+      "states": [
+        "FL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Florida: Alachua County, Bay County, Brevard County, Citrus County, Columbia County, Dixie County, Flagler County, Franklin County, Gilchrist County, Gulf County, Hamilton County, Hardee County, Hernando County, Highlands County, Jefferson County, Lafayette County, Lake County, Leon County, Levy County, Madison County, Marion County, Orange County, Osceola County, Pasco County, Pinellas County, Polk County, Seminole County, Sumter County, Suwannee County, Taylor County, Volusia County, Wakulla County;",
+      "began": "2017-09-10",
+      "began_time": "18:35",
+      "cause": "weather",
+      "customers": 1000000,
+      "demand_mw": 4500,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170910-5822d5",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2017-09-13",
+      "restored_time": "17:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Florida:",
+      "began": "2017-09-10",
+      "began_time": "20:37",
+      "cause": "weather",
+      "customers": 452555,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170910-879694",
+      "nerc": "FRCC",
+      "outage": true,
+      "states": [
+        "FL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Florida:",
+      "began": "2017-09-11",
+      "began_time": "00:30",
+      "cause": "weather",
+      "customers": 20000,
+      "demand_mw": 200,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170911-1ba7f2",
+      "nerc": "FRCC",
+      "outage": true,
+      "states": [
+        "FL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "North Carolina: South Carolina:",
+      "began": "2017-09-11",
+      "began_time": "17:30",
+      "cause": "weather",
+      "customers": 265729,
+      "demand_mw": 365,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170911-6cfa72",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-09-13",
+      "restored_time": "09:30",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "South Carolina:",
+      "began": "2017-09-11",
+      "began_time": "12:55",
+      "cause": "weather",
+      "customers": 154832,
+      "demand_mw": 687,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170911-70a3ca",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-09-12",
+      "restored_time": "08:00",
+      "states": [
+        "SC"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Georgia:",
+      "began": "2017-09-11",
+      "began_time": "02:27",
+      "cause": "weather",
+      "customers": 39659,
+      "demand_mw": 132,
+      "event_type": "Severe Weather",
+      "id": "oe417-20170911-99ade8",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-09-15",
+      "restored_time": "20:44",
+      "states": [
+        "GA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Mississippi:",
+      "began": "2017-10-04",
+      "began_time": "01:20",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20171004-0eeb28",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2017-10-04",
+      "restored_time": "03:00",
+      "states": [
+        "MS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Tennessee: Shelby County;",
+      "began": "2017-10-04",
+      "began_time": "02:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20171004-dd0ef6",
+      "nerc": "SERC",
+      "outage": false,
+      "states": [
+        "TN"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Alabama: Florida: Mississippi:",
+      "began": "2017-10-08",
+      "began_time": "03:00",
+      "cause": "weather",
+      "customers": 91945,
+      "demand_mw": 306,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171008-7e9990",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "AL",
+        "FL",
+        "MS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "California:",
+      "began": "2017-10-09",
+      "began_time": "06:44",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 100,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171009-5c0a49",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California:",
+      "began": "2017-10-09",
+      "began_time": "02:03",
+      "cause": "weather",
+      "customers": 117900,
+      "demand_mw": 177,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20171009-adebd6",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-10-17",
+      "restored_time": "13:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity for purposes of maintaining the continuity of the electric power system",
+      "area": "Mississippi: Coahoma County;",
+      "began": "2017-10-12",
+      "began_time": "09:09",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "System Operations",
+      "id": "oe417-20171012-251593",
+      "nerc": "SERC",
+      "outage": false,
+      "states": [
+        "MS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "Washington:",
+      "began": "2017-10-16",
+      "began_time": "15:55",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20171016-ab3c2a",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-10-16",
+      "restored_time": "16:10",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "Washington: Montana:",
+      "began": "2017-10-16",
+      "began_time": "15:45",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20171016-afc307",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-10-16",
+      "restored_time": "16:09",
+      "states": [
+        "WA",
+        "MT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Utah: Salt Lake County;",
+      "began": "2017-10-19",
+      "began_time": "16:01",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20171019-eccc2f",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-10-19",
+      "restored_time": "16:02",
+      "states": [
+        "UT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "Washington:",
+      "began": "2017-10-20",
+      "began_time": "03:44",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 900,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171020-1bfe5c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-10-20",
+      "restored_time": "03:45",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Texas:",
+      "began": "2017-10-20",
+      "began_time": "18:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20171020-5f4955",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2017-10-20",
+      "restored_time": "22:22",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Louisiana: Mississippi: Arkansas: Texas:",
+      "began": "2017-10-22",
+      "began_time": "08:45",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171022-493b89",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-10-22",
+      "restored_time": "14:00",
+      "states": [
+        "LA",
+        "MS",
+        "AR",
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "North Carolina: South Carolina:",
+      "began": "2017-10-23",
+      "began_time": "17:50",
+      "cause": "weather",
+      "customers": 115144,
+      "demand_mw": 440,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171023-a6e491",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-10-24",
+      "restored_time": "18:17",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Cyber event that could potentially impact electric power system adequacy or reliability",
+      "area": "California:",
+      "began": "2017-10-25",
+      "began_time": "12:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20171025-3b2244",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-10-25",
+      "restored_time": "16:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Montana: Big Horn County;",
+      "began": "2017-10-26",
+      "began_time": "17:50",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20171026-08c275",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "MT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "Washington: Whatcom County; Montana:",
+      "began": "2017-10-26",
+      "began_time": "08:17",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20171026-434189",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-10-26",
+      "restored_time": "08:41",
+      "states": [
+        "WA",
+        "MT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational in an otherwise blacked out area or within the partial failure of an integrated electrical system",
+      "area": "Washington: Clark County;",
+      "began": "2017-10-26",
+      "began_time": "08:17",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20171026-e4acbd",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-10-26",
+      "restored_time": "08:41",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Connecticut: Massachusetts: New Hampshire: Maine: Rhode Island: Vermont:",
+      "began": "2017-10-29",
+      "began_time": "23:40",
+      "cause": "weather",
+      "customers": 310453,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171029-31b1b8",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2017-11-01",
+      "restored_time": "18:08",
+      "states": [
+        "CT",
+        "MA",
+        "NH",
+        "ME",
+        "RI",
+        "VT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity for purposes of maintaining the continuity of the electric power system",
+      "area": "Kentucky: Daviess County;",
+      "began": "2017-11-01",
+      "began_time": "15:40",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Generation Inadequacy",
+      "id": "oe417-20171101-78052d",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2017-11-01",
+      "restored_time": "22:00",
+      "states": [
+        "KY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Ohio:",
+      "began": "2017-11-05",
+      "began_time": "19:35",
+      "cause": "weather",
+      "customers": 89216,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171105-971e33",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2017-11-05",
+      "restored_time": "23:09",
+      "states": [
+        "OH"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Louisiana:",
+      "began": "2017-11-07",
+      "began_time": "12:29",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20171107-e70b13",
+      "nerc": "SERC",
+      "outage": false,
+      "states": [
+        "LA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Cyber event that could potentially impact electric power system adequacy or reliability",
+      "area": "Colorado: Weld County;",
+      "began": "2017-11-09",
+      "began_time": "08:45",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20171109-3197f4",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-11-09",
+      "restored_time": "14:00",
+      "states": [
+        "CO"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington: Island County, King County, Kitsap County, Thurston County, Skagit County, Whatcom County;",
+      "began": "2017-11-13",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 236100,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171113-221994",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-11-15",
+      "restored_time": "08:17",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington: King County;",
+      "began": "2017-11-13",
+      "began_time": "16:33",
+      "cause": "weather",
+      "customers": 68430,
+      "demand_mw": 85,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171113-e5c801",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-11-16",
+      "restored_time": "06:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Oregon: Tillamook County;",
+      "began": "2017-11-16",
+      "began_time": "15:05",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20171116-862496",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-11-16",
+      "restored_time": "15:06",
+      "states": [
+        "OR"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Nevada: Clark County;",
+      "began": "2017-11-24",
+      "began_time": "17:06",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20171124-a89042",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2017-11-26",
+      "restored_time": "17:22",
+      "states": [
+        "NV"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "California:",
+      "began": "2017-12-04",
+      "began_time": "21:53",
+      "cause": "weather",
+      "customers": 263000,
+      "demand_mw": 540,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20171204-b8d56b",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan: Oscoda County, Isabella County, Roscommon County, Ogemaw County;",
+      "began": "2017-12-05",
+      "began_time": "06:30",
+      "cause": "weather",
+      "customers": 117500,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171205-4ad8fd",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2017-12-06",
+      "restored_time": "10:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Louisiana:",
+      "began": "2017-12-05",
+      "began_time": "06:50",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20171205-ffbf42",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2017-12-05",
+      "restored_time": "09:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas: Bexar County;",
+      "began": "2017-12-07",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 88000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171207-93571f",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2017-12-08",
+      "restored_time": "17:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Louisiana: Mississippi:",
+      "began": "2017-12-08",
+      "began_time": "09:30",
+      "cause": "weather",
+      "customers": 79000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171208-255a62",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-12-08",
+      "restored_time": "22:30",
+      "states": [
+        "LA",
+        "MS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Alabama: Georgia: Mississippi:",
+      "began": "2017-12-08",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 301872,
+      "demand_mw": 865,
+      "event_type": "Severe Weather",
+      "id": "oe417-20171208-c9722c",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2017-12-10",
+      "restored_time": "20:50",
+      "states": [
+        "AL",
+        "GA",
+        "MS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California: Ventura County, Santa Barbara County;",
+      "began": "2017-12-10",
+      "began_time": "01:25",
+      "cause": "weather",
+      "customers": 51323,
+      "demand_mw": 110,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20171210-61c974",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2017-12-10",
+      "restored_time": "02:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "New York: Saratoga County;",
+      "began": "2017-12-12",
+      "began_time": "02:22",
+      "cause": "vandalism",
+      "customers": 1208,
+      "demand_mw": 3,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20171212-49156b",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2017-12-12",
+      "restored_time": "02:25",
+      "states": [
+        "NY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "New York: Suffolk County;",
+      "began": "2017-12-13",
+      "began_time": "09:55",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20171213-0ef36f",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2017-12-13",
+      "restored_time": "14:45",
+      "states": [
+        "NY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Connecticut: New Haven County[13];",
+      "began": "2017-12-13",
+      "began_time": "08:50",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20171213-9411d3",
+      "nerc": "NPCC",
+      "outage": false,
+      "states": [
+        "CT"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Mississippi:",
+      "began": "2017-12-18",
+      "began_time": "13:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20171218-2e69e3",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2017-12-18",
+      "restored_time": "17:00",
+      "states": [
+        "MS"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Florida: Alachua County;",
+      "began": "2017-12-19",
+      "began_time": "08:40",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20171219-eb54e0",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2017-12-19",
+      "restored_time": "10:36",
+      "states": [
+        "FL"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Texas: Calhoun County;",
+      "began": "2017-12-29",
+      "began_time": "06:15",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20171229-146949",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2017-12-29",
+      "restored_time": "11:44",
+      "states": [
+        "TX"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "New York: Tompkins County;",
+      "began": "2017-12-29",
+      "began_time": "07:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 210,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20171229-5532d7",
+      "nerc": "NPCC",
+      "outage": true,
+      "states": [
+        "NY"
+      ],
+      "year": 2017
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems",
+      "area": "Colorado:",
+      "began": "2017-12-31",
+      "began_time": "23:54",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20171231-540758",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2018-01-01",
+      "restored_time": "14:14",
+      "states": [
+        "CO"
+      ],
+      "year": 2017
+    }
+  ],
+  "source": {
+    "file": "2017_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "9cb324ce157e433ed202150f4f5da0085bb58ea8b8dad293cd855e87d0b0815d"
+  },
+  "year": 2017
+}

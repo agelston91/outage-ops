@@ -19,7 +19,7 @@ const unique = <T>(values: T[]) => [...new Set(values)];
  * The map's optional layers, in the order the address writes them (T5.5; T5.4 puts "official" before "grid"). They
  * live outside FilterState: the count line, the list, its CSV and Clear filters never change with them.
  */
-export const OPTIONAL_LAYERS = ["grid"] as const;
+export const OPTIONAL_LAYERS = ["official", "grid"] as const;
 export type OptionalLayer = (typeof OPTIONAL_LAYERS)[number];
 
 /** The optional layers a query string turns on (layers=grid), in OPTIONAL_LAYERS' order, without unknown ids or repeats. */

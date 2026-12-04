@@ -12,6 +12,7 @@ import { fillRegions, readForm, regionIndex, setAnimalPicker, syncDates, writeFo
 import type { MapHandle } from "./main.ts";
 import { fromQuery, layersFromQuery, toQuery } from "./url.ts";
 import type { OptionalLayer } from "./url.ts";
+import type { OfficialData } from "@oo/pipeline/build/official";
 
 function element<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id);
@@ -87,7 +88,57 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
   const gridCredit = document.getElementById("oo-grid-credit");
   const gridError = document.getElementById("oo-grid-error");
   let grid: typeof import("./grid.ts") | undefined;
+  // DOE's reports (T5.4): neither the module nor oe417.json loads until a reader turns the layer on.
+  const officialKey = document.getElementById("oo-official-key");
+  const officialNote = document.getElementById("oo-official-note");
+  const officialError = document.getElementById("oo-official-error");
+  let official: typeof import("./official.ts") | undefined;
+  let officialData: OfficialData | undefined;
+  let officialLoading: Promise<void> | undefined;
+  /** The badges for the filters now, and the note that says why there are none. */
+  const officialBadges = () => {
+    if (!official || !officialData) return undefined;
+    const out = official.officialBadges(officialData, state);
+    officialNote?.toggleAttribute("hidden", !out.note);
+    if (officialNote) officialNote.textContent = out.note ?? "";
+    return out.badges;
+  };
+  const loadOfficial = () => {
+    officialLoading ??= (async () => {
+      if (!config.official) return;
+      official = await import("./official.ts");
+      const res = await fetch(config.official.url);
+      if (!res.ok) throw new Error(`HTTP ${res.status} for ${config.official.url}`);
+      officialData = (await res.json()) as OfficialData;
+    })().catch((error: unknown) => {
+      officialLoading = undefined;
+      officialError?.removeAttribute("hidden");
+      throw error;
+    });
+    return officialLoading;
+  };
+  const showOfficial = async () => {
+    const on = layers.includes("official");
+    officialKey?.toggleAttribute("hidden", !on);
+    officialError?.setAttribute("hidden", "");
+    if (on) await loadOfficial();
+    const badges = officialBadges();
+    if (!map || !official || !badges) return;
+    const handle = map;
+    const mod = official;
+    if (on) {
+      mod.addOfficialLayer(handle.map, badges, {
+        font: (await import("./layers.ts")).styleFont(handle.map),
+        onClick: (code, lngLat) => {
+          if (officialData) handle.popupAt(lngLat, mod.officialPopupHtml(code, mod.officialEventsFor(officialData, state, code)));
+        },
+      });
+    }
+    // Read again: the reader may have turned it off while it loaded.
+    mod.setOfficialVisible(handle.map, layers.includes("official"));
+  };
   const showLayers = async () => {
+    await showOfficial().catch((error: unknown) => console.error("The DOE reports could not load", error));
     const gridOn = layers.includes("grid");
     gridCredit?.toggleAttribute("hidden", !gridOn);
     gridError?.setAttribute("hidden", "");
@@ -111,6 +162,9 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
     else list.show(visible.features);
     first = false;
     void map?.show(visible);
+    // DOE's badges follow the date, place and cause filters (not the count line, which they never join).
+    const badges = layers.includes("official") ? officialBadges() : undefined;
+    if (badges && map && official) official.setOfficialBadges(map.map, badges);
   };
   const remember = () => {
     const qs = toQuery(state, layers);

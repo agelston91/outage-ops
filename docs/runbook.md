@@ -7,10 +7,11 @@ How the public site is built, published, checked and rolled back, and how news r
 | Workflow | When | What |
 | --- | --- | --- |
 | `.github/workflows/ci.yml` | every push and pull request | `npm run check`, `npm run validate`, an intake dry run on recorded sources, actionlint on the workflows, and the browser tests against a small test build |
-| `.github/workflows/deploy.yml` | pushes to `main` that touch `packages/**`, `data/incidents/**` or `data/reference/**`; daily at 05:41 UTC; by hand | check, validate, `npm run build`, publish to Pages, then the `@smoke` browser tests and Lighthouse against the live site |
+| `.github/workflows/deploy.yml` | pushes to `main` that touch `packages/**`, `data/incidents/**`, `data/reference/**`, `data/official/**` or `data/reviews/**`; daily at 05:41 UTC; by hand | check, validate, `npm run build`, publish to Pages, then the `@smoke` browser tests and Lighthouse against the live site |
 | `.github/workflows/intake.yml` | every six hours at 23 past (00, 06, 12, 18 UTC), on `main`; by hand | news intake over the last 7 hours (GDELT catching up to three days), and up to 20 Eaton leads checked ("Eaton leads" below), committing `data/queue`, `data/rejected`, `data/runs` and `data/leads/*.jsonl` to `main` ("News intake" below) |
 | `.github/workflows/archive.yml` | every six hours at 47 past, on `main`; by hand | Wayback Machine copies of published incidents' sources, committing their `sources[].archive` and `data/overrides/archive.csv` to `main` ("Archiving sources" below) |
 | `.github/workflows/grid.yml` | 01:47 UTC on 3 January, April, July and October; by hand | builds the power-grid layer from OpenStreetMap extracts and publishes it as a `grid-<YYYY-MM-DD>` release; commits nothing ("Power grid" below) |
+| `.github/workflows/official-check.yml` | 06:23 UTC on the 9th of each month; by hand | asks DOE whether it has posted a year we lack or changed a file we keep (`npm run official:download -- --check`); writes nothing. A failed run means it has: "DOE reports, once a year" below |
 
 The daily run keeps "Updated" in the footer current. GitHub switches off scheduled workflows in a public repository after 60 days without activity: if the daily deploy stops, re-enable it in the Actions tab (Deploy, then Enable workflow).
 
@@ -209,6 +210,24 @@ The map's optional Power grid layer (T5.5) shows the power lines, cables, substa
 **`maxBytes`** is T5.3's 80% line (800,000,000 bytes) less the site's `dist/` without the grid, rounded down to 10 MB: 780,000,000 from 16,121,062 bytes on 4 December 2026. Reset it whenever the size table's "Site without the grid" row has grown past that.
 
 To build it on Linux or macOS: `npm run grid:build` (about 19 GB of downloads), or `npm run grid:build -- --from <folder>` on extracts you have.
+
+## DOE reports, once a year
+
+The map's "DOE reports (US)" layer and the `/official/` pages read DOE's Form DOE-417 annual summaries (T5.4). DOE posts each year's summary in the next spring, and sometimes changes an old one; the monthly DOE check fails when it has. Then, on this machine (Excel is needed once per `.xls` file):
+
+1. `npm.cmd run official:download`. New files go into `data/raw/oe417/` with a line each in `SHA256SUMS` and `VERSION`; a changed file is saved beside the old one, dated, never over it.
+2. Convert each new `.xls` to `.xlsx`, once, into `data/official/oe417/converted/` under the same name. Excel runs with macros forced off and opens each file read-only:
+
+   ```powershell
+   $excel = New-Object -ComObject Excel.Application; $excel.Visible = $false; $excel.DisplayAlerts = $false; $excel.AutomationSecurity = 3; $out = (Resolve-Path data/official/oe417/converted).Path; Get-ChildItem data/raw/oe417/*.xls | ForEach-Object { $to = Join-Path $out ($_.BaseName + ".xlsx"); if (-not (Test-Path $to)) { $wb = $excel.Workbooks.Open($_.FullName, 0, $true); $wb.SaveAs($to, 51); $wb.Close($false) } }; $excel.Quit()
+   ```
+
+   For each new year, check three rows against DOE's PDF of that year: the date, the area and the customers.
+3. `npm.cmd run official:import`. An unknown header or event type stops it, naming the file and row: add the type to `data/reference/oe417-types.json` with the family it belongs to (PLAN.md T5.4 lists them), or the header to `HEADERS` in `packages/pipeline/src/official/parse.ts`, and run it again. Read the unplaced outages it lists (no state could be read, or no date): they stay off the map. A link whose event is gone is left out of the site with a build warning, and its incident is proposed again.
+4. `npm.cmd run validate`, then start the desk and press V: decide every candidate (Y links when the news outage was DOE's event or part of it; N dismisses). The header's open work counts them.
+5. Publish with `npm.cmd run publish`, which stages all of `data/`.
+
+`npm run official:anchors` rewrites `data/reference/us-anchors.json` from GeoNames; check each anchor on a map (it should be well inside its state) before committing it. It changes only when GeoNames does.
 
 ## Monthly spot-check
 

@@ -1,0 +1,1558 @@
+{
+  "events": [
+    {
+      "area": "Eastern one third of the state of Kansas",
+      "began": "2005-01-04",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 211000,
+      "demand_mw": 200,
+      "event_type": "Winter Storm",
+      "id": "oe417-20050104-1e63fb",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2005-01-14",
+      "restored_time": "12:00",
+      "states": [
+        "KS"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Akron and Mansfield areas",
+      "began": "2005-01-05",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 246990,
+      "demand_mw": 250,
+      "event_type": "Ice Storm",
+      "id": "oe417-20050105-b27cb0",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-01-13",
+      "restored_time": "18:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Indiana Michigan Region - Muncie District",
+      "began": "2005-01-05",
+      "began_time": "21:10",
+      "cause": "weather",
+      "customers": 114791,
+      "demand_mw": 545,
+      "event_type": "Winter Ice Storm",
+      "id": "oe417-20050105-e9f41b",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-01-16",
+      "restored_time": "11:00",
+      "states": [
+        "IN",
+        "MI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Northern California",
+      "began": "2005-01-07",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 442000,
+      "demand_mw": 120,
+      "event_type": "Winter Storm",
+      "id": "oe417-20050107-b508f9",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2005-01-10",
+      "restored_time": "08:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-01-19",
+      "began_time": "09:17",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 209,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20050119-d61d57",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-01-19",
+      "restored_time": "09:27",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-01-23",
+      "began_time": "10:42",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 140,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20050123-840d2d",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-01-23",
+      "restored_time": "11:24",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-01-24",
+      "began_time": "12:27",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 385,
+      "event_type": "Voltage Reduction/Shed Load",
+      "id": "oe417-20050124-660a52",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-01-24",
+      "restored_time": "12:34",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-01-24",
+      "began_time": "06:38",
+      "cause": "demand",
+      "customers": 70717,
+      "demand_mw": 225,
+      "event_type": "Voltage Reduction/Shed Load",
+      "id": "oe417-20050124-f430ca",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-01-24",
+      "restored_time": "06:50",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Parts of Alabama and Georgia",
+      "began": "2005-01-29",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 150000,
+      "demand_mw": 100,
+      "event_type": "Ice Storm",
+      "id": "oe417-20050129-e81692",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-01-31",
+      "restored_time": "10:00",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Georgia",
+      "began": "2005-01-29",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 82000,
+      "demand_mw": 65,
+      "demand_text": "65 to 100",
+      "event_type": "Ice Storm",
+      "id": "oe417-20050129-f4eb23",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-01-30",
+      "restored_time": "15:00",
+      "states": [
+        "GA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-02-01",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 460,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20050201-f02eda",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-02-01",
+      "restored_time": "18:01",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-02-15",
+      "began_time": "13:12",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 380,
+      "event_type": "Generator Loss",
+      "id": "oe417-20050215-984204",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-02-15",
+      "restored_time": "13:30",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-02-16",
+      "began_time": "13:26",
+      "cause": "demand",
+      "customers": 139438,
+      "demand_mw": 325,
+      "event_type": "Load Shedding",
+      "id": "oe417-20050216-141af4",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-02-16",
+      "restored_time": "13:43",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-02-18",
+      "began_time": "08:16",
+      "cause": "equipment",
+      "customers": 372288,
+      "demand_mw": 648,
+      "event_type": "Generator Loss/Voltage Reduction",
+      "id": "oe417-20050218-424415",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-02-18",
+      "restored_time": "08:41",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-02-24",
+      "began_time": "00:58",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 200,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20050224-546cf2",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-02-24",
+      "restored_time": "01:05",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Eastern and Central North Carolina",
+      "began": "2005-03-08",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 51600,
+      "demand_mw": 180,
+      "event_type": "Wind Storms",
+      "id": "oe417-20050308-530608",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-03-08",
+      "restored_time": "15:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Cleveland, Ohio and northeast Ohio",
+      "began": "2005-04-01",
+      "cause": "weather",
+      "customers": 211000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20050401-d6c9f9",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-04-06",
+      "restored_time": "12:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "San Francisco Bay area, California",
+      "began": "2005-04-22",
+      "began_time": "15:51",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "PG&E",
+      "demand_mw": 126,
+      "event_type": "Lightning Strike",
+      "id": "oe417-20050422-b50f9b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2005-04-22",
+      "restored_time": "15:59",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Cleveland, Ohio and northeast Ohio",
+      "began": "2005-04-23",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 150000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20050423-02deed",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-04-27",
+      "restored_time": "06:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-04-23",
+      "began_time": "04:22",
+      "cause": "demand",
+      "customers": 116552,
+      "demand_mw": 345,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20050423-43fd5b",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-04-23",
+      "restored_time": "04:48",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Alabama and Georgia",
+      "began": "2005-04-30",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 51808,
+      "demand_mw": 100,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20050430-f2a3c0",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-04-30",
+      "restored_time": "10:00",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Houston, Texas and surrounding suburban areas",
+      "began": "2005-05-08",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 243000,
+      "demand_mw": 672,
+      "event_type": "Strong Thunderstorms",
+      "id": "oe417-20050508-3d46f3",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2005-05-08",
+      "restored_time": "22:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-05-11",
+      "began_time": "19:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 529,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20050511-d3ebdf",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-05-11",
+      "restored_time": "20:31",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Houston, Texas and surrounding suburban areas",
+      "began": "2005-05-29",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 123000,
+      "demand_mw": 328,
+      "event_type": "Strong Thunderstorms",
+      "id": "oe417-20050529-5b1238",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2005-05-30",
+      "restored_time": "02:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Portions of the southern 2/3 of Michigan's Lower Peninsula",
+      "began": "2005-06-05",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 105000,
+      "demand_mw": 50,
+      "demand_text": "50-60",
+      "event_type": "Strong Thunderstorm",
+      "id": "oe417-20050605-171130",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-06-07",
+      "restored_time": "18:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southeast Michigan",
+      "began": "2005-06-05",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 201580,
+      "demand_mw": 1826,
+      "event_type": "Strong Thunderstorm/High Winds",
+      "id": "oe417-20050605-70ed51",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-06-10",
+      "restored_time": "07:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Central/Eastern New York state",
+      "began": "2005-06-06",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": null,
+      "event_type": "Strong Thunderstorms",
+      "id": "oe417-20050606-0c15be",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2005-06-08",
+      "restored_time": "18:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Bucks, Montgomery, Delaware, Chester, Philadelphia counties, Pennsylvania",
+      "began": "2005-06-06",
+      "began_time": "16:43",
+      "cause": "weather",
+      "customers": 143000,
+      "demand_mw": null,
+      "event_type": "Strong Thunderstorm",
+      "id": "oe417-20050606-d70627",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2005-06-07",
+      "restored_time": "22:00",
+      "states": [
+        "DE",
+        "PA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Minnesota",
+      "began": "2005-06-08",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 300000,
+      "demand_mw": 50,
+      "demand_text": "50-100",
+      "event_type": "Strong Thunderstorm",
+      "id": "oe417-20050608-ae4154",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2005-06-10",
+      "restored_time": "22:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-06-20",
+      "began_time": "11:16",
+      "cause": "demand",
+      "customers": 600000,
+      "demand_mw": 35,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20050620-9dfd17",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-06-20",
+      "restored_time": "17:15",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Chicago, Illinois",
+      "began": "2005-06-24",
+      "began_time": "20:37",
+      "cause": "equipment",
+      "customers": 51500,
+      "demand_mw": 350,
+      "event_type": "Transmission Equipment Failure",
+      "id": "oe417-20050624-d14b6f",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2005-06-24",
+      "restored_time": "23:06",
+      "states": [
+        "IL"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Denver Metropolitan area of Colorado",
+      "began": "2005-06-28",
+      "began_time": "11:30",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency/Coal Rail Transportation Interruption",
+      "id": "oe417-20050628-dd3ec0",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CO"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southeast Michigan",
+      "began": "2005-06-29",
+      "began_time": "16:30",
+      "cause": "weather",
+      "customers": 114711,
+      "demand_mw": 1000,
+      "event_type": "Strong Thunderstorm/High Winds",
+      "id": "oe417-20050629-55d461",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-07-04",
+      "restored_time": "23:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-07-02",
+      "began_time": "01:27",
+      "cause": "demand",
+      "customers": 132290,
+      "demand_mw": 226,
+      "event_type": "Load Shedding",
+      "id": "oe417-20050702-ffabfc",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-07-02",
+      "restored_time": "01:46",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southeast and Northeast, Louisiana including the New Orleans area",
+      "began": "2005-07-05",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 287000,
+      "demand_mw": null,
+      "event_type": "Tropical Storm Cindy",
+      "id": "oe417-20050705-bba7b5",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2005-07-06",
+      "restored_time": "09:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Alabama, Mississippi, Florida, Georgia",
+      "began": "2005-07-10",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 228102,
+      "demand_mw": 45,
+      "event_type": "Hurricane Dennis",
+      "id": "oe417-20050710-1d42e9",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-07-12",
+      "restored_time": "08:00",
+      "states": [
+        "AL",
+        "MS",
+        "FL",
+        "GA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southwest Alabama and Western Panhandle of Florida",
+      "began": "2005-07-10",
+      "began_time": "12:53",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": 51.2,
+      "event_type": "Hurricane Dennis",
+      "id": "oe417-20050710-b467e7",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-07-11",
+      "restored_time": "17:33",
+      "states": [
+        "AL",
+        "FL"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southern California",
+      "began": "2005-07-21",
+      "began_time": "14:39",
+      "cause": "demand",
+      "customers": 128050,
+      "demand_mw": 197,
+      "event_type": "CA ISO Stage 2 -Initiated interruption of Air Conditioner Cycling Interruptible Load Program",
+      "id": "oe417-20050721-bfec9f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2005-07-21",
+      "restored_time": "17:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southern California",
+      "began": "2005-07-22",
+      "began_time": "13:55",
+      "cause": "demand",
+      "customers": 133900,
+      "demand_mw": 206,
+      "event_type": "CA ISO Stage 2 -Initiated interruption of Air Conditioner Cycling Interruptible Load Program",
+      "id": "oe417-20050722-e450a3",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2005-07-22",
+      "restored_time": "18:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Washington, DC, Montgomery and Prince Georges Counties, Maryland",
+      "began": "2005-07-23",
+      "began_time": "01:02",
+      "cause": "weather",
+      "customers": 55118,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20050723-29ceba",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2005-07-26",
+      "restored_time": "10:50",
+      "states": [
+        "WA",
+        "DC",
+        "MD"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Baltimore County, Anne Arundel County and Prince Georges County, Maryland",
+      "began": "2005-07-27",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 87600,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20050727-c26640",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2005-07-29",
+      "restored_time": "16:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Washington, DC, Montgomery and Prince Georges Counties, Maryland",
+      "began": "2005-07-27",
+      "began_time": "17:50",
+      "cause": "weather",
+      "customers": 64943,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorm",
+      "id": "oe417-20050727-c9e4d9",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2005-07-30",
+      "restored_time": "21:07",
+      "states": [
+        "WA",
+        "DC",
+        "MD"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Bucks, Chester, Delaware, Montgomery and Philadelphia counties, Pennsylvania",
+      "began": "2005-07-27",
+      "began_time": "16:50",
+      "cause": "weather",
+      "customers": 93837,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20050727-cadc2b",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2005-07-28",
+      "restored_time": "21:24",
+      "states": [
+        "DE",
+        "PA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Piedmont North and South Carolina",
+      "began": "2005-07-28",
+      "began_time": "20:30",
+      "cause": "weather",
+      "customers": 52200,
+      "demand_mw": 300,
+      "event_type": "Severe Thunderstorm",
+      "id": "oe417-20050728-332240",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-08-01",
+      "restored_time": "17:00",
+      "states": [
+        "SC"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-08-01",
+      "began_time": "10:28",
+      "cause": "demand",
+      "customers": 47116,
+      "demand_mw": 175,
+      "event_type": "Voltage Reduction/Load Shed",
+      "id": "oe417-20050801-c0b0b2",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-08-01",
+      "restored_time": "10:47",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "San Francisco Bay area, California",
+      "began": "2005-08-08",
+      "began_time": "12:38",
+      "cause": "equipment",
+      "customers": null,
+      "customers_text": "PG&E",
+      "demand_mw": 240,
+      "event_type": "Plant Tripped",
+      "id": "oe417-20050808-d4dd5d",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2005-08-08",
+      "restored_time": "16:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-08-19",
+      "began_time": "19:37",
+      "cause": "demand",
+      "customers": 71864,
+      "demand_mw": 259,
+      "event_type": "Voltage Reduction/Load Shed",
+      "id": "oe417-20050819-bd2835",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-08-19",
+      "restored_time": "20:15",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Northwest Arkansas",
+      "began": "2005-08-20",
+      "began_time": "14:15",
+      "cause": "weather",
+      "customers": 50797,
+      "demand_mw": 650,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20050820-5ea0ee",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-08-20",
+      "restored_time": "16:21",
+      "states": [
+        "AR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southern California",
+      "began": "2005-08-25",
+      "began_time": "15:51",
+      "cause": "demand",
+      "customers": 409000,
+      "demand_mw": 864,
+      "event_type": "CAISO initiated interruption of interruptible and firm load due to declaration of Transmission Emergency in Southern California",
+      "id": "oe417-20050825-67a299",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2005-08-25",
+      "restored_time": "20:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southern California",
+      "began": "2005-08-25",
+      "began_time": "15:50",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "CAISO determined there was inadequate electric resources to serve load. Public appeals and a shedding of interruptible and firm load occurred.",
+      "id": "oe417-20050825-f46efa",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2005-08-25",
+      "restored_time": "20:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "City of Lakeland, Florida",
+      "began": "2005-08-29",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Hurricane Katrina disrupted normal gas allotment through natural gas pipelines (FGT & Gulf stream). Public appeals for conservation were issued.",
+      "id": "oe417-20050829-05bc9a",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2005-09-08",
+      "restored_time": "00:01",
+      "states": [
+        "FL"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Alabama, Mississippi, Tennessee",
+      "began": "2005-08-29",
+      "began_time": "15:50",
+      "cause": "weather",
+      "customers": 323529,
+      "demand_mw": 118.5,
+      "event_type": "Hurricane Katrina",
+      "id": "oe417-20050829-2e41e8",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-09-10",
+      "restored_time": "12:00",
+      "states": [
+        "AL",
+        "MS",
+        "TN"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "East and Southeast Louisiana",
+      "began": "2005-08-29",
+      "began_time": "01:10",
+      "cause": "weather",
+      "customers": 143000,
+      "demand_mw": 300,
+      "event_type": "Hurricane Katrina",
+      "id": "oe417-20050829-476b04",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2005-08-29",
+      "restored_time": "12:42",
+      "states": [
+        "LA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Buras, Louisiana",
+      "began": "2005-08-29",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "1.1 million and 100,000 gas customers",
+      "demand_mw": null,
+      "event_type": "Hurricane Katrina",
+      "id": "oe417-20050829-658aa4",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2005-08-30",
+      "restored_time": "06:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Alabama, Florida, Mississippi",
+      "began": "2005-08-29",
+      "began_time": "07:10",
+      "cause": "weather",
+      "customers": 512049,
+      "demand_mw": 5120,
+      "event_type": "Hurricane Katrina",
+      "id": "oe417-20050829-7abecd",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-08-29",
+      "restored_time": "22:00",
+      "states": [
+        "AL",
+        "FL",
+        "MS"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Counties of Alachua, Bay, Citrus, Columbia, Dixie, Franklin, Gilchrist, Gulf, Hamilton, Hardee, Hernando, Highlands, Jefferson, Lafayette, Lake, Levy, Madison, Marion, Orange, Osceola, Pasco, Pinellas, Polk, Seminole, Sumter, Suwannee, Taylor, Volusia and Wakulla",
+      "began": "2005-08-29",
+      "began_time": "07:10",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Hurricane Katrina disrupted fuel supply in the Gulf of Mexico. Public appeals for conservation were issued.",
+      "id": "oe417-20050829-7ef4ac",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2005-09-07",
+      "restored_time": "15:00",
+      "states": [],
+      "year": 2005
+    },
+    {
+      "area": "Member Service Territory is located in the West coast of Florida from Tallahassee to Fort Myers",
+      "began": "2005-08-31",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Hurricane Katrina disrupted normal gas supplies distribution. Public appeals for conservation were issued.",
+      "id": "oe417-20050831-2a144a",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2005-09-12",
+      "restored_time": "08:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Los Angeles, California",
+      "began": "2005-09-12",
+      "began_time": "12:32",
+      "cause": "equipment",
+      "customers": 900000,
+      "demand_mw": 2578,
+      "event_type": "Breaker protection cable accidentally cut",
+      "id": "oe417-20050912-ec979c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2005-09-12",
+      "restored_time": "13:56",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southeast Wisconsin and Fox Valley",
+      "began": "2005-09-13",
+      "began_time": "18:30",
+      "cause": "weather",
+      "customers": 110000,
+      "demand_mw": 600,
+      "event_type": "Severe Storm",
+      "id": "oe417-20050913-8e171d",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2005-09-16",
+      "restored_time": "20:00",
+      "states": [
+        "WI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-09-13",
+      "began_time": "14:14",
+      "cause": "demand",
+      "customers": 66480,
+      "demand_mw": 249,
+      "event_type": "Voltage Reduction/Load Shed",
+      "id": "oe417-20050913-987d33",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-09-13",
+      "restored_time": "14:29",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Eastern North Carolina",
+      "began": "2005-09-14",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 60000,
+      "demand_mw": 215,
+      "event_type": "Hurricane Ophelia",
+      "id": "oe417-20050914-d22084",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-09-15",
+      "restored_time": "15:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Minnesota",
+      "began": "2005-09-21",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 200000,
+      "demand_mw": null,
+      "event_type": "High Winds/Tornados",
+      "id": "oe417-20050921-7ea5db",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2005-09-27",
+      "restored_time": "23:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Counties of Alachua, Bay, Citrus, Columbia, Dixie, Franklin, Gilchrist, Gulf, Hamilton, Hardee, Hernando, Highlands, Jefferson, Lafayette, Lake, Levy, Madison, Marion, Orange, Osceola, Pasco, Pinellas, Polk, Seminole, Sumter, Suwannee, Taylor, Volusia and Wakulla",
+      "began": "2005-09-22",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Hurricane Rita disrupted fuel supply in the Gulf of Mexico. Public Appeals for conservation were issued.",
+      "id": "oe417-20050922-00df6a",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2005-09-29",
+      "restored_time": "12:00",
+      "states": [],
+      "year": 2005
+    },
+    {
+      "area": "Southeast Michigan",
+      "began": "2005-09-22",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 53000,
+      "demand_mw": 366,
+      "event_type": "Severe Thunderstorm",
+      "id": "oe417-20050922-eee0e9",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-09-26",
+      "restored_time": "23:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Texas, Louisiana, Arkansas, and Mississippi",
+      "began": "2005-09-23",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 766000,
+      "demand_mw": null,
+      "event_type": "Hurricane Rita",
+      "id": "oe417-20050923-077af3",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2005-09-25",
+      "restored_time": "07:30",
+      "states": [
+        "TX",
+        "LA",
+        "AR",
+        "MS"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Lakeland, Florida",
+      "began": "2005-09-23",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Hurricane Rita disrupted normal gas allotment through natural gas pipelines (FGT & Gulf stream). Public Appeals for conservation were issued.",
+      "id": "oe417-20050923-4b0c86",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2005-09-28",
+      "restored_time": "11:29",
+      "states": [
+        "FL"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "West and Southwest Louisiana",
+      "began": "2005-09-23",
+      "began_time": "13:06",
+      "cause": "weather",
+      "customers": 125000,
+      "demand_mw": 350,
+      "event_type": "Hurricane Rita",
+      "id": "oe417-20050923-8a0f58",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2005-10-06",
+      "restored_time": "14:30",
+      "states": [
+        "LA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Houston, Texas and the surrounding suburban areas",
+      "began": "2005-09-23",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 715000,
+      "demand_mw": 1950,
+      "event_type": "Hurricane Rita",
+      "id": "oe417-20050923-c1c44d",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2005-09-24",
+      "restored_time": "20:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Nacogdoches, Lufkin, Tyler, Jacksonville, Rusk, Paris, Commerce, Huntington",
+      "began": "2005-09-24",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 200000,
+      "demand_mw": 260,
+      "event_type": "Hurricane Rita",
+      "id": "oe417-20050924-3dc642",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2005-10-02",
+      "restored_time": "17:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Shreveport, Louisiana",
+      "began": "2005-09-24",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 190000,
+      "demand_mw": 700,
+      "event_type": "Hurricane Rita",
+      "id": "oe417-20050924-9f16b5",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-09-28",
+      "restored_time": "18:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-10-02",
+      "began_time": "17:40",
+      "cause": "demand",
+      "customers": 71240,
+      "demand_mw": 312,
+      "event_type": "Voltage Reduction/Load Shed",
+      "id": "oe417-20051002-d60011",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-10-02",
+      "restored_time": "17:54",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-10-18",
+      "began_time": "15:19",
+      "cause": "demand",
+      "customers": 142591,
+      "demand_mw": 460,
+      "event_type": "Voltage Reduction/Load Shed",
+      "id": "oe417-20051018-e683e0",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-10-18",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2005-10-22",
+      "began_time": "09:44",
+      "cause": "demand",
+      "customers": 85682,
+      "demand_mw": 360,
+      "event_type": "Voltage Reduction/Load Shed",
+      "id": "oe417-20051022-c8d28a",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2005-10-22",
+      "restored_time": "11:40",
+      "states": [
+        "PR"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "South Florida, Naples, Ft. Myers, Miami, Ft. Lauderdale, West Palm Beach and Martin county",
+      "began": "2005-10-23",
+      "cause": "weather",
+      "customers": 3241437,
+      "demand_mw": 10000,
+      "event_type": "Hurricane Wilma",
+      "id": "oe417-20051023-da0e9a",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2005-10-24",
+      "restored_time": "14:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "South Florida - Cities of Key West, Clewiston, Lake Worth, and Ft. Pierce",
+      "began": "2005-10-24",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 84900,
+      "demand_mw": 148,
+      "event_type": "Hurricane Wilma",
+      "id": "oe417-20051024-10cada",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2005-11-10",
+      "restored_time": "00:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Florida counties of Collier, Charlotte and Lee",
+      "began": "2005-10-24",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 105000,
+      "demand_mw": 280,
+      "event_type": "Hurricane Wilma",
+      "id": "oe417-20051024-1e294e",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2005-10-24",
+      "restored_time": "16:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Maryland, North Central West Virginia, Southwestern Pennsylvania, and Northern Pennsylvania",
+      "began": "2005-10-24",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 303795,
+      "demand_mw": 400,
+      "event_type": "Hurricane Wilma",
+      "id": "oe417-20051024-c97387",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2005-11-02",
+      "restored_time": "16:30",
+      "states": [
+        "MD",
+        "WV",
+        "PA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "San Francisco Bay area, California",
+      "began": "2005-11-03",
+      "began_time": "18:47",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 136,
+      "event_type": "Plant Tripped",
+      "id": "oe417-20051103-c6cb57",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2005-11-03",
+      "restored_time": "19:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southeast Michigan",
+      "began": "2005-11-06",
+      "began_time": "07:30",
+      "cause": "weather",
+      "customers": 118000,
+      "demand_mw": 212,
+      "event_type": "Severe Thunderstorm",
+      "id": "oe417-20051106-38ca4e",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-11-11",
+      "restored_time": "23:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Western and Central portions of Michigan's Lower Peninsula",
+      "began": "2005-11-12",
+      "began_time": "23:00",
+      "cause": "weather",
+      "customers": 272355,
+      "demand_mw": 408,
+      "event_type": "Severe Thunderstorm",
+      "id": "oe417-20051112-82b67c",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2005-11-14",
+      "restored_time": "23:59",
+      "states": [
+        "MI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Southeast Wisconsin",
+      "began": "2005-11-12",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 48000,
+      "demand_mw": 10,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20051112-cf9add",
+      "nerc": "WeEnergiesMAIN",
+      "outage": true,
+      "restored": "2005-11-14",
+      "restored_time": "18:00",
+      "states": [
+        "WI"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Piedmont North Carolina and South Carolina",
+      "began": "2005-12-15",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 683000,
+      "demand_mw": 3500,
+      "event_type": "Ice Storm",
+      "id": "oe417-20051215-20c2a0",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-12-21",
+      "restored_time": "17:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Northeast Georgia",
+      "began": "2005-12-15",
+      "began_time": "05:05",
+      "cause": "weather",
+      "customers": 52659,
+      "demand_mw": 75,
+      "event_type": "Ice Storm",
+      "id": "oe417-20051215-fe8df0",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2005-12-16",
+      "restored_time": "12:10",
+      "states": [
+        "GA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Northern and Central California",
+      "began": "2005-12-31",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 1667316,
+      "demand_mw": 800,
+      "event_type": "Severe Storms",
+      "id": "oe417-20051231-e4edf2",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-01-05",
+      "restored_time": "09:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2005
+    },
+    {
+      "area": "Texas, New Mexico, Oklahoma, Kansas",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply - Deficiency Coal Rail Transporation Interruption",
+      "id": "oe417-20050000-512cd8",
+      "nerc": "ERCOT",
+      "outage": false,
+      "states": [
+        "TX",
+        "NM",
+        "OK",
+        "KS"
+      ],
+      "year": 2005
+    }
+  ],
+  "source": {
+    "file": "2005_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "6e13cd6a0671f54db1b7e37c4095e619e7568a0986940674ca7ec8d2c5f86104"
+  },
+  "year": 2005
+}

@@ -27,3 +27,15 @@ export { ReferenceSchema, loadReference } from "./reference.ts";
 export type { AgentDef, Reference, RegionDef } from "./reference.ts";
 export { ScoreLineSchema } from "./eval.ts";
 export type { ScoreLine } from "./eval.ts";
+export {
+  AnchorSchema,
+  OE417_ID_PATTERN,
+  Oe417AreasSchema,
+  Oe417EventSchema,
+  Oe417TypesSchema,
+  Oe417YearFileSchema,
+  UsAnchorsSchema,
+  loadOe417Ref,
+  loadUsAnchors,
+} from "./official.ts";
+export type { Anchor, Oe417Event, Oe417Ref, Oe417YearFile } from "./official.ts";

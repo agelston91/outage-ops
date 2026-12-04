@@ -1,8 +1,8 @@
 ---
 // The map and its key. src/map/app.ts starts MapLibre in the browser. The key ends with the Layers control, one box
-// for each optional layer this build has (none: no control).
+// for each optional layer this build has (none: no control): DOE's reports (T5.4), then the power grid (T5.5).
 import { CAUSE_INFO } from "../lib/causes.ts";
-import { paths, siteStats } from "../lib/data.ts";
+import { paths, siteIndex, siteStats } from "../lib/data.ts";
 import { readGridInfo } from "../lib/grid.ts";
 import { href } from "../lib/url.ts";
 import { GRID_COLOURS, gridAttribution } from "../map/grid-style.ts";
@@ -10,6 +10,7 @@ import { GRID_COLOURS, gridAttribution } from "../map/grid-style.ts";
 const stats = siteStats();
 const causes = CAUSE_INFO.filter((c) => stats.byCause[c.cause] > 0);
 const grid = readGridInfo(paths.publicDir);
+const official = siteIndex().official;
 ---
 
 <section class="map-section" aria-label="Map of outages">
@@ -28,9 +29,28 @@ const grid = readGridInfo(paths.publicDir);
     <li><span class="swatch swatch-cluster" aria-hidden="true"></span>Several outages; select to zoom in</li>
   </ul>
   {
-    grid && (
+    (grid || official) && (
       <fieldset class="map-layers" id="oo-layers" disabled>
         <legend>Layers</legend>
+        {official && (
+          <>
+            <label class="map-layer">
+              <input type="checkbox" name="layer" value="official" /> DOE reports (US)
+            </label>
+            <div class="official-key" id="oo-official-key" data-testid="official-key" hidden>
+              <p>
+                <span class="official-swatch" aria-hidden="true">TX 3</span> {"US only. Placed at the state, not where the outage was."}{" "}
+                <a href={href("official/")}>The DOE reports as text</a>, from the U.S. Department of Energy's Form DOE-417. They never count in our totals.
+              </p>
+              <p class="official-note" id="oo-official-note" role="status" hidden></p>
+              <p class="grid-error" id="oo-official-error" role="status" hidden>
+                The DOE reports couldn't load. Turn them off and on again to try again.
+              </p>
+            </div>
+          </>
+        )}
+        {grid && (
+        <>
         <label class="map-layer">
           <input type="checkbox" name="layer" value="grid" /> Power grid (US and Canada)
         </label>
@@ -50,6 +70,8 @@ const grid = readGridInfo(paths.publicDir);
             The power grid couldn't load. Turn it off and on again to try again.
           </p>
         </div>
+        </>
+        )}
       </fieldset>
     )
   }

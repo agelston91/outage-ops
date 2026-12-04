@@ -23,6 +23,8 @@ export type MapHandle = {
   openPopup(id: string): boolean;
   /** Flies to an incident and opens its popup (?focus=<id>). */
   focus(id: string): boolean;
+  /** Opens the map's popup at a point with this HTML (escaped by its maker): DOE's badges (T5.4). */
+  popupAt(lngLat: [number, number], html: string): void;
 };
 
 // MapLibre 6 loads its worker from a file beside its own module; after bundling that file has to be named.
@@ -56,6 +58,9 @@ export async function startMap(
     async show(visible) {
       handle.loaded = visible.features.length;
       await setIncidents(map, visible);
+    },
+    popupAt(lngLat, html) {
+      popup.setLngLat(lngLat).setHTML(html).addTo(map);
     },
     openPopup(id) {
       const feature = byId.get(id);

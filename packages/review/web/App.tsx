@@ -10,6 +10,7 @@ import type { NearIncident } from "./api.ts";
 import { Duplicates, mergeTargets } from "./Duplicates.tsx";
 import { EditForm } from "./EditForm.tsx";
 import { EditPublished } from "./EditPublished.tsx";
+import { OfficialView } from "./OfficialView.tsx";
 import type { FormReference } from "./form.ts";
 import { openTarget, unread } from "./leads.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
@@ -43,7 +44,8 @@ const KEYS: [string, string][] = [
   ["O", "open the first article (a lead nobody has read: its Wayback copy)"],
   ["T", "open the first article in another language (or the first article, while its English isn't checked yet) through Google Translate, in a new tab: it sends the article's link to Google from this browser, so with your Google sign-in (O, or the browser's own Translate, does without; Firefox translates on the device)"],
   ["L", "release the newest lead that has only a Wayback copy, as a card (at most 5 leads a day)"],
-  ["F", "show news and tips, the leads, or all"],
+  ["F", "show news and tips, the leads, or all (in DOE reports: the candidates or the linked pairs)"],
+  ["V", "switch between the queue and DOE reports: Y links DOE's report to the incident, N dismisses the pair (or unlinks a linked one), O opens the incident's first source"],
   ["Space", "scroll a long card (Shift+Space back)"],
   ["?", "show or hide these keys"],
   ["Esc", "cancel"],
@@ -84,6 +86,8 @@ export function App() {
   /** P: correcting or retracting a published incident, in place of the queue (T4.4). */
   const [fixing, setFixing] = useState(false);
   const [help, setHelp] = useState(false);
+  /** V: the queue, or DOE's reports beside the incidents they may be (T5.4). */
+  const [view, setView] = useState<"queue" | "doe">("queue");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [reviewer, setReviewer] = useState("");
@@ -412,9 +416,16 @@ export function App() {
   // reject were fixed when R was pressed; while the merge list is open, only 1–9, Esc and R (to the reasons instead).
   // While the edit form is open, or the tab's desk has stopped, the desk's keys rest: the form takes Esc and
   // Ctrl+Enter itself. A held key acts once (keyAction): only J, K and the arrows repeat.
+  const refreshWork = useCallback(() => {
+    getMeta()
+      .then((m) => setOpenWork(m.openWork))
+      .catch(() => undefined);
+  }, []);
   useKeys(
     stale
       ? {}
+      : view === "doe"
+      ? { v: () => setView("queue"), "?": () => setHelp((h) => !h), Escape: () => setHelp(false) }
       : editing || fixing
       ? {}
       : merging
@@ -464,6 +475,7 @@ export function App() {
             else if (current) setStatus("Every headline of this card is in English: O opens the first article.");
           },
           l: doRelease,
+          v: () => setView("doe"),
           f: () => choose(FILTERS[(FILTERS.indexOf(filter) + 1) % FILTERS.length] ?? "news"),
           "?": () => setHelp((h) => !h),
           Escape: () => setHelp(false),
@@ -474,15 +486,25 @@ export function App() {
     <div className="desk">
       <header className="top">
         <h1>Review desk</h1>
-        <div className="filters" role="group" aria-label="Show">
-          {FILTERS.map((f) => (
-            <button key={f} type="button" aria-pressed={filter === f} onClick={() => choose(f)}>
-              {LABELS[f]}
-            </button>
-          ))}
+        <div className="filters" role="group" aria-label="View">
+          <button type="button" aria-pressed={view === "queue"} onClick={() => setView("queue")}>
+            Queue
+          </button>
+          <button type="button" aria-pressed={view === "doe"} onClick={() => setView("doe")}>
+            DOE reports
+          </button>
         </div>
+        {view === "queue" ? (
+          <div className="filters" role="group" aria-label="Show">
+            {FILTERS.map((f) => (
+              <button key={f} type="button" aria-pressed={filter === f} onClick={() => choose(f)}>
+                {LABELS[f]}
+              </button>
+            ))}
+          </div>
+        ) : null}
         <p className="who">
-          {loaded ? `${items.length} in ${LABELS[filter].toLowerCase()}` : "Loading…"}
+          {view === "doe" ? "DOE reports" : loaded ? `${items.length} in ${LABELS[filter].toLowerCase()}` : "Loading…"}
           {marked.size ? ` · ${marked.size} marked` : ""}
           {openWork !== undefined ? ` · ${openWork} open in all lists` : ""}
           {reviewer ? ` · reviewing as ${reviewer}` : ""} · <kbd>?</kbd> keys
@@ -529,7 +551,8 @@ export function App() {
           <p className="meta">{CANT_READ}</p>
         </div>
       ) : null}
-      {fixing && reference ? (
+      <OfficialView active={view === "doe" && !stale} onStatus={setStatus} onDecided={refreshWork} />
+      {view === "doe" ? null : fixing && reference ? (
         <EditPublished reference={reference} mapStyle={mapStyle} onStatus={setStatus} onClose={() => setFixing(false)} />
       ) : (
         <main className="body">

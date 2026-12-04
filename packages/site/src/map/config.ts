@@ -24,6 +24,8 @@ export type MapConfig = {
   labels: Labels;
   /** Absent when the build has no power grid: then there is no toggle. */
   grid?: GridInfo;
+  /** DOE's reports (T5.4): the file the layer loads the first time it is turned on; absent, no toggle. */
+  official?: { url: string };
 };
 
 export type ExplorerConfig = MapConfig & {

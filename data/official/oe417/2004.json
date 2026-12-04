@@ -1,0 +1,1712 @@
+{
+  "events": [
+    {
+      "area": "Northern California",
+      "began": "2004-01-01",
+      "began_time": "07:30",
+      "cause": "weather",
+      "customers": 263000,
+      "demand_mw": 170,
+      "event_type": "Winter Storm",
+      "id": "oe417-20040101-7f04f5",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-01-02",
+      "restored_time": "16:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "King County",
+      "began": "2004-01-07",
+      "cause": "weather",
+      "customers": 145000,
+      "demand_mw": 150,
+      "event_type": "Snow Storm",
+      "id": "oe417-20040107-45fd6d",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-01-10",
+      "restored_time": "17:00",
+      "states": [],
+      "year": 2004
+    },
+    {
+      "area": "Lake Placid/Saranac, New York",
+      "began": "2004-01-08",
+      "began_time": "15:00",
+      "cause": "demand",
+      "customers": 18600,
+      "demand_mw": 100,
+      "event_type": "Public Appeal to Reduce Load",
+      "id": "oe417-20040108-6d061f",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2004-01-10",
+      "restored_time": "19:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Lake Placid/Saranac, New York",
+      "began": "2004-01-14",
+      "began_time": "06:00",
+      "cause": "demand",
+      "customers": 18600,
+      "demand_mw": 100,
+      "event_type": "Public Appeal to Reduce Load",
+      "id": "oe417-20040114-14ded1",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2004-01-17",
+      "states": [
+        "NY"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Central and Eastern North Carolina and Northern and Eastern South Carolina",
+      "began": "2004-01-26",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 9905,
+      "demand_mw": 475,
+      "event_type": "Ice Storm",
+      "id": "oe417-20040126-288631",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-01-29",
+      "restored_time": "06:30",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "North and Central area of Georgia",
+      "began": "2004-01-26",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 30689,
+      "demand_mw": null,
+      "demand_text": "Less than 150",
+      "event_type": "Ice Storm",
+      "id": "oe417-20040126-7f3ec2",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-01-27",
+      "restored_time": "20:00",
+      "states": [
+        "GA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Central South Carolina",
+      "began": "2004-01-26",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 150000,
+      "demand_mw": 500,
+      "demand_text": "500-700",
+      "event_type": "Ice Storm",
+      "id": "oe417-20040126-dfee85",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-01-28",
+      "restored_time": "08:00",
+      "states": [
+        "SC"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Harford County, Maryland",
+      "began": "2004-01-28",
+      "began_time": "13:09",
+      "cause": "weather",
+      "customers": 70000,
+      "customers_text": "Approx. 70,000",
+      "demand_mw": 300,
+      "demand_text": "Approx. 300",
+      "event_type": "Ice Storm",
+      "id": "oe417-20040128-7912aa",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2004-01-29",
+      "restored_time": "05:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Maryland, Southeastern West Virginia, Northern Virginia, Northern Pennsylvania and South Central Pennsylvania",
+      "began": "2004-02-05",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 87456,
+      "demand_mw": 60,
+      "event_type": "Ice Storm",
+      "id": "oe417-20040205-f77a2e",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2004-02-09",
+      "restored_time": "20:00",
+      "states": [
+        "MD",
+        "WV",
+        "VA",
+        "PA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Lake Colby, Lake Placid, Tupper Lake",
+      "began": "2004-02-14",
+      "began_time": "20:00",
+      "cause": "demand",
+      "customers": 18600,
+      "demand_mw": 30,
+      "demand_text": "Approx. 30",
+      "event_type": "Public Appeal to Reduce Load",
+      "id": "oe417-20040214-f0583c",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2004-02-16",
+      "states": [
+        "NY"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "San Francisco Bay area, California",
+      "began": "2004-02-17",
+      "began_time": "14:25",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "PG&E",
+      "demand_mw": 220,
+      "event_type": "Lightning struck Intertie Breaker",
+      "id": "oe417-20040217-03ca14",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-02-17",
+      "restored_time": "23:57",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Northern California",
+      "began": "2004-02-25",
+      "began_time": "00:01",
+      "cause": "weather",
+      "customers": 505000,
+      "demand_mw": 240,
+      "event_type": "Winter Storm",
+      "id": "oe417-20040225-810b4a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-02-26",
+      "restored_time": "10:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Georgia",
+      "began": "2004-02-26",
+      "began_time": "00:00",
+      "cause": "weather",
+      "customers": 47165,
+      "demand_mw": 10,
+      "event_type": "Severe Storm",
+      "id": "oe417-20040226-5d5b55",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-02-26",
+      "restored_time": "01:30",
+      "states": [
+        "GA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "North Texas",
+      "began": "2004-03-04",
+      "began_time": "05:00",
+      "cause": "weather",
+      "customers": 63000,
+      "demand_mw": null,
+      "demand_text": "Less than 300",
+      "event_type": "High Winds - Severe Storm",
+      "id": "oe417-20040304-f0c1a9",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2004-03-16",
+      "restored_time": "14:45",
+      "states": [
+        "TX"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "North and South Carolina",
+      "began": "2004-03-07",
+      "began_time": "18:30",
+      "cause": "weather",
+      "customers": 206000,
+      "demand_mw": 1000,
+      "event_type": "Severe Storm",
+      "id": "oe417-20040307-426f37",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-03-09",
+      "restored_time": "08:00",
+      "states": [
+        "SC"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Southern California not including LA",
+      "began": "2004-03-08",
+      "began_time": "18:22",
+      "cause": "demand",
+      "customers": 70000,
+      "customers_text": "Approx. 70,000",
+      "demand_mw": 300,
+      "event_type": "Inadequate Resources",
+      "id": "oe417-20040308-10eb3f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-03-08",
+      "restored_time": "18:55",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "El Paso, Texas",
+      "began": "2004-03-17",
+      "began_time": "13:27",
+      "cause": "equipment",
+      "customers": 100000,
+      "customers_text": "Approx. 100,000",
+      "demand_mw": 300,
+      "demand_text": "Approx. 300",
+      "event_type": "Faulty Switch",
+      "id": "oe417-20040317-8505e4",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-03-17",
+      "restored_time": "14:06",
+      "states": [
+        "TX"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Houston, Texas and surrounding suburban areas",
+      "began": "2004-04-10",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 85000,
+      "customers_text": "85,000 at peak",
+      "demand_mw": 100,
+      "demand_text": "Approx. 100",
+      "event_type": "Thunderstorms",
+      "id": "oe417-20040410-6bfba3",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2004-04-11",
+      "restored_time": "16:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "FPL's service territory mostly in Naples and Ft. Myers Florida",
+      "began": "2004-04-12",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": 179000,
+      "demand_mw": 250,
+      "event_type": "Storm with High Winds",
+      "id": "oe417-20040412-731591",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-04-12",
+      "restored_time": "10:15",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Snohomish County Washington",
+      "began": "2004-04-27",
+      "began_time": "12:35",
+      "cause": "weather",
+      "customers": 187000,
+      "demand_mw": 300,
+      "demand_text": "Approx. 300",
+      "event_type": "Strong Winds",
+      "id": "oe417-20040427-6d79d8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-04-30",
+      "restored_time": "12:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Central and Southern California",
+      "began": "2004-05-03",
+      "began_time": "14:30",
+      "cause": "weather",
+      "customers": 940,
+      "customers_text": "Approx. 940",
+      "demand_mw": 662,
+      "event_type": "Heat Storm",
+      "id": "oe417-20040503-08657e",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-05-03",
+      "restored_time": "19:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Houston, Texas and surrounding suburban areas",
+      "began": "2004-05-11",
+      "began_time": "15:30",
+      "cause": "weather",
+      "customers": 62500,
+      "customers_text": "62,500 at peak",
+      "demand_mw": 85,
+      "demand_text": "Approx. 85",
+      "event_type": "Strong Thunderstorms",
+      "id": "oe417-20040511-46f1c6",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2004-05-11",
+      "restored_time": "18:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Cleveland area",
+      "began": "2004-05-21",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 127000,
+      "demand_mw": null,
+      "demand_text": "177 on 5/21/04 between 3:00 p.m. and 5:00 p.m.",
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20040521-3f2dff",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-05-24",
+      "restored_time": "00:00",
+      "states": [],
+      "year": 2004
+    },
+    {
+      "area": "Lower peninsula of Michigan following cities: Grand Rapids, Kalamazoo, Battle Creek, Jackson, Bronson, Jonesville, Flint",
+      "began": "2004-05-21",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 248209,
+      "demand_mw": 200,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20040521-64505b",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-05-25",
+      "restored_time": "12:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Akron and Youngstown areas",
+      "began": "2004-05-21",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 281000,
+      "demand_mw": null,
+      "demand_text": "133 on 5/21/04 between 3:00 a.m. and 4:00 a.m., 392 on 5/21/04 between 4:00 p.m. and 5:00 p.m.",
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20040521-bb684c",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-05-24",
+      "restored_time": "00:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Western Pennsylvania, Northern West Virginia, Western Maryland, Northern Virginia",
+      "began": "2004-05-21",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "94,366 at peak, total 225,353",
+      "demand_mw": null,
+      "demand_text": "60 at peak, total 162",
+      "event_type": "High Winds and Heavy Rains",
+      "id": "oe417-20040521-cc104c",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2004-05-25",
+      "restored_time": "00:00",
+      "states": [
+        "PA",
+        "WV",
+        "MD",
+        "VA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Northern and Southern Michigan, AEP Fort Wayne/Michigan Region, Buchanan, Elkhart, New Buffalo, South Bend, St. Joseph, Three Rivers areas",
+      "began": "2004-05-21",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 122600,
+      "demand_mw": 303,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20040521-f6d1a5",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-05-26",
+      "restored_time": "21:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Southeast Michigan",
+      "began": "2004-05-21",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 250000,
+      "customers_text": "Greater than 250,000",
+      "demand_mw": 630,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20040521-f9253a",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-05-24",
+      "restored_time": "20:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida counties of Gadsden, Wakulla, Leon, and Liberty",
+      "began": "2004-05-28",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Public Appeals",
+      "id": "oe417-20040528-4d2995",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2004-05-31",
+      "restored_time": "00:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida counties of Gadsden, Wakulla, Leon, and Liberty",
+      "began": "2004-05-28",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Public Appeals",
+      "id": "oe417-20040528-4d2995-2",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2004-05-31",
+      "restored_time": "00:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida counties of Gadsden, Wakulla, Leon, and Liberty",
+      "began": "2004-05-28",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Public Appeals",
+      "id": "oe417-20040528-4d2995-3",
+      "nerc": "FRCC",
+      "outage": false,
+      "restored": "2004-05-31",
+      "restored_time": "00:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Collin, Dallas, Denton, Ellis, Parker, and Tarrant Counties, Texas",
+      "began": "2004-06-01",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 500000,
+      "demand_mw": 1900,
+      "event_type": "Severe Storms with Strong Winds",
+      "id": "oe417-20040601-84bc3f",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2004-06-02",
+      "restored_time": "01:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Shreveport, Louisiana",
+      "began": "2004-06-02",
+      "began_time": "01:46",
+      "cause": "weather",
+      "customers": 59057,
+      "demand_mw": 350,
+      "event_type": "Severe Thunderstorms with Strong Winds",
+      "id": "oe417-20040602-a1f821",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-06-07",
+      "restored_time": "16:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Tulsa, Oklahoma",
+      "began": "2004-06-02",
+      "began_time": "02:35",
+      "cause": "weather",
+      "customers": 56874,
+      "demand_mw": 280,
+      "event_type": "Severe Thunderstorms with Strong Winds",
+      "id": "oe417-20040602-e61c93",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-06-06",
+      "restored_time": "18:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Lincoln, Nebraska",
+      "began": "2004-06-12",
+      "began_time": "17:37",
+      "cause": "weather",
+      "customers": 120212,
+      "demand_mw": 428,
+      "event_type": "Tornado",
+      "id": "oe417-20040612-ab0282",
+      "nerc": "MAPP",
+      "outage": true,
+      "restored": "2004-06-12",
+      "restored_time": "17:41",
+      "states": [
+        "NE"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Phoenix, Arizona",
+      "began": "2004-06-14",
+      "began_time": "07:41",
+      "cause": "equipment",
+      "customers": 30000,
+      "demand_mw": 200,
+      "event_type": "Fault on Line",
+      "id": "oe417-20040614-1c9c79",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-06-14",
+      "restored_time": "14:39",
+      "states": [
+        "AZ"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Southern Idaho",
+      "began": "2004-06-23",
+      "began_time": "17:35",
+      "cause": "demand",
+      "customers": 35000,
+      "demand_mw": 157,
+      "event_type": "Load Shedding",
+      "id": "oe417-20040623-74b07a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-06-23",
+      "restored_time": "19:10",
+      "states": [
+        "ID"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Georgia and Alabama",
+      "began": "2004-06-23",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 50595,
+      "demand_mw": 50,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20040623-a75afe",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-06-23",
+      "restored_time": "20:00",
+      "states": [
+        "GA",
+        "AL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Metro Phoenix, Arizona",
+      "began": "2004-07-06",
+      "began_time": "06:00",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fire/Substation Multiple Public Appeals",
+      "id": "oe417-20040706-052ad7",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2004-08-09",
+      "restored_time": "12:00",
+      "states": [
+        "AZ"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Metro Phoenix, Arizona",
+      "began": "2004-07-06",
+      "began_time": "06:00",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fire/Substation Multiple Public Appeals",
+      "id": "oe417-20040706-052ad7-2",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2004-08-09",
+      "restored_time": "12:00",
+      "states": [
+        "AZ"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Central Virginia",
+      "began": "2004-07-07",
+      "began_time": "13:30",
+      "cause": "weather",
+      "customers": 88110,
+      "demand_mw": 120,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20040707-5df852",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-07-07",
+      "restored_time": "23:54",
+      "states": [
+        "VA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Leon County, Florida",
+      "began": "2004-07-13",
+      "began_time": "13:34",
+      "cause": "equipment",
+      "customers": 42124,
+      "demand_mw": 283,
+      "event_type": "Units Tripped",
+      "id": "oe417-20040713-cf7fac",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-07-13",
+      "restored_time": "17:15",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "West, West Central and Southern Indiana",
+      "began": "2004-07-13",
+      "began_time": "16:30",
+      "cause": "weather",
+      "customers": 135000,
+      "demand_mw": 600,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20040713-e02942",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-07-17",
+      "restored_time": "08:00",
+      "states": [
+        "IN"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Soledad Canyon near Acton, California",
+      "began": "2004-07-20",
+      "began_time": "14:26",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 214,
+      "event_type": "Wildfire/Shed Interruptible Load",
+      "id": "oe417-20040720-7815db",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-07-21",
+      "restored_time": "02:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Regions of San Juan, Caguas, Ponce, Bayamon, Carolina, Arecibo and Mayaguez",
+      "began": "2004-07-20",
+      "began_time": "15:44",
+      "cause": "weather",
+      "customers": 61624,
+      "demand_mw": 200,
+      "event_type": "Wildfire",
+      "id": "oe417-20040720-91745f",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2004-07-20",
+      "restored_time": "17:51",
+      "states": [
+        "PR"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Chicago, Illinois",
+      "began": "2004-07-21",
+      "began_time": "17:30",
+      "cause": "weather",
+      "customers": 200000,
+      "demand_mw": 200,
+      "demand_text": "Approx. 200",
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20040721-98f576",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2004-07-22",
+      "restored_time": "19:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Southwest Louisiana in the Acadia Parish vicinity",
+      "began": "2004-07-24",
+      "began_time": "15:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Public Appeal",
+      "id": "oe417-20040724-521193",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2004-07-25",
+      "restored_time": "21:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Georgia, Alabama, Florida panhandle, Southern Mississippi",
+      "began": "2004-07-25",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 61004,
+      "demand_mw": 61,
+      "event_type": "Severe Storms",
+      "id": "oe417-20040725-4fcb08",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-07-25",
+      "restored_time": "23:00",
+      "states": [
+        "GA",
+        "AL",
+        "FL",
+        "MS"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Southeast Texas",
+      "began": "2004-08-02",
+      "began_time": "10:00",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Unplanned Generator Outage/High Loads Made Public Appeal",
+      "id": "oe417-20040802-d984f4",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2004-08-02",
+      "restored_time": "20:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2004-08-03",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 127000,
+      "demand_mw": 127,
+      "event_type": "Severe Storm",
+      "id": "oe417-20040803-907f91",
+      "nerc": "MAIN",
+      "outage": true,
+      "restored": "2004-08-04",
+      "restored_time": "07:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Northwest Orange County, California",
+      "began": "2004-08-04",
+      "began_time": "12:46",
+      "cause": "equipment",
+      "customers": 182000,
+      "demand_mw": 480,
+      "event_type": "Fault at Barre Substation",
+      "id": "oe417-20040804-7d8d83",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-08-04",
+      "restored_time": "13:50",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Whole Island of Puerto Rico",
+      "began": "2004-08-09",
+      "began_time": "08:23",
+      "cause": "equipment",
+      "customers": 259478,
+      "demand_mw": 451.7,
+      "event_type": "Two Large Units Tripped",
+      "id": "oe417-20040809-046568",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2004-08-09",
+      "restored_time": "11:10",
+      "states": [
+        "PR"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "New Smyrna Beach, Florida",
+      "began": "2004-08-13",
+      "began_time": "22:04",
+      "cause": "weather",
+      "customers": 23000,
+      "demand_mw": 65,
+      "event_type": "Hurricane Charley",
+      "id": "oe417-20040813-24a197",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-08-14",
+      "restored_time": "16:23",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "West Coast of Florida from Naples to Charlotte and in an area centered around Daytona Beach",
+      "began": "2004-08-13",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 1200000,
+      "demand_mw": 1400,
+      "event_type": "Hurricane Charley",
+      "id": "oe417-20040813-e7e1d0",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-08-13",
+      "restored_time": "23:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Eastern Hillsborough, Polk County, Florida",
+      "began": "2004-08-13",
+      "began_time": "16:43",
+      "cause": "weather",
+      "customers": 78000,
+      "demand_mw": 250,
+      "event_type": "Hurricane Charley",
+      "id": "oe417-20040813-f169fd",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-08-13",
+      "restored_time": "20:24",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida counties of Hardee, Highlands, Lake, Orange, Osceola, Polk, Seminole, Volusia",
+      "began": "2004-08-13",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 502000,
+      "demand_mw": 1300,
+      "event_type": "Hurricane Charley",
+      "id": "oe417-20040813-f5a03e",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-08-23",
+      "restored_time": "00:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida counties of Collier, Hendry, Glades, Highlands, Charlotte, Desoto, Lee, Hardee, and Polk",
+      "began": "2004-08-13",
+      "began_time": "13:30",
+      "cause": "weather",
+      "customers": 200000,
+      "demand_mw": 700,
+      "event_type": "Hurricane Charley",
+      "id": "oe417-20040813-fa2f43",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-08-13",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Central and Eastern North Carolina and Northern and Eastern South Carolina",
+      "began": "2004-08-14",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 94000,
+      "demand_mw": 500,
+      "event_type": "Hurricane Charley",
+      "id": "oe417-20040814-0ad74b",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-08-14",
+      "restored_time": "23:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Boston, Massachusetts",
+      "began": "2004-08-20",
+      "began_time": "15:31",
+      "cause": "weather",
+      "customers": 380000,
+      "demand_mw": 22700,
+      "event_type": "Major Transmission Line Tripped due to Lightning Strike",
+      "id": "oe417-20040820-27a48d",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2004-08-20",
+      "restored_time": "21:45",
+      "states": [
+        "MA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Southeastern South Carolina",
+      "began": "2004-08-29",
+      "cause": "weather",
+      "customers": 125000,
+      "demand_mw": 450,
+      "event_type": "Tropical Storm Gaston",
+      "id": "oe417-20040829-22e46f",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-08-29",
+      "restored_time": "18:00",
+      "states": [
+        "SC"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Central Virginia, South to North Carolina and East to the Virginia Coast",
+      "began": "2004-08-30",
+      "began_time": "18:58",
+      "cause": "weather",
+      "customers": 99816,
+      "demand_mw": 150,
+      "event_type": "Tropical Storm Gaston",
+      "id": "oe417-20040830-e42d3a",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-08-31",
+      "restored_time": "15:35",
+      "states": [
+        "VA",
+        "NC"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "City of Fort Pierce, Florida",
+      "began": "2004-09-03",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 26000,
+      "demand_mw": 125,
+      "event_type": "Hurricane Frances",
+      "id": "oe417-20040903-b2fdce",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-09-05",
+      "restored_time": "14:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Hillsborough, Pasco, and Polk County, Florida",
+      "began": "2004-09-04",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 268000,
+      "demand_mw": 1100,
+      "event_type": "Hurricane Frances",
+      "id": "oe417-20040904-baee6d",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-09-12",
+      "restored_time": "19:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "West Palm Beach to Daytona Beach, Florida",
+      "began": "2004-09-04",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 2775093,
+      "demand_mw": 6000,
+      "event_type": "Hurricane Frances",
+      "id": "oe417-20040904-f3dcea",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-09-06",
+      "restored_time": "08:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida counties of Alachua, Citrus, Columbia, Dixie, Franklin, Gilchrist, Gulf, Hamilton, Hardee, Hernando, Highlands, Jefferson, Lafayette, Lake, Levy, Madison, Marion, Orange, Osceola, Pasco, Pinellas, Polk, Seminole, Sumter, Suwannee, Taylor, Volusia and Wakulla",
+      "began": "2004-09-05",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 832898,
+      "demand_mw": 2100,
+      "event_type": "Hurricane Frances",
+      "id": "oe417-20040905-3841f2",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-09-12",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Orlando, Florida",
+      "began": "2004-09-05",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": 200,
+      "event_type": "Hurricane Frances",
+      "id": "oe417-20040905-f3e636",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-09-09",
+      "restored_time": "17:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida, Mississippi, Alabama, Georgia",
+      "began": "2004-09-06",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 99000,
+      "demand_mw": 3000,
+      "event_type": "Hurricane Frances",
+      "id": "oe417-20040906-e10d68",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-09-09",
+      "restored_time": "12:00",
+      "states": [
+        "FL",
+        "MS",
+        "AL",
+        "GA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Georgia",
+      "began": "2004-09-07",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 150000,
+      "demand_mw": 2200,
+      "event_type": "Hurricane Frances",
+      "id": "oe417-20040907-53b6ed",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-09-08",
+      "restored_time": "12:00",
+      "states": [
+        "GA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Whole Island of Puerto Rico",
+      "began": "2004-09-15",
+      "began_time": "12:04",
+      "cause": "weather",
+      "customers": 1423590,
+      "demand_mw": 1243,
+      "event_type": "Hurricane Jeanne",
+      "id": "oe417-20040915-218079",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2004-09-23",
+      "restored_time": "12:00",
+      "states": [
+        "PR"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida, Mississippi, Alabama, Georgia",
+      "began": "2004-09-15",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 916316,
+      "demand_mw": 916,
+      "event_type": "Hurricane Ivan",
+      "id": "oe417-20040915-dedba7",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-09-17",
+      "restored_time": "19:00",
+      "states": [
+        "FL",
+        "MS",
+        "AL",
+        "GA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Western North and South Carolina",
+      "began": "2004-09-16",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 175000,
+      "demand_mw": 500,
+      "event_type": "Hurricane Ivan",
+      "id": "oe417-20040916-0c3495",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-09-20",
+      "restored_time": "16:00",
+      "states": [
+        "SC"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Baldwin County, Alabama, Escambia County, Florida, Washington County, Alabama",
+      "began": "2004-09-16",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": 263,
+      "event_type": "Hurricane Ivan",
+      "id": "oe417-20040916-442d80",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-09-16",
+      "restored_time": "10:02",
+      "states": [
+        "AL",
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Western North Carolina",
+      "began": "2004-09-17",
+      "began_time": "04:30",
+      "cause": "weather",
+      "customers": 112000,
+      "demand_mw": 400,
+      "event_type": "Hurricane Ivan",
+      "id": "oe417-20040917-bac619",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-09-18",
+      "restored_time": "12:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "City of Fort Pierce, Florida",
+      "began": "2004-09-25",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 26000,
+      "demand_mw": 125,
+      "event_type": "Hurricane Jeanne",
+      "id": "oe417-20040925-bbaa0d",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-09-26",
+      "restored_time": "09:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Orlando and St. Cloud, Florida",
+      "began": "2004-09-26",
+      "began_time": "03:00",
+      "cause": "weather",
+      "customers": 110000,
+      "demand_mw": 350,
+      "event_type": "Hurricane Jeanne",
+      "id": "oe417-20040926-57519f",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-09-30",
+      "restored_time": "09:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Hillsborough, Pasco, and Polk County, Florida",
+      "began": "2004-09-26",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 285300,
+      "demand_mw": 1250,
+      "event_type": "Hurricane Jeanne",
+      "id": "oe417-20040926-608a21",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-09-27",
+      "restored_time": "00:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Florida counties of Alachua, Bay, Brevard, Citrus, Columbia, Dixie, Flagler, Franklin, Gilchrist, Gulf, Hamilton, Hardee, Hernando, Highlands, Hillsborough, Jefferson, Lafayette, Lake, Leon, Levy, Madison, Marion, Orange, Osceola, Pasco, Pinellas, Polk, Seminole, Sumter, Suwannee, Taylor, Volusia and Wakulla",
+      "began": "2004-09-26",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 722000,
+      "demand_mw": 1800,
+      "event_type": "Hurricane Jeanne",
+      "id": "oe417-20040926-bfae66",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2004-10-01",
+      "restored_time": "00:00",
+      "states": [
+        "FL"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Georgia",
+      "began": "2004-09-27",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 85455,
+      "demand_mw": 854,
+      "event_type": "Hurricane Jeanne",
+      "id": "oe417-20040927-a28781",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-09-27",
+      "restored_time": "14:00",
+      "states": [
+        "GA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Nova Scotia",
+      "began": "2004-09-27",
+      "began_time": "16:06",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Switch Error Concerning Breakers",
+      "id": "oe417-20040927-dd4a29",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2004-09-27",
+      "restored_time": "16:12",
+      "states": [],
+      "year": 2004
+    },
+    {
+      "area": "Island Wide",
+      "began": "2004-10-10",
+      "began_time": "17:09",
+      "cause": "equipment",
+      "customers": null,
+      "customers_text": "All",
+      "demand_mw": null,
+      "demand_text": "All",
+      "event_type": "Breaker Failure",
+      "id": "oe417-20041010-ac88ad",
+      "nerc": "PR",
+      "outage": false,
+      "restored": "2004-10-11",
+      "restored_time": "19:57",
+      "states": [],
+      "year": 2004
+    },
+    {
+      "area": "Northern California",
+      "began": "2004-10-18",
+      "began_time": "22:30",
+      "cause": "weather",
+      "customers": 407440,
+      "demand_mw": 140,
+      "event_type": "Severe Storm with High Wind Gusts",
+      "id": "oe417-20041018-3135a7",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-10-20",
+      "restored_time": "09:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Southeastern Louisiana in the New Orleans area",
+      "began": "2004-10-25",
+      "began_time": "11:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Public Appeal/Breaker Failure and Fire",
+      "id": "oe417-20041025-7df249",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2004-10-26",
+      "restored_time": "10:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "San Jose, California",
+      "began": "2004-10-28",
+      "began_time": "15:27",
+      "cause": "equipment",
+      "customers": 59458,
+      "demand_mw": 103,
+      "event_type": "Major Transmission Distribution System Interruption",
+      "id": "oe417-20041028-e53d23",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-10-28",
+      "restored_time": "18:08",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Lower peninsula of Michigan. following area: Grand Rapids, Kalamazoo, Battle Creek, Greenville, Jackson, Flint, Lansing, Allegan, Temperance",
+      "began": "2004-10-30",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 122000,
+      "demand_mw": 60,
+      "event_type": "Severe Storm with High Wind Gusts",
+      "id": "oe417-20041030-a2f8fa",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-11-01",
+      "restored_time": "18:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2004-10-30",
+      "began_time": "12:30",
+      "cause": "weather",
+      "customers": 159870,
+      "demand_mw": 700,
+      "event_type": "High Wind Gusts",
+      "id": "oe417-20041030-e34b06",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-11-03",
+      "restored_time": "13:50",
+      "states": [
+        "MI"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Sayreville, New Jersey Long Island, New York",
+      "began": "2004-11-09",
+      "began_time": "14:15",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency - Williams Company: Event for Trans Continental Gas Pipeline",
+      "id": "oe417-20041109-0f533a",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2004-11-12",
+      "restored_time": "13:07",
+      "states": [
+        "NJ",
+        "NY"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Nova Scotia",
+      "began": "2004-11-14",
+      "began_time": "04:55",
+      "cause": "weather",
+      "customers": 165000,
+      "demand_mw": 165,
+      "event_type": "Heavy Snow, High Winds and Rain/Major Distribution System Interruption",
+      "id": "oe417-20041114-40adc6",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2004-11-15",
+      "restored_time": "01:31",
+      "states": [],
+      "year": 2004
+    },
+    {
+      "area": "Houston, Texas and surrounding suburban areas",
+      "began": "2004-11-23",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 119000,
+      "demand_mw": 150,
+      "event_type": "Strong Thunderstorms",
+      "id": "oe417-20041123-a15d2e",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2004-11-24",
+      "restored_time": "01:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Georgia",
+      "began": "2004-11-24",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 83450,
+      "demand_mw": 100,
+      "event_type": "Strong Thunderstorms",
+      "id": "oe417-20041124-0a36eb",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2004-11-24",
+      "restored_time": "16:00",
+      "states": [
+        "GA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Bucks, Chester, Delaware, Montgomery, and Philadelphia Counties, Pennsylvania",
+      "began": "2004-12-01",
+      "began_time": "07:30",
+      "cause": "weather",
+      "customers": 105312,
+      "demand_mw": null,
+      "event_type": "Heavy Rain and Wind Storm",
+      "id": "oe417-20041201-67dc87",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2004-12-02",
+      "restored_time": "22:09",
+      "states": [
+        "DE",
+        "PA"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Central Maryland (Baltimore City, Baltimore County, Anne Arundel County, Hartford County, Montgomery County, Calvert County, Prince George's County, Carroll County and Howard County)",
+      "began": "2004-12-01",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 122000,
+      "demand_mw": 270,
+      "event_type": "High Winds",
+      "id": "oe417-20041201-b0bcda",
+      "nerc": "MAAC",
+      "outage": true,
+      "restored": "2004-12-02",
+      "restored_time": "23:59",
+      "states": [
+        "MD"
+      ],
+      "year": 2004
+    },
+    {
+      "area": "Columbus District",
+      "began": "2004-12-23",
+      "began_time": "03:37",
+      "cause": "weather",
+      "customers": 359171,
+      "demand_mw": 800,
+      "event_type": "Major Freezing Rain and Ice Storm",
+      "id": "oe417-20041223-603441",
+      "nerc": "ECAR",
+      "outage": true,
+      "restored": "2004-12-31",
+      "restored_time": "23:00",
+      "states": [],
+      "year": 2004
+    },
+    {
+      "area": "Salinas, California and surrounding communities",
+      "began": "2004-12-27",
+      "began_time": "07:50",
+      "cause": "weather",
+      "customers": 95000,
+      "demand_mw": 100,
+      "event_type": "Severe Weather/Line Relayed",
+      "id": "oe417-20041227-20ed0c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2004-12-27",
+      "restored_time": "10:50",
+      "states": [
+        "CA"
+      ],
+      "year": 2004
+    }
+  ],
+  "source": {
+    "file": "2004_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "febcdc4320a9cd3950446f6955a4f4922f721bc32fc762193e9ef66d85a70508"
+  },
+  "year": 2004
+}

@@ -489,3 +489,24 @@ test("an unread lead (T5.6): its note and heading, A refused, O opens the copy, 
   expect(line?.flags).toEqual(["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"]);
   expect("near" in (line ?? {}) || "geocode" in (line ?? {})).toBe(false);
 });
+
+test("DOE reports (T5.4): V opens the DOE view, Y links the fixture pair after a moment on screen, F lists it as linked, V goes back", async ({ page }) => {
+  await page.keyboard.press("v");
+  const card = page.getByTestId("doe-card");
+  await expect(card).toContainText("Transmission Interruption");
+  await expect(card).toContainText("Maine: Penobscot County;");
+  await expect(card).toContainText("52,000 customers, everyone affected during the event (DOE's figure)");
+  await expect(card).toContainText("Test fixture: squirrel outage in Bangor");
+  // As A: Y does nothing in a card's first 400 ms on screen (clock.ts's shownLongEnough).
+  await page.waitForTimeout(500);
+  await page.keyboard.press("y");
+  await expect(status(page)).toContainText("Linked oe417-20261110-0a0a0a to 20261110-f00006.");
+  const line = reviewLines().find((l) => l.decision === "link");
+  expect(line).toMatchObject({ reviewer: "Desk Test", decision: "link", event: "oe417-20261110-0a0a0a", id: "20261110-f00006" });
+  expect(typeof line?.seconds).toBe("number");
+  await expect(page.locator(".empty")).toContainText("No DOE candidates to decide");
+  await page.keyboard.press("f");
+  await expect(page.getByTestId("doe-card")).toContainText("Linked");
+  await page.keyboard.press("v");
+  await expect(page.locator(".who")).toContainText("in news and tips");
+});

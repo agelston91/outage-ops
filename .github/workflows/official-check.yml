@@ -1,0 +1,35 @@
+name: DOE check
+
+# DOE's reports (docs/PLAN.md T5.4; docs/runbook.md, "DOE reports, once a year"): once a month, asks DOE's site whether
+# it has posted a year we lack or changed a file we keep. It writes nothing, commits nothing and calls no model; a
+# failed run means DOE has posted or changed a file, and a person runs the download and import by hand.
+on:
+  schedule:
+    # 06:23 UTC on the 9th of each month: off the hour, when runners are less busy.
+    - cron: "23 6 9 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: official-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Ask DOE for new or changed annual summaries
+        run: npm run official:download -- --check
