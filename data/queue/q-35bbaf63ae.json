@@ -5,6 +5,7 @@
       "published": "2026-12-03T17:05:46Z",
       "publisher": "johnstonsunrise.net",
       "title": "Crash knocks out power for 9 hours | News | johnstonsunrise.net",
+      "title_en": null,
       "url": "https://www.johnstonsunrise.net/news/crash-knocks-out-power-for-9-hours/article_e2e2bed6-6305-444e-80d1-bd46d437b36b.html",
       "via": "rss"
     }
@@ -19,6 +20,9 @@
     "evidence": [
       "Crash knocks out power for 9 hours"
     ],
+    "evidence_en": {
+      "Crash knocks out power for 9 hours": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {},
@@ -30,6 +34,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

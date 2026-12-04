@@ -5,6 +5,7 @@
       "published": "2026-09-07T15:44:46+02:00",
       "publisher": "5 Minuten",
       "title": "Marder löst Kurzschluss aus: 8.000 Haushalte im Ländle ohne Strom",
+      "title_en": "Marten causes short circuit: 8,000 households in the Ländle without power",
       "url": "https://www.5min.at/vorarlberg/5202609071544/marder-loest-kurzschluss-aus-8-000-haushalte-im-laendle-ohne-strom/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "löste ein Marder einen knapp vierminütigen Stromausfall in Vorarlberg aus",
       "saßen rund 8.000 Haushalte zwischen Frastanz und Nenzing"
     ],
+    "evidence_en": {
+      "löste ein Marder einen knapp vierminütigen Stromausfall in Vorarlberg aus": "a marten triggered a power outage of just under four minutes in Vorarlberg",
+      "saßen rund 8.000 Haushalte zwischen Frastanz und Nenzing": "around 8,000 households between Frastanz and Nenzing were left sitting"
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

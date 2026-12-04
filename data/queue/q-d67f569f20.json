@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.pinebarrenstribune.com/articles/featured-stories/thanksgiving-day-storm-leaves-many-without-power-after-trees-fall",
+      "published": "2026-12-04T14:32:30Z",
+      "publisher": "pinebarrenstribune.com",
+      "title": "Thanksgiving Day Storm Leaves Many without Power After Trees Fall - Pine Barrens Tribune",
+      "title_en": null,
+      "url": "https://www.pinebarrenstribune.com/articles/featured-stories/thanksgiving-day-storm-leaves-many-without-power-after-trees-fall/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T21:03:06Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 150000,
+    "date": "2026-11-26",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "At one point, PSE&G had more than 15,000 customers without power.",
+      "Many reported power outages that interrupted their Thanksgiving dinners.",
+      "exceeded 150,000 at one point"
+    ],
+    "evidence_en": {
+      "At one point, PSE&G had more than 15,000 customers without power.": null,
+      "Many reported power outages that interrupted their Thanksgiving dinners.": null,
+      "exceeded 150,000 at one point": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Medford Lakes",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4502986,
+        "lat": 39.85845,
+        "lon": -74.80294,
+        "name": "Medford Lakes",
+        "population": 4146,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4502986,
+      "lat": 39.85845,
+      "lon": -74.80294,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d67f569f20"
+}

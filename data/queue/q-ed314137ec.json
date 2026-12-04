@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.modernghana.com/videonews/joynews/1/765247",
+      "published": "2026-12-03T12:20:34Z",
+      "publisher": "modernghana.com",
+      "title": "Power Outages: Extreme heat contributing to high reports of faults - ECG Accra East",
+      "title_en": null,
+      "url": "https://www.modernghana.com/videonews/joynews/1/765247",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=yFpqIHatYF4",
+      "published": "2026-12-04T00:09:03Z",
+      "publisher": "youtube.com",
+      "title": "Power Outages: Extreme heat contributing to high reports of faults - ECG Accra East",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=yFpqIHatYF4",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T21:03:06Z",
+  "extraction": {
+    "agent": "heat",
+    "cause": "weather",
+    "confidence": 0.6,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "evidence": [
+      "Power Outages: Extreme heat contributing to high reports of faults - ECG Accra East"
+    ],
+    "evidence_en": {
+      "Power Outages: Extreme heat contributing to high reports of faults - ECG Accra East": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "region": "Greater Accra"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:GH",
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-ed314137ec"
+}

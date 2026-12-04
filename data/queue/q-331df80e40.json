@@ -5,6 +5,7 @@
       "published": "2024-12-01",
       "publisher": "FOX 13 News Utah",
       "title": "Squirrel causes Salt Lake City power outage, over 4,600 customers affected",
+      "title_en": null,
       "url": "https://www.fox13now.com/news/local-news/northern-utah/power-outage-affects-over-4-700-customers-in-salt-lake-city-cause-under-investigation",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A squirrel caused a power outage Saturday afternoon in Salt Lake City",
       "affecting over 4,600 customers"
     ],
+    "evidence_en": {
+      "A squirrel caused a power outage Saturday afternoon in Salt Lake City": null,
+      "affecting over 4,600 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

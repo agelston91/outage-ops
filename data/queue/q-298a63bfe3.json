@@ -5,6 +5,7 @@
       "published": "2026-10-27T10:42:52Z",
       "publisher": "WAVY (via Yahoo News)",
       "title": "Raccoon causes thousands to lose power across Norfolk",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/articles/morning-power-outage-affecting-thousands-104252811.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2026-10-28T23:49:00Z",
       "publisher": "The Virginian-Pilot (via Yahoo News)",
       "title": "Raccoon triggers Norfolk power outage affecting 4,000 customers",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/articles/raccoon-triggers-norfolk-power-outage-234900291.html",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "A raccoon caused over 4,000 Dominion Energy customers in Norfolk to lose power",
       "The outage began around 6 a.m."
     ],
+    "evidence_en": {
+      "A raccoon caused over 4,000 Dominion Energy customers in Norfolk to lose power": null,
+      "The outage began around 6 a.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -41,6 +47,14 @@
       "university"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

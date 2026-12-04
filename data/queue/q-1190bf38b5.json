@@ -5,6 +5,7 @@
       "published": "2023-07-31T19:02:06+00:00",
       "publisher": "CFJC Today Kamloops",
       "title": "UPDATE: Two power outages affect thousands in downtown Kamloops",
+      "title_en": null,
       "url": "https://cfjctoday.com/2023/07/31/major-power-outage-hits-downtown-kamloops-monday/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "is the result of a bird contacting BC Hydro’s wires",
       "and encompasses 1,910 customers"
     ],
+    "evidence_en": {
+      "and encompasses 1,910 customers": null,
+      "is the result of a bird contacting BC Hydro’s wires": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

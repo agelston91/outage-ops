@@ -5,6 +5,7 @@
       "published": "2025-09-22T14:10:51-05:00",
       "publisher": "KCHI",
       "title": "Power Outage Caused By Squirrel",
+      "title_en": null,
       "url": "https://kchi.com/latest-news/power-outage-caused-by-squirrel/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the outage was caused by a squirrel",
       "Power was out for about 45 minutes"
     ],
+    "evidence_en": {
+      "Power was out for about 45 minutes": null,
+      "the outage was caused by a squirrel": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

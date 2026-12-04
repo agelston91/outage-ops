@@ -5,6 +5,7 @@
       "published": "2022-12-23T07:15:55+00:00",
       "publisher": "Times of San Diego",
       "title": "Squirrel Causes Brief Power Outage for Thousands of City Residents",
+      "title_en": null,
       "url": "https://timesofsandiego.com/?p=216956",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-12-22T11:44:06-08:00",
       "publisher": "NBC 7 San Diego",
       "title": "Squirrel Knocks Out Power For Thousands in San Diego: SDG&E",
+      "title_en": null,
       "url": "https://www.nbcsandiego.com/news/local/squirrel-knocks-out-power-for-thousands-in-san-diego-sdge/3127628/",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://www.10news.com/news/local-news/san-diego-news/squirrel-knocks-out-power-to-thousands-of-sdg-e-customers",
       "publisher": "10News",
       "title": "Squirrel knocks out power to thousands of SDG&E customers",
+      "title_en": null,
       "url": "https://www.10news.com/news/local-news/san-diego-news/squirrel-knocks-out-power-to-thousands-of-sdg-e-customers",
       "via": "lead"
     }
@@ -37,6 +40,10 @@
       "A squirrel caused a power outage Thursday",
       "affecting 6,758 customers in Normal Heights, North Park and University Heights"
     ],
+    "evidence_en": {
+      "A squirrel caused a power outage Thursday": null,
+      "affecting 6,758 customers in Normal Heights, North Park and University Heights": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -46,6 +53,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2026-12-03T16:42:26Z",
       "publisher": "nacionale.com",
       "title": "BGE blames wildlife for Towson outage: how that happens - Nacionale",
+      "title_en": null,
       "url": "https://www.nacionale.com/en/articles/can-animal-cause-power-outage-towson-bge-wildlife-substation-squirrel",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-04T00:09:51Z",
       "publisher": "ground.news",
       "title": "Failed Transformer Led to Massive Power Outage in North Baltimore County - Ground News",
+      "title_en": null,
       "url": "https://ground.news/article/power-outage-disrupts-towson-university-local-schools-and-morning-traffic-in-baltimore-county",
       "via": "rss"
     },
@@ -21,6 +23,7 @@
       "published": "2026-12-04T03:15:59Z",
       "publisher": "wbal.com",
       "title": "Failed transformer led to massive power outage in north Baltimore County - WBAL Radio",
+      "title_en": null,
       "url": "https://www.wbal.com/failed-transformer-led-to-massive-power-outage-in-north-baltimore-county",
       "via": "rss"
     },
@@ -29,7 +32,35 @@
       "published": "2026-12-04T03:54:32Z",
       "publisher": "wbaltv.com",
       "title": "Failed transformer led to massive power outage in north Baltimore County - WBAL-TV",
+      "title_en": null,
       "url": "https://www.wbaltv.com/article/north-baltimore-county-power-outage-transformer-failure/74600359",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/articles/infrastructure-failure-leaves-more-28k-143200133.html",
+      "published": "2026-12-04T00:12:03Z",
+      "publisher": "yahoo.com",
+      "title": "BGE: Wildlife likely behind Baltimore County power outage affecting 35K customers - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/articles/infrastructure-failure-leaves-more-28k-143200133.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbsnews.com/baltimore/news/power-outage-affects-thousands-of-people-across-baltimore-county",
+      "published": "2026-12-04T02:52:32Z",
+      "publisher": "cbsnews.com",
+      "title": "Baltimore County power outage was likely caused by wildlife-related equipment issue, BGE says",
+      "title_en": null,
+      "url": "https://www.cbsnews.com/baltimore/news/power-outage-affects-thousands-of-people-across-baltimore-county/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.baltimoresun.com/2026/12/03/baltimore-county-power-outage",
+      "published": "2026-12-04T10:03:57Z",
+      "publisher": "baltimoresun.com",
+      "title": "BGE: Wildlife likely behind Baltimore County power outage affecting 35K customers",
+      "title_en": null,
+      "url": "https://www.baltimoresun.com/2026/12/03/baltimore-county-power-outage/",
       "via": "rss"
     }
   ],
@@ -37,16 +68,22 @@
   "extraction": {
     "agent": "unidentified",
     "cause": "animal",
-    "confidence": 0.85,
-    "customers": null,
+    "confidence": 0.93,
+    "customers": 35000,
     "date": "2026-12-03",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Thousands experienced a power outage Thursday morning in North Baltimore County",
-      "restored service before 9 a.m. and says wildlife likely caused the equipment failure",
-      "BGE blames wildlife for Towson outage: how that happens"
+      "A power outage caused by wildlife interfering with equipment at a BGE substation left…",
+      "The outage began around 8 a.m., affecting customers from Hunt Valley to Parkville",
+      "reports of traffic signals also losing power"
     ],
+    "evidence_en": {
+      "A power outage caused by wildlife interfering with equipment at a BGE substation left…": null,
+      "The outage began around 8 a.m., affecting customers from Hunt Valley to Parkville": null,
+      "reports of traffic signals also losing power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -54,7 +91,10 @@
       "country": "US",
       "region": "MD"
     },
-    "targets": []
+    "targets": [
+      "school",
+      "traffic_signals"
+    ]
   },
   "extractors": [
     {
@@ -62,6 +102,18 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

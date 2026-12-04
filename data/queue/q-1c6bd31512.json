@@ -5,6 +5,7 @@
       "published": "2023-04-06T15:56:40+00:00",
       "publisher": "Salisbury Post",
       "title": "Landis experiences power outages",
+      "title_en": null,
       "url": "https://salisburypost.com/?p=598775",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "that is where the squirrel got in",
       "a squirrel caused damage to a substation"
     ],
+    "evidence_en": {
+      "a squirrel caused damage to a substation": null,
+      "that is where the squirrel got in": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "government"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

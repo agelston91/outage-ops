@@ -1,0 +1,54 @@
+{
+  "articles": [
+    {
+      "canonical": "https://asaaseradio.com/ecg-cites-heat-rising-demand-and-cable-damage-for-frequent-outages-in-accra-east",
+      "published": "2026-12-04T04:40:10Z",
+      "publisher": "asaaseradio.com",
+      "title": "ECG cites heat, rising demand and cable damage for frequent outages in Accra East",
+      "title_en": null,
+      "url": "https://asaaseradio.com/ecg-cites-heat-rising-demand-and-cable-damage-for-frequent-outages-in-accra-east/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T21:03:06Z",
+  "extraction": {
+    "agent": "cable",
+    "cause": "equipment",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "ECG cites heat, rising demand and cable damage for frequent outages in Accra East"
+    ],
+    "evidence_en": {
+      "ECG cites heat, rising demand and cable damage for frequent outages in Accra East": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "region": "Greater Accra"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:GH",
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-30bbe0476b"
+}

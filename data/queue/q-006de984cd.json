@@ -5,6 +5,7 @@
       "published": "2021-01-28T13:24:43+00:00",
       "publisher": "Portland Press Herald",
       "title": "Squirrel causes large power outage, closing South Portland, Peaks Island schools",
+      "title_en": null,
       "url": "https://www.pressherald.com/2021/01/28/large-power-outage-closes-schools-in-south-portland/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-01-28T17:49:00+00:00",
       "publisher": "Bangor Daily News",
       "title": "Squirrel left thousands without power in southern Maine",
+      "title_en": null,
       "url": "https://www.bangordailynews.com/2021/01/28/portland/squirrel-left-thousands-without-power-in-southern-maine/",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2021-01-28",
       "publisher": "NEWS CENTER Maine",
       "title": "Squirrel singlehandedly knocks out power for thousands in South Portland, Peaks Island",
+      "title_en": null,
       "url": "https://www.newscentermaine.com/article/news/local/squirrel-singlehandedly-knocks-out-power-for-thousands-in-south-portland-peaks-island/97-46947e34-c15f-4c96-b604-b1d10743765c",
       "via": "lead"
     },
@@ -29,6 +32,7 @@
       "published": "2021-01-28",
       "publisher": "WMTW",
       "title": "Power outage closes schools in South Portland",
+      "title_en": null,
       "url": "https://www.wmtw.com/article/power-outage-closes-schools-in-south-portland/35348056",
       "via": "lead"
     }
@@ -47,6 +51,11 @@
       "more than 5,300 customers in South Portland",
       "knocking out power to more than 7,000 Central Maine Power customers"
     ],
+    "evidence_en": {
+      "a squirrel caused the disruption inside the substation": null,
+      "knocking out power to more than 7,000 Central Maine Power customers": null,
+      "more than 5,300 customers in South Portland": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -58,6 +67,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

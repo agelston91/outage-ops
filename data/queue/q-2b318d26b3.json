@@ -5,6 +5,7 @@
       "published": "2022-10-09T15:16:00+00:00",
       "publisher": "Bangor Daily News",
       "title": "Squirrel leaves thousands without power in Bangor",
+      "title_en": null,
       "url": "https://www.bangordailynews.com/2022/10/09/bangor/squirrel-bangor-power-outage/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-10-09T19:32:50.000Z",
       "publisher": "WGME",
       "title": "Squirrel leaves thousands without power in Bangor",
+      "title_en": null,
       "url": "https://wgme.com/news/local/squirrel-leaves-thousands-without-power-in-bangor",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "A squirrel left much of Bangor without power Sunday morning.",
       "About 7,500 Versant Power customers in the city were without power"
     ],
+    "evidence_en": {
+      "A squirrel left much of Bangor without power Sunday morning.": null,
+      "About 7,500 Versant Power customers in the city were without power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2024-07-23T00:05:00Z",
       "publisher": "CTV News Vancouver",
       "title": "Power restored after bird causes outage for 15K customers in Richmond",
+      "title_en": null,
       "url": "https://www.ctvnews.ca/vancouver/article/power-restored-after-bird-causes-outage-for-15k-customers-in-richmond/",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://richmond-news.com/local-news/bird-causes-large-power-outage-in-richmond-9255573",
       "publisher": "Richmond News",
       "title": "Bird causes large power outage in Richmond",
+      "title_en": null,
       "url": "https://richmond-news.com/local-news/bird-causes-large-power-outage-in-richmond-9255573",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "a bird making contact with our wires",
       "Power was restored to almost everyone by 5:15 p.m."
     ],
+    "evidence_en": {
+      "Power was restored to almost everyone by 5:15 p.m.": null,
+      "a bird making contact with our wires": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

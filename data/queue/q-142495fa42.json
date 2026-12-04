@@ -5,6 +5,7 @@
       "published": "2022-09-02T18:55:48.866Z",
       "publisher": "El Nuevo Día",
       "title": "LUMA Energy dice que la avería en subestación en Corozal fue provocada por una iguana",
+      "title_en": "LUMA Energy says the substation failure in Corozal was caused by an iguana",
       "url": "https://www.elnuevodia.com/noticias/locales/notas/luma-energy-dice-que-la-averia-en-subestacion-en-corozal-fue-provocada-por-una-iguana/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Una iguana verde (también conocida como gallina de palo) habría sido la causante",
       "dejó a casi 7,000 clientes sin luz entre ese pueblo y Morovis"
     ],
+    "evidence_en": {
+      "Una iguana verde (también conocida como gallina de palo) habría sido la causante": "A green iguana (also known as \"gallina de palo\") reportedly was the cause",
+      "dejó a casi 7,000 clientes sin luz entre ese pueblo y Morovis": "left almost 7,000 customers without power between that town and Morovis"
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +35,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected"
   ],

@@ -5,6 +5,7 @@
       "published": "2022-04-12T16:00:00Z",
       "publisher": "Wareham",
       "title": "Osprey drops sticks on power lines, disrupts power for 2,500",
+      "title_en": null,
       "url": "https://wareham.theweektoday.com/node/57508",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "took out power for about 2,500 customers this afternoon",
       "an osprey that was trying to build its nest"
     ],
+    "evidence_en": {
+      "an osprey that was trying to build its nest": null,
+      "took out power for about 2,500 customers this afternoon": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low",
     "runner_up"

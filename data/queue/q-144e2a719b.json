@@ -5,6 +5,7 @@
       "published": "2025-10-17T09:59:27+00:00",
       "publisher": "Manly Observer",
       "title": "Flying Fox Causes Power Outage Across Manly and Fairlight",
+      "title_en": null,
       "url": "https://manlyobserver.com.au/flying-fox-causes-power-outage-across-manly-and-fairlight/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a mother flying fox and her baby became tangled in power lines",
       "leaving more than 3,000 properties without power"
     ],
+    "evidence_en": {
+      "a mother flying fox and her baby became tangled in power lines": null,
+      "leaving more than 3,000 properties without power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2022-07-07T01:38:17.171Z",
       "publisher": "KCTV5",
       "title": "Odessa spends Wednesday without power after animal gets into substation",
+      "title_en": null,
       "url": "https://www.kctv5.com/2022/07/07/odessa-spends-wednesday-without-power-after-animal-gets-into-substation/",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://790waeb.iheart.com/content/2022-07-07-animal-gets-into-power-substation-knocks-out-electricity-for-entire-city",
       "publisher": "iHeart (790 WAEB)",
       "title": "Animal Gets Into Power Substation, Knocks Out Electricity For Entire City",
+      "title_en": null,
       "url": "https://790waeb.iheart.com/content/2022-07-07-animal-gets-into-power-substation-knocks-out-electricity-for-entire-city",
       "via": "lead"
     }
@@ -30,6 +32,11 @@
       "outage began impacting Odessa at around 1 a.m. Wednesday",
       "All circuits have been re-energized."
     ],
+    "evidence_en": {
+      "All circuits have been re-energized.": null,
+      "an animal got into a substation owned by the city": null,
+      "outage began impacting Odessa at around 1 a.m. Wednesday": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -39,6 +46,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

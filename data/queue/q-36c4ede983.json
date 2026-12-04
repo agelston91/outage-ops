@@ -5,6 +5,7 @@
       "published": "2024-05-22T03:13:59.300Z",
       "publisher": "WAFF",
       "title": "Huntsville Utilities: Animal behind large outage late Tuesday night",
+      "title_en": null,
       "url": "https://www.waff.com/2024/05/22/huntsville-utilities-working-restore-power-after-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "an animal got into a primary substation that distributes power",
       "about 5,600 customers remain without power, down from over 20,000"
     ],
+    "evidence_en": {
+      "about 5,600 customers remain without power, down from over 20,000": null,
+      "an animal got into a primary substation that distributes power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

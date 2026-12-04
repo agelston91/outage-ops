@@ -5,6 +5,7 @@
       "published": "2025-04-15T21:40:37.29Z",
       "publisher": "CTV News",
       "title": "Unexpected visitor causes Innisfil power outage",
+      "title_en": null,
       "url": "https://www.ctvnews.ca/barrie/article/unexpected-visitor-causes-innisfil-power-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Around 8,500 InnPower customers in Innisfil experienced an unexpected power outage",
       "An osprey attempting to nest on a key supply circuit"
     ],
+    "evidence_en": {
+      "An osprey attempting to nest on a key supply circuit": null,
+      "Around 8,500 InnPower customers in Innisfil experienced an unexpected power outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

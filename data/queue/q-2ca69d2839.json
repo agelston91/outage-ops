@@ -5,6 +5,7 @@
       "published": "2021-03-12T05:00:00Z",
       "publisher": "Whanganui Chronicle (NZ Herald)",
       "title": "Eleven power cuts in two weeks sparks anger from Pateā residents",
+      "title_en": null,
       "url": "https://www.nzherald.co.nz/whanganui-chronicle/news/eleven-power-cuts-in-two-weeks-sparks-anger-from-patea-residents/4LSA4FYQSBT5MAQV3IYZOHTRV4",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-03-15T18:17:18+13:00",
       "publisher": "Stuff (Taranaki Daily News)",
       "title": "Possum one of the reasons for 11 power cuts in two weeks at Pātea",
+      "title_en": null,
       "url": "https://www.stuff.co.nz/taranaki-daily-news/news/300252647/possum-one-of-the-reasons-for-11-power-cuts-in-two-weeks-at-ptea",
       "via": "lead"
     }
@@ -31,6 +33,11 @@
       "the largest power cut affected 1,298 customers on Saturday, March 6",
       "all customers had their power restored by 4.13am on Sunday"
     ],
+    "evidence_en": {
+      "all customers had their power restored by 4.13am on Sunday": null,
+      "it was believed a rogue possum sparked the failure": null,
+      "the largest power cut affected 1,298 customers on Saturday, March 6": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -40,6 +47,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected"
   ],

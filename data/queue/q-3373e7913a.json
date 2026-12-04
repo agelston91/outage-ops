@@ -5,6 +5,7 @@
       "published": "2025-09-30",
       "publisher": "Shields Gazette",
       "title": "Wildlife is believed to have caused major power outage",
+      "title_en": null,
       "url": "https://www.magzter.com/nl/stories/newspaper/Shields-Gazette/WILDLIFE-IS-BELIEVED-TO-HAVE-CAUSED-MAJOR-POWER-OUTAGE",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Power bosses have blamed a bird or other wildlife for an outage",
       "cut electricity to 16,000 people across a broad swathe of South Tyneside"
     ],
+    "evidence_en": {
+      "Power bosses have blamed a bird or other wildlife for an outage": null,
+      "cut electricity to 16,000 people across a broad swathe of South Tyneside": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "customers_are_people",

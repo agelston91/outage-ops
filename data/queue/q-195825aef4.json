@@ -5,6 +5,7 @@
       "published": "2024-11-18T12:57:48+00:00",
       "publisher": "Audacy (WWL)",
       "title": "Power outage on the Westbank caused by \"an animal\"",
+      "title_en": null,
       "url": "https://www.audacy.com/wwl/news/local/power-outage-on-the-westbank",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-11-18T13:26:00Z",
       "publisher": "WDSU",
       "title": "Entergy investigating two separate power outages, one caused by animal",
+      "title_en": null,
       "url": "https://www.wdsu.com/article/thousands-without-power-in-new-orleans-and-jefferson-parish/62936703",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "Entergy says more than 13,000 customers lost power this morning.",
       "An animal has caused an electrical short and damaged our equipment."
     ],
+    "evidence_en": {
+      "An animal has caused an electrical short and damaged our equipment.": null,
+      "Entergy says more than 13,000 customers lost power this morning.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2023-07-24T15:13:00-06:00",
       "publisher": "KULR-8 (NonStop Local Billings)",
       "title": "Power outage caused by an animal",
+      "title_en": null,
       "url": "https://www.kulr8.com/news/more-than-1-500-experiencing-power-outage-in-lockwood/article_6555fc30-2a5d-11ee-bce5-2bf3a768c7fe.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "More than 1,500 NorthWestern Energy customers are experiencing a power outage",
       "damage of a substation caused by an animal"
     ],
+    "evidence_en": {
+      "More than 1,500 NorthWestern Energy customers are experiencing a power outage": null,
+      "damage of a substation caused by an animal": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

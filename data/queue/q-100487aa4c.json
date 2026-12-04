@@ -5,6 +5,7 @@
       "published": "2025-03-16T23:49:02+00:00",
       "publisher": "Cabin Radio",
       "title": "‘Raven interference’ blamed for Yellowknife, Behchokǫ̀ outage",
+      "title_en": null,
       "url": "https://cabinradio.ca/228274/news/yellowknife/yellowknife-behchok%c7%ab-lose-power-in-lengthy-sunday-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the power corporation said a raven had been involved",
       "All customers had electricity back by 6:30pm"
     ],
+    "evidence_en": {
+      "All customers had electricity back by 6:30pm": null,
+      "the power corporation said a raven had been involved": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

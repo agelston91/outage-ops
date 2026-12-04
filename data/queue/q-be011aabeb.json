@@ -1,0 +1,64 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.tdworld.com/electric-utility-operations/news/55422983/ameren-missouri-restores-power-after-thanksgiving-snowstorm",
+      "published": "2026-12-04T08:59:16Z",
+      "publisher": "tdworld.com",
+      "title": "Ameren Reviews Storm Response After Extended Thanksgiving Outages - TD World",
+      "title_en": null,
+      "url": "https://www.tdworld.com/electric-utility-operations/news/55422983/ameren-missouri-restores-power-after-thanksgiving-snowstorm",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T21:03:06Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 212000,
+    "date": "2026-11-26",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "restore power to more than 212,000 customers after the snowstorm",
+      "Up to 14 in. of snowfall blanketed parts of Ameren Missouri's service territory",
+      "6,900 customers were still without power"
+    ],
+    "evidence_en": {
+      "6,900 customers were still without power": null,
+      "Up to 14 in. of snowfall blanketed parts of Ameren Missouri's service territory": null,
+      "restore power to more than 212,000 customers after the snowstorm": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "MO"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4393217,
+      "lat": 39.09973,
+      "lon": -94.57857,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-be011aabeb"
+}

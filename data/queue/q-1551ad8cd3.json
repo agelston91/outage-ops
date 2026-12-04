@@ -5,6 +5,7 @@
       "published": "2021-12-02T20:15:59Z",
       "publisher": "Abilene Reporter-News (Yahoo News)",
       "title": "AEP reports power outages in west Abilene Thursday",
+      "title_en": null,
       "url": "https://news.yahoo.com/aep-reports-power-outages-west-152115680.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A squirrel in a transformer was to blame for a power outage",
       "affecting about 2,560 customers Thursday morning in west Abilene"
     ],
+    "evidence_en": {
+      "A squirrel in a transformer was to blame for a power outage": null,
+      "affecting about 2,560 customers Thursday morning in west Abilene": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2023-10-19T15:15:20.000Z",
       "publisher": "WJAR (NBC 10)",
       "title": "Power restored to thousands of homes, businesses in East Providence",
+      "title_en": null,
       "url": "https://turnto10.com/news/local/widespread-power-outage-in-east-providence-rhode-island-city-hall-schools-homes-businesses-broadway-warren-avenue-kent-heights-october-19-2023",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.abc6.com?p=2956621",
       "publisher": "WLNE ABC6",
       "title": "An animal is to blame for citywide power outages in East Providence",
+      "title_en": null,
       "url": "https://www.abc6.com/?p=2956621",
       "via": "lead"
     },
@@ -19,6 +21,7 @@
       "canonical": "https://www.wpri.com/news/local-news/providence/14000-lose-power-in-east-providence",
       "publisher": "WPRI 12 News",
       "title": "RI Energy: Animal caused East Providence power outage",
+      "title_en": null,
       "url": "https://www.wpri.com/news/local-news/providence/14000-lose-power-in-east-providence/",
       "via": "lead"
     }
@@ -36,6 +39,10 @@
       "Rhode Island Energy said that a substation went down because of \"animal contact.\"",
       "power was restored before noon."
     ],
+    "evidence_en": {
+      "Rhode Island Energy said that a substation went down because of \"animal contact.\"": null,
+      "power was restored before noon.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -45,6 +52,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

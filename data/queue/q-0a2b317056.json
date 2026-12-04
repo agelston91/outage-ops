@@ -5,6 +5,7 @@
       "published": "2025-11-18T23:06:00Z",
       "publisher": "NEWSRADIO 1040 WHO",
       "title": "Omaha Power Outage Update",
+      "title_en": null,
       "url": "https://whoradio.iheart.com/content/2025-11-18-omaha-power-outage-update/",
       "via": "lead"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "an animal got into some equipment causing an outage to about a thousand customers"
     ],
+    "evidence_en": {
+      "an animal got into some equipment causing an outage to about a thousand customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +34,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

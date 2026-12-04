@@ -1,0 +1,63 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.modernghana.com/videonews/joynews/1/765316",
+      "published": "2026-12-03T15:18:59Z",
+      "publisher": "modernghana.com",
+      "title": "Power Outages: ECG blames extreme heat and rising demand for increase in power fault",
+      "title_en": null,
+      "url": "https://www.modernghana.com/videonews/joynews/1/765316",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=u1nitzSznLw",
+      "published": "2026-12-04T01:35:02Z",
+      "publisher": "youtube.com",
+      "title": "ECG blames extreme heat and rising demand for increase in power faults |JoyNews Today",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=u1nitzSznLw",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T21:03:06Z",
+  "extraction": {
+    "agent": "load_shedding",
+    "cause": "demand",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power Outages: ECG blames extreme heat and rising demand for increase in power fault",
+      "ECG blames extreme heat and rising demand for increase in power faults"
+    ],
+    "evidence_en": {
+      "ECG blames extreme heat and rising demand for increase in power faults": null,
+      "Power Outages: ECG blames extreme heat and rising demand for increase in power fault": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:GH",
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-4908774baa"
+}

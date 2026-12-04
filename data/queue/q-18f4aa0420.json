@@ -5,6 +5,7 @@
       "published": "2025-06-14T01:30:32Z",
       "publisher": "Yahoo News (KLFY)",
       "title": "Power mostly restored after Slemco outage in Lafayette Parish",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/power-mostly-restored-slemco-outage-013032394.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a bird made contact with energized equipment in the substation",
       "outage affects 3,553 out of 119,787 customers"
     ],
+    "evidence_en": {
+      "a bird made contact with energized equipment in the substation": null,
+      "outage affects 3,553 out of 119,787 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

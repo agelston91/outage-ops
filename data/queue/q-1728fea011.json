@@ -5,6 +5,7 @@
       "published": "2024-08-19T18:26:00+02:00",
       "publisher": "Stuttgarter Zeitung",
       "title": "Zwei Stunden ohne Strom: Marder verursacht erheblichen Stromausfall in Ludwigsburg und Kornwestheim",
+      "title_en": "Two hours without power: Marten causes major power outage in Ludwigsburg and Kornwestheim",
       "url": "https://www.stuttgarter-zeitung.de/lokales/ludwigsburg/zwei-stunden-ohne-strom-marder-verursacht-erheblichen-stromausfall-in-ludwigsburg-und-kornwestheim-79001942.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-08-20T17:42:00+03:00",
       "publisher": "112.ua",
       "title": "Hungry marten left tens of thousands of Germans without power",
+      "title_en": null,
       "url": "https://112.ua/en/golodna-kunica-zalisila-bez-svitla-desatki-tisac-nimciv-38567",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2024-08-23T18:31:00+02:00",
       "publisher": "Stuttgarter Zeitung",
       "title": "Marderbiss in Ludwigsburg: Durch Tiere verursachte Stromausfälle sind ärgerlich, aber keine Seltenheit",
+      "title_en": "Marten bite in Ludwigsburg: Power outages caused by animals are annoying but not a rarity",
       "url": "https://www.stuttgarter-zeitung.de/lokales/ludwigsburg/marderbiss-in-ludwigsburg-durch-tiere-verursachte-stromausfaelle-sind-aergerlich-aber-keine-seltenheit-78999311.html",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "Schuld war laut Angaben der Stadtwerke ein Marder.",
       "tens of thousands of local residents lost power supply"
     ],
+    "evidence_en": {
+      "Schuld war laut Angaben der Stadtwerke ein Marder.": "According to the municipal utility, a marten was to blame.",
+      "tens of thousands of local residents lost power supply": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -50,6 +57,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2022-08-24T09:19:04-07:00",
       "publisher": "NBC 7 San Diego",
       "title": "Bird Caused Power Outage That Left 14K SDG&E Customers Without Power in Eastern San Diego County",
+      "title_en": null,
       "url": "https://www.nbcsandiego.com/news/local/more-than-14k-without-power-in-east-county/3030760/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-08-24",
       "publisher": "ABC 10 News San Diego KGTV",
       "title": "SDG&E: Bird responsible for power outage in east San Diego, parts of East County",
+      "title_en": null,
       "url": "https://www.10news.com/news/local-news/power-outage-leaves-thousands-in-east-san-diego-parts-of-east-county-in-dark-082422",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2022-08-25",
       "publisher": "UPI",
       "title": "Power outage affecting more than 14,000 blamed on bird",
+      "title_en": null,
       "url": "https://www.upi.com/Odd_News/2022/08/25/bird-knocks-out-power-San-Diego-County-California/4941661449769/",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "A bird that struck a piece of San Diego Gas & Electric equipment",
       "more than 14,000 homes and businesses temporarily without power Wednesday morning"
     ],
+    "evidence_en": {
+      "A bird that struck a piece of San Diego Gas & Electric equipment": null,
+      "more than 14,000 homes and businesses temporarily without power Wednesday morning": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

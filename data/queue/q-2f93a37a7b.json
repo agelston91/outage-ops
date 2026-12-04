@@ -5,6 +5,7 @@
       "published": "2023-06-27T13:04:50.000Z",
       "publisher": "WSET",
       "title": "A squirrel was behind the outage that left 3,000 without power in Madison Heights",
+      "title_en": null,
       "url": "https://wset.com/news/local/3000-without-power-in-madison-heights-june-2023",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the outage was caused by a squirrel that came in contact with electrical equipment",
       "three separate outages resulted in 2,982 customers losing power"
     ],
+    "evidence_en": {
+      "the outage was caused by a squirrel that came in contact with electrical equipment": null,
+      "three separate outages resulted in 2,982 customers losing power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

@@ -1,0 +1,81 @@
+{
+  "articles": [
+    {
+      "canonical": "https://wwmt.com/news/nation-world/gallery/hurricane-isaias-blamed-for-deaths-in-florida-alabama-as-flooding-and-outages-persist-ron-desantis-woman-died-tree-fell-escambia-county-birmingham-power-outage-tropical-storm-panhandle?photo=3",
+      "published": "2026-12-03T01:30:21Z",
+      "publisher": "wwmt.com",
+      "title": "Hurricane Isaias blamed for deaths in Florida, Alabama as flooding and outages persist",
+      "title_en": null,
+      "url": "https://wwmt.com/news/nation-world/gallery/hurricane-isaias-blamed-for-deaths-in-florida-alabama-as-flooding-and-outages-persist-ron-desantis-woman-died-tree-fell-escambia-county-birmingham-power-outage-tropical-storm-panhandle?photo=3",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cbs12.com/news/local/gallery/hurricane-isaias-blamed-for-deaths-in-florida-alabama-as-flooding-and-outages-persist-ron-desantis-woman-died-tree-fell-escambia-county-birmingham-power-outage-tropical-storm-panhandle",
+      "published": "2026-12-03T08:51:43Z",
+      "publisher": "cbs12.com",
+      "title": "Hurricane Isaias blamed for deaths in Florida, Alabama as flooding and outages persist",
+      "title_en": null,
+      "url": "https://cbs12.com/news/local/gallery/hurricane-isaias-blamed-for-deaths-in-florida-alabama-as-flooding-and-outages-persist-ron-desantis-woman-died-tree-fell-escambia-county-birmingham-power-outage-tropical-storm-panhandle",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T21:03:06Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-10-10",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "A tree rests in a power line after it fell when Hurricane Isaias passed…",
+      "Hurricane Isaias blamed for deaths in Florida, Alabama as flooding and outages persist"
+    ],
+    "evidence_en": {
+      "A tree rests in a power line after it fell when Hurricane Isaias passed…": null,
+      "Hurricane Isaias blamed for deaths in Florida, Alabama as flooding and outages persist": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fort Walton Beach",
+      "country": "US",
+      "region": "FL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4156042,
+        "lat": 30.42059,
+        "lon": -86.61707,
+        "name": "Fort Walton Beach",
+        "population": 21817,
+        "region": "Florida"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4156042,
+      "lat": 30.42059,
+      "lon": -86.61707,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-87acd7b92e"
+}

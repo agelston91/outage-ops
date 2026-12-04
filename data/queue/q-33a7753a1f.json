@@ -5,6 +5,7 @@
       "published": "2023-05-24T17:22:33.000Z",
       "publisher": "WNBF News Radio",
       "title": "\"Errant Squirrel\" Knocks Out Power to Hundreds in Binghamton",
+      "title_en": null,
       "url": "https://wnbf.com/errant-squirrel-knocks-out-binghamton-power/",
       "via": "lead"
     }
@@ -23,6 +24,11 @@
       "About 535 customers were affected by the outage.",
       "The body of a squirrel who had come into contact with electrical equipment"
     ],
+    "evidence_en": {
+      "About 535 customers were affected by the outage.": null,
+      "The body of a squirrel who had come into contact with electrical equipment": null,
+      "The outage started around 7:30 a.m. Wednesday.": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -35,6 +41,14 @@
       "retail"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

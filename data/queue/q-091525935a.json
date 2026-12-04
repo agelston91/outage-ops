@@ -5,6 +5,7 @@
       "published": "2026-12-02T01:41:11Z",
       "publisher": "2news.com",
       "title": "Transformer fire forces evacuation of courthouse, more than 3,000 without power in Reno",
+      "title_en": null,
       "url": "https://www.2news.com/news/local/transformer-fire-forces-evacuation-of-courthouse-more-than-3-000-without-power-in-reno/article_54b22b94-197b-4c9e-8917-92ca45a4577f.html",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-02T02:43:31Z",
       "publisher": "wisevoter.com",
       "title": "Transformer Fire Forces Reno Courthouse Evacuation - Wisevoter",
+      "title_en": null,
       "url": "https://wisevoter.com/world/us/nv/reno/2026/12/02/reno-courthouse-transformer-fire-evacuation-outages",
       "via": "rss"
     },
@@ -21,6 +23,7 @@
       "published": "2026-12-02T14:04:19Z",
       "publisher": "youtube.com",
       "title": "Transformer fire forces evacuation of courthouse, more than 3000 without power in Reno",
+      "title_en": null,
       "url": "https://www.youtube.com/watch?v=7TVj4Pb0qKg",
       "via": "rss"
     },
@@ -29,6 +32,7 @@
       "published": "2026-12-02T21:46:29Z",
       "publisher": "foxreno.com",
       "title": "No injuries reported after transformer fire prompts evacuation at Reno courthouse",
+      "title_en": null,
       "url": "https://foxreno.com/newsletter-daily/no-injuries-reported-after-transformer-fire-prompts-evacuation-at-reno-courthouse-washoe-county-sheriffs-office-wcso-city-of-reno-downtown-traffic-control-evacuations-ward-3-court-street-fire-residents-nv-energy",
       "via": "rss"
     },
@@ -37,6 +41,7 @@
       "published": "2026-12-03T08:02:01Z",
       "publisher": "mynews4.com",
       "title": "No injuries reported after transformer fire prompts evacuation at Reno courthouse - KRNV",
+      "title_en": null,
       "url": "https://mynews4.com/news/local/no-injuries-reported-after-transformer-fire-prompts-evacuation-at-reno-courthouse-washoe-county-sheriffs-office-wcso-city-of-reno-downtown-traffic-control-evacuations-ward-3-court-street-fire-residents-nv-energy",
       "via": "rss"
     }
@@ -55,6 +60,11 @@
       "the cause was a failure of a recloser",
       "restored power to all affected customers within approximately two hours"
     ],
+    "evidence_en": {
+      "NV Energy is reporting power outages affecting more than 3,000 customers on Tuesday evening.": null,
+      "restored power to all affected customers within approximately two hours": null,
+      "the cause was a failure of a recloser": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -73,6 +83,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

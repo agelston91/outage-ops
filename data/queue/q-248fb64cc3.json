@@ -5,6 +5,7 @@
       "published": "2021-07-14T22:34:29+00:00",
       "publisher": "CFJC Today Kamloops",
       "title": "Power restored after large outage in Kamloops.",
+      "title_en": null,
       "url": "https://cfjctoday.com/2021/07/14/thousands-without-power-in-kamloops/",
       "via": "lead"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "affects 3,662 customers. It was caused by a bird contacting power lines."
     ],
+    "evidence_en": {
+      "affects 3,662 customers. It was caused by a bird contacting power lines.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +34,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

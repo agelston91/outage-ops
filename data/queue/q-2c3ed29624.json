@@ -5,6 +5,7 @@
       "published": "2026-06-30T10:07:30.834Z",
       "publisher": "WSMV",
       "title": "NES says animal caused outage affecting 7,000 customers",
+      "title_en": null,
       "url": "https://www.wsmv.com/2026/06/30/nes-says-animal-caused-outage-affecting-7000-customers/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "NES said the animal in question that caused the outage was a snake",
       "Over 7,000 customers were briefly without power in Metro Nashville"
     ],
+    "evidence_en": {
+      "NES said the animal in question that caused the outage was a snake": null,
+      "Over 7,000 customers were briefly without power in Metro Nashville": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

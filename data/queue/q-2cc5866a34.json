@@ -5,6 +5,7 @@
       "published": "2022-09-25T12:04:39+00:00",
       "publisher": "Bangor Daily News",
       "title": "Squirrel leaves thousands without power in Bangor",
+      "title_en": null,
       "url": "https://www.bangordailynews.com/2022/09/25/bangor/almost-6000-left-without-power-in-bangor/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "after a squirrel caused damage to the substation on Broadway",
       "affected about 5,950 customers, according to Versant Power"
     ],
+    "evidence_en": {
+      "affected about 5,950 customers, according to Versant Power": null,
+      "after a squirrel caused damage to the substation on Broadway": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

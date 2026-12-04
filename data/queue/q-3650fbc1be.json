@@ -5,6 +5,7 @@
       "published": "2025-02-25T21:52:10Z",
       "publisher": "Yahoo News",
       "title": "Nearly 4K Penelec customers without power due to squirrel-related incident",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/nearly-4k-penelec-customers-without-215210187.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a squirrel got into equipment at a substation",
       "3,900 customers in the Harborcreek, Wesleyville and east Erie area did not have power"
     ],
+    "evidence_en": {
+      "3,900 customers in the Harborcreek, Wesleyville and east Erie area did not have power": null,
+      "a squirrel got into equipment at a substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],
