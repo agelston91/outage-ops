@@ -5,12 +5,13 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react
 import type { IncidentInput } from "@oo/schema";
 import { VIEWS, draftIncident, inView, translateTarget, translatorUrl } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
-import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
+import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany, releaseLead } from "./api.ts";
 import type { NearIncident } from "./api.ts";
 import { Duplicates, mergeTargets } from "./Duplicates.tsx";
 import { EditForm } from "./EditForm.tsx";
 import { EditPublished } from "./EditPublished.tsx";
 import type { FormReference } from "./form.ts";
+import { openTarget } from "./leads.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
 import { clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock, totalMs } from "./clock.ts";
@@ -28,6 +29,7 @@ const REASONS: [string, string][] = [
   ["not_enough_info", "not enough to go on"],
   ["out_of_scope", "out of scope"],
   ["other", "other"],
+  ["source_gone", "the source is gone: neither the article nor a copy reads"],
 ];
 
 const KEYS: [string, string][] = [
@@ -35,11 +37,12 @@ const KEYS: [string, string][] = [
   ["A", "approve the card as it stands"],
   ["E", "edit the card, then approve it (Ctrl+Enter)"],
   ["M, then 1–9", "merge the card into a published incident near it (R switches to the reasons)"],
-  ["R, then 1–5", "reject the card, or every marked card, with a reason (M switches to the merge list)"],
+  ["R, then 1–6", "reject the card, or every marked card, with a reason (M switches to the merge list)"],
   ["X", "mark or unmark the card and go to the next, to reject several at once"],
   ["P", "correct or retract a published incident, found by its id or headline words (Esc goes back)"],
-  ["O", "open the first article"],
+  ["O", "open the first article (a lead nobody has read: its Wayback copy)"],
   ["T", "open the first article in another language (or the first article, while its English isn't checked yet) through Google Translate, in a new tab: it sends the article's link to Google from this browser, so with your Google sign-in (O, or the browser's own Translate, does without; Firefox translates on the device)"],
+  ["L", "release the newest lead that has only a Wayback copy, as a card (at most 5 leads a day)"],
   ["F", "show news and tips, the leads, or all"],
   ["Space", "scroll a long card (Shift+Space back)"],
   ["?", "show or hide these keys"],
@@ -85,7 +88,9 @@ export function App() {
   const [reviewer, setReviewer] = useState("");
   const [mapStyle, setMapStyle] = useState("offline");
   /** The folder of a copy the desk reviews, which the page names so a trial desk's tab can't pass for the real one. */
-  const [copyOf, setCopyOf] = useState<string>();
+  const [copyDir, setCopyDir] = useState<string>();
+  /** The open work in every desk list (T5.6), from the meta, refreshed after each decision. */
+  const [openWork, setOpenWork] = useState<number>();
   /** This tab's desk has stopped and another holds the port: nothing more is sent until the page is reloaded. */
   const [stale, setStale] = useState(false);
   useEffect(() => {
@@ -134,8 +139,9 @@ export function App() {
       .then((m) => {
         setReviewer(m.reviewer);
         setMapStyle(m.mapStyle);
+        setOpenWork(m.openWork);
         if (m.data?.copy) {
-          setCopyOf(m.data.dir);
+          setCopyDir(m.data.dir);
           document.title = "Review desk: a copy of the data";
         }
       })
@@ -204,6 +210,25 @@ export function App() {
     setStatus(message);
     sending.current = false;
     setBusy(false);
+    getMeta()
+      .then((m) => setOpenWork(m.openWork))
+      .catch(() => undefined);
+  };
+
+  /** L: the newest archive-only lead, released as a card in the leads' view; a held one says why. */
+  const doRelease = () => {
+    if (sending.current) return;
+    void decide(
+      async () => {
+        const card = await releaseLead();
+        if (filterNow.current === "news") {
+          filterNow.current = "leads";
+          setFilter("leads");
+        }
+        return `Released a lead with only a Wayback copy: ${card.qid}, in the leads. Check every field against the copy (O).`;
+      },
+      {},
+    );
   };
 
   // Moving and marking wait while a decision is saving: the reload that follows decides which card is shown.
@@ -364,7 +389,7 @@ export function App() {
   };
 
   const digits = (act: (n: number) => void) => Object.fromEntries([1, 2, 3, 4, 5, 6, 7, 8, 9].map((n) => [String(n), () => act(n)]));
-  // While a reason is being picked, only 1–5, Esc and M (to the merge list instead) do anything, and the cards it will
+  // While a reason is being picked, only 1–6, Esc and M (to the merge list instead) do anything, and the cards it will
   // reject were fixed when R was pressed; while the merge list is open, only 1–9, Esc and R (to the reasons instead).
   // While the edit form is open, or the tab's desk has stopped, the desk's keys rest: the form takes Esc and
   // Ctrl+Enter itself. A held key acts once (keyAction): only J, K and the arrows repeat.
@@ -390,6 +415,7 @@ export function App() {
           "3": () => doReject(3),
           "4": () => doReject(4),
           "5": () => doReject(5),
+          "6": () => doReject(6),
           m: () => {
             setRejecting(null);
             startMerge();
@@ -408,8 +434,8 @@ export function App() {
           r: startReject,
           x: toggleMark,
           o: () => {
-            const url = current?.articles[0]?.url;
-            if (url && /^https?:\/\//i.test(url)) window.open(url, "_blank", "noopener,noreferrer");
+            const url = openTarget(current);
+            if (url) window.open(url, "_blank", "noopener,noreferrer");
           },
           t: () => {
             // The first article in another language, or the first article while its English is still unchecked.
@@ -417,6 +443,7 @@ export function App() {
             if (url && /^https?:\/\//i.test(url)) window.open(translatorUrl(url), "_blank", "noopener,noreferrer");
             else if (current) setStatus("Every headline of this card is in English: O opens the first article.");
           },
+          l: doRelease,
           f: () => choose(FILTERS[(FILTERS.indexOf(filter) + 1) % FILTERS.length] ?? "news"),
           "?": () => setHelp((h) => !h),
           Escape: () => setHelp(false),
@@ -437,6 +464,7 @@ export function App() {
         <p className="who">
           {loaded ? `${items.length} in ${LABELS[filter].toLowerCase()}` : "Loading…"}
           {marked.size ? ` · ${marked.size} marked` : ""}
+          {openWork !== undefined ? ` · ${openWork} open in all lists` : ""}
           {reviewer ? ` · reviewing as ${reviewer}` : ""} · <kbd>?</kbd> keys
         </p>
       </header>
@@ -445,9 +473,9 @@ export function App() {
           This tab was opened on a desk that has since stopped, and another desk holds its port now. Reload the page (F5) to see that desk's data; the keys rest until then.
         </p>
       ) : null}
-      {copyOf ? (
+      {copyDir ? (
         <p className="copy" role="note">
-          A copy of the data: decisions made here stay in {copyOf} and never reach the site.
+          A copy of the data: decisions made here stay in {copyDir} and never reach the site.
         </p>
       ) : null}
       <p className="status" role="status" aria-live="polite">
@@ -461,7 +489,7 @@ export function App() {
               <li key={key}>{label}</li>
             ))}
           </ol>
-          <p className="meta">Press 1–5, or Esc to cancel.</p>
+          <p className="meta">Press 1–6, or Esc to cancel.</p>
           <p className="meta">{CANT_READ}</p>
         </div>
       ) : null}

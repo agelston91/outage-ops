@@ -634,3 +634,81 @@ test("on a desk run on a copy, the 409 names the copy's own files and calls noth
   assert.ok(rejected.includes(`out of ${join(dir, "rejected", "2026-12.jsonl")}`), rejected);
   assert.doesNotMatch(rejected, /data\/rejected/);
 });
+
+// ---- archive-only leads' stubs (T5.6) ----
+
+/** A stub as the desk's L writes it: the lead's row (a date, a town and an animal nobody has checked) and its copy. */
+const stub = (): QueueItem => {
+  const url = "http://www.example-news.com/stories/2009/03/power-cut-blamed-on-an-animal";
+  const canonical = "http://www.example-news.com/stories/2009/03/power-cut-blamed-on-an-animal";
+  return {
+    qid: qidFor(canonical),
+    created: "2026-12-04T15:00:00Z",
+    articles: [
+      {
+        url,
+        canonical,
+        title: "Power cut blamed on an animal",
+        publisher: "example-news.com",
+        via: "lead",
+        archive: { status: "Y", url: `https://web.archive.org/web/20090320000000/${url}`, checked: "2026-12-04T15:00:00Z" },
+      },
+    ],
+    extraction: { is_power_outage: true, cause: "animal", agent: "raccoon", date: "2009-03-14", date_basis: "none", place: { city: "Wellsboro", region: "PA", country: "US" }, targets: [], fire: false, confidence: 0, evidence: [] },
+    geocode: { confidence: "high", geo: { lat: 41.74868, lon: -77.30053, precision: "city", source: "geonames", geonames_id: 5218802 }, candidates: [] },
+    possible_duplicates: [],
+    flags: ["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"],
+  };
+};
+function withStub(q: QueueItem): string {
+  const dir = dataDir();
+  mkdirSync(join(dir, "leads", "local"), { recursive: true });
+  writeFileSync(join(dir, "leads", "local", `${q.qid}.json`), stableJson(q));
+  return dir;
+}
+/** Every file the desk wrote outside data/leads/local, as text. */
+const writtenOutsideStubs = (dir: string) =>
+  ["incidents", "reviews", "rejected", "queue"].flatMap((sub) =>
+    existsSync(join(dir, sub)) ? readdirSync(join(dir, sub), { recursive: true, encoding: "utf8" }).filter((f) => /\.jsonl?$/.test(f)).map((f) => readFileSync(join(dir, sub, f), "utf8")) : [],
+  );
+
+test("a stub is listed like a queue file; approving it with its date, town and agent corrected keeps the copy and removes the stub", async () => {
+  const q = stub();
+  const dir = withStub(q);
+  const store = makeStore(dir);
+  assert.deepEqual((await store.list()).map((e) => e.qid), [q.qid]);
+  const fixed = { ...draftIncident(q), date: "2009-02-01", agent: "squirrel", place: { city: "Mansfield", region: "PA", country: "US" }, title: "Squirrel cuts power in Mansfield", geo: { lat: 41.80730, lon: -77.07747, precision: "city" as const, source: "geonames" as const, geonames_id: 5200964 } };
+  const id = await store.approve(q.qid, fixed, "Ann", { now });
+  const incident = JSON.parse(readFileSync(join(dir, "incidents", "2009", "02", `${id}.json`), "utf8"));
+  assert.deepEqual(incident.sources[0].archive, q.articles[0]?.archive, "the copy goes with the source, so T4.3 never asks Save Page Now for it");
+  assert.equal(incident.origin, "lead");
+  assert.equal(existsSync(join(dir, "leads", "local", `${q.qid}.json`)), false);
+  const line = jsonl(join(dir, "reviews", "2026-12.jsonl"))[0];
+  assert.equal("near" in line || "geocode" in line, false, "near and geocode come from the row");
+  assert.ok(line.flags.includes("lead_unread"));
+  for (const text of writtenOutsideStubs(dir)) for (const fact of ["2009-03-14", "Wellsboro", "raccoon"]) assert.equal(text.includes(fact), false, `${fact} reached a file`);
+});
+
+test("R then 6 rejects a stub with source_gone", async () => {
+  const q = stub();
+  const dir = withStub(q);
+  await makeStore(dir).reject(q.qid, "source_gone", "Ann", { now });
+  assert.equal(existsSync(join(dir, "leads", "local", `${q.qid}.json`)), false);
+  const line = jsonl(join(dir, "reviews", "2026-12.jsonl"))[0];
+  assert.equal(line.reason, "source_gone");
+  assert.equal(ReviewLineSchema.safeParse(line).success, true);
+  assert.equal(jsonl(join(dir, "rejected", "2026-12.jsonl"))[0].reason, "source_gone");
+});
+
+test("merging a stub's article copies its Wayback copy into the incident's source", async () => {
+  const q = stub();
+  const dir = withStub(q);
+  const target = { ...draftIncident(item(1)), date: "2009-03-14" };
+  const store = makeStore(dir);
+  const host = item(1);
+  writeFileSync(join(dir, "queue", `${host.qid}.json`), stableJson(host));
+  const into = await store.approve(host.qid, target, "Ann", { now });
+  await store.merge(q.qid, into, "Ann", { now });
+  const incident = JSON.parse(readFileSync(join(dir, "incidents", "2009", "03", `${into}.json`), "utf8"));
+  assert.deepEqual(incident.sources.at(-1).archive, q.articles[0]?.archive);
+});

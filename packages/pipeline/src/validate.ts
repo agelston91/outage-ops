@@ -3,7 +3,7 @@
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { QueueItemSchema, ReviewLineSchema, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
+import { LeadLineSchema, QueueItemSchema, ReviewLineSchema, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident } from "@oo/schema";
 import { qidFor } from "./intake/queue.ts";
 import { stableJson } from "./json.ts";
@@ -147,20 +147,52 @@ export function validateReviews(dataDir: string): ValidationResult {
   return { count, errors };
 }
 
+/**
+ * Every line of data/leads/*.jsonl (the leads' state, T5.6): valid JSON and the LeadLine schema, which holds nothing
+ * of a lead's row. The stubs in data/leads/local/ are this machine's own and aren't checked here.
+ */
+export function validateLeadLines(dataDir: string): ValidationResult {
+  const dir = join(dataDir, "leads");
+  if (!existsSync(dir)) return { count: 0, errors: [] };
+  const errors: string[] = [];
+  let count = 0;
+  for (const name of readdirSync(dir).filter((n) => n.endsWith(".jsonl")).sort()) {
+    readFileSync(join(dir, name), "utf8")
+      .split("\n")
+      .forEach((text, i) => {
+        if (!text.trim()) return;
+        count++;
+        const where = `leads/${name}:${i + 1}`;
+        let raw: unknown;
+        try {
+          raw = JSON.parse(text);
+        } catch (error) {
+          errors.push(`${where}: not valid JSON (${(error as Error).message})`);
+          return;
+        }
+        const parsed = LeadLineSchema.safeParse(raw);
+        if (!parsed.success) for (const issue of parsed.error.issues) errors.push(`${where}: ${issue.path.join(".") || "(line)"}: ${issue.message}`);
+      });
+  }
+  return { count, errors };
+}
+
 if (isMainModule(import.meta.url)) {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
   const [dataDir, refDir] = [join(root, "data"), join(root, "data", "reference")];
   const incidents = validateIncidents(dataDir, refDir);
   const queue = validateQueue(dataDir, refDir);
   const reviews = validateReviews(dataDir);
-  const errors = [...incidents.errors, ...queue.errors, ...reviews.errors];
+  const leads = validateLeadLines(dataDir);
+  const errors = [...incidents.errors, ...queue.errors, ...reviews.errors, ...leads.errors];
   if (errors.length > 0) {
     for (const line of errors.slice(0, 100)) console.error(line);
     if (errors.length > 100) console.error(`… and ${errors.length - 100} more`);
-    console.error(`${errors.length} problem(s) in ${incidents.count} incident file(s), ${queue.count} queue item(s) and ${reviews.count} review line(s).`);
+    console.error(`${errors.length} problem(s) in ${incidents.count} incident file(s), ${queue.count} queue item(s), ${reviews.count} review line(s) and ${leads.count} lead line(s).`);
     process.exit(1);
   }
   console.log(`${incidents.count} incident file(s) valid.`);
   console.log(`${queue.count} queue item(s) valid.`);
   console.log(`${reviews.count} review line(s) valid.`);
+  console.log(`${leads.count} lead line(s) valid.`);
 }

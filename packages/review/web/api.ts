@@ -41,11 +41,13 @@ const post = (body: unknown): RequestInit => ({ method: "POST", body: JSON.strin
 
 /** The desk's own facts; `data` names the folder it reviews, and whether that is a copy of the repo's data. */
 export const getMeta = async () => {
-  const meta = await call<{ reviewer: string; reasons: string[]; mapStyle: string; desk?: string; data?: { dir: string; copy: boolean } }>("/api/meta");
+  const meta = await call<{ reviewer: string; reasons: string[]; mapStyle: string; desk?: string; data?: { dir: string; copy: boolean }; openWork?: number }>("/api/meta");
   deskId = meta.desk;
   return meta;
 };
 export const getQueue = () => call<QueueEntry[]>("/api/queue");
+/** L (T5.6): the newest archive-only lead, released as a card; a 409 says why it was held. */
+export const releaseLead = () => call<QueueEntry>("/api/leads/release", post({}));
 export const approve = (card: QueueEntry, incident: IncidentInput, seconds: number) =>
   call<{ id: string }>(`/api/queue/${card.qid}/approve`, post({ incident, seconds, version: card.version }));
 export const reject = (card: QueueEntry, reason: string, seconds: number) => call<void>(`/api/queue/${card.qid}/reject`, post({ reason, seconds, version: card.version }));

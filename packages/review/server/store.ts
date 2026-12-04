@@ -90,6 +90,8 @@ export type Store = {
   near(lat: number, lon: number, date: string, cause?: string): Promise<NearIncident[]>;
   /** The lists the edit form picks from. */
   reference(): DeskReference;
+  /** Runs an operation in turn with the decisions, so a lead's release (T5.6) never interleaves with one. */
+  inTurn<T>(op: () => Promise<T>): Promise<T>;
 };
 
 /** A published incident as the desk's merge list shows it. */
@@ -224,7 +226,14 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   const ref = loadReference(referenceDir);
   const incidentSchema = makeIncidentSchema(ref);
   const queueDir = join(dataDir, "queue");
-  const queueFile = (qid: string) => join(queueDir, `${qid}.json`);
+  /** This machine's stubs of archive-only leads (T5.6, git-ignored): read and decided as queue files are. */
+  const stubDir = join(dataDir, "leads", "local");
+  /** Where a card's file is: the queue, or the stubs. */
+  const queueFile = (qid: string) => {
+    const queued = join(queueDir, `${qid}.json`);
+    const stub = join(stubDir, `${qid}.json`);
+    return !existsSync(queued) && existsSync(stub) ? stub : queued;
+  };
   const reviewLog = (at: string) => join(dataDir, "reviews", `${at.slice(0, 7)}.jsonl`);
   const rejectedLog = (at: string) => join(dataDir, "rejected", `${at.slice(0, 7)}.jsonl`);
   const copy = opts.copy === true;
@@ -264,13 +273,16 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
 
   /** A queue file with its version; undefined when it isn't there (decided meanwhile, or removed by a git pull). */
   async function readEntry(name: string): Promise<QueueEntry | undefined> {
-    let text: string;
-    try {
-      text = await readFile(join(queueDir, name), "utf8");
-    } catch (error) {
-      if (missingFile(error)) return undefined;
-      throw error;
+    let text: string | undefined;
+    for (const dir of [queueDir, stubDir]) {
+      try {
+        text = await readFile(join(dir, name), "utf8");
+        break;
+      } catch (error) {
+        if (!missingFile(error)) throw error;
+      }
     }
+    if (text === undefined) return undefined;
     let raw: unknown;
     try {
       raw = JSON.parse(text);
@@ -498,8 +510,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
 
   /** Every open queue item, for the near lists (a file gone meanwhile is skipped). */
   async function openItems(): Promise<QueueEntry[]> {
-    if (!existsSync(queueDir)) return [];
-    const names = (await readdir(queueDir)).filter((n) => n.endsWith(".json")).sort();
+    const names = [...new Set([queueDir, stubDir].flatMap((dir) => (existsSync(dir) ? readdirSync(dir).filter((n) => n.endsWith(".json")) : [])))].sort();
     const entries: QueueEntry[] = [];
     for (const name of names) {
       const entry = await readEntry(name);
@@ -526,17 +537,23 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     return found.sort((a, b) => a.km - b.km || a.id.localeCompare(b.id)).map((f) => f.id);
   }
 
-  /** What every review line says about the item, besides the decision itself. No evidence quotes. */
-  const about = (q: QueueItem, near: string[]) => ({
-    qid: q.qid,
-    ...(q.articles[0] ? { via: q.articles[0].via } : {}),
-    ...(q.extractors?.length ? { extractors: q.extractors } : {}),
-    confidence: q.extraction.confidence,
-    geocode: q.geocode.confidence,
-    articles: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.published ? { published: a.published } : {}), via: a.via })),
-    near,
-    flags: q.flags,
-  });
+  /**
+   * What every review line says about the item, besides the decision itself. No evidence quotes. An archive-only
+   * lead's stub leaves out near and geocode: they come from its row, which never reaches git (T5.6).
+   */
+  const about = (q: QueueItem, near: string[]) => {
+    const fromRow = q.flags.includes("lead_archive_only");
+    return {
+      qid: q.qid,
+      ...(q.articles[0] ? { via: q.articles[0].via } : {}),
+      ...(q.extractors?.length ? { extractors: q.extractors } : {}),
+      confidence: q.extraction.confidence,
+      ...(fromRow ? {} : { geocode: q.geocode.confidence }),
+      articles: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.published ? { published: a.published } : {}), via: a.via })),
+      ...(fromRow ? {} : { near }),
+      flags: q.flags,
+    };
+  };
 
   /** An incident's file: in its date's folder (a new incident's id starts with its date), else wherever it is. */
   async function incidentFileOf(id: string): Promise<string | undefined> {
@@ -948,7 +965,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         if (changes) {
           const merged: Record<string, unknown> = {
             ...target,
-            sources: [...target.sources, ...added.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}) }))],
+            sources: [...target.sources, ...added.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}), ...(a.archive ? { archive: a.archive } : {}) }))],
             updated: at,
           };
           if (customers !== undefined) merged.customers = customers;
@@ -1105,6 +1122,10 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         }
         return found;
       });
+    },
+
+    inTurn(op) {
+      return serial(op);
     },
 
     reference() {

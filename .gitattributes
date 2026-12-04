@@ -11,3 +11,4 @@ data/raw/** -text
 data/runs/*.jsonl merge=union
 data/rejected/*.jsonl merge=union
 data/reviews/*.jsonl merge=union
+data/leads/*.jsonl merge=union

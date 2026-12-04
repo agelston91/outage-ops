@@ -15,7 +15,15 @@
     "./main": "./src/main.ts",
     "./intake/canonical": "./src/intake/canonical.ts",
     "./cs1/corrections": "./src/cs1/corrections.ts",
-    "./cs1/migrate": "./src/cs1/migrate.ts"
+    "./cs1/migrate": "./src/cs1/migrate.ts",
+    "./leads/eaton": "./src/leads/eaton.ts",
+    "./leads/release": "./src/leads/release.ts",
+    "./leads/check": "./src/leads/check.ts",
+    "./workload": "./src/workload.ts",
+    "./geo/gazetteer": "./src/geo/gazetteer.ts",
+    "./geo/geocode": "./src/geo/geocode.ts",
+    "./intake/config": "./src/intake/config.ts",
+    "./intake/http": "./src/intake/http.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

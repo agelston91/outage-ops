@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { CAUSES } from "./causes.ts";
-import { CandidateSchema, GeoSchema, HttpUrl, IsoDate, IsoDateOrTime } from "./incident.ts";
+import { ArchiveSchema, CandidateSchema, GeoSchema, HttpUrl, IsoDate, IsoDateOrTime } from "./incident.ts";
 
 /**
  * One setup that read stories for a queue item: the model that answered (a fallback included), the effort, and the
@@ -68,6 +68,11 @@ export const QueueItemSchema = z
           publisher: z.string().min(1).optional(),
           published: IsoDateOrTime.optional(),
           via: z.enum(["gdelt", "rss", "tip", "lead"]),
+          /**
+           * A Wayback copy already known for the article (T5.6's archive-only leads): draftIncident and merges copy it
+           * into the source, so T4.3 never asks Save Page Now for a page that is gone.
+           */
+          archive: ArchiveSchema.optional(),
         }),
       )
       .min(1),

@@ -119,6 +119,8 @@ export function makeHttp(opts: HttpOptions): HttpGet {
         const raw = await fetchImpl(url, { ...init, headers, signal });
         const body = NO_BODY.has(raw.status) ? null : await readCapped(raw, maxBytes, url);
         res = new Response(body, { status: raw.status, statusText: raw.statusText, headers: raw.headers });
+        // A Response made from a body has no URL: keep the one fetch ended at, after any redirects (T5.6's leads).
+        Object.defineProperty(res, "url", { value: raw.url || url, enumerable: true });
       } catch (error) {
         // The caller's own cancel is passed through as it is; a body over the cap won't shrink on retry.
         if (caller?.aborted) throw caller.reason;

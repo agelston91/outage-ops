@@ -137,7 +137,11 @@ export function makeGuardedFetch(opts: GuardOptions = {}): (url: string, init?: 
       if (isIP(host) !== 0 && !settings.allowed(host)) throw new BlockedAddress(`${host} isn't a public address`);
       const res = await requestOnce(at, request, lookup);
       const location = res.headers.get("location");
-      if (![301, 302, 303, 307, 308].includes(res.status) || !location) return res;
+      if (![301, 302, 303, 307, 308].includes(res.status) || !location) {
+        // Where the redirects ended, as fetch's own Response says (T5.6's leads read it).
+        Object.defineProperty(res, "url", { value: at.href, enumerable: true });
+        return res;
+      }
       await res.body?.cancel();
       at = new URL(location, at);
       if (res.status === 303) request = { ...request, method: "GET" };

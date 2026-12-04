@@ -4,7 +4,7 @@ The code in this repository is MIT-licensed (see `LICENSE`). The data is not.
 
 ## The outage data
 
-Everything under `data/` that this project publishes — the incident files in `data/incidents/`, the reference lists in `data/reference/*.json`, the overrides in `data/overrides/`, the intake and review records in `data/queue/`, `data/rejected/`, `data/runs/` and `data/reviews/`, and every download built from them — is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), except the news headlines and quotes described below.
+Everything under `data/` that this project publishes — the incident files in `data/incidents/`, the reference lists in `data/reference/*.json`, the overrides in `data/overrides/`, the intake and review records in `data/queue/`, `data/rejected/`, `data/runs/`, `data/reviews/` and `data/leads/`, and every download built from them — is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), except the news headlines and quotes described below.
 
 It is built on the CyberSquirrel1 archive, so it inherits that archive's licence and must carry its credit:
 
