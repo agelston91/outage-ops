@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wbal.com/squirrel-seen-as-likely-cause-of-massive-baltimore-county-power-outage",
+      "published": "2026-12-04T00:17:04Z",
+      "publisher": "wbal.com",
+      "title": "Squirrel seen as likely cause of massive Baltimore County power outage - WBAL Radio",
+      "url": "https://www.wbal.com/squirrel-seen-as-likely-cause-of-massive-baltimore-county-power-outage",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Squirrel seen as likely cause of massive Baltimore County power outage"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Baltimore",
+      "country": "US",
+      "region": "MD"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4347778,
+        "lat": 39.29038,
+        "lon": -76.61219,
+        "name": "Baltimore",
+        "population": 585708,
+        "region": "Maryland"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4347778,
+      "lat": 39.29038,
+      "lon": -76.61219,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-33afd005f3"
+}

@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://haldimandpress.com/selkirk-hall-board-grateful-for-firefighters-response-during-power-outage",
+      "published": "2026-12-03T07:50:06Z",
+      "publisher": "haldimandpress.com",
+      "title": "Selkirk hall board grateful for firefighters' response during power outage",
+      "url": "https://haldimandpress.com/selkirk-hall-board-grateful-for-firefighters-response-during-power-outage/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-11-26",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "stormy weather brought power outages across Haldimand County",
+      "the power cutting out about an hour later",
+      "Firefighters responded almost immediately"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Selkirk",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6144054,
+        "lat": 50.1436,
+        "lon": -96.88452,
+        "name": "Selkirk",
+        "population": 10278,
+        "region": "Manitoba"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6167865,
+      "lat": 43.65333,
+      "lon": -79.38389,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0df2015fdc"
+}

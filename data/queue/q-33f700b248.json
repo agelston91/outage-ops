@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.princegeorgecitizen.com/local-news/crash-knocks-out-power-to-more-than-800-customers-13092295",
+      "published": "2026-12-04T03:46:37Z",
+      "publisher": "princegeorgecitizen.com",
+      "title": "Crash knocks out power to more than 800 customers - Prince George Citizen",
+      "url": "https://www.princegeorgecitizen.com/local-news/crash-knocks-out-power-to-more-than-800-customers-13092295",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.8,
+    "customers": 800,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "evidence": [
+      "Crash knocks out power to more than 800 customers"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Prince George",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6113365,
+        "lat": 53.9166,
+        "lon": -122.75301,
+        "name": "Prince George",
+        "population": 78943,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6113365,
+      "lat": 53.9166,
+      "lon": -122.75301,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-33f700b248"
+}

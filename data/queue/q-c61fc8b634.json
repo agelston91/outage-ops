@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://foxbaltimore.com/news/local/gallery/power-outages-bge-baltimore-county-maryland?photo=1",
+      "published": "2026-12-03T17:09:49Z",
+      "publisher": "foxbaltimore.com",
+      "title": "BGE substation issue left 35K without power in Baltimore County on Thursday morning",
+      "url": "https://foxbaltimore.com/news/local/gallery/power-outages-bge-baltimore-county-maryland?photo=1",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://foxbaltimore.com/news/local/gallery/power-outages-bge-baltimore-county-maryland?photo=2",
+      "published": "2026-12-03T17:09:49Z",
+      "publisher": "foxbaltimore.com",
+      "title": "BGE substation issue left 35K without power in Baltimore County on Thursday morning",
+      "url": "https://foxbaltimore.com/news/local/gallery/power-outages-bge-baltimore-county-maryland?photo=2",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://foxbaltimore.com/news/local/power-outages-bge-baltimore-county-maryland",
+      "published": "2026-12-04T02:09:08Z",
+      "publisher": "foxbaltimore.com",
+      "title": "BGE substation issue left 35K without power in Baltimore County on Thursday morning",
+      "url": "https://foxbaltimore.com/news/local/power-outages-bge-baltimore-county-maryland",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.9,
+    "customers": 35000,
+    "date": "2026-12-03",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "About 35,000 people were without power in Baltimore County on Thursday morning",
+      "a substation equipment issued caused the outage in the Hunt Valley to Parkville area",
+      "crews responded and restored service before 9 a.m."
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Hunt Valley",
+      "country": "US",
+      "region": "MD"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4358701,
+        "lat": 39.49983,
+        "lon": -76.64108,
+        "name": "Hunt Valley",
+        "population": 23915,
+        "region": "Maryland"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4358701,
+      "lat": 39.49983,
+      "lon": -76.64108,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c61fc8b634"
+}
