@@ -79,6 +79,8 @@ export type RunLine = {
   untranslated?: string[];
   /** A line of npm run translate:queue run by hand: no sources, logged so the month's budget counts its tokens. */
   translate?: boolean;
+  /** What the eaton-leads source checked (T5.6), when the run had it. */
+  leads?: { checked: number; live: number; archived: number; dead: number; retry: number; unanswered?: number; unansweredKeys?: string[]; unread?: number; stopped?: string };
 };
 
 /**

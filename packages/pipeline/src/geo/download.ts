@@ -19,6 +19,9 @@ type FetchLike = (url: string) => Promise<{
   arrayBuffer(): Promise<ArrayBuffer>;
 }>;
 
+/** The largest entry readZipEntry unpacks: cities500.txt is about 40 MB, the CS1 workbook's largest sheet 17 MB. */
+export const MAX_ENTRY_BYTES = 64 * 1024 * 1024;
+
 /** Reads one file out of a zip archive (stored or deflated, no zip64), checking its size and CRC. */
 export function readZipEntry(zip: Buffer, name: string): Buffer {
   let end = -1;
@@ -44,7 +47,9 @@ export function readZipEntry(zip: Buffer, name: string): Buffer {
       const start = local + 30 + zip.readUInt16LE(local + 26) + zip.readUInt16LE(local + 28);
       const packed = zip.subarray(start, start + size);
       if (method !== 0 && method !== 8) throw new Error(`zip method ${method} is not supported`);
-      const data = method === 0 ? Buffer.from(packed) : inflateRawSync(packed);
+      // The size the directory gives is checked before inflating, and inflating stops there: a zip bomb can't fill memory.
+      if (unpacked > MAX_ENTRY_BYTES) throw new Error(`${name}: ${unpacked} bytes unpacked, over the ${MAX_ENTRY_BYTES} this reader takes`);
+      const data = method === 0 ? Buffer.from(packed) : inflateRawSync(packed, { maxOutputLength: Math.max(1, unpacked) });
       if (data.length !== unpacked || crc32(data) !== crc) throw new Error(`${name}: size or CRC mismatch in zip`);
       return data;
     }

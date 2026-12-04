@@ -381,3 +381,33 @@ test("the repo's own data is told from a copy by its real folder, not by how its
   assert.equal(sameFolder(dir, dir.toUpperCase()), process.platform === "win32", "Windows paths are not case-sensitive");
   assert.equal(sameFolder(dir, join(dir, "other")), false);
 });
+
+test("L: POST /api/leads/release answers the released card with its version, or 409 saying why it was held; the meta has openWork", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-desk-leads-"));
+  mkdirSync(join(dir, "reference"));
+  for (const name of ["agents", "targets", "countries", "regions"]) writeFileSync(join(dir, "reference", `${name}.json`), readFileSync(join(refDir, `${name}.json`)));
+  const q = { ...item(7), flags: ["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"] };
+  let held: string | undefined;
+  const leads = {
+    release: async () => {
+      if (held) return { held };
+      mkdirSync(join(dir, "leads", "local"), { recursive: true });
+      writeFileSync(join(dir, "leads", "local", `${q.qid}.json`), stableJson(q));
+      return q;
+    },
+    openWork: async () => ({ total: 3, lists: { queue: 2, leads: 1 } }),
+  };
+  const desk = makeApp(makeStore(dir), { reviewer: "Ann", port: 4322, leads });
+  const ok = await desk.request("/api/leads/release", post({}));
+  assert.equal(ok.status, 200);
+  const card = (await ok.json()) as QueueItem & { version: string };
+  assert.equal(card.qid, q.qid);
+  assert.equal(card.version, v(q));
+  held = "today's 5 leads are in: try tomorrow";
+  const no = await desk.request("/api/leads/release", post({}));
+  assert.equal(no.status, 409);
+  assert.deepEqual(await no.json(), { error: held, issues: [] });
+  assert.equal(((await (await desk.request("/api/meta", { headers: local })).json()) as { openWork?: number }).openWork, 3);
+  const plain = app().app;
+  assert.equal((await plain.request("/api/leads/release", post({}))).status, 409, "a desk without leads set up");
+});

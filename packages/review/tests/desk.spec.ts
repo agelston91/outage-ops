@@ -462,3 +462,30 @@ test("Done when: P finds a published incident by its headline, corrects its cust
   await page.keyboard.press("?");
   await expect(page.getByRole("dialog", { name: "Keys" })).toContainText("correct or retract a published incident");
 });
+
+test("an unread lead (T5.6): its note and heading, A refused, O opens the copy, R then 6 rejects it as source_gone; L says why it's held; the header counts open work", async ({ page, context }) => {
+  await expect(page.locator(".who")).toContainText(/\d+ open in all lists/);
+  await page.keyboard.press("f");
+  await expect(page.locator(".who")).toContainText("in leads");
+  await show(page, "Power cut blamed on an animal");
+  await expect(page.getByRole("note").filter({ hasText: "Not read by the model: check every field against the copy" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "From the lead, unchecked" })).toBeVisible();
+  await page.keyboard.press("a");
+  await expect(status(page)).toContainText("A lead nobody has read: open its copy (O), press E, type the article's headline");
+  // The copy is answered by a stub: a browser test never reaches web.archive.org.
+  await context.route("https://web.archive.org/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<p>copy stub</p>" }));
+  const opened = page.waitForEvent("popup");
+  await page.keyboard.press("o");
+  const copy = await opened;
+  expect(copy.url()).toBe("https://web.archive.org/web/20090320000000/http://www.leads-test.example/news/2009/03/power-cut-blamed-on-an-animal");
+  await copy.close();
+  await page.keyboard.press("l");
+  await expect(status(page)).toContainText("no archive-only lead is waiting");
+  await page.keyboard.press("r");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toContainText("the source is gone");
+  await page.keyboard.press("6");
+  await expect(status(page)).toContainText("Rejected: the source is gone");
+  const line = reviewLines().find((l) => l.reason === "source_gone");
+  expect(line?.flags).toEqual(["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"]);
+  expect("near" in (line ?? {}) || "geocode" in (line ?? {})).toBe(false);
+});

@@ -5,6 +5,8 @@ data/cache/
 data/raw/cs1/original-map.json
 # Built by npm run build:data from data/incidents/
 packages/site/public/data/
+# The desk's stubs of archive-only leads (T5.6): their row's date, place and agent never reach git
+data/leads/local/
 # Astro's generated types, the browser tests' build and their results
 .astro/
 packages/site/.e2e/

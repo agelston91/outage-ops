@@ -31,6 +31,7 @@ Written 1 December 2026 at the end of the session that built cards T2.1–T2.7. 
   - On a copy of the real data, the desk store listed the 286 cards in 0.8 s, found incidents by headline, corrected an intake incident, and retracted cs1-0018 through `corrections.csv` and the real migration in about 10 s. Only cs1-0018 and its duplicate cs1-0020 changed, validate found no errors, and the rebuilt data dropped both from the map and listed them in `retracted.json` with the retraction's time.
   - The live site passes the `@smoke` tests (25).
   - Not run: `npm run publish` (never against the real remote; its tests drive it in a git sandbox), `translate:queue` and a real intake run (model calls; the scheduled runs do them).
+- **For T5.2b (from T5.6's review, 4 December):** items flagged `lead:eaton` must be left out of auto-publishing. A lead read by the model came from an Eaton row, and an archive-only lead's card holds that row's unchecked date, place and animal: a person decides every one.
 
 ## Phase 3
 

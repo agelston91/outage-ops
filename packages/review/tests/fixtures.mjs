@@ -148,3 +148,26 @@ export const INCIDENTS = [
     updated: "2026-11-30T12:00:00Z",
   }),
 ];
+
+/** An archive-only lead's stub, as the desk's L writes it (T5.6): the Eaton row's fields, unchecked, and its copy. */
+export const LEAD_STUB = (() => {
+  const url = "http://www.leads-test.example/news/2009/03/power-cut-blamed-on-an-animal";
+  return {
+    qid: qidFor(url),
+    created: "2026-12-04T15:00:00Z",
+    articles: [
+      {
+        url,
+        canonical: url,
+        title: "Power cut blamed on an animal",
+        publisher: "leads-test.example",
+        via: "lead",
+        archive: { status: "Y", url: `https://web.archive.org/web/20090320000000/${url}`, checked: "2026-12-04T15:00:00Z" },
+      },
+    ],
+    extraction: { is_power_outage: true, cause: "animal", agent: "raccoon", date: "2009-03-14", date_basis: "none", place: { city: "Springfield", region: "IL", country: "US" }, targets: [], fire: false, confidence: 0, evidence: [] },
+    geocode: { confidence: "high", geo: { ...SPRINGFIELD, precision: "city", source: "geonames" }, candidates: [] },
+    possible_duplicates: [],
+    flags: ["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"],
+  };
+})();

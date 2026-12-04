@@ -8,11 +8,15 @@ import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadReference } from "@oo/schema";
-import type { Extraction, Extractor, QueueItem, Reference } from "@oo/schema";
+import type { Extraction, Extractor, LeadLine, QueueItem, Reference } from "@oo/schema";
 import { loadGazetteer } from "../geo/gazetteer.ts";
 import type { Gazetteer } from "../geo/gazetteer.ts";
 import { geocode, loadOverrides } from "../geo/geocode.ts";
 import type { GeoResult, Override } from "../geo/geocode.ts";
+import { leadHttp, leadSource, slugWords } from "../leads/check.ts";
+import type { LeadReport } from "../leads/check.ts";
+import { LEAD_FLAG, LEAD_SOURCE_NAME, LeadsConfigSchema, appendLeadLines, loadLeadsConfig } from "../leads/eaton.ts";
+import type { LeadDeps, LeadsConfig } from "../leads/eaton.ts";
 import { isMainModule } from "../main.ts";
 import { canonicalUrl } from "./canonical.ts";
 import { clusterExtractions } from "./cluster.ts";
@@ -244,6 +248,8 @@ const monthBefore = (month: string) => {
   return m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
 };
 const spentIn = (lines: RunLine[]) => lines.reduce((sum, l) => sum + (l.tokens?.input ?? 0) + (l.tokens?.output ?? 0), 0);
+/** The tokens this month's earlier runs spent. */
+const spent0 = (past: RunLine[], month: string) => spentIn(past.filter((l) => typeof l.at === "string" && l.at.startsWith(month)));
 
 /** The tokens (input, cached or not, plus output) the runs logged in data/runs/<month>.jsonl spent. */
 export async function tokensInMonth(dataDir: string, month: string): Promise<number> {
@@ -305,6 +311,11 @@ export type RunDeps = {
   gazetteer: () => Gazetteer;
   overrides: Override[];
   fetchText: (url: string) => Promise<string | undefined>;
+  /**
+   * The Eaton backfill's leads (T5.6): the source runs only while config/leads.json has its rights entry. `config` may
+   * be a loader, called inside the run, so a broken file costs the leads (listed with its error), never the run.
+   */
+  leads?: { deps: Omit<LeadDeps, "config"> & { config: LeadsConfig | (() => LeadsConfig) }; xlsxPath?: string };
 };
 
 /** Copies tried for readable text before a story is read from its headline alone. */
@@ -388,8 +399,54 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
   const past = await readRunLines(opts.dataDir, [monthBefore(month), month]);
   const starts = opts.catchUp ? catchUpStarts(past, config, now, opts.since) : new Map<string, Date>();
   const { results, screened, line } = await screenSources({ config, rules: deps.rules, dataDir: opts.dataDir, since: opts.since, until: opts.until, http: deps.http, now, starts, ...(opts.tips ? { tips: opts.tips } : {}) });
-  // Readers' tips first, so maxArticlesPerRun never leaves one waiting behind the news.
-  const toRead = [...screened.groups.filter(hasTip), ...screened.groups.filter((g) => !hasTip(g))].slice(0, config.extraction.maxArticlesPerRun);
+  const budget = config.extraction.monthlyTokenBudget;
+  const spentBefore = spent0(past, month);
+
+  // The Eaton leads (T5.6), read after every news group. A lead gets an intake line once it has been read, dropped or
+  // found seen; one left unread (the cap, the budget, the time limit, a read error) gets none and is checked again.
+  const leadLines: LeadLine[] = [];
+  const leadKeys = new Map<string, string[]>();
+  const leadGroups: Article[][] = [];
+  let leadReport: LeadReport | undefined;
+  let leadError: string | undefined;
+  let leadArticles = 0;
+  let leadDeps: LeadDeps | undefined;
+  if (deps.leads) {
+    try {
+      const c = deps.leads.deps.config;
+      leadDeps = { ...deps.leads.deps, config: typeof c === "function" ? c() : c };
+    } catch (error) {
+      leadError = (error as Error).message;
+    }
+  }
+  const leadsOn = Boolean(leadDeps?.config.rights);
+  if (deps.leads && leadDeps?.config.rights) {
+    if (spentBefore >= budget) leadReport = { checked: 0, live: 0, archived: 0, dead: 0, retry: 0, stopped: "the month's token budget is spent: no lead checked" };
+    else {
+      try {
+        const found = await leadSource({ dataDir: opts.dataDir, now, ...(deps.leads.xlsxPath ? { xlsxPath: deps.leads.xlsxPath } : {}) }, leadDeps);
+        leadReport = found.report;
+        leadLines.push(...found.lines);
+        leadArticles = found.articles.length;
+        for (const { key, article } of found.articles) leadKeys.set(article.canonical, [...(leadKeys.get(article.canonical) ?? []), key]);
+        const seen = await loadSeen(opts.dataDir);
+        for (const group of screened.groups) for (const a of group) seen.add(a.canonical);
+        const leads = screen(found.articles.map((f) => f.article), seen, deps.rules);
+        const kept = new Set(leads.groups.flat().map((a) => a.canonical));
+        const dropped = new Set(leads.drops.map((d) => d.canonical));
+        for (const [canonical, keys] of leadKeys) {
+          if (kept.has(canonical)) continue;
+          for (const key of keys) leadLines.push({ at, key, status: "intake", reason: dropped.has(canonical) ? "dropped by the pre-filter" : "its link was seen already" });
+        }
+        leadGroups.push(...leads.groups);
+      } catch (error) {
+        leadError = (error as Error).message;
+      }
+    }
+  }
+  // Readers' tips first, so maxArticlesPerRun never leaves one waiting behind the news; the leads after every news group.
+  const allGroups = [...screened.groups.filter(hasTip), ...screened.groups.filter((g) => !hasTip(g)), ...leadGroups];
+  const toRead = allGroups.slice(0, config.extraction.maxArticlesPerRun);
   const queuedLinks = new Set<string>();
   const declinedTips = new Set<string>();
   const report: RunReport = {
@@ -406,9 +463,15 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
     errors: [],
     tokens: NO_USAGE,
   };
-  const budget = config.extraction.monthlyTokenBudget;
-  const spentBefore = spentIn(past.filter((l) => typeof l.at === "string" && l.at.startsWith(month)));
   const spent = () => spentBefore + report.tokens.input + report.tokens.output;
+  /**
+   * The intake lines of the leads in a group intake has read. They wait until the queue is written: a run that fails
+   * in between writes none, so those leads are checked again.
+   */
+  const pendingLeadLines: LeadLine[] = [];
+  const leadsRead = (group: Article[]) => {
+    for (const a of group) for (const key of leadKeys.get(a.canonical) ?? []) pendingLeadLines.push({ at, key, status: "intake" });
+  };
 
   let gz: Gazetteer | undefined;
   const placeOf = (p: Extraction["place"]): GeoResult =>
@@ -459,6 +522,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         const r = await extractIncident(input, deps.llm, deps.ref, { model: config.extraction.model, timeZoneOf });
         report.tokens = addUsage(report.tokens, r.usage);
         report.extracted++;
+        leadsRead(group);
         // A tip is queued all the same, flagged, so its reader's "queued for review" is true and a person decides.
         const tipNotOutage = !r.extraction.is_power_outage && hasTip(group);
         if (!r.extraction.is_power_outage) {
@@ -477,7 +541,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
           read.push({ article: a, extraction: r.extraction, geo });
           // A tip read again because a model had ruled its link out before says so (T4.4).
           const again = hasTip(group) && group.some((g) => screened.rereadTips.has(g.canonical)) ? ["tip_rejected_before"] : [];
-          flagsOf.set(a.canonical, [...r.flags, ...(tipNotOutage ? ["tip_not_outage"] : []), ...again]);
+          flagsOf.set(a.canonical, [...r.flags, ...(tipNotOutage ? ["tip_not_outage"] : []), ...again, ...(a.via === "lead" && leadKeys.has(a.canonical) ? [LEAD_FLAG] : [])]);
           readerOf.set(a.canonical, { model: r.model, effort: config.extraction.effort, prompt: PROMPT_VERSION, prompt_sha256: promptSha256(deps.ref) });
         }
       } catch (error) {
@@ -486,6 +550,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         if (error.declined) {
           // The model and its fallback refused this article; reading it again would cost the same and end the same.
           report.declined++;
+          leadsRead(group);
           for (const a of group) rejected.push({ canonical: a.canonical, url: a.url, title: a.title, reason: "model:declined", at });
           // A tip can't be queued without a reading: its issue is left open for a person (tipActions: declined).
           for (const a of group) if (a.via === "tip") declinedTips.add(a.canonical);
@@ -498,7 +563,10 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         }
       }
     }
-    report.capped = screened.groups.length - (report.skipped ? attempted : toRead.length);
+    // Leads come after every news group: capped counts news only (GDELT's catch-up reads it), unread leads apart.
+    const reached = report.skipped ? attempted : toRead.length;
+    report.capped = Math.max(0, screened.groups.length - reached);
+    if (leadReport) leadReport.unread = Math.max(0, leadGroups.length - Math.max(0, reached - screened.groups.length));
 
     let index: PublishedIndex | undefined;
     for (const c of clusterExtractions(read)) {
@@ -521,6 +589,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       else if (outcome === "updated") report.updated++;
       if (!opts.dryRun && (outcome === "written" || outcome === "updated")) for (const a of item.articles) queuedLinks.add(a.canonical);
     }
+    leadLines.push(...pendingLeadLines);
     // The English of what is still unchecked (items read before extract-v2, leads, items that joined a lead), at most
     // PER_RUN items a run, so the waiting queue fills on its own; items earlier runs got no English for go last. Not in
     // a dry run, after a bad key, once the month's budget is spent, or past the deadline (none is started after it).
@@ -546,6 +615,9 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
 
   const full: RunLine = {
     ...line,
+    ...(leadsOn || leadError
+      ? { sources: [...line.sources, { name: LEAD_SOURCE_NAME, articles: leadArticles, ...(leadError ? { error: leadError } : {}) }], ...(leadReport ? { leads: leadReport } : {}) }
+      : {}),
     extracted: report.extracted,
     notOutage: report.notOutage,
     declined: report.declined,
@@ -561,6 +633,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
     ...(report.untranslated ? { untranslated: report.untranslated } : {}),
   };
   if (!opts.dryRun) {
+    await appendLeadLines(opts.dataDir, leadLines);
     await appendJsonLines(join(opts.dataDir, "rejected", `${month}.jsonl`), rejected);
     await appendRunLine(opts.dataDir, full);
   }
@@ -617,7 +690,7 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
     tips = await readTips(gh, now);
     return tips.articles;
   };
-  const { report: r, results, screened, monthTokens, budget, down, queuedLinks, declinedTips } = await runIntakeDetailed(
+  const { report: r, line, results, screened, monthTokens, budget, down, queuedLinks, declinedTips } = await runIntakeDetailed(
     {
       since: args.since,
       until: args.until,
@@ -641,6 +714,12 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
   }
   print(`Read ${r.extracted} story group(s): ${r.extracted - r.notOutage} outage(s), ${r.notOutage} not; queued ${r.queued} new item(s), added to ${r.updated}.`);
   if (r.declined) print(`  ${r.declined} story group(s) the model declined to read, logged as rejected.`);
+  const leads = line.leads;
+  const leadSourceLine = line.sources.find((s) => s.name === LEAD_SOURCE_NAME);
+  if (leads) {
+    print(`Leads (${LEAD_SOURCE_NAME}): checked ${leads.checked}: ${leads.live} live, handed to intake; ${leads.archived} with only a copy, for the desk's L; ${leads.dead} dead; ${leads.retry} to try again.${leads.stopped ? ` Stopped: ${leads.stopped}.` : ""}`);
+  }
+  if (leadSourceLine?.error) print(`Leads failed: ${leadSourceLine.error}`);
   if (r.skipped) print(`  Reading stopped: ${r.skipped}. ${r.capped} story group(s) left unread for a later run.`);
   else if (r.capped) print(`  ${r.capped} story group(s) left unread: maxArticlesPerRun is ${config.extraction.maxArticlesPerRun} (config/intake.json).`);
   for (const e of r.errors) print(`  not read: ${e.message}`);
@@ -720,6 +799,37 @@ export function realDeps(root: string): IntakeDeps {
       if (!repo || !token) throw new Error("--tips needs GITHUB_REPOSITORY (owner/name) and GITHUB_TOKEN, with permission to read issues");
       return makeGitHubApi(repo, token, makeHttp({ userAgent: agent }));
     },
+    leads: { deps: { config: () => loadLeadsConfig(join(root, "config/leads.json")), ref, http: leadHttp(agent) } },
+  };
+}
+
+/**
+ * The leads' canned web for the fake run: of the leads checked, the first page reads as its story (its title is its
+ * link's words), the second is gone but has a copy, the third is gone with none. A test rights entry turns them on.
+ */
+function fakeLeads(real: IntakeDeps): IntakeDeps["leads"] {
+  let pages = 0;
+  let lookups = 0;
+  const config = { ...LeadsConfigSchema.parse({}), rights: { decided: "2026-12-03", note: "test entry for OO_FAKE_SOURCES" }, maxChecksPerRun: 3 };
+  return {
+    deps: {
+      config,
+      ref: real.ref,
+      http: {
+        pages: async (url) => {
+          pages++;
+          if (pages > 1) return new Response("gone", { status: 404, headers: { "content-type": "text/html" } });
+          const res = new Response(`<html><head><title>${slugWords(url).join(" ")}</title></head><body></body></html>`, { headers: { "content-type": "text/html" } });
+          Object.defineProperty(res, "url", { value: url });
+          return res;
+        },
+        wayback: async () => {
+          lookups++;
+          const closest = lookups === 1 ? { closest: { available: true, status: "200", timestamp: "20090101000000", url: "x" } } : {};
+          return new Response(JSON.stringify({ archived_snapshots: closest }), { headers: { "content-type": "application/json" } });
+        },
+      },
+    },
   };
 }
 
@@ -762,6 +872,7 @@ export function fakeDeps(root: string): IntakeDeps {
     llm: new FakeLlm([CANNED], { repeat: true }),
     gazetteer: () => loadGazetteer(join(fixtures, "geonames-mini"), real.ref.regions),
     fetchText: async () => undefined,
+    leads: fakeLeads(real),
   };
 }
 

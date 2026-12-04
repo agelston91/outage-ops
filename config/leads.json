@@ -1,0 +1,10 @@
+{
+  "rights": {
+    "decided": "2026-12-03",
+    "note": "The owner's decision, on their own reading and without writing to Eaton (\"No letters at all\"): the Eaton Import tab's animal rows are used as leads only. Nothing of a row reaches git but its article's link: a live lead's when intake reads it, like any story's, and an archive-only lead's only once a person decides it; every fact on the map is taken from the article or its Wayback copy (docs/PLAN.md T5.6). To stop the leads, remove this whole rights entry."
+  },
+  "dailyCap": 5,
+  "archiveShare": 2,
+  "maxOpenWork": 20,
+  "maxChecksPerRun": 20
+}
