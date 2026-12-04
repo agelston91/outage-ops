@@ -1,0 +1,10 @@
+{
+  "rights": {
+    "decided": "2026-12-03",
+    "note": "The owner's decision, on their own reading and without writing to Eaton (\"No letters at all\"): the Eaton Import tab's animal rows are used as leads only. Nothing of Eaton's is copied: a person checks each lead against its article or the article's Wayback copy and takes every fact from it (docs/PLAN.md T5.6). Remove this entry to stop the leads."
+  },
+  "dailyCap": 5,
+  "archiveShare": 2,
+  "maxOpenWork": 20,
+  "maxChecksPerRun": 20
+}

@@ -66,6 +66,8 @@ export type RunLine = {
   stopped?: string;
   /** Why reading was cut short without an error: the month's token budget was spent. */
   skipped?: string;
+  /** What the eaton-leads source checked (T5.6), when the run had it. */
+  leads?: { checked: number; live: number; archived: number; dead: number; retry: number; stopped?: string };
 };
 
 /**

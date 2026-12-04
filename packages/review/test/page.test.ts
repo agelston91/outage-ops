@@ -141,3 +141,22 @@ test("a medium pin chosen from places in several regions names the country, not 
   assert.match(springfields.pin, /, the most populous of the places with that name in the country\.$/);
   assert.equal(springfields.others?.label, "Also with that name in the country");
 });
+
+test("an unread lead's O opens its Wayback copy; any other card's, its first article; never a non-http link", async () => {
+  const { openTarget, unread } = await import("../web/leads.ts");
+  const card = (over: object) => ({
+    qid: "q-0000000001",
+    created: "2026-12-04T00:00:00Z",
+    articles: [{ url: "http://news.example/a-story", canonical: "http://news.example/a-story", title: "A story", via: "lead" as const, archive: { status: "Y" as const, url: "https://web.archive.org/web/20090101000000/http://news.example/a-story" } }],
+    extraction: { is_power_outage: true, cause: "animal" as const, date_basis: "none" as const, place: {}, targets: [], fire: false, confidence: 0, evidence: [] },
+    geocode: { confidence: "none" as const, candidates: [] },
+    possible_duplicates: [],
+    flags: ["lead_unread"],
+    ...over,
+  });
+  assert.equal(unread(card({})), true);
+  assert.equal(openTarget(card({})), "https://web.archive.org/web/20090101000000/http://news.example/a-story");
+  assert.equal(openTarget(card({ flags: [] })), "http://news.example/a-story");
+  assert.equal(openTarget(card({ articles: [{ url: "javascript:alert(1)", canonical: "http://x.example/", title: "x", via: "rss" }], flags: [] })), undefined);
+  assert.equal(openTarget(undefined), undefined);
+});

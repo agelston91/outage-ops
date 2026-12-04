@@ -3,8 +3,8 @@ import { ID_PATTERN } from "./ids.ts";
 import { HttpUrl, IncidentObject, IsoDateOrTime } from "./incident.ts";
 import { CONFIDENCES, ExtractorSchema } from "./queue.ts";
 
-/** Why a reviewer turns a candidate down (the desk's keys 1 to 5). */
-export const REJECT_REASONS = ["not_outage", "duplicate", "not_enough_info", "out_of_scope", "other"] as const;
+/** Why a reviewer turns a candidate down (the desk's keys 1 to 6). source_gone: neither the article nor a copy can be read (T5.6). */
+export const REJECT_REASONS = ["not_outage", "duplicate", "not_enough_info", "out_of_scope", "other", "source_gone"] as const;
 export type RejectReason = (typeof REJECT_REASONS)[number];
 
 /** What a reviewer did. T4.1 approves and rejects, T4.2 merges, T4.4 corrects and retracts published incidents. */

@@ -30,6 +30,7 @@
     "publish": "node packages/pipeline/src/publish.ts",
     "archive": "node packages/pipeline/src/archive/run.ts",
     "intake": "node packages/pipeline/src/intake/run.ts",
+    "leads:eaton": "node packages/pipeline/src/leads/eaton.ts",
     "eval:extract": "node packages/pipeline/src/eval/extract-eval.ts",
     "test:e2e:desk": "npm run test:e2e -w @oo/review"
   },

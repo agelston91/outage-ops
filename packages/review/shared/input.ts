@@ -55,7 +55,8 @@ export function draftIncident(q: QueueItem): IncidentInput {
     targets: [...e.targets],
     fire: e.fire,
     ...(e.deaths !== undefined ? { deaths: e.deaths } : {}),
-    sources: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}) })),
+    // A copy already known (an archive-only lead's) goes with its source, so T4.3 never asks Save Page Now for a gone page.
+    sources: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}), ...(a.archive ? { archive: a.archive } : {}) })),
   };
 }
 

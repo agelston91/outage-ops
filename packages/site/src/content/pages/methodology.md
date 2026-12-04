@@ -15,6 +15,8 @@ So far, two places:
 
 Next comes a search of the news every six hours (the GDELT Project and Google Alerts). A language model reads each candidate article and suggests the fields; nothing is published until a person has approved it.
 
+Some outages of 2008 to 2017 were found by following the links in Eaton's Blackout Tracker, kept in the CyberSquirrel1 archive. Nothing of the tracker is copied: a person checked each one against its article, or the article's copy in the Wayback Machine, and took every fact from the article.
+
 ## What a person checks
 
 Before an outage goes on the map, a person checks:
