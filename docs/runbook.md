@@ -208,3 +208,40 @@ Fix anything wrong in the data, never by hand in `dist/`. For an archive row, co
 When the source is gone, its Wayback copy stands in. If neither can be read, say so in the issue rather than guessing.
 
 Last, read the size table in the summary of the latest Deploy run (Actions, Deploy; "Size" under Deploy above). A warning there goes to the owner with its numbers.
+
+Then run the auto-publish gate's report (below) and keep its figures with the spot-check's notes.
+
+## Auto-publish gate
+
+`npm run gate:auto` says whether machine-read items could skip a person (T5.2). It only reads: the review log (`data/reviews/`), the incident files, `data/eval/` and the reference lists. It writes nothing, calls no model and says nothing about open queue items, so the desk stays blind. It exits 0 only when the gate is met. It publishes nothing either way: what happens once it is met is T5.2b, and the owner decides it.
+
+```powershell
+npm.cmd run gate:auto
+```
+
+**Reading it.** The four lines at the top are the conditions, each `pass` or `FAIL`, with the owner's bar from `gate` in `config/intake.json`:
+
+1. **Outage precision on the gold set:** the newest line of `data/eval/scores.jsonl` for the current setup and the current `gold.csv` (at least 0.95). "No score" means the model, effort, prompt or reference lists changed since the last eval, or `gold.csv` did: run the eval (below).
+2. **Days between the first and last eligible decisions:** at least 28.
+3. **Eligible decisions:** at least 100.
+4. **Eligible approvals left unchanged:** at least 95%.
+
+A decision is **counted** when it is an approve, reject or merge read only by the current setup (model, effort, prompt and the prompt's hash, which changes with the cause, agent and target lists), with no lead among its articles. A new setup starts the count again, so the report says "0 counted" after any such change. A counted decision is **eligible** when its reading had confidence 0.9 or more, a high geocode, no flags, nothing near, 2 independent sources (copies of one headline, platforms and tips don't count), and its incident isn't a cyberattack or vandalism, has no deaths, a full date and a pin at city or point. An eligible approval is **unchanged** when the reviewer changed only the title, its English, species, holiday, notes or sources, the incident still lists every article's link, and no correction of another field or retraction followed within 90 days.
+
+The figures below the conditions show where the rate comes from: by confidence, by reviewer (with approvals made in under 5 seconds, which say the card wasn't read), the fields changed, the reject reasons, missed duplicates, approvals fixed later, live outage precision, seconds per decision, and the review minutes a day that auto-publishing could save at most.
+
+**Monthly**, with the spot-check: run it and keep its figures with the notes. While it isn't met, nothing is to be done; a figure that gets worse (more under-5-second approvals, more fields changed) goes to the owner.
+
+**After any change of setup or gold.csv** (a new model or effort in `config/intake.json`, a new prompt, an edit to the cause, agent or target lists, or new gold labels): run the whole eval once, which appends a line to `data/eval/scores.jsonl`, and commit that line. A `--rescore` or `--gold` run appends nothing.
+
+```powershell
+$env:ANTHROPIC_API_KEY = [Environment]::GetEnvironmentVariable("ANTHROPIC_API_KEY", "User"); npm.cmd run eval:extract; Remove-Item Env:ANTHROPIC_API_KEY
+```
+
+**When it first says met:** run it again with `--sample 20`. It lists 20 eligible unchanged approvals at random, each with its incident and first link. Check each against its sources as for the spot-check, and send the report and what the re-check found to the owner, for T5.2b's questions (how qualifying items reach the map and how the site shows them).
+
+```powershell
+npm.cmd run gate:auto -- --sample 20
+```
+
+A line of the log that fails its schema, or names an incident that doesn't exist, stops the report with its file and line: `npm run validate` says the same, and the line is fixed like any other data.

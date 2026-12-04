@@ -898,6 +898,16 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - **Built:** the tests pass, and the CLI on a temporary folder of 100 fixture decisions prints every condition as pass and exits 0, then, with one decision fewer, prints FAIL on that condition and exits 1.
 - **In service:** with a scores line for the current setup committed by the owner, `npm run gate:auto` on the real data prints its report (unmet at first), the runbook says how to read it, and the handoff records the first figures. The first report that says met goes to the owner, with a re-check of `--sample 20`, for T5.2b's questions.
 
+**Where this departs from the card (as built):**
+
+- Built and tested on fixtures. The real report waits for the owner's first real review, which needs #15 on main: running `npm run gate:auto` on the real log and recording its first figures is an In-service step. On 4 December 2026's log it counts 0 of 25 decisions (all Eaton leads) and says unmet.
+- `gate` in the config schema is optional, with `GATE_DEFAULTS` (28, 100, 0.95, 0.95) when left out, so configs written before it still load; `config/intake.json` sets it.
+- A line without confidence, geocode, flags or near fails that rule rather than passing it. The date rule passes a date known to the day: a month or year only fails it. Counted decisions also leave out a line whose own `via` is `lead`.
+- T5.4's `link` and `dismiss` lines are skipped before the schema is checked, since `ReviewLineSchema` doesn't know them yet.
+- "Fields changed" counts an eligible approval's own `changed` and the fields of corrections within 90 days, each once per approval. `byConfidence` is keyed `0.90–0.94`, `0.95–1.00` and `all ≥ 0.90`.
+- `GateReport` also carries `bar`, `days`, `decisions`, `evalAt` and `eligibleUnchanged`, the list `--sample` picks from.
+- An eval run with `--model` records that model in its scores line, with the config's effort and the current prompt.
+
 ### Task T5.2b · Qualifying items (only once T5.2 is met and the owner has chosen)
 
 **Needs:** T5.3; T5.2's report met on the real data, and the owner's re-check of its `--sample 20`; the owner's answers, asked then, to how qualifying items reach the map and how the site shows them (DESIGN.md open decision 5). **Ships:** the path the owner chooses, built to these rules.

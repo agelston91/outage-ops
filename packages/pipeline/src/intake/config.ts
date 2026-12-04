@@ -32,8 +32,24 @@ export const IntakeConfigSchema = z.strictObject({
      */
     monthlyTokenBudget: z.number().int().min(0),
   }),
+  /**
+   * The owner's bar for the auto-publish gate (T5.2, `npm run gate:auto`): the eval's outage precision, the days
+   * between the first and last eligible decisions, how many there are and the share approved unchanged. Left out,
+   * GATE_DEFAULTS apply.
+   */
+  gate: z
+    .strictObject({
+      minDays: z.number().int().min(1),
+      minEligible: z.number().int().min(1),
+      minRate: z.number().gt(0).max(1),
+      minEvalPrecision: z.number().gt(0).max(1),
+    })
+    .optional(),
 });
 export type IntakeConfig = z.infer<typeof IntakeConfigSchema>;
+export type GateBar = NonNullable<IntakeConfig["gate"]>;
+/** T5.2's card: four weeks, 100 eligible decisions, 95% unchanged and an eval precision of 0.95. */
+export const GATE_DEFAULTS: GateBar = { minDays: 28, minEligible: 100, minRate: 0.95, minEvalPrecision: 0.95 };
 
 export const CONFIG_PATH = fileURLToPath(new URL("../../../../config/intake.json", import.meta.url));
 

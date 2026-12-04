@@ -1,0 +1,29 @@
+{
+  "platforms": ["google.com", "ground.news", "msn.com", "newsbreak.com", "ssbcrack.com", "wisevoter.com", "yahoo.com", "youtube.com"],
+  "suffixes": [
+    "ac.uk",
+    "co.in",
+    "co.jp",
+    "co.kr",
+    "co.nz",
+    "co.uk",
+    "co.za",
+    "com.ar",
+    "com.au",
+    "com.br",
+    "com.cn",
+    "com.mx",
+    "com.my",
+    "com.ng",
+    "com.ph",
+    "com.sg",
+    "com.tr",
+    "gov.au",
+    "gov.uk",
+    "net.au",
+    "net.nz",
+    "org.au",
+    "org.nz",
+    "org.uk"
+  ]
+}

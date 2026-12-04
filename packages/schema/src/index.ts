@@ -25,3 +25,5 @@ export { LEAD_STATUSES, LeadLineSchema } from "./leads.ts";
 export type { LeadLine, LeadStatus } from "./leads.ts";
 export { ReferenceSchema, loadReference } from "./reference.ts";
 export type { AgentDef, Reference, RegionDef } from "./reference.ts";
+export { ScoreLineSchema } from "./eval.ts";
+export type { ScoreLine } from "./eval.ts";
