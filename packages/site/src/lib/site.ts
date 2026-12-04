@@ -5,4 +5,4 @@ export const DEFAULT_DESCRIPTION =
   "A map of power outages and what caused them, from squirrels and storms to cars and cyberattacks.";
 
 /** The project's repository, for tips and contact. The deploy workflow sets PUBLIC_REPO_URL to the repository it runs in. */
-export const REPO_URL = (import.meta.env.PUBLIC_REPO_URL || "https://github.com/agelston91/outage-ops").replace(/\/+$/, "");
+export const REPO_URL = (import.meta.env?.PUBLIC_REPO_URL || "https://github.com/agelston91/outage-ops").replace(/\/+$/, "");

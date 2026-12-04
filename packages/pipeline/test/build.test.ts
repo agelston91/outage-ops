@@ -161,6 +161,11 @@ test("stats.json counts by cause, agent, year, country, US state and facility", 
       { year: 2018, total: 2, byCause: { ...zeroCauses, animal: 2 } },
       { year: 2019, total: 2, byCause: { ...zeroCauses, animal: 2 } },
     ],
+    byMonth: [
+      { month: "2018-05", total: 1, byCause: { ...zeroCauses, animal: 1 }, squirrels: 0, countries: 1 },
+      { month: "2018-11", total: 1, byCause: { ...zeroCauses, animal: 1 }, squirrels: 1, countries: 1 },
+      { month: "2019-01", total: 2, byCause: { ...zeroCauses, animal: 2 }, squirrels: 2, countries: 1 },
+    ],
     byCountry: [{ country: "US", count: 4 }],
     byUsRegion: [
       { region: "KS", count: 1 },

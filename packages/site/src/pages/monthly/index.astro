@@ -1,0 +1,36 @@
+---
+// /monthly/ (T5.1): every month's line, newest first, under year headings.
+import Base from "../../layouts/Base.astro";
+import { siteStats } from "../../lib/data.ts";
+import { formatDate } from "../../lib/format.ts";
+import { COVERAGE_NOTE, monthIndex } from "../../lib/monthly.ts";
+import { href } from "../../lib/url.ts";
+
+const stats = siteStats();
+const years = monthIndex(stats);
+---
+
+<Base title="Monthly reports" description="Power outages month by month: how many, what caused them and where.">
+  <div class="page prose monthly">
+    <h1>Monthly reports</h1>
+    <p class="lede">
+      Every month with an outage, as of <time datetime={stats.asOf}>{formatDate(stats.asOf)}</time>. New and changed
+      outages are also in the <a href={href("feed.xml")}>Atom feed</a>.
+    </p>
+    <p class="notice" role="note" data-testid="coverage-note">{COVERAGE_NOTE}</p>
+    {
+      years.map(({ year, months }) => (
+        <section aria-labelledby={`y${year}`}>
+          <h2 id={`y${year}`}>{year}</h2>
+          <ul class="month-list">
+            {months.map((m) => (
+              <li data-month={m.month}>
+                <a href={m.href}>{m.line}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</Base>

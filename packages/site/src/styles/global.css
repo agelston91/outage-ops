@@ -923,3 +923,21 @@ a.button-secondary {
     scroll-behavior: auto !important;
   }
 }
+
+/* The monthly pages (T5.1). */
+.month-list {
+  padding: 0;
+  list-style: none;
+}
+
+.month-list li {
+  margin: 0.25rem 0;
+}
+
+.month-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 0;
+  list-style: none;
+}

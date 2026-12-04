@@ -767,6 +767,14 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - **Built:** the tests pass, and `npm run build` on the real data gives a page for every month in stats.json, whose totals add up to its total; on 3 December 2026's data, `/monthly/2017-07/` reads `Jul '17: 79 outages; animals 79 (squirrels 25); 9 countries`.
 - **In service:** after the first deploy, the live feed passes the W3C Feed Validator with at most warnings (NonSpecificMediaType is expected) and opens in a feed reader, and the next approval tops it after its deploy; noted in the handoff.
 
+**Where this departs from the card (as built):**
+
+- `FEED_TAG` is `agelston91.github.io,2026-12`: the feed first ships in December 2026, not the example's January 2027.
+- `ALL_CAUSES_FROM` is `2026-12-03`, the date of the first line in `data/runs/` on main (19:14:33 UTC), as the rule says; the card's "4 December 2026" was only its example of the wording.
+- `monthView` takes an optional `base` (as `incidentView` does), and `monthPoints(points, incidents)` drops year-only incidents from the year files' points, so a month's list matches its `byMonth` count. `monthIndex(stats)` builds `/monthly/`.
+- `src/lib/site.ts` reads `import.meta.env?.PUBLIC_REPO_URL`, as `url.ts` already did, so the feed's tests can load it under plain Node.
+- The footer also links `/monthly/`.
+
 ### Task T5.1b · Post new outages to Bluesky (after the site's name)
 
 **Needs:** T5.1; the site's name (open decision 1), which the account carries: nothing is created or built before it is settled; the account and its secrets (owner actions). **Ships:** after each deploy, new outages and each month's line posted to the site's bot-labelled Bluesky account, at most 5 a day and never twice.

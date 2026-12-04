@@ -4,6 +4,7 @@ import Base from "../layouts/Base.astro";
 import { CAUSE_INFO } from "../lib/causes.ts";
 import { referenceLabels, siteStats } from "../lib/data.ts";
 import { formatCount, formatDate } from "../lib/format.ts";
+import { COVERAGE_NOTE } from "../lib/monthly.ts";
 import { href } from "../lib/url.ts";
 import { usStateName } from "../lib/us-states.ts";
 
@@ -84,12 +85,13 @@ const states = stats.byUsRegion.slice(0, 10).map((r) => ({ ...r, name: usStateNa
           }
         </tbody>
       </table>
-      <p class="hint">So far the map holds CyberSquirrel1's archive, which recorded animals only, plus the confirmed cyberattacks. Other causes arrive with news intake.</p>
+      <p class="hint" data-testid="coverage-note">{COVERAGE_NOTE}</p>
     </section>
 
     <section aria-labelledby="by-year">
       <h2 id="by-year">By year</h2>
       <YearBars byYear={stats.byYear} />
+      <p class="hint"><a href={href("monthly/")} data-testid="monthly-link">Month by month</a>: each month's outages, causes and places.</p>
     </section>
 
     <div class="two-up">
