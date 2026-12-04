@@ -323,10 +323,15 @@ test("a lookup the API doesn't answer (a 503, a timeout) writes no line and cost
     const run = await runIntakeDetailed({ ...window, dataDir: dir }, deps(first.http, { leads: { maxChecksPerRun: 2 } }));
     assert.deepEqual(await linesOf(dir), [], "nothing known, nothing written");
     assert.equal(run.line.leads?.unanswered, 2);
+    // The next run checks the others first (F4); the one after, with nothing left unanswered, comes back to them.
     const second = fakes((url) => page("gone", url, { status: 404 }));
     await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T13:00:00Z") }, deps(second.http, { leads: { maxChecksPerRun: 1 } }));
-    assert.deepEqual(second.asked[0], leads[0]?.url, "checked again, with no strike");
-    assert.deepEqual((await linesOf(dir)).map((l) => l.status), ["dead"]);
+    assert.deepEqual(second.asked[0], leads[2]?.url);
+    const third = fakes((url) => page("gone", url, { status: 404 }));
+    await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T14:00:00Z") }, deps(third.http, { leads: { maxChecksPerRun: 1 } }));
+    assert.deepEqual(third.asked[0], leads[0]?.url, "checked again, with no strike");
+    const states = new Map((await linesOf(dir)).map((l) => [l.key, l.status]));
+    assert.deepEqual([states.get(leads[0]!.key), states.get(leads[1]!.key), states.get(leads[2]!.key)], ["dead", undefined, "dead"]);
   }
 });
 
@@ -438,4 +443,18 @@ test("leadHttp fetches through T4.4b's guard: a refused address is never fetched
   } finally {
     server.close();
   }
+});
+
+test("leads whose lookup got no answer go last in the next run, so three that never get one can't stop every run's checks", async () => {
+  const dir = dataDir(0);
+  const stuck = new Set(leads.slice(0, 3).map((l) => encodeURIComponent(l.url)));
+  const answer = (u: string) => ([...stuck].some((s) => u.includes(s)) ? new Response("down", { status: 503 }) : noCopy());
+  const first = fakes((url) => page("gone", url, { status: 404 }), answer);
+  const r1 = await runIntakeDetailed({ ...window, dataDir: dir }, deps(first.http, { leads: { maxChecksPerRun: 4 } }));
+  assert.deepEqual(r1.line.leads?.unansweredKeys, leads.slice(0, 3).map((l) => l.key));
+  assert.match(r1.line.leads?.stopped ?? "", /3 lookups in a row/);
+  const second = fakes((url) => page("gone", url, { status: 404 }), answer);
+  const r2 = await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T13:00:00Z") }, deps(second.http, { leads: { maxChecksPerRun: 4 } }));
+  assert.deepEqual(second.asked.filter((u) => !u.includes("archive.org")), leads.slice(3, 7).map((l) => l.url), "the others first");
+  assert.equal(r2.line.leads?.dead, 4);
 });

@@ -22,7 +22,7 @@ import { removeFile, writeAtomic } from "@oo/pipeline/intake/queue";
 import type { RejectedLine } from "@oo/pipeline/intake/types";
 import { CORRECTABLE, CORRECTIONS_HEADER, parseCorrections } from "@oo/pipeline/cs1/corrections";
 import { migrateCs1 } from "@oo/pipeline/cs1/migrate";
-import { BOOKKEEPING, UNREAD_LEAD_APPROVE, diffIncident, draftIncident, incidentInput, queueOrder } from "../shared/input.ts";
+import { BOOKKEEPING, UNREAD_LEAD_APPROVE, UNREAD_LEAD_MERGE, diffIncident, typedHeadline, draftIncident, incidentInput, queueOrder } from "../shared/input.ts";
 import type { QueueEntry } from "../shared/input.ts";
 
 /**
@@ -44,7 +44,8 @@ export class StoreError extends Error {
  * `version` is the card's version as the page listed it: a decision on a card whose file has changed since is
  * refused with 409. Left out (as in tests), it isn't checked.
  */
-export type DecisionOptions = { seconds?: number; now?: Date; version?: string };
+/** `title`: a merge's typed headline, which an unread lead (T5.6) needs: its card has only the link's words. */
+export type DecisionOptions = { seconds?: number; now?: Date; version?: string; title?: string };
 /** A correction's or a retraction's options (T4.4): an archive row's line needs the story that shows the fix, and a note. */
 /** `version`: the incident file's as the page opened it; a fix of a file changed since is refused (409). */
 export type FixOptions = { seconds?: number; now?: Date; source?: string; note?: string; version?: string };
@@ -856,8 +857,10 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         const fields = parsed.data;
         // An unread lead's card holds the Eaton row's date, place and animal, unchecked, under a headline made from its
         // link's words: it is approved only once the reviewer has typed the article's headline from the copy (T5.6).
+        // What the reviewer changed, before the server gives the source the typed headline below.
+        const changed = diffIncident(draftIncident(q), fields);
         if (q.flags.includes("lead_unread")) {
-          if (!diffIncident(draftIncident(q), fields).includes("title")) throw new StoreError(400, UNREAD_LEAD_APPROVE);
+          if (!typedHeadline(q, fields.title)) throw new StoreError(400, UNREAD_LEAD_APPROVE);
           const first = fields.sources[0];
           // The source still has the link's words for a headline: give it the one typed.
           if (first && first.title === q.articles[0]?.title) fields.sources[0] = { ...first, title: fields.title.slice(0, 300) };
@@ -883,7 +886,6 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         // Checked before the first write: a line that can't be logged must not leave a published incident behind.
         // Not itself: a retry after a restart finds the first try's incident already published.
         const near = nearOf(q, await openItems(), index).filter((n) => n !== id);
-        const changed = diffIncident(draftIncident(q), fields);
         const line = ReviewLineSchema.parse({ at, reviewer, decision: "approve", id, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), ...about(q, near), changed });
         const file = join(dataDir, incidentPath(incident));
         let wrote = false;
@@ -951,6 +953,9 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
           );
         }
         const q = await itemOf(qid, opts.version);
+        // An unread lead's article has the link's words for a headline: a merge needs the one typed from its copy.
+        const unread = q.flags.includes("lead_unread");
+        if (unread && !typedHeadline(q, opts.title)) throw new StoreError(400, UNREAD_LEAD_MERGE);
         const file = await incidentFileOf(into);
         if (!file) throw new StoreError(409, `${into} is not an incident`);
         const before = await readFile(file, "utf8");
@@ -978,7 +983,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         if (changes) {
           const merged: Record<string, unknown> = {
             ...target,
-            sources: [...target.sources, ...added.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}), ...(a.archive ? { archive: a.archive } : {}) }))],
+            sources: [...target.sources, ...added.map((a) => ({ url: a.url, title: unread && a === q.articles[0] ? (opts.title as string).trim().slice(0, 300) : a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}), ...(a.archive ? { archive: a.archive } : {}) }))],
             updated: at,
           };
           if (customers !== undefined) merged.customers = customers;

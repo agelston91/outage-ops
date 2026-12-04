@@ -369,8 +369,13 @@ export async function appendLeadLines(dataDir: string, lines: LeadLine[]): Promi
   await appendJsonLines(leadStateFile(dataDir), lines);
 }
 
-/** What leadSource and the desk need. `pages` reads articles and copies; `wayback` asks the availability API. */
-export type LeadDeps = { config: LeadsConfig; ref: Reference; http: { pages: HttpGet; wayback: HttpGet } };
+/**
+ * What leadSource and the desk need. `pages` reads articles and never follows a redirect into the Wayback Machine (a
+ * scheduled check never opens a copy); `copies` opens a Wayback copy for the desk's L and the survey, following the
+ * archive's own redirects (to the capture of another form of the link); `wayback` asks the availability API.
+ * `copies` defaults to `pages` (tests).
+ */
+export type LeadDeps = { config: LeadsConfig; ref: Reference; http: { pages: HttpGet; wayback: HttpGet; copies?: HttpGet } };
 
 // ---- the command ----
 
@@ -469,7 +474,7 @@ export async function leadSurvey(n: number, opts: { dataDir: string; xlsxPath: s
     if (i > 0) await sleep(10_000);
     let status: number | string;
     try {
-      const res = await opts.http.pages(copy.url, { headers: { Accept: "text/html" } });
+      const res = await (opts.http.copies ?? opts.http.pages)(copy.url, { headers: { Accept: "text/html" } });
       status = res.status;
       await res.body?.cancel();
     } catch (error) {

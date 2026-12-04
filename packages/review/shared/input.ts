@@ -14,6 +14,22 @@ export type QueueEntry = QueueItem & { version: string; near?: string[] };
 export const UNREAD_LEAD_APPROVE =
   "A lead nobody has read: open its copy (O), press E, type the article's headline, and check the date, place and animal against the copy.";
 
+/** What the desk says when an unread lead is merged without its headline typed from the copy. */
+export const UNREAD_LEAD_MERGE =
+  "A lead nobody has read: open its copy (O), then type the article's headline when M asks for it, before picking an incident.";
+
+/** A headline as the gate compares them: letters and digits only, lower-cased, so a case or punctuation change isn't typing. */
+const headlineKey = (s: string) => s.normalize("NFKD").toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
+
+/**
+ * Whether `title` is a headline typed for an unread lead: not empty, and not the link's words its card was given
+ * (by letters and digits, whatever the case or punctuation).
+ */
+export function typedHeadline(q: QueueItem, title: string | undefined): boolean {
+  const typed = headlineKey(title ?? "");
+  return typed.length > 0 && typed !== headlineKey(q.articles[0]?.title ?? "");
+}
+
 /** How a queue item reached intake, by its first article: news (GDELT, feeds), a reader's tip, or a lead. */
 export type ViaGroup = "news" | "tips" | "leads";
 

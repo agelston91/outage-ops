@@ -708,9 +708,10 @@ test("merging a stub's article copies its Wayback copy into the incident's sourc
   const host = item(1);
   writeFileSync(join(dir, "queue", `${host.qid}.json`), stableJson(host));
   const into = await store.approve(host.qid, target, "Ann", { now });
-  await store.merge(q.qid, into, "Ann", { now });
+  await store.merge(q.qid, into, "Ann", { now, title: "Raccoon cuts power in Wellsboro" });
   const incident = JSON.parse(readFileSync(join(dir, "incidents", "2009", "03", `${into}.json`), "utf8"));
   assert.deepEqual(incident.sources.at(-1).archive, q.articles[0]?.archive);
+  assert.equal(incident.sources.at(-1).title, "Raccoon cuts power in Wellsboro", "the typed headline, not the link's words");
 });
 
 test("an unread lead can't be approved as it stands: a 400, the stub stays, and nothing is written", async () => {
@@ -731,7 +732,7 @@ test("with the headline typed, an unread lead is approved, and its source gets t
   const id = await makeStore(dir).approve(q.qid, { ...draftIncident(q), title: "Raccoon cuts power in Wellsboro" }, "Ann", { now });
   const incident = JSON.parse(readFileSync(join(dir, "incidents", "2009", "03", `${id}.json`), "utf8"));
   assert.equal(incident.sources[0].title, "Raccoon cuts power in Wellsboro");
-  assert.deepEqual(jsonl(join(dir, "reviews", "2026-12.jsonl"))[0].changed, ["title", "sources"]);
+  assert.deepEqual(jsonl(join(dir, "reviews", "2026-12.jsonl"))[0].changed, ["title"], "only what the reviewer changed, not the source the server fixed");
 });
 
 test("a stub's review line leaves out the flags that come from its row (geocode, date mismatch), and stubs are never near anything", async () => {
@@ -743,4 +744,32 @@ test("a stub's review line leaves out the flags that come from its row (geocode,
   assert.deepEqual((await store.list()).find((e) => e.qid === open.qid)?.near, [], "the stub isn't near the open card");
   await store.reject(q.qid, "not_outage", "Ann", { now });
   assert.deepEqual(jsonl(join(dir, "reviews", "2026-12.jsonl"))[0].flags, ["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"]);
+});
+
+test("a headline changed only in case or punctuation isn't typed: an unread lead is still refused", async () => {
+  const q = stub();
+  const dir = withStub(q);
+  const store = makeStore(dir);
+  for (const title of ["POWER CUT BLAMED ON AN ANIMAL", "Power cut, blamed on an animal!", "   "]) {
+    await assert.rejects(store.approve(q.qid, { ...draftIncident(q), title }, "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 400, title);
+  }
+  assert.equal(existsSync(join(dir, "incidents")), false);
+});
+
+test("an unread lead merged without its headline typed is a 400 that writes nothing", async () => {
+  const q = stub();
+  const dir = withStub(q);
+  const host = item(1);
+  writeFileSync(join(dir, "queue", `${host.qid}.json`), stableJson(host));
+  const store = makeStore(dir);
+  const into = await store.approve(host.qid, { ...draftIncident(host), date: "2009-03-14" }, "Ann", { now });
+  const file = join(dir, "incidents", "2009", "03", `${into}.json`);
+  const before = readFileSync(file, "utf8");
+  const lines = readFileSync(join(dir, "reviews", "2026-12.jsonl"), "utf8");
+  for (const title of [undefined, "power cut blamed on an animal"]) {
+    await assert.rejects(store.merge(q.qid, into, "Ann", { now, ...(title === undefined ? {} : { title }) }), (e: unknown) => e instanceof StoreError && e.status === 400 && /A lead nobody has read/.test(e.message));
+  }
+  assert.equal(readFileSync(file, "utf8"), before);
+  assert.equal(readFileSync(join(dir, "reviews", "2026-12.jsonl"), "utf8"), lines);
+  assert.ok(existsSync(join(dir, "leads", "local", `${q.qid}.json`)));
 });

@@ -58,7 +58,9 @@ export type NearIncident = { id: string; km: number; date: string; title: string
 
 export const getReference = () => call<FormReference>("/api/reference");
 export const getNear = (lat: number, lon: number, date: string) => call<NearIncident[]>(`/api/incidents/near?lat=${lat}&lon=${lon}&date=${encodeURIComponent(date)}`);
-export const merge = (card: QueueEntry, into: string, seconds: number) => call<{ id: string }>(`/api/queue/${card.qid}/merge`, post({ into, seconds, version: card.version }));
+/** `title`: an unread lead's headline, typed from its copy (T5.6). */
+export const merge = (card: QueueEntry, into: string, seconds: number, title?: string) =>
+  call<{ id: string }>(`/api/queue/${card.qid}/merge`, post({ into, seconds, version: card.version, ...(title === undefined ? {} : { title }) }));
 
 /** A published incident as P's search lists it (GET /api/incidents/search, T4.4). */
 export type SearchHit = { id: string; date: string; title: string; title_en?: string; place: string; cause: string };

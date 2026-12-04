@@ -262,7 +262,8 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
   app.post("/api/queue/:qid/merge", async (c) => {
     const body = await bodyOf(c);
     if (typeof body.into !== "string") throw new StoreError(400, "into is the id of the published incident to merge into");
-    const id = await store.merge(c.req.param("qid"), body.into, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds) });
+    if (body.title !== undefined && typeof body.title !== "string") throw new StoreError(400, "title is the article's headline, typed from its copy");
+    const id = await store.merge(c.req.param("qid"), body.into, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds), ...(typeof body.title === "string" ? { title: body.title } : {}) });
     return c.json({ id });
   });
 

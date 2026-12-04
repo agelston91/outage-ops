@@ -3,7 +3,7 @@
 // on, so a card that changed meanwhile is shown again instead of being decided unseen.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { IncidentInput } from "@oo/schema";
-import { UNREAD_LEAD_APPROVE, VIEWS, draftIncident, inView, translateTarget, translatorUrl } from "../shared/input.ts";
+import { UNREAD_LEAD_APPROVE, UNREAD_LEAD_MERGE, VIEWS, typedHeadline, draftIncident, inView, translateTarget, translatorUrl } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
 import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany, releaseLead } from "./api.ts";
 import type { NearIncident } from "./api.ts";
@@ -60,7 +60,8 @@ type Rejecting = { qids: string[]; bulk: boolean; key: string };
 /** The card to show after a decision: `ok` when it worked, `failed` when it didn't (the queue reloads either way). */
 type Keep = { ok?: string; failed?: string };
 /** The merge list for the card `key` (its incidents arrive after M is pressed). */
-type Merging = { key: string; near?: NearIncident[] };
+/** `title`: an unread lead's headline, typed from its copy before the list opens (T5.6). */
+type Merging = { key: string; near?: NearIncident[]; title?: string };
 /** A card as shown: its qid and version. A changed card is a different card to look at. */
 const cardKey = (q: QueueEntry | undefined) => (q ? `${q.qid}:${q.version}` : "");
 
@@ -289,11 +290,21 @@ export function App() {
       setStatus("This card can't be merged: it has no point on the map or no date. If it repeats a published outage, reject it as a duplicate (R, then 2).");
       return;
     }
+    // An unread lead's article has only its link's words for a headline: the merged source needs the real one.
+    let title: string | undefined;
+    if (unread(current)) {
+      const typed = window.prompt("A lead nobody has read: type the article's headline from its copy (O opens it)") ?? "";
+      if (!typedHeadline(current, typed)) {
+        setStatus(UNREAD_LEAD_MERGE);
+        return;
+      }
+      title = typed.trim();
+    }
     setHelp(false);
     const key = cardKey(current);
-    setMerging({ key });
+    setMerging({ key, ...(title ? { title } : {}) });
     getNear(g.lat, g.lon, date)
-      .then((near) => setMerging((m) => (m && m.key === key ? { key, near } : m)))
+      .then((near) => setMerging((m) => (m && m.key === key ? { ...m, near } : m)))
       .catch((error: unknown) => {
         setMerging(null);
         setStatus(`Couldn't load the merge list: ${(error as Error).message}`);
@@ -304,7 +315,8 @@ export function App() {
     const target = mergeTargets(current, merging.near)[n - 1];
     if (!target) return;
     const card = current;
-    void decide(async () => `Merged into ${(await merge(card, target.id, secondsOn(card))).id}.`, { failed: card.qid });
+    const title = merging.title;
+    void decide(async () => `Merged into ${(await merge(card, target.id, secondsOn(card), title)).id}.`, { failed: card.qid });
   };
 
   const doApprove = () => {

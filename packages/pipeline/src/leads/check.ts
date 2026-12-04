@@ -8,6 +8,7 @@ import type { GuardOptions } from "../intake/guard.ts";
 import { makeHttp } from "../intake/http.ts";
 import { feedTime } from "../intake/sources/rss.ts";
 import type { Article } from "../intake/types.ts";
+import { readRunLines } from "../intake/screen.ts";
 import { openWork } from "../workload.ts";
 import {
   EATON_XLSX,
@@ -31,7 +32,8 @@ export type LeadCheck =
   | { status: "dead" | "retry"; reason: string }
   | { status: "unanswered"; reason: string; busy?: true };
 
-export type LeadReport = { checked: number; live: number; archived: number; dead: number; retry: number; unanswered?: number; unread?: number; stopped?: string };
+/** `unansweredKeys`: the leads whose lookup got no answer, which the next run checks last. */
+export type LeadReport = { checked: number; live: number; archived: number; dead: number; retry: number; unanswered?: number; unansweredKeys?: string[]; unread?: number; stopped?: string };
 
 /**
  * The words a state line's reason is made of. Only these reach data/leads/: never a host, an address or a message
@@ -218,7 +220,15 @@ export async function leadSource(
   if (!config.rights) return { articles: [], lines: [], report: { ...report, stopped: "no rights entry in config/leads.json" } };
   const lines = await readLeadLines(opts.dataDir);
   const states = leadStates(lines);
-  const { leads } = buildLeads(parseEatonRows(opts.xlsxPath ?? EATON_XLSX, deps.ref), await knownIndex(opts.dataDir));
+  const built = buildLeads(parseEatonRows(opts.xlsxPath ?? EATON_XLSX, deps.ref), await knownIndex(opts.dataDir)).leads;
+  // Leads whose lookup got no answer in the last run with leads go last, so a few that never get one can't hold the
+  // head of the list and stop every run's checks.
+  const month = opts.now.toISOString().slice(0, 7);
+  const [y = 0, m = 1] = month.split("-").map(Number);
+  const before = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
+  const lastRun = (await readRunLines(opts.dataDir, [before, month])).filter((l) => l.leads).at(-1);
+  const unansweredBefore = new Set(lastRun?.leads?.unansweredKeys ?? []);
+  const leads = [...built.filter((l) => !unansweredBefore.has(l.key)), ...built.filter((l) => unansweredBefore.has(l.key))];
   const waiting = leads.some((l) => states.get(l.key)?.last.status === "archived");
   const open = (await openWork(opts.dataDir)).total;
   const today = opts.now.toISOString().slice(0, 10);
@@ -243,6 +253,7 @@ export async function leadSource(
     report.checked++;
     if (check.status === "unanswered") {
       report.unanswered = (report.unanswered ?? 0) + 1;
+      report.unansweredKeys = [...(report.unansweredKeys ?? []), lead.key];
       unansweredInRow++;
       if (check.busy) {
         report.stopped = "the availability API answered 429";
@@ -288,10 +299,12 @@ export async function leadSource(
  * third-party data, so it never reaches the runner's or a reviewer's own network); the availability API one lookup
  * every 5 seconds. `guard` is for tests.
  */
-export function leadHttp(userAgent: string, guard: GuardOptions = {}): LeadDeps["http"] {
+export function leadHttp(userAgent: string, guard: GuardOptions = {}): Required<LeadDeps["http"]> {
   return {
     // A redirect into the Wayback Machine is the answer, not followed: the check then asks the availability API.
     pages: makeHttp({ userAgent, timeoutMs: 10_000, maxBytes: 2_000_000, retries: 0, fetchImpl: makeGuardedFetch({ follow: (u) => !isArchiveHost(u.href), ...guard }) }),
+    // The desk's L and the survey open copies: inside the archive its redirects are followed, guarded, up to MAX_HOPS.
+    copies: makeHttp({ userAgent, timeoutMs: 10_000, maxBytes: 2_000_000, retries: 0, fetchImpl: makeGuardedFetch(guard) }),
     wayback: makeHttp({ userAgent, minIntervalMs: 5_000, timeoutMs: 30_000, retries: 0 }),
   };
 }

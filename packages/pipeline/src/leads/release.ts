@@ -102,12 +102,13 @@ export async function releaseArchived(opts: { dataDir: string; xlsxPath?: string
   const lead = waitingLeads.find((l) => !opts.skip?.has(l.key));
   const timestamp = lead ? states.get(lead.key)?.last.timestamp : undefined;
   if (!lead || !timestamp) {
-    return { held: waitingLeads.length ? `every waiting copy (${waitingLeads.length}) was held this session: try again tomorrow, or restart the desk` : "no archive-only lead is waiting" };
+    return { held: waitingLeads.length ? `every waiting copy (${waitingLeads.length}) was held in this desk session: restart the desk to try them again` : "no archive-only lead is waiting" };
   }
   const copy = snapshotUrl(timestamp, lead.url).replace(/^http:/, "https:");
   let status: number;
   try {
-    const res = await deps.http.pages(copy, { headers: { Accept: "text/html" } });
+    // The copies client: it follows the archive's redirects (a capture of another form of the link), up to MAX_HOPS.
+    const res = await (deps.http.copies ?? deps.http.pages)(copy, { headers: { Accept: "text/html" } });
     status = res.status;
     await res.body?.cancel();
   } catch (error) {

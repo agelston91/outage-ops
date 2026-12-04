@@ -1,5 +1,7 @@
 // The desk's L (docs/PLAN.md T5.6): an archive-only lead released as a stub card, with a fake copy.
 import assert from "node:assert/strict";
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -11,6 +13,7 @@ import { loadGazetteer } from "../src/geo/gazetteer.ts";
 import type { HttpGet } from "../src/intake/types.ts";
 import { EATON_XLSX, buildLeads, leadStateFile, leadStubDir, parseEatonRows, readLeadLines } from "../src/leads/eaton.ts";
 import type { LeadsConfig } from "../src/leads/eaton.ts";
+import { checkLead, leadHttp } from "../src/leads/check.ts";
 import { COPY_FAULTS, releaseArchived, sessionRelease, titleFromLink } from "../src/leads/release.ts";
 import type { ReleaseDeps } from "../src/leads/release.ts";
 
@@ -121,7 +124,7 @@ test("with every waiting copy held, L says so and marks no lead dead", async () 
   const dir = dataDir([archived()]);
   const press = sessionRelease((skip) => releaseArchived({ dataDir: dir, now: NOW, skip }, deps(403)));
   await press();
-  assert.deepEqual(await press(), { held: "every waiting copy (1) was held this session: try again tomorrow, or restart the desk" });
+  assert.deepEqual(await press(), { held: "every waiting copy (1) was held in this desk session: restart the desk to try them again" });
   assert.deepEqual((await readLeadLines(dir)).map((l) => l.status), ["archived"]);
 });
 
@@ -137,5 +140,60 @@ test("a copy too large, or one that redirects too often, is a fault of the captu
     };
     await releaseArchived({ dataDir: dir, now: NOW }, { ...d, http: { ...d.http, pages } });
     assert.deepEqual((await readLeadLines(dir)).at(-1), { at: "2026-12-04T15:00:00Z", key: waiting.key, status: "dead", reason });
+  }
+});
+
+test("through the real guarded clients: L follows the archive's redirects to a copy, a redirect loop marks the lead dead, and a lead's own redirect into the archive is still stopped", async () => {
+  const hits: string[] = [];
+  const server = createServer((req, res) => {
+    hits.push(req.url ?? "");
+    const url = req.url ?? "";
+    if (url.startsWith(`/web/20100101000000/${waiting.url}`)) {
+      // The capture was made of another form of the link: the archive redirects to it.
+      res.writeHead(302, { location: `/web/20100102000000/${waiting.url.replace("http://", "https://")}` });
+      res.end();
+    } else if (url.startsWith("/web/20100102000000/")) {
+      res.writeHead(200, { "content-type": "text/html" });
+      res.end("<html>the copy</html>");
+    } else if (url.startsWith("/web/loop")) {
+      res.writeHead(302, { location: "/web/loop" });
+      res.end();
+    } else if (url === "/story") {
+      res.writeHead(301, { location: `http://web.archive.org:${(server.address() as AddressInfo).port}/web/2016/http://news.example/story` });
+      res.end();
+    } else {
+      res.writeHead(404);
+      res.end();
+    }
+  });
+  await new Promise<void>((done) => server.listen(0, "127.0.0.1", () => done()));
+  const port = (server.address() as AddressInfo).port;
+  try {
+    const real = leadHttp("test", { resolve: async () => [{ address: "127.0.0.1", family: 4 }], allowed: (a) => a === "127.0.0.1" });
+    // The release builds https://web.archive.org/web/…: the local server speaks http on its own port.
+    const local = (url: string) => url.replace("https://web.archive.org", `http://web.archive.org:${port}`);
+    const viaServer = (rewrite: (url: string) => string): ReleaseDeps => ({ ...deps(200), http: { pages: real.pages, wayback: real.wayback, copies: (url, init) => real.copies(rewrite(url), init) } });
+
+    const dir = dataDir([archived()]);
+    const out = await releaseArchived({ dataDir: dir, now: NOW }, viaServer(local));
+    assert.ok(!("held" in out), "released through the archive's redirect");
+    assert.equal(hits.length, 2);
+
+    const loop = dataDir([archived()]);
+    await releaseArchived({ dataDir: loop, now: NOW }, viaServer(() => `http://web.archive.org:${port}/web/loop`));
+    assert.deepEqual((await readLeadLines(loop)).at(-1), { at: "2026-12-04T15:00:00Z", key: waiting.key, status: "dead", reason: COPY_FAULTS.redirects });
+
+    // N8 still holds for the check: a lead's link redirecting into the archive isn't followed.
+    hits.length = 0;
+    let lookups = 0;
+    const check = await checkLead(
+      { ...waiting, url: `http://news.example:${port}/story` },
+      { pages: real.pages, wayback: async () => (lookups++, new Response(JSON.stringify({ archived_snapshots: {} }))) },
+    );
+    assert.deepEqual(check, { status: "dead", reason: "the link leads to the Wayback Machine, and no copy" });
+    assert.deepEqual(hits, ["/story"], "the archive's page is never opened");
+    assert.equal(lookups, 1);
+  } finally {
+    server.close();
   }
 });
