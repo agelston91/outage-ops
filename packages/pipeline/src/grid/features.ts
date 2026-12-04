@@ -86,7 +86,13 @@ export type GridFeature = {
   tippecanoe: { minzoom: number };
 };
 
-/** OSM's voltage in volts as kV, to one decimal; for a `;` list, the highest. Anything else, 0 included, is undefined. */
+/** No power line carries more than 1,200 kV; a part over 2,000,000 V is a mistake in the data, ignored. */
+const MAX_VOLTS = 2_000_000;
+
+/**
+ * OSM's voltage in volts as kV, to one decimal; for a `;` list, the highest. Anything else (0, "115 kV", a negative
+ * number, a part over 2,000,000 V) is ignored, and a voltage with no usable part is undefined.
+ */
 export function parseVoltage(raw: string | undefined): number | undefined {
   if (raw === undefined) return undefined;
   let best: number | undefined;
@@ -94,7 +100,7 @@ export function parseVoltage(raw: string | undefined): number | undefined {
     const text = part.trim();
     if (!/^\d+(\.\d+)?$/.test(text)) continue;
     const volts = Number(text);
-    if (volts > 0 && (best === undefined || volts > best)) best = volts;
+    if (volts > 0 && volts <= MAX_VOLTS && (best === undefined || volts > best)) best = volts;
   }
   if (best === undefined) return undefined;
   const kv = Math.round(best / 100) / 10;

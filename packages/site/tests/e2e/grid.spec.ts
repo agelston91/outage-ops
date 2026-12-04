@@ -47,6 +47,8 @@ test("the grid is off on load, and nothing of it (script or file) is fetched unt
   expect(asked.filter((p) => /grid|pmtiles/i.test(p))).toEqual([]);
   await box.check();
   await expect.poll(() => asked.some((p) => p.endsWith(`/grid/${fixture.file}`)), { timeout: 15_000 }).toBe(true);
+  // The grid's own script came with the toggle, not with the page: a static import would have loaded it already.
+  expect(asked.some((p) => p.endsWith(".js") && /grid/i.test(p.split("/").pop() ?? ""))).toBe(true);
 });
 
 test("on, a fixture line draws below every incident layer, with the credit in the key and the attribution; off, none of it draws", { tag: "@fixture" }, async ({ page }) => {
@@ -55,7 +57,10 @@ test("on, a fixture line draws below every incident layer, with the credit in th
   await expect(page).toHaveURL(/[?&]layers=grid$/);
   await page.waitForFunction(() => Boolean(window.__ooMap?.map.getLayer("grid-lines")));
   await overKansas(page);
-  await expect.poll(() => rendered(page), { timeout: 15_000 }).toContain("line");
+  // At zoom 10 every kind in the fixture draws: the 345 kV line, the minor line, the cable, the substation and the plant.
+  await expect
+    .poll(async () => [...new Set(await rendered(page))].sort(), { timeout: 15_000 })
+    .toEqual(["cable", "line", "minor_line", "plant", "substation"]);
   const order = await page.evaluate(() => window.__ooMap?.map.getStyle().layers.map((l) => l.id) ?? []);
   for (const g of GRID) for (const i of INCIDENT) expect(order.indexOf(g), `${g} before ${i}`).toBeLessThan(order.indexOf(i));
   const key = page.getByTestId("grid-credit");
@@ -84,6 +89,23 @@ test("on, a fixture line draws below every incident layer, with the credit in th
   await page.getByRole("checkbox", { name: "Power grid (US and Canada)" }).check();
   await expect.poll(() => rendered(page), { timeout: 15_000 }).toContain("line");
   await expect(page.locator(".maplibregl-ctrl-attrib-inner")).toContainText(CREDIT);
+});
+
+test("when the grid's file can't be read, the key says so, and turning it off and on tries again", { tag: "@fixture" }, async ({ page }) => {
+  await page.route(`**/grid/${fixture.file}`, (route) => route.abort());
+  await mapReady(page);
+  const box = page.getByRole("checkbox", { name: "Power grid (US and Canada)" });
+  await box.check();
+  await expect(page.getByText("The power grid couldn't load.")).toBeVisible({ timeout: 15_000 });
+  expect(await page.evaluate(() => Boolean(window.__ooMap?.map.getSource("grid")))).toBe(false);
+  await page.unroute(`**/grid/${fixture.file}`);
+  await box.uncheck();
+  await expect(page.getByText("The power grid couldn't load.")).toBeHidden();
+  await box.check();
+  await page.waitForFunction(() => Boolean(window.__ooMap?.map.getLayer("grid-lines")));
+  await overKansas(page);
+  await expect.poll(() => rendered(page), { timeout: 15_000 }).toContain("line");
+  await expect(page.getByText("The power grid couldn't load.")).toBeHidden();
 });
 
 test("?layers=grid&cause=animal starts with the grid on and the same count line, and a filter change keeps layers=grid", { tag: "@fixture" }, async ({ page }) => {

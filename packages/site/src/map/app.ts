@@ -81,17 +81,21 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
   const layerBoxes = [...document.querySelectorAll<HTMLInputElement>("#oo-layers input[name='layer']")];
   const available = new Set(layerBoxes.map((box) => box.value));
   let layers: OptionalLayer[] = layersFromQuery(location.search).filter((id) => available.has(id));
+  // The control is disabled in the HTML until now, so a tick made before the page was ready can't be lost.
   for (const box of layerBoxes) box.checked = (layers as string[]).includes(box.value);
+  document.getElementById("oo-layers")?.removeAttribute("disabled");
   const gridCredit = document.getElementById("oo-grid-credit");
+  const gridError = document.getElementById("oo-grid-error");
   let grid: typeof import("./grid.ts") | undefined;
   const showLayers = async () => {
     const gridOn = layers.includes("grid");
     gridCredit?.toggleAttribute("hidden", !gridOn);
+    gridError?.setAttribute("hidden", "");
     if (!map || !config.grid) return;
     // Nothing of the grid (its script, PMTiles' reader or the tiles) loads until a reader turns it on.
     if (gridOn && !grid) grid = await import("./grid.ts");
     if (!grid) return;
-    if (gridOn) await grid.addGrid(map.map, config.grid);
+    if (gridOn) await grid.addGrid(map.map, config.grid, () => gridError?.removeAttribute("hidden"));
     // Read again: the reader may have turned it off while the script loaded.
     grid.setGridVisible(map.map, layers.includes("grid"));
   };

@@ -8,7 +8,7 @@ import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream, createWriteStream, existsSync, readdirSync } from "node:fs";
 import { mkdir, rm, stat, statfs, writeFile } from "node:fs/promises";
-import { join, resolve } from "node:path";
+import { dirname, isAbsolute, join, relative, resolve } from "node:path";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
@@ -107,10 +107,34 @@ async function toolVersion(exec: Exec, tool: string): Promise<string> {
   return match[1]!;
 }
 
-/** The size the last response of a HEAD request (after redirects) gives, or undefined. */
-function lastContentLength(headers: string): number | undefined {
+/** The Content-Length of one response's headers, or undefined. */
+function contentLength(headers: string): number | undefined {
   const lengths = [...headers.matchAll(/^content-length:\s*(\d+)\s*$/gim)].map((m) => Number(m[1]));
-  return lengths.at(-1);
+  return lengths.length === 1 ? lengths[0] : undefined;
+}
+
+/** True when `child` is `parent` or inside it. */
+function isWithin(child: string, parent: string): boolean {
+  const rel = relative(parent, child);
+  return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel));
+}
+
+/** The repository's root, which --out must never empty. */
+const REPO_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
+
+/**
+ * Throws unless emptying `outDir` is safe: never the repository or a folder holding it, the filesystem's root, the
+ * work folder or a folder holding it, or a folder holding the --from files.
+ */
+export function checkOutDir(outDir: string, workDir: string, from?: string): void {
+  const out = resolve(outDir);
+  const refuse = (why: string) => {
+    throw new Error(`--out ${out} is emptied before the build, so it can't be ${why}`);
+  };
+  if (dirname(out) === out) refuse("the filesystem's root");
+  if (isWithin(resolve(REPO_ROOT), out)) refuse("the repository or a folder holding it");
+  if (isWithin(resolve(workDir), out)) refuse("the work folder or a folder holding it");
+  if (from && isWithin(resolve(from), out)) refuse("the --from folder or a folder holding it");
 }
 
 export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
@@ -123,12 +147,17 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
   const outDir = resolve(opts.outDir);
   const date = now.toISOString().slice(0, 10);
   const filteredDir = join(workDir, "filtered");
+  checkOutDir(outDir, workDir, opts.from);
   await mkdir(workDir, { recursive: true });
   await rm(outDir, { recursive: true, force: true });
   await mkdir(outDir, { recursive: true });
 
   const tools = { osmium: await toolVersion(exec, "osmium"), tippecanoe: await toolVersion(exec, "tippecanoe") };
-  const curl = ["-fsSL", "--proto", "=https", "--proto-redir", "=http,https", "--max-redirs", "5", "--retry", "2", "-A", agent];
+  // https only, redirects included: curl never lets --proto-redir allow what --proto denies. Geofabrik's -latest links
+  // redirect to their dated file with an http Location on the same host, so resolveExtract follows that one hop
+  // itself, over https.
+  const curl = ["-fsSL", "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "3", "--retry", "2", "-A", agent];
+  const curlHead = ["-sS", "-I", "--proto", "=https", "--max-time", "60", "--retry", "2", "-A", agent, "-w", "\\n%{http_code} %{redirect_url}"];
 
   const timestampOf = async (file: string) => {
     const { stdout } = await exec("osmium", ["fileinfo", "-g", "header.option.osmosis_replication_timestamp", file]);
@@ -141,40 +170,84 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     return output;
   };
 
-  /** One region: the size, the free disk, the checksum and the extract, each checked, then filtered and deleted. */
-  const fetchRegion = async (region: { id: string; url: string }) => {
-    let size: number | undefined;
+  /** Runs a download step; its failure is a DownloadFailed, which a second try or the next source may get past. */
+  const fetching = async <T>(what: string, step: () => Promise<T>): Promise<T> => {
     try {
-      size = lastContentLength((await exec("curl", [...curl, "-I", region.url])).stdout);
+      return await step();
     } catch (error) {
-      throw new DownloadFailed(`${region.id}: no answer to a HEAD request (${(error as Error).message})`);
+      if (error instanceof DownloadFailed) throw error;
+      throw new DownloadFailed(`${what}: ${(error as Error).message}`);
     }
-    if (size === undefined) throw new DownloadFailed(`${region.id}: the HEAD request gave no size`);
-    const free = await freeBytes(workDir);
-    if (free < size + SPARE_BYTES) {
-      throw new Error(`Not enough disk for ${region.id}: ${free} bytes free, ${size + SPARE_BYTES} needed (the extract and 1 GB)`);
+  };
+
+  /**
+   * The extract's address and size, from HEAD requests made over https only and without -L. A redirect (Geofabrik's
+   * -latest links answer 307 with an http Location for the dated file) is followed by hand: on the same host only,
+   * moved to https, and checked like any extract link. Any other host, status or a missing size is a DownloadFailed.
+   */
+  const resolveExtract = async (url: string): Promise<{ url: string; size: number }> => {
+    const host = new URL(url).hostname;
+    let current = url;
+    for (let hop = 0; hop <= 3; hop++) {
+      const { stdout } = await fetching("the HEAD request", () => exec("curl", [...curlHead, current]));
+      const lines = stdout.trimEnd().split(/\r?\n/);
+      const status = /^(\d{3}) ?(\S*)$/.exec(lines.pop() ?? "");
+      if (!status) throw new DownloadFailed("the HEAD request gave no status");
+      const code = Number(status[1]);
+      if (code === 200) {
+        const size = contentLength(lines.join("\n"));
+        if (size === undefined) throw new DownloadFailed("the HEAD request gave no size");
+        return { url: current, size };
+      }
+      if (code < 300 || code > 399 || !status[2]) throw new DownloadFailed(`the HEAD request answered ${code}`);
+      const next = new URL(status[2], current);
+      if (next.hostname !== host) throw new DownloadFailed(`it redirects to another host (${next.hostname})`);
+      next.protocol = "https:";
+      try {
+        checkExtractUrl(next.href);
+      } catch (error) {
+        throw new DownloadFailed((error as Error).message);
+      }
+      current = next.href;
     }
+    throw new DownloadFailed("too many redirects");
+  };
+
+  /**
+   * One region: its address and size, the free disk, the checksum (the resolved file's own .md5) and the extract,
+   * each checked, then read, filtered and deleted. A failed or mismatched download is tried once more, resolving the
+   * address again; osmium's errors and a full disk stop the build.
+   */
+  const fetchRegion = async (region: { id: string; url: string }) => {
     const path = join(workDir, `${region.id}-extract.osm.pbf`);
     let problem = "";
-    for (let attempt = 1; attempt <= 2; attempt++) {
+    let verified: { url: string; md5: string } | undefined;
+    for (let attempt = 1; attempt <= 2 && !verified; attempt++) {
       try {
-        const md5 = /^([0-9a-f]{32})\b/i.exec((await exec("curl", [...curl, `${region.url}.md5`])).stdout.trim())?.[1]?.toLowerCase();
-        if (!md5) throw new Error("the .md5 file has no checksum");
-        await exec("curl", [...curl, "-o", path, region.url]);
-        const got = await hashFile(path, "md5");
-        if (got === md5) {
-          const timestamp = await timestampOf(path);
-          await filter(region.id, path);
-          await rm(path, { force: true });
-          return { id: region.id, url: region.url, md5, timestamp };
+        const target = await resolveExtract(region.url);
+        const free = await freeBytes(workDir);
+        if (free < target.size + SPARE_BYTES) {
+          throw new Error(`Not enough disk for ${region.id}: ${free} bytes free, ${target.size + SPARE_BYTES} needed (the extract and 1 GB)`);
         }
-        problem = `checksum ${got}, expected ${md5}`;
+        const sum = await fetching("the .md5", () => exec("curl", [...curl, `${target.url}.md5`]));
+        const md5 = /^([0-9a-f]{32})\b/i.exec(sum.stdout.trim())?.[1]?.toLowerCase();
+        if (!md5) throw new DownloadFailed("the .md5 file has no checksum");
+        await fetching("the extract", () => exec("curl", [...curl, "-o", path, target.url]));
+        const got = await hashFile(path, "md5");
+        if (got === md5) verified = { url: target.url, md5 };
+        else problem = `checksum ${got}, expected ${md5}`;
       } catch (error) {
-        problem = (error as Error).message;
+        await rm(path, { force: true });
+        if (!(error instanceof DownloadFailed)) throw error;
+        problem = error.message;
       }
-      await rm(path, { force: true });
+      if (!verified) await rm(path, { force: true });
     }
-    throw new DownloadFailed(`${region.id}: ${problem}`);
+    if (!verified) throw new DownloadFailed(`${region.id}: ${problem}`);
+    const timestamp = await timestampOf(path);
+    await filter(region.id, path);
+    await rm(path, { force: true });
+    return { id: region.id, url: verified.url, md5: verified.md5, timestamp };
   };
 
   let source: string | undefined;

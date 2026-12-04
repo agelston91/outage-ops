@@ -29,7 +29,7 @@ const grid = readGridInfo(paths.publicDir);
   </ul>
   {
     grid && (
-      <fieldset class="map-layers" id="oo-layers">
+      <fieldset class="map-layers" id="oo-layers" disabled>
         <legend>Layers</legend>
         <label class="map-layer">
           <input type="checkbox" name="layer" value="grid" /> Power grid (US and Canada)
@@ -45,6 +45,9 @@ const grid = readGridInfo(paths.publicDir);
             mapped, so a gap may be a line nobody has mapped yet: you can
             <a href="https://www.openstreetmap.org/fixthemap">fix the map on OpenStreetMap</a>. No outage is placed
             from it.
+          </p>
+          <p class="grid-error" id="oo-grid-error" role="status" hidden>
+            The power grid couldn't load. Turn it off and on again to try again.
           </p>
         </div>
       </fieldset>

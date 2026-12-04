@@ -6,7 +6,12 @@ import { href } from "./url.ts";
 
 type Manifest = { file?: unknown; asOf?: unknown; bytes?: unknown; source?: unknown };
 const FILE = /^power-(\d{4}-\d{2}-\d{2})\.pmtiles$/;
-const DATE = /^\d{4}-\d{2}-\d{2}$/;
+/** A real day: 2026-02-30 is refused, so formatDate never meets an impossible date. */
+const isDay = (s: string) => {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(s)) return false;
+  const d = new Date(`${s}T00:00:00Z`);
+  return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === s;
+};
 
 const size = (path: string) => {
   try {
@@ -34,7 +39,7 @@ export function readGridInfo(publicDir: string, base?: string): GridInfo | undef
   const { file, asOf, bytes, source } = manifest;
   if (typeof file !== "string" || typeof asOf !== "string" || typeof bytes !== "number" || typeof source !== "string") return undefined;
   const date = FILE.exec(file)?.[1];
-  if (!date || !DATE.test(asOf)) return undefined;
+  if (!date || !isDay(date) || !isDay(asOf)) return undefined;
   const name = [`${file}.gz`, file].find((n) => size(join(dir, n)) === bytes);
   if (!name) return undefined;
   return { url: href(`grid/${name}`, base), asOf, tag: `grid-${date}`, source };

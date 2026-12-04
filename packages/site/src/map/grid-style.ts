@@ -3,6 +3,7 @@
 import type { LayerSpecification } from "maplibre-gl";
 import { formatDate } from "../lib/format.ts";
 import { escapeHtml } from "./escape.ts";
+import { LAYERS, SOURCE_ID } from "./layers.ts";
 
 export const GRID_SOURCE = "grid";
 /** tippecanoe's layer name (-l power). */
@@ -56,6 +57,18 @@ export function gridLayers(): LayerSpecification[] {
       },
     },
   ] as LayerSpecification[];
+}
+
+/**
+ * The layer the grid's layers go below: the basemap's first symbol layer (its labels), so the grid draws over roads,
+ * railways and boundaries and under every label; in a basemap without labels, the lowest data layer, the incident
+ * clusters (T5.4's badges go above the grid too). Symbol layers of our own sources never count as the basemap's.
+ */
+export function gridBeforeLayer(layers: readonly { id: string; type: string; source?: unknown }[]): string | undefined {
+  const ours = new Set<unknown>([SOURCE_ID, GRID_SOURCE]);
+  const label = layers.find((l) => l.type === "symbol" && !ours.has(l.source));
+  if (label) return label.id;
+  return layers.find((l) => l.id === LAYERS.clusters)?.id;
 }
 
 /** The ODbL credit the attribution and the key show while the layer is on, with the grid's date. Markup is escaped. */

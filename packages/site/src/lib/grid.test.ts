@@ -35,4 +35,7 @@ test("readGridInfo gives undefined for a missing manifest, a missing file or a w
 test("readGridInfo gives undefined for a manifest naming another file or no date", () => {
   assert.equal(readGridInfo(publicDir({ "manifest.json": manifest({ file: "../secret.pmtiles" }), [FILE]: "0123456789" }), "/"), undefined);
   assert.equal(readGridInfo(publicDir({ "manifest.json": manifest({ asOf: "soon" }), [FILE]: "0123456789" }), "/"), undefined);
+  assert.equal(readGridInfo(publicDir({ "manifest.json": manifest({ asOf: "2026-02-30" }), [FILE]: "0123456789" }), "/"), undefined);
+  const impossible = "power-2026-13-01.pmtiles";
+  assert.equal(readGridInfo(publicDir({ "manifest.json": manifest({ file: impossible }), [impossible]: "0123456789" }), "/"), undefined);
 });

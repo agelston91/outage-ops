@@ -4,10 +4,9 @@ import { addProtocol } from "maplibre-gl";
 import type { Map as MapLibreMap } from "maplibre-gl";
 import { Protocol } from "pmtiles";
 import type { GridInfo } from "./config.ts";
-import { GRID_COLOURS, GRID_LAYER_IDS, GRID_SOURCE, GRID_SQUARE_ICON, gridAttribution, gridLayers } from "./grid-style.ts";
-import { LAYERS, SOURCE_ID } from "./layers.ts";
+import { GRID_COLOURS, GRID_LAYER_IDS, GRID_SOURCE, GRID_SQUARE_ICON, gridAttribution, gridBeforeLayer, gridLayers } from "./grid-style.ts";
 
-let registered = false;
+let protocol: Protocol | undefined;
 
 /** A small grey square with a white edge, drawn at twice its size: substations and plants, never circles like outages. */
 function squareIcon(): { width: number; height: number; data: Uint8Array } {
@@ -24,30 +23,38 @@ function squareIcon(): { width: number; height: number; data: Uint8Array } {
   return { width: size, height: size, data };
 }
 
-/**
- * Where the grid goes: below the basemap's first symbol layer (its labels), or, in a basemap without labels, below
- * the lowest data layer, so the outage dots (and T5.4's badges) always draw over it.
- */
-function beforeLayer(map: MapLibreMap): string | undefined {
-  const layers = map.getStyle().layers ?? [];
-  const ours = new Set<string>([SOURCE_ID, GRID_SOURCE]);
-  const label = layers.find((l) => l.type === "symbol" && !("source" in l && typeof l.source === "string" && ours.has(l.source)));
-  if (label) return label.id;
-  return layers.find((l) => l.id === LAYERS.clusters)?.id;
+/** Takes the grid's layers and source off the map. */
+function removeGrid(map: MapLibreMap): void {
+  for (const id of Object.values(GRID_LAYER_IDS)) if (map.getLayer(id)) map.removeLayer(id);
+  if (map.getSource(GRID_SOURCE)) map.removeSource(GRID_SOURCE);
 }
 
-/** Adds the grid's source and layers once, with its credit in the map's attribution. */
-export async function addGrid(map: MapLibreMap, grid: GridInfo): Promise<void> {
-  if (!registered) {
-    addProtocol("pmtiles", new Protocol().tile);
-    registered = true;
+/**
+ * Adds the grid's source and layers once, with its credit in the map's attribution. When the file can't be read (a
+ * network error, a bad range), the grid comes off the map, so turning it on again tries again, and `onError` tells
+ * the page.
+ */
+export async function addGrid(map: MapLibreMap, grid: GridInfo, onError?: () => void): Promise<void> {
+  if (!protocol) {
+    protocol = new Protocol();
+    addProtocol("pmtiles", protocol.tile);
   }
   if (map.getSource(GRID_SOURCE)) return;
   const url = new URL(grid.url, document.baseURI).href;
   map.addSource(GRID_SOURCE, { type: "vector", url: `pmtiles://${url}`, attribution: gridAttribution(grid.asOf) });
   if (!map.hasImage(GRID_SQUARE_ICON)) map.addImage(GRID_SQUARE_ICON, squareIcon(), { pixelRatio: 2 });
-  const before = beforeLayer(map);
+  const before = gridBeforeLayer(map.getStyle().layers ?? []);
   for (const layer of gridLayers()) map.addLayer(layer, before);
+  const failed = (e: { sourceId?: string; error?: unknown }) => {
+    if (e.sourceId !== GRID_SOURCE || !map.getSource(GRID_SOURCE)) return;
+    map.off("error", failed);
+    removeGrid(map);
+    // PMTiles keeps a file's failed header for good: forget the file, so the next try fetches it again.
+    protocol?.tiles.delete(url);
+    console.error("The power grid could not load", e.error);
+    onError?.();
+  };
+  map.on("error", failed);
 }
 
 /**
