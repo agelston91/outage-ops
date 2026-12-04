@@ -1,6 +1,7 @@
 // The queue down the side: one row per candidate, the current one marked as such, flagged and marked rows shown.
 import { useEffect, useRef } from "react";
 import type { QueueItem } from "@oo/schema";
+import { MT_LABEL } from "./English.tsx";
 
 type Props = { items: QueueItem[]; index: number; marked: { has(qid: string): boolean }; onPick: (index: number) => void };
 
@@ -25,7 +26,16 @@ export function QueueList({ items, index, marked, onPick }: Props) {
                 {marked.has(q.qid) ? "✓" : ""}
                 {q.flags.length ? "!" : ""}
               </span>
-              <span className="row-title">{q.articles[0]?.title}</span>
+              {/* A headline in another language shows its English, labelled, with the original in the title attribute. */}
+              <span className="row-title" title={typeof q.articles[0]?.title_en === "string" ? q.articles[0]?.title : undefined}>
+                {q.articles[0]?.title_en ?? q.articles[0]?.title}
+                {typeof q.articles[0]?.title_en === "string" ? (
+                  <>
+                    {" "}
+                    <span className="row-mt">{MT_LABEL}</span>
+                  </>
+                ) : null}
+              </span>
               <span className="sr-only">
                 {marked.has(q.qid) ? ", marked" : ""}
                 {q.flags.length ? `, flagged: ${q.flags.join(", ")}` : ""}

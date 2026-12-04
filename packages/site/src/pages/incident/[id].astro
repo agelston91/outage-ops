@@ -47,7 +47,7 @@ const keptPath = incident.merged_into ? `incident/${incident.merged_into}/` : un
           <time datetime={incident.date}>{view.dateText}</time>, {view.placeText}
         </p>
         <h1>{view.title}</h1>
-        {view.titleEn && <p class="lede" lang="en">In English: {view.titleEn}</p>}
+        {view.titleEn && <p class="lede" lang="en">In English (machine translation): {view.titleEn}</p>}
         <p><a class="button-secondary" href={view.mapHref}>Show on map</a></p>
 
         <dl class="facts">

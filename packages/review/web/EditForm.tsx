@@ -10,7 +10,11 @@ import { agentsFor, canKeepPin, formFrom, inputFrom, isDraftPin, placeErrors, pl
 import type { CountChoice, CountField, FormReference, FormState, PointText } from "./form.ts";
 import { PinMap } from "./PinMap.tsx";
 
-type Props = { draft: IncidentInput; reference: FormReference; mapStyle: string; busy: boolean; onApprove: (input: IncidentInput) => void; onCancel: () => void };
+/** What the form does, in its words: approve a card (the default), or save a correction of a published incident (T4.4). */
+export type FormWords = { heading: string; button: string; verb: string; refused: string };
+const APPROVE: FormWords = { heading: "Edit, then approve", button: "Approve with these changes", verb: "approves", refused: "Not approved" };
+
+type Props = { draft: IncidentInput; reference: FormReference; mapStyle: string; busy: boolean; onApprove: (input: IncidentInput) => void; onCancel: () => void; words?: FormWords };
 
 /**
  * After an approve refused by a click, clicks in the form do nothing for this long: a double click's second click,
@@ -40,7 +44,7 @@ function CountInput({ label, name, field, onChange }: { label: string; name: str
   );
 }
 
-export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel }: Props) {
+export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel, words = APPROVE }: Props) {
   const [form, setForm] = useState<FormState>(() => formFrom(draft));
   const [errors, setErrors] = useState<string[]>([]);
   const [point, setPoint] = useState<PointText>(() => ({ lat: draft.geo ? String(draft.geo.lat) : "", lon: draft.geo ? String(draft.geo.lon) : "" }));
@@ -140,7 +144,7 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
     // No submit button, so a plain Enter in a field never approves (the browser's implicit submission).
     <form
       className="edit"
-      aria-label="Edit, then approve"
+      aria-label={words.heading}
       ref={self}
       tabIndex={-1}
       onSubmit={(e) => e.preventDefault()}
@@ -151,7 +155,7 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
         }
       }}
     >
-      <h3>Edit, then approve</h3>
+      <h3>{words.heading}</h3>
       {errors.length ? (
         <div className="warning" role="alert" ref={alert}>
           <ul>
@@ -166,7 +170,7 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
           ) : null}
         </div>
       ) : pinKept ? (
-        <p className="meta">The pin stays where it is. Ctrl+Enter approves.</p>
+        <p className="meta">The pin stays where it is. Ctrl+Enter {words.verb}.</p>
       ) : null}
 
       <label className="wide">
@@ -323,13 +327,13 @@ export function EditForm({ draft, reference, mapStyle, busy, onApprove, onCancel
 
       <p className="actions">
         <button type="button" onClick={() => submit(false)} disabled={busy}>
-          Approve with these changes
+          {words.button}
         </button>{" "}
         <button type="button" onClick={onCancel}>
           Cancel
         </button>{" "}
-        <span className="meta">Ctrl+Enter approves, Esc cancels.</span>
-        {errors.length ? <span className="meta"> Not approved: the reasons are at the top of the form.</span> : null}
+        <span className="meta">Ctrl+Enter {words.verb}, Esc cancels.</span>
+        {errors.length ? <span className="meta"> {words.refused}: the reasons are at the top of the form.</span> : null}
       </p>
     </form>
   );

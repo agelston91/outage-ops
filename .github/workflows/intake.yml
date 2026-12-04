@@ -6,8 +6,10 @@ name: Intake
 # (--catch-up, at most three days), which is safe because runs skip every link already met. Two jobs: "intake" runs
 # the dependencies' code and reads untrusted pages, so its token can only read; it hands its queue, rejected and run
 # files to "commit", which runs no npm code, checks they are only those files, and pushes them to main as
-# outage-ops-bot. GitHub switches this schedule off after 60 days without activity in the repository; the runbook
-# says how to switch it back on.
+# outage-ops-bot. Readers' tips (open issues labelled tip, from the tip form) are read as one more source; the intake
+# job can only read issues, and hands over each tip's answer, issue numbers and fixed kinds only, which the commit job
+# posts once its push has landed. GitHub switches this schedule off after 60 days without activity in the repository;
+# the runbook says how to switch it back on.
 on:
   schedule:
     - cron: "23 */6 * * *"
@@ -33,6 +35,8 @@ jobs:
     timeout-minutes: 60
     permissions:
       contents: read
+      # The readers' tips; the commit job answers them.
+      issues: read
     outputs:
       # The name of this attempt's files for the commit job; empty when the intake never ran.
       artifact: ${{ steps.package.outputs.artifact }}
@@ -77,11 +81,13 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           SINCE: ${{ inputs.since || '7h' }}
+          # This job's token, which can only read: the tips are open issues labelled tip.
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           # The report prints headlines and links from the news: no line of it may run as a workflow command.
           token="$(openssl rand -hex 16)"
           echo "::stop-commands::${token}"
-          npm run --silent intake -- --since "${SINCE}" --catch-up --max-minutes 30 2>&1 | tee intake.txt
+          npm run --silent intake -- --since "${SINCE}" --catch-up --max-minutes 30 --tips handoff/tips.json 2>&1 | tee intake.txt
           status="${PIPESTATUS[0]}"
           echo "::${token}::"
           exit "${status}"
@@ -99,7 +105,8 @@ jobs:
         run: |
           mkdir -p handoff
           git rev-parse HEAD > handoff/base
-          for dir in data/queue data/rejected data/runs; do
+          # data/leads: the Eaton leads' state lines (T5.6); its local/ stubs are git-ignored, so git add leaves them out.
+          for dir in data/queue data/rejected data/runs data/leads; do
             if [ -e "$dir" ]; then git add "$dir"; fi
           done
           git diff --cached --no-renames --binary > handoff/intake.patch
@@ -127,6 +134,8 @@ jobs:
     timeout-minutes: 10
     permissions:
       contents: write
+      # To answer the readers' tips, after the push.
+      issues: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -158,7 +167,7 @@ jobs:
             exit 1
           fi
           only_intake_files() {
-            if git diff --no-renames --name-only "$1" HEAD | grep -Ev '^data/(queue|rejected|runs)/'; then return 1; fi
+            if git diff --no-renames --name-only "$1" HEAD | grep -Ev '^data/(queue|rejected|runs)/|^data/leads/[^/]+\.jsonl$'; then return 1; fi
             if git diff --no-renames --raw "$1" HEAD | awk '{ print $2 }' | grep -Ev '^100644$'; then return 1; fi
             return 0
           }
@@ -168,13 +177,14 @@ jobs:
           git apply --index handoff/intake.patch
           git -c core.hooksPath=/dev/null commit --quiet -m "${message}"
           if ! only_intake_files "${base}"; then
-            echo "::error::The intake job's files reach outside data/queue, data/rejected and data/runs, or aren't plain files; nothing was pushed."
+            echo "::error::The intake job's files reach outside data/queue, data/rejected, data/runs and data/leads/*.jsonl, or aren't plain files; nothing was pushed."
             exit 1
           fi
           intake_commit="$(git rev-parse HEAD)"
-          # A queue file a reviewer decided, and so deleted, while this run added an article to it: the decision
-          # stands. When every conflict of the rebase is one of those, keep_decisions keeps the deletions and carries
-          # on, and the summary lists the articles this run had added to them. Any other conflict stops the rebase.
+          # A queue file a reviewer decided, and so deleted, while this run changed it (an article added, or English
+          # filled in): the decision stands. When every conflict of the rebase is one of those, keep_decisions keeps the
+          # deletions and carries on, and the summary lists the articles this run had added to them. Any other conflict
+          # stops the rebase.
           # The rebase runs without rename detection: an approved item's incident shares most of a large queue file's
           # lines, and taken for a rename, the deletion would become a conflict in the incident file (or a clean merge
           # of this run's article into it) instead of the delete the reviewer made.
@@ -193,17 +203,19 @@ jobs:
             GIT_EDITOR=true git -c core.hooksPath=/dev/null rebase --continue > /dev/null || return 1
             decided+=("${kept[@]}")
           }
+          # An item can be changed by English alone (translate:queue filling in what was unchecked): only the links of
+          # articles this run added are lost, so only those are listed.
           report_decided() {
             [ "${#decided[@]}" -gt 0 ] || return 0
-            echo "::warning::A reviewer decided ${#decided[@]} queue item(s) while this run added articles to them; the decisions stand (see the summary)."
+            echo "::warning::A reviewer decided ${#decided[@]} queue item(s) that this run changed meanwhile (an article added, or English filled in); the decisions stand (see the summary)."
             {
               echo
-              echo "### Added to queue items a reviewer had decided meanwhile"
+              echo "### Queue items a reviewer decided that this run changed meanwhile"
               echo
-              echo "The decisions stand, so these articles are in no incident, queue file or rejected log:"
+              echo "The decisions stand. Under each item are the articles this run added to it, now in no incident, queue file or rejected log; an item with none listed only had its English filled in, and nothing is lost:"
               echo
               for path in "${decided[@]}"; do
-                echo "    ${path}"
+                echo "    ${path}: changed by this run"
                 git show --format= "${intake_commit}" -- "${path}" | sed -nE 's/^[+] +"url": "(.*)",?$/      \1/p' | sort -u
               done
             } >> "$GITHUB_STEP_SUMMARY"
@@ -243,3 +255,51 @@ jobs:
             git show --format= HEAD -- data/runs | sed 's/^/    /'
           } >> "$GITHUB_STEP_SUMMARY"
           exit 1
+      - name: Answer the readers' tips
+        # Only once the push has landed (this step runs after the commit step succeeded), so "queued" is true. The
+        # intake job's file names issues and kinds only, from a job that ran third-party code: the words are these, and
+        # only an open issue labelled tip is answered, each at most once (a re-run finds it closed, or labelled
+        # needs-link). A failed answer is a warning: the next run answers the tip again ("known", if it was queued).
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          if [ ! -s handoff/tips.json ]; then
+            echo "No tips to answer."
+            exit 0
+          fi
+          # The words, as packages/pipeline/src/intake/tips.ts has them (TIP_REPLIES; intake-workflow.test.ts checks).
+          reply() {
+            case "$1" in
+              queued) echo "Thanks, queued for review." ;;
+              known) echo "Thanks: we have this story already (published, waiting for review, or looked at before), so there is nothing more to do." ;;
+              declined) echo "Thanks. Our automatic reader couldn't read this story, so a person will look at it here." ;;
+              needs_link) echo "Thanks! We need a link to a news story or a utility's report of the outage: please edit the issue and add it under Source link." ;;
+              stale) echo "Closing this tip: it has had no link for two weeks. Please file it again with a link to the story." ;;
+              *) return 1 ;;
+            esac
+          }
+          # needs_link and declined are labelled and stay open (asked once each); the others are closed.
+          answer() {
+            local issue="$1" kind="$2" body facts label=""
+            [[ "${issue}" =~ ^[1-9][0-9]{0,8}$ ]] || return 0
+            body="$(reply "${kind}")" || { echo "::warning::#${issue}: no answer for \"${kind}\"; skipped."; return 0; }
+            facts="$(gh api "repos/${REPO}/issues/${issue}" --jq '[.state, (.pull_request != null), ([.labels[].name] | index("tip") != null), ([.labels[].name] | index("needs-link") != null), ([.labels[].name] | index("needs-person") != null)] | map(tostring) | join(" ")')" || return 1
+            read -r state pull tip asked person <<< "${facts}"
+            if [ "${state}" != "open" ] || [ "${pull}" != "false" ] || [ "${tip}" != "true" ]; then return 0; fi
+            if [ "${kind}" = "needs_link" ] && [ "${asked}" = "true" ]; then return 0; fi
+            if [ "${kind}" = "declined" ] && [ "${person}" = "true" ]; then return 0; fi
+            gh api --silent "repos/${REPO}/issues/${issue}/comments" -f body="${body}" || return 1
+            case "${kind}" in
+              needs_link) label="needs-link" ;;
+              declined) label="needs-person" ;;
+              queued) label="queued" ;;
+            esac
+            if [ -n "${label}" ]; then gh api --silent "repos/${REPO}/issues/${issue}/labels" -f "labels[]=${label}" || return 1; fi
+            if [ "${kind}" = "needs_link" ] || [ "${kind}" = "declined" ]; then return 0; fi
+            gh api --silent -X PATCH "repos/${REPO}/issues/${issue}" -f state=closed -f state_reason=completed || return 1
+          }
+          jq -r '.[] | select((.issue | type) == "number" and .issue == (.issue | floor) and .issue > 0 and .issue < 1e9 and (.kind | IN("queued", "known", "declined", "needs_link", "stale"))) | "\(.issue) \(.kind)"' handoff/tips.json |
+            while read -r issue kind; do
+              answer "${issue}" "${kind}" || echo "::warning::Couldn't answer tip #${issue}; the next run will."
+            done

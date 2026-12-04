@@ -33,6 +33,14 @@ function countTable(title: string, counts: Map<string, number>, sortByCount = tr
 export function renderReport(input: ReportInput): string {
   const { summary: s, placed, merges, ref } = input;
   const published = placed.filter((p) => p.incident.status === "published");
+  const byId = new Map(placed.map((p) => [p.incident.id, p.incident]));
+  /** A group whose kept row a line retracted or merged: its duplicates went with it. */
+  const keptNote = (keep: string) => {
+    const k = byId.get(keep);
+    if (k?.status === "retracted") return " (that row retracted, and its duplicates with it)";
+    if (k?.status === "merged") return ` (that row merged into ${k.merged_into}, and its duplicates with it)`;
+    return "";
+  };
   const out: string[] = [
     "# CS1 archive migration report",
     "",
@@ -47,6 +55,8 @@ export function renderReport(input: ReportInput): string {
     `| Archive rows | ${s.rows} |`,
     `| Published incidents | ${s.published} |`,
     `| Merged into another row | ${s.merged} |`,
+    // Retracted rows (T4.4): a line's, or a duplicate's whose row was retracted. Shown once there are any.
+    ...(s.retracted ? [`| Retracted | ${s.retracted} |`] : []),
     `| Placed at a city | ${s.byPrecision.city} (${pct(s.byPrecision.city, s.published)} of published) |`,
     `| Placed at a region only | ${s.byPrecision.region} |`,
     `| Placed at a country only | ${s.byPrecision.country} |`,
@@ -59,7 +69,7 @@ export function renderReport(input: ReportInput): string {
     "",
     "### Merged automatically (same link, date, animal and city)",
     "",
-    ...(merges.length ? merges.map((g) => `- ${g.merge.join(", ")} → ${g.keep}`) : ["None."]),
+    ...(merges.length ? merges.map((g) => `- ${g.merge.join(", ")} → ${g.keep}${keptNote(g.keep)}`) : ["None."]),
     "",
     `### Links cited by more than one row (${input.sharedLinks.length}), for a person to check`,
     "",
@@ -84,7 +94,8 @@ export function renderReport(input: ReportInput): string {
     ...(corrected.length
       ? corrected.map((p) => {
           const changes = p.corrected.map((c) => `${c.field} ${cell(shown(c.from))} → ${cell(shown(c.to))}`).join("; ");
-          return `- ${p.incident.id}: ${changes} (${[...new Set(p.corrected.map((c) => c.source))].join(", ")})`;
+          const sources = [...new Set(p.corrected.map((c) => c.source).filter(Boolean))];
+          return `- ${p.incident.id}: ${changes}${sources.length ? ` (${sources.join(", ")})` : ""}`;
         })
       : ["None."]),
     "",

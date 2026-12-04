@@ -139,7 +139,7 @@ test("a queue file the reviewer decided while intake added to it: the decision s
   assert.equal(await publish([], deps), 0, printed.join("\n"));
   assert.equal(onOrigin(w, "data/queue/q-0000000001.json"), undefined);
   assert.match(onOrigin(w, "data/rejected/2026-12.jsonl") ?? "", /"reason":"not_outage"/);
-  const warning = printed.findIndex((l) => l.startsWith("warning: intake added articles to 1 queue item(s)"));
+  const warning = printed.findIndex((l) => l.startsWith("warning: intake changed 1 queue item(s) after you decided them"));
   assert.ok(warning >= 0, printed.join("\n"));
   assert.deepEqual(printed.slice(warning + 1, warning + 3), ["  data/queue/q-0000000001.json", "    https://a.example.com/late"]);
   assert.equal(w.s.git(w.reviewer, "status", "--porcelain").trim(), "");
@@ -221,7 +221,7 @@ test("an approved item with many articles is a decided queue file, not a rename 
   assert.equal(await publish([], deps), 0, printed.join("\n"));
   assert.equal(onOrigin(w, path), undefined);
   assert.equal(onOrigin(w, incidentPath), incident, "the incident as the reviewer wrote it, with nothing of intake's merged in");
-  const warning = printed.findIndex((l) => l.startsWith("warning: intake added articles to 1 queue item(s)"));
+  const warning = printed.findIndex((l) => l.startsWith("warning: intake changed 1 queue item(s) after you decided them"));
   assert.ok(warning >= 0, printed.join("\n"));
   assert.deepEqual(printed.slice(warning + 1, warning + 3), [`  ${path}`, "    https://late.example.com/storm"]);
 });
@@ -429,6 +429,25 @@ test("with two unpushed commits, the advice names a queue file the earlier one d
   const advice = printed.at(-1) ?? "";
   assert.ok(advice.includes("git rm data/queue/q-0000000001.json when the rebase stops on it (your decisions stand)"), advice);
   assert.ok(advice.includes(`fix ${INCIDENT} and git add it`), advice);
+});
+
+test("with two unpushed commits, the advice also names a queue file the later one decided, when the rebase stops in the earlier", async () => {
+  const w = world();
+  // An earlier publish's commit that never got pushed changed the incident; this publish decides a card.
+  w.s.write(w.reviewer, INCIDENT, '{\n  "title": "Squirrel cuts power to 1,200"\n}\n');
+  w.s.git(w.reviewer, "add", "--all", "data");
+  w.s.git(w.reviewer, "commit", "--quiet", "-m", "Publish: earlier");
+  // Meanwhile intake added to that card, and the incident changed on main too.
+  w.intake(() => {
+    w.s.write(w.bot, "data/queue/q-0000000001.json", queueItem("q-0000000001", ["https://a.example.com/1", "https://a.example.com/late"]));
+    w.s.write(w.bot, INCIDENT, '{\n  "title": "Squirrel cuts power to 900"\n}\n');
+  });
+  decide(w, "q-0000000001", '{"url":"https://a.example.com/1","reason":"not_outage"}');
+  const { deps, printed } = using(w);
+  assert.equal(await publish([], deps), 1);
+  const advice = printed.at(-1) ?? "";
+  assert.ok(advice.includes(`fix ${INCIDENT} and git add it`), advice);
+  assert.ok(advice.includes("git rm data/queue/q-0000000001.json when the rebase stops on it (your decisions stand)"), advice);
 });
 
 test("a decided queue file left unmerged by a pull's autostash is named with git rm, which keeps the decision", async () => {

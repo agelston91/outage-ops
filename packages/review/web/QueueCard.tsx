@@ -6,6 +6,8 @@ import { useEffect, useRef } from "react";
 import type { ReactNode } from "react";
 import type { QueueItem } from "@oo/schema";
 import { viaGroup } from "../shared/input.ts";
+import { English, MachineTranslated } from "./English.tsx";
+import { copyOf, unread } from "./leads.ts";
 import { nearNotes, placeNotes } from "./place.ts";
 
 /** http(s) links only: a link from a feed could be javascript:. */
@@ -41,8 +43,16 @@ export function QueueCard({ item, marked, children }: { item: QueueItem & { near
           {viaGroup(item)} · queued {item.created.slice(0, 10)} · {item.qid}
           {marked ? <span className="badge marked">marked</span> : null}
         </p>
-        <h2 id="card-title">{item.articles[0]?.title}</h2>
+        <h2 id="card-title">
+          <English en={item.articles[0]?.title_en} original={item.articles[0]?.title ?? ""} />
+        </h2>
       </header>
+
+      {unread(item) ? (
+        <p className="warning lead-unread" role="note">
+          Not read by the model: check every field against the copy{copyOf(item) ? " (O opens it)" : ""}, and take every fact from it.
+        </p>
+      ) : null}
 
       {lacks.length > 0 ? (
         <p className="warning" role="note">
@@ -76,22 +86,36 @@ export function QueueCard({ item, marked, children }: { item: QueueItem & { near
             <li key={a.canonical}>
               {safeHref(a.url) ? (
                 <a href={safeHref(a.url)} target="_blank" rel="noopener noreferrer">
-                  {a.title}
+                  {a.title_en ?? a.title}
                 </a>
               ) : (
-                a.title
+                (a.title_en ?? a.title)
               )}
+              {typeof a.title_en === "string" ? (
+                <>
+                  {" "}
+                  <MachineTranslated /> <span className="original">{a.title}</span>
+                </>
+              ) : null}
               <span className="meta">
                 {" "}
                 · {a.publisher ?? new URL(a.canonical).hostname} · {a.published ? a.published.slice(0, 16).replace("T", " ") : "undated"} · {a.via}
               </span>
+              {a.archive?.url && /^https:\/\//i.test(a.archive.url) ? (
+                <>
+                  {" "}
+                  <a href={a.archive.url} target="_blank" rel="noopener noreferrer">
+                    Wayback copy
+                  </a>
+                </>
+              ) : null}
             </li>
           ))}
         </ol>
       </section>
 
       <section aria-labelledby="h-read">
-        <h3 id="h-read">What the model read</h3>
+        <h3 id="h-read">{unread(item) ? "From the lead, unchecked" : "What the model read"}</h3>
         <dl className="facts">
           <dt>Outage report</dt>
           <dd>
@@ -127,7 +151,7 @@ export function QueueCard({ item, marked, children }: { item: QueueItem & { near
           <ul className="evidence" aria-label="Evidence quotes (never published)">
             {e.evidence.map((quote) => (
               <li key={quote}>
-                <q>{quote}</q>
+                <English en={e.evidence_en?.[quote]} original={quote} wrap={(text) => <q>{text}</q>} />
               </li>
             ))}
           </ul>

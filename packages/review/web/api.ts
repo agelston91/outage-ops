@@ -1,6 +1,6 @@
 // The desk's server, from the page. Same origin only; writes send JSON, which the server insists on. Every decision
 // names the version of the card it was made on, and the server refuses it (409) when the card has changed since.
-import type { IncidentInput } from "@oo/schema";
+import type { Incident, IncidentInput } from "@oo/schema";
 import type { QueueEntry } from "../shared/input.ts";
 import type { FormReference } from "./form.ts";
 
@@ -41,19 +41,33 @@ const post = (body: unknown): RequestInit => ({ method: "POST", body: JSON.strin
 
 /** The desk's own facts; `data` names the folder it reviews, and whether that is a copy of the repo's data. */
 export const getMeta = async () => {
-  const meta = await call<{ reviewer: string; reasons: string[]; mapStyle: string; desk?: string; data?: { dir: string; copy: boolean } }>("/api/meta");
+  const meta = await call<{ reviewer: string; reasons: string[]; mapStyle: string; desk?: string; data?: { dir: string; copy: boolean }; openWork?: number }>("/api/meta");
   deskId = meta.desk;
   return meta;
 };
 export const getQueue = () => call<QueueEntry[]>("/api/queue");
+/** L (T5.6): the newest archive-only lead, released as a card; a 409 says why it was held. */
+export const releaseLead = () => call<QueueEntry>("/api/leads/release", post({}));
 export const approve = (card: QueueEntry, incident: IncidentInput, seconds: number) =>
   call<{ id: string }>(`/api/queue/${card.qid}/approve`, post({ incident, seconds, version: card.version }));
 export const reject = (card: QueueEntry, reason: string, seconds: number) => call<void>(`/api/queue/${card.qid}/reject`, post({ reason, seconds, version: card.version }));
 export const rejectMany = (cards: { qid: string; version: string; seconds: number }[], reason: string) => call<void>("/api/queue/reject", post({ items: cards, reason }));
 
 /** A published incident as the merge list shows it (GET /api/incidents/near). */
-export type NearIncident = { id: string; km: number; date: string; title: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
+export type NearIncident = { id: string; km: number; date: string; title: string; title_en?: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
 
 export const getReference = () => call<FormReference>("/api/reference");
 export const getNear = (lat: number, lon: number, date: string) => call<NearIncident[]>(`/api/incidents/near?lat=${lat}&lon=${lon}&date=${encodeURIComponent(date)}`);
-export const merge = (card: QueueEntry, into: string, seconds: number) => call<{ id: string }>(`/api/queue/${card.qid}/merge`, post({ into, seconds, version: card.version }));
+/** `title`: an unread lead's headline, typed from its copy (T5.6). */
+export const merge = (card: QueueEntry, into: string, seconds: number, title?: string) =>
+  call<{ id: string }>(`/api/queue/${card.qid}/merge`, post({ into, seconds, version: card.version, ...(title === undefined ? {} : { title }) }));
+
+/** A published incident as P's search lists it (GET /api/incidents/search, T4.4). */
+export type SearchHit = { id: string; date: string; title: string; title_en?: string; place: string; cause: string };
+export const searchIncidents = (q: string) => call<SearchHit[]>(`/api/incidents/search?q=${encodeURIComponent(q)}`);
+/** An incident with its file's version, which a correction or retraction sends back (a file changed since is a 409). */
+export const getIncident = (id: string) => call<{ incident: Incident; version: string }>(`/api/incidents/${encodeURIComponent(id)}`);
+/** Corrects a published incident; an archive row's correction names its source and a note. Answers the fields changed. */
+export const correctIncident = (id: string, input: IncidentInput, fix: { version: string; seconds: number; source?: string; note?: string }) =>
+  call<{ changed: string[] }>(`/api/incidents/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify({ input, ...fix }) });
+export const retractIncident = (id: string, reason: string, fix: { version: string; seconds: number; source?: string }) => call<void>(`/api/incidents/${encodeURIComponent(id)}/retract`, post({ reason, ...fix }));

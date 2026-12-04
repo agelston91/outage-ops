@@ -1,0 +1,93 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nacionale.com/en/articles/can-animal-cause-power-outage-towson-bge-wildlife-substation-squirrel",
+      "published": "2026-12-03T16:42:26Z",
+      "publisher": "nacionale.com",
+      "title": "BGE blames wildlife for Towson outage: how that happens - Nacionale",
+      "url": "https://www.nacionale.com/en/articles/can-animal-cause-power-outage-towson-bge-wildlife-substation-squirrel",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ground.news/article/power-outage-disrupts-towson-university-local-schools-and-morning-traffic-in-baltimore-county",
+      "published": "2026-12-04T00:09:51Z",
+      "publisher": "ground.news",
+      "title": "Failed Transformer Led to Massive Power Outage in North Baltimore County - Ground News",
+      "url": "https://ground.news/article/power-outage-disrupts-towson-university-local-schools-and-morning-traffic-in-baltimore-county",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wbal.com/failed-transformer-led-to-massive-power-outage-in-north-baltimore-county",
+      "published": "2026-12-04T03:15:59Z",
+      "publisher": "wbal.com",
+      "title": "Failed transformer led to massive power outage in north Baltimore County - WBAL Radio",
+      "url": "https://www.wbal.com/failed-transformer-led-to-massive-power-outage-in-north-baltimore-county",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wbaltv.com/article/north-baltimore-county-power-outage-transformer-failure/74600359",
+      "published": "2026-12-04T03:54:32Z",
+      "publisher": "wbaltv.com",
+      "title": "Failed transformer led to massive power outage in north Baltimore County - WBAL-TV",
+      "url": "https://www.wbaltv.com/article/north-baltimore-county-power-outage-transformer-failure/74600359",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands experienced a power outage Thursday morning in North Baltimore County",
+      "restored service before 9 a.m. and says wildlife likely caused the equipment failure",
+      "BGE blames wildlife for Towson outage: how that happens"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Towson",
+      "country": "US",
+      "region": "MD"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4371582,
+        "lat": 39.4015,
+        "lon": -76.60191,
+        "name": "Towson",
+        "population": 55197,
+        "region": "Maryland"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4371582,
+      "lat": 39.4015,
+      "lon": -76.60191,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-31d7dba0d9"
+}

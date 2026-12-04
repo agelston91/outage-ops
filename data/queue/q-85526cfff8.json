@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/player/play/video/9.7445419",
+      "published": "2026-12-03T09:20:48Z",
+      "publisher": "cbc.ca",
+      "title": "Rankin Inlet, Nunavut, facing yet another power outage | CBC.ca",
+      "url": "https://www.cbc.ca/player/play/video/9.7445419",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/power-restored-again-in-rankin-inlet-with-no-need-for-rotating-blackouts-says-qulliq-energy-9.7445109",
+      "published": "2026-12-03T09:40:13Z",
+      "publisher": "cbc.ca",
+      "title": "Power restored, again, in Rankin Inlet with no need for rotating blackouts, says Qulliq Energy - CBC",
+      "url": "https://www.cbc.ca/news/canada/north/power-restored-again-in-rankin-inlet-with-no-need-for-rotating-blackouts-says-qulliq-energy-9.7445109",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Rankin Inlet, Nunavut, facing yet another power outage",
+      "Power restored, again, in Rankin Inlet with no need for rotating blackouts"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rankin Inlet",
+      "country": "CA",
+      "region": "NU"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6116548,
+        "lat": 62.80906,
+        "lon": -92.08534,
+        "name": "Rankin Inlet",
+        "population": 2975,
+        "region": "Nunavut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6116548,
+      "lat": 62.80906,
+      "lon": -92.08534,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-85526cfff8"
+}

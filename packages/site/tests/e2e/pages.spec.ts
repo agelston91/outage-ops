@@ -72,7 +72,9 @@ test("a headline that is markup shows as text and runs nothing", { tag: "@fixtur
   await expect(page.locator("dl.facts")).toContainText("<img src=x onerror=alert(2)> Test fixture");
   await expect(page.locator("ol.sources")).toContainText("<b onmouseover=alert(3)>A balloon in the lines</b>");
   await expect(page.locator("ol.sources")).toContainText('Example "News" & Co');
-  await expect(page.locator('main img[src="x"], main b[onmouseover], main script')).toHaveCount(0);
+  // Its English (T4.1b), labelled as a machine translation, and text too.
+  await expect(page.locator("p.lede[lang=en]")).toHaveText("In English (machine translation): <i onclick=alert(4)>A balloon</i> & the lines");
+  await expect(page.locator('main img[src="x"], main b[onmouseover], main i[onclick], main script')).toHaveCount(0);
   await expect(page).toHaveTitle("<script>alert(1)</script> | Outage Ops");
   await page.goto(`./?q=${encodeURIComponent("<script>")}`);
   await expect(page.locator(".incident-table tbody")).toContainText("<script>alert(1)</script>");
@@ -82,6 +84,7 @@ test("a headline that is markup shows as text and runs nothing", { tag: "@fixtur
 
 test("a source CyberSquirrel1 never saved shows its code: Not yet saved", { tag: "@fixture" }, async ({ page }) => {
   await page.goto("incident/cs1-0001/");
+  await expect(page.getByText("In English (machine translation)")).toHaveCount(0);
   await expect(page.locator("ol.sources")).toContainText("Wayback Machine: Not yet saved");
 });
 

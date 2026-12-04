@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wwlp.com/news/local-news/hampden-county/ludlow-police-investigating-crash-that-downed-power-line-left-hundreds-without-power",
+      "published": "2026-12-04T03:05:45Z",
+      "publisher": "wwlp.com",
+      "title": "Ludlow police investigating crash that downed power line, left hundreds without power",
+      "url": "https://www.wwlp.com/news/local-news/hampden-county/ludlow-police-investigating-crash-that-downed-power-line-left-hundreds-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=L99n8MVqoX0",
+      "published": "2026-12-04T03:26:01Z",
+      "publisher": "youtube.com",
+      "title": "Ludlow police investigating crash that downed power line, left hundreds without power",
+      "url": "https://www.youtube.com/watch?v=L99n8MVqoX0",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Ludlow police investigating crash that downed power line, left hundreds without power"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Ludlow",
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4942744,
+        "lat": 42.16009,
+        "lon": -72.47592,
+        "name": "Ludlow",
+        "population": 22201,
+        "region": "Massachusetts"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4942744,
+      "lat": 42.16009,
+      "lon": -72.47592,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cb816f2e8d"
+}

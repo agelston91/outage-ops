@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.montereyherald.com/2026/12/02/crash-causes-outages-across-seaside",
+      "published": "2026-12-03T10:23:29Z",
+      "publisher": "montereyherald.com",
+      "title": "Crash causes outages across Seaside - Monterey Herald",
+      "url": "https://www.montereyherald.com/2026/12/02/crash-causes-outages-across-seaside/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-04T08:05:35Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Crash causes outages across Seaside"
+    ],
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Seaside",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v1",
+      "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5394136,
+        "lat": 36.61107,
+        "lon": -121.85162,
+        "name": "Seaside",
+        "population": 33025,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5394136,
+      "lat": 36.61107,
+      "lon": -121.85162,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2cb58fe3e9"
+}

@@ -6,7 +6,7 @@ import { copyFileSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { stableJson } from "../../pipeline/src/json.ts";
-import { INCIDENTS, ITEMS } from "./fixtures.mjs";
+import { INCIDENTS, ITEMS, LEAD_STUB } from "./fixtures.mjs";
 
 const at = (p) => fileURLToPath(new URL(p, import.meta.url));
 export const E2E_DATA = at("../.e2e/data");
@@ -17,6 +17,10 @@ mkdirSync(join(E2E_DATA, "reference"), { recursive: true });
 for (const name of ["agents", "targets", "countries", "regions"]) copyFileSync(at(`../../../data/reference/${name}.json`), join(E2E_DATA, "reference", `${name}.json`));
 mkdirSync(join(E2E_DATA, "queue"));
 for (const q of Object.values(ITEMS)) writeFileSync(join(E2E_DATA, "queue", `${q.qid}.json`), stableJson(q));
+// An archive-only lead's stub, on this machine only, as L leaves it (T5.6). No lead line is waiting, so L itself is held
+// without opening any copy: the browser tests never reach the network.
+mkdirSync(join(E2E_DATA, "leads", "local"), { recursive: true });
+writeFileSync(join(E2E_DATA, "leads", "local", `${LEAD_STUB.qid}.json`), stableJson(LEAD_STUB));
 for (const i of INCIDENTS) {
   const [y, m] = i.date.split("-");
   mkdirSync(join(E2E_DATA, "incidents", y, m), { recursive: true });

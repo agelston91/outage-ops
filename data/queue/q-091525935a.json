@@ -23,6 +23,22 @@
       "title": "Transformer fire forces evacuation of courthouse, more than 3000 without power in Reno",
       "url": "https://www.youtube.com/watch?v=7TVj4Pb0qKg",
       "via": "rss"
+    },
+    {
+      "canonical": "https://foxreno.com/newsletter-daily/no-injuries-reported-after-transformer-fire-prompts-evacuation-at-reno-courthouse-washoe-county-sheriffs-office-wcso-city-of-reno-downtown-traffic-control-evacuations-ward-3-court-street-fire-residents-nv-energy",
+      "published": "2026-12-02T21:46:29Z",
+      "publisher": "foxreno.com",
+      "title": "No injuries reported after transformer fire prompts evacuation at Reno courthouse",
+      "url": "https://foxreno.com/newsletter-daily/no-injuries-reported-after-transformer-fire-prompts-evacuation-at-reno-courthouse-washoe-county-sheriffs-office-wcso-city-of-reno-downtown-traffic-control-evacuations-ward-3-court-street-fire-residents-nv-energy",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://mynews4.com/news/local/no-injuries-reported-after-transformer-fire-prompts-evacuation-at-reno-courthouse-washoe-county-sheriffs-office-wcso-city-of-reno-downtown-traffic-control-evacuations-ward-3-court-street-fire-residents-nv-energy",
+      "published": "2026-12-03T08:02:01Z",
+      "publisher": "mynews4.com",
+      "title": "No injuries reported after transformer fire prompts evacuation at Reno courthouse - KRNV",
+      "url": "https://mynews4.com/news/local/no-injuries-reported-after-transformer-fire-prompts-evacuation-at-reno-courthouse-washoe-county-sheriffs-office-wcso-city-of-reno-downtown-traffic-control-evacuations-ward-3-court-street-fire-residents-nv-energy",
+      "via": "rss"
     }
   ],
   "created": "2026-12-03T19:14:33Z",
@@ -30,7 +46,7 @@
     "agent": "substation",
     "cause": "equipment",
     "confidence": 0.97,
-    "customers": 3000,
+    "customers": 3424,
     "date": "2026-12-01",
     "date_basis": "text",
     "duration_min": 120,

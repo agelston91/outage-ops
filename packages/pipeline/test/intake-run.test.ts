@@ -247,8 +247,17 @@ const copies = [
   gdeltRow(3, "Squirrel knocks out power to 4,000 in Omaha", "20261201T140000Z"),
 ];
 const followUp = gdeltRow(4, "Omaha power back after squirrel outage left 6,500 customers dark", "20261201T160000Z");
-const answer = (over: Partial<Extraction> = {}): Extraction =>
-  extraction({ place: { city: "Omaha", region: "NE", country: "US" }, duration_min: null, evidence: ["A squirrel got into a substation"], ...over });
+/** The model's answer (extract-v2): an English story's, its headline and quotes checked and null. */
+const answer = (over: Record<string, unknown> = {}) => {
+  const { evidence = ["A squirrel got into a substation"], ...rest } = over as { evidence?: string[] } & Record<string, unknown>;
+  return {
+    ...extraction({ place: { city: "Omaha", region: "NE", country: "US" }, duration_min: null }),
+    title_en: null,
+    titles_en: [],
+    ...rest,
+    evidence: evidence.map((quote) => ({ quote, en: null })),
+  };
+};
 const storyText = "A squirrel got into a substation in Omaha on Tuesday and knocked out power to thousands of customers; crews had it back by noon. ".repeat(3);
 
 const runConfig = (maxArticlesPerRun = 50, monthlyTokenBudget = 20_000_000): IntakeConfig => ({
@@ -324,11 +333,67 @@ test("three syndicated copies plus a follow-up (4,000 then 6,500 customers) make
   assert.equal(q.created, "2026-12-01T18:00:05Z");
   assert.deepEqual(
     q.extractors,
-    [{ model: "claude-sonnet-5-5", effort: "low", prompt: "extract-v1", prompt_sha256: createHash("sha256").update(systemPrompt(reference)).digest("hex") }],
+    [{ model: "claude-sonnet-5-5", effort: "low", prompt: "extract-v2", prompt_sha256: createHash("sha256").update(systemPrompt(reference)).digest("hex") }],
     "the model that answered, its effort, and the prompt as sent, for T5.2",
   );
   const line = JSON.parse(readFileSync(join(dir, "runs", "2026-12.jsonl"), "utf8"));
   assert.deepEqual([line.extracted, line.queued, line.tokens, line.model], [2, 1, tokens, "claude-sonnet-5-5"]);
+});
+
+test("a copy group read once gives every copy its English: 3,000 and 3000, GDELT's high - school alike; translate:queue asks nothing", async () => {
+  const dir = dataDir();
+  const rows = [
+    gdeltRow(1, "Ardilla deja sin luz a 3,000 en la high-school de Omaha", "20261201T100000Z"),
+    gdeltRow(2, "Ardilla deja sin luz a 3000 en la high - school de Omaha", "20261201T110000Z"),
+  ];
+  const english = "Squirrel leaves 3,000 without power at an Omaha high school";
+  const llm = new FakeLlm([answer({ title_en: english, evidence: [] })]);
+  const report = await runIntake({ ...runWindow, dataDir: dir }, runDeps(rows, llm));
+  assert.equal(report.groups, 1);
+  assert.equal(llm.calls.length, 1, "one reading, and no translate:queue call");
+  assert.doesNotMatch(llm.calls[0]?.user ?? "", /Other headlines/, "the copies have the read one's words");
+  const q = onlyQueueItem(dir);
+  assert.deepEqual(
+    q.articles.map((a) => a.title_en),
+    [english, english],
+  );
+  assert.deepEqual(q.flags, []);
+});
+
+test("a copy group's other headline is read in the same call and gets its own English; a lead in the queue gets its English after the reading", async () => {
+  const dir = dataDir();
+  mkdirSync(join(dir, "queue"));
+  // A lead from before extract-v2, elsewhere: nothing about it is checked.
+  const lead: QueueItem = {
+    qid: qidFor("https://old.example/lead"),
+    created: "2026-11-30T00:00:00Z",
+    articles: [{ url: "https://old.example/lead", canonical: "https://old.example/lead", title: "Écureuil prive Lyon de courant", via: "lead" }],
+    extraction: extraction({ place: { city: "Lyon", country: "FR" }, evidence: ["un écureuil a provoqué la panne"] }),
+    geocode: { confidence: "none", candidates: [] },
+    possible_duplicates: [],
+    flags: [],
+  };
+  writeFileSync(join(dir, "queue", `${lead.qid}.json`), stableJson(lead));
+  const rows = [gdeltRow(1, "Ardilla deja sin luz a 3,000 en Omaha", "20261201T100000Z"), gdeltRow(2, "Ardilla deja sin luz a 3,000 en Omaha Nebraska", "20261201T110000Z")];
+  const llm = new FakeLlm([
+    answer({ title_en: "Squirrel leaves 3,000 without power in Omaha", titles_en: [{ title: "Ardilla deja sin luz a 3,000 en Omaha Nebraska", en: "Squirrel leaves 3,000 without power in Omaha, Nebraska" }] }),
+    { titles: [{ title: "Écureuil prive Lyon de courant", en: "Squirrel cuts Lyon's power" }], quotes: [{ quote: "un écureuil a provoqué la panne", en: "a squirrel caused the outage" }] },
+  ]);
+  const report = await runIntake({ ...runWindow, dataDir: dir }, runDeps(rows, llm));
+  assert.equal(llm.calls.length, 2);
+  assert.match(llm.calls[0]?.user ?? "", /\nOther headlines for this story:\n- Ardilla deja sin luz a 3,000 en Omaha Nebraska\n/);
+  assert.equal(llm.calls[1]?.user, "Headlines:\n- Écureuil prive Lyon de courant\n\nQuotes:\n- un écureuil a provoqué la panne", "headlines and quotes only");
+  assert.equal(report.translated, 1);
+  const items = readdirSync(join(dir, "queue")).map((f) => QueueItemSchema.parse(JSON.parse(readFileSync(join(dir, "queue", f), "utf8"))));
+  const omaha = items.find((i) => i.qid !== lead.qid) as QueueItem;
+  assert.deepEqual(
+    omaha.articles.map((a) => a.title_en),
+    ["Squirrel leaves 3,000 without power in Omaha", "Squirrel leaves 3,000 without power in Omaha, Nebraska"],
+  );
+  const filled = items.find((i) => i.qid === lead.qid) as QueueItem;
+  assert.equal(filled.articles[0]?.title_en, "Squirrel cuts Lyon's power");
+  assert.deepEqual(filled.extraction.evidence_en, { "un écureuil a provoqué la panne": "a squirrel caused the outage" });
+  assert.deepEqual(filled.extractors?.map((e) => e.prompt), ["translate-v1"], "its own setup, so T5.2 never counts it");
 });
 
 test("the same window run twice: the second run queues 0 and updates 0, and no file changes", async () => {
@@ -636,7 +701,7 @@ test("loadSeen counts a queue item's links as seen, its url as well as its canon
     qid: qidFor("https://old.example/a"),
     created: "2026-12-01T00:00:00Z",
     articles: [{ url: "https://old.example/a/?id=7", canonical: "https://old.example/a", title: "Old story", via: "lead" }],
-    extraction: answer(),
+    extraction: extraction(),
     geocode: { confidence: "none", candidates: [] },
     possible_duplicates: [],
     flags: [],

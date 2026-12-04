@@ -375,3 +375,117 @@ test("a point typed 600 m from the pin places it, though a drag that short would
   expect(incident.place.city).toBe("Sherman");
   expect(incident.geo).toEqual({ lat: 39.80712, lon: -89.64371, precision: "point", source: "manual" });
 });
+
+test("a card in another language shows its English, labelled, in the list row, the heading, the headlines, the quotes and M's list; T opens the translator", async ({ page, context }) => {
+  // Nothing leaves the machine: the translator's address answers from here.
+  await context.route("https://translate.google.com/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<p>translator stub</p>" }));
+  const english = "Test: squirrel leaves Ogdenville without power";
+  const original = "Prueba: ardilla deja sin luz a Ogdenville";
+  const row = page.getByRole("button", { name: english });
+  await expect(row).toContainText("machine-translated");
+  await expect(row.locator(".row-title")).toHaveAttribute("title", original);
+  await row.click();
+  const heading = page.locator("#card-title");
+  await expect(heading).toContainText(english);
+  await expect(heading.locator(".badge.mt")).toHaveText("machine-translated");
+  await expect(heading.locator(".original")).toHaveText(original);
+  await page.waitForTimeout(500);
+  const card = page.locator("article.card");
+  await expect(card.locator(".articles li").nth(1)).toContainText("Test: another squirrel in Ogdenville");
+  await expect(card.locator(".articles li").nth(1).locator(".original")).toHaveText("Prueba: otra ardilla en Ogdenville");
+  await expect(card.locator(".evidence li")).toContainText("a squirrel damaged the transformer");
+  await expect(card.locator(".evidence li .badge.mt")).toHaveText("machine-translated");
+
+  // T: the first article whose headline has English, through Google Translate's site proxy, in a new tab.
+  const popup = page.waitForEvent("popup");
+  await page.keyboard.press("t");
+  const tab = await popup;
+  await tab.waitForLoadState();
+  expect(tab.url()).toBe(`https://translate.google.com/translate?sl=auto&tl=en&u=${encodeURIComponent("https://news16.example/story-16")}`);
+  await tab.close();
+
+  await page.keyboard.press("m");
+  const list = page.getByRole("dialog", { name: "Merge into a published incident" });
+  await expect(list.locator("ol li").first()).toContainText("Test: squirrel in Ogdenville");
+  await expect(list.locator("ol li").first().locator(".badge.mt")).toHaveText("machine-translated");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("?");
+  await expect(page.getByRole("dialog", { name: "Keys" })).toContainText("Can't read a card? J skips it; it stays in the queue.");
+});
+
+test("Done when: P finds a published incident by its headline, corrects its customers, and retracts another with a reason (T4.4)", async ({ page }) => {
+  await page.waitForTimeout(450);
+  await page.keyboard.press("p");
+  const panel = page.getByRole("region", { name: "Correct or retract a published incident" });
+  const search = panel.getByLabel("Id or headline words");
+  await expect(search).toBeFocused();
+  await search.fill("outage to correct");
+  await search.press("Enter");
+  await panel.getByRole("button", { name: /published outage to correct/ }).click();
+  await panel.getByRole("button", { name: "Correct", exact: true }).click();
+  const form = page.getByRole("form", { name: "Correct, then save" });
+  await form.getByLabel("Customers: the number").fill("1500");
+  await page.keyboard.press("Control+Enter");
+  await expect(status(page)).toContainText("Corrected 20261120-d00004: customers.");
+  const corrected = incidentFiles("11").find((i) => i.id === "20261120-d00004") as { customers: number; added: string; updated: string };
+  expect(corrected.customers).toBe(1500);
+  expect(corrected.added).toBe("2026-11-20T12:00:00Z");
+  expect(corrected.updated > corrected.added).toBe(true);
+  expect(reviewLines().find((l) => l.decision === "correct" && l.id === "20261120-d00004")?.changed).toEqual(["customers"]);
+
+  // Esc goes back to the search; the second incident is retracted with a reason.
+  await page.keyboard.press("Escape");
+  await search.fill("outage to retract");
+  await search.press("Enter");
+  await panel.getByRole("button", { name: /published outage to retract/ }).click();
+  await panel.getByRole("button", { name: "Retract", exact: true }).click();
+  const retract = page.getByRole("form", { name: "Retract" });
+  await expect(retract.getByRole("button", { name: "Retract it" })).toBeDisabled();
+  await retract.getByLabel("Why, as the Data page will say it").fill("Not an outage report: a test fixture.");
+  await retract.getByRole("button", { name: "Retract it" }).click();
+  await expect(status(page)).toContainText("Retracted 20261120-e00005");
+  const retracted = incidentFiles("11").find((i) => i.id === "20261120-e00005") as { status: string; retraction_reason: string };
+  expect([retracted.status, retracted.retraction_reason]).toEqual(["retracted", "Not an outage report: a test fixture."]);
+  expect(reviewLines().some((l) => l.decision === "retract" && l.id === "20261120-e00005" && l.reason === "Not an outage report: a test fixture.")).toBe(true);
+  await expect(panel).toContainText("Only a published incident is corrected or retracted.");
+
+  // An archive row says how it changes; Esc twice is the queue again.
+  await page.keyboard.press("Escape");
+  await search.fill("cs1-0999");
+  await search.press("Enter");
+  await panel.getByRole("button", { name: /cs1-0999/ }).click();
+  await expect(panel).toContainText("An archive row: npm run migrate:cs1 rebuilds it");
+  await page.keyboard.press("Escape");
+  await page.keyboard.press("Escape");
+  await expect(panel).toHaveCount(0);
+  await expect(page.locator("#card-title")).toBeVisible();
+  await page.keyboard.press("?");
+  await expect(page.getByRole("dialog", { name: "Keys" })).toContainText("correct or retract a published incident");
+});
+
+test("an unread lead (T5.6): its note and heading, A refused, O opens the copy, R then 6 rejects it as source_gone; L says why it's held; the header counts open work", async ({ page, context }) => {
+  await expect(page.locator(".who")).toContainText(/\d+ open in all lists/);
+  await page.keyboard.press("f");
+  await expect(page.locator(".who")).toContainText("in leads");
+  await show(page, "Power cut blamed on an animal");
+  await expect(page.getByRole("note").filter({ hasText: "Not read by the model: check every field against the copy" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "From the lead, unchecked" })).toBeVisible();
+  await page.keyboard.press("a");
+  await expect(status(page)).toContainText("A lead nobody has read: open its copy (O), press E, type the article's headline");
+  // The copy is answered by a stub: a browser test never reaches web.archive.org.
+  await context.route("https://web.archive.org/**", (route) => route.fulfill({ status: 200, contentType: "text/html", body: "<p>copy stub</p>" }));
+  const opened = page.waitForEvent("popup");
+  await page.keyboard.press("o");
+  const copy = await opened;
+  expect(copy.url()).toBe("https://web.archive.org/web/20090320000000/http://www.leads-test.example/news/2009/03/power-cut-blamed-on-an-animal");
+  await copy.close();
+  await page.keyboard.press("l");
+  await expect(status(page)).toContainText("no archive-only lead is waiting");
+  await page.keyboard.press("r");
+  await expect(page.getByRole("dialog", { name: "Reject with a reason" })).toContainText("the source is gone");
+  await page.keyboard.press("6");
+  await expect(status(page)).toContainText("Rejected: the source is gone");
+  const line = reviewLines().find((l) => l.reason === "source_gone");
+  expect(line?.flags).toEqual(["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"]);
+  expect("near" in (line ?? {}) || "geocode" in (line ?? {})).toBe(false);
+});

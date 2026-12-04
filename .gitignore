@@ -7,6 +7,8 @@ data/raw/cs1/original-map.json
 packages/site/public/data/
 # The power grid the deploy takes from the newest grid-<date> release (T5.5)
 packages/site/public/grid/
+# The desk's stubs of archive-only leads (T5.6): their row's date, place and agent never reach git
+data/leads/local/
 # Astro's generated types, the browser tests' build and their results
 .astro/
 packages/site/.e2e/
