@@ -3,7 +3,8 @@ import FilterPanel from "../components/FilterPanel.astro";
 import { PAGE_SIZE, newestFirst, rowCells } from "../components/IncidentList.ts";
 import MapView from "../components/MapView.astro";
 import Base from "../layouts/Base.astro";
-import { allIncidentProps, referenceLabels, siteIndex } from "../lib/data.ts";
+import { allIncidentProps, paths, referenceLabels, siteIndex } from "../lib/data.ts";
+import { readGridInfo } from "../lib/grid.ts";
 import { formatCount } from "../lib/format.ts";
 import { href } from "../lib/url.ts";
 import { DEFAULT_STYLE } from "../map/config.ts";
@@ -11,12 +12,15 @@ import type { ExplorerConfig } from "../map/config.ts";
 
 const { total, years } = siteIndex();
 const labels = referenceLabels();
+// The power grid, when the deploy found a release (T5.5): without it the page has no toggle.
+const grid = readGridInfo(paths.publicDir);
 const config: ExplorerConfig = {
   styleUrl: import.meta.env.PUBLIC_MAP_STYLE || DEFAULT_STYLE,
   years: years.map((y) => y.year),
   labels: { agents: labels.agents, targets: labels.targets },
   agentCause: labels.agentCause,
   otherAnimals: Object.keys(labels.agentCause).filter((a) => labels.agentCause[a] === "animal" && a !== "squirrel"),
+  ...(grid ? { grid } : {}),
 };
 // The first page of the list is in the HTML, so the outages read without the script; the script redraws it.
 const firstPage = allIncidentProps().sort(newestFirst).slice(0, PAGE_SIZE).map((p) => rowCells(p, config.labels));

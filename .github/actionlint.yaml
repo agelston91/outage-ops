@@ -1,0 +1,5 @@
+# actionlint's own settings. CI pins actionlint 1.7.12, which predates GitHub's ubuntu-26.04 runner (grid.yml and CI's
+# grid job use it, for osmium-tool 1.19 and tippecanoe 2.53 from apt): list it as a known label.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04

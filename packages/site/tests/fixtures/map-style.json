@@ -1,0 +1,6 @@
+{
+  "version": 8,
+  "name": "Outage Ops offline test style: a background only, with Positron's land colour",
+  "sources": {},
+  "layers": [{ "id": "background", "type": "background", "paint": { "background-color": "#f2f3f0" } }]
+}

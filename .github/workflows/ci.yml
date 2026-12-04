@@ -54,6 +54,32 @@ jobs:
             packages/review/test-results
           if-no-files-found: ignore
 
+  grid:
+    # The power-grid build with the real osmium and tippecanoe, on the hand-made region.osm (T5.5). What it writes
+    # is the site's e2e fixture (packages/site/tests/fixtures/grid/): neither tool installs on Windows.
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install osmium-tool and tippecanoe
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends osmium-tool tippecanoe
+      - run: npm ci
+      - run: node --test packages/pipeline/test/grid-tools.test.ts
+        env:
+          OO_GRID_TOOLS: "1"
+          OO_GRID_OUT: grid-fixture/grid
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: grid-fixture
+          path: grid-fixture
+          if-no-files-found: ignore
+
   lighthouse:
     # The real build, served with gzip like GitHub Pages, so a pull request shows its Lighthouse scores before
     # it deploys (lighthouserc.json holds the thresholds). The deploy checks the live site again.

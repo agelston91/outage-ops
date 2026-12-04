@@ -16,6 +16,16 @@ The archive itself is in `data/raw/cs1/` exactly as released on 19 January 2021 
 
 Coordinates come from [GeoNames](https://www.geonames.org/) (cities500, admin1 codes and country info), licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit GeoNames wherever coordinates are shown. The gazetteer files are downloaded by `npm run geo:download` and are not stored in this repository.
 
+## The power grid (ODbL)
+
+The map's optional Power grid layer is a separate database, not part of the outage data and not under its licence. It holds the power lines, cables, substations and plants that OpenStreetMap volunteers have mapped in the US and Canada, built by `npm run grid:build` (`packages/pipeline/src/grid/`, `config/grid.json`) from OpenStreetMap extracts.
+
+> Contains information from [OpenStreetMap](https://www.openstreetmap.org/copyright), which is made available here under the [Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+Each build is published as a `grid-<YYYY-MM-DD>` release of this repository under the ODbL: the map's tiles (`power-<date>.pmtiles`), the filtered OpenStreetMap data they were made from (`power-<date>.osm.pbf`) and a manifest. The site serves the newest release's tiles from `/grid/` under the same licence. The release, with the method in this repository at that commit, is the offer of the database that ODbL 4.6 asks for. The tiles carry only each feature's kind and voltage.
+
+The two databases are kept apart: never in one file or archive, no OpenStreetMap value in an incident or queue file, and no outage placed or described from the grid.
+
 ## Not covered by this licence
 
 News headlines and quotes belong to their publishers and are not covered by this licence. Headlines appear with their links wherever the data names a news story: in the incident files' sources, the queue, the rejected and review logs, and the evaluation set (`data/eval/`). The queue files in `data/queue/` also hold up to three short evidence quotes per candidate (each under 15 words), read from the article for the person who reviews it. They are in this repository but are not published on the site. The English that intake gives a headline or a quote, a machine translation (an article's and an incident's `title_en`, a quote's in `evidence_en`), goes with the headline or quote: it belongs to the publisher too and is outside this licence, and a quote's English stays in the queue as the quote does. No file holds article text or photos.

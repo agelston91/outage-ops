@@ -5,6 +5,9 @@ data/raw/** -text
 *.png binary
 *.xlsx binary
 *.zip binary
+# The power-grid layer's tiles and OSM data (T5.5).
+*.pmtiles binary
+*.pbf binary
 # The run, rejected and review logs only gain lines: when two commits each append to one, a merge keeps both sides'
 # lines, so neither side's lines are lost when an intake run's push (.github/workflows/intake.yml rebases first) and a
 # reviewer's cross. A queue file one side changed and the other deleted is another matter (docs/runbook.md).

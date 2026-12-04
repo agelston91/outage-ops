@@ -8,7 +8,7 @@ import { toCsv } from "./csv.ts";
 import type { IncidentCollection } from "./data.ts";
 import { defaultFilters, filterCollection, matches } from "./filters.ts";
 import type { FilterState } from "./filters.ts";
-import { fromQuery, toQuery } from "./url.ts";
+import { fromQuery, layersFromQuery, toQuery } from "./url.ts";
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 const referenceDir = here("../../../../data/reference/");
@@ -134,4 +134,18 @@ test("toCsv quotes a title with a comma and quotes, and keeps blank and '-' apar
   assert.ok(csv.includes(`cs1-0018,2019-01-16,"Squirrel ""hits"" a substation, 3,000 lose power",animal,squirrel,"Bangor, ME, US",`));
   assert.ok(rows.some((r) => r.startsWith("cs1-2271,") && r.includes(",-,")), "null customers is -");
   assert.ok(csv.includes("traffic_signals"));
+});
+
+test("the optional layers: unknown ids and repeats are dropped, and layers goes last with a plain comma", () => {
+  assert.deepEqual(layersFromQuery("layers=grid,nope,grid"), ["grid"]);
+  assert.deepEqual(layersFromQuery("?cause=animal&layers=nope"), []);
+  assert.deepEqual(layersFromQuery("layers=grid&layers=grid"), ["grid"]);
+  const state: FilterState = { ...defaultFilters(), causes: ["animal"], agents: ["squirrel"] };
+  const qs = toQuery(state, ["grid"]);
+  assert.equal(qs, "cause=animal&agent=squirrel&layers=grid");
+  assert.ok(qs.endsWith("layers=grid"));
+  assert.deepEqual(fromQuery(qs), state);
+  assert.deepEqual(layersFromQuery(qs), ["grid"]);
+  assert.equal(toQuery(defaultFilters(), ["grid"]), "layers=grid");
+  assert.equal(toQuery(state, []), "cause=animal&agent=squirrel");
 });
