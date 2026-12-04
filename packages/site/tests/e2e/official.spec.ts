@@ -98,7 +98,7 @@ test("/official/ lists the year and the CSV with DOE's credit; /official/2019/ l
   expect(dialogs).toEqual([]);
   const csv = await page.request.get("data/official/oe417.csv");
   expect(csv.status()).toBe(200);
-  expect((await csv.text()).split("\n")[0]).toBe("id,year,began,began_time,restored,restored_time,area,states,nerc,alert,event_type,cause,outage,demand_mw,customers,incidents");
+  expect((await csv.text()).split("\n")[0]).toBe("id,year,began,began_time,restored,restored_time,area,states,nerc,alert,event_type,cause,outage,demand_mw,customers,incidents,demand_as_written,customers_as_written");
 });
 
 test("cs1-0018's page shows its DOE report, from a link line naming the merged cs1-0020; the Data page links the reports", { tag: "@fixture" }, async ({ page }) => {

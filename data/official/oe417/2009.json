@@ -1535,7 +1535,9 @@
       "outage": true,
       "restored": "2009-10-13",
       "restored_time": "17:50",
-      "states": [],
+      "states": [
+        "CA"
+      ],
       "year": 2009
     },
     {

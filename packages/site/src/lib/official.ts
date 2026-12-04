@@ -23,10 +23,12 @@ export function yearSummaries(data: OfficialData): YearSummary[] {
 }
 
 /**
- * DOE's figure in words: the number, DOE's own words where it wrote a figure that isn't one number ("Approx. 18,500
- * MW, in MISO area: …"), or "Unknown" where DOE wrote that or left it blank.
+ * DOE's figure in words: the number, with DOE's own words when it wrote more than a number ("500 MW (DOE: 500-1000)");
+ * DOE's words alone where no number could be read ("Approx. 18,500 MW, in MISO area: …"); or "Unknown" where DOE
+ * wrote that or left it blank.
  */
-export const doeFigure = (n: number | null, unit: string, text?: string) => (n === null ? (text ?? "Unknown") : `${formatCount(n)}${unit ? ` ${unit}` : ""}`);
+export const doeFigure = (n: number | null, unit: string, text?: string) =>
+  n === null ? (text ?? "Unknown") : `${formatCount(n)}${unit ? ` ${unit}` : ""}${text ? ` (DOE: ${text})` : ""}`;
 
 /** A row's date and time as DOE gives them, without a time zone. */
 export const doeWhen = (date?: string, time?: string, short = false) => (date ? `${short ? formatShortDate(date) : formatDate(date)}${time ? `, ${time}` : ""}` : "No date given");

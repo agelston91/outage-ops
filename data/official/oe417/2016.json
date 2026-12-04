@@ -325,7 +325,8 @@
       "restored": "2016-02-25",
       "restored_time": "05:00",
       "states": [
-        "NC"
+        "NC",
+        "SC"
       ],
       "year": 2016
     },
@@ -1112,7 +1113,8 @@
       "nerc": "RFC",
       "outage": true,
       "states": [
-        "WV"
+        "WV",
+        "VA"
       ],
       "year": 2016
     },
@@ -1264,7 +1266,8 @@
       "states": [
         "AR",
         "LA",
-        "MS"
+        "MS",
+        "TX"
       ],
       "year": 2016
     },
@@ -1283,7 +1286,8 @@
       "restored": "2016-07-16",
       "restored_time": "20:00",
       "states": [
-        "OK"
+        "OK",
+        "AR"
       ],
       "year": 2016
     },
@@ -1382,7 +1386,8 @@
         "CT",
         "RI",
         "NH",
-        "VT"
+        "VT",
+        "ME"
       ],
       "year": 2016
     },
@@ -1404,7 +1409,8 @@
         "CT",
         "MA",
         "NH",
-        "VT"
+        "VT",
+        "RI"
       ],
       "year": 2016
     },

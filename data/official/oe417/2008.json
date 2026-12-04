@@ -13,7 +13,9 @@
       "outage": true,
       "restored": "2008-01-04",
       "restored_time": "16:30",
-      "states": [],
+      "states": [
+        "CA"
+      ],
       "year": 2008
     },
     {

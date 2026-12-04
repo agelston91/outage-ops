@@ -13,7 +13,8 @@ const keyOf = (c: OfficialCard | undefined) => (c ? `${c.event.id} ${c.incident.
 /** A card's clock is the list's and the pair's: an unlink counts only the time seen as linked. */
 const clockKey = (which: Which, c: OfficialCard | undefined) => (c ? `${which} ${keyOf(c)}` : "");
 const safeHref = (url: string | undefined) => (url && /^https?:\/\//i.test(url) ? url : undefined);
-const doe = (n: number | null, unit: string, text?: string) => (n === null ? (text ? `DOE wrote: ${text}` : "Unknown (DOE)") : `${n.toLocaleString("en-GB")} ${unit} (DOE's figure)`);
+const doe = (n: number | null, unit: string, text?: string) =>
+  n === null ? (text ? `DOE wrote: ${text}` : "Unknown (DOE)") : `${n.toLocaleString("en-GB")} ${unit} (DOE's figure${text ? `; DOE wrote: ${text}` : ""})`;
 const ours = (n: number | null | undefined, unit: string) => (n === undefined ? "not checked" : n === null ? "not reported" : `${n.toLocaleString("en-GB")} ${unit}`);
 const when = (date?: string, time?: string) => (date ? `${date}${time ? ` ${time}` : ""}` : "no date");
 const apart = (days: number) => (days === 0 ? "the same day" : `${Math.abs(days)} day${Math.abs(days) === 1 ? "" : "s"} ${days > 0 ? "after" : "before"} DOE's report began`);

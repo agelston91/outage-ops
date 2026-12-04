@@ -1098,7 +1098,9 @@
       "outage": true,
       "restored": "2006-09-04",
       "restored_time": "17:00",
-      "states": [],
+      "states": [
+        "NJ"
+      ],
       "year": 2006
     },
     {

@@ -1029,7 +1029,8 @@
       "restored": "2017-05-04",
       "restored_time": "22:00",
       "states": [
-        "AL"
+        "AL",
+        "GA"
       ],
       "year": 2017
     },
@@ -1212,7 +1213,8 @@
       "restored": "2017-05-29",
       "restored_time": "22:00",
       "states": [
-        "LA"
+        "LA",
+        "TX"
       ],
       "year": 2017
     },
@@ -1231,7 +1233,8 @@
       "restored": "2017-05-29",
       "restored_time": "22:00",
       "states": [
-        "TX"
+        "TX",
+        "LA"
       ],
       "year": 2017
     },
@@ -1382,6 +1385,7 @@
       "restored": "2017-06-18",
       "restored_time": "07:00",
       "states": [
+        "KS",
         "MO"
       ],
       "year": 2017
@@ -1692,7 +1696,8 @@
       "nerc": "SERC",
       "outage": true,
       "states": [
-        "MO"
+        "MO",
+        "IL"
       ],
       "year": 2017
     },

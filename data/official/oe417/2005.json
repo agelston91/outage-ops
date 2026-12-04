@@ -1378,7 +1378,9 @@
       "outage": true,
       "restored": "2005-10-24",
       "restored_time": "16:00",
-      "states": [],
+      "states": [
+        "FL"
+      ],
       "year": 2005
     },
     {

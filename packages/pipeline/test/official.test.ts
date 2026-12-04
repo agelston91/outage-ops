@@ -322,8 +322,8 @@ test("build: a link then a dismiss publishes nothing; a merged incident's link g
   assert.deepEqual(data.years, [2019]);
   assert.equal(data.anchors.ME.name.length > 0, true);
   const csv = readFileSync(join(outDir, "official/oe417.csv"), "utf8").trimEnd().split("\n");
-  assert.equal(csv[0], "id,year,began,began_time,restored,restored_time,area,states,nerc,alert,event_type,cause,outage,demand_mw,customers,incidents");
-  assert.equal(csv[2], "oe417-20190116-bbbbbb,2019,2019-01-16,,,,Maine: Penobscot County;,ME,,,Severe Weather,weather,true,Unknown,1400,cs1-0018");
+  assert.equal(csv[0], "id,year,began,began_time,restored,restored_time,area,states,nerc,alert,event_type,cause,outage,demand_mw,customers,incidents,demand_as_written,customers_as_written");
+  assert.equal(csv[2], "oe417-20190116-bbbbbb,2019,2019-01-16,,,,Maine: Penobscot County;,ME,,,Severe Weather,weather,true,Unknown,1400,cs1-0018,,");
 });
 
 test("the desk's lists: undecided candidates, linked pairs, which decisions are allowed, and openWork's official count", async () => {
@@ -440,8 +440,19 @@ test("parseArea: a name before County, Counties, Parish or River isn't the state
     ["Nevada County, California", ["CA"]],
     ["Lower Colorado River Authority", []],
     ["Manitoba, Minnesota, North Dakota. Midwest ISO's Market subregions: OTP, NSP, GRE, ALTW, MP", ["MN", "ND"]],
-    ["Island Wide", ["PR"]],
+    ["Island Wide", []],
     ["LUMA Energy", ["PR"]],
+    // A list's own state before Counties stays; a name in the list before Counties doesn't.
+    ["Florida counties of Collier, Charlotte and Lee", ["FL"]],
+    ["Southern New Jersey Counties", ["NJ"]],
+    ["Sacramento County", ["CA"]],
+    ["Montgomery and Delaware Counties, Pennsylvania", ["PA"]],
+    ["Clackamas and Washington Counties, Oregon", ["OR"]],
+    // In colon form, a state written without its colon still counts.
+    ["Oklahoma: Arkansas", ["OK", "AR"]],
+    ["Alabama: Georgia", ["AL", "GA"]],
+    ["Massachusetts: Connecticut: Rhode Island: New Hampshire: Vermont: Maine", ["MA", "CT", "RI", "NH", "VT", "ME"]],
+    ["Kansas, Missouri: Jackson County, Platte County, Clay County, Cass County", ["KS", "MO"]],
     ["Fort Washington, Maryland", ["MD"]],
   ];
   for (const [area, want] of cases) assert.deepEqual(parseArea(area, ref), want, area);
@@ -460,6 +471,12 @@ test("times and counts: noon, midnight, a space after the colon, two dots; '6 (u
   const e = parseOe417Rows([header, all], FILE, ref).events[0] as Oe417Event;
   assert.equal(e.outage, true);
   assert.deepEqual(e.states, ["PR"]);
+  // "12:00 midnight" on the begin date is the end of that day; another time before the start is listed.
+  const midnight = ["October", "10/10/2004", "5:09 PM", "10/10/2004", "12:00 midnight", "Texas:", "TRE", "", "Severe Weather", "0", "0"];
+  const mid = parseOe417Rows([header, midnight], FILE, ref);
+  assert.deepEqual([mid.events[0]?.restored, mid.events[0]?.restored_time], ["2004-10-11", "00:00"]);
+  const early = ["October", "10/10/2004", "5:09 PM", "10/10/2004", "3:00 PM", "Texas:", "TRE", "", "Severe Weather", "0", "0"];
+  assert.match(parseOe417Rows([header, early], FILE, ref).issues.join("\n"), /restored at 15:00 on the day it began at 17:09/);
   const odd = ["October", "10/10/2004", "Evening", "", "", "Texas:", "TRE", "", "Severe Weather", "0", "0"];
   assert.match(parseOe417Rows([header, odd], FILE, ref).issues.join("\n"), /row 2: time began "Evening" isn't read/);
 });
@@ -517,8 +534,13 @@ test("validate: a stored cause that oe417-types.json no longer gives, and a stat
   assert.match(r.errors.join("\n"), /oe417-20190116-bbbbbb: state ZZ has no anchor in us-anchors\.json/);
 });
 
-test("the CSV writes DOE's words where it gave a figure that isn't one number", async () => {
+test("the CSV keeps DOE's words in their own columns, beside the number read from them", async () => {
   const { oe417Csv } = await import("../src/build/official.ts");
-  const csv = oe417Csv([{ ...meEvent("oe417-20190116-aaaaaa", { demand_mw: null, demand_text: "Approx. 18,500 MW, in MISO area:", customers: null }), incidents: [] }]);
-  assert.match(csv.split("\n")[1] as string, /,"Approx\. 18,500 MW, in MISO area:",Unknown,$/);
+  const csv = oe417Csv([
+    { ...meEvent("oe417-20190116-aaaaaa", { demand_mw: null, demand_text: "Approx. 18,500 MW, in MISO area:", customers: null }), incidents: [] },
+    { ...meEvent("oe417-20190116-bbbbbb", { demand_mw: 500, demand_text: "500-1000" }), incidents: [] },
+  ]).split("\n");
+  assert.match(csv[0] as string, /,incidents,demand_as_written,customers_as_written$/);
+  assert.match(csv[1] as string, /,Unknown,Unknown,,"Approx\. 18,500 MW, in MISO area:",$/);
+  assert.match(csv[2] as string, /,500,1400,,500-1000,$/);
 });

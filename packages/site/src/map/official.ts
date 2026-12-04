@@ -67,7 +67,7 @@ export function officialBadges(data: OfficialData, s: FilterState): { badges: Ba
 }
 
 const MAX_LISTED = 8;
-const doeCount = (n: number | null, text?: string) => (n === null ? (text ?? "Unknown") : formatCount(n));
+const doeCount = (n: number | null, text?: string) => (n === null ? (text ?? "Unknown") : `${formatCount(n)}${text ? ` (DOE: ${text})` : ""}`);
 
 /** The popup of a state's badge: its events (date, type, DOE's customers), each linked to its row, and the linked incidents. */
 export function officialPopupHtml(code: string, events: Oe417Props[], base?: string): string {

@@ -84,7 +84,8 @@ test("the layers in the address: official before grid, unknown names dropped, an
 test("DOE's words show where it gave a figure that isn't one number: pages and popup", () => {
   assert.equal(doeFigure(null, "MW", "Approx. 18,500 MW, in MISO area:"), "Approx. 18,500 MW, in MISO area:");
   assert.equal(doeFigure(null, "MW"), "Unknown");
-  assert.equal(doeFigure(18500, "MW", "ignored"), "18,500 MW");
+  assert.equal(doeFigure(18500, "MW"), "18,500 MW");
+  assert.equal(doeFigure(500, "MW", "500-1000"), "500 MW (DOE: 500-1000)");
   const html = officialPopupHtml("MI", [ev("oe417-20030814-aaaaaa", { states: ["MI"], customers: null, customers_text: "93,000 at peak <b>133,000</b> cumulative" })], "/");
   assert.ok(html.includes("customers 93,000 at peak &lt;b&gt;133,000&lt;/b&gt; cumulative"));
 });

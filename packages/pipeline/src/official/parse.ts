@@ -191,16 +191,23 @@ export function parseArea(area: string, ref: Pick<Oe417Ref, "areas"> & Partial<P
     let end = i;
     while (end > 0 && lower[end - 1] === " ") end--;
     const name = nameEndingAt(lower, end, names);
-    return name ? [name] : [];
+    return name ? [{ at: end - name.length, name }] : [];
   });
   if (named.length > 0) {
-    for (const name of named) add(name);
+    // A state written without its colon still counts when it stands as a whole segment, between ; : , or the ends:
+    // 2017's "Alabama: Georgia", "Oklahoma: Arkansas", "Kansas, Missouri: Jackson, …".
+    const segments = /([^;:,]*)([;:,]|$)/g;
+    for (let m = segments.exec(lower); m && m[0] !== ""; m = segments.exec(lower)) {
+      const text = (m[1] ?? "").trim();
+      if (m[2] !== ":" && ref.areas[text] !== undefined) named.push({ at: m.index + (m[1] ?? "").indexOf(text), name: text });
+    }
+    for (const { name } of named.sort((a, b) => a.at - b.at)) add(name);
     return out;
   }
   // Free text: every name or alias as a whole word, earliest first, longest at each place, and a state's code written
   // after a comma, as in "Central Valley, CA" (never a territory's: Minnesota Power is "MP"). A name followed by
-  // County, Counties, Parish or River is that county or river ("Mississippi County, Arkansas"), and what follows
-  // "Counties:" is a list of counties ("Oregon Counties: Multnomah, Clackamas, Washington").
+  // County, Parish or River is that county or river ("Mississippi County, Arkansas"), and so is one in a list before
+  // Counties; what follows "Counties:" is a list of counties ("Oregon Counties: Multnomah, Clackamas, Washington").
   const codes = new Set(Object.values(ref.areas).filter((c) => !TERRITORIES.has(c)));
   const abbreviated = new Map<number, string>();
   for (const m of collapse(area).matchAll(/,\s*([A-Z]{2})\b(?![.'-]?[A-Za-z])/g)) if (codes.has(m[1] as string)) abbreviated.set(m.index ?? 0, m[1] as string);
@@ -212,7 +219,11 @@ export function parseArea(area: string, ref: Pick<Oe417Ref, "areas"> & Partial<P
     const name = names.find((n) => text.startsWith(n, i) && !LETTER.test(text[i + n.length] ?? " "));
     if (!name) continue;
     const rest = text.slice(i + name.length);
-    if (/^\s*(county|counties|parish|parishes|river)\b/.test(rest) || (name === "washington" && notTheState(rest))) {
+    // Before County, Parish or River a name is that county or river. Before Counties or Parishes only in a list
+    // ("Montgomery and Delaware Counties"), not as the list's own state ("Florida counties of …", "Southern New
+    // Jersey Counties").
+    const inList = /^\s*(counties|parishes)\b/.test(rest) && /(,|\band)\s*$/.test(text.slice(0, i));
+    if (/^\s*(county|parish|river)\b/.test(rest) || inList || (name === "washington" && notTheState(rest))) {
       i += name.length - 1;
       continue;
     }
@@ -331,6 +342,11 @@ export function parseOe417Rows(rows: string[][], file: string, ref: Oe417Ref): {
     if (restored && began && restored < began && readDate(get("restored")) === undefined) restored = readDate(get("restored"), year + 1);
     if (restored && began && restored < began) issues.push(`${where}: restored ${restored}, before the event began on ${began}: kept as DOE gives it`);
     const restoredTime = readTime(get("restored_time")) ?? readTime(fractionOf(get("restored"))) ?? (columns.has("restored_time") ? undefined : readTime(get("restored")));
+    // EIA's "12:00 midnight" on the day the event began is the end of that day: the next day at 00:00.
+    if (restored && began && restored === began && restoredTime && beganTime && restoredTime < beganTime) {
+      if (/midnight/i.test(`${get("restored_time") ?? ""} ${get("restored") ?? ""}`)) restored = nextDay(restored);
+      else issues.push(`${where}: restored at ${restoredTime} on the day it began at ${beganTime}: kept as DOE gives it`);
+    }
     const unread = (label: string, cell: string | undefined, read: string | undefined) => {
       // A whole day number in a time column gives the day only: no time, and nothing wrong.
       if (read === undefined && !NULLS.has(collapse(cell).toLowerCase()) && !/^\d+$/.test(collapse(cell))) issues.push(`${where}: ${label} "${collapse(cell)}" isn't read`);
@@ -383,6 +399,9 @@ export function parseOe417Rows(rows: string[][], file: string, ref: Oe417Ref): {
   }
   return { events, issues };
 }
+
+/** The day after a YYYY-MM-DD date. */
+const nextDay = (iso: string) => new Date(Date.parse(`${iso}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10);
 
 /** The time part of a date-time day number ("43477.368"), for files that keep both in one cell. */
 function fractionOf(cell: string | undefined): string | undefined {

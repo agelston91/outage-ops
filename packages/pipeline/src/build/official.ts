@@ -31,14 +31,15 @@ export function readOe417Files(dataDir: string): Oe417YearFile[] {
 
 export { keptId };
 
-export const OE417_CSV_COLUMNS = ["id", "year", "began", "began_time", "restored", "restored_time", "area", "states", "nerc", "alert", "event_type", "cause", "outage", "demand_mw", "customers", "incidents"] as const;
+export const OE417_CSV_COLUMNS = ["id", "year", "began", "began_time", "restored", "restored_time", "area", "states", "nerc", "alert", "event_type", "cause", "outage", "demand_mw", "customers", "incidents", "demand_as_written", "customers_as_written"] as const;
 
 /**
- * Every row, with our states, cause and outage, and the linked incidents joined with ";". A null is DOE's Unknown, or
- * DOE's own words where it wrote a figure that isn't one number.
+ * Every row, with our states, cause and outage, and the linked incidents joined with ";". A null is DOE's Unknown;
+ * where DOE wrote a figure that isn't one number ("500-1000", "Approx. 18,500 MW, in MISO area: …"), its words are
+ * in the last two columns, beside the number read from them, if any.
  */
 export function oe417Csv(events: Oe417Props[]): string {
-  const unknown = (v: number | null, text?: string) => (v === null ? csvField(text ?? "Unknown") : countField(v));
+  const unknown = (v: number | null) => (v === null ? "Unknown" : countField(v));
   const lines = events.map((e) =>
     [
       e.id,
@@ -54,9 +55,11 @@ export function oe417Csv(events: Oe417Props[]): string {
       csvField(e.event_type),
       e.cause,
       String(e.outage),
-      unknown(e.demand_mw, e.demand_text),
-      unknown(e.customers, e.customers_text),
+      unknown(e.demand_mw),
+      unknown(e.customers),
       e.incidents.join(";"),
+      csvField(e.demand_text ?? ""),
+      csvField(e.customers_text ?? ""),
     ].join(","),
   );
   return `${[OE417_CSV_COLUMNS.join(","), ...lines].join("\n")}\n`;
