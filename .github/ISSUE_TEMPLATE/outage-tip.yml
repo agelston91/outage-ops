@@ -1,0 +1,43 @@
+# A reader's tip (T4.4): the next intake run reads the story at its link with the rest of the news, queues it for a
+# person to review, answers the issue and closes it. Without a link it asks for one. The headings below are what
+# packages/pipeline/src/intake/tips.ts reads: change them there too.
+name: Tip off an outage
+description: Send us a power outage the map is missing. We need a link to a news story or a utility's report.
+title: "Tip: "
+labels: ["tip"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the tip. A person checks every outage before it goes on the map, and the next intake run (every six hours) reads the story at your link and queues it for review.
+
+        This issue is public. Please don't put anything here you wouldn't want on the open web, such as your address or phone number.
+  - type: input
+    id: link
+    attributes:
+      label: Source link
+      description: A news story, a utility's outage report or a post that shows the outage. One link, starting with https://.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: In a sentence or two, what cut the power, if the story says. Optional.
+    validations:
+      required: false
+  - type: input
+    id: date
+    attributes:
+      label: Date
+      description: The day the power went out, if you know it (YYYY-MM-DD). Optional.
+    validations:
+      required: false
+  - type: input
+    id: place
+    attributes:
+      label: Place
+      description: The town or city, region and country. Optional.
+    validations:
+      required: false

@@ -1,6 +1,6 @@
 // What the desk's server and its page share: the draft incident a queue item becomes, the fields a reviewer changed
 // from it, the order the queue is shown in and its views. Pure code, no Node or browser APIs.
-import type { Geo, IncidentInput, Place, QueueItem } from "@oo/schema";
+import type { Geo, Incident, IncidentInput, Place, QueueItem } from "@oo/schema";
 
 /**
  * A queue item as the desk lists it, with its version: a hash of its file. Every decision names the version it was
@@ -46,6 +46,8 @@ export function draftIncident(q: QueueItem): IncidentInput {
     date: e.date ?? "",
     date_precision: "day",
     title: first?.title ?? "",
+    // The first headline's English (T4.1b), which the site shows labelled as a machine translation.
+    ...(typeof first?.title_en === "string" ? { title_en: first.title_en } : {}),
     cause: e.cause,
     ...(e.agent ? { agent: e.agent } : {}),
     place,
@@ -57,6 +59,16 @@ export function draftIncident(q: QueueItem): IncidentInput {
     ...(e.deaths !== undefined ? { deaths: e.deaths } : {}),
     sources: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.publisher ? { publisher: a.publisher } : {}), ...(a.published ? { published: a.published } : {}) })),
   };
+}
+
+/** The fields only the desk or the migration sets: a correction keeps them, and the edit form never shows them. */
+export const BOOKKEEPING = ["id", "status", "origin", "added", "updated", "reviewed_by", "merged_into", "retraction_reason", "cs1_row"] as const;
+
+/** A published incident's editable fields (T4.4): the IncidentInput the edit form starts a correction from. */
+export function incidentInput(incident: Incident): IncidentInput {
+  const rest: Record<string, unknown> = { ...incident };
+  for (const k of BOOKKEEPING) delete rest[k];
+  return rest as IncidentInput;
 }
 
 /** How far a pin may move before the gate counts the place as changed. */
@@ -99,17 +111,37 @@ const FIELD_ORDER = ["date", "date_precision", "title", "title_en", "cause", "ag
 /**
  * Every top-level field of the approved incident that differs from the draft: what T5.2 counts as "approved
  * unchanged" when empty. customers and duration_min: a number, null and absent all differ. targets compare as a set.
- * geo changes only when the pin moved more than 10 km or the place became coarser than a city.
+ * geo changes only when the pin moved more than 10 km or the place became coarser than a city; with `exact` (a
+ * correction's changes), any change of the pin or the place counts.
  */
-export function diffIncident(draft: IncidentInput, approved: IncidentInput): string[] {
+export function diffIncident(draft: IncidentInput, approved: IncidentInput, opts: { exact?: boolean } = {}): string[] {
   const d = draft as Record<string, unknown>;
   const a = approved as Record<string, unknown>;
   const keys = [...new Set([...FIELD_ORDER, ...Object.keys(d).sort(), ...Object.keys(a).sort()])];
   return keys.filter((k) => {
     if (k === "customers" || k === "duration_min") return !sameCount(d[k], a[k]);
     if (k === "targets") return !sameSet(d[k], a[k]);
-    if (k === "geo") return !sameGeo(draft.geo, approved.geo);
-    if (k === "place") return !samePlace(draft.place, approved.place);
+    // A correction (T4.4) compares the pin and the place exactly: a pin moved 4 km to the substation is a change.
+    if (k === "geo") return opts.exact ? canonical(d[k]) !== canonical(a[k]) : !sameGeo(draft.geo, approved.geo);
+    if (k === "place") return opts.exact ? canonical(d[k]) !== canonical(a[k]) : !samePlace(draft.place, approved.place);
     return canonical(d[k]) !== canonical(a[k]);
   });
+}
+
+/**
+ * T's address (T4.1b): an article through Google Translate's site proxy, into English. Opening it sends the article's
+ * link to Google from the reviewer's own browser, so with their Google sign-in; O and the browser's own Translate are
+ * the alternative.
+ */
+export const translatorUrl = (url: string) => `https://translate.google.com/translate?sl=auto&tl=en&u=${encodeURIComponent(url)}`;
+
+/**
+ * The article T opens: the first whose headline has an English (another language), else, while some headline is
+ * unchecked (no English asked for yet: a card read before extract-v2, or a lead), the first article, since those are
+ * the cards T is for. Undefined only when every headline is known to be English.
+ */
+export function translateTarget(articles: { url: string; title_en?: string | null }[]): string | undefined {
+  const foreign = articles.find((a) => typeof a.title_en === "string");
+  if (foreign) return foreign.url;
+  return articles.some((a) => a.title_en === undefined) ? articles[0]?.url : undefined;
 }

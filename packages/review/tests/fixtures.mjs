@@ -34,6 +34,21 @@ function item({ n, title, cause = "animal", agent = "squirrel", city, at, date =
   };
 }
 
+/** A card read by extract-v2 from Spanish stories: every headline and the quote with its English. */
+function inSpanish() {
+  const base = item({ n: 16, title: "Prueba: ardilla deja sin luz a Ogdenville", city: "Ogdenville", at: OGDENVILLE, created: "2026-12-01T19:00:00Z" });
+  const second = "https://news17.example/story-17";
+  const quote = "una ardilla dañó el transformador";
+  return {
+    ...base,
+    articles: [
+      { ...base.articles[0], title_en: "Test: squirrel leaves Ogdenville without power" },
+      { url: second, canonical: second, title: "Prueba: otra ardilla en Ogdenville", title_en: "Test: another squirrel in Ogdenville", publisher: "news17.example", published: "2026-12-01T13:00:00Z", via: "gdelt" },
+    ],
+    extraction: { ...base.extraction, evidence: [quote], evidence_en: { [quote]: "a squirrel damaged the transformer" } },
+  };
+}
+
 /** One queue item per test, so the tests don't depend on each other's decisions. */
 export const ITEMS = {
   approve: item({ n: 1, title: "Test fixture: squirrel cuts power in Springfield", city: "Springfield", at: SPRINGFIELD, created: "2026-12-02T09:00:00Z" }),
@@ -60,6 +75,8 @@ export const ITEMS = {
   clicked: item({ n: 14, title: "Test fixture: squirrel outage in Sprngfield, approved by click", city: "Sprngfield", at: SPRINGFIELD, created: "2026-12-01T21:00:00Z" }),
   // The place fixed and a point typed 600 m from the pin: a typed point is never a slip.
   typedNear: item({ n: 15, title: "Test fixture: squirrel outage just north of Springfield", city: "Springfield", at: SPRINGFIELD, created: "2026-12-01T20:00:00Z" }),
+  // T4.1b: a card in another language, its headlines and quote with their English, near an incident with its own.
+  spanish: inSpanish(),
 };
 
 const springfieldIncident = (id, over) => ({
@@ -80,6 +97,17 @@ const springfieldIncident = (id, over) => ({
 
 /** A published incident the duplicate merges into, and an archive row beside it, which can't take a merge. */
 export const INCIDENTS = [
+  springfieldIncident("20261130-c00003", {
+    title: "Prueba: ardilla en Ogdenville",
+    title_en: "Test: squirrel in Ogdenville",
+    place: { city: "Ogdenville", region: "IL", country: "US" },
+    geo: { ...OGDENVILLE, precision: "city", source: "geonames" },
+    sources: [{ url: "https://old.example/ogdenville", title: "Prueba: ardilla en Ogdenville" }],
+    origin: "intake",
+    reviewed_by: "Ann",
+    added: "2026-11-30T12:00:00Z",
+    updated: "2026-11-30T12:00:00Z",
+  }),
   springfieldIncident("20261130-a00001", {
     sources: [
       {
@@ -92,6 +120,19 @@ export const INCIDENTS = [
     reviewed_by: "Ann",
     added: "2026-11-30T12:00:00Z",
     updated: "2026-11-30T12:00:00Z",
+  }),
+  // T4.4: one to correct and one to retract with P, eleven days before the cards, so no merge list shows them.
+  ...["d00004:correct", "e00005:retract"].map((pair) => {
+    const [hash, verb] = pair.split(":");
+    return springfieldIncident(`20261120-${hash}`, {
+      date: "2026-11-20",
+      title: `Test fixture: published outage to ${verb} in Springfield`,
+      sources: [{ url: `https://old.example/${verb}`, title: `Test fixture: published outage to ${verb} in Springfield` }],
+      origin: "intake",
+      reviewed_by: "Ann",
+      added: "2026-11-20T12:00:00Z",
+      updated: "2026-11-20T12:00:00Z",
+    });
   }),
   springfieldIncident("cs1-0999", { sources: [{ url: "https://cs1.example/springfield", title: "Test fixture: archive row in Springfield" }], origin: "cs1", cs1_row: 1000 }),
   springfieldIncident("20261130-b00002", {

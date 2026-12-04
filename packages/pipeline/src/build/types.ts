@@ -29,6 +29,9 @@ export type PointFeature<P> = {
   geometry: { type: "Point"; coordinates: [lon: number, lat: number] };
   properties: P;
 };
+/** One line of /data/retracted.json (T4.4): an incident taken down, off the map, with why. */
+export type RetractedEntry = { id: string; date: string; title: string; title_en?: string; place: string; cause: string; retraction_reason: string; updated?: string };
+
 export type PointCollection<P> = { type: "FeatureCollection"; features: PointFeature<P>[] };
 
 /** index.json */

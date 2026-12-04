@@ -3,12 +3,13 @@
 // on, so a card that changed meanwhile is shown again instead of being decided unseen.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { IncidentInput } from "@oo/schema";
-import { VIEWS, draftIncident, inView } from "../shared/input.ts";
+import { VIEWS, draftIncident, inView, translateTarget, translatorUrl } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
 import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany } from "./api.ts";
 import type { NearIncident } from "./api.ts";
 import { Duplicates, mergeTargets } from "./Duplicates.tsx";
 import { EditForm } from "./EditForm.tsx";
+import { EditPublished } from "./EditPublished.tsx";
 import type { FormReference } from "./form.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
@@ -36,12 +37,17 @@ const KEYS: [string, string][] = [
   ["M, then 1–9", "merge the card into a published incident near it (R switches to the reasons)"],
   ["R, then 1–5", "reject the card, or every marked card, with a reason (M switches to the merge list)"],
   ["X", "mark or unmark the card and go to the next, to reject several at once"],
+  ["P", "correct or retract a published incident, found by its id or headline words (Esc goes back)"],
   ["O", "open the first article"],
+  ["T", "open the first article in another language (or the first article, while its English isn't checked yet) through Google Translate, in a new tab: it sends the article's link to Google from this browser, so with your Google sign-in (O, or the browser's own Translate, does without; Firefox translates on the device)"],
   ["F", "show news and tips, the leads, or all"],
   ["Space", "scroll a long card (Shift+Space back)"],
   ["?", "show or hide these keys"],
   ["Esc", "cancel"],
 ];
+
+/** For a card a reviewer can't read, in the help and the reject dialog (T4.1b). */
+const CANT_READ = "Can't read a card? J skips it; it stays in the queue. Don't reject it or mark it with X: a reject drops the outage and its links for good, and the desk can't undo it.";
 
 /**
  * What a reject acts on, fixed when R is pressed: the marked cards, or the card shown (`key`: the card on screen
@@ -71,6 +77,8 @@ export function App() {
   /** E: the card is open in the edit form. M: the merge list is open. */
   const [editing, setEditing] = useState(false);
   const [merging, setMerging] = useState<Merging | null>(null);
+  /** P: correcting or retracting a published incident, in place of the queue (T4.4). */
+  const [fixing, setFixing] = useState(false);
   const [help, setHelp] = useState(false);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -228,6 +236,16 @@ export function App() {
     void decide(async () => `Approved as ${(await approve(card, input, secondsOn(card))).id}.`, { failed: card.qid });
   };
 
+  /** P: the published incidents, to correct or retract one; the queue comes back with Esc. */
+  const startFix = () => {
+    if (sending.current || !reference) return;
+    setHelp(false);
+    setRejecting(null);
+    setMerging(null);
+    setEditing(false);
+    setFixing(true);
+  };
+
   /** M: the merge list, the published incidents near the card. */
   const startMerge = () => {
     if (!current || sending.current) return;
@@ -353,7 +371,7 @@ export function App() {
   useKeys(
     stale
       ? {}
-      : editing
+      : editing || fixing
       ? {}
       : merging
         ? {
@@ -386,11 +404,18 @@ export function App() {
           a: doApprove,
           e: startEdit,
           m: startMerge,
+          p: startFix,
           r: startReject,
           x: toggleMark,
           o: () => {
             const url = current?.articles[0]?.url;
             if (url && /^https?:\/\//i.test(url)) window.open(url, "_blank", "noopener,noreferrer");
+          },
+          t: () => {
+            // The first article in another language, or the first article while its English is still unchecked.
+            const url = current ? translateTarget(current.articles) : undefined;
+            if (url && /^https?:\/\//i.test(url)) window.open(translatorUrl(url), "_blank", "noopener,noreferrer");
+            else if (current) setStatus("Every headline of this card is in English: O opens the first article.");
           },
           f: () => choose(FILTERS[(FILTERS.indexOf(filter) + 1) % FILTERS.length] ?? "news"),
           "?": () => setHelp((h) => !h),
@@ -437,6 +462,7 @@ export function App() {
             ))}
           </ol>
           <p className="meta">Press 1–5, or Esc to cancel.</p>
+          <p className="meta">{CANT_READ}</p>
         </div>
       ) : null}
       {merging && current ? <Duplicates card={current} near={merging.near} /> : null}
@@ -452,9 +478,13 @@ export function App() {
               </div>
             ))}
           </dl>
+          <p className="meta">{CANT_READ}</p>
         </div>
       ) : null}
-      <main className="body">
+      {fixing && reference ? (
+        <EditPublished reference={reference} mapStyle={mapStyle} onStatus={setStatus} onClose={() => setFixing(false)} />
+      ) : (
+        <main className="body">
         <QueueList items={items} index={index} marked={marked} onPick={pick} />
         {current ? (
           // Keyed by card and version: a new card starts at its top, and takes the focus so Space scrolls it.
@@ -466,7 +496,8 @@ export function App() {
         ) : (
           <p className="empty">{loaded ? `Nothing in ${LABELS[filter].toLowerCase()}. Press F for the others.` : "Loading the queue…"}</p>
         )}
-      </main>
+        </main>
+      )}
     </div>
   );
 }

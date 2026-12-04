@@ -20,13 +20,20 @@ const answer = (over: Record<string, unknown> = {}): Record<string, unknown> => 
   targets: ["school"],
   fire: false,
   confidence: 0.9,
-  evidence: ["A squirrel climbed into equipment at the Elm Street substation"],
+  title_en: null,
+  titles_en: [],
+  evidence: [{ quote: "A squirrel climbed into equipment at the Elm Street substation", en: null }],
   ...over,
 });
 const without = (key: string, over: Record<string, unknown> = {}) => {
   const a = answer(over);
   delete a[key];
   return a;
+};
+/** What an extract-v2 answer is stored as: the quotes, each one's English under its quote, and no headline English. */
+const stored = (a: Record<string, unknown>) => {
+  const { title_en: _title, titles_en: _titles, evidence, ...rest } = a as { evidence: { quote: string; en: string | null }[] } & Record<string, unknown>;
+  return ExtractionSchema.parse({ ...rest, evidence: evidence.map((p) => p.quote), evidence_en: Object.fromEntries(evidence.map((p) => [p.quote, p.en])) });
 };
 
 const story = [
@@ -44,7 +51,8 @@ const input = {
 test("a valid answer gives the parsed extraction, with the tokens it cost", async () => {
   const llm = new FakeLlm([answer()]);
   const result = await extractIncident(input, llm, ref);
-  assert.deepEqual(result.extraction, ExtractionSchema.parse(answer()));
+  assert.deepEqual(result.extraction, stored(answer()));
+  assert.equal(result.titleEn, null, "an English headline: checked, nothing to add");
   assert.deepEqual(result.flags, []);
   assert.equal(result.attempts, 1);
   assert.equal(llm.calls.length, 1);
@@ -162,7 +170,7 @@ test("targets, countries and quotes are kept to what the queue accepts, with fla
     answer({
       targets: ["school", "Traffic lights", "moon"],
       place: { city: "Tórshavn", country: "fo" },
-      evidence: ["first quote", long, "third quote", "fourth quote"],
+      evidence: ["first quote", long, "third quote", "fourth quote"].map((quote) => ({ quote, en: null })),
     }),
   ]);
   const { extraction, flags } = await extractIncident(input, llm, ref);
@@ -178,6 +186,102 @@ test("targets, countries and quotes are kept to what the queue accepts, with fla
 
   const lower = await extractIncident(input, new FakeLlm([answer({ place: { city: "Topeka", country: "us" } })]), ref);
   assert.deepEqual(lower.extraction.place, { city: "Topeka", country: "US" });
+});
+
+const corozal = {
+  url: "https://elvocero.example/iguana",
+  title: "Iguana provoca apagón en Corozal",
+  text: "Una iguana provocó un apagón que dejó sin luz a 4,000 clientes de LUMA en Corozal el martes por la mañana.",
+  published: "2026-12-02T15:00:00Z",
+};
+const spanish = (over: Record<string, unknown> = {}) =>
+  answer({
+    place: { city: "Corozal", country: "PR" },
+    title_en: "Iguana causes blackout in Corozal",
+    evidence: [{ quote: "Una iguana provocó un apagón", en: "An iguana caused a blackout" }],
+    ...over,
+  });
+
+test("a story in another language gets its headline's English and each quote's; an English one gets null for both", async () => {
+  const r = await extractIncident(corozal, new FakeLlm([spanish()]), ref);
+  assert.equal(r.titleEn, "Iguana causes blackout in Corozal");
+  assert.deepEqual(r.extraction.evidence, ["Una iguana provocó un apagón"]);
+  assert.deepEqual(r.extraction.evidence_en, { "Una iguana provocó un apagón": "An iguana caused a blackout" });
+  assert.deepEqual(r.flags, []);
+
+  const english = await extractIncident(input, new FakeLlm([answer()]), ref);
+  assert.equal(english.titleEn, null);
+  assert.deepEqual(english.extraction.evidence_en, { "A squirrel climbed into equipment at the Elm Street substation": null });
+
+  // The headline given back as its English, with other spaces, case or quote marks, is no English.
+  const again = await extractIncident(input, new FakeLlm([answer({ title_en: ` "squirrel knocks out power to 3,000 in  Topeka, closing two schools" ` })]), ref);
+  assert.equal(again.titleEn, null);
+  assert.deepEqual(again.flags, []);
+  const long = await extractIncident(corozal, new FakeLlm([spanish({ title_en: "x".repeat(400) })]), ref);
+  assert.equal(long.titleEn?.length, 300, "cut to 300 characters");
+});
+
+test("a blank quote, a fourth one, a blank English or a 20-word quote are read on the first try, each quote with its English", async () => {
+  const twenty = Array.from({ length: 20 }, (_, i) => `palabra${i + 1}`).join(" ");
+  const twentyEn = Array.from({ length: 20 }, (_, i) => `word${i + 1}`).join(" ");
+  const r = await extractIncident(
+    corozal,
+    new FakeLlm([
+      spanish({
+        evidence: [
+          { quote: "  ", en: "a quote that isn't there" },
+          { quote: "sin luz", en: "  " },
+          { quote: twenty, en: twentyEn },
+          { quote: "4,000 clientes", en: "4,000 customers" },
+          { quote: "en Corozal", en: "in Corozal" },
+        ],
+      }),
+    ]),
+    ref,
+  );
+  assert.equal(r.attempts, 1);
+  const cut = `${twenty.split(" ").slice(0, 14).join(" ")}…`;
+  assert.deepEqual(r.extraction.evidence, ["sin luz", cut, "4,000 clientes"]);
+  assert.deepEqual(r.extraction.evidence_en, { "sin luz": null, [cut]: `${twentyEn.split(" ").slice(0, 14).join(" ")}…`, "4,000 clientes": "4,000 customers" });
+  // A quote given back as its own English is nothing to add.
+  const same = await extractIncident(corozal, new FakeLlm([spanish({ evidence: [{ quote: "Corozal", en: "corozal" }] })]), ref);
+  assert.deepEqual(same.extraction.evidence_en, { Corozal: null });
+});
+
+test("the copy group's other headlines go in the same call, each getting its own English; one left out stays unchecked and is flagged", async () => {
+  const others = ["Iguana deja sin servicio a miles en Corozal", "LUMA: iguana causó la avería en Corozal"];
+  const llm = new FakeLlm([
+    spanish({
+      titles_en: [
+        { title: "Iguana deja sin servicio a miles en Corozal", en: "Iguana leaves thousands without service in Corozal" },
+        { title: "LUMA: iguana causó la avería en Corozal", en: "LUMA: iguana caused the fault in Corozal" },
+        { title: "A headline it wasn't given", en: "Anything" },
+      ],
+    }),
+  ]);
+  const r = await extractIncident({ ...corozal, otherTitles: others }, llm, ref);
+  assert.match(llm.calls[0]?.user ?? "", /\nHeadline: Iguana provoca apagón en Corozal\nOther headlines for this story:\n- Iguana deja sin servicio a miles en Corozal\n- LUMA: iguana causó la avería en Corozal\n/);
+  assert.deepEqual([...r.titlesEn], [
+    ["Iguana deja sin servicio a miles en Corozal", "Iguana leaves thousands without service in Corozal"],
+    ["LUMA: iguana causó la avería en Corozal", "LUMA: iguana caused the fault in Corozal"],
+  ]);
+  assert.deepEqual(r.flags, []);
+
+  const short = await extractIncident({ ...corozal, otherTitles: others }, new FakeLlm([spanish({ titles_en: [{ title: others[0], en: "Iguana leaves thousands without service in Corozal" }] })]), ref);
+  assert.deepEqual([...short.titlesEn.keys()], [others[0]]);
+  assert.deepEqual(short.flags, ["translation_dropped"]);
+});
+
+test("nothing about the English fails a reading: no title_en, or quotes without their English, are read on the first try and flagged", async () => {
+  const noTitle = await extractIncident(corozal, new FakeLlm([without("title_en", spanish())]), ref);
+  assert.equal(noTitle.attempts, 1);
+  assert.equal(noTitle.titleEn, undefined, "not checked");
+  assert.deepEqual(noTitle.flags, ["translation_dropped"]);
+  const plain = await extractIncident(corozal, new FakeLlm([spanish({ evidence: ["Una iguana provocó un apagón"] })]), ref);
+  assert.equal(plain.attempts, 1);
+  assert.deepEqual(plain.extraction.evidence, ["Una iguana provocó un apagón"]);
+  assert.equal(plain.extraction.evidence_en, undefined, "its quote not checked");
+  assert.deepEqual(plain.flags, ["translation_dropped"]);
 });
 
 test("text that shares no distinctive word with the headline is treated as no text", async () => {
@@ -211,7 +315,8 @@ test("the system prompt lists every agent by cause and the place rules, and is t
   for (const key of Object.keys(ref.agents)) assert.ok(system.includes(key), `agent ${key}`);
   assert.match(system, /- animal: squirrel \(squirrels\); bird \(birds\)/);
   assert.match(system, /ENG, SCT, WLS, NIR/);
-  assert.match(system, /Puerto Rico \(PR\) and Guam \(GU\)/);
+  assert.match(system, /Puerto Rico \(PR\), Guam \(GU\), the US Virgin Islands \(VI\), American Samoa \(AS\) and the Northern Mariana Islands \(MP\) are countries of their own/);
+  assert.match(system, /title_en: the headline in English/);
   assert.match(system, /Latin/);
   assert.doesNotMatch(system, /\{\{/);
   const llm = new FakeLlm([answer(), answer()]);

@@ -214,6 +214,40 @@ test("near answers the published incidents around a point and date, and 400 for 
   }
 });
 
+test("published incidents are searched, read, corrected (PUT) and retracted through the API (T4.4)", async () => {
+  const { dir, app: desk } = app();
+  withIncident(dir, "20261201-cccccc");
+  const hits = (await (await desk.request("/api/incidents/search?q=squirrel%20omaha", { headers: local })).json()) as { id: string; place: string }[];
+  assert.deepEqual(hits, [{ id: "20261201-cccccc", date: "2026-12-01", title: "Squirrel outage in Omaha", place: "Omaha, NE, US", cause: "animal" }]);
+  const one = await desk.request("/api/incidents/20261201-cccccc", { headers: local });
+  const { incident, version } = (await one.json()) as { incident: Record<string, unknown>; version: string };
+  assert.equal(incident.title, "Squirrel outage in Omaha");
+  assert.match(version, /^[0-9a-f]{16}$/);
+  assert.equal((await desk.request("/api/incidents/20261201-ffffff", { headers: local })).status, 404);
+
+  const { id: _id, status: _s, origin: _o, added: _a, updated: _u, ...input } = incident;
+  const put = (body: unknown) => ({ ...post(body), method: "PUT" });
+  assert.equal((await desk.request("/api/incidents/20261201-cccccc", put({ input: { ...input, customers: 900 }, seconds: 5 }))).status, 400, "no version");
+  const fixed = await desk.request("/api/incidents/20261201-cccccc", put({ input: { ...input, customers: 900 }, seconds: 5, version }));
+  assert.equal(fixed.status, 200);
+  assert.deepEqual(await fixed.json(), { changed: ["customers"] });
+  assert.equal((await desk.request("/api/incidents/20261201-cccccc", put({ input: { ...input, customers: 950 }, seconds: 5, version }))).status, 409, "the file changed since it was opened");
+  const now = ((await (await desk.request("/api/incidents/20261201-cccccc", { headers: local })).json()) as { version: string }).version;
+  assert.equal((await desk.request("/api/incidents/20261201-cccccc", put({ input: { ...input, customers: 900 }, seconds: 5, version: now }))).status, 400, "nothing to correct");
+  assert.equal((await desk.request("/api/incidents/20261201-cccccc", put({ seconds: 5, version: now }))).status, 400, "no input");
+
+  assert.equal((await desk.request("/api/incidents/20261201-cccccc/retract", post({ seconds: 2, version: now }))).status, 400, "no reason");
+  assert.equal((await desk.request("/api/incidents/20261201-cccccc/retract", post({ reason: "Not an outage report.", seconds: 2, version: now }))).status, 204);
+  const after = ((await (await desk.request("/api/incidents/20261201-cccccc", { headers: local })).json()) as { version: string }).version;
+  assert.equal((await desk.request("/api/incidents/20261201-cccccc/retract", post({ reason: "Again.", seconds: 2, version: after }))).status, 409);
+  assert.equal((await desk.request("/api/incidents/20261201-ffffff/retract", post({ reason: "x", version: after }))).status, 404);
+  const lines = readFileSync(join(dir, "reviews", `${new Date().toISOString().slice(0, 7)}.jsonl`), "utf8").trim().split("\n");
+  assert.deepEqual(
+    lines.map((l) => (JSON.parse(l) as { decision: string }).decision),
+    ["correct", "retract"],
+  );
+});
+
 test("merge answers { id }, needs the card's version, and refuses an archive row with a pointer to the overrides", async () => {
   const q = item(10);
   const { dir, app: desk } = app(q);

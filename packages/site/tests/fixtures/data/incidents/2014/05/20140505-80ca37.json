@@ -29,5 +29,6 @@
     }
   ],
   "status": "published",
-  "title": "<script>alert(1)</script>"
+  "title": "<script>alert(1)</script>",
+  "title_en": "<i onclick=alert(4)>A balloon</i> & the lines"
 }

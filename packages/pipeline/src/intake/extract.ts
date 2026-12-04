@@ -7,8 +7,9 @@ import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { zodOutputFormat } from "@anthropic-ai/sdk/helpers/zod";
-import { CAUSES, ExtractionSchema } from "@oo/schema";
+import { CAUSES, ExtractionSchema, MAX_QUOTE_WORDS } from "@oo/schema";
 import type { Extraction, Reference } from "@oo/schema";
+import { z } from "zod";
 import { LlmError, NO_USAGE, addUsage } from "./llm.ts";
 import type { LlmClient, LlmUsage } from "./llm.ts";
 import { withoutOutlet } from "./precluster.ts";
@@ -17,14 +18,32 @@ import { withoutOutlet } from "./precluster.ts";
 export const TEXT_LIMIT = 12_000;
 export const DEFAULT_MODEL = "claude-sonnet-5-5";
 /** The prompt's name, recorded on every queue item with the model (T4.1), so reviews count per prompt. */
-export const PROMPT_VERSION = "extract-v1";
+export const PROMPT_VERSION = "extract-v2";
 export const PROMPT_FILE = fileURLToPath(new URL(`./prompts/${PROMPT_VERSION}.md`, import.meta.url));
+/**
+ * What the model answers (extract-v2, T4.1b): the extraction, with the headline's English (null when the headline is
+ * English), the English of the copy group's other headlines it was given, one each, and every quote paired with its
+ * English, so a quote and its English can't come apart. extractIncident splits it into the stored extraction and the
+ * articles' title_en; nothing about the English fails a reading.
+ */
+export const ReadingSchema = ExtractionSchema.omit({ evidence: true, evidence_en: true }).extend({
+  title_en: z.string().nullable(),
+  titles_en: z.array(z.strictObject({ title: z.string(), en: z.string().nullable() })),
+  evidence: z.array(z.strictObject({ quote: z.string(), en: z.string().nullable() })).max(3),
+});
+export type Reading = z.infer<typeof ReadingSchema>;
 /** The answer's shape, as structured outputs take it. */
-export const EXTRACTION_JSON_SCHEMA: object = zodOutputFormat(ExtractionSchema).schema;
-/** Evidence quotes are under 15 words (docs/PLAN.md, global constraints). */
-const MAX_QUOTE_WORDS = 14;
+export const EXTRACTION_JSON_SCHEMA: object = zodOutputFormat(ReadingSchema).schema;
 
-export type ExtractInput = { url: string; title: string; text?: string; published?: string; domain?: string };
+export type ExtractInput = {
+  url: string;
+  title: string;
+  text?: string;
+  published?: string;
+  domain?: string;
+  /** The copy group's other distinct headlines, read in the same call so each gets its own English. */
+  otherTitles?: readonly string[];
+};
 export type ExtractOptions = {
   model?: string;
   /** The IANA time zone of a place, for the local publication date; UTC when unknown. */
@@ -32,6 +51,10 @@ export type ExtractOptions = {
 };
 export type ExtractResult = {
   extraction: Extraction;
+  /** The headline's English: null when it is English; undefined when the answer gave none (translation_dropped). */
+  titleEn: string | null | undefined;
+  /** The other headlines' English, by headline as given: one the answer left out isn't here (translation_dropped). */
+  titlesEn: Map<string, string | null>;
   /** For the reviewer: what was changed or doubted (agent_unlisted:swan, text_not_story, …). */
   flags: string[];
   usage: LlmUsage;
@@ -100,9 +123,14 @@ export function promptSha256(ref: Reference): string {
   return hash;
 }
 
-/** What the model is given: when and where the article ran, its headline, and its text when there is one. */
-export function userMessage(a: { title: string; published?: string; domain: string }, text: string | undefined): string {
-  const lines = [`Published: ${a.published ?? "not known"}`, `Outlet: ${a.domain}`, `Headline: ${a.title}`, ""];
+/**
+ * What the model is given: when and where the article ran, its headline, the copy group's other headlines (for their
+ * English), and its text when there is one.
+ */
+export function userMessage(a: { title: string; published?: string; domain: string; otherTitles?: readonly string[] }, text: string | undefined): string {
+  const lines = [`Published: ${a.published ?? "not known"}`, `Outlet: ${a.domain}`, `Headline: ${a.title}`];
+  if (a.otherTitles?.length) lines.push("Other headlines for this story:", ...a.otherTitles.map((t) => `- ${t}`));
+  lines.push("");
   if (text === undefined) lines.push("Only the headline is available.");
   else lines.push("Article text:", text.slice(0, TEXT_LIMIT));
   return lines.join("\n");
@@ -209,19 +237,41 @@ const flagWord = (s: string) =>
 
 const isBlank = (v: unknown) => typeof v === "string" && v.trim() === "";
 /** At most 14 words and 300 characters: a longer quote keeps its start and ends with "…". */
-function shortQuote(q: string): string {
+export function shortQuote(q: string): string {
   const words = q.trim().split(/\s+/);
   const cut = words.length > MAX_QUOTE_WORDS ? `${words.slice(0, MAX_QUOTE_WORDS).join(" ")}…` : words.join(" ");
   return cut.length > 300 ? `${cut.slice(0, 299)}…` : cut;
 }
 
+/** An answer split into the extraction as it will be stored and the English that goes to the articles' headlines. */
+export type CleanedAnswer = { stored: unknown; titleEn: string | null | undefined; titlesEn: Map<string, string | null>; dropped: boolean };
+
+const QUOTE_MARKS = /["'`´“”‘’«»„‚‹›]/g;
+/** A headline or quote as compared with its English: case, spaces and quote marks aside. */
+export const plainText = (s: string) => s.replace(QUOTE_MARKS, "").replace(/\s+/g, " ").trim().toLowerCase();
+/** A headline's English is at most 300 characters, as a headline is. */
+export const shortTitle = (s: string) => (s.length > 300 ? `${s.slice(0, 299)}…` : s);
 /**
- * The answer as it will be stored, before it is checked. Structured outputs can't require "at least one character",
- * so the model may send "" for a field it means to leave out: those are dropped. Quotes are kept to three, each
- * under 15 words.
+ * An English as stored: null when there is nothing to add (null given, a blank, or the original again), the English
+ * cut to fit otherwise, and undefined when there is no English at all, which leaves the original unchecked.
  */
-export function cleanAnswer(json: unknown): unknown {
-  if (!json || typeof json !== "object" || Array.isArray(json)) return json;
+export function englishOf(en: unknown, original: string, cut: (s: string) => string): string | null | undefined {
+  if (en === null) return null;
+  if (typeof en !== "string") return undefined;
+  const t = en.trim();
+  return t === "" || plainText(t) === plainText(original) ? null : cut(t);
+}
+
+/**
+ * The answer as it will be stored, before it is checked, with its English apart. Structured outputs can't require "at
+ * least one character", so the model may send "" for a field it means to leave out: those are dropped. Quotes are kept
+ * to three, each under 15 words, and each keeps its English (evidence_en, by quote): a blank quote goes with its
+ * English, and an English is cut as its quote is. The headline's English (title_en) and the other headlines' it was
+ * given (titles_en, matched to them) go to the articles. A missing English leaves its headline or quote unchecked and
+ * sets `dropped`; nothing about the English makes an answer invalid.
+ */
+export function cleanAnswer(json: unknown, headline = "", otherTitles: readonly string[] = []): CleanedAnswer {
+  if (!json || typeof json !== "object" || Array.isArray(json)) return { stored: json, titleEn: undefined, titlesEn: new Map(), dropped: true };
   const a = structuredClone(json) as Record<string, unknown>;
   for (const key of ["agent", "date"]) if (isBlank(a[key])) delete a[key];
   const place = a.place;
@@ -233,13 +283,37 @@ export function cleanAnswer(json: unknown): unknown {
     }
   }
   if (Array.isArray(a.targets)) a.targets = a.targets.filter((t) => !isBlank(t));
+  let dropped = false;
   if (Array.isArray(a.evidence)) {
-    a.evidence = a.evidence
-      .filter((q) => typeof q === "string" && !isBlank(q))
-      .map((q) => shortQuote(q as string))
-      .slice(0, 3);
+    const kept: { quote: string; en: string | null | undefined }[] = [];
+    for (const pair of a.evidence) {
+      // A quote that came without its pair (a plain string) is kept, unchecked.
+      const p = typeof pair === "string" ? { quote: pair } : pair && typeof pair === "object" ? (pair as { quote?: unknown; en?: unknown }) : {};
+      if (typeof p.quote !== "string" || p.quote.trim() === "") continue;
+      const quote = shortQuote(p.quote);
+      if (kept.length === 3 || kept.some((k) => k.quote === quote)) continue;
+      kept.push({ quote, en: "en" in p ? englishOf(p.en, p.quote, shortQuote) : undefined });
+    }
+    a.evidence = kept.map((k) => k.quote);
+    const checked = kept.filter((k) => k.en !== undefined);
+    if (checked.length > 0) a.evidence_en = Object.fromEntries(checked.map((k) => [k.quote, k.en]));
+    dropped ||= checked.length < kept.length;
   }
-  return a;
+  const titleEn = "title_en" in a ? englishOf(a.title_en, headline, shortTitle) : undefined;
+  dropped ||= titleEn === undefined;
+  const titlesEn = new Map<string, string | null>();
+  for (const t of Array.isArray(a.titles_en) ? a.titles_en : []) {
+    if (!t || typeof t !== "object") continue;
+    const { title, en } = t as { title?: unknown; en?: unknown };
+    const given = typeof title === "string" ? otherTitles.find((o) => plainText(o) === plainText(title)) : undefined;
+    if (given === undefined || titlesEn.has(given)) continue;
+    const english = englishOf(en, given, shortTitle);
+    if (english !== undefined) titlesEn.set(given, english);
+  }
+  dropped ||= otherTitles.some((o) => !titlesEn.has(o));
+  delete a.title_en;
+  delete a.titles_en;
+  return { stored: a, titleEn, titlesEn, dropped };
 }
 
 /** An agent as data/reference/agents.json has it for the cause: a key, an alias or species word, or nothing. */
@@ -313,7 +387,8 @@ export async function extractIncident(input: ExtractInput, llm: LlmClient, ref: 
     text = undefined;
     flags.push("text_not_story");
   }
-  const args = { system: systemPrompt(ref), user: userMessage({ title: input.title, published: input.published, domain }, text), schema: EXTRACTION_JSON_SCHEMA, model };
+  const others = [...new Set(input.otherTitles ?? [])].filter((t) => plainText(t) !== plainText(input.title));
+  const args = { system: systemPrompt(ref), user: userMessage({ title: input.title, published: input.published, domain, otherTitles: others }, text), schema: EXTRACTION_JSON_SCHEMA, model };
 
   let usage = NO_USAGE;
   let problem = "";
@@ -331,7 +406,8 @@ export async function extractIncident(input: ExtractInput, llm: LlmClient, ref: 
       problem = "the answer is not JSON";
       continue;
     }
-    const parsed = ExtractionSchema.safeParse(cleanAnswer(answer.json));
+    const cleaned = cleanAnswer(answer.json, input.title, others);
+    const parsed = ExtractionSchema.safeParse(cleaned.stored);
     if (!parsed.success) {
       problem = parsed.error.issues.map((i) => `${i.path.join(".") || "(answer)"}: ${i.message}`).join("; ");
       continue;
@@ -349,7 +425,17 @@ export async function extractIncident(input: ExtractInput, llm: LlmClient, ref: 
       } else if (e.date !== undefined && Date.parse(e.date) - Date.parse(published) > DAY_MS) more.push("date_after_published");
     }
     if (answer.model && answer.model !== model) more.push(`fallback_model:${flagWord(answer.model)}`);
-    return { extraction: ExtractionSchema.parse(e), flags: [...flags, ...more], usage, attempts: attempt, model: answer.model ?? model, hadText: text !== undefined };
+    if (cleaned.dropped) more.push("translation_dropped");
+    return {
+      extraction: ExtractionSchema.parse(e),
+      titleEn: cleaned.titleEn,
+      titlesEn: cleaned.titlesEn,
+      flags: [...flags, ...more],
+      usage,
+      attempts: attempt,
+      model: answer.model ?? model,
+      hadText: text !== undefined,
+    };
   }
   throw new ExtractionError(input.url, `no valid answer after 2 tries (${problem})`, { usage });
 }

@@ -163,6 +163,36 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
     return c.json(await store.near(lat, lon, date, cause));
   });
 
+  // Corrections and retractions of published incidents (T4.4): find one, read it, correct it, retract it.
+  app.get("/api/incidents/search", async (c) => c.json(await store.search(c.req.query("q") ?? "")));
+
+  app.get("/api/incidents/:id", async (c) => {
+    const found = await store.incident(c.req.param("id"));
+    return found ? c.json(found) : c.json({ error: "no such incident" }, 404);
+  });
+
+  /** An optional text field of a request: a string when sent. */
+  const textOf = (body: Record<string, unknown>, name: string): { [k: string]: string } => {
+    const value = body[name];
+    if (value === undefined) return {};
+    if (typeof value !== "string") throw new StoreError(400, `${name} is text`);
+    return { [name]: value };
+  };
+
+  app.put("/api/incidents/:id", async (c) => {
+    const body = await bodyOf(c);
+    if (!body.input || typeof body.input !== "object") throw new StoreError(400, "input is the incident's fields, as the edit form has them");
+    const changed = await store.correct(c.req.param("id"), body.input as IncidentInput, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds), ...textOf(body, "source"), ...textOf(body, "note") });
+    return c.json({ changed });
+  });
+
+  app.post("/api/incidents/:id/retract", async (c) => {
+    const body = await bodyOf(c);
+    if (typeof body.reason !== "string") throw new StoreError(400, "reason is why the incident is retracted, which the Data page shows");
+    await store.retract(c.req.param("id"), body.reason, opts.reviewer, { version: versionOf(body.version), ...secondsOf(body.seconds), ...textOf(body, "source") });
+    return c.body(null, 204);
+  });
+
   // The whole queue in the desk's order; the page shows one view of it at a time.
   app.get("/api/queue", async (c) => c.json(await store.list()));
 

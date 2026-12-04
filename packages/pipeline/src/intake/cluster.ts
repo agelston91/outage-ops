@@ -41,7 +41,8 @@ function peak(values: (number | null | undefined)[]): number | null | undefined 
 /**
  * One extraction for an outage from all its stories: the most confident story's reading (the earliest on a tie),
  * the earliest date, the peak customers and duration, every facility hit, fire if any story says so, and the first
- * three evidence quotes.
+ * three evidence quotes, each with its English when a reading gave one (keyed by the quote, so it survives the
+ * merge; a quote no reading checked keeps no key).
  */
 export function mergeExtractions(all: Extraction[]): Extraction {
   const [first] = all;
@@ -64,6 +65,13 @@ export function mergeExtractions(all: Extraction[]): Extraction {
   const deaths = all.map((e) => e.deaths).filter((d): d is number => d !== undefined);
   if (deaths.length > 0) merged.deaths = Math.max(...deaths);
   merged.evidence = [...new Set([base, ...all].flatMap((e) => e.evidence))].slice(0, 3);
+  const english = new Map<string, string | null>();
+  for (const e of all) {
+    for (const [quote, en] of Object.entries(e.evidence_en ?? {})) if (!english.has(quote) || english.get(quote) === null) english.set(quote, en);
+  }
+  const kept = merged.evidence.filter((q) => english.has(q));
+  delete merged.evidence_en;
+  if (kept.length > 0) merged.evidence_en = Object.fromEntries(kept.map((q) => [q, english.get(q) ?? null]));
   merged.confidence = Math.max(...all.map((e) => e.confidence));
   return merged;
 }

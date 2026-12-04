@@ -1,11 +1,11 @@
-// npm run intake -- --since 6h [--until <time>] [--dry-run] [--sources-only] [--list]
+// npm run intake -- --since 6h [--until <time>] [--dry-run] [--sources-only] [--list] [--tips <file>]
 // Finds new outage stories and queues them for review (docs/PLAN.md T3.1 to T3.5): the news sources, links already
 // seen, the pre-filter and copies of one story; then each story's text, the model's reading, the place, the
 // stories of one outage clustered, possible duplicates of published incidents, and the queue. Non-outages go to
 // data/rejected/, and every run appends its line to data/runs/.
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadReference } from "@oo/schema";
 import type { Extraction, Extractor, QueueItem, Reference } from "@oo/schema";
@@ -14,16 +14,19 @@ import type { Gazetteer } from "../geo/gazetteer.ts";
 import { geocode, loadOverrides } from "../geo/geocode.ts";
 import type { GeoResult, Override } from "../geo/geocode.ts";
 import { isMainModule } from "../main.ts";
+import { canonicalUrl } from "./canonical.ts";
 import { clusterExtractions } from "./cluster.ts";
 import type { Extracted } from "./cluster.ts";
 import { loadIntakeConfig } from "./config.ts";
 import type { IntakeConfig } from "./config.ts";
 import { findPossibleDuplicates } from "./duplicates.ts";
 import { ExtractionError, PROMPT_VERSION, extractIncident, promptSha256 } from "./extract.ts";
+import type { Reading } from "./extract.ts";
 import { fetchArticleText } from "./fetch-text.ts";
 import { makeHttp, userAgent } from "./http.ts";
 import { AnthropicLlm, FakeLlm, NO_USAGE, addUsage } from "./llm.ts";
 import type { LlmClient, LlmUsage } from "./llm.ts";
+import { titleWords } from "./precluster.ts";
 import { loadIntakeRules } from "./prefilter.ts";
 import type { IntakeRules } from "./prefilter.ts";
 import { buildPublishedIndex } from "./published-index.ts";
@@ -31,15 +34,19 @@ import type { PublishedIndex } from "./published-index.ts";
 import { distinctExtractors, qidFor, readQueue, writeQueueItem } from "./queue.ts";
 import { appendJsonLines, appendRunLine, readRunLines, screen } from "./screen.ts";
 import type { RunLine, Screened } from "./screen.ts";
-import { loadSeen } from "./seen.ts";
+import { loadSeen, loadSeenParts } from "./seen.ts";
+import { PER_RUN, translateQueue, triedBefore } from "./translate.ts";
 import { fetchGdelt } from "./sources/gdelt.ts";
 import { fetchFeed } from "./sources/rss.ts";
+import { makeGitHubApi, readTips, tipActions } from "./tips.ts";
+import type { GitHubApi, Tips } from "./tips.ts";
 import type { Article, HttpGet, RejectedLine } from "./types.ts";
 
-export type IntakeArgs = { since: Date; until: Date; dryRun: boolean; sourcesOnly: boolean; list: boolean; catchUp: boolean; maxMinutes?: number };
+/** `tips`: the file the tips' answers go to (T4.4), which the workflow's commit job posts; without it, no tips are read. */
+export type IntakeArgs = { since: Date; until: Date; dryRun: boolean; sourcesOnly: boolean; list: boolean; catchUp: boolean; maxMinutes?: number; tips?: string };
 
 const UNITS = { m: 60_000, h: 3_600_000, d: 86_400_000 } as const;
-const FLAGS = new Set(["--since", "--until", "--dry-run", "--sources-only", "--list", "--catch-up", "--max-minutes"]);
+const FLAGS = new Set(["--since", "--until", "--dry-run", "--sources-only", "--list", "--catch-up", "--max-minutes", "--tips"]);
 const iso = (d: Date) => d.toISOString().replace(/\.\d{3}Z$/, "Z");
 
 /** "6h", "90m" or "2d" before `now`, or an ISO 8601 date or time. Impossible dates (2026-11-31) are refused. */
@@ -65,8 +72,8 @@ export function parseIntakeArgs(argv: string[], now = new Date()): IntakeArgs {
   const values = new Map<string, string>();
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i] as string;
-    if (!FLAGS.has(arg)) throw new Error(`unknown argument "${arg}"; use --since, --until, --dry-run, --sources-only, --list, --catch-up or --max-minutes`);
-    if (arg === "--since" || arg === "--until" || arg === "--max-minutes") {
+    if (!FLAGS.has(arg)) throw new Error(`unknown argument "${arg}"; use --since, --until, --dry-run, --sources-only, --list, --catch-up, --max-minutes or --tips`);
+    if (arg === "--since" || arg === "--until" || arg === "--max-minutes" || arg === "--tips") {
       const value = argv[++i];
       if (!value || value.startsWith("--")) throw new Error(`${arg} needs a value, e.g. ${arg} 6h`);
       values.set(arg, value);
@@ -88,6 +95,7 @@ export function parseIntakeArgs(argv: string[], now = new Date()): IntakeArgs {
     list: argv.includes("--list"),
     catchUp: argv.includes("--catch-up"),
     ...(minutes !== undefined ? { maxMinutes: Number(minutes) } : {}),
+    ...(values.has("--tips") ? { tips: values.get("--tips") as string } : {}),
   };
 }
 
@@ -146,6 +154,8 @@ export type ScreenOptions = {
   now?: Date;
   /** Earlier starts for some GDELT queries (catchUpStarts). */
   starts?: Map<string, Date>;
+  /** Readers' tips (T4.4, readTips): a source of their own, listed first, so a tip wins its link. */
+  tips?: () => Promise<Article[]>;
 };
 
 /**
@@ -154,11 +164,14 @@ export type ScreenOptions = {
  * the run, so the later steps (T3.4, T3.5) can add what they did to it first.
  */
 export async function screenSources(opts: ScreenOptions): Promise<{ results: SourceResult[]; screened: Screened; line: RunLine }> {
-  const results = await fetchSources(opts.config, opts.since, opts.until, opts.http, opts.starts);
+  const fetched = await fetchSources(opts.config, opts.since, opts.until, opts.http, opts.starts);
+  const results = opts.tips ? [await tipSource(opts.tips), ...fetched] : fetched;
+  const { seen, modelOnly } = await loadSeenParts(opts.dataDir);
   const screened = screen(
     results.flatMap((r) => r.articles),
-    await loadSeen(opts.dataDir),
+    seen,
     opts.rules,
+    modelOnly,
   );
   const line: RunLine = {
     at: iso(opts.now ?? new Date()),
@@ -179,6 +192,16 @@ export async function screenSources(opts: ScreenOptions): Promise<{ results: Sou
   };
   return { results, screened, line };
 }
+
+/** The tips as a source: their articles, or why they couldn't be read. */
+async function tipSource(tips: () => Promise<Article[]>): Promise<SourceResult> {
+  try {
+    return { name: "tips", articles: await tips() };
+  } catch (error) {
+    return { name: "tips", articles: [], error: (error as Error).message };
+  }
+}
+const hasTip = (group: Article[]) => group.some((a) => a.via === "tip");
 
 /** What a run reports, and what its line in data/runs/ records. */
 export type RunReport = {
@@ -205,6 +228,14 @@ export type RunReport = {
   stopped?: string;
   /** Why reading was cut short without an error: the month's token budget was spent. */
   skipped?: string;
+  /**
+   * Queue items whose English this run filled in after reading (translate:queue, at most PER_RUN: items read before
+   * extract-v2, leads and items that joined a lead), and the items it couldn't answer for. Neither fails the run.
+   */
+  translated?: number;
+  translateErrors?: { qid: string; message: string }[];
+  /** Items asked about that got no English: later runs ask them after the others (translateQueue's `tried`). */
+  untranslated?: string[];
 };
 
 /** "2026-01" → "2025-12". */
@@ -306,23 +337,40 @@ async function readable(group: Article[], fetchText: RunDeps["fetchText"]): Prom
   return { article: group[0] as Article };
 }
 
-const queueArticle = (a: Article): QueueItem["articles"][number] => ({
+/** Two headlines with the same words (titleWords). */
+const sameWords = (x: Set<string>, y: Set<string>) => x.size === y.size && [...x].every((w) => y.has(w));
+
+/** An article as the queue stores it, with its headline's English when the reading gave one (absent: not checked). */
+const queueArticle = (a: Article, titleEn?: string | null): QueueItem["articles"][number] => ({
   url: a.url,
   canonical: a.canonical,
   title: a.title,
+  ...(titleEn !== undefined ? { title_en: titleEn } : {}),
   publisher: a.domain,
   ...(a.published ? { published: a.published } : {}),
   via: a.via,
 });
 
 /** `deadline` (milliseconds since 1970): no story is started after it, so a run ends, and logs its line, in time. */
-export type RunOptions = { since: Date; until: Date; dataDir: string; dryRun?: boolean; now?: Date; catchUp?: boolean; deadline?: number };
+export type RunOptions = { since: Date; until: Date; dataDir: string; dryRun?: boolean; now?: Date; catchUp?: boolean; deadline?: number; tips?: () => Promise<Article[]> };
 
 /**
  * runIntake's report, with the screening's details for the CLI to print, the month's tokens against its budget, and
  * the sources that have failed on each of their last SOURCE_DOWN_RUNS runs.
  */
-export type RunDetails = { report: RunReport; line: RunLine; results: SourceResult[]; screened: Screened; monthTokens: number; budget: number; down: string[] };
+export type RunDetails = {
+  report: RunReport;
+  line: RunLine;
+  results: SourceResult[];
+  screened: Screened;
+  monthTokens: number;
+  budget: number;
+  down: string[];
+  /** Every link of a queue item this run wrote or added to (none in a dry run): the tips it answers "queued". */
+  queuedLinks: Set<string>;
+  /** Tips whose story the model declined to read: left open for a person. */
+  declinedTips: Set<string>;
+};
 
 /**
  * One intake run over a window: the screening (screenSources), then each story group read once (its first readable
@@ -339,8 +387,11 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
   const { config } = deps;
   const past = await readRunLines(opts.dataDir, [monthBefore(month), month]);
   const starts = opts.catchUp ? catchUpStarts(past, config, now, opts.since) : new Map<string, Date>();
-  const { results, screened, line } = await screenSources({ config, rules: deps.rules, dataDir: opts.dataDir, since: opts.since, until: opts.until, http: deps.http, now, starts });
-  const toRead = screened.groups.slice(0, config.extraction.maxArticlesPerRun);
+  const { results, screened, line } = await screenSources({ config, rules: deps.rules, dataDir: opts.dataDir, since: opts.since, until: opts.until, http: deps.http, now, starts, ...(opts.tips ? { tips: opts.tips } : {}) });
+  // Readers' tips first, so maxArticlesPerRun never leaves one waiting behind the news.
+  const toRead = [...screened.groups.filter(hasTip), ...screened.groups.filter((g) => !hasTip(g))].slice(0, config.extraction.maxArticlesPerRun);
+  const queuedLinks = new Set<string>();
+  const declinedTips = new Set<string>();
   const report: RunReport = {
     articles: line.articles,
     fresh: line.fresh,
@@ -368,6 +419,8 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
   const flagsOf = new Map<string, string[]>();
   /** Which setup read each article's story: the model that answered, the effort and the prompt as sent. */
   const readerOf = new Map<string, Extractor>();
+  /** Each article's headline in English from its reading: null when English; no entry when the reading gave none. */
+  const titleEnOf = new Map<string, string | null>();
   const rejected: RejectedLine[] = [];
   let attempted = 0;
   let failure: { error: unknown } | undefined;
@@ -385,20 +438,46 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       }
       attempted++;
       const { article, text } = await readable(group, deps.fetchText);
+      // A copy whose headline has the read one's words (titleWords: "3,000" and "3000", "high - school", title case
+      // and curly quotes alike) gets the read one's English; each other distinct headline goes in the same call for
+      // its own, so no headline of an item read here is left unchecked.
+      const readWords = titleWords(article);
+      const others: Article[] = [];
+      for (const a of group) {
+        const words = titleWords(a);
+        if (!sameWords(words, readWords) && !others.some((o) => sameWords(titleWords(o), words))) others.push(a);
+      }
       try {
-        const input = { url: article.url, title: article.title, domain: article.domain, ...(text !== undefined ? { text } : {}), ...(article.published ? { published: article.published } : {}) };
+        const input = {
+          url: article.url,
+          title: article.title,
+          domain: article.domain,
+          ...(text !== undefined ? { text } : {}),
+          ...(article.published ? { published: article.published } : {}),
+          otherTitles: others.map((o) => o.title),
+        };
         const r = await extractIncident(input, deps.llm, deps.ref, { model: config.extraction.model, timeZoneOf });
         report.tokens = addUsage(report.tokens, r.usage);
         report.extracted++;
+        // A tip is queued all the same, flagged, so its reader's "queued for review" is true and a person decides.
+        const tipNotOutage = !r.extraction.is_power_outage && hasTip(group);
         if (!r.extraction.is_power_outage) {
           report.notOutage++;
-          for (const a of group) rejected.push({ canonical: a.canonical, url: a.url, title: a.title, reason: "model:not_outage", at });
-          continue;
+          if (!tipNotOutage) {
+            for (const a of group) rejected.push({ canonical: a.canonical, url: a.url, title: a.title, reason: "model:not_outage", at });
+            continue;
+          }
         }
         const geo = placeOf(r.extraction.place);
         for (const a of group) {
+          const words = titleWords(a);
+          const like = sameWords(words, readWords) ? undefined : others.find((o) => sameWords(titleWords(o), words));
+          const en = like === undefined ? r.titleEn : r.titlesEn.get(like.title);
+          if (en !== undefined) titleEnOf.set(a.canonical, en);
           read.push({ article: a, extraction: r.extraction, geo });
-          flagsOf.set(a.canonical, r.flags);
+          // A tip read again because a model had ruled its link out before says so (T4.4).
+          const again = hasTip(group) && group.some((g) => screened.rereadTips.has(g.canonical)) ? ["tip_rejected_before"] : [];
+          flagsOf.set(a.canonical, [...r.flags, ...(tipNotOutage ? ["tip_not_outage"] : []), ...again]);
           readerOf.set(a.canonical, { model: r.model, effort: config.extraction.effort, prompt: PROMPT_VERSION, prompt_sha256: promptSha256(deps.ref) });
         }
       } catch (error) {
@@ -408,6 +487,8 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
           // The model and its fallback refused this article; reading it again would cost the same and end the same.
           report.declined++;
           for (const a of group) rejected.push({ canonical: a.canonical, url: a.url, title: a.title, reason: "model:declined", at });
+          // A tip can't be queued without a reading: its issue is left open for a person (tipActions: declined).
+          for (const a of group) if (a.via === "tip") declinedTips.add(a.canonical);
           continue;
         }
         report.errors.push({ url: article.url, message: error.message });
@@ -428,7 +509,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       const item: QueueItem = {
         qid: qidFor((c.articles[0] as Article).canonical),
         created: at,
-        articles: c.articles.map(queueArticle),
+        articles: c.articles.map((a) => queueArticle(a, titleEnOf.get(a.canonical))),
         extractors: distinctExtractors(c.articles.map((a) => readerOf.get(a.canonical))),
         extraction: c.extraction,
         geocode: { confidence: c.geo.confidence, ...(c.geo.geo ? { geo: c.geo.geo } : {}), candidates: c.geo.candidates },
@@ -438,6 +519,25 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       const outcome = await writeQueueItem(item, opts.dataDir, { dryRun: opts.dryRun });
       if (outcome === "written") report.queued++;
       else if (outcome === "updated") report.updated++;
+      if (!opts.dryRun && (outcome === "written" || outcome === "updated")) for (const a of item.articles) queuedLinks.add(a.canonical);
+    }
+    // The English of what is still unchecked (items read before extract-v2, leads, items that joined a lead), at most
+    // PER_RUN items a run, so the waiting queue fills on its own; items earlier runs got no English for go last. Not in
+    // a dry run, after a bad key, once the month's budget is spent, or past the deadline (none is started after it).
+    const timeUp = opts.deadline !== undefined && Date.now() >= opts.deadline;
+    if (!opts.dryRun && report.stopped === undefined && spent() < budget && !timeUp) {
+      const t = await translateQueue(opts.dataDir, deps.llm, {
+        model: config.extraction.model,
+        effort: config.extraction.effort,
+        limit: PER_RUN,
+        tried: await triedBefore(opts.dataDir, now),
+        ...(opts.deadline !== undefined ? { deadline: opts.deadline } : {}),
+      });
+      report.tokens = addUsage(report.tokens, t.usage);
+      if (t.changed) report.translated = t.changed;
+      if (t.errors.length) report.translateErrors = t.errors;
+      if (t.untranslated.length) report.untranslated = t.untranslated;
+      if (t.stopped) report.stopped = `translate:queue: ${t.stopped}`;
     }
   } catch (error) {
     failure = { error };
@@ -457,13 +557,15 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
     model: config.extraction.model,
     ...(report.stopped ? { stopped: report.stopped } : {}),
     ...(report.skipped ? { skipped: report.skipped } : {}),
+    ...(report.translated ? { translated: report.translated } : {}),
+    ...(report.untranslated ? { untranslated: report.untranslated } : {}),
   };
   if (!opts.dryRun) {
     await appendJsonLines(join(opts.dataDir, "rejected", `${month}.jsonl`), rejected);
     await appendRunLine(opts.dataDir, full);
   }
   if (failure) throw failure.error;
-  return { report, line: full, results, screened, monthTokens: spent(), budget, down: sourcesDown(past, full) };
+  return { report, line: full, results, screened, monthTokens: spent(), budget, down: sourcesDown(past, full), queuedLinks, declinedTips };
 }
 
 /** One intake run (runIntakeDetailed), reporting its counts. */
@@ -474,6 +576,8 @@ export async function runIntake(opts: RunOptions, deps: RunDeps): Promise<RunRep
 /** What the CLI works with; tests pass fakes. */
 export type IntakeDeps = RunDeps & {
   dataDir: string;
+  /** The repository's issues, for --tips: from GITHUB_REPOSITORY and GITHUB_TOKEN in realDeps. */
+  github?: () => GitHubApi;
   now?: Date;
   print?: (line: string) => void;
 };
@@ -506,8 +610,24 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
     print(`  total: ${links.size} link(s), ${links.size - fresh} already seen, ${fresh} new`);
     return allFailed(results) ? 1 : 0;
   }
-  const { report: r, results, screened, monthTokens, budget, down } = await runIntakeDetailed(
-    { since: args.since, until: args.until, dataDir, dryRun: args.dryRun, now, catchUp: args.catchUp, ...(args.maxMinutes ? { deadline: Date.now() + args.maxMinutes * 60_000 } : {}) },
+  let tips: Tips | undefined;
+  const readTipsNow = async () => {
+    const gh = deps.github?.();
+    if (!gh) throw new Error("--tips needs GITHUB_REPOSITORY (owner/name) and GITHUB_TOKEN, with permission to read issues");
+    tips = await readTips(gh, now);
+    return tips.articles;
+  };
+  const { report: r, results, screened, monthTokens, budget, down, queuedLinks, declinedTips } = await runIntakeDetailed(
+    {
+      since: args.since,
+      until: args.until,
+      dataDir,
+      dryRun: args.dryRun,
+      now,
+      catchUp: args.catchUp,
+      ...(args.maxMinutes ? { deadline: Date.now() + args.maxMinutes * 60_000 } : {}),
+      ...(args.tips ? { tips: readTipsNow } : {}),
+    },
     deps,
   );
   report(results);
@@ -524,9 +644,38 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
   if (r.skipped) print(`  Reading stopped: ${r.skipped}. ${r.capped} story group(s) left unread for a later run.`);
   else if (r.capped) print(`  ${r.capped} story group(s) left unread: maxArticlesPerRun is ${config.extraction.maxArticlesPerRun} (config/intake.json).`);
   for (const e of r.errors) print(`  not read: ${e.message}`);
+  if (r.translated) print(`Filled in the English of ${r.translated} queue item(s) that had none (translate:queue).`);
+  for (const e of r.translateErrors ?? []) print(`  no English for ${e.qid}: ${e.message}`);
   if (r.stopped) print(`Stopped reading: ${r.stopped}`);
   const t = r.tokens;
   print(`Tokens: ${t.input} in (${t.cacheRead} from the cache), ${t.output} out; ${monthTokens} of this month's ${budget}.`);
+  if (args.tips && tips) {
+    // A tip whose story failed to read on TIP_MAX_FAILURES runs (this one included) is left for a person, like one declined.
+    const failures = new Map<string, number>();
+    const month = iso(now).slice(0, 7);
+    for (const l of await readRunLines(dataDir, [monthBefore(month), month])) {
+      for (const e of l.errors ?? []) {
+        let c: string;
+        try {
+          c = canonicalUrl(e.url);
+        } catch {
+          continue;
+        }
+        if (tips.issuesOf.has(c)) failures.set(c, (failures.get(c) ?? 0) + 1);
+      }
+    }
+    const actions = tipActions(tips, new Set(screened.groups.flat().map((a) => a.canonical)), queuedLinks, declinedTips, failures);
+    const count = (kind: string) => actions.filter((a) => a.kind === kind).length;
+    print(
+      `Tips: ${tips.articles.length} with a link; ${count("queued")} queued, ${count("known")} already known, ${count("declined")} left for a person, ${count("needs_link")} to ask for a link, ${count("stale")} closed for want of one.` +
+        (tips.waiting ? ` ${tips.waiting} more wait for later runs.` : ""),
+    );
+    // Issue numbers and fixed kinds only: the commit job posts the words.
+    if (!args.dryRun) {
+      mkdirSync(dirname(args.tips), { recursive: true });
+      writeFileSync(args.tips, `${JSON.stringify(actions)}\n`);
+    }
+  }
   print(args.dryRun ? "Dry run: nothing written." : "Run logged in data/runs/.");
   for (const name of down) print(`${name} has failed on each of the last ${SOURCE_DOWN_RUNS} runs: is it down, or has it changed?`);
   const unread = r.errors.length > 0 && r.extracted === 0;
@@ -563,11 +712,19 @@ export function realDeps(root: string): IntakeDeps {
     gazetteer: () => loadGazetteer(join(root, "data/reference/geonames"), ref.regions),
     overrides: loadOverrides(join(root, "data/overrides/geocode.csv")),
     fetchText: (url) => fetchArticleText(url),
+    github: () => {
+      const repo = process.env.GITHUB_REPOSITORY;
+      const token = process.env.GITHUB_TOKEN;
+      // A reader picks a tip's link, and intake fetches it: from a home computer, that could reach the home network.
+      if (process.env.GITHUB_ACTIONS !== "true") throw new Error("--tips runs only in the Intake workflow on GitHub: a reader's link fetched from your own computer could reach your local network");
+      if (!repo || !token) throw new Error("--tips needs GITHUB_REPOSITORY (owner/name) and GITHUB_TOKEN, with permission to read issues");
+      return makeGitHubApi(repo, token, makeHttp({ userAgent: agent }));
+    },
   };
 }
 
 /** What the fake model says about every story: a squirrel outage in Omaha, placed with the mini gazetteer. */
-const CANNED: Extraction = {
+const CANNED: Reading = {
   is_power_outage: true,
   cause: "animal",
   agent: "squirrel",
@@ -578,6 +735,8 @@ const CANNED: Extraction = {
   targets: [],
   fire: false,
   confidence: 0.9,
+  title_en: null,
+  titles_en: [],
   evidence: [],
 };
 

@@ -9,7 +9,7 @@
 | `date` | text | always | The local date where the outage began (YYYY-MM-DD). |
 | `date_precision` | one of `day`, `month`, `year` | always | How much of the date is known. |
 | `title` | text | always | Headline as published (for archive rows, CyberSquirrel1's Article Title). |
-| `title_en` | text | optional | English translation of the headline, when it isn't in English. |
+| `title_en` | text | optional | The headline in English, when it isn't in English: a machine translation, which, like the headline, belongs to its publisher and is outside our licence. |
 | `cause` | one of `animal`, `weather`, `equipment`, `vehicle`, `planned`, `demand`, `vandalism`, `cyber`, `other`, `unknown` | always | What kind of thing cut the power. Each agent belongs to exactly one cause. |
 | `agent` | text | optional | What did it, within the cause: an animal for animal, otherwise wind, transformer, car, malware and so on. |
 | `species` | text | optional | More detail on the agent, such as the kind of bird. |

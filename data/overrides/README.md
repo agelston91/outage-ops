@@ -23,16 +23,21 @@ Coordinates are from GeoNames (CC BY 4.0).
 
 ## Corrections: corrections.csv
 
-`corrections.csv` fixes an archive row's facts after checking the row against its source, as the monthly spot-check does (`docs/runbook.md`). One line per field.
+`corrections.csv` fixes an archive row's facts after checking the row against its source, as the monthly spot-check does (`docs/runbook.md`), and since T4.4 retracts or merges a row. The review desk writes its lines too (P, `docs/runbook.md`, Review desk) and runs the migration itself. One line per field.
 
-Columns: `cs1_row,field,value,source,note`.
+Columns: `cs1_row,field,value,source,note,time`.
+
+- `time` is when the line was written: a date (YYYY-MM-DD) or a UTC time to the second (YYYY-MM-DDThh:mm:ssZ), nothing else. Write a date by hand; the desk writes the time. A row may have several lines for one field: they apply in time order, a date counting as the end of its day (file order on a tie), so the newest wins and a hand fix dated today beats a desk fix of this morning. The incident's `updated` is its newest line's time. Two lines for the same row and field at the same time stop the migration.
 
 - `field` is one of:
   - `date`: YYYY-MM-DD, the local date the outage began;
   - `customers` or `duration_min`: a whole number, or `null` for "looked for, not reported";
   - `targets`: facility ids from `data/reference/targets.json`, separated by `;` (empty removes them);
-  - `agent`: a key of `data/reference/agents.json`. The agent brings its own cause, and the old species is dropped.
-- `source` is the link to the story that shows the right value. `note` says what it shows, in our own words and for readers: the incident's notes gain "Corrected from the source: " followed by each note.
+  - `agent`: a key of `data/reference/agents.json`. The agent brings its own cause, and the old species is dropped;
+  - `retract`: the value is the reason, which the Data page lists with the row. The row leaves the map, and its duplicates, and rows merged into it, are retracted with it (the same story), with its time;
+  - `merge_into`: the value is the id of the incident the row repeats (an archive row or another). The row is merged into it, and its own duplicates go with it. If that incident is merged too, the row follows it there; if it is retracted, the row is retracted with it. A loop of these lines stops the migration.
+- The newest `retract` or `merge_into` line sets the row's status. `source` and `note` are optional on those two; a source given joins the incident's sources.
+- For the facts, `source` is the link to the story that shows the right value. `note` says what it shows, in our own words and for readers: the incident's notes gain "Corrected from the source: " followed by each note.
 - Each line's story joins the incident's sources unless it's already there (the same address, ignoring http or https, `www.` and a trailing slash). So a value taken from another outlet brings that outlet's link with it.
 - A duration runs from when the outage began to when the last customers got power back. "Back by 10 a.m." is only an upper bound. Record it when the story pins the end down, as staged restoration figures do, and say "at most" in the note. Otherwise leave `duration_min` alone and give the times in the note.
 - A line for a row the archive doesn't have stops the migration. The migration report lists every correction with its old and new values.
@@ -41,6 +46,8 @@ Columns: `cs1_row,field,value,source,note`.
 ### The first lines (December 2026)
 
 The first monthly spot-check drew cs1-0885, cs1-1029 and cs1-2347. Each was checked against its cited story, or the story's new address on the same site, and against other coverage; two more readers then tried to overturn each finding. CS1 had cs1-0885 a day early (the outage began at 3:55 a.m. on Friday 21 October 2016), with the headline's rounded count. Its duration and its traffic lights come from Denver7 and CBS4. cs1-1029 had no count, though the paper gave one. Its story moved without a redirect, so the new address joins the sources.
+
+Duplicate groups (same link, date, animal and city) are found among the rows as the archive has them, before any line applies, so correcting the kept row's date or animal never brings its duplicate back onto the map. To keep a duplicate instead of the row the migration chose, give the kept row a `merge_into` line naming that duplicate: the two swap. No line can unmerge a duplicate the migration grouped wrongly: that needs a change to the grouping rule in `packages/pipeline/src/cs1/dedupe.ts`.
 
 ## Wayback results: archive.csv
 

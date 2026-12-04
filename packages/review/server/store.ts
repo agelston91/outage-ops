@@ -9,7 +9,8 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import type { Dirent } from "node:fs";
-import { mkdir, readFile, readdir } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { basename, dirname, join, relative, sep } from "node:path";
 import { CAUSES, ID_PATTERN, IncidentInputSchema, QueueItemSchema, REJECT_REASONS, ReviewLineSchema, incidentId, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident, IncidentInput, QueueItem, RejectReason, ReviewLine } from "@oo/schema";
@@ -19,15 +20,20 @@ import { NEAR_DAYS, NEAR_KM, daysApart, distanceKm, indexIncidents, indexedFile 
 import type { Indexed, PublishedIndex } from "@oo/pipeline/intake/published-index";
 import { removeFile, writeAtomic } from "@oo/pipeline/intake/queue";
 import type { RejectedLine } from "@oo/pipeline/intake/types";
-import { diffIncident, draftIncident, queueOrder } from "../shared/input.ts";
+import { CORRECTABLE, CORRECTIONS_HEADER, parseCorrections } from "@oo/pipeline/cs1/corrections";
+import { migrateCs1 } from "@oo/pipeline/cs1/migrate";
+import { BOOKKEEPING, diffIncident, draftIncident, incidentInput, queueOrder } from "../shared/input.ts";
 import type { QueueEntry } from "../shared/input.ts";
 
-/** A request the desk refuses: 400 for what the reviewer sent, 409 for an item already decided, changed or never there. */
+/**
+ * A request the desk refuses: 400 for what the reviewer sent, 404 for an incident that isn't there, 409 for an item
+ * already decided, changed or never there.
+ */
 export class StoreError extends Error {
   override name = "StoreError";
-  readonly status: 400 | 409;
+  readonly status: 400 | 404 | 409;
   readonly issues: string[];
-  constructor(status: 400 | 409, message: string, issues: string[] = []) {
+  constructor(status: 400 | 404 | 409, message: string, issues: string[] = []) {
     super(message);
     this.status = status;
     this.issues = issues;
@@ -39,6 +45,11 @@ export class StoreError extends Error {
  * refused with 409. Left out (as in tests), it isn't checked.
  */
 export type DecisionOptions = { seconds?: number; now?: Date; version?: string };
+/** A correction's or a retraction's options (T4.4): an archive row's line needs the story that shows the fix, and a note. */
+/** `version`: the incident file's as the page opened it; a fix of a file changed since is refused (409). */
+export type FixOptions = { seconds?: number; now?: Date; source?: string; note?: string; version?: string };
+/** A published incident as the desk's search lists it. */
+export type SearchHit = { id: string; date: string; title: string; title_en?: string; place: string; cause: string };
 /** One card of a bulk reject, with its version and the seconds spent on it. */
 export type BulkCard = { qid: string; version?: string; seconds?: number };
 
@@ -61,6 +72,20 @@ export type Store = {
    * `updated` is set and the queue file goes. Returns the incident's id. Never into an archive row (cs1-*).
    */
   merge(qid: string, into: string, reviewer: string, opts?: DecisionOptions): Promise<string>;
+  /** Published incidents whose id is `q`, or whose headline or its English has every word of it, newest first, at most 20. */
+  search(q: string): Promise<SearchHit[]>;
+  /** One incident as its file has it, with the file's version, or undefined. */
+  incident(id: string): Promise<{ incident: Incident; version: string } | undefined>;
+  /**
+   * Corrects a published incident (T4.4) and returns the fields changed, which a correct line logs. An intake
+   * incident's file is checked and written with `updated` set, its id kept (the file moves when its date changes
+   * month). An archive row changes only through data/overrides/corrections.csv (its date, customers, duration,
+   * facilities or animal, each with `source` and `note`), and the migration runs here, so its file is what the next
+   * npm run migrate:cs1 writes.
+   */
+  correct(id: string, input: IncidentInput, reviewer: string, opts?: FixOptions): Promise<string[]>;
+  /** Retracts a published incident with a reason (T4.4): off the map, listed on the Data page, and a retract line logged. */
+  retract(id: string, reason: string, reviewer: string, opts?: FixOptions): Promise<void>;
   /** Published incidents within 50 km and 2 days of a point and date, of one cause or any, nearest first. */
   near(lat: number, lon: number, date: string, cause?: string): Promise<NearIncident[]>;
   /** The lists the edit form picks from. */
@@ -68,7 +93,7 @@ export type Store = {
 };
 
 /** A published incident as the desk's merge list shows it. */
-export type NearIncident = { id: string; km: number; date: string; title: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
+export type NearIncident = { id: string; km: number; date: string; title: string; title_en?: string; cause: string; agent?: string; place: string; customers?: number | null; sources: number };
 /** The edit form's lists: causes, agents with their cause, targets, countries, and the region codes of the countries regions.json lists. */
 export type DeskReference = {
   causes: string[];
@@ -183,11 +208,19 @@ function sameIncident(text: string, incident: Incident): boolean {
   }
 }
 
+/** A CSV field as corrections.csv holds it: quoted when it has a comma, a quote or a line break. */
+const csvField = (s: string) => (/[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s);
+/** The words a search compares: lower case, letters and digits only. */
+const wordsOf = (s: string) => s.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+
 /**
  * `copy`: the folder is a copy of the repo's data (`npm run review -- --data-dir <copy>`), so the desk's messages name
  * its files in full, never the repo's data/ (where the same qids are real cards), and call nothing published.
+ * `migrate` runs npm run migrate:cs1's migration after the desk writes an archive row's line in
+ * data/overrides/corrections.csv (T4.4); by default on this folder's archive, overrides and GeoNames, with its report
+ * in docs/ beside it (in the folder itself for a copy).
  */
-export function makeStore(dataDir: string, referenceDir = join(dataDir, "reference"), opts: { copy?: boolean } = {}): Store {
+export function makeStore(dataDir: string, referenceDir = join(dataDir, "reference"), opts: { copy?: boolean; migrate?: () => Promise<void> } = {}): Store {
   const ref = loadReference(referenceDir);
   const incidentSchema = makeIncidentSchema(ref);
   const queueDir = join(dataDir, "queue");
@@ -198,6 +231,28 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   /** A file of the data folder as messages name it: under data/ from the repo's root, or in full for a copy. */
   const shown = (...parts: string[]) => (copy ? join(dataDir, ...parts) : ["data", ...parts].join("/"));
   const shownFile = (file: string) => shown(...relative(dataDir, file).split(sep));
+  const correctionsFile = join(dataDir, "overrides", "corrections.csv");
+  // The migration's report goes to a temporary folder: docs/ is outside what npm run publish commits, and a report
+  // written with the reviewer's own GeoNames download would only add noise. npm run migrate:cs1 writes the real one.
+  const migrate =
+    opts.migrate ??
+    (async () => {
+      const scratch = await mkdtemp(join(tmpdir(), "oo-desk-migrate-"));
+      try {
+        await migrateCs1({
+          csvPath: join(dataDir, "raw", "cs1", "CyberSquirrel-map_data.csv"),
+          dataDir,
+          referenceDir,
+          geonamesDir: join(referenceDir, "geonames"),
+          overridesPath: join(dataDir, "overrides", "geocode.csv"),
+          correctionsPath: correctionsFile,
+          archivePath: join(dataDir, "overrides", "archive.csv"),
+          reportPath: join(scratch, "migration-report.md"),
+        });
+      } finally {
+        await rm(scratch, { recursive: true, force: true }).catch(() => undefined);
+      }
+    });
 
   let chain: Promise<unknown> = Promise.resolve();
   /** One operation at a time, in the order they arrive. */
@@ -498,6 +553,222 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     return undefined;
   }
 
+  /**
+   * A published incident to correct or retract, with its file and text: 400 for a bad id, 404 when none, 409 when not
+   * published, or when `version` (the file's as the page opened it) no longer matches: changed meanwhile.
+   */
+  async function publishedFile(id: string, version?: string): Promise<{ file: string; text: string; incident: Incident }> {
+    if (!ID_PATTERN.test(id)) throw new StoreError(400, `"${id}" is not an incident id`);
+    const file = await incidentFileOf(id);
+    if (!file) throw new StoreError(404, `${id} is not an incident`);
+    const text = await readFile(file, "utf8");
+    if (version !== undefined && version !== versionOf(text)) {
+      throw new StoreError(409, `${id} has changed since the page opened it (a merge, another tab, or a git pull): open it again`);
+    }
+    const incident = incidentSchema.parse(JSON.parse(text));
+    if (incident.status !== "published") {
+      throw new StoreError(409, `${id} is ${incident.status}${incident.merged_into ? ` into ${incident.merged_into}` : ""}: only a published incident is corrected or retracted`);
+    }
+    return { file, text, incident };
+  }
+
+  /** corrections.csv as it is, or undefined when there is none. */
+  async function correctionsNow(): Promise<string | undefined> {
+    try {
+      return await readFile(correctionsFile, "utf8");
+    } catch (error) {
+      if (missingFile(error)) return undefined;
+      throw error;
+    }
+  }
+
+  /**
+   * A desk that stopped in the middle of an archive row's fix leaves its lines in corrections.csv without their review
+   * line. The desk writes a line's time to the second and logs its review line at that very time (lines by hand carry a
+   * date), so a timed line for this row with no correct or retract line at its time is one of those: 409, saying how
+   * to keep it or take it back.
+   */
+  async function refuseUnloggedLines(id: string): Promise<void> {
+    const row = Number(id.slice("cs1-".length));
+    const text = await correctionsNow();
+    if (text === undefined) return;
+    const times = new Set(
+      parseCorrections(text, ref)
+        .filter((c) => c.row === row && c.time.length > 10)
+        .map((c) => c.time),
+    );
+    const unlogged: string[] = [];
+    for (const time of [...times].sort()) {
+      let log = "";
+      try {
+        log = await readFile(reviewLog(time), "utf8");
+      } catch (error) {
+        if (!missingFile(error)) throw error;
+      }
+      const logged = log.split("\n").some((l) => {
+        if (!l.includes(id) || !l.includes(time)) return false;
+        try {
+          const r = JSON.parse(l) as Partial<ReviewLine>;
+          return r.id === id && r.at === time && (r.decision === "correct" || r.decision === "retract");
+        } catch {
+          return false;
+        }
+      });
+      if (!logged) unlogged.push(time);
+    }
+    if (unlogged.length === 0) return;
+    throw new StoreError(
+      409,
+      `${shown("overrides", "corrections.csv")} has lines for ${id} written at ${unlogged.join(", ")} with no review line: the desk stopped in the middle of that fix. ` +
+        `To keep it, add its line to ${shown("reviews", `${(unlogged[0] as string).slice(0, 7)}.jsonl`)} (docs/runbook.md, Review desk, "A fix that stopped"); to take it back, delete those lines and run npm run migrate:cs1. Then try again.`,
+    );
+  }
+
+  /** Every archive row's file, by path, with its bytes: what a fix puts back if it fails. */
+  type Rows = Map<string, Buffer>;
+  async function archiveRows(): Promise<Rows> {
+    const rows: Rows = new Map();
+    const dir = join(dataDir, "incidents");
+    if (!existsSync(dir)) return rows;
+    for (const e of await readdir(dir, { recursive: true, withFileTypes: true })) {
+      if (e.isFile() && /^cs1-\d{4}\.json$/.test(e.name)) rows.set(join(e.parentPath, e.name), await readFile(join(e.parentPath, e.name)));
+    }
+    return rows;
+  }
+  /** Puts every archive row back as `before` had it: files the migration wrote anew go, the others get their bytes back. */
+  async function restoreRows(before: Rows): Promise<void> {
+    const now = await archiveRows();
+    for (const path of now.keys()) if (!before.has(path)) await removeFile(path);
+    for (const [path, bytes] of before) {
+      if (now.get(path)?.equals(bytes)) continue;
+      await mkdir(dirname(path), { recursive: true });
+      await writeAtomic(path, bytes.toString("utf8"));
+    }
+  }
+  /**
+   * Runs the migration, then checks it changed only `root` and the rows merged into it, before or after (and into
+   * those, and so on). Any other row changed means this checkout's archive, overrides or GeoNames don't make the
+   * committed files: a 409, and the caller puts everything back.
+   */
+  async function migrateOnly(root: string, before: Rows): Promise<void> {
+    await migrate();
+    const after = await archiveRows();
+    const idOf = (path: string) => basename(path, ".json");
+    const mergedInto = (bytes: Buffer | undefined) => {
+      try {
+        return bytes ? (JSON.parse(bytes.toString("utf8")) as { merged_into?: string }).merged_into : undefined;
+      } catch {
+        return undefined;
+      }
+    };
+    const changed = new Map<string, Buffer[]>();
+    for (const path of new Set([...before.keys(), ...after.keys()])) {
+      const [b, a] = [before.get(path), after.get(path)];
+      if (b && a && b.equals(a)) continue;
+      changed.set(idOf(path), [...(changed.get(idOf(path)) ?? []), ...[b, a].filter((x): x is Buffer => x !== undefined)]);
+    }
+    const allowed = new Set([root]);
+    for (let grew = true; grew; ) {
+      grew = false;
+      for (const [id, versions] of changed) {
+        if (allowed.has(id) || !versions.some((v) => allowed.has(mergedInto(v) ?? ""))) continue;
+        allowed.add(id);
+        grew = true;
+      }
+    }
+    const others = [...changed.keys()].filter((id) => !allowed.has(id)).sort();
+    if (others.length > 0) {
+      throw new StoreError(
+        409,
+        `the migration would also change ${others.length} other archive row(s) (${others.slice(0, 5).join(", ")}${others.length > 5 ? ", …" : ""}): this checkout's data/raw/cs1, data/overrides or GeoNames don't make the committed files. Nothing was changed. Run npm run migrate:cs1 and look at git diff data/incidents to see why.`,
+      );
+    }
+  }
+
+  /**
+   * Adds lines to corrections.csv, runs the migration (migrateOnly), then logs the review line. Every line is checked
+   * as the migration reads it before anything is written. When anything fails, corrections.csv and every archive row
+   * get their bytes back, without running the migration again; if even that fails, the error says what to do.
+   */
+  async function fixArchiveRow(id: string, lines: string[], line: ReviewLine): Promise<void> {
+    const before = await correctionsNow();
+    const base = before ?? `${CORRECTIONS_HEADER.join(",")}\n`;
+    const text = `${base}${base.endsWith("\n") ? "" : "\n"}${lines.join("\n")}\n`;
+    try {
+      parseCorrections(text, ref);
+    } catch (error) {
+      throw new StoreError(400, (error as Error).message);
+    }
+    const rows = await archiveRows();
+    await mkdir(dirname(correctionsFile), { recursive: true });
+    await writeAtomic(correctionsFile, text);
+    try {
+      await migrateOnly(id, rows);
+      await appendLines(reviewLog(line.at), [line], reviewKey);
+    } catch (error) {
+      try {
+        await (before === undefined ? removeFile(correctionsFile) : writeAtomic(correctionsFile, before));
+        await restoreRows(rows);
+      } catch (undoError) {
+        throw new Error(
+          `${(error as Error).message}; and putting things back failed too (${(undoError as Error).message}). Take ${id}'s lines at ${line.at} out of ${shown("overrides", "corrections.csv")} if they are there, then run npm run migrate:cs1.`,
+        );
+      }
+      throw error;
+    }
+  }
+
+  /** Archive rows a merge_into line in corrections.csv sends to `id`. */
+  async function mergedByLine(id: string): Promise<number[]> {
+    const text = await correctionsNow();
+    return text === undefined ? [] : [...new Set(parseCorrections(text, ref).flatMap((c) => (c.field === "merge_into" && c.value === id ? [c.row] : [])))];
+  }
+  /** Incidents outside the archive merged into `id` (by hand: the desk never merges one incident into another). */
+  async function mergedOutside(id: string): Promise<string[]> {
+    const found: string[] = [];
+    const dir = join(dataDir, "incidents");
+    if (!existsSync(dir)) return found;
+    for (const e of await readdir(dir, { recursive: true, withFileTypes: true })) {
+      if (!e.isFile() || !e.name.endsWith(".json") || e.name.startsWith("cs1-")) continue;
+      const text = await readFile(join(e.parentPath, e.name), "utf8");
+      if (text.includes(`"merged_into": "${id}"`)) found.push(basename(e.name, ".json"));
+    }
+    return found.sort();
+  }
+
+  /** An archive row's correction as corrections.csv lines: only the facts a line takes, each with its story and a note. */
+  function correctionLines(current: Incident, fields: IncidentInput, changed: string[], at: string, fix: FixOptions): string[] {
+    const agentChanged = changed.includes("agent");
+    // A new animal brings its cause and drops the species (applyCorrections), so those may change alongside it.
+    const allowed = new Set<string>([...CORRECTABLE, ...(agentChanged ? ["cause", "species"] : [])]);
+    const others = changed.filter((f) => !allowed.has(f));
+    if (others.length > 0) {
+      throw new StoreError(
+        400,
+        `${current.id} is an archive row, which npm run migrate:cs1 rebuilds: only its ${CORRECTABLE.join(", ")} can be corrected here (data/overrides/README.md for the rest), not its ${others.join(", ")}`,
+      );
+    }
+    const source = fix.source?.trim() ?? "";
+    const note = fix.note?.trim() ?? "";
+    if (!source) throw new StoreError(400, "an archive row's correction needs its source: the link to the story that shows the right value");
+    if (!note) throw new StoreError(400, "an archive row's correction needs a note: what the source shows, in your own words");
+    if (agentChanged && fields.agent && ref.agents[fields.agent]?.cause !== fields.cause) {
+      throw new StoreError(400, `a ${fields.agent} is ${ref.agents[fields.agent]?.cause ?? "an unknown agent"}: set the cause to match`);
+    }
+    const row = current.cs1_row as number;
+    return changed
+      .filter((f) => (CORRECTABLE as readonly string[]).includes(f))
+      .map((f) => {
+        const v = (fields as Record<string, unknown>)[f];
+        let value: string;
+        if (f === "targets") value = ((v as string[] | undefined) ?? []).join(";");
+        else if (v === null) value = "null";
+        else if (v === undefined) throw new StoreError(400, `an archive row's ${f} can't be taken out, only corrected (null is "looked for, not reported")`);
+        else value = String(v);
+        return [String(row), f, csvField(value), csvField(source), csvField(note), at].join(",");
+      });
+  }
+
   function checkReason(reason: string): asserts reason is RejectReason {
     if (!(REJECT_REASONS as readonly string[]).includes(reason)) throw new StoreError(400, `a reason is one of ${REJECT_REASONS.join(", ")}`);
   }
@@ -699,6 +970,115 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
       });
     },
 
+    search(q) {
+      return serial(async () => {
+        publishedIndex();
+        const all = [...indexedFiles.values()].flatMap((f) => (f.indexed ? [f.indexed] : []));
+        const query = q.trim();
+        const words = wordsOf(query);
+        const hits = ID_PATTERN.test(query)
+          ? all.filter((i) => i.id === query)
+          : words.length === 0
+            ? []
+            : all.filter((i) => {
+                const have = wordsOf(`${i.title ?? ""} ${i.title_en ?? ""}`).join(" ");
+                return words.every((w) => have.includes(w));
+              });
+        return hits
+          .sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : a.id.localeCompare(b.id)))
+          .slice(0, 20)
+          .map((i) => ({ id: i.id, date: i.date, title: i.title ?? i.id, ...(i.title_en ? { title_en: i.title_en } : {}), place: i.placeText ?? "", cause: i.cause }));
+      });
+    },
+
+    incident(id) {
+      return serial(async () => {
+        if (!ID_PATTERN.test(id)) return undefined;
+        const file = await incidentFileOf(id);
+        if (!file) return undefined;
+        const text = await readFile(file, "utf8");
+        return { incident: incidentSchema.parse(JSON.parse(text)), version: versionOf(text) };
+      });
+    },
+
+    correct(id, input, reviewer, opts = {}) {
+      return serial(async () => {
+        if (id.startsWith("cs1-") && ID_PATTERN.test(id)) await refuseUnloggedLines(id);
+        const { file, text, incident: current } = await publishedFile(id, opts.version);
+        const parsed = IncidentInputSchema.safeParse(input);
+        if (!parsed.success) throw invalid(issuesOf(parsed.error.issues));
+        const fields = parsed.data;
+        const changed = diffIncident(incidentInput(current), fields, { exact: true });
+        if (changed.length === 0) throw new StoreError(400, `nothing to correct: these are ${id}'s fields as they are`);
+        const at = iso(opts.now ?? new Date());
+        const line = ReviewLineSchema.parse({ at, reviewer, decision: "correct", id, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }), changed });
+        if (current.origin === "cs1") {
+          await fixArchiveRow(id, correctionLines(current, fields, changed, at, opts), line);
+          return changed;
+        }
+        if (!fields.geo) throw invalid(["geo: a published incident needs its place on the map"]);
+        // The id stays (review lines, queue items and links name it), and so do who added it and when.
+        const keep = Object.fromEntries(BOOKKEEPING.flatMap((k) => (current[k] === undefined ? [] : [[k, current[k]]])));
+        const checked = incidentSchema.safeParse({ ...fields, ...keep, updated: at });
+        if (!checked.success) throw invalid(issuesOf(checked.error.issues));
+        const next = join(dataDir, incidentPath(checked.data));
+        const moved = next !== file;
+        if (moved && existsSync(next)) throw new StoreError(409, `${shownFile(next)} is there already: put ${id}'s files right by hand first`);
+        await mkdir(dirname(next), { recursive: true });
+        await writeAtomic(next, stableJson(checked.data));
+        try {
+          await appendLines(reviewLog(at), [line], reviewKey);
+        } catch (error) {
+          // No correction without its review line: put the file back as it was.
+          await (moved ? removeFile(next) : writeAtomic(file, text)).catch(() => undefined);
+          throw error;
+        }
+        // A date in another month moves the file: the old one goes only once the new one and its line are written.
+        if (moved) await removeFile(file);
+        return changed;
+      });
+    },
+
+    retract(id, reason, reviewer, opts = {}) {
+      return serial(async () => {
+        const why = reason.trim();
+        if (!why) throw new StoreError(400, "a retraction needs a reason, which the Data page shows");
+        if (id.startsWith("cs1-") && ID_PATTERN.test(id)) await refuseUnloggedLines(id);
+        const { file, text, incident: current } = await publishedFile(id, opts.version);
+        const at = iso(opts.now ?? new Date());
+        const line = ReviewLineSchema.parse({ at, reviewer, decision: "retract", id, reason: why, ...(opts.seconds === undefined ? {} : { seconds: opts.seconds }) });
+        // An incident merged into this one by hand would be left merged into a retracted incident: put it right first.
+        // (Archive rows merged into it are retracted with it, by the migration.)
+        const outside = await mergedOutside(id);
+        if (outside.length > 0) {
+          throw new StoreError(409, `${outside.join(", ")} ${outside.length === 1 ? "is" : "are"} merged into ${id}: point ${outside.length === 1 ? "it" : "them"} at another incident, or retract ${outside.length === 1 ? "it" : "them"}, before retracting ${id}`);
+        }
+        if (current.origin === "cs1") {
+          const source = opts.source?.trim() ?? "";
+          await fixArchiveRow(id, [[String(current.cs1_row), "retract", csvField(why), csvField(source), "", at].join(",")], line);
+          return;
+        }
+        const checked = incidentSchema.safeParse({ ...current, status: "retracted", retraction_reason: why, updated: at });
+        if (!checked.success) throw invalid(issuesOf(checked.error.issues));
+        // Archive rows a merge_into line sends here are retracted with it, by the migration.
+        const byLine = await mergedByLine(id);
+        const rows = byLine.length > 0 ? await archiveRows() : undefined;
+        await writeAtomic(file, stableJson(checked.data));
+        try {
+          if (rows) await migrateOnly(id, rows);
+          await appendLines(reviewLog(at), [line], reviewKey);
+        } catch (error) {
+          try {
+            await writeAtomic(file, text);
+            if (rows) await restoreRows(rows);
+          } catch (undoError) {
+            throw new Error(`${(error as Error).message}; and putting things back failed too (${(undoError as Error).message}). Put ${shownFile(file)} back as published, then run npm run migrate:cs1.`);
+          }
+          throw error;
+        }
+      });
+    },
+
     near(lat, lon, date, cause) {
       return serial(async () => {
         const found: NearIncident[] = [];
@@ -714,6 +1094,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
             km: Math.round(n.km * 10) / 10,
             date: i.date,
             title: i.title,
+            // An intake story's English (T4.1b); archive rows have none, and keep their titles.
+            ...(i.title_en ? { title_en: i.title_en } : {}),
             cause: i.cause,
             ...(i.agent ? { agent: i.agent } : {}),
             place: [i.place.city, i.place.region, i.place.country].filter(Boolean).join(", "),

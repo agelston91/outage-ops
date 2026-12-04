@@ -57,8 +57,10 @@ test.describe("data, methodology and about", { tag: "@smoke" }, () => {
   }
 });
 
-test("retracted ids are listed on the Data page with the reason", { tag: "@fixture" }, async ({ page }) => {
+test("retracted ids are listed on the Data page with the reason, and in data/retracted.json", { tag: "@fixture" }, async ({ page, request }) => {
   await page.goto("data/");
   await expect(page.getByTestId("retracted")).toContainText("20180303-4c7235");
   await expect(page.getByTestId("retracted")).toContainText("the story was about a TV blackout");
+  const listed = (await (await request.get("data/retracted.json")).json()) as { id: string; retraction_reason: string }[];
+  expect(listed.map((r) => r.id)).toContain("20180303-4c7235");
 });

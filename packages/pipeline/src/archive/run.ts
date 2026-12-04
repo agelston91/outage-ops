@@ -80,8 +80,11 @@ export type ArchiveOptions = {
 // run that got no answer (a 429 from archive.org, a 5xx, a capture still pending) leaves it, and the source is tried on
 // the next run.
 
-/** A source due, with what the run needs: its headline (or the incident's), to tell its story from where a redirect lands. */
-type Due = { file: string; id: string; row?: number; index: number; url: string; title: string; archive?: Archive; date: string; published?: string };
+/**
+ * A source due, with what the run needs: its headline (or the incident's) and its incident's city and region, to tell
+ * its story from where a redirect lands (the place's own page among them).
+ */
+type Due = { file: string; id: string; row?: number; index: number; url: string; title: string; place: string[]; archive?: Archive; date: string; published?: string };
 type Outcome =
   | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean }
   | { kind: "none"; reason: string }
@@ -119,6 +122,7 @@ function dueSources(dataDir: string, now: number): Due[] {
         index,
         url: s.url,
         title: s.title ?? i.title,
+        place: [i.place.city, i.place.region].filter((p): p is string => p !== undefined),
         ...(s.archive ? { archive: s.archive } : {}),
         date: i.date,
         ...(s.published ? { published: s.published } : {}),
@@ -137,18 +141,18 @@ function dueSources(dataDir: string, now: number): Due[] {
 }
 
 /**
- * What a capture of `url`, the story `title` names, comes to. SPN2's own trouble isn't an answer about the page; some
- * reasons stop the run. A success is a Y only when it captured the story (sameStory): one that a redirect took to the
- * front page, a section or any page without the story's words is an N.
+ * What a capture of `url`, the story `title` names at `place`, comes to. SPN2's own trouble isn't an answer about the
+ * page; some reasons stop the run. A success is a Y only when it captured the story (sameStory): one that a redirect
+ * took to the front page, a section, the place's page or any page without the story's words is an N.
  */
-function outcomeOf(r: CaptureStatus, url: string, title: string): Outcome {
+function outcomeOf(r: CaptureStatus, url: string, title: string, place: string[]): Outcome {
   const reason = `${r.statusExt ?? r.status}${r.message ? `: ${r.message}` : ""}`;
   if (r.status === "error" && r.statusExt === HOST_REFUSES) return { kind: "answer", status: "N", reason, hostRefused: true };
   if (r.status === "error" && STOPS_THE_RUN.has(r.statusExt ?? "")) return { kind: "stop", reason };
   if (r.status === "error" && NOT_ABOUT_THE_PAGE.has(r.statusExt ?? "error:unknown")) return { kind: "none", reason };
   if (r.status === "success" && r.timestamp !== undefined) {
     if (r.finalUrl === undefined) return { kind: "none", reason: "Save Page Now's answer didn't say which page it captured" };
-    if (!sameStory(url, r.finalUrl, title)) return { kind: "answer", status: "N", reason: `the link leads to another page (${r.finalUrl}): the story is gone or has moved` };
+    if (!sameStory(url, r.finalUrl, title, place)) return { kind: "answer", status: "N", reason: `the link leads to another page (${r.finalUrl}): the story is gone or has moved` };
   }
   const status = toArchiveStatus(r);
   if (status === "Y") return { kind: "answer", status, timestamp: r.timestamp as string };
@@ -179,7 +183,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
   print(`${due.length} source(s) due (${groups.size} link(s)); this run tries at most ${opts.maxPerRun}.`);
   let lastCapture = Number.NEGATIVE_INFINITY;
 
-  const tryLink = async (url: string, timestamp: string, title: string): Promise<Outcome> => {
+  const tryLink = async (url: string, timestamp: string, title: string, place: string[]): Promise<Outcome> => {
     try {
       const found = await checkAvailability(url, http.availability, { timestamp });
       if (found.archived && found.timestamp) return { kind: "answer", status: "Y", timestamp: found.timestamp };
@@ -198,7 +202,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     } catch (error) {
       if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
       if (error instanceof KeysRefused) return { kind: "stop", reason: error.message, fatal: true };
-      if (error instanceof CaptureRefused) return outcomeOf({ status: "error", statusExt: error.statusExt, message: error.message }, url, title);
+      if (error instanceof CaptureRefused) return outcomeOf({ status: "error", statusExt: error.statusExt, message: error.message }, url, title, place);
       return { kind: "none", reason: (error as Error).message };
     }
     const until = now() + CAPTURE_WAIT_MS;
@@ -207,7 +211,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
       await sleep(POLL_INTERVAL_MS);
       try {
         const r = await pollCapture(jobId, keys, http.save);
-        if (r.status !== "pending") return outcomeOf(r, url, title);
+        if (r.status !== "pending") return outcomeOf(r, url, title, place);
         last = "still pending";
       } catch (error) {
         if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
@@ -258,7 +262,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     }
     tried++;
     const first = entries[0] as Due;
-    const outcome = await tryLink(url, (first.published ?? first.date).slice(0, 10).replaceAll("-", ""), first.title);
+    const outcome = await tryLink(url, (first.published ?? first.date).slice(0, 10).replaceAll("-", ""), first.title, first.place);
     report.checked += entries.length;
     if (outcome.kind === "answer") {
       silent = 0;

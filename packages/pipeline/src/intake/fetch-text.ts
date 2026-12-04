@@ -4,6 +4,7 @@
 import { Readability } from "@mozilla/readability";
 import { parseHTML } from "linkedom";
 import { loadIntakeConfig } from "./config.ts";
+import { makeGuardedFetch } from "./guard.ts";
 import { makeHttp, userAgent } from "./http.ts";
 import type { HttpGet } from "./types.ts";
 
@@ -13,9 +14,12 @@ export const MAX_HTML_BYTES = 2_000_000;
 export const MIN_TEXT_CHARS = 300;
 
 let pagesHttp: HttpGet | undefined;
-/** News sites one at a time, a second apart, with the intake's User-Agent. */
+/**
+ * News sites one at a time, a second apart, with the intake's User-Agent, through the address guard (T4.4b): a story's
+ * link is someone else's choice, so nothing on a private network is ever fetched, redirects included.
+ */
 function defaultHttp(): HttpGet {
-  pagesHttp ??= makeHttp({ userAgent: userAgent(loadIntakeConfig().siteUrl), minIntervalMs: 1_000, retries: 1, timeoutMs: TEXT_TIMEOUT_MS, maxBytes: MAX_HTML_BYTES });
+  pagesHttp ??= makeHttp({ userAgent: userAgent(loadIntakeConfig().siteUrl), minIntervalMs: 1_000, retries: 1, timeoutMs: TEXT_TIMEOUT_MS, maxBytes: MAX_HTML_BYTES, fetchImpl: makeGuardedFetch() });
   return pagesHttp;
 }
 

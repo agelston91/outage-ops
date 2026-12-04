@@ -4,6 +4,7 @@
 // a duplicate instead. Every text here comes from the data, so it reaches the page only as React text.
 import type { QueueEntry } from "../shared/input.ts";
 import type { NearIncident } from "./api.ts";
+import { MachineTranslated } from "./English.tsx";
 
 const isArchiveRow = (n: NearIncident) => n.id.startsWith("cs1-");
 
@@ -21,7 +22,13 @@ const count = (n: number | null | undefined) => (n === undefined ? "not checked"
 function Facts({ n }: { n: NearIncident }) {
   return (
     <>
-      <strong>{n.title}</strong>
+      <strong>{n.title_en ?? n.title}</strong>
+      {n.title_en ? (
+        <>
+          {" "}
+          <MachineTranslated /> <span className="original">{n.title}</span>
+        </>
+      ) : null}
       <span className="meta">
         {" "}
         · {n.date} · {n.place} · {n.cause}

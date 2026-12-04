@@ -4,8 +4,8 @@ import type { Dirent } from "node:fs";
 import { join } from "node:path";
 import { publishedIncidents, readIncidents } from "../build/site-data.ts";
 
-/** As much of a published incident as the index needs. */
-export type Indexed = { id: string; date: string; cause: string; geo: { lat: number; lon: number } };
+/** A published incident as the near lists need it, with its headline and place for the desk's search (T4.4). */
+export type Indexed = { id: string; date: string; cause: string; geo: { lat: number; lon: number }; title?: string; title_en?: string; placeText?: string };
 
 export type PublishedIndex = {
   /** Published incidents within 50 km and 2 days of a point and date, of the given cause or any, nearest first. */
@@ -88,7 +88,7 @@ export function indexPublishedFiles(dataDir: string): PublishedIndex {
 
 /** As much of an incident file as the index needs; undefined unless it is a published incident with a date, cause and point. */
 export function indexedFile(path: string): Indexed | undefined {
-  let i: (Partial<Indexed> & { status?: string }) | null;
+  let i: (Partial<Omit<Indexed, "placeText">> & { status?: string; place?: Record<string, unknown> }) | null;
   try {
     i = JSON.parse(readFileSync(path, "utf8")) as typeof i;
   } catch {
@@ -96,5 +96,14 @@ export function indexedFile(path: string): Indexed | undefined {
   }
   if (!i || i.status !== "published" || typeof i.id !== "string" || typeof i.date !== "string" || typeof i.cause !== "string") return undefined;
   if (typeof i.geo?.lat !== "number" || typeof i.geo.lon !== "number") return undefined;
-  return { id: i.id, date: i.date.slice(0, 10), cause: i.cause, geo: { lat: i.geo.lat, lon: i.geo.lon } };
+  const place = [i.place?.city, i.place?.region, i.place?.country].filter((p): p is string => typeof p === "string").join(", ");
+  return {
+    id: i.id,
+    date: i.date.slice(0, 10),
+    cause: i.cause,
+    geo: { lat: i.geo.lat, lon: i.geo.lon },
+    ...(typeof i.title === "string" ? { title: i.title } : {}),
+    ...(typeof i.title_en === "string" ? { title_en: i.title_en } : {}),
+    ...(place ? { placeText: place } : {}),
+  };
 }
