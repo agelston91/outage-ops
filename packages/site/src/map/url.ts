@@ -15,8 +15,29 @@ const isDate = (s: string) => {
 };
 const unique = <T>(values: T[]) => [...new Set(values)];
 
-/** One key per filter; lists repeat their key (cause=animal&cause=weather). Empty filters are left out. */
-export function toQuery(s: FilterState): string {
+/**
+ * The map's optional layers, in the order the address writes them (T5.5; T5.4 puts "official" before "grid"). They
+ * live outside FilterState: the count line, the list, its CSV and Clear filters never change with them.
+ */
+export const OPTIONAL_LAYERS = ["grid"] as const;
+export type OptionalLayer = (typeof OPTIONAL_LAYERS)[number];
+
+/** The optional layers a query string turns on (layers=grid), in OPTIONAL_LAYERS' order, without unknown ids or repeats. */
+export function layersFromQuery(qs: string): OptionalLayer[] {
+  const asked = new Set(
+    new URLSearchParams(qs)
+      .getAll("layers")
+      .flatMap((v) => v.split(","))
+      .map((v) => v.trim()),
+  );
+  return OPTIONAL_LAYERS.filter((id) => asked.has(id));
+}
+
+/**
+ * One key per filter; lists repeat their key (cause=animal&cause=weather). Empty filters are left out. The optional
+ * layers come last as one key with a plain comma (layers=official,grid, not %2C).
+ */
+export function toQuery(s: FilterState, layers: readonly OptionalLayer[] = []): string {
   const params = new URLSearchParams();
   for (const cause of s.causes) params.append("cause", cause);
   for (const agent of s.agents) params.append("agent", agent);
@@ -28,10 +49,16 @@ export function toQuery(s: FilterState): string {
   for (const target of s.targets) params.append("target", target);
   if (s.q) params.set("q", s.q);
   if (s.focus) params.set("focus", s.focus);
-  return params.toString();
+  const qs = params.toString();
+  const on = OPTIONAL_LAYERS.filter((id) => layers.includes(id));
+  if (on.length === 0) return qs;
+  return `${qs ? `${qs}&` : ""}layers=${on.join(",")}`;
 }
 
-/** Reads a query string (with or without "?"). Unknown keys are ignored and values that can't be used are dropped. */
+/**
+ * Reads a query string (with or without "?"). Unknown keys are ignored and values that can't be used are dropped.
+ * `layers` isn't a filter: layersFromQuery reads it.
+ */
 export function fromQuery(qs: string): FilterState {
   const params = new URLSearchParams(qs);
   const one = (key: string) => params.get(key)?.trim() || undefined;

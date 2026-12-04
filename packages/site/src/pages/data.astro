@@ -5,7 +5,9 @@ import { Content as Dictionary } from "../content/generated/data-dictionary.md";
 import { Content as DataText } from "../content/pages/data.md";
 import Base from "../layouts/Base.astro";
 import { allIncidents, paths, siteIndex } from "../lib/data.ts";
+import { readGridInfo } from "../lib/grid.ts";
 import { formatCount, formatDate } from "../lib/format.ts";
+import { REPO_URL } from "../lib/site.ts";
 import { href } from "../lib/url.ts";
 
 const { total, asOf } = siteIndex();
@@ -17,6 +19,8 @@ const downloads = [
   { file: "outages.csv", what: "one row per outage, for spreadsheets" },
   { file: "outages.geojson", what: "every field of every outage, for maps and code" },
 ].map((d) => ({ ...d, size: size(d.file) }));
+// The power grid, when the deploy found a release (T5.5).
+const grid = readGridInfo(paths.publicDir);
 const retracted = allIncidents()
   .filter((i) => i.status === "retracted")
   .sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -42,6 +46,37 @@ const retracted = allIncidents()
     </ul>
 
     <DataText />
+
+    {
+      grid && (
+        <section aria-labelledby="power-grid" data-testid="power-grid">
+          <h2 id="power-grid">Power grid</h2>
+          <p>
+            The map's optional Power grid layer shows the power lines, cables, substations and plants that
+            OpenStreetMap volunteers have mapped in the US and Canada, from {grid.source}'s extracts as of
+            {formatDate(grid.asOf)}. It is a separate database from the outages, under a different licence.
+          </p>
+          <p class="notice">
+            Contains information from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, which is
+            made available here under the <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License (ODbL)</a>.
+          </p>
+          <ul>
+            <li>
+              The tiles and the OpenStreetMap data they were made from: the release
+              <a href={`${REPO_URL}/releases/tag/${grid.tag}`}>{grid.tag}</a>, under the ODbL.
+            </li>
+            <li>
+              The method: <a href={`${REPO_URL}/tree/main/packages/pipeline/src/grid`}><code>packages/pipeline/src/grid/</code></a>
+              and <a href={`${REPO_URL}/blob/main/config/grid.json`}><code>config/grid.json</code></a>.
+            </li>
+          </ul>
+          <p>
+            No outage was placed or described from the grid: outages are placed from what their sources say, with
+            GeoNames.
+          </p>
+        </section>
+      )
+    }
 
     <h2 id="dictionary">What each field holds</h2>
     <p>Every outage is one JSON file in the project's <code>data/incidents/</code>, with these fields:</p>

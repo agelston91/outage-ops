@@ -5,6 +5,8 @@ data/cache/
 data/raw/cs1/original-map.json
 # Built by npm run build:data from data/incidents/
 packages/site/public/data/
+# The power grid the deploy takes from the newest grid-<date> release (T5.5)
+packages/site/public/grid/
 # Astro's generated types, the browser tests' build and their results
 .astro/
 packages/site/.e2e/

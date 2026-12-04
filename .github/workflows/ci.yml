@@ -79,20 +79,6 @@ jobs:
           name: grid-fixture
           path: grid-fixture
           if-no-files-found: ignore
-      - name: The fixture as notices (temporary, while T5.5 is built)
-        # The public API shows a run's annotations but not its artifacts, so the building session can read the
-        # fixture without a sign-in; an annotation keeps 4,096 characters. Removed in the commit that adds the fixture.
-        if: always()
-        run: |
-          node -e '
-            const fs = require("node:fs"), path = require("node:path"), zlib = require("node:zlib");
-            const files = {};
-            const walk = (d) => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) walk(p); else files[path.relative("grid-fixture", p)] = fs.readFileSync(p).toString("base64"); } };
-            if (fs.existsSync("grid-fixture")) walk("grid-fixture");
-            const text = zlib.gzipSync(JSON.stringify(files)).toString("base64");
-            const size = 4000, n = Math.ceil(text.length / size);
-            for (let i = 0; i < n; i++) console.log("::notice title=grid-fixture " + (i + 1) + "/" + n + "::" + text.slice(i * size, (i + 1) * size));
-          '
 
   lighthouse:
     # The real build, served with gzip like GitHub Pages, so a pull request shows its Lighthouse scores before

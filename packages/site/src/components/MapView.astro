@@ -1,11 +1,15 @@
 ---
-// The map and its key. src/map/app.ts starts MapLibre in the browser.
+// The map and its key. src/map/app.ts starts MapLibre in the browser. The key ends with the Layers control, one box
+// for each optional layer this build has (none: no control).
 import { CAUSE_INFO } from "../lib/causes.ts";
-import { siteStats } from "../lib/data.ts";
+import { paths, siteStats } from "../lib/data.ts";
+import { readGridInfo } from "../lib/grid.ts";
 import { href } from "../lib/url.ts";
+import { GRID_COLOURS, gridAttribution } from "../map/grid-style.ts";
 
 const stats = siteStats();
 const causes = CAUSE_INFO.filter((c) => stats.byCause[c.cause] > 0);
+const grid = readGridInfo(paths.publicDir);
 ---
 
 <section class="map-section" aria-label="Map of outages">
@@ -23,5 +27,28 @@ const causes = CAUSE_INFO.filter((c) => stats.byCause[c.cause] > 0);
     <li><span class="swatch swatch-hollow" aria-hidden="true"></span>Approximate location</li>
     <li><span class="swatch swatch-cluster" aria-hidden="true"></span>Several outages; select to zoom in</li>
   </ul>
+  {
+    grid && (
+      <fieldset class="map-layers" id="oo-layers">
+        <legend>Layers</legend>
+        <label class="map-layer">
+          <input type="checkbox" name="layer" value="grid" /> Power grid (US and Canada)
+        </label>
+        <div class="grid-key" id="oo-grid-credit" data-testid="grid-credit" hidden>
+          <ul class="map-legend grid-legend" aria-label="Power grid key" style={`--grid-high: ${GRID_COLOURS.high}; --grid-low: ${GRID_COLOURS.low}`}>
+            <li><span class="grid-swatch grid-swatch-line" aria-hidden="true"></span>Power line (wider for higher voltage)</li>
+            <li><span class="grid-swatch grid-swatch-cable" aria-hidden="true"></span>Cable</li>
+            <li><span class="grid-swatch grid-swatch-site" aria-hidden="true"></span>Substation or power plant</li>
+          </ul>
+          <p>
+            <Fragment set:html={gridAttribution(grid.asOf)} />. The layer shows what OpenStreetMap volunteers have
+            mapped, so a gap may be a line nobody has mapped yet: you can
+            <a href="https://www.openstreetmap.org/fixthemap">fix the map on OpenStreetMap</a>. No outage is placed
+            from it.
+          </p>
+        </div>
+      </fieldset>
+    )
+  }
   <p class="map-note">The <a href="#incident-list">list below the map</a> has the same outages as text.</p>
 </section>

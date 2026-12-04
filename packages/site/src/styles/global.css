@@ -586,6 +586,65 @@ th.count {
   box-shadow: 0 0 0 1px var(--rule);
 }
 
+/* The Layers control: optional map layers, kept apart from the filters (T5.5). */
+.map-layers {
+  margin: 0 var(--gutter) 0.75rem;
+  padding: 0.5rem 0.75rem 0.6rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  font-size: 0.875rem;
+  color: var(--ink-soft);
+}
+
+.map-layers legend {
+  padding: 0 0.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.map-layer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2rem;
+  cursor: pointer;
+}
+
+.map-layer input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+  accent-color: var(--transformer);
+}
+
+.grid-key p {
+  margin: 0.35rem 0 0;
+  max-width: var(--measure);
+}
+
+.grid-legend {
+  padding: 0.25rem 0 0;
+}
+
+.grid-swatch {
+  display: inline-block;
+  width: 1.4rem;
+  height: 0;
+  border-top: 3px solid var(--grid-high);
+}
+
+.grid-swatch-cable {
+  border-top: 2px dashed var(--grid-low);
+}
+
+.grid-swatch-site {
+  width: 0.6rem;
+  height: 0.6rem;
+  border: 1.5px solid #ffffff;
+  background: var(--grid-high);
+  box-shadow: 0 0 0 1px var(--grid-high);
+}
+
 /* Popups are built in the browser (src/map/popup.ts), so they're styled here rather than in a component. */
 .oo-map-popup .maplibregl-popup-content {
   padding: 0.85rem 1rem 0.75rem;

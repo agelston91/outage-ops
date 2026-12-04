@@ -10,6 +10,7 @@ How the public site is built, published, checked and rolled back, and how news r
 | `.github/workflows/deploy.yml` | pushes to `main` that touch `packages/**`, `data/incidents/**` or `data/reference/**`; daily at 05:41 UTC; by hand | check, validate, `npm run build`, publish to Pages, then the `@smoke` browser tests and Lighthouse against the live site |
 | `.github/workflows/intake.yml` | every six hours at 23 past (00, 06, 12, 18 UTC), on `main`; by hand | news intake over the last 7 hours (GDELT catching up to three days), committing `data/queue`, `data/rejected` and `data/runs` to `main` ("News intake" below) |
 | `.github/workflows/archive.yml` | every six hours at 47 past, on `main`; by hand | Wayback Machine copies of published incidents' sources, committing their `sources[].archive` and `data/overrides/archive.csv` to `main` ("Archiving sources" below) |
+| `.github/workflows/grid.yml` | 01:47 UTC on 3 January, April, July and October; by hand | builds the power-grid layer from OpenStreetMap extracts and publishes it as a `grid-<YYYY-MM-DD>` release; commits nothing ("Power grid" below) |
 
 The daily run keeps "Updated" in the footer current. GitHub switches off scheduled workflows in a public repository after 60 days without activity: if the daily deploy stops, re-enable it in the Actions tab (Deploy, then Enable workflow).
 
@@ -172,6 +173,24 @@ git push origin main
 
 The push deploys the site as it was. Data and code roll back together, and git history keeps both the mistake and the fix.
 
+## Power grid
+
+The map's optional Power grid layer (T5.5) shows the power lines, cables, substations and plants OpenStreetMap volunteers have mapped in the US and Canada. It is off by default, ODbL 1.0, and a database of its own (`DATA_LICENSE.md`).
+
+**How it is built.** `.github/workflows/grid.yml` runs every quarter (01:47 UTC on the 3rd of January, April, July and October) and by hand (Actions, Grid, Run workflow, on `main`). Its `build` job installs `osmium-tool` and `tippecanoe` from apt and runs `npm run grid:build`: for each region in `config/grid.json`, one at a time, it checks the free disk, downloads the extract and its `.md5`, keeps only `power=line`, `minor_line`, `cable`, `substation` and `plant`, and deletes the extract; then it merges the regions and makes one PMTiles file. Every region comes from one source: Geofabrik first (its five US regions, Puerto Rico and Canada), else OpenStreetMap France (its four US regions and Canada). The `release` job checks the three files (sizes, SHA-256s, OpenStreetMap hosts only, under `maxBytes`, a PMTiles version 3 file) and publishes them as the release `grid-<date>`, with the ODbL notice. It commits nothing and calls no model.
+
+**How it reaches the site.** Each deploy's build job takes the newest `grid-YYYY-MM-DD` release, checks the file's name and SHA-256 against its manifest, and saves it as `public/grid/<file>.gz` (Pages gzips `.pmtiles` responses and applies a range to the gzipped bytes, but sends `.gz` files untouched). If there is no release, or anything fails, the step warns ("Grid") and the site ships without the toggle. So after a new release, run the Deploy workflow (or wait for the daily one).
+
+**When a build fails.** A failed run publishes nothing, and the previous release stays live.
+
+- **Too big** (`over maxBytes`, or tippecanoe stopping on a tile over its limits): in `config/grid.json`, raise `lowMinzoom` from 10 to 12 first; if that isn't enough, take `"minor_line"` out of `kinds`. Commit, then run the workflow by hand.
+- **A source failed**: the log says which region; the build tries the second source by itself. If both fail, run it again later.
+- **Disk**: the build stops before a download when the runner has less than the extract's size plus 1 GB free.
+
+**`maxBytes`** is T5.3's 80% line (800,000,000 bytes) less the site's `dist/` without the grid, rounded down to 10 MB: 780,000,000 from 16,121,062 bytes on 4 December 2026. Reset it whenever the size table's "Site without the grid" row has grown past that.
+
+To build it on Linux or macOS: `npm run grid:build` (about 19 GB of downloads), or `npm run grid:build -- --from <folder>` on extracts you have.
+
 ## Monthly spot-check
 
 CyberSquirrel1's habit, kept: once a month, check three incidents picked at random.
@@ -190,4 +209,4 @@ Fix anything wrong in the data, never by hand in `dist/`. For an archive row, ad
 
 When the source is gone, its Wayback copy stands in. If neither can be read, say so in the issue rather than guessing.
 
-Last, read the size table in the summary of the latest Deploy run (Actions, Deploy; "Size" under Deploy above). A warning there goes to the owner with its numbers.
+Last, read the size table in the summary of the latest Deploy run (Actions, Deploy; "Size" under Deploy above). A warning there goes to the owner with its numbers. Check too that the latest Grid run published a release this quarter, and that the map's Power grid toggle turns on and shows its date.

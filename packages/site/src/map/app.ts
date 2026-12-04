@@ -10,7 +10,8 @@ import { defaultFilters, filterCollection, isFiltered } from "./filters.ts";
 import type { FilterState } from "./filters.ts";
 import { fillRegions, readForm, regionIndex, setAnimalPicker, syncDates, writeForm } from "./form.ts";
 import type { MapHandle } from "./main.ts";
-import { fromQuery, toQuery } from "./url.ts";
+import { fromQuery, layersFromQuery, toQuery } from "./url.ts";
+import type { OptionalLayer } from "./url.ts";
 
 function element<T extends HTMLElement>(id: string): T {
   const el = document.getElementById(id);
@@ -75,6 +76,26 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
   let map: MapHandle | undefined;
   writeForm(form, state, ctx);
 
+  // The optional layers (the Layers control in the map's key): outside the filters, so the count line, the list,
+  // its CSV and Clear filters never change with them. The page has a box only for layers this build has.
+  const layerBoxes = [...document.querySelectorAll<HTMLInputElement>("#oo-layers input[name='layer']")];
+  const available = new Set(layerBoxes.map((box) => box.value));
+  let layers: OptionalLayer[] = layersFromQuery(location.search).filter((id) => available.has(id));
+  for (const box of layerBoxes) box.checked = (layers as string[]).includes(box.value);
+  const gridCredit = document.getElementById("oo-grid-credit");
+  let grid: typeof import("./grid.ts") | undefined;
+  const showLayers = async () => {
+    const gridOn = layers.includes("grid");
+    gridCredit?.toggleAttribute("hidden", !gridOn);
+    if (!map || !config.grid) return;
+    // Nothing of the grid (its script, PMTiles' reader or the tiles) loads until a reader turns it on.
+    if (gridOn && !grid) grid = await import("./grid.ts");
+    if (!grid) return;
+    if (gridOn) await grid.addGrid(map.map, config.grid);
+    // Read again: the reader may have turned it off while the script loaded.
+    grid.setGridVisible(map.map, layers.includes("grid"));
+  };
+
   let first = true;
   const render = () => {
     visible = filterCollection(all, state, scope);
@@ -88,7 +109,7 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
     void map?.show(visible);
   };
   const remember = () => {
-    const qs = toQuery(state);
+    const qs = toQuery(state, layers);
     history.replaceState(history.state, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);
   };
 
@@ -114,6 +135,13 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
     render();
     remember();
   });
+  for (const box of layerBoxes) {
+    box.addEventListener("change", () => {
+      layers = layerBoxes.filter((b) => b.checked).map((b) => b.value as OptionalLayer);
+      remember();
+      showLayers().catch((error: unknown) => console.error("A map layer could not load", error));
+    });
+  }
   // The button is in the HTML from the start (disabled), so enabling it doesn't move the page.
   const csvButton = element<HTMLButtonElement>("oo-download-csv");
   csvButton.disabled = false;
@@ -127,6 +155,7 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
   });
 
   render();
+  void showLayers();
   document.body.dataset.explorer = "ready";
 
   try {
@@ -139,6 +168,8 @@ export async function startExplorer(config: ExplorerConfig): Promise<void> {
     const { startMap } = await import("./main.ts");
     map = await startMap(mapEl, config, { all, visible });
     if (state.focus) map.focus(state.focus);
+    // A layer turned on before the map was ready appears now.
+    showLayers().catch((error: unknown) => console.error("A map layer could not load", error));
   } catch (error) {
     mapEl.dataset.error = "true";
     const note = document.createElement("p");
