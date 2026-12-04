@@ -1,0 +1,31 @@
+{
+  "cause": "equipment",
+  "date": "2017-01-01",
+  "date_precision": "year",
+  "geo": {
+    "geonames_id": 2950159,
+    "lat": 52.52437,
+    "lon": 13.41053,
+    "precision": "city",
+    "source": "geonames"
+  },
+  "id": "20170101-5b9e2d",
+  "notes": "Test fixture, not a real outage: an outage known only to its year, so it is in no month.",
+  "origin": "manual",
+  "place": {
+    "city": "Berlin",
+    "country": "DE"
+  },
+  "sources": [
+    {
+      "archive": {
+        "status": "N"
+      },
+      "publisher": "Example News",
+      "title": "Substation fault blacked out part of Berlin in 2017",
+      "url": "https://example.com/fixture/year-only"
+    }
+  ],
+  "status": "published",
+  "title": "Substation fault blacked out part of Berlin in 2017"
+}

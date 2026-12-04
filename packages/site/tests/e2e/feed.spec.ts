@@ -45,7 +45,8 @@ test.describe("feed and monthly pages", { tag: "@smoke" }, () => {
     const feed = parseFeed(xml);
     expect(feed.root).toBe("feed");
     expect(feed.alternates.length).toBeGreaterThan(0);
-    const first = new URL(feed.alternates[0] as string, baseURL).href;
+    // Only the link's path, against the server under test: with SITE_URL set, the link itself points at the live site.
+    const first = new URL(new URL(feed.alternates[0] as string, baseURL).pathname, baseURL).href;
     expect((await request.get(first)).status()).toBe(200);
   });
 

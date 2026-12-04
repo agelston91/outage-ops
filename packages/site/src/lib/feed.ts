@@ -67,7 +67,8 @@ function summaryOf(i: Incident, labels: Labels): string {
   if (v.deaths !== undefined) parts.push(`Deaths: ${v.deaths}.`);
   const publisher = v.sources[0]?.publisher;
   if (publisher) parts.push(`Source: ${publisher}.`);
-  if (v.titleEn) parts.push(`In English: ${v.titleEn}`);
+  // As the incident page says it: the English headline is the model's, not the publisher's.
+  if (v.titleEn) parts.push(`In English (machine translation): ${v.titleEn}`);
   return parts.join(" ");
 }
 
@@ -100,7 +101,8 @@ export function atomFeed(entries: Incident[], opts: { site?: string; base: strin
       `    <updated>${feedTime(i.updated as string)}</updated>`,
       ...(i.added ? [`    <published>${feedTime(i.added)}</published>`] : []),
       `    <link rel="alternate" type="text/html" href="${xmlText(link(`incident/${i.id}/`))}"/>`,
-      ...(first?.url ? [`    <link rel="related" href="${xmlText(first.url)}"/>`] : []),
+      // A retraction links no source, as its page, retracted.json and the Data page don't: it may be a hoax's.
+      ...(!retracted && first?.url ? [`    <link rel="related" href="${xmlText(first.url)}"/>`] : []),
       `    <category term="${xmlText(i.cause)}" label="${xmlText(CAUSE_LABELS[i.cause])}"/>`,
       `    <summary type="text">${xmlText(retracted ? `Retracted ${formatDate(i.updated as string)}: ${i.retraction_reason ?? ""}` : summaryOf(i, opts.labels))}</summary>`,
       "  </entry>",

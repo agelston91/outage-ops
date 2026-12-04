@@ -91,6 +91,20 @@ test("customers in words; year-only incidents are left out of the lists", () => 
   const kept = monthPoints(pts, [{ id: "yr", date_precision: "year" }, { id: "a", date_precision: "day" }]);
   assert.deepEqual(kept.map((p) => p.id), ["a", "b", "c"]);
   assert.deepEqual(monthView("2019-01", s, kept, labels, "/").outages.map((o) => o.customers), ["Not reported", "Not checked", "1,400"]);
+  assert.deepEqual(kept.map((p) => p.date_precision), ["day", "day", "day"]);
+});
+
+test("an outage known only to its month reads as the month, as its page does, after the dated ones", () => {
+  const s = stats([month("2020-03", { animal: 3 })]);
+  const pts = monthPoints(
+    [point("m", "2020-03-01"), point("d2", "2020-03-02"), point("d1", "2020-03-01")],
+    [{ id: "m", date_precision: "month" }, { id: "d1", date_precision: "day" }, { id: "d2", date_precision: "day" }],
+  );
+  assert.deepEqual(monthView("2020-03", s, pts, labels, "/").outages.map((o) => [o.id, o.dateText]), [
+    ["d1", "1 Mar 2020"],
+    ["d2", "2 Mar 2020"],
+    ["m", "March 2020"],
+  ]);
 });
 
 test("/monthly/: newest first under year headings, each line linking to its page", () => {

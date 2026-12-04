@@ -131,7 +131,7 @@ test("the feed parses strictly, holds only what XML allows, and has Atom's requi
   assert.ok(titles.includes(cyrillic));
   assert.ok(titles.includes(long));
   assert.ok(!xml.includes("<script>") && xml.includes("&lt;script&gt;alert(1)&lt;/script&gt;"));
-  assert.ok(xml.includes("In English: In English"));
+  assert.ok(xml.includes("In English (machine translation): In English"));
   // Nothing of the record but its facts.
   assert.ok(!/reviewed_by|onerror|51\.50853|Test fixture, not a real outage/.test(xml));
 });
@@ -151,7 +151,7 @@ test("an entry: its links, category, published from added, and the incident page
   assert.deepEqual(one(entry, "category").attrs, { term: "other", label: "Other known causes" });
   assert.equal(
     one(entry, "summary").text,
-    'Date: 5 May 2014. Place: London, ENG, United Kingdom. Cause: Other known causes: Balloon. Customers: Not checked. Duration: Not checked. Source: Example "News" & Co. In English: <i onclick=alert(4)>A balloon</i> & the lines',
+    'Date: 5 May 2014. Place: London, ENG, United Kingdom. Cause: Other known causes: Balloon. Customers: Not checked. Duration: Not checked. Source: Example "News" & Co. In English (machine translation): <i onclick=alert(4)>A balloon</i> & the lines',
   );
   // A bare `updated` date becomes midnight UTC; no `added`, no published.
   const bare = kids(parse(xml), "entry").find((e) => one(e, "id").text === entryId("20161217-6f5017")) as Node;
@@ -159,11 +159,32 @@ test("an entry: its links, category, published from added, and the incident page
   assert.equal(kids(bare, "published").length, 0);
 });
 
-test("a retraction reads 'Retracted: <headline>' with its reason", () => {
+test("a retraction reads 'Retracted: <headline>' with its reason, and links no source", () => {
   const xml = atomFeed(feedEntries(fixtures), { site: "https://a.example/", base: "/", labels });
   const entry = kids(parse(xml), "entry").find((e) => one(e, "id").text === entryId("20180303-4c7235")) as Node;
   assert.equal(one(entry, "title").text, "Retracted: Squirrel blamed for TV blackout");
   assert.equal(one(entry, "summary").text, "Retracted 3 December 2026: Not a power outage: the story was about a TV blackout.");
+  // Its page, retracted.json and the Data page drop its sources; so does the feed.
+  assert.equal(kids(entry, "link").filter((l) => l.attrs.rel === "related").length, 0);
+  assert.deepEqual(kids(entry, "link").map((l) => l.attrs.rel), ["alternate"]);
+  assert.ok(!xml.includes("retracted-story"));
+});
+
+test("a correction brings the incident back to the top under its id, its published unchanged, and adds no entry", () => {
+  const x = made("20261201-111111", "2026-12-01T10:00:00Z", { added: "2026-12-01T10:00:00Z" });
+  const y = made("20261202-222222", "2026-12-02T10:00:00Z", { added: "2026-12-02T10:00:00Z" });
+  const opts = { site: "https://a.example/", base: "/", labels };
+  const before = kids(parse(atomFeed(feedEntries([x, y]), opts)), "entry");
+  assert.deepEqual(before.map((e) => one(e, "id").text), [entryId(y.id), entryId(x.id)]);
+  const fixed = { ...x, date: "2015-01-02", title: "Fixed", updated: "2026-12-03T09:00:00Z" };
+  const after = kids(parse(atomFeed(feedEntries([fixed, y]), opts)), "entry");
+  assert.equal(after.length, before.length);
+  const top = after[0] as Node;
+  assert.equal(one(top, "id").text, entryId(x.id));
+  assert.equal(one(top, "title").text, "Fixed");
+  assert.equal(one(top, "updated").text, "2026-12-03T09:00:00Z");
+  assert.equal(one(top, "published").text, one(before[1] as Node, "published").text);
+  assert.match(one(top, "summary").text, /^Date: 2 January 2015\./);
 });
 
 test("ids are pinned and never follow SITE_URL; links do; two builds write the same bytes; no site gives root-relative links", () => {

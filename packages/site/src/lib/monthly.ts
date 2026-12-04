@@ -4,7 +4,7 @@ import type { Incident } from "@oo/schema";
 import type { IncidentProps, MonthStats, SiteStats } from "@oo/pipeline/build/types";
 import { ALL_CAUSES_FROM, longMonth, monthLine } from "@oo/pipeline/build/monthly";
 import { CAUSES, CAUSE_LABELS } from "./causes.ts";
-import { formatCount, formatDate, formatShortDate } from "./format.ts";
+import { formatCount, formatDate, formatDatePrecision, formatShortDate } from "./format.ts";
 import { inWords } from "./incident.ts";
 import type { Labels } from "./incident.ts";
 import { href } from "./url.ts";
@@ -43,18 +43,27 @@ const top = (counts: Map<string, number>, n: number) =>
     .map(([label, count]) => ({ label, count }));
 const link = (m: MonthStats | undefined, base?: string) => (m ? { month: m.month, href: href(`monthly/${m.month}/`, base), label: longMonth(m.month) } : undefined);
 
-/** The year files' points less those known only to their year: byMonth leaves them out, so the month lists do too. */
-export function monthPoints(points: IncidentProps[], incidents: Pick<Incident, "id" | "date_precision">[]): IncidentProps[] {
-  const yearOnly = new Set(incidents.filter((i) => i.date_precision === "year").map((i) => i.id));
-  return points.filter((p) => !yearOnly.has(p.id));
+/** A year-file point with how precisely its date is known (the year files leave that out). */
+export type MonthPoint = IncidentProps & { date_precision?: Incident["date_precision"] };
+
+/**
+ * The year files' points, each with its incident's date_precision, less those known only to their year: byMonth
+ * leaves them out, so the month lists do too.
+ */
+export function monthPoints(points: IncidentProps[], incidents: Pick<Incident, "id" | "date_precision">[]): MonthPoint[] {
+  const precision = new Map(incidents.map((i) => [i.id, i.date_precision]));
+  return points.filter((p) => precision.get(p.id) !== "year").map((p) => ({ ...p, date_precision: precision.get(p.id) ?? "day" }));
 }
 
+/** Date order, an outage known only to its month after the dated ones: it isn't the 1st. */
+const listKey = (p: MonthPoint) => (p.date_precision === "month" ? `${p.date.slice(0, 7)}-99` : p.date);
+
 /** Everything a month's page shows, from its stats and its year-file points (through monthPoints). */
-export function monthView(month: string, stats: SiteStats, points: IncidentProps[], labels: Labels, base?: string): MonthView {
+export function monthView(month: string, stats: SiteStats, points: MonthPoint[], labels: Labels, base?: string): MonthView {
   const at = stats.byMonth.findIndex((m) => m.month === month);
   const m = stats.byMonth[at];
   if (!m) throw new Error(`no outages in ${month}`);
-  const own = points.filter((p) => p.date.startsWith(`${month}-`)).sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+  const own = points.filter((p) => p.date.startsWith(`${month}-`)).sort((a, b) => listKey(a).localeCompare(listKey(b)) || a.id.localeCompare(b.id));
   const asOf = formatDate(stats.asOf);
   let counts: MonthView["counts"];
   if (m.total >= MIN_FOR_COUNTS) {
@@ -86,7 +95,8 @@ export function monthView(month: string, stats: SiteStats, points: IncidentProps
     outages: own.map((p) => ({
       id: p.id,
       date: p.date,
-      dateText: formatShortDate(p.date),
+      // As the incident page has it: "March 2020" for an outage known only to its month.
+      dateText: p.date_precision === "month" ? formatDatePrecision(p.date, "month") : formatShortDate(p.date),
       title: p.title,
       href: href(`incident/${p.id}/`, base),
       place: p.place,
