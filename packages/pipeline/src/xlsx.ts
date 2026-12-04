@@ -213,10 +213,12 @@ export function readSheet(xlsx: Buffer, sheet?: string): SheetRow[] {
       let value: string | undefined;
       if (type === "inlineStr") value = textOf(xml, c.end, close);
       else {
-        const v = xml.indexOf("<v>", c.end);
-        if (v !== -1 && v < close) {
-          const vEnd = xml.indexOf("</v>", v);
-          const raw = decodeXml(xml.slice(v + 3, vEnd));
+        // Inside this cell only: a search that ran on into later cells would make a sheet of empty cells quadratic.
+        const cell = xml.slice(c.end, close);
+        const v = cell.indexOf("<v>");
+        const vEnd = v === -1 ? -1 : cell.indexOf("</v>", v);
+        if (v !== -1 && vEnd !== -1) {
+          const raw = decodeXml(cell.slice(v + 3, vEnd));
           value = type === "s" ? strings[Number(raw)] : raw;
         }
       }

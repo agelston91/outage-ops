@@ -162,3 +162,44 @@ test("readSheet reads a named sheet's three rows, shared and inline strings reso
 test("readSheet refuses a workbook on the 1904 date system", () => {
   assert.throws(() => readSheet(workbook(true), "Data"), /1904 date system/);
 });
+
+test("a lead line needs its copy's timestamp when archived or released, and has none otherwise", async () => {
+  const { LeadLineSchema } = await import("@oo/schema");
+  const line = (status: string, timestamp?: string) => LeadLineSchema.safeParse({ at: "2026-12-04T00:00:00Z", key: "0123456789abcdef", status, ...(timestamp ? { timestamp } : {}) }).success;
+  assert.equal(line("archived", "20100101000000"), true);
+  assert.equal(line("archived"), false);
+  assert.equal(line("released"), false);
+  assert.equal(line("dead", "20100101000000"), false);
+  assert.equal(line("intake"), true);
+});
+
+test("readZipEntry refuses an entry that inflates past its stated size", async () => {
+  const { deflateRawSync } = await import("node:zlib");
+  const { readZipEntry } = await import("../src/geo/download.ts");
+  const big = Buffer.alloc(100_000, 65);
+  const packed = deflateRawSync(big);
+  // A stored-size header that lies: 10 bytes unpacked.
+  const good = zip({ "a.txt": "x" });
+  const name = Buffer.from("a.txt");
+  const local = Buffer.alloc(30);
+  local.writeUInt32LE(0x04034b50, 0);
+  local.writeUInt16LE(8, 8);
+  local.writeUInt32LE(packed.length, 18);
+  local.writeUInt32LE(10, 22);
+  local.writeUInt16LE(name.length, 26);
+  const central = Buffer.alloc(46);
+  central.writeUInt32LE(0x02014b50, 0);
+  central.writeUInt16LE(8, 10);
+  central.writeUInt32LE(packed.length, 20);
+  central.writeUInt32LE(10, 24);
+  central.writeUInt16LE(name.length, 28);
+  const end = Buffer.alloc(22);
+  end.writeUInt32LE(0x06054b50, 0);
+  end.writeUInt16LE(1, 8);
+  end.writeUInt16LE(1, 10);
+  end.writeUInt32LE(46 + name.length, 12);
+  end.writeUInt32LE(30 + name.length + packed.length, 16);
+  const bomb = Buffer.concat([local, name, packed, central, name, end]);
+  assert.throws(() => readZipEntry(bomb, "a.txt"));
+  assert.equal(readZipEntry(good, "a.txt").toString(), "x");
+});

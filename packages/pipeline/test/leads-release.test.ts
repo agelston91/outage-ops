@@ -11,7 +11,7 @@ import { loadGazetteer } from "../src/geo/gazetteer.ts";
 import type { HttpGet } from "../src/intake/types.ts";
 import { EATON_XLSX, buildLeads, leadStateFile, leadStubDir, parseEatonRows, readLeadLines } from "../src/leads/eaton.ts";
 import type { LeadsConfig } from "../src/leads/eaton.ts";
-import { releaseArchived, titleFromLink } from "../src/leads/release.ts";
+import { COPY_FAULTS, releaseArchived, sessionRelease, titleFromLink } from "../src/leads/release.ts";
 import type { ReleaseDeps } from "../src/leads/release.ts";
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -77,7 +77,7 @@ test("a copy within 30 days of the row isn't flagged as a mismatch", async () =>
 
 test("a 429 copy releases nothing and says why; a 404 copy marks the lead dead", async () => {
   const busy = dataDir([archived()]);
-  assert.deepEqual(await releaseArchived({ dataDir: busy, now: NOW }, deps(429)), { held: "web.archive.org answered HTTP 429: the lead waits, try again later" });
+  assert.deepEqual(await releaseArchived({ dataDir: busy, now: NOW }, deps(429)), { held: "web.archive.org answered HTTP 429: this lead waits, and L takes the next", key: waiting.key });
   assert.equal(existsSync(leadStubDir(busy)), false);
   assert.equal((await readLeadLines(busy)).length, 1);
 
@@ -98,4 +98,44 @@ test("with the day's 5 leads in, or no rights entry, or nothing waiting, L refus
 test("titleFromLink makes a headline from the link's words", () => {
   assert.equal(titleFromLink("http://www.wbko.com/content/news/Monday-morning-power-outage-caused-by-birds-437761553.html"), "Monday morning power outage caused by birds");
   assert.equal(titleFromLink("http://www.keloland.com/NewsDetail6162.cfm?Id=0,71841"), "keloland.com");
+});
+
+test("a copy that won't open is passed over for the session: with two waiting, the next press releases the second", async () => {
+  const second = leads[1]!;
+  const dir = dataDir([archived(), { at: "2026-12-03T00:00:00Z", key: second.key, status: "archived", timestamp: "20100101000000" }]);
+  const opened: string[] = [];
+  const d = deps(200);
+  const pages: HttpGet = async (url) => {
+    opened.push(url);
+    return new Response("no", { status: url.includes(waiting.url) ? 403 : 200, headers: { "content-type": "text/html" } });
+  };
+  const press = sessionRelease((skip) => releaseArchived({ dataDir: dir, now: NOW, skip }, { ...d, http: { ...d.http, pages } }));
+  assert.match(((await press()) as { held: string }).held, /HTTP 403: this lead waits, and L takes the next/);
+  const out = (await press()) as QueueItem;
+  assert.equal(out.articles[0]?.url, second.url);
+  assert.equal(opened.length, 2, "each press opens one copy, once");
+  assert.equal((await readLeadLines(dir)).some((l) => l.status === "dead"), false);
+});
+
+test("with every waiting copy held, L says so and marks no lead dead", async () => {
+  const dir = dataDir([archived()]);
+  const press = sessionRelease((skip) => releaseArchived({ dataDir: dir, now: NOW, skip }, deps(403)));
+  await press();
+  assert.deepEqual(await press(), { held: "every waiting copy (1) was held this session: try again tomorrow, or restart the desk" });
+  assert.deepEqual((await readLeadLines(dir)).map((l) => l.status), ["archived"]);
+});
+
+test("a copy too large, or one that redirects too often, is a fault of the capture: the lead is dead, with a fixed reason", async () => {
+  for (const [message, reason] of [
+    ["web.archive.org: larger than 2000000 bytes", COPY_FAULTS.tooLarge],
+    ["web.archive.org: more than 5 redirects", COPY_FAULTS.redirects],
+  ] as const) {
+    const dir = dataDir([archived()]);
+    const d = deps(200);
+    const pages: HttpGet = async () => {
+      throw new Error(message);
+    };
+    await releaseArchived({ dataDir: dir, now: NOW }, { ...d, http: { ...d.http, pages } });
+    assert.deepEqual((await readLeadLines(dir)).at(-1), { at: "2026-12-04T15:00:00Z", key: waiting.key, status: "dead", reason });
+  }
 });

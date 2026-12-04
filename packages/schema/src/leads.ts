@@ -11,12 +11,18 @@ export type LeadStatus = (typeof LEAD_STATUSES)[number];
  * or place) and no link: the key is a hash of it. Readers sort the lines by `at`, take each key's last line and count
  * its retries.
  */
-export const LeadLineSchema = z.strictObject({
-  at: IsoDateOrTime,
-  key: z.string().regex(/^[0-9a-f]{16}$/, "a lead's key is 16 hex digits"),
-  status: z.enum(LEAD_STATUSES),
-  /** The Wayback copy's timestamp (YYYYMMDDhhmmss), for an archived lead. */
-  timestamp: z.string().regex(/^\d{14}$/).optional(),
-  reason: z.string().min(1).max(300).optional(),
-});
+export const LeadLineSchema = z
+  .strictObject({
+    at: IsoDateOrTime,
+    key: z.string().regex(/^[0-9a-f]{16}$/, "a lead's key is 16 hex digits"),
+    status: z.enum(LEAD_STATUSES),
+    /** The Wayback copy's timestamp (YYYYMMDDhhmmss): an archived or released lead's, and only theirs. */
+    timestamp: z.string().regex(/^\d{14}$/).optional(),
+    reason: z.string().min(1).max(300).optional(),
+  })
+  .superRefine((l, ctx) => {
+    const needs = l.status === "archived" || l.status === "released";
+    if (needs && l.timestamp === undefined) ctx.addIssue({ code: "custom", path: ["timestamp"], message: `an ${l.status} line needs its copy's timestamp` });
+    if (!needs && l.timestamp !== undefined) ctx.addIssue({ code: "custom", path: ["timestamp"], message: `a ${l.status} line has no copy's timestamp` });
+  });
 export type LeadLine = z.infer<typeof LeadLineSchema>;

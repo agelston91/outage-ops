@@ -22,7 +22,7 @@ import { removeFile, writeAtomic } from "@oo/pipeline/intake/queue";
 import type { RejectedLine } from "@oo/pipeline/intake/types";
 import { CORRECTABLE, CORRECTIONS_HEADER, parseCorrections } from "@oo/pipeline/cs1/corrections";
 import { migrateCs1 } from "@oo/pipeline/cs1/migrate";
-import { BOOKKEEPING, diffIncident, draftIncident, incidentInput, queueOrder } from "../shared/input.ts";
+import { BOOKKEEPING, UNREAD_LEAD_APPROVE, diffIncident, draftIncident, incidentInput, queueOrder } from "../shared/input.ts";
 import type { QueueEntry } from "../shared/input.ts";
 
 /**
@@ -274,9 +274,11 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
   /** A queue file with its version; undefined when it isn't there (decided meanwhile, or removed by a git pull). */
   async function readEntry(name: string): Promise<QueueEntry | undefined> {
     let text: string | undefined;
+    let where = `queue/${name}`;
     for (const dir of [queueDir, stubDir]) {
       try {
         text = await readFile(join(dir, name), "utf8");
+        where = relative(dataDir, join(dir, name)).split(sep).join("/");
         break;
       } catch (error) {
         if (!missingFile(error)) throw error;
@@ -287,10 +289,10 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     try {
       raw = JSON.parse(text);
     } catch (error) {
-      throw new Error(`queue/${name} isn't valid JSON (${(error as Error).message}): fix or restore that file`);
+      throw new Error(`${where} isn't valid JSON (${(error as Error).message}): fix or restore that file`);
     }
     const parsed = QueueItemSchema.safeParse(raw);
-    if (!parsed.success) throw new Error(`queue/${name}: ${issuesOf(parsed.error.issues).join("; ")}`);
+    if (!parsed.success) throw new Error(`${where}: ${issuesOf(parsed.error.issues).join("; ")}`);
     return { ...parsed.data, version: versionOf(text) };
   }
 
@@ -490,7 +492,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     if (before.decision === "approve") {
       throw new StoreError(
         409,
-        `${stopped(`approved as ${before.id}`)} To keep it, delete ${shown("queue", `${qid}.json`)} (its incident is ${copy ? "written in this copy" : "published"}). ` +
+        `${stopped(`approved as ${before.id}`)} To keep it, delete ${shownFile(queueFile(qid))} (its incident is ${copy ? "written in this copy" : "published"}). ` +
           "An approval isn't undone by deleting its incident: incident files are never deleted, as other review lines, queue items and the site may name them. A wrong approval is retracted instead (docs/runbook.md, Review desk).",
       );
     }
@@ -530,6 +532,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
     const found = index.nearby(g.lat, g.lon, date);
     for (const o of open) {
       const og = o.geocode.geo;
+      // A stub's point and date are its Eaton row's, which no review line may give away (T5.6).
+      if (o.flags.includes("lead_archive_only")) continue;
       if (o.qid === q.qid || !og || !o.extraction.date || daysApart(o.extraction.date, date) > NEAR_DAYS) continue;
       const km = distanceKm(g.lat, g.lon, og.lat, og.lon);
       if (km <= NEAR_KM) found.push({ id: o.qid, km, date: o.extraction.date });
@@ -551,7 +555,8 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
       ...(fromRow ? {} : { geocode: q.geocode.confidence }),
       articles: q.articles.map((a) => ({ url: a.url, title: a.title, ...(a.published ? { published: a.published } : {}), via: a.via })),
       ...(fromRow ? {} : { near }),
-      flags: q.flags,
+      // A stub's geocode flags and date mismatch come from its row's place and date.
+      flags: fromRow ? q.flags.filter((f) => !f.startsWith("geocode_") && f !== "lead_date_mismatch") : q.flags,
     };
   };
 
@@ -849,6 +854,14 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
         const parsed = IncidentInputSchema.safeParse(input);
         if (!parsed.success) throw invalid(issuesOf(parsed.error.issues));
         const fields = parsed.data;
+        // An unread lead's card holds the Eaton row's date, place and animal, unchecked, under a headline made from its
+        // link's words: it is approved only once the reviewer has typed the article's headline from the copy (T5.6).
+        if (q.flags.includes("lead_unread")) {
+          if (!diffIncident(draftIncident(q), fields).includes("title")) throw new StoreError(400, UNREAD_LEAD_APPROVE);
+          const first = fields.sources[0];
+          // The source still has the link's words for a headline: give it the one typed.
+          if (first && first.title === q.articles[0]?.title) fields.sources[0] = { ...first, title: fields.title.slice(0, 300) };
+        }
         const at = iso(opts.now ?? new Date());
         const firstUrl = fields.sources[0]?.url;
         if (!firstUrl) throw invalid(["sources.0.url: the first source needs a link, for the incident's id"]);
@@ -883,7 +896,7 @@ export function makeStore(dataDir: string, referenceDir = join(dataDir, "referen
             if (cardsApproval(text, q)) {
               throw new StoreError(
                 409,
-                `${qid} was already approved as ${id}, with other fields than these (an edit, the first time or now): to keep that approval, delete ${shown("queue", `${qid}.json`)}. A wrong approval is retracted instead (docs/runbook.md, Review desk).`,
+                `${qid} was already approved as ${id}, with other fields than these (an edit, the first time or now): to keep that approval, delete ${shownFile(queueFile(qid))}. A wrong approval is retracted instead (docs/runbook.md, Review desk).`,
               );
             }
             throw new StoreError(409, `incident ${id} already exists, with this card's date and first link: the same story, so reject this card as a duplicate (or merge it into ${id}, for its other links)`);

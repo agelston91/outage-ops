@@ -6,7 +6,8 @@ import { canonicalUrl, domainOf } from "../intake/canonical.ts";
 import { BlockedAddress, makeGuardedFetch } from "../intake/guard.ts";
 import type { GuardOptions } from "../intake/guard.ts";
 import { makeHttp } from "../intake/http.ts";
-import type { Article, HttpGet } from "../intake/types.ts";
+import { feedTime } from "../intake/sources/rss.ts";
+import type { Article } from "../intake/types.ts";
 import { openWork } from "../workload.ts";
 import {
   EATON_XLSX,
@@ -20,15 +21,43 @@ import {
 import type { Lead, LeadDeps, LeadState } from "./eaton.ts";
 import type { LeadLine } from "@oo/schema";
 
+/**
+ * A lead's check. `unanswered`: the availability API didn't answer (a 5xx, a timeout, a bad body, a 429: `busy`), so
+ * nothing is known and nothing is written; the lead is checked again by a later run.
+ */
 export type LeadCheck =
   | { status: "live"; url: string; title: string; published?: string }
   | { status: "archived"; snapshotUrl: string; timestamp: string }
-  | { status: "dead" | "retry"; reason: string; busy?: true };
+  | { status: "dead" | "retry"; reason: string }
+  | { status: "unanswered"; reason: string; busy?: true };
 
-export type LeadReport = { checked: number; live: number; archived: number; dead: number; retry: number; stopped?: string };
+export type LeadReport = { checked: number; live: number; archived: number; dead: number; retry: number; unanswered?: number; unread?: number; stopped?: string };
 
-const ENTITY: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", "#39": "'", nbsp: " " };
-const decode = (s: string) => s.replace(/&(#?\w+);/g, (m, e: string) => ENTITY[e] ?? (/^#\d+$/.test(e) ? String.fromCodePoint(Number(e.slice(1))) : m));
+/**
+ * The words a state line's reason is made of. Only these reach data/leads/: never a host, an address or a message
+ * from a library, since a line is committed before any person has seen the lead.
+ */
+export const LEAD_REASONS = {
+  unknownHost: "unknown host",
+  refused: "refused address",
+  unfetched: "the page couldn't be fetched",
+  frontPage: "the link now leads to its site's front page",
+  noTitle: "the page has no title",
+  notStory: "the page isn't the story",
+  notPage: "the link isn't a page",
+  wayback: "the link leads to the Wayback Machine",
+  noCopy: "and no copy",
+  thirdRetry: "third retry",
+} as const;
+
+const ENTITY: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
+/** A character reference's character, or the reference itself when it names no character Unicode has. */
+const codePoint = (n: number, raw: string) => (Number.isInteger(n) && n > 0 && n <= 0x10ffff && !(n >= 0xd800 && n <= 0xdfff) ? String.fromCodePoint(n) : raw);
+const decode = (s: string) =>
+  s.replace(/&(#x[0-9a-f]{1,8}|#\d{1,8}|\w+);/gi, (m, e: string) => {
+    if (e[0] === "#") return e[1] === "x" || e[1] === "X" ? codePoint(parseInt(e.slice(2), 16), m) : codePoint(Number(e.slice(1)), m);
+    return ENTITY[e] ?? m;
+  });
 const clean = (s: string) => decode(s).replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
 
 /** A meta tag's content (property or name), found with linear scans: a page is someone else's text. */
@@ -87,80 +116,103 @@ export function slugWords(url: string): string[] {
 const stampOf = (date: string) => date.replaceAll("-", "");
 
 const BUSY = (status: number) => status === 403 || status === 429 || status >= 500;
+/** The Internet Archive's hosts: a scheduled check never opens their pages (a dead site may redirect there). */
+export const isArchiveHost = (url: string) => {
+  try {
+    return /(^|\.)archive\.org$/i.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+};
+
+/** An error's own code or its cause's (fetch keeps the reason in `cause`). */
+const codeOf = (error: unknown) => {
+  const e = error as { code?: unknown; cause?: { code?: unknown } };
+  return typeof e.code === "string" ? e.code : typeof e.cause?.code === "string" ? e.cause.code : undefined;
+};
 
 /**
- * A lead's check. Live: a 200 HTML page whose final URL isn't its site's root and, when the link's last segment has 3
- * or more words of 3 or more letters, whose title shares one of them. Otherwise the availability API is asked for a
- * copy near the lead's date: a status-200 capture is archived. With none, a 404, a 410, an unknown host or a page that
- * isn't the story (a soft 404) is dead, while a 403, 429 or 5xx page, or a lookup that throws, is retry (busy when the
- * API itself said 429, which ends the run's checks).
+ * A lead's check. Live: a 200 HTML page whose final URL isn't its site's root or the Wayback Machine and, when the
+ * link's last segment has 3 or more words of 3 or more letters, whose title shares one of them. Otherwise the
+ * availability API is asked for a copy near the lead's date: a status-200 capture is archived. With none, a 404, a 410,
+ * an unknown host, a refused address or a page that isn't the story (a soft 404) is dead, and a 403, 429 or 5xx page
+ * is retry. A lookup that throws is unanswered (busy for a 429): nothing is known, so nothing is written.
  */
 export async function checkLead(lead: Lead, http: LeadDeps["http"]): Promise<LeadCheck> {
+  const R = LEAD_REASONS;
   let why: string;
   let busy = false;
-  try {
-    const res = await http.pages(lead.url, { headers: { Accept: "text/html,application/xhtml+xml" } });
-    const finalUrl = res.url || lead.url;
-    const type = res.headers.get("content-type") ?? "";
-    if (res.status === 200 && /html/i.test(type)) {
-      const html = await res.text();
-      const title = pageTitle(html);
-      let root = false;
-      try {
-        const u = new URL(finalUrl);
-        root = (u.pathname === "/" || u.pathname === "") && u.search === "";
-      } catch {
-        root = true;
+  if (isArchiveHost(lead.url)) why = R.wayback;
+  else {
+    try {
+      const res = await http.pages(lead.url, { headers: { Accept: "text/html,application/xhtml+xml" } });
+      const finalUrl = res.url || lead.url;
+      const type = res.headers.get("content-type") ?? "";
+      if (isArchiveHost(finalUrl)) {
+        await res.body?.cancel();
+        why = R.wayback;
+      } else if (res.status === 200 && /html/i.test(type)) {
+        const html = await res.text();
+        const title = pageTitle(html);
+        let root = false;
+        try {
+          const u = new URL(finalUrl);
+          root = (u.pathname === "/" || u.pathname === "") && u.search === "";
+        } catch {
+          root = true;
+        }
+        const words = slugWords(lead.url);
+        const shares = words.length < 3 || (title !== undefined && words.some((w) => title.toLowerCase().includes(w)));
+        if (title && !root && shares) {
+          const raw = metaContent(html, "article:published_time");
+          const published = raw ? feedTime(raw) : undefined;
+          return { status: "live", url: finalUrl, title: title.slice(0, 300), ...(published ? { published } : {}) };
+        }
+        why = root ? R.frontPage : !title ? R.noTitle : R.notStory;
+      } else {
+        await res.body?.cancel();
+        busy = BUSY(res.status);
+        why = res.status === 200 ? R.notPage : `HTTP ${res.status}`;
       }
-      const words = slugWords(lead.url);
-      const shares = words.length < 3 || (title !== undefined && words.some((w) => title.toLowerCase().includes(w)));
-      if (title && !root && shares) {
-        const published = metaContent(html, "article:published_time");
-        const day = published && !Number.isNaN(Date.parse(published)) ? new Date(published).toISOString().replace(/\.\d{3}Z$/, "Z") : undefined;
-        return { status: "live", url: finalUrl, title: title.slice(0, 300), ...(day ? { published: day } : {}) };
+    } catch (error) {
+      // Fixed words only: the message names the host, and the line is committed before anyone has seen the lead.
+      if (error instanceof BlockedAddress || (error as Error).name === "BlockedAddress") why = R.refused;
+      else if (codeOf(error) === "ENOTFOUND" || /ENOTFOUND/.test((error as Error).message)) why = R.unknownHost;
+      else {
+        busy = true;
+        why = R.unfetched;
       }
-      why = root ? "the link now leads to its site's front page" : !title ? "the page has no title" : "the page isn't the story (its title shares no word of the link)";
-    } else {
-      await res.body?.cancel();
-      busy = BUSY(res.status);
-      why = res.status === 200 ? "the link isn't a page" : `HTTP ${res.status}`;
-    }
-  } catch (error) {
-    const message = (error as Error).message;
-    // A link that is, or resolves to, an address that isn't public (T4.4b's guard) is never fetched, nor looked up.
-    if (error instanceof BlockedAddress || (error as Error).name === "BlockedAddress") return { status: "dead", reason: `refused: ${message}`.slice(0, 300) };
-    if (/ENOTFOUND/.test(message)) why = "unknown host";
-    else {
-      busy = true;
-      why = message;
     }
   }
   try {
     const copy = await checkAvailability(lead.url, http.wayback, { timestamp: stampOf(lead.date) });
     if (copy.archived && copy.snapshotUrl && copy.timestamp) return { status: "archived", snapshotUrl: copy.snapshotUrl, timestamp: copy.timestamp };
   } catch (error) {
-    const reason = `availability API: ${(error as Error).message.replace(/^availability API: /, "")}`;
-    return error instanceof WaybackBusy ? { status: "retry", reason, busy: true } : { status: "retry", reason };
+    return error instanceof WaybackBusy ? { status: "unanswered", reason: "the availability API answered 429", busy: true } : { status: "unanswered", reason: "the availability API didn't answer" };
   }
-  return busy ? { status: "retry", reason: `${why}, and no copy` } : { status: "dead", reason: `${why}, and no copy` };
+  return { status: busy ? "retry" : "dead", reason: `${why}, ${R.noCopy}` };
 }
 
 /** A retry that would be a lead's third is its end. */
 export const MAX_RETRIES = 3;
+/** Lookups failing in a row that end a run's checks: the availability API is down, not one lead. */
+export const MAX_UNANSWERED = 3;
 
 /**
  * Intake's `eaton-leads` source: checks waiting leads, newest first, and hands the live ones over as articles (via
  * 'lead'). A UTC day brings at most `dailyCap` leads to the desk (its intake and released lines), none while open work
  * is at `maxOpenWork`, and a run no more than `maxOpenWork` minus the open work; while archive-only leads wait,
- * `archiveShare` of the day's leads are left for the desk's L. At most `maxChecksPerRun` checks, stopping when the
- * room is used or the availability API says 429. The lines (archived, dead, retry) are for the caller to write with
- * the run's other files; a live lead's `intake` line waits until intake has read it, dropped it or found it seen.
+ * `archiveShare` of the day's leads are kept for the desk's L (its releases today count toward that share). At most
+ * `maxChecksPerRun` checks, stopping when the room is used, when the availability API says 429, or after 3 lookups in
+ * a row that got no answer; an unanswered lead gets no line and no strike. The lines (archived, dead, retry) are for
+ * the caller to write with the run's other files; a live lead's `intake` line waits until intake has queued it, ruled
+ * it out or found it seen.
  */
 export async function leadSource(
   opts: { dataDir: string; xlsxPath?: string; now: Date },
   deps: LeadDeps,
 ): Promise<{ articles: { key: string; article: Article }[]; lines: LeadLine[]; report: LeadReport }> {
-  const report: LeadReport = { checked: 0, live: 0, archived: 0, dead: 0, retry: 0 };
+  const report: LeadReport = { checked: 0, live: 0, archived: 0, dead: 0, retry: 0, unanswered: 0 };
   const at = opts.now.toISOString().replace(/\.\d{3}Z$/, "Z");
   const { config } = deps;
   if (!config.rights) return { articles: [], lines: [], report: { ...report, stopped: "no rights entry in config/leads.json" } };
@@ -169,12 +221,16 @@ export async function leadSource(
   const { leads } = buildLeads(parseEatonRows(opts.xlsxPath ?? EATON_XLSX, deps.ref), await knownIndex(opts.dataDir));
   const waiting = leads.some((l) => states.get(l.key)?.last.status === "archived");
   const open = (await openWork(opts.dataDir)).total;
-  const room = Math.max(0, Math.min((waiting ? config.dailyCap - config.archiveShare : config.dailyCap) - broughtToday(lines, opts.now), config.maxOpenWork - open));
+  const today = opts.now.toISOString().slice(0, 10);
+  const todays = (status: string) => lines.filter((l) => l.status === status && l.at.slice(0, 10) === today).length;
+  const released = todays("released");
+  const room = Math.max(0, Math.min(config.dailyCap - todays("intake") - (waiting ? Math.max(config.archiveShare, released) : released), config.maxOpenWork - open));
   const articles: { key: string; article: Article }[] = [];
   const out: LeadLine[] = [];
   if (room === 0) return { articles, lines: out, report: { ...report, stopped: open >= config.maxOpenWork ? `open work is ${open} of ${config.maxOpenWork}` : "the day's leads are in" } };
   /** Not checked yet, or due another try. */
   const checkable = (s: LeadState | undefined) => !s || s.last.status === "retry";
+  let unansweredInRow = 0;
   for (const lead of leads) {
     if (articles.length >= room) break;
     if (report.checked >= config.maxChecksPerRun) {
@@ -185,6 +241,20 @@ export async function leadSource(
     if (!checkable(state)) continue;
     const check = await checkLead(lead, deps.http);
     report.checked++;
+    if (check.status === "unanswered") {
+      report.unanswered = (report.unanswered ?? 0) + 1;
+      unansweredInRow++;
+      if (check.busy) {
+        report.stopped = "the availability API answered 429";
+        break;
+      }
+      if (unansweredInRow >= MAX_UNANSWERED) {
+        report.stopped = `the availability API didn't answer ${MAX_UNANSWERED} lookups in a row`;
+        break;
+      }
+      continue;
+    }
+    unansweredInRow = 0;
     if (check.status === "live") {
       report.live++;
       let canonical: string;
@@ -202,21 +272,16 @@ export async function leadSource(
       out.push({ at, key: lead.key, status: "archived", timestamp: check.timestamp });
     } else if (check.status === "dead") {
       report.dead++;
-      out.push({ at, key: lead.key, status: "dead", reason: check.reason.slice(0, 300) });
+      out.push({ at, key: lead.key, status: "dead", reason: check.reason });
     } else {
       const third = (state?.retries ?? 0) + 1 >= MAX_RETRIES;
       if (third) report.dead++;
       else report.retry++;
-      out.push({ at, key: lead.key, status: third ? "dead" : "retry", reason: (third ? `third retry: ${check.reason}` : check.reason).slice(0, 300) });
-      if (check.busy) {
-        report.stopped = "the availability API answered 429";
-        break;
-      }
+      out.push({ at, key: lead.key, status: third ? "dead" : "retry", reason: third ? `${LEAD_REASONS.thirdRetry}: ${check.reason}` : check.reason });
     }
   }
   return { articles, lines: out, report };
 }
-
 
 /**
  * The real clients: pages one at a time, 10 s and 2 MB each, no retries, through T4.4b's guard (a lead's link is
@@ -225,7 +290,8 @@ export async function leadSource(
  */
 export function leadHttp(userAgent: string, guard: GuardOptions = {}): LeadDeps["http"] {
   return {
-    pages: makeHttp({ userAgent, timeoutMs: 10_000, maxBytes: 2_000_000, retries: 0, fetchImpl: makeGuardedFetch(guard) }),
+    // A redirect into the Wayback Machine is the answer, not followed: the check then asks the availability API.
+    pages: makeHttp({ userAgent, timeoutMs: 10_000, maxBytes: 2_000_000, retries: 0, fetchImpl: makeGuardedFetch({ follow: (u) => !isArchiveHost(u.href), ...guard }) }),
     wayback: makeHttp({ userAgent, minIntervalMs: 5_000, timeoutMs: 30_000, retries: 0 }),
   };
 }

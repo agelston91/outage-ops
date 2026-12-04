@@ -712,3 +712,35 @@ test("merging a stub's article copies its Wayback copy into the incident's sourc
   const incident = JSON.parse(readFileSync(join(dir, "incidents", "2009", "03", `${into}.json`), "utf8"));
   assert.deepEqual(incident.sources.at(-1).archive, q.articles[0]?.archive);
 });
+
+test("an unread lead can't be approved as it stands: a 400, the stub stays, and nothing is written", async () => {
+  const q = stub();
+  const dir = withStub(q);
+  const store = makeStore(dir);
+  await assert.rejects(store.approve(q.qid, draftIncident(q), "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 400 && /A lead nobody has read: open its copy \(O\), press E, type the article's headline/.test(e.message));
+  assert.ok(existsSync(join(dir, "leads", "local", `${q.qid}.json`)));
+  assert.equal(existsSync(join(dir, "incidents")), false);
+  assert.equal(existsSync(join(dir, "reviews")), false);
+  // Its date, place and animal edited but its headline not: still refused.
+  await assert.rejects(store.approve(q.qid, { ...draftIncident(q), date: "2009-02-01" }, "Ann", { now }), (e: unknown) => e instanceof StoreError && e.status === 400);
+});
+
+test("with the headline typed, an unread lead is approved, and its source gets the typed headline instead of the link's words", async () => {
+  const q = stub();
+  const dir = withStub(q);
+  const id = await makeStore(dir).approve(q.qid, { ...draftIncident(q), title: "Raccoon cuts power in Wellsboro" }, "Ann", { now });
+  const incident = JSON.parse(readFileSync(join(dir, "incidents", "2009", "03", `${id}.json`), "utf8"));
+  assert.equal(incident.sources[0].title, "Raccoon cuts power in Wellsboro");
+  assert.deepEqual(jsonl(join(dir, "reviews", "2026-12.jsonl"))[0].changed, ["title", "sources"]);
+});
+
+test("a stub's review line leaves out the flags that come from its row (geocode, date mismatch), and stubs are never near anything", async () => {
+  const q = { ...stub(), flags: ["geocode_low", "lead:eaton", "lead_archive_only", "lead_date_mismatch", "lead_unread", "title_from_link"] };
+  const open = item(3, { extraction: { ...item(3).extraction, date: "2009-03-14" }, geocode: { ...q.geocode } });
+  const dir = withStub(q);
+  writeFileSync(join(dir, "queue", `${open.qid}.json`), stableJson(open));
+  const store = makeStore(dir);
+  assert.deepEqual((await store.list()).find((e) => e.qid === open.qid)?.near, [], "the stub isn't near the open card");
+  await store.reject(q.qid, "not_outage", "Ann", { now });
+  assert.deepEqual(jsonl(join(dir, "reviews", "2026-12.jsonl"))[0].flags, ["lead:eaton", "lead_archive_only", "lead_unread", "title_from_link"]);
+});

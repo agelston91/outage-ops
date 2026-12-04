@@ -18,7 +18,7 @@ import { loadIntakeConfig } from "@oo/pipeline/intake/config";
 import { userAgent } from "@oo/pipeline/intake/http";
 import { leadHttp } from "@oo/pipeline/leads/check";
 import { loadLeadsConfig } from "@oo/pipeline/leads/eaton";
-import { releaseArchived } from "@oo/pipeline/leads/release";
+import { releaseArchived, sessionRelease } from "@oo/pipeline/leads/release";
 import { isMainModule } from "@oo/pipeline/main";
 import { openWork } from "@oo/pipeline/workload";
 import { StoreError, makeStore } from "./store.ts";
@@ -435,9 +435,9 @@ if (isMainModule(import.meta.url)) {
     const ref = loadReference(join(dataDir, "reference"));
     let gazetteer: ReturnType<typeof loadGazetteer> | undefined;
     const leads = {
-      release: () =>
+      release: sessionRelease((skip) =>
         releaseArchived(
-          { dataDir, now: new Date() },
+          { dataDir, now: new Date(), skip },
           {
             config: loadLeadsConfig(join(root, "config/leads.json")),
             ref,
@@ -446,6 +446,7 @@ if (isMainModule(import.meta.url)) {
             overrides: loadOverrides(join(root, "data/overrides/geocode.csv")),
           },
         ),
+      ),
       openWork: () => openWork(dataDir),
     };
     // OO_DESK_MAP_STYLE: another style URL, or "offline" (the browser tests).

@@ -7,6 +7,7 @@ import { LeadLineSchema, QueueItemSchema, ReviewLineSchema, incidentPath, loadRe
 import type { Incident } from "@oo/schema";
 import { qidFor } from "./intake/queue.ts";
 import { stableJson } from "./json.ts";
+import { loadLeadsConfig } from "./leads/config.ts";
 import { isMainModule } from "./main.ts";
 
 export type ValidationResult = { count: number; errors: string[] };
@@ -184,7 +185,13 @@ if (isMainModule(import.meta.url)) {
   const queue = validateQueue(dataDir, refDir);
   const reviews = validateReviews(dataDir);
   const leads = validateLeadLines(dataDir);
-  const errors = [...incidents.errors, ...queue.errors, ...reviews.errors, ...leads.errors];
+  const config: string[] = [];
+  try {
+    loadLeadsConfig(join(root, "config", "leads.json"));
+  } catch (error) {
+    config.push((error as Error).message);
+  }
+  const errors = [...incidents.errors, ...queue.errors, ...reviews.errors, ...leads.errors, ...config];
   if (errors.length > 0) {
     for (const line of errors.slice(0, 100)) console.error(line);
     if (errors.length > 100) console.error(`… and ${errors.length - 100} more`);

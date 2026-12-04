@@ -15,8 +15,8 @@ import { geocode, loadOverrides } from "../geo/geocode.ts";
 import type { GeoResult, Override } from "../geo/geocode.ts";
 import { leadHttp, leadSource, slugWords } from "../leads/check.ts";
 import type { LeadReport } from "../leads/check.ts";
-import { LEAD_FLAG, LEAD_SOURCE_NAME, appendLeadLines, loadLeadsConfig } from "../leads/eaton.ts";
-import type { LeadDeps } from "../leads/eaton.ts";
+import { LEAD_FLAG, LEAD_SOURCE_NAME, LeadsConfigSchema, appendLeadLines, loadLeadsConfig } from "../leads/eaton.ts";
+import type { LeadDeps, LeadsConfig } from "../leads/eaton.ts";
 import { isMainModule } from "../main.ts";
 import { canonicalUrl } from "./canonical.ts";
 import { clusterExtractions } from "./cluster.ts";
@@ -311,8 +311,11 @@ export type RunDeps = {
   gazetteer: () => Gazetteer;
   overrides: Override[];
   fetchText: (url: string) => Promise<string | undefined>;
-  /** The Eaton backfill's leads (T5.6): the source runs only while config/leads.json has its rights entry. */
-  leads?: { deps: LeadDeps; xlsxPath?: string };
+  /**
+   * The Eaton backfill's leads (T5.6): the source runs only while config/leads.json has its rights entry. `config` may
+   * be a loader, called inside the run, so a broken file costs the leads (listed with its error), never the run.
+   */
+  leads?: { deps: Omit<LeadDeps, "config"> & { config: LeadsConfig | (() => LeadsConfig) }; xlsxPath?: string };
 };
 
 /** Copies tried for readable text before a story is read from its headline alone. */
@@ -407,11 +410,21 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
   let leadReport: LeadReport | undefined;
   let leadError: string | undefined;
   let leadArticles = 0;
-  if (deps.leads?.deps.config.rights) {
+  let leadDeps: LeadDeps | undefined;
+  if (deps.leads) {
+    try {
+      const c = deps.leads.deps.config;
+      leadDeps = { ...deps.leads.deps, config: typeof c === "function" ? c() : c };
+    } catch (error) {
+      leadError = (error as Error).message;
+    }
+  }
+  const leadsOn = Boolean(leadDeps?.config.rights);
+  if (deps.leads && leadDeps?.config.rights) {
     if (spentBefore >= budget) leadReport = { checked: 0, live: 0, archived: 0, dead: 0, retry: 0, stopped: "the month's token budget is spent: no lead checked" };
     else {
       try {
-        const found = await leadSource({ dataDir: opts.dataDir, now, ...(deps.leads.xlsxPath ? { xlsxPath: deps.leads.xlsxPath } : {}) }, deps.leads.deps);
+        const found = await leadSource({ dataDir: opts.dataDir, now, ...(deps.leads.xlsxPath ? { xlsxPath: deps.leads.xlsxPath } : {}) }, leadDeps);
         leadReport = found.report;
         leadLines.push(...found.lines);
         leadArticles = found.articles.length;
@@ -451,9 +464,13 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
     tokens: NO_USAGE,
   };
   const spent = () => spentBefore + report.tokens.input + report.tokens.output;
-  /** The intake lines of the leads in a group intake has read. */
+  /**
+   * The intake lines of the leads in a group intake has read. They wait until the queue is written: a run that fails
+   * in between writes none, so those leads are checked again.
+   */
+  const pendingLeadLines: LeadLine[] = [];
   const leadsRead = (group: Article[]) => {
-    for (const a of group) for (const key of leadKeys.get(a.canonical) ?? []) leadLines.push({ at, key, status: "intake" });
+    for (const a of group) for (const key of leadKeys.get(a.canonical) ?? []) pendingLeadLines.push({ at, key, status: "intake" });
   };
 
   let gz: Gazetteer | undefined;
@@ -546,7 +563,10 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
         }
       }
     }
-    report.capped = allGroups.length - (report.skipped ? attempted : toRead.length);
+    // Leads come after every news group: capped counts news only (GDELT's catch-up reads it), unread leads apart.
+    const reached = report.skipped ? attempted : toRead.length;
+    report.capped = Math.max(0, screened.groups.length - reached);
+    if (leadReport) leadReport.unread = Math.max(0, leadGroups.length - Math.max(0, reached - screened.groups.length));
 
     let index: PublishedIndex | undefined;
     for (const c of clusterExtractions(read)) {
@@ -569,6 +589,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
       else if (outcome === "updated") report.updated++;
       if (!opts.dryRun && (outcome === "written" || outcome === "updated")) for (const a of item.articles) queuedLinks.add(a.canonical);
     }
+    leadLines.push(...pendingLeadLines);
     // The English of what is still unchecked (items read before extract-v2, leads, items that joined a lead), at most
     // PER_RUN items a run, so the waiting queue fills on its own; items earlier runs got no English for go last. Not in
     // a dry run, after a bad key, once the month's budget is spent, or past the deadline (none is started after it).
@@ -594,7 +615,7 @@ export async function runIntakeDetailed(opts: RunOptions, deps: RunDeps): Promis
 
   const full: RunLine = {
     ...line,
-    ...(deps.leads?.deps.config.rights
+    ...(leadsOn || leadError
       ? { sources: [...line.sources, { name: LEAD_SOURCE_NAME, articles: leadArticles, ...(leadError ? { error: leadError } : {}) }], ...(leadReport ? { leads: leadReport } : {}) }
       : {}),
     extracted: report.extracted,
@@ -778,7 +799,7 @@ export function realDeps(root: string): IntakeDeps {
       if (!repo || !token) throw new Error("--tips needs GITHUB_REPOSITORY (owner/name) and GITHUB_TOKEN, with permission to read issues");
       return makeGitHubApi(repo, token, makeHttp({ userAgent: agent }));
     },
-    leads: { deps: { config: loadLeadsConfig(join(root, "config/leads.json")), ref, http: leadHttp(agent) } },
+    leads: { deps: { config: () => loadLeadsConfig(join(root, "config/leads.json")), ref, http: leadHttp(agent) } },
   };
 }
 
@@ -789,7 +810,7 @@ export function realDeps(root: string): IntakeDeps {
 function fakeLeads(real: IntakeDeps): IntakeDeps["leads"] {
   let pages = 0;
   let lookups = 0;
-  const config = { ...(real.leads as NonNullable<IntakeDeps["leads"]>).deps.config, rights: { decided: "2026-12-03", note: "test entry for OO_FAKE_SOURCES" }, maxChecksPerRun: 3 };
+  const config = { ...LeadsConfigSchema.parse({}), rights: { decided: "2026-12-03", note: "test entry for OO_FAKE_SOURCES" }, maxChecksPerRun: 3 };
   return {
     deps: {
       config,

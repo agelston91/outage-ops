@@ -1,6 +1,7 @@
 // The desk's L (docs/PLAN.md T5.6): an archive-only lead, released as a stub card. Its Wayback copy is opened once from
 // the reviewer's machine; the stub is written to data/leads/local/ (git-ignored), so the row's date, place and agent
-// never reach git: only the incident the reviewer approves, with every fact taken from the copy, does.
+// stay on that machine. What reaches git is the incident the reviewer approves, and the desk refuses to approve a stub
+// until its headline has been typed from the copy (store.approve).
 import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { QueueItemSchema } from "@oo/schema";
@@ -72,6 +73,9 @@ function geocodeFlags(g: GeoResult): string[] {
 
 export type ReleaseDeps = LeadDeps & { gazetteer: () => Gazetteer; overrides: Override[] };
 
+/** Reasons a copy itself can't be used, written as they are (never a host): the lead is dead. */
+export const COPY_FAULTS = { tooLarge: "the copy is too large", redirects: "the copy redirects too often" } as const;
+
 /**
  * L: the newest archive-only lead waiting, released as a stub when the rights entry is there, the day's leads aren't
  * all in (dailyCap, counting intake's) and open work is under maxOpenWork. Its copy is opened once: a 404 or 410 marks
@@ -80,7 +84,7 @@ export type ReleaseDeps = LeadDeps & { gazetteer: () => Gazetteer; overrides: Ov
  * evidence, placed with GeoNames and checked for duplicates, and its one article: the link, a title from its words,
  * no date, and the copy (archive Y, https).
  */
-export async function releaseArchived(opts: { dataDir: string; xlsxPath?: string; now: Date }, deps: ReleaseDeps): Promise<QueueItem | { held: string }> {
+export async function releaseArchived(opts: { dataDir: string; xlsxPath?: string; now: Date; skip?: Set<string> }, deps: ReleaseDeps): Promise<QueueItem | { held: string; key?: string }> {
   const { config } = deps;
   const at = iso(opts.now);
   if (!config.rights) return { held: "no rights entry in config/leads.json: leads are off" };
@@ -90,9 +94,16 @@ export async function releaseArchived(opts: { dataDir: string; xlsxPath?: string
   if (open >= config.maxOpenWork) return { held: `open work is ${open}: no lead until it is under ${config.maxOpenWork}` };
   const states = leadStates(lines);
   const { leads } = buildLeads(parseEatonRows(opts.xlsxPath ?? EATON_XLSX, deps.ref), await knownIndex(opts.dataDir));
-  const lead = leads.find((l) => states.get(l.key)?.last.status === "archived");
+  // A lead held earlier in this desk session (its copy didn't open) is passed over, so one bad copy can't block L.
+  const waitingLeads = leads.filter((l) => {
+    const last = states.get(l.key)?.last;
+    return last?.status === "archived" && last.timestamp !== undefined;
+  });
+  const lead = waitingLeads.find((l) => !opts.skip?.has(l.key));
   const timestamp = lead ? states.get(lead.key)?.last.timestamp : undefined;
-  if (!lead || !timestamp) return { held: "no archive-only lead is waiting" };
+  if (!lead || !timestamp) {
+    return { held: waitingLeads.length ? `every waiting copy (${waitingLeads.length}) was held this session: try again tomorrow, or restart the desk` : "no archive-only lead is waiting" };
+  }
   const copy = snapshotUrl(timestamp, lead.url).replace(/^http:/, "https:");
   let status: number;
   try {
@@ -100,13 +111,20 @@ export async function releaseArchived(opts: { dataDir: string; xlsxPath?: string
     status = res.status;
     await res.body?.cancel();
   } catch (error) {
-    return { held: `the copy couldn't be opened (${(error as Error).message}): try again later` };
+    // A fault of the capture itself is for good: the lead is dead, with a fixed reason.
+    const message = (error as Error).message;
+    const fault = /larger than \d+ bytes/.test(message) ? COPY_FAULTS.tooLarge : /more than \d+ redirects/.test(message) ? COPY_FAULTS.redirects : undefined;
+    if (fault) {
+      await appendLeadLines(opts.dataDir, [{ at, key: lead.key, status: "dead", reason: fault }]);
+      return { held: `${fault}: the lead is marked dead`, key: lead.key };
+    }
+    return { held: `the copy couldn't be opened (${message}): this lead waits, and L takes the next`, key: lead.key };
   }
   if (status === 404 || status === 410) {
     await appendLeadLines(opts.dataDir, [{ at, key: lead.key, status: "dead", reason: `the copy answered HTTP ${status}` }]);
-    return { held: `the copy is gone (HTTP ${status}): the lead is marked dead` };
+    return { held: `the copy is gone (HTTP ${status}): the lead is marked dead`, key: lead.key };
   }
-  if (status !== 200) return { held: `web.archive.org answered HTTP ${status}: the lead waits, try again later` };
+  if (status !== 200) return { held: `web.archive.org answered HTTP ${status}: this lead waits, and L takes the next`, key: lead.key };
   const item = stubOf(lead, copy, timestamp, at, opts.dataDir, deps);
   await mkdir(leadStubDir(opts.dataDir), { recursive: true });
   await writeAtomic(join(leadStubDir(opts.dataDir), `${item.qid}.json`), stableJson(item));
@@ -153,4 +171,17 @@ function stubOf(lead: Lead, copy: string, timestamp: string, at: string, dataDir
     flags: [...flags].sort(),
   };
   return QueueItemSchema.parse(item);
+}
+
+/**
+ * L for one desk session: a lead whose copy was held (it didn't open, and isn't known to be gone) is passed over by
+ * later presses, so each press opens one copy, once, and one copy that keeps failing can't block the rest.
+ */
+export function sessionRelease(release: (skip: Set<string>) => Promise<QueueItem | { held: string; key?: string }>): () => Promise<QueueItem | { held: string }> {
+  const held = new Set<string>();
+  return async () => {
+    const out = await release(held);
+    if ("held" in out && out.key) held.add(out.key);
+    return out;
+  };
 }

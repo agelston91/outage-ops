@@ -63,6 +63,11 @@ export function isPublicAddress(address: string): boolean {
 export type GuardOptions = {
   resolve?: (host: string) => Promise<LookupAddress[]>;
   allowed?: (address: string) => boolean;
+  /**
+   * Whether to follow a redirect to this address; when not, the redirect itself is the answer, with `url` set to its
+   * target (T5.6's leads stop before the Wayback Machine, which their scheduled checks never open).
+   */
+  follow?: (url: URL) => boolean;
 };
 
 /** Node's `lookup` hook: resolves the host and refuses it if any of its addresses isn't allowed. */
@@ -125,6 +130,7 @@ export function makeGuardedFetch(opts: GuardOptions = {}): (url: string, init?: 
   const settings: Required<GuardOptions> = {
     resolve: opts.resolve ?? ((host) => dnsLookup(host, { all: true, verbatim: true })),
     allowed: opts.allowed ?? isPublicAddress,
+    follow: opts.follow ?? (() => true),
   };
   const lookup = guardedLookup(settings);
   return async (url, init = {}) => {
@@ -144,6 +150,11 @@ export function makeGuardedFetch(opts: GuardOptions = {}): (url: string, init?: 
       }
       await res.body?.cancel();
       at = new URL(location, at);
+      if (!settings.follow(at)) {
+        const stopped = new Response(null, { status: res.status, statusText: res.statusText, headers: res.headers });
+        Object.defineProperty(stopped, "url", { value: at.href, enumerable: true });
+        return stopped;
+      }
       if (res.status === 303) request = { ...request, method: "GET" };
     }
     throw new Error(`${new URL(url).hostname}: more than ${MAX_HOPS} redirects`);

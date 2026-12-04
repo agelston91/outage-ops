@@ -19,7 +19,7 @@ import type { RunDeps } from "../src/intake/run.ts";
 import type { HttpGet } from "../src/intake/types.ts";
 import { stableJson } from "../src/json.ts";
 import { checkLead, leadHttp, slugWords } from "../src/leads/check.ts";
-import { EATON_XLSX, LEAD_FLAG, buildLeads, leadStateFile, parseEatonRows, readLeadLines } from "../src/leads/eaton.ts";
+import { EATON_XLSX, LEAD_FLAG, buildLeads, leadStateFile, loadLeadsConfig, parseEatonRows, readLeadLines } from "../src/leads/eaton.ts";
 import type { Lead, LeadsConfig } from "../src/leads/eaton.ts";
 import { readSheet } from "../src/xlsx.ts";
 
@@ -86,12 +86,20 @@ test("a 404 with no copy is dead; a status-200 capture is archived; a 404 captur
   assert.equal((await checkLead(LEAD, fakes(gone, () => copy("404")).http)).status, "dead");
 });
 
-test("a 403 page without a copy, or a lookup that answers an error, is retry; a 429 lookup says busy", async () => {
-  assert.equal((await checkLead(LEAD, fakes(() => page("no", LEAD.url, { status: 403 })).http)).status, "retry");
-  const errored = await checkLead(LEAD, fakes(() => page("gone", LEAD.url, { status: 404 }), () => new Response(JSON.stringify({ error: "upstream_error" }))).http);
-  assert.equal(errored.status, "retry");
-  const busy = await checkLead(LEAD, fakes(() => page("gone", LEAD.url, { status: 404 }), () => new Response("slow down", { status: 429 })).http);
-  assert.deepEqual(busy.status === "retry" && busy.busy, true);
+test("a 403 page without a copy is retry; a lookup that answers an error, a 5xx or a 429 is unanswered, the 429 busy", async () => {
+  assert.deepEqual(await checkLead(LEAD, fakes(() => page("no", LEAD.url, { status: 403 })).http), { status: "retry", reason: "HTTP 403, and no copy" });
+  const gone = () => page("gone", LEAD.url, { status: 404 });
+  for (const answer of [() => new Response(JSON.stringify({ error: "upstream_error" })), () => new Response("down", { status: 503 })]) {
+    assert.deepEqual(await checkLead(LEAD, fakes(gone, answer).http), { status: "unanswered", reason: "the availability API didn't answer" });
+  }
+  const busy = await checkLead(LEAD, fakes(gone, () => new Response("slow down", { status: 429 })).http);
+  assert.deepEqual(busy, { status: "unanswered", reason: "the availability API answered 429", busy: true });
+});
+
+test("page text: character references beyond Unicode don't throw, hex ones are read; a published time without a year is none", async () => {
+  const title = "Bear causes power outage in Castle Rock &#x2014; &#99999999; &#55296;";
+  const live = await checkLead(LEAD, fakes(() => page(story(title, '<meta property="article:published_time" content="July 1">'), LEAD.url)).http);
+  assert.deepEqual(live, { status: "live", url: LEAD.url, title: "Bear causes power outage in Castle Rock — &#99999999; &#55296;" });
 });
 
 test("an unknown host with no copy is dead; a dropped connection is retry", async () => {
@@ -100,6 +108,18 @@ test("an unknown host with no copy is dead; a dropped connection is retry", asyn
   };
   assert.equal((await checkLead(LEAD, fakes(fail("ENOTFOUND")).http)).status, "dead");
   assert.equal((await checkLead(LEAD, fakes(fail("ECONNRESET")).http)).status, "retry");
+  // The reasons are fixed words: no host, no address, no library's message.
+  assert.deepEqual(await checkLead(LEAD, fakes(fail("ECONNRESET")).http), { status: "retry", reason: "the page couldn't be fetched, and no copy" });
+  assert.deepEqual(await checkLead(LEAD, fakes(fail("ENOTFOUND")).http), { status: "dead", reason: "unknown host, and no copy" });
+});
+
+test("a link that ends at the Wayback Machine isn't live: the lookup decides", async () => {
+  const { http, asked } = fakes(() => page(story("Bear causes power outage in Castle Rock"), `https://web.archive.org/web/2016/${LEAD.url}`));
+  assert.deepEqual(await checkLead(LEAD, http), { status: "dead", reason: "the link leads to the Wayback Machine, and no copy" });
+  assert.equal(asked.length, 2);
+  const direct = fakes(() => assert.fail("a Wayback link is never opened"));
+  assert.equal((await checkLead({ ...LEAD, url: `http://web.archive.org/web/2016/${LEAD.url}` }, direct.http)).status, "dead");
+  assert.equal(direct.asked.length, 1, "only the lookup");
 });
 
 test("makeHttp keeps the final URL after a redirect", async () => {
@@ -201,7 +221,7 @@ test("with 6 open items and nothing waiting, intake reads 5 live leads after the
     assert.equal(q.extraction.date, undefined, "a reading without a date stays without one");
   }
   assert.deepEqual(line.sources.at(-1), { name: "eaton-leads", articles: 5 });
-  assert.deepEqual(line.leads, { checked: 5, live: 5, archived: 0, dead: 0, retry: 0 });
+  assert.deepEqual(line.leads, { checked: 5, live: 5, archived: 0, dead: 0, retry: 0, unanswered: 0, unread: 0 });
 
   // A second run that day hands over none: the day's 5 are in.
   const again = await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T18:00:00Z") }, deps(livePages().http));
@@ -265,27 +285,121 @@ test("archived, dead and retried leads get their lines; a third retry is the end
   assert.equal(existsSync(leadStateFile(dry)), false);
 });
 
-test("no file the run writes holds the rows' Cause or Description", async () => {
+test("no file the run writes holds a checked lead's Cause, Description, affected or Duration; none outside the queue holds its link or host", async () => {
   const dir = dataDir(0);
-  await runIntakeDetailed({ ...window, dataDir: dir }, deps(livePages().http));
-  const handed = new Set(leads.slice(0, 5).flatMap((l) => l.rows));
-  const texts = readSheet(readFileSync(EATON_XLSX), "Eaton Import")
-    .filter((r) => handed.has(r.row))
-    .flatMap((r) => [r.cells[1], r.cells[9]])
-    .filter((t): t is string => typeof t === "string" && t.length >= 12);
-  assert.ok(texts.length > 0);
-  const written = ["queue", "rejected", "runs", "leads"].flatMap((sub) =>
-    existsSync(join(dir, sub)) ? readdirSync(join(dir, sub), { recursive: true, encoding: "utf8" }).filter((f) => /\.jsonl?$/.test(f)).map((f) => readFileSync(join(dir, sub, f), "utf8")) : [],
+  // Five live leads, then some dead and some with a copy: every kind of line.
+  let n = 0;
+  const mixed = fakes(
+    (url) => (++n <= 5 ? page(story(slugWords(url).join(" ") || "Power outage"), url) : page("gone", url, { status: n % 2 ? 404 : 503 })),
+    (u) => (u.length % 2 ? copy("200") : noCopy()),
   );
+  await runIntakeDetailed({ ...window, dataDir: dir }, deps(mixed.http, { leads: { dailyCap: 5 } }));
+  const lines = await linesOf(dir);
+  const checked = new Set([...lines.map((l) => l.key), ...leads.slice(0, 5).map((l) => l.key)]);
+  const theirs = leads.filter((l) => checked.has(l.key));
+  const rows = new Set(theirs.flatMap((l) => l.rows));
+  const cells = readSheet(readFileSync(EATON_XLSX), "Eaton Import").filter((r) => rows.has(r.row));
+  const texts = cells.flatMap((r) => [r.cells[1], r.cells[9]]).filter((t): t is string => typeof t === "string" && t.length >= 12);
+  const numbers = cells.flatMap((r) => [r.cells[7], r.cells[8]]).filter((t): t is string => typeof t === "string" && Number(t) >= 100);
+  assert.ok(texts.length > 0 && numbers.length > 0);
+  const files = (subs: string[]) =>
+    subs.flatMap((sub) => (existsSync(join(dir, sub)) ? readdirSync(join(dir, sub), { recursive: true, encoding: "utf8" }).filter((f) => /\.jsonl?$/.test(f)).map((f) => readFileSync(join(dir, sub, f), "utf8")) : []));
+  const written = files(["queue", "rejected", "runs", "leads"]);
   for (const t of texts) for (const w of written) assert.equal(w.includes(t), false, `"${t.slice(0, 40)}…" was written`);
+  // affected and Duration as whole JSON values (customers or minutes).
+  // (Not the run line: its token counts are numbers too.)
+  for (const v of numbers) for (const w of files(["queue", "rejected", "leads"])) assert.equal(new RegExp(`[:\\[,]\\s*${Number(v)}[,\\]}\\s]`).test(w.replace(/"[^"]*"/g, '""')), false, `the value ${v} was written`);
+  const notQueue = files(["rejected", "runs", "leads"]);
+  for (const l of theirs.filter((x) => !leads.slice(0, 5).includes(x))) {
+    const host = new URL(l.url).hostname.replace(/^www\./, "");
+    for (const w of notQueue) assert.equal(w.includes(host), false, `${host} reached a file outside the queue`);
+  }
 });
 
-test("leadHttp fetches through T4.4b's guard: a link resolving to a private address is refused, never fetched, and dead", async () => {
+test("a lookup the API doesn't answer (a 503, a timeout) writes no line and costs no strike: the lead is checked next run", async () => {
+  for (const failing of [() => new Response("down", { status: 503 }), () => Promise.reject(new Error("archive.org: timed out after 1 tries"))]) {
+    const dir = dataDir(0);
+    const first = fakes((url) => page("gone", url, { status: 404 }), failing);
+    const run = await runIntakeDetailed({ ...window, dataDir: dir }, deps(first.http, { leads: { maxChecksPerRun: 2 } }));
+    assert.deepEqual(await linesOf(dir), [], "nothing known, nothing written");
+    assert.equal(run.line.leads?.unanswered, 2);
+    const second = fakes((url) => page("gone", url, { status: 404 }));
+    await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T13:00:00Z") }, deps(second.http, { leads: { maxChecksPerRun: 1 } }));
+    assert.deepEqual(second.asked[0], leads[0]?.url, "checked again, with no strike");
+    assert.deepEqual((await linesOf(dir)).map((l) => l.status), ["dead"]);
+  }
+});
+
+test("3 unanswered lookups in a row end the checks; a 429 ends them at once; one lead that never gets an answer doesn't stop the rest", async () => {
+  const three = dataDir(0);
+  const down = fakes((url) => page("gone", url, { status: 404 }), () => new Response("down", { status: 502 }));
+  const r1 = await runIntakeDetailed({ ...window, dataDir: three }, deps(down.http));
+  assert.equal(r1.line.leads?.checked, 3);
+  assert.match(r1.line.leads?.stopped ?? "", /didn't answer 3 lookups in a row/);
+
+  const busy = dataDir(0);
+  const slow = fakes((url) => page("gone", url, { status: 404 }), () => new Response("slow down", { status: 429 }));
+  const r2 = await runIntakeDetailed({ ...window, dataDir: busy }, deps(slow.http));
+  assert.equal(r2.line.leads?.checked, 1);
+  assert.match(r2.line.leads?.stopped ?? "", /429/);
+  assert.equal(existsSync(leadStateFile(busy)), false);
+
+  const one = dataDir(0);
+  const first = encodeURIComponent(leads[0]!.url);
+  const odd = fakes((url) => page("gone", url, { status: 404 }), (u) => (u.includes(first) ? new Response("down", { status: 503 }) : noCopy()));
+  await runIntakeDetailed({ ...window, dataDir: one }, deps(odd.http, { leads: { maxChecksPerRun: 4 } }));
+  const states = new Map((await linesOf(one)).map((l) => [l.key, l.status]));
+  assert.equal(states.has(leads[0]!.key), false);
+  assert.deepEqual(leads.slice(1, 4).map((l) => states.get(l.key)), ["dead", "dead", "dead"]);
+});
+
+test("L's releases today count toward the share kept for them: 2 released and a copy waiting leave 3", async () => {
+  const dir = dataDir(0);
+  mkdirSync(join(dir, "leads"), { recursive: true });
+  const line = (i: number, status: string, at: string, timestamp?: string) => JSON.stringify({ at, key: leads[i]!.key, status, ...(timestamp ? { timestamp } : {}) });
+  writeFileSync(
+    leadStateFile(dir),
+    [line(30, "released", "2026-12-04T08:00:00Z", "20100101000000"), line(31, "released", "2026-12-04T09:00:00Z", "20100101000000"), line(40, "archived", "2026-12-03T00:00:00Z", "20100101000000")].join("\n") + "\n",
+  );
+  await runIntakeDetailed({ ...window, dataDir: dir }, deps(livePages().http));
+  assert.equal((await linesOf(dir)).filter((l) => l.status === "intake").length, 3);
+});
+
+test("a missing config/leads.json turns the leads off; a broken one costs the leads, listed with its error, never the run", async () => {
+  const dir = dataDir(0);
+  const { http, asked } = livePages();
+  const base = deps(http);
+  const missing = { ...base, leads: { deps: { ...base.leads!.deps, config: () => loadLeadsConfig(join(dir, "no-such.json")) } } };
+  const off = await runIntakeDetailed({ ...window, dataDir: dir }, missing);
+  assert.deepEqual(asked, []);
+  assert.equal(off.line.sources.some((s) => s.name === "eaton-leads"), false);
+  assert.equal(off.report.extracted, 1, "the news is read");
+
+  const bad = join(dir, "leads-bad.json");
+  writeFileSync(bad, JSON.stringify({ dailyCap: "five" }));
+  const broken = { ...base, leads: { deps: { ...base.leads!.deps, config: () => loadLeadsConfig(bad) } } };
+  const run = await runIntakeDetailed({ ...window, dataDir: dataDir(0) }, broken);
+  const source = run.line.sources.find((s) => s.name === "eaton-leads");
+  assert.match(source?.error ?? "", /leads-bad\.json: dailyCap: /);
+  assert.equal(run.report.extracted, 1);
+});
+
+test("leadHttp fetches through T4.4b's guard: a refused address is never fetched, but the API is still asked", async () => {
   let hits = 0;
   const server = createServer((req, res) => {
     hits++;
     if (req.url === "/old") {
       res.writeHead(301, { location: "/2016/07/01/bear-causes-power-outage-in-castle-rock" });
+      res.end();
+      return;
+    }
+    if (req.url === "/to-private") {
+      res.writeHead(302, { location: "http://10.0.0.1/2016/07/01/bear-causes-power-outage-in-castle-rock" });
+      res.end();
+      return;
+    }
+    if (req.url === "/to-wayback") {
+      res.writeHead(302, { location: "https://web.archive.org/web/2016/http://news.example/bear" });
       res.end();
       return;
     }
@@ -296,26 +410,31 @@ test("leadHttp fetches through T4.4b's guard: a link resolving to a private addr
   const port = (server.address() as AddressInfo).port;
   try {
     const lead = { ...LEAD, url: `http://news.example:${port}/2016/07/01/bear-causes-power-outage-in-castle-rock` };
-    const lookups: string[] = [];
-    const wayback: HttpGet = async (url) => {
-      lookups.push(url);
-      return noCopy();
+    let lookups = 0;
+    const wayback = (answer: () => Response): HttpGet => async () => {
+      lookups++;
+      return answer();
     };
     const toLoopback = { resolve: async () => [{ address: "127.0.0.1", family: 4 }] };
-    const refused = await checkLead(lead, { pages: leadHttp("test", toLoopback).pages, wayback });
-    assert.equal(refused.status, "dead");
-    assert.match(refused.status === "dead" ? refused.reason : "", /refused: news\.example resolves to 127\.0\.0\.1, which isn't a public address/);
+    assert.deepEqual(await checkLead(lead, { pages: leadHttp("test", toLoopback).pages, wayback: wayback(noCopy) }), { status: "dead", reason: "refused address, and no copy" });
     assert.equal(hits, 0, "never fetched");
-    assert.deepEqual(lookups, [], "nor looked up");
-    const written = await checkLead({ ...lead, url: `http://127.0.0.1:${port}/2016/07/01/bear-causes-power-outage-in-castle-rock` }, { pages: leadHttp("test").pages, wayback });
-    assert.equal(written.status, "dead", "an address written in the link");
+    assert.equal(lookups, 1, "the API is asked once");
+    assert.equal((await checkLead(lead, { pages: leadHttp("test", toLoopback).pages, wayback: wayback(() => copy("200")) })).status, "archived", "a copy makes it archived");
+    const written = await checkLead({ ...lead, url: `http://127.0.0.1:${port}/2016/07/01/bear-causes-power-outage-in-castle-rock` }, { pages: leadHttp("test").pages, wayback: wayback(noCopy) });
+    assert.deepEqual(written, { status: "dead", reason: "refused address, and no copy" }, "an address written in the link");
     assert.equal(hits, 0);
 
-    // The same server allowed (a test's resolver and rule): the guard follows the redirect and keeps the final URL.
-    const allowed = leadHttp("test", { ...toLoopback, allowed: () => true });
-    const live = await checkLead({ ...lead, url: `http://news.example:${port}/old` }, { pages: allowed.pages, wayback });
-    assert.deepEqual(live, { status: "live", url: `http://news.example:${port}/2016/07/01/bear-causes-power-outage-in-castle-rock`, title: "Bear causes Castle Rock power outage" });
+    // The loopback server allowed (a test's rule), 10.0.0.1 not: a redirect there is refused at the redirect.
+    const onlyLoopback = leadHttp("test", { ...toLoopback, allowed: (a) => a === "127.0.0.1" });
+    assert.deepEqual(await checkLead({ ...lead, url: `http://news.example:${port}/to-private` }, { pages: onlyLoopback.pages, wayback: wayback(noCopy) }), { status: "dead", reason: "refused address, and no copy" });
+    assert.equal(hits, 1, "only the redirect itself");
+    // A redirect into the Wayback Machine isn't followed: the lookup decides.
+    assert.deepEqual(await checkLead({ ...lead, url: `http://news.example:${port}/to-wayback` }, { pages: onlyLoopback.pages, wayback: wayback(noCopy) }), { status: "dead", reason: "the link leads to the Wayback Machine, and no copy" });
     assert.equal(hits, 2);
+    // And followed through its own redirect to the story, the final URL kept.
+    const live = await checkLead({ ...lead, url: `http://news.example:${port}/old` }, { pages: onlyLoopback.pages, wayback: wayback(noCopy) });
+    assert.deepEqual(live, { status: "live", url: `http://news.example:${port}/2016/07/01/bear-causes-power-outage-in-castle-rock`, title: "Bear causes Castle Rock power outage" });
+    assert.equal(hits, 4);
   } finally {
     server.close();
   }

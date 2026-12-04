@@ -1,16 +1,17 @@
 // npm run leads:eaton -- --survey 100 | --status
 // The Eaton backfill (docs/PLAN.md T5.6): leads to animal outages of 2008–2017 that the map lacks, from the links in
-// the CS1 workbook's Eaton Import tab (Eaton's Blackout Tracker). The tab is read in place from data/raw/cs1/ and
-// nothing of a row reaches git but its article's link, once a person has checked the article: never its Cause,
-// Description, affected or Duration, its category, date or place, or the list of links. A lead's state is a line in
+// the CS1 workbook's Eaton Import tab (Eaton's Blackout Tracker). The tab is read in place from data/raw/cs1/, and
+// nothing of a row reaches git but its article's link: a live lead's when intake reads it, like any story's, and an
+// archive-only lead's only once a person decides it. Never its Cause, Description, affected or Duration, its category,
+// date or place, or the list of links. A lead's state is a line in
 // data/leads/eaton.jsonl with its key (a hash of the link), a status, a time, a copy's timestamp and a reason.
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { z } from "zod";
 import { LeadLineSchema } from "@oo/schema";
+import type { LeadsConfig } from "./config.ts";
 import type { Cause, LeadLine, Reference } from "@oo/schema";
 import { canonicalUrl, unwrapRedirect } from "../intake/canonical.ts";
 import { appendJsonLines } from "../intake/screen.ts";
@@ -29,31 +30,11 @@ export const LEAD_SOURCE_NAME = "eaton-leads";
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
 export const REPO_ROOT = here("../../../../");
 export const EATON_XLSX = join(REPO_ROOT, "data/raw/cs1/CyberSquirrel1.xlsx");
-export const LEADS_CONFIG_PATH = join(REPO_ROOT, "config/leads.json");
 
-// ---- the configuration ----
+// ---- the configuration (config.ts) ----
 
-const Day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/);
-export const LeadsConfigSchema = z.strictObject({
-  /**
-   * The owner's decision on using Eaton's rows. Without it intake leaves the source out and the desk's L refuses;
-   * removing it stops both. The survey and --status don't need it.
-   */
-  rights: z.strictObject({ decided: Day, note: z.string().min(1) }).optional(),
-  /** Leads a UTC day brings to the desk at most, intake's and L's together. */
-  dailyCap: z.number().int().min(0).default(5),
-  /** While archive-only leads wait, the day's leads intake leaves for L. */
-  archiveShare: z.number().int().min(0).default(2),
-  /** No lead reaches the desk while this much open work waits. */
-  maxOpenWork: z.number().int().min(0).default(20),
-  /** Leads one intake run checks at most. */
-  maxChecksPerRun: z.number().int().min(0).default(20),
-});
-export type LeadsConfig = z.infer<typeof LeadsConfigSchema>;
-
-export function loadLeadsConfig(path = LEADS_CONFIG_PATH): LeadsConfig {
-  return LeadsConfigSchema.parse(JSON.parse(readFileSync(path, "utf8")));
-}
+export { LeadsConfigSchema, loadLeadsConfig } from "./config.ts";
+export type { LeadsConfig } from "./config.ts";
 
 // ---- the tab ----
 
@@ -466,7 +447,7 @@ export async function leadSurvey(n: number, opts: { dataDir: string; xlsxPath: s
   const { leads, counts } = buildLeads(rows, await knownIndex(opts.dataDir));
   print(`Eaton Import: ${rows.length} dated rows; ${slice.length} in the slice, ${counts.linked} with a usable link.`);
   print(`Known by link ${counts.byLink}, by town and date ${counts.byTown}, on a reused link ${counts.reused}: ${leads.length} leads.`);
-  const tally = { live: 0, archived: 0, dead: 0, retry: 0, mismatch: 0 };
+  const tally = { live: 0, archived: 0, dead: 0, retry: 0, unanswered: 0, mismatch: 0 };
   const copies: { lead: Lead; url: string }[] = [];
   const drawn = sampleLeads(leads, n);
   for (const [i, lead] of drawn.entries()) {
@@ -478,12 +459,12 @@ export async function leadSurvey(n: number, opts: { dataDir: string; xlsxPath: s
       copies.push({ lead, url: c.snapshotUrl.replace(/^http:/, "https:") });
     }
     if ((i + 1) % 10 === 0) print(`  checked ${i + 1} of ${drawn.length}`);
-    if (c.status === "retry" && c.busy) {
+    if (c.status === "unanswered" && c.busy) {
       print("  the availability API answered 429: stopping the checks.");
       break;
     }
   }
-  print(`Of ${drawn.length} drawn: live ${tally.live}, archived ${tally.archived} (${tally.mismatch} more than 30 days older than their row), dead ${tally.dead}, retry ${tally.retry}.`);
+  print(`Of ${drawn.length} drawn: live ${tally.live}, archived ${tally.archived} (${tally.mismatch} more than 30 days older than their row), dead ${tally.dead}, retry ${tally.retry}, no answer from the availability API ${tally.unanswered}.`);
   for (const [i, copy] of copies.slice(0, 3).entries()) {
     if (i > 0) await sleep(10_000);
     let status: number | string;

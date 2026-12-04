@@ -3,7 +3,7 @@
 // on, so a card that changed meanwhile is shown again instead of being decided unseen.
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { IncidentInput } from "@oo/schema";
-import { VIEWS, draftIncident, inView, translateTarget, translatorUrl } from "../shared/input.ts";
+import { UNREAD_LEAD_APPROVE, VIEWS, draftIncident, inView, translateTarget, translatorUrl } from "../shared/input.ts";
 import type { QueueEntry, View } from "../shared/input.ts";
 import { ApiError, DESK_STALE, approve, getMeta, getNear, getQueue, getReference, merge, reject, rejectMany, releaseLead } from "./api.ts";
 import type { NearIncident } from "./api.ts";
@@ -11,7 +11,7 @@ import { Duplicates, mergeTargets } from "./Duplicates.tsx";
 import { EditForm } from "./EditForm.tsx";
 import { EditPublished } from "./EditPublished.tsx";
 import type { FormReference } from "./form.ts";
-import { openTarget } from "./leads.ts";
+import { openTarget, unread } from "./leads.ts";
 import { QueueCard, missing } from "./QueueCard.tsx";
 import { QueueList } from "./QueueList.tsx";
 import { clockSeconds, pauseClock, resumeClock, shownLongEnough, startClock, totalMs } from "./clock.ts";
@@ -218,16 +218,19 @@ export function App() {
   /** L: the newest archive-only lead, released as a card in the leads' view; a held one says why. */
   const doRelease = () => {
     if (sending.current) return;
+    // The card on screen stays shown, unless the release worked: then the released card is.
+    const keep: Keep = { ...(current ? { failed: current.qid } : {}) };
     void decide(
       async () => {
         const card = await releaseLead();
+        keep.ok = card.qid;
         if (filterNow.current === "news") {
           filterNow.current = "leads";
           setFilter("leads");
         }
         return `Released a lead with only a Wayback copy: ${card.qid}, in the leads. Check every field against the copy (O).`;
       },
-      {},
+      keep,
     );
   };
 
@@ -309,6 +312,10 @@ export function App() {
     // The card must be the one committed to the screen, and for long enough.
     if (!shownLongEnough(clock.current, cardKey(current), performance.now())) {
       setStatus("That card has only just appeared: read it, then press A again.");
+      return;
+    }
+    if (unread(current)) {
+      setStatus(UNREAD_LEAD_APPROVE);
       return;
     }
     const lacks = missing(current);
@@ -439,7 +446,8 @@ export function App() {
           },
           t: () => {
             // The first article in another language, or the first article while its English is still unchecked.
-            const url = current ? translateTarget(current.articles) : undefined;
+            // An unread lead's link is dead: its copy is what to translate.
+            const url = current ? (unread(current) ? openTarget(current) : translateTarget(current.articles)) : undefined;
             if (url && /^https?:\/\//i.test(url)) window.open(translatorUrl(url), "_blank", "noopener,noreferrer");
             else if (current) setStatus("Every headline of this card is in English: O opens the first article.");
           },

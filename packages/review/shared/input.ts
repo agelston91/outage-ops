@@ -10,6 +10,10 @@ import type { Geo, Incident, IncidentInput, Place, QueueItem } from "@oo/schema"
 /** A queue item as the desk lists it: its file's version, and (from the list) what is near it, as nearOf finds it. */
 export type QueueEntry = QueueItem & { version: string; near?: string[] };
 
+/** What the desk says when an unread lead (T5.6) is approved without its headline typed from the copy. */
+export const UNREAD_LEAD_APPROVE =
+  "A lead nobody has read: open its copy (O), press E, type the article's headline, and check the date, place and animal against the copy.";
+
 /** How a queue item reached intake, by its first article: news (GDELT, feeds), a reader's tip, or a lead. */
 export type ViaGroup = "news" | "tips" | "leads";
 
