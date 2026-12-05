@@ -5,6 +5,7 @@
       "published": "2021-04-17",
       "publisher": "Vail Daily",
       "title": "Vail to Avon power outage was caused by a raccoon",
+      "title_en": null,
       "url": "https://www.vaildaily.com/news/vail-to-avon-power-outage-was-caused-by-a-raccoon/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-04-11",
       "publisher": "Vail Daily",
       "title": "No word from Holy Cross on Vail to Avon power outage Saturday",
+      "title_en": null,
       "url": "https://www.vaildaily.com/news/no-word-from-holy-cross-on-vail-to-avon-power-outage-saturday/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "A raccoon caused the power outage that beset the upper Eagle River Valley",
       "Power was out for more than an hour as a result of the incident"
     ],
+    "evidence_en": {
+      "A raccoon caused the power outage that beset the upper Eagle River Valley": null,
+      "Power was out for more than an hour as a result of the incident": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

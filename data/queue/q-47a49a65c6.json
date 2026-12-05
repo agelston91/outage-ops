@@ -5,6 +5,7 @@
       "published": "2024-02-23",
       "publisher": "KMXT",
       "title": "Kodiak eagles disrupting city’s electrical grid, potentially caused recent power outages in town",
+      "title_en": null,
       "url": "https://www.kmxt.org/news/2024-02-23/kodiak-eagles-disrupting-citys-electrical-grid-potentially-caused-recent-power-outages-in-town",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "It could have been an eagle. We do not have one identified.",
       "At least 2,000 Kodiak residents lost electricity around 3:30 p.m. Thursday"
     ],
+    "evidence_en": {
+      "At least 2,000 Kodiak residents lost electricity around 3:30 p.m. Thursday": null,
+      "It could have been an eagle. We do not have one identified.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -34,6 +39,14 @@
       "industry"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "customers_are_people"

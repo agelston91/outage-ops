@@ -5,6 +5,7 @@
       "published": "2025-08-12T19:23:08.928Z",
       "publisher": "Primera Hora",
       "title": "LUMA Energy alega que una culebra causó el apagón que afectó a más de 30,000 clientes",
+      "title_en": "LUMA Energy claims that a snake caused the blackout that affected more than 30,000 customers",
       "url": "https://www.primerahora.com/noticias/gobierno-politica/notas/luma-energy-alega-que-una-culebra-causo-el-apagon-que-afecto-a-mas-de-30000-clientes/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-08-11T17:26:15.854Z",
       "publisher": "Metro Puerto Rico",
       "title": "¡Otra vez! Culebra fue la causante de avería que dejó a miles sin luz en el fin de semana",
+      "title_en": "Again! Snake was the cause of the fault that left thousands without power over the weekend",
       "url": "https://www.metro.pr/noticias/2025/08/11/otra-vez-culebra-fue-la-causante-de-averia-que-dejo-a-miles-sin-luz-en-el-fin-de-semana/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "una culebra fue la causa del apagón",
       "por más de 24 horas"
     ],
+    "evidence_en": {
+      "por más de 24 horas": "for more than 24 hours",
+      "una culebra fue la causa del apagón": "a snake was the cause of the blackout"
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

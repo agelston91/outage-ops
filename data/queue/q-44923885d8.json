@@ -5,6 +5,7 @@
       "published": "2022-09-11T17:50:32+00:00",
       "publisher": "Audacy",
       "title": "Why did thousands lose power in Warren on Thursday? Apparently, a squirrel is to blame",
+      "title_en": null,
       "url": "https://www.audacy.com/wwjnewsradio/news/local/squirrel-apparently-caused-large-power-outage-in-warren",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "About 4,000 DTE Energy customers were left in the dark for a few hours",
       "a squirrel had gotten caught in the power lines"
     ],
+    "evidence_en": {
+      "About 4,000 DTE Energy customers were left in the dark for a few hours": null,
+      "a squirrel had gotten caught in the power lines": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

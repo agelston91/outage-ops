@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.rocketcitynow.com/article/weather/severe-weather/downed-power-poles-leave-thousands-without-power-baldwin-county/525-e00176c2-79d4-47ef-9c85-1b54eb75ef38",
+      "published": "2026-12-05T02:49:18Z",
+      "publisher": "rocketcitynow.com",
+      "title": "Downed power poles leave thousands without power in South Alabama | rocketcitynow.com",
+      "title_en": null,
+      "url": "https://www.rocketcitynow.com/article/weather/severe-weather/downed-power-poles-leave-thousands-without-power-baldwin-county/525-e00176c2-79d4-47ef-9c85-1b54eb75ef38",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.al.com/news/2026/12/thousands-without-power-as-possible-tornado-strikes-south-alabama-town.html",
+      "published": "2026-12-05T04:38:11Z",
+      "publisher": "al.com",
+      "title": "Thousands without power as possible tornado strikes south Alabama town - al.com",
+      "title_en": null,
+      "url": "https://www.al.com/news/2026/12/thousands-without-power-as-possible-tornado-strikes-south-alabama-town.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 4000,
+    "date": "2026-12-04",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "leaving approximately 4,000 meters without power",
+      "after a reported tornado moved through Baldwin County",
+      "At least 16 power poles have been damaged"
+    ],
+    "evidence_en": {
+      "At least 16 power poles have been damaged": null,
+      "after a reported tornado moved through Baldwin County": null,
+      "leaving approximately 4,000 meters without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "AL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4068590,
+      "lat": 34.7304,
+      "lon": -86.58594,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-92592ea8c8"
+}

@@ -5,6 +5,7 @@
       "published": "2024-04-08T06:15:52+00:00",
       "publisher": "DayakDaily",
       "title": "Sarawak Energy: Power outage in Sibu caused by intrusion of 7-foot-long snake at Oya substation",
+      "title_en": null,
       "url": "https://dayakdaily.com/sarawak-energy-power-outage-in-sibu-caused-by-intrusion-of-7-foot-long-snake-at-oya-substation/",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.sarawakenergy.com/media-info/media-releases/2024/sibu-outage-caused-by-intrusion-of-seven-foot-long-snake-at-substation",
       "publisher": "Sarawak Energy",
       "title": "Sibu Outage Caused by Intrusion of Seven-Foot-Long Snake at Substation",
+      "title_en": null,
       "url": "https://www.sarawakenergy.com/media-info/media-releases/2024/sibu-outage-caused-by-intrusion-of-seven-foot-long-snake-at-substation",
       "via": "lead"
     },
@@ -19,6 +21,7 @@
       "canonical": "https://www.theborneopost.com/2024/04/08/swak-energy-sibu-power-outage-caused-by-seven-foot-long-snake-intrusion-at-oya-substation",
       "publisher": "The Borneo Post",
       "title": "Sarawak Energy: Sibu power outage caused by seven-foot-long snake intrusion at Oya substation",
+      "title_en": null,
       "url": "https://www.theborneopost.com/2024/04/08/swak-energy-sibu-power-outage-caused-by-seven-foot-long-snake-intrusion-at-oya-substation/",
       "via": "lead"
     }
@@ -35,6 +38,9 @@
     "evidence": [
       "a seven-foot-long snake had intruded onto the switchgear at the Oya 275kV Substation"
     ],
+    "evidence_en": {
+      "a seven-foot-long snake had intruded onto the switchgear at the Oya 275kV Substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -44,6 +50,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

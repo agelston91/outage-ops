@@ -5,6 +5,7 @@
       "published": "2026-02-22T19:56:58-04:00",
       "publisher": "The Laker",
       "title": "Raccoon, equipment failure spark separate Lower Sackville power outages",
+      "title_en": null,
       "url": "https://thelaker.ca/raccoon-equipment-failure-spark-separate-lower-sackville-power-outages/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a raccoon that crawled onto equipment inside a local substation",
       "Approximately 6,700 customers were affected."
     ],
+    "evidence_en": {
+      "Approximately 6,700 customers were affected.": null,
+      "a raccoon that crawled onto equipment inside a local substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

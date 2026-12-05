@@ -5,6 +5,7 @@
       "published": "2022-03-18",
       "publisher": "KOAA News 5",
       "title": "Colorado Springs Utilities restores power after squirrel disrupts power",
+      "title_en": null,
       "url": "https://www.koaa.com/news/covering-colorado/colorado-springs-utilities-working-to-restore-power-to-3-300-customers",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a squirrel came in contact with their equipment",
       "restored power to 3,300+ customers"
     ],
+    "evidence_en": {
+      "a squirrel came in contact with their equipment": null,
+      "restored power to 3,300+ customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

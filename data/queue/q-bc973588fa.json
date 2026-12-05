@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://hoodline.com/2026/12/power-outage-knocks-out-electricity-to-thousands-in-baltimore-county-schools-hit",
+      "published": "2026-12-04T09:38:20Z",
+      "publisher": "hoodline.com",
+      "title": "Power Outage Knocks Out Electricity to Thousands in Baltimore County, Schools Hit",
+      "title_en": null,
+      "url": "https://hoodline.com/2026/12/power-outage-knocks-out-electricity-to-thousands-in-baltimore-county-schools-hit/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.93,
+    "customers": 21086,
+    "date": "2026-12-03",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "more than 21,000 people were without power in Baltimore County",
+      "transformer failure at BGE’s East Towson substation",
+      "the outage affected more than a dozen schools in Parkville, Towson, Timonium and Hereford"
+    ],
+    "evidence_en": {
+      "more than 21,000 people were without power in Baltimore County": null,
+      "the outage affected more than a dozen schools in Parkville, Towson, Timonium and Hereford": null,
+      "transformer failure at BGE’s East Towson substation": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "MD"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4347778,
+      "lat": 39.29038,
+      "lon": -76.61219,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bc973588fa"
+}

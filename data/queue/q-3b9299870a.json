@@ -5,6 +5,7 @@
       "published": "2022-12-04T11:51:00-08:00",
       "publisher": "2 News Nevada (KTVN)",
       "title": "Most power restored after Transformer Explosion in Midtown",
+      "title_en": null,
       "url": "https://www.2news.com/news/most-power-restored-after-transformer-explosion-in-midtown/article_1a8fb2a6-740d-11ed-a239-03619c4bff1e.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-12-04T17:16:00-08:00",
       "publisher": "2 News Nevada (KTVN)",
       "title": "Power Outage In Midtown Reno Caused By Bird, Officials Say",
+      "title_en": null,
       "url": "https://www.2news.com/news/power-outage-in-midtown-reno-caused-by-bird-officials-say/video_5f2e562a-ad49-59a6-9e3d-d67a74e5dd20.html",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2022-12-04T23:43:50+00:00",
       "publisher": "Nevada Globe",
       "title": "Power Outage in Midtown Caused by an Electric Transformer Explosion",
+      "title_en": null,
       "url": "https://thenevadaglobe.com/775times/power-outage-in-midtown-caused-by-an-electric-transformer-explosion",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "a bird sat on a power line, causing it to spark",
       "More than 6,000 NV Energy customers were affected by the outage."
     ],
+    "evidence_en": {
+      "More than 6,000 NV Energy customers were affected by the outage.": null,
+      "a bird sat on a power line, causing it to spark": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

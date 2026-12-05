@@ -5,6 +5,7 @@
       "published": "2024-06-20T00:10:00Z",
       "publisher": "WGAL",
       "title": "'This isn't something we see every day': Turkey vulture blamed for power outage",
+      "title_en": null,
       "url": "https://www.wgal.com/article/turkey-vulture-blamed-power-outage-lebanon-county-pennsylvania/61180260",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-06-19T20:17:40+00:00",
       "publisher": "LebTown",
       "title": "Thousands without power after turkey vulture apparently lands on breaker",
+      "title_en": null,
       "url": "https://lebtown.com/2024/06/19/thousands-without-power-after-turkey-vulture-apparently-lands-on-breaker/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "A turkey vulture carrying a squirrel caused a power outage for thousands of customers",
       "About 4,700 Met-Ed customers lost power starting around 2:12 p.m."
     ],
+    "evidence_en": {
+      "A turkey vulture carrying a squirrel caused a power outage for thousands of customers": null,
+      "About 4,700 Met-Ed customers lost power starting around 2:12 p.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

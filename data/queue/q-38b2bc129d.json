@@ -5,6 +5,7 @@
       "published": "2022-10-02T18:48:36Z",
       "publisher": "KENS 5",
       "title": "Raccoon causes power outage in Seguin",
+      "title_en": null,
       "url": "https://www.kens5.com/article/news/local/raccoon-causes-power-outage-in-seguin-animal-critter-texas/273-a4c26cf3-cdd2-41d2-9c69-17d26e8b570b",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-10-04T13:04:12.499Z",
       "publisher": "KSAT",
       "title": "Another raccoon knocked out power to significant portion of Seguin",
+      "title_en": null,
       "url": "https://www.ksat.com/news/local/2022/10/04/another-raccoon-knocked-out-power-to-significant-portion-of-seguin/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "made its way into a substation transformer resulting in the outage around midnight Saturday",
       "Nearly half of Seguin is currently without power"
     ],
+    "evidence_en": {
+      "Nearly half of Seguin is currently without power": null,
+      "made its way into a substation transformer resulting in the outage around midnight Saturday": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/articles/deadly-fiery-crash-shuts-down-115406699.html",
+      "published": "2026-12-04T22:53:02Z",
+      "publisher": "yahoo.com",
+      "title": "Deadly, fiery crash shuts down FM 1960, knocks out power near North Freeway - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/articles/deadly-fiery-crash-shuts-down-115406699.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/khou-524534/5047674324838-deadly-fiery-crash-shuts-down-fm-1960-knocks-out-power-near-north-freeway",
+      "published": "2026-12-04T23:14:37Z",
+      "publisher": "newsbreak.com",
+      "title": "Deadly, fiery crash shuts down FM 1960, knocks out power near North Freeway",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/khou-524534/5047674324838-deadly-fiery-crash-shuts-down-fm-1960-knocks-out-power-near-north-freeway",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "text",
+    "deaths": 1,
+    "duration_min": null,
+    "evidence": [
+      "The collision also caused a power outage.",
+      "CenterPoint Energy crews responded to restore power.",
+      "the Camaro struck a steel pole and caught fire"
+    ],
+    "evidence_en": {
+      "CenterPoint Energy crews responded to restore power.": null,
+      "The collision also caused a power outage.": null,
+      "the Camaro struck a steel pole and caught fire": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Houston",
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4699066,
+        "lat": 29.76328,
+        "lon": -95.36327,
+        "name": "Houston",
+        "population": 2314157,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4699066,
+      "lat": 29.76328,
+      "lon": -95.36327,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-94d4e0e9da"
+}

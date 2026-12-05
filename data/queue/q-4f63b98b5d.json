@@ -5,6 +5,7 @@
       "published": "2021-03-21T14:06:30Z",
       "publisher": "Sarnia News Today",
       "title": "UPDATE: Power restored in north Sarnia, Bright's Grove",
+      "title_en": null,
       "url": "https://sarnianewstoday.ca/sarnia/news/2021/03/21/21large-power-outage-north-sarnia-brights-grove",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "The utility says the cause was animal contact.",
       "Over 3,200 Bluewater Power customers in north Sarnia and Bright's Grove"
     ],
+    "evidence_en": {
+      "Over 3,200 Bluewater Power customers in north Sarnia and Bright's Grove": null,
+      "The utility says the cause was animal contact.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

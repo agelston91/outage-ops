@@ -5,6 +5,7 @@
       "published": "2025-01-27T21:39:55Z",
       "publisher": "Yahoo News (The News Tribune)",
       "title": "Why did nearly 3,000 Puyallup residents lose power Sunday? Here’s what we found out",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/why-did-nearly-3-000-213955191.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "One rat caused nearly 3,000 residents to lose power Sunday in Puyallup",
       "The rest had their power restored about 7:20 p.m. Sunday."
     ],
+    "evidence_en": {
+      "One rat caused nearly 3,000 residents to lose power Sunday in Puyallup": null,
+      "The rest had their power restored about 7:20 p.m. Sunday.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

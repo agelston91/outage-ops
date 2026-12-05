@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://en.yenisafak.com/world/northern-puerto-rico-hit-by-blackout-due-to-fire-at-power-substation-3104522",
+      "published": "2026-12-04T13:44:04Z",
+      "publisher": "en.yenisafak.com",
+      "title": "Northern Puerto Rico hit by blackout due to fire at power substation | America News",
+      "title_en": null,
+      "url": "https://en.yenisafak.com/world/northern-puerto-rico-hit-by-blackout-due-to-fire-at-power-substation-3104522",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Parts of northern Puerto Rico on Sunday were left in the dark after a…",
+      "The fire impacted sections of San Juan, Trujillo Alto, Guaynabo, Carolina, Caguas, and Juncos",
+      "400 megawatts of power generation had been lost"
+    ],
+    "evidence_en": {
+      "400 megawatts of power generation had been lost": null,
+      "Parts of northern Puerto Rico on Sunday were left in the dark after a…": null,
+      "The fire impacted sections of San Juan, Trujillo Alto, Guaynabo, Carolina, Caguas, and Juncos": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "San Juan",
+      "country": "PR",
+      "region": "PR"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "PR",
+        "geonames_id": 4568127,
+        "lat": 18.46633,
+        "lon": -66.10572,
+        "name": "San Juan",
+        "population": 418140,
+        "region": "San Juan"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4568127,
+      "lat": 18.46633,
+      "lon": -66.10572,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-126bbad425"
+}

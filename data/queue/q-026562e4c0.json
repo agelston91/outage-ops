@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.supertalk.fm/thousands-of-power-outages-reported-in-mississippi-after-storms",
+      "published": "2026-12-05T01:44:10Z",
+      "publisher": "supertalk.fm",
+      "title": "Thousands of power outages reported in Mississippi after storms - SuperTalk FM",
+      "title_en": null,
+      "url": "https://www.supertalk.fm/thousands-of-power-outages-reported-in-mississippi-after-storms/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands of power outages reported in Mississippi after storms"
+    ],
+    "evidence_en": {
+      "Thousands of power outages reported in Mississippi after storms": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "MS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4431410,
+      "lat": 32.29876,
+      "lon": -90.18481,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-026562e4c0"
+}

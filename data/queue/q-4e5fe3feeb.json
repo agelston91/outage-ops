@@ -5,6 +5,7 @@
       "published": "2021-07-19T01:10:00Z",
       "publisher": "Yahoo News",
       "title": "‘Untimely squirrel’ causes outage in Miamisburg-Centerville area, crews working to restore power",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/untimely-squirrel-causes-outage-miamisburg-011000107.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-07-18",
       "publisher": "Dayton Daily News",
       "title": "Over 3,600 without power in Miamisburg-Centerville area",
+      "title_en": null,
       "url": "https://www.daytondailynews.com/local/over-3600-without-power-in-miamisburg-centerville-area/RBVV3QAXXVA77I6RPRWIGRHAXU/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "left nearly 4,000 people near the Dayton Mall without power Sunday afternoon",
       "reported around 3,620 outages at the peak of the reports"
     ],
+    "evidence_en": {
+      "left nearly 4,000 people near the Dayton Mall without power Sunday afternoon": null,
+      "reported around 3,620 outages at the peak of the reports": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

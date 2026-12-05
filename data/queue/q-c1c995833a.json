@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.minotdailynews.com/news/local-news/2026/12/crash-causes-home-damage-power-outage",
+      "published": "2026-12-05T07:53:47Z",
+      "publisher": "minotdailynews.com",
+      "title": "Crash causes home damage, power outage - Minot Daily News",
+      "title_en": null,
+      "url": "https://www.minotdailynews.com/news/local-news/2026/12/crash-causes-home-damage-power-outage/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "truck",
+    "cause": "vehicle",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-03",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "The first pickup went on to hit a transformer, causing a power outage.",
+      "Xcel Energy responded to assess damages and restore power."
+    ],
+    "evidence_en": {
+      "The first pickup went on to hit a transformer, causing a power outage.": null,
+      "Xcel Energy responded to assess damages and restore power.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Minot",
+      "country": "US",
+      "region": "ND"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5690532,
+        "lat": 48.23251,
+        "lon": -101.29627,
+        "name": "Minot",
+        "population": 49450,
+        "region": "North Dakota"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5690532,
+      "lat": 48.23251,
+      "lon": -101.29627,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c1c995833a"
+}

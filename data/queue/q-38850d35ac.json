@@ -5,6 +5,7 @@
       "published": "2025-06-03",
       "publisher": "KXLH News Helena",
       "title": "Power outage in Helena caused by squirrel",
+      "title_en": null,
       "url": "https://www.kxlh.com/news/helena-news/power-outage-in-helena-caused-by-squirrel",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-06-03",
       "publisher": "KPAX",
       "title": "Squirrel knocks out power to thousands in Helena Tuesday morning",
+      "title_en": null,
       "url": "https://www.kpax.com/news/montana-news/squirrel-knocks-out-power-to-thousands-in-helena-tuesday-morning",
       "via": "lead"
     }
@@ -31,6 +33,11 @@
       "knocking out power around 7:05 a.m.",
       "about 14,500 customers in the Helena area lost power Tuesday morning"
     ],
+    "evidence_en": {
+      "a squirrel was the culprit": null,
+      "about 14,500 customers in the Helena area lost power Tuesday morning": null,
+      "knocking out power around 7:05 a.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -40,6 +47,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

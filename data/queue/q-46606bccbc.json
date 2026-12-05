@@ -5,6 +5,7 @@
       "published": "2021-12-22T15:47:07Z",
       "publisher": "Newport Patch",
       "title": "Squirrel Briefly Knocks Out Power To 4,000 In Newport",
+      "title_en": null,
       "url": "https://patch.com/rhode-island/newport/squirrel-briefly-knocks-out-power-4-000-newport",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "caused by a squirrel on a transmission line, according to National Grid",
       "affecting 4,000 National Grid customers in Newport"
     ],
+    "evidence_en": {
+      "affecting 4,000 National Grid customers in Newport": null,
+      "caused by a squirrel on a transmission line, according to National Grid": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

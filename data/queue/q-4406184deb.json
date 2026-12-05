@@ -5,6 +5,7 @@
       "published": "2025-04-09T12:18:00-05:00",
       "publisher": "Hill Country Community Journal",
       "title": "KPUB responds to animal-related power outage",
+      "title_en": null,
       "url": "https://www.hccommunityjournal.com/article_e487e16d-032a-4abd-aaab-097ef99ac8aa.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-04-10T13:27:16.000Z",
       "publisher": "102.5 KISS FM",
       "title": "Ringtail Causes Major Power Outage for 3,800 in Central Texas",
+      "title_en": null,
       "url": "https://1025kiss.com/ixp/154/p/animal-in-texas-casues-major-outage/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "after a ringtail cat made contact with equipment",
       "Service was fully restored by 2:24 a.m."
     ],
+    "evidence_en": {
+      "Service was fully restored by 2:24 a.m.": null,
+      "after a ringtail cat made contact with equipment": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "agent_unlisted:ringtail cat"
   ],

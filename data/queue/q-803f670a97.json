@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.botasot.info/en/amerika-bota/2298636/stuhi-bore-nga-kentaki-ne-uashington-dhjetera-mijera-pa-energji",
+      "published": "2026-12-04T03:02:42Z",
+      "publisher": "botasot.info",
+      "title": "Snowstorm from Kentucky to Washington, tens of thousands without power - Bota Sot",
+      "title_en": null,
+      "url": "https://www.botasot.info/en/amerika-bota/2298636/stuhi-bore-nga-kentaki-ne-uashington-dhjetera-mijera-pa-energji/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 190000,
+    "date": "2026-12-03",
+    "date_basis": "published",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "more than 190,000 customers in Virginia and more than 13,000 in North Carolina remained…",
+      "A storm accompanied by heavy snowfall and freezing rain swept across the eastern United…",
+      "Appalachian Power, which serves one million customers, had deployed 5,400 workers"
+    ],
+    "evidence_en": {
+      "A storm accompanied by heavy snowfall and freezing rain swept across the eastern United…": null,
+      "Appalachian Power, which serves one million customers, had deployed 5,400 workers": null,
+      "more than 190,000 customers in Virginia and more than 13,000 in North Carolina remained…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "VA"
+    },
+    "targets": [
+      "airport",
+      "school"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4791259,
+      "lat": 36.85293,
+      "lon": -75.97799,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-803f670a97"
+}

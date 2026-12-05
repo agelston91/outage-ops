@@ -5,6 +5,7 @@
       "published": "2026-08-11T14:02:20+00:00",
       "publisher": "NTV",
       "title": "West coast power outage enters second day, restoration delayed until midnight",
+      "title_en": null,
       "url": "https://ntv.ca/news/west-coast-power-outage-enters-second-day-restoration-delayed-until-midnight/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2026-08-12T11:00:36+00:00",
       "publisher": "NTV",
       "title": "Power restored in Norris Point and Rocky Harbour after nearly 48 hours",
+      "title_en": null,
       "url": "https://ntv.ca/news/power-restored-in-norris-point-and-rocky-harbour-after-nearly-48-hours/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "caused by a bird strike, according to Newfoundland and Labrador Hydro",
       "Thousands of residents and visitors"
     ],
+    "evidence_en": {
+      "Thousands of residents and visitors": null,
+      "caused by a bird strike, according to Newfoundland and Labrador Hydro": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/articles/crash-utility-pole-closes-route-191359460.html",
+      "published": "2026-12-05T07:58:49Z",
+      "publisher": "yahoo.com",
+      "title": "Crash into utility pole closed Route 188 in Middlebury in both directions, police say - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/articles/crash-utility-pole-closes-route-191359460.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.85,
+    "customers": 377,
+    "date": "2026-12-04",
+    "date_basis": "text",
+    "duration_min": 13,
+    "evidence": [
+      "the power outage lasted about 13 minutes and impacted 377 customers",
+      "A crash in Middlebury near Christian Road downed a utility pole"
+    ],
+    "evidence_en": {
+      "A crash in Middlebury near Christian Road downed a utility pole": null,
+      "the power outage lasted about 13 minutes and impacted 377 customers": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Middlebury",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4838611,
+        "lat": 41.52787,
+        "lon": -73.12761,
+        "name": "Middlebury",
+        "population": 6974,
+        "region": "Connecticut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4838611,
+      "lat": 41.52787,
+      "lon": -73.12761,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f6ce5a96d6"
+}

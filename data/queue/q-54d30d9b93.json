@@ -5,6 +5,7 @@
       "published": "2021-05-25T11:30:00Z",
       "publisher": "Wareham Week",
       "title": "Downed lines result in power, internet outages across town",
+      "title_en": null,
       "url": "https://wareham.theweektoday.com/node/53204",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "caused by an osprey working on building a nest on a utility pole",
       "1,506 customers lost power initially"
     ],
+    "evidence_en": {
+      "1,506 customers lost power initially": null,
+      "caused by an osprey working on building a nest on a utility pole": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "internet"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

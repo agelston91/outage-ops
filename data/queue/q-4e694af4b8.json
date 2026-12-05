@@ -5,6 +5,7 @@
       "published": "2020-11-21",
       "publisher": "ABC57",
       "title": "Indiana Michigan Power reports massive power outage in parts of South Bend",
+      "title_en": null,
       "url": "https://abc57.com/news/indiana-michigan-power-reports-massive-power-outage-in-parts-of-south-bend",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the reason for the outage was \"animal contact\"",
       "a peak of 1,811 customers affected"
     ],
+    "evidence_en": {
+      "a peak of 1,811 customers affected": null,
+      "the reason for the outage was \"animal contact\"": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "low_confidence"
   ],

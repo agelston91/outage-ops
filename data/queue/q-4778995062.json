@@ -5,6 +5,7 @@
       "published": "2025-06-19T22:25:36.642Z",
       "publisher": "WYMT",
       "title": "Unusual cause suspected in Harlan transformer fire",
+      "title_en": null,
       "url": "https://www.wymt.com/2025/06/19/unusual-cause-suspected-harlan-transformer-fire/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "We did find a dead squirrel that possibly could be to blame",
       "triggering outages for approximately 6,600 customers"
     ],
+    "evidence_en": {
+      "We did find a dead squirrel that possibly could be to blame": null,
+      "triggering outages for approximately 6,600 customers": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected"
   ],

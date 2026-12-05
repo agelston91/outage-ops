@@ -5,6 +5,7 @@
       "published": "2024-06-27T02:00:57+00:00",
       "publisher": "MV Times",
       "title": "Osprey nest blamed for Oak Bluffs power outage",
+      "title_en": null,
       "url": "https://www.mvtimes.com/2024/06/26/2000-people-lose-power-oak-bluffs/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "an osprey nest on top of a utility pole came in contact with wires",
       "In total, up to 62 percent, or 2,443, customers, lost power"
     ],
+    "evidence_en": {
+      "In total, up to 62 percent, or 2,443, customers, lost power": null,
+      "an osprey nest on top of a utility pole came in contact with wires": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

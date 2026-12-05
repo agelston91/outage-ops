@@ -5,6 +5,7 @@
       "published": "2024-09-06T22:25:00Z",
       "publisher": "Vancouver Is Awesome",
       "title": "A bird caused a power outage affecting 17,000 BC Hydro customers in Metro Vancouver",
+      "title_en": null,
       "url": "https://www.vancouverisawesome.com/local-news/vancouver-power-outage-bc-hydro-bird-2024-9487139",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-09-06T22:25:00Z",
       "publisher": "Burnaby Now",
       "title": "A bird caused a power outage affecting 17,000 BC Hydro customers in Metro Vancouver",
+      "title_en": null,
       "url": "https://burnabynow.com/highlights/vancouver-power-outage-bc-hydro-bird-2024-9487139",
       "via": "lead"
     }
@@ -31,6 +33,11 @@
       "impacted 17,363 customers in parts of Vancouver and Burnaby",
       "the power was out between 5:30 p.m. and 8 p.m."
     ],
+    "evidence_en": {
+      "It was caused by the bird": null,
+      "impacted 17,363 customers in parts of Vancouver and Burnaby": null,
+      "the power was out between 5:30 p.m. and 8 p.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -40,6 +47,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2025-01-09T15:21:23+10:00",
       "publisher": "Moreton Daily",
       "title": "Cause of power outages revealed",
+      "title_en": null,
       "url": "https://www.moretondaily.com.au/news/cause-of-power-outages-revealed",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Energex has revealed the cause of three power outages on the Redcliffe Peninsula",
       "a possum on the overhead network"
     ],
+    "evidence_en": {
+      "Energex has revealed the cause of three power outages on the Redcliffe Peninsula": null,
+      "a possum on the overhead network": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

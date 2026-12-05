@@ -5,6 +5,7 @@
       "published": "2025-08-29T04:08:34.975Z",
       "publisher": "NZ Herald (Bay of Plenty Times)",
       "title": "Power out again for 903 homes in Pyes Pa",
+      "title_en": null,
       "url": "https://www.nzherald.co.nz/bay-of-plenty-times/news/unplanned-power-cut-hits-903-homes-in-pyes-pa-tauranga/E7A354DJMREOBN57B5NXVOLOSE/",
       "via": "lead"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "believed to have been caused by a bird hitting overhead power lines"
     ],
+    "evidence_en": {
+      "believed to have been caused by a bird hitting overhead power lines": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +34,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "geocode_low"

@@ -5,6 +5,7 @@
       "published": "2025-06-09T18:54:34.637Z",
       "publisher": "WBTV",
       "title": "Squirrel caused 5,000 customers to lose power in North Carolina, co-op says",
+      "title_en": null,
       "url": "https://www.wbtv.com/2025/06/09/squirrel-caused-5000-customers-lose-power-north-carolina-co-op-says/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A wayward squirrel caused thousands of people to lose power",
       "power had been restored to all 5,000 customers affected"
     ],
+    "evidence_en": {
+      "A wayward squirrel caused thousands of people to lose power": null,
+      "power had been restored to all 5,000 customers affected": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

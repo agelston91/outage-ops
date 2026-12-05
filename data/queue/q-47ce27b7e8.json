@@ -5,6 +5,7 @@
       "published": "2025-05-28T19:43:29.722Z",
       "publisher": "95.5 WSB",
       "title": "“Unfortunate squirrel” caused issue at Fayette County substation that disrupted service for hours",
+      "title_en": null,
       "url": "https://www.wsbradio.com/news/local/thousands-without-power-fayette-county-following-substation-issue/B6JNSFIAOBHXDPDX437YOY4LGY",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "The flash was caused by an unfortunate squirrel",
       "More than 3,000 customers of Coweta-Fayette EMC were without power Wednesday morning"
     ],
+    "evidence_en": {
+      "More than 3,000 customers of Coweta-Fayette EMC were without power Wednesday morning": null,
+      "The flash was caused by an unfortunate squirrel": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

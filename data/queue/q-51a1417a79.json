@@ -5,6 +5,7 @@
       "published": "2025-07-10",
       "publisher": "FOX 13 News Utah",
       "title": "How one squirrel caused thousands to lose power in Taylorsville",
+      "title_en": null,
       "url": "https://www.fox13now.com/news/local-news/northern-utah/how-one-squirrel-caused-thousands-to-lose-power-in-taylorsville",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-07-10T13:39:17Z",
       "publisher": "Yahoo News (ABC4)",
       "title": "More than 4,400 affected in Taylorsville power outage",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/more-4-400-affected-taylorsville-133917701.html",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "a squirrel fried a circuit breaker causing a fuse to blow",
       "That left around 4,500 power customers without power"
     ],
+    "evidence_en": {
+      "That left around 4,500 power customers without power": null,
+      "a squirrel fried a circuit breaker causing a fuse to blow": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

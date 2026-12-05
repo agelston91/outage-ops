@@ -5,6 +5,7 @@
       "published": "2026-07-03T02:44:34.525Z",
       "publisher": "WAFF",
       "title": "Snake blamed for Decatur power outage affecting 10,000+ customers, DU working to restore service",
+      "title_en": null,
       "url": "https://www.waff.com/2026/07/03/decatur-utilities-investigating-major-power-outage-impacting-over-10000-customers/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2026-07-03T12:04:51Z",
       "publisher": "Yahoo News",
       "title": "Snake causes major power outage affecting more than 10,000 customers in Decatur",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/us/articles/snake-causes-major-power-outage-120451189.html",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://www.thecooldown.com?p=808787",
       "publisher": "The Cool Down",
       "title": "In Alabama, a snake reaches live substation equipment, and 10,000 customers lose power",
+      "title_en": null,
       "url": "https://www.thecooldown.com/?p=808787",
       "via": "lead"
     }
@@ -37,6 +40,10 @@
       "impacted more than 10,000 customers across a large portion of the city",
       "a large snake that infiltrated the substation and came into contact with energized equipment"
     ],
+    "evidence_en": {
+      "a large snake that infiltrated the substation and came into contact with energized equipment": null,
+      "impacted more than 10,000 customers across a large portion of the city": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -48,6 +55,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

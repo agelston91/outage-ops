@@ -5,6 +5,7 @@
       "published": "2026-04-09T15:55:37+08:00",
       "publisher": "聯合新聞網 (UDN)",
       "title": "又是松鼠惹禍！誤觸電線桿釀火警 造成高雄大寮752戶停電",
+      "title_en": "Squirrel to blame again! Accidental contact with utility pole causes fire, cutting power to 752 households in Daliao, Kaohsiung",
       "url": "https://udn.com/news/story/7327/9431694",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "因松鼠誤觸電線桿避雷器導致線路跳脫",
       "一度影響752戶"
     ],
+    "evidence_en": {
+      "一度影響752戶": "At one point, 752 households were affected.",
+      "因松鼠誤觸電線桿避雷器導致線路跳脫": "A squirrel accidentally touched the utility pole's lightning arrester, causing the line to trip."
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

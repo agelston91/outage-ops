@@ -5,6 +5,7 @@
       "published": "2022-03-23",
       "publisher": "My 99.5",
       "title": "Squirrel Causes Power Outage Affecting Over 6,000 Salt Lake City Residents",
+      "title_en": null,
       "url": "https://my995fm.iheart.com/content/2022-03-23-squirrel-causes-power-outage-affecting-over-6000-salt-lake-city-residents/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a squirrel got into a circuit breaker device and set it off",
       "aware of a power outage affecting 6,136 customers"
     ],
+    "evidence_en": {
+      "a squirrel got into a circuit breaker device and set it off": null,
+      "aware of a power outage affecting 6,136 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

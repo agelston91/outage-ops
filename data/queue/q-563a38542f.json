@@ -5,6 +5,7 @@
       "published": "2024-06-14T19:00:57.977Z",
       "publisher": "CBC News",
       "title": "Crow causes power outage in Truro area",
+      "title_en": null,
       "url": "https://www.cbc.ca/news/canada/nova-scotia/power-outage-truro-crow-transmission-line-1.7235541",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.cbc.ca/lite/story/1.7235541",
       "publisher": "CBC News",
       "title": "Crow causes power outage in Truro area",
+      "title_en": null,
       "url": "https://www.cbc.ca/lite/story/1.7235541",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "after a crow flew into a transmission line",
       "About 11,000 homes and businesses in and around Truro"
     ],
+    "evidence_en": {
+      "About 11,000 homes and businesses in and around Truro": null,
+      "after a crow flew into a transmission line": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

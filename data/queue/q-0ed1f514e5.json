@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wbng.com/video/2026/12/04/crash-into-utility-pole-conklin-leaves-residents-without-power",
+      "published": "2026-12-05T08:04:57Z",
+      "publisher": "wbng.com",
+      "title": "Crash into utility pole in Conklin leaves residents without power - WBNG",
+      "title_en": null,
+      "url": "https://www.wbng.com/video/2026/12/04/crash-into-utility-pole-conklin-leaves-residents-without-power/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-05",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Crash into utility pole in Conklin leaves residents without power"
+    ],
+    "evidence_en": {
+      "Crash into utility pole in Conklin leaves residents without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Conklin",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5113516,
+        "lat": 42.03424,
+        "lon": -75.8038,
+        "name": "Conklin",
+        "population": 5008,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5113516,
+      "lat": 42.03424,
+      "lon": -75.8038,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0ed1f514e5"
+}

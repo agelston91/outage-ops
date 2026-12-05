@@ -5,6 +5,7 @@
       "published": "2021-04-13T15:58:00Z",
       "publisher": "NewsRadio WFLA",
       "title": "Iguana Causes Power Outage In Lake Worth Beach",
+      "title_en": null,
       "url": "https://wflanews.iheart.com/alternate/amp/2021-04-13-iguana-causes-power-outage-in-lake-worth-beach/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "nearly 3,000 customers of Lake Worth Beach utilities lost electricity Tuesday morning",
       "a large invasive iguana climbed onto a breaker"
     ],
+    "evidence_en": {
+      "a large invasive iguana climbed onto a breaker": null,
+      "nearly 3,000 customers of Lake Worth Beach utilities lost electricity Tuesday morning": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

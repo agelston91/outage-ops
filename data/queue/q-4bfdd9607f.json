@@ -5,6 +5,7 @@
       "published": "2026-05-18T21:22:01-04:00",
       "publisher": "El-Balad.com",
       "title": "Hydro One Outage Hits 25,000 in Kingston After Animal Contact",
+      "title_en": null,
       "url": "https://www.el-balad.com/17011601",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2026-05-16T09:30:00+00:00",
       "publisher": "Kingston Daily",
       "title": "UPDATE: Large power outage across Kingston",
+      "title_en": null,
       "url": "https://www.kingstondaily.ca/news/the-kingston-top-3/large-power-outage-across-kingston/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "An incident of animal contact at our transmission station in Kingston",
       "outage affecting close to 25,000 Hydro One customers"
     ],
+    "evidence_en": {
+      "An incident of animal contact at our transmission station in Kingston": null,
+      "outage affecting close to 25,000 Hydro One customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -41,6 +47,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

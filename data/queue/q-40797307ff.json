@@ -5,6 +5,7 @@
       "published": "2024-08-12T13:34:40-04:00",
       "publisher": "Global News",
       "title": "Bird on a wire: New Brunswick Power blames ospreys for outages on sunny days",
+      "title_en": null,
       "url": "https://globalnews.ca/news/10694542/power-outages-animal-osprey-bird/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-07-12T18:06:33+00:00",
       "publisher": "Fredericton Independent",
       "title": "'Unconfirmed cause is bird activity'",
+      "title_en": null,
       "url": "https://ftonindependent.substack.com/p/almost-25k-without-power-in-capital",
       "via": "lead"
     }
@@ -31,6 +33,11 @@
       "Osprey, squirrels get into our systems",
       "about 26,000 customers in Fredericton and 16,000 in Saint John"
     ],
+    "evidence_en": {
+      "Osprey, squirrels get into our systems": null,
+      "about 26,000 customers in Fredericton and 16,000 in Saint John": null,
+      "the unconfirmed cause is bird activity": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -40,6 +47,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "customers_summed"

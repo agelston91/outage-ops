@@ -5,6 +5,7 @@
       "published": "2021-11-09T10:25:00-05:00",
       "publisher": "The Post and Courier",
       "title": "Squirrel knocks out power to hundreds in downtown Charleston",
+      "title_en": null,
       "url": "https://www.postandcourier.com/news/squirrel-knocks-out-power-to-hundreds-in-downtown-charleston/article_5fc58dc4-416d-11ec-bd96-f705662ed9db.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "In total, 1,078 customers were affected, Dominion spokesman Paul Fischer said.",
       "The incident was caused by a squirrel that made contact"
     ],
+    "evidence_en": {
+      "In total, 1,078 customers were affected, Dominion spokesman Paul Fischer said.": null,
+      "The incident was caused by a squirrel that made contact": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

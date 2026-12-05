@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://patch.com/california/san-francisco/power-outage-affecting-thousands-customers-near-sf",
+      "published": "2026-12-04T19:47:00Z",
+      "publisher": "patch.com",
+      "title": "Power Outage Affecting Thousands Of Customers Near SF | San Francisco, CA Patch",
+      "title_en": null,
+      "url": "https://patch.com/california/san-francisco/power-outage-affecting-thousands-customers-near-sf",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T08:09:05Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.97,
+    "customers": 2731,
+    "date": "2026-12-04",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "2,731 customers in Brisbane are without power this morning.",
+      "The outage started around 11:05 a.m.",
+      "The cause of the power outage is not known."
+    ],
+    "evidence_en": {
+      "2,731 customers in Brisbane are without power this morning.": null,
+      "The cause of the power outage is not known.": null,
+      "The outage started around 11:05 a.m.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Brisbane",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5330810,
+        "lat": 37.68077,
+        "lon": -122.39997,
+        "name": "Brisbane",
+        "population": 4717,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5330810,
+      "lat": 37.68077,
+      "lon": -122.39997,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4889fcde85"
+}
