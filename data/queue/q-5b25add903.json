@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wisbechstandard.co.uk/news/26788660.manea-swan-deaths-spark-calls-action-power-cuts",
+      "published": "2026-12-04T12:06:03Z",
+      "publisher": "wisbechstandard.co.uk",
+      "title": "Manea swan deaths spark calls for action over power cuts | Wisbech Standard",
+      "title_en": null,
+      "url": "https://www.wisbechstandard.co.uk/news/26788660.manea-swan-deaths-spark-calls-action-power-cuts/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T20:44:44Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "published",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Swans had repeatedly hit power lines along Wisbech Road in Manea, killing birds and…",
+      "Repeated power cuts and swan deaths prompted calls to protect wildlife"
+    ],
+    "evidence_en": {
+      "Repeated power cuts and swan deaths prompted calls to protect wildlife": null,
+      "Swans had repeatedly hit power lines along Wisbech Road in Manea, killing birds and…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Manea",
+      "country": "GB",
+      "region": "ENG"
+    },
+    "targets": [
+      "retail",
+      "post_office",
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "GB",
+        "geonames_id": 2643121,
+        "lat": 52.48487,
+        "lon": 0.1793,
+        "name": "Manea",
+        "population": 2088,
+        "region": "England"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2643121,
+      "lat": 52.48487,
+      "lon": 0.1793,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5b25add903"
+}

@@ -5,6 +5,7 @@
       "published": "2021-06-28T22:03:00Z",
       "publisher": "CTV News Edmonton",
       "title": "Raven causes power outage for thousands in St. Albert, northwest Edmonton",
+      "title_en": null,
       "url": "https://www.ctvnews.ca/edmonton/article/raven-causes-power-outage-for-thousands-in-st-albert-northwest-edmonton/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the cause of the outage was determined to be a raven",
       "approximately 9,010 customers were without power when an outage occurred around 2:20 p.m."
     ],
+    "evidence_en": {
+      "approximately 9,010 customers were without power when an outage occurred around 2:20 p.m.": null,
+      "the cause of the outage was determined to be a raven": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

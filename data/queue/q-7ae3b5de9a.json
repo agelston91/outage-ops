@@ -5,6 +5,7 @@
       "published": "2021-11-25T15:20:41.036Z",
       "publisher": "WBTV",
       "title": "Squirrel temporarily knocks out power to over 900 in Gastonia",
+      "title_en": null,
       "url": "https://www.wbtv.com/2021/11/25/squirrel-temporarily-knocks-out-power-over-900-gastonia/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "The outage was due to a squirrel, according to the city.",
       "impacting approximately 911 customers"
     ],
+    "evidence_en": {
+      "The outage was due to a squirrel, according to the city.": null,
+      "impacting approximately 911 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

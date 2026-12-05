@@ -5,6 +5,7 @@
       "published": "2022-06-28T23:29:58Z",
       "publisher": "Yahoo News",
       "title": "Power restored to Greenwood Duke Energy customers after squirrel accessed substation",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/over-3k-duke-energy-customers-163324907.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-06-28T20:05:29+00:00",
       "publisher": "WRTV",
       "title": "More than 7,500 lose power in Greenwood because of squirrel",
+      "title_en": null,
       "url": "https://www.wrtv.com/news/more-than-7-500-lose-power-in-greenwood-because-of-squirrel/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "The power outage was caused by a squirrel getting into a substation",
       "over 3,200 Duke Energy customers in the Greenwood area were without power"
     ],
+    "evidence_en": {
+      "The power outage was caused by a squirrel getting into a substation": null,
+      "over 3,200 Duke Energy customers in the Greenwood area were without power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

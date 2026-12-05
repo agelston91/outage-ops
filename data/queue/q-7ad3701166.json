@@ -5,6 +5,7 @@
       "published": "2022-11-02T20:59:40Z",
       "publisher": "WHAS11",
       "title": "Indiana customers have energy again, Duke Energy says",
+      "title_en": null,
       "url": "https://www.whas11.com/article/news/local/indiana/power-floyd-county-duke-energy-indiana/417-87e7afc4-8c24-4842-9cf1-d658b9b65971",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the cause was a squirrel in a substation",
       "around 9,500 customers in Floyd County, Indiana didn't have power"
     ],
+    "evidence_en": {
+      "around 9,500 customers in Floyd County, Indiana didn't have power": null,
+      "the cause was a squirrel in a substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

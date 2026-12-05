@@ -5,6 +5,7 @@
       "published": "2024-09-20T13:25:28+00:00",
       "publisher": "WREG.com",
       "title": "Squirrel causes over 10K customers to lose power: MLGW",
+      "title_en": null,
       "url": "https://digital-release.wreg.com/news/local/mlgw-customers-left-without-power-near-poplar-corridor/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-09-20T16:26:12.772Z",
       "publisher": "Action News 5",
       "title": "Squirrel causes 10k MLGW customers to lose power",
+      "title_en": null,
       "url": "https://www.actionnews5.com/2024/09/20/squirrel-causes-10k-mlgw-customers-lose-power/",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://localmemphis.com/article/news/local/mlgw-power-outage-memphis-squirrel-blamed/522-4be020e8-10d1-46b4-a862-cdb617fa6742",
       "publisher": "Local Memphis",
       "title": "MLGW power outage Memphis squirrel blamed",
+      "title_en": null,
       "url": "https://localmemphis.com/article/news/local/mlgw-power-outage-memphis-squirrel-blamed/522-4be020e8-10d1-46b4-a862-cdb617fa6742",
       "via": "lead"
     }
@@ -37,6 +40,10 @@
       "A squirrel took out a circuit breaker at one of our substations this morning",
       "A total of 10,519 customers were left in the dark"
     ],
+    "evidence_en": {
+      "A squirrel took out a circuit breaker at one of our substations this morning": null,
+      "A total of 10,519 customers were left in the dark": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -46,6 +53,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

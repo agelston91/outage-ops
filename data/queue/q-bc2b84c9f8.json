@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=B3x9vZYM5yM",
+      "published": "2026-12-05T12:31:50Z",
+      "publisher": "youtube.com",
+      "title": "Australians urged to prepare for extreme heat amid major power outages | 9 News Australia",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=B3x9vZYM5yM",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T20:44:44Z",
+  "extraction": {
+    "agent": "heat",
+    "cause": "weather",
+    "confidence": 0.5,
+    "customers": null,
+    "date": "2026-12-05",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Australians urged to prepare for extreme heat amid major power outages"
+    ],
+    "evidence_en": {
+      "Australians urged to prepare for extreme heat amid major power outages": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "AU"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only",
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 2172517,
+      "lat": -35.28346,
+      "lon": 149.12807,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bc2b84c9f8"
+}

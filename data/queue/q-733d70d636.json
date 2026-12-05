@@ -5,6 +5,7 @@
       "published": "2022-06-23T14:53:12.000Z",
       "publisher": "WRGB",
       "title": "Squirrel cuts power for more than 3,000 people in one city",
+      "title_en": null,
       "url": "https://cbs6albany.com/news/offbeat/squirrel-cuts-the-power-for-more-than-3000-in-one-north-carolina-city-downtown-asheville-duke-energy-register-of-deeds-planning-tax-collections-the-health-department-government-administration-family-justice-center-election-services-economic-services",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.upi.com/Odd_News/2022/06/23/Asheville-North-Carolina-power-outage-squirrel/1751656005188",
       "publisher": "UPI",
       "title": "Squirrel knocks out power to 3,000 in downtown Asheville, N.C.",
+      "title_en": null,
       "url": "https://www.upi.com/Odd_News/2022/06/23/Asheville-North-Carolina-power-outage-squirrel/1751656005188/",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "a squirrel had gotten into some wiring and caused the outage",
       "impacted more than 3,000 customers in the downtown area"
     ],
+    "evidence_en": {
+      "a squirrel had gotten into some wiring and caused the outage": null,
+      "impacted more than 3,000 customers in the downtown area": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -42,6 +48,14 @@
       "elections"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

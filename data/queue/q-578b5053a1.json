@@ -5,6 +5,7 @@
       "published": "2026-09-21T18:28:45.136Z",
       "publisher": "WSMV",
       "title": "Squirrel blamed for another power outage in Middle Tennessee, power company says",
+      "title_en": null,
       "url": "https://www.wsmv.com/2026/09/21/squirrel-blamed-another-power-outage-middle-tennessee-power-company-says/",
       "via": "lead"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "CEMC later said a squirrel got into equipment at a substation, causing the outage"
     ],
+    "evidence_en": {
+      "CEMC later said a squirrel got into equipment at a substation, causing the outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +34,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

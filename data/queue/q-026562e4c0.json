@@ -8,22 +8,44 @@
       "title_en": null,
       "url": "https://www.supertalk.fm/thousands-of-power-outages-reported-in-mississippi-after-storms/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://wisevoter.com/world/us/ms/2026/12/04/storms-power-outages-central-mississippi",
+      "published": "2026-12-04T18:17:01Z",
+      "publisher": "wisevoter.com",
+      "title": "Storms Leave 4,200 Without Power in Mississippi - Wisevoter",
+      "title_en": null,
+      "url": "https://wisevoter.com/world/us/ms/2026/12/04/storms-power-outages-central-mississippi",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.clarionledger.com/story/weather/2026/12/04/friday-storms-bring-home-damage-downed-trees-flooding-to-ms/93084020007",
+      "published": "2026-12-05T03:51:03Z",
+      "publisher": "clarionledger.com",
+      "title": "Severe storms bring tornadoes, damage, flash flooding to MS - The Clarion-Ledger",
+      "title_en": null,
+      "url": "https://www.clarionledger.com/story/weather/2026/12/04/friday-storms-bring-home-damage-downed-trees-flooding-to-ms/93084020007/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-05T08:09:05Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.8,
-    "customers": null,
+    "confidence": 0.93,
+    "customers": 4252,
     "date": "2026-12-04",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Thousands of power outages reported in Mississippi after storms"
+      "leaving 4,252 customers without power according to outage tracker poweroutages.us",
+      "Tornado warnings were issued overnight into Friday morning in Hinds, Madison, Rankin, Leake, and…",
+      "4,162 customers are without power throughout Mississippi as of 9:20 a.m. Friday."
     ],
     "evidence_en": {
-      "Thousands of power outages reported in Mississippi after storms": null
+      "4,162 customers are without power throughout Mississippi as of 9:20 a.m. Friday.": null,
+      "Tornado warnings were issued overnight into Friday morning in Hinds, Madison, Rankin, Leake, and…": null,
+      "leaving 4,252 customers without power according to outage tracker poweroutages.us": null
     },
     "fire": false,
     "is_power_outage": true,

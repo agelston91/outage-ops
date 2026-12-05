@@ -1,0 +1,92 @@
+{
+  "articles": [
+    {
+      "canonical": "http://www.cbc.ca/player/play/video/9.7447158",
+      "published": "2026-12-04T04:38:31Z",
+      "publisher": "cbc.ca",
+      "title": "Qulliq Energy Corporation to share update on Rankin Inlet power outages | CBC.ca",
+      "title_en": null,
+      "url": "http://www.cbc.ca/player/play/video/9.7447158",
+      "via": "rss"
+    },
+    {
+      "canonical": "http://www.cbc.ca/player/play/video/9.7449071",
+      "published": "2026-12-04T22:56:09Z",
+      "publisher": "cbc.ca",
+      "title": "Power restored to Rankin Inlet after week of blackouts | CBC.ca",
+      "title_en": null,
+      "url": "http://www.cbc.ca/player/play/video/9.7449071",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/player/play/video/9.7449357",
+      "published": "2026-12-05T11:02:31Z",
+      "publisher": "cbc.ca",
+      "title": "Rankin Inlet's power outage emergency drags on in bone-chilling cold | CBC.ca",
+      "title_en": null,
+      "url": "https://www.cbc.ca/player/play/video/9.7449357",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T20:44:44Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power restored to Rankin Inlet after week of blackouts",
+      "Qulliq Energy Corporation to share update on Rankin Inlet power outages",
+      "Rankin Inlet's power outage emergency drags on in bone-chilling cold"
+    ],
+    "evidence_en": {
+      "Power restored to Rankin Inlet after week of blackouts": null,
+      "Qulliq Energy Corporation to share update on Rankin Inlet power outages": null,
+      "Rankin Inlet's power outage emergency drags on in bone-chilling cold": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rankin Inlet",
+      "country": "CA",
+      "region": "NU"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6116548,
+        "lat": 62.80906,
+        "lon": -92.08534,
+        "name": "Rankin Inlet",
+        "population": 2975,
+        "region": "Nunavut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6116548,
+      "lat": 62.80906,
+      "lon": -92.08534,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-738fb14928"
+}

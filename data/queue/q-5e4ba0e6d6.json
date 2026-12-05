@@ -5,6 +5,7 @@
       "published": "2024-01-25T12:08:12+00:00",
       "publisher": "The Press Democrat",
       "title": "Squirrel causes hourslong power failure at Coddingtown Mall in Santa Rosa",
+      "title_en": null,
       "url": "https://www.pressdemocrat.com/2024/01/25/squirrel-causes-hourslong-power-failure-at-coddingtown-mall-in-santa-rosa/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a squirrel got caught in overhead lines and triggered a fault",
       "during an hourslong power failure that affected 2,965 customers"
     ],
+    "evidence_en": {
+      "a squirrel got caught in overhead lines and triggered a fault": null,
+      "during an hourslong power failure that affected 2,965 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "retail"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

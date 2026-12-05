@@ -5,6 +5,7 @@
       "published": "2021-07-08T16:21:30+00:00",
       "publisher": "Bangor Daily News",
       "title": "A squirrel is to blame for last night’s downtown Bangor power outage",
+      "title_en": null,
       "url": "https://www.bangordailynews.com/2021/07/08/bangor/a-squirrel-is-to-blame-for-last-nights-downtown-bangor-power-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A squirrel was to blame for a power outage in Bangor on Wednesday night",
       "Some 7,226 customers in Penobscot County were affected, according to the utility."
     ],
+    "evidence_en": {
+      "A squirrel was to blame for a power outage in Bangor on Wednesday night": null,
+      "Some 7,226 customers in Penobscot County were affected, according to the utility.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

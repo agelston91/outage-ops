@@ -5,6 +5,7 @@
       "published": "2021-02-20T00:49:43+00:00",
       "publisher": "WTVB",
       "title": "Raccoons blamed for Angola power outage leaving 4,800 without lights",
+      "title_en": null,
       "url": "https://wtvbam.com/2021/02/19/103902/",
       "via": "lead"
     }
@@ -23,6 +24,11 @@
       "Over 4,800 NIPSCO customers lost their power",
       "power was restored at around 10:00 p.m."
     ],
+    "evidence_en": {
+      "Over 4,800 NIPSCO customers lost their power": null,
+      "Two raccoons that caused extensive damage to a substation": null,
+      "power was restored at around 10:00 p.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -34,6 +40,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

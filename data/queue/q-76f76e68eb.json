@@ -5,6 +5,7 @@
       "published": "2023-12-15T06:08:00+00:00",
       "publisher": "The Owensboro Times",
       "title": "Squirrel helps OMU test new outage alert service",
+      "title_en": null,
       "url": "https://www.owensborotimes.com/news/2023/12/squirrel-helps-omu-test-new-outage-alert-service/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "by causing nearly 2,500 customers to temporarily lose service",
       "was caused by a squirrel"
     ],
+    "evidence_en": {
+      "by causing nearly 2,500 customers to temporarily lose service": null,
+      "was caused by a squirrel": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

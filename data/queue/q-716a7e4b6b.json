@@ -5,6 +5,7 @@
       "published": "2026-08-18T15:50:09Z",
       "publisher": "Shetland News",
       "title": "Geese hitting power line may have caused major outage",
+      "title_en": null,
       "url": "https://www.shetnews.co.uk/2026/08/18/geese-hitting-power-line-may/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "may have been responsible for 3,500 homes losing power in Shetland",
       "may have been caused by geese striking the overhead lines"
     ],
+    "evidence_en": {
+      "may have been caused by geese striking the overhead lines": null,
+      "may have been responsible for 3,500 homes losing power in Shetland": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "low_confidence"

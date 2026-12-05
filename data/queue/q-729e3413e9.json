@@ -5,6 +5,7 @@
       "published": "2026-12-02T01:03:10Z",
       "publisher": "portageonline.com",
       "title": "Rescheduled home move, associated power outages happening Tuesday and Wednesday",
+      "title_en": null,
       "url": "https://www.portageonline.com/articles/rescheduled-home-move-associated-power-outages-happening-tuesday-and-wednesday",
       "via": "rss"
     }
@@ -23,6 +24,11 @@
       "The outages are expected to be brief",
       "Crews will be working as quickly as possible to restore power."
     ],
+    "evidence_en": {
+      "Crews will be working as quickly as possible to restore power.": null,
+      "The outages are expected to be brief": null,
+      "the 27-foot tall home will require outages along the route from Winkler to Arden": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

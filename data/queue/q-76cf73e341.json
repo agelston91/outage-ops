@@ -5,6 +5,7 @@
       "published": "2021-06-10T12:39:00Z",
       "publisher": "CTV News",
       "title": "Power restored after major outage in Sudbury",
+      "title_en": null,
       "url": "https://www.ctvnews.ca/northern-ontario/article/power-restored-after-major-outage-in-sudbury/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a squirrel shorting a circuit which then also caused a problem in a transformer",
       "Watson said in an email 4,171 customers were affected"
     ],
+    "evidence_en": {
+      "Watson said in an email 4,171 customers were affected": null,
+      "a squirrel shorting a circuit which then also caused a problem in a transformer": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "hospital"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

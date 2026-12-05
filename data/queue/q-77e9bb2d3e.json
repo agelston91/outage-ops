@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/player/play/video/9.7448483",
+      "published": "2026-12-05T06:12:27Z",
+      "publisher": "cbc.ca",
+      "title": "A last minute power outage didn't stop holiday cheer and food bank donations in Corner Brook - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/player/play/video/9.7448483",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T20:44:44Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "date": "2026-12-05",
+    "date_basis": "published",
+    "evidence": [
+      "A last minute power outage didn't stop holiday cheer and food bank donations in…"
+    ],
+    "evidence_en": {
+      "A last minute power outage didn't stop holiday cheer and food bank donations in…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Corner Brook",
+      "country": "CA",
+      "region": "NL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5927969,
+        "lat": 48.95001,
+        "lon": -57.95202,
+        "name": "Corner Brook",
+        "population": 19316,
+        "region": "Newfoundland and Labrador"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5927969,
+      "lat": 48.95001,
+      "lon": -57.95202,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-77e9bb2d3e"
+}

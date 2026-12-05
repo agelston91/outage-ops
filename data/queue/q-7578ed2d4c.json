@@ -5,6 +5,7 @@
       "published": "2021-10-07T15:28:12.000Z",
       "publisher": "NewsBreak (WTAJ)",
       "title": "Power restored to thousands following hours-long outage in Altoona",
+      "title_en": null,
       "url": "https://www.newsbreak.com/news/2395886561152-power-restored-to-thousands-following-hours-long-outage-in-altoona",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.altoonamirror.com/news/local-news/2021/10/squirrel-causes-downtown-power-outage",
       "publisher": "Altoona Mirror",
       "title": "Squirrel causes downtown power outage",
+      "title_en": null,
       "url": "https://www.altoonamirror.com/news/local-news/2021/10/squirrel-causes-downtown-power-outage/",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "Penelec reported a squirrel broke through an animal guard at the Westfall Substation",
       "Over 5,000 customers in the city of Altoona were affected by the outage"
     ],
+    "evidence_en": {
+      "Over 5,000 customers in the city of Altoona were affected by the outage": null,
+      "Penelec reported a squirrel broke through an animal guard at the Westfall Substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2021-12-10T00:22:34+00:00",
       "publisher": "KTVZ",
       "title": "Squirrel causes outage: 1,800 CEC customers in SE Bend lose power for nearly an hour",
+      "title_en": null,
       "url": "https://ktvz.com/news/top-stories/2021/12/09/squirrel-causes-outage-1800-cec-customers-in-se-bend-lose-power-for-nearly-an-hour/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "About 1,800 Central Electric Cooperative members in southeast Bend lost power",
       "a wayward squirrel, which did not survive a transformer encounter"
     ],
+    "evidence_en": {
+      "About 1,800 Central Electric Cooperative members in southeast Bend lost power": null,
+      "a wayward squirrel, which did not survive a transformer encounter": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

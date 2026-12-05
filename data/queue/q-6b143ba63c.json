@@ -5,6 +5,7 @@
       "published": "2022-07-12T21:38:00Z",
       "publisher": "CTV News Vancouver Island",
       "title": "Bird crashing into wires caused power outage in downtown Victoria",
+      "title_en": null,
       "url": "https://www.ctvnews.ca/vancouver/vancouver-island/article/bird-crashing-into-wires-caused-power-outage-in-downtown-victoria/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "BC Hydro says a bird strike was the cause",
       "More than 1,800 customers lost power in downtown Victoria for about an hour"
     ],
+    "evidence_en": {
+      "BC Hydro says a bird strike was the cause": null,
+      "More than 1,800 customers lost power in downtown Victoria for about an hour": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

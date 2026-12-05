@@ -5,6 +5,7 @@
       "published": "2026-06-08T00:23:28.136Z",
       "publisher": "WSOC TV",
       "title": "Power restored after snake causes outage for over 4,000 customers in Statesville",
+      "title_en": null,
       "url": "https://www.wsoctv.com/news/local/over-4000-customers-lost-power-because-snake-statesville/MJFG2UGAS5FR5M3UTDL4AHNIP4/",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.thecooldown.com?p=727872",
       "publisher": "The Cool Down",
       "title": "Snake knocks out power to 4,500 in North Carolina after slithering into substation",
+      "title_en": null,
       "url": "https://www.thecooldown.com/?p=727872",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "4,500 customers lost power because of a snake",
       "a snake came into contact with equipment at a substation"
     ],
+    "evidence_en": {
+      "4,500 customers lost power because of a snake": null,
+      "a snake came into contact with equipment at a substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

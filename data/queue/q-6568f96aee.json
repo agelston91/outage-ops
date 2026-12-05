@@ -5,6 +5,7 @@
       "published": "2023-05-30T12:08:00+00:00",
       "publisher": "Santa Clara News Online",
       "title": "Santa Clara Power Outage Caused by Squirrels",
+      "title_en": null,
       "url": "https://santaclaranews.org/2023/05/30/santa-clara-power-outage-caused-by-squirrels/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2023-05-30",
       "publisher": "Boing Boing",
       "title": "Squirrels cause electricity outage in Silicon Valley city",
+      "title_en": null,
       "url": "https://boingboing.net/2023/05/30/squirrels-cause-electricity-outage-in-silicon-valley-city.html",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "squirrels chewed through an electric cable",
       "impacting approximately 3,840 customers"
     ],
+    "evidence_en": {
+      "impacting approximately 3,840 customers": null,
+      "squirrels chewed through an electric cable": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

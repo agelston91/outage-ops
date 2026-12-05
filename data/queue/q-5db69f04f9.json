@@ -5,6 +5,7 @@
       "published": "2022-04-19T04:01:00Z",
       "publisher": "CTVNews",
       "title": "Power restored in 3 Calgary neighbourhoods after brief outage",
+      "title_en": null,
       "url": "https://www.ctvnews.ca/calgary/article/power-restored-in-3-calgary-neighbourhoods-after-brief-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a couple of birds made contact with a high voltage wire",
       "Approximately 9,040 customers in New Brighton, Copperfield, and Mahogany were affected"
     ],
+    "evidence_en": {
+      "Approximately 9,040 customers in New Brighton, Copperfield, and Mahogany were affected": null,
+      "a couple of birds made contact with a high voltage wire": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

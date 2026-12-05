@@ -5,6 +5,7 @@
       "published": "2021-08-11T18:45:38+00:00",
       "publisher": "The Almanac",
       "title": "Squirrel knocks out power for more than 600 Portola Valley households this morning",
+      "title_en": null,
       "url": "https://www.almanacnews.com/news/2021/08/11/squirrel-knocks-out-power-for-more-than-600-portola-valley-households-this-morning/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "The cause: a squirrel, said Town Manager Jeremy Dennis.",
       "About 644 Portola Valley households are without power this morning"
     ],
+    "evidence_en": {
+      "About 644 Portola Valley households are without power this morning": null,
+      "The cause: a squirrel, said Town Manager Jeremy Dennis.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "library"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected"
   ],

@@ -5,6 +5,7 @@
       "published": "2026-03-09T17:24:53.34Z",
       "publisher": "WSMV",
       "title": "Squirrel caused power outage that impacted thousands in Nashville",
+      "title_en": null,
       "url": "https://www.wsmv.com/2026/03/09/squirrel-caused-power-outage-that-impacted-thousands-nashville/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "The crew found that a squirrel had tripped the breaker",
       "more than 3,600 people in Nashville’s Germantown were without power"
     ],
+    "evidence_en": {
+      "The crew found that a squirrel had tripped the breaker": null,
+      "more than 3,600 people in Nashville’s Germantown were without power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

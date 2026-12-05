@@ -5,6 +5,7 @@
       "published": "2026-07-03T22:23:10.742Z",
       "publisher": "WHSV",
       "title": "Snake causes power outage that left 6,500 people in the dark",
+      "title_en": null,
       "url": "https://www.whsv.com/2026/07/03/snake-causes-power-outage-that-left-6500-people-dark/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A snake was responsible for a power outage that left about 6,500 customers",
       "the outage lasted about two hours and 15 minutes"
     ],
+    "evidence_en": {
+      "A snake was responsible for a power outage that left about 6,500 customers": null,
+      "the outage lasted about two hours and 15 minutes": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_from_named_town",
     "runner_up"

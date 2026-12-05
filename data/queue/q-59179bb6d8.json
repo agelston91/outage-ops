@@ -5,6 +5,7 @@
       "published": "2026-09-07T15:01:08.000Z",
       "publisher": "KUTV",
       "title": "Thousands lose power in Bluffdale after rat causes electrical issue at substation",
+      "title_en": null,
       "url": "https://kutv.com/news/local/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://kutv.com/news/local/rat-causes-power-outage-for-thousands-in-bluffdale",
       "publisher": "KUTV",
       "title": "Rat causes power outage for thousands in Bluffdale",
+      "title_en": null,
       "url": "https://kutv.com/news/local/rat-causes-power-outage-for-thousands-in-bluffdale",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "More than 3,400 customers lost power in Salt Lake County early Monday morning",
       "after a rat came into contact with electrical equipment at a substation"
     ],
+    "evidence_en": {
+      "More than 3,400 customers lost power in Salt Lake County early Monday morning": null,
+      "after a rat came into contact with electrical equipment at a substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

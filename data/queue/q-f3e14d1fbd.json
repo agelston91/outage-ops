@@ -1,0 +1,94 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.niagarafallsreview.ca/news/canada/rankin-inlet-declares-state-of-emergency-over-power-outages/article_2e35e6f1-dba7-5ee7-9b28-fd5b5ea53df8.html",
+      "published": "2026-12-03T18:30:06Z",
+      "publisher": "niagarafallsreview.ca",
+      "title": "Rankin Inlet declares state of emergency over power outages - Niagara Falls Review",
+      "title_en": null,
+      "url": "https://www.niagarafallsreview.ca/news/canada/rankin-inlet-declares-state-of-emergency-over-power-outages/article_2e35e6f1-dba7-5ee7-9b28-fd5b5ea53df8.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://nunatsiaq.com/stories/article/rankin-inlet-declares-state-of-emergency-over-power-outages",
+      "published": "2026-12-03T20:08:42Z",
+      "publisher": "nunatsiaq.com",
+      "title": "Rankin Inlet declares state of emergency over power outages - Nunatsiaq News",
+      "title_en": null,
+      "url": "https://nunatsiaq.com/stories/article/rankin-inlet-declares-state-of-emergency-over-power-outages/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thecanadianpressnews.ca/business/nunavut-declares-state-of-emergency-in-rankin-inlet-over-power-outages/article_930fe312-a422-5cdd-b911-3922eaa98a1b.html",
+      "published": "2026-12-03T21:19:30Z",
+      "publisher": "thecanadianpressnews.ca",
+      "title": "Nunavut declares state of emergency in Rankin Inlet over power outages | Business News",
+      "title_en": null,
+      "url": "https://www.thecanadianpressnews.ca/business/nunavut-declares-state-of-emergency-in-rankin-inlet-over-power-outages/article_930fe312-a422-5cdd-b911-3922eaa98a1b.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T20:44:44Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.96,
+    "customers": null,
+    "date": "2026-11-27",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "residents have been struggling with power outages for nearly a week",
+      "The problems started Friday with a short power outage",
+      "Schools, offices, and many businesses remained closed."
+    ],
+    "evidence_en": {
+      "Schools, offices, and many businesses remained closed.": null,
+      "The problems started Friday with a short power outage": null,
+      "residents have been struggling with power outages for nearly a week": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rankin Inlet",
+      "country": "CA",
+      "region": "NU"
+    },
+    "targets": [
+      "school",
+      "government",
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6116548,
+        "lat": 62.80906,
+        "lon": -92.08534,
+        "name": "Rankin Inlet",
+        "population": 2975,
+        "region": "Nunavut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6116548,
+      "lat": 62.80906,
+      "lon": -92.08534,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f3e14d1fbd"
+}

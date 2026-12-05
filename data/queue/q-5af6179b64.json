@@ -5,6 +5,7 @@
       "published": "2025-05-14T09:50:45.058Z",
       "publisher": "KFVS12",
       "title": "Ameren: Animal causes thousands to lose power temporarily",
+      "title_en": null,
       "url": "https://www.kfvs12.com/2025/05/14/thousands-without-power-jackson-county/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a wayward animal caused the power outage that affected almost 7,000 customers",
       "the animal made electrical contact inside a substation early on May 14"
     ],
+    "evidence_en": {
+      "a wayward animal caused the power outage that affected almost 7,000 customers": null,
+      "the animal made electrical contact inside a substation early on May 14": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

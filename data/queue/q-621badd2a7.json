@@ -5,6 +5,7 @@
       "published": "2025-09-09T05:32:05.133Z",
       "publisher": "The Ten District",
       "title": "Squirrel Causes Widespread Power Outage in Downtown Jenks",
+      "title_en": null,
       "url": "https://www.thetendistrict.com/jenks/squirrel-causes-widespread-power-outage-in-downtown-jenks",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.newson6.com/story/6734da1fd315070859f5dfa6/power-restored-in-downtown-jenks-after-large-outage",
       "publisher": "News On 6",
       "title": "Power Restored In Downtown Jenks After Squirrel Causes Large Outage",
+      "title_en": null,
       "url": "https://www.newson6.com/story/6734da1fd315070859f5dfa6/power-restored-in-downtown-jenks-after-large-outage",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "a squirrel caused a significant power outage affecting approximately 3,000 customers",
       "a squirrel gained access to equipment at a Jenks substation"
     ],
+    "evidence_en": {
+      "a squirrel caused a significant power outage affecting approximately 3,000 customers": null,
+      "a squirrel gained access to equipment at a Jenks substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -40,6 +46,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

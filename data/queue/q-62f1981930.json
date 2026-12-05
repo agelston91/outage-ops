@@ -5,6 +5,7 @@
       "published": "2024-07-06T19:14:29.071Z",
       "publisher": "KCTV5",
       "title": "Snake causes power outage in Independence: ‘Critters occasionally get curious’",
+      "title_en": null,
       "url": "https://www.kctv5.com/2024/07/06/snake-causes-power-outage-independence-critters-occasionally-get-curious/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "it turned out the animal of interest in this case was a snake",
       "with around 1,400 customers affected"
     ],
+    "evidence_en": {
+      "it turned out the animal of interest in this case was a snake": null,
+      "with around 1,400 customers affected": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

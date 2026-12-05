@@ -5,6 +5,7 @@
       "published": "2024-09-24T13:15:50Z",
       "publisher": "12News Beaumont",
       "title": "2 BISD campuses dismiss early after squirrel causes power outage that left several thousand without power in Beaumont Tuesday morning",
+      "title_en": null,
       "url": "https://www.12newsnow.com/article/news/local/downed-transmission-line-leaves-several-thousand-without-power-in-beaumont-tuesday-morning/502-0d3df93c-ebba-45c7-9ddb-cc01bb2361b7",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A squirrel at an Entergy substation caused the outage",
       "2,940 remained without power"
     ],
+    "evidence_en": {
+      "2,940 remained without power": null,
+      "A squirrel at an Entergy substation caused the outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

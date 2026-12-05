@@ -5,6 +5,7 @@
       "published": "2022-05-27T16:38:27-10:00",
       "publisher": "Big Island Now",
       "title": "Early Morning Power Outage in Hilo Affects 2,700 Customers",
+      "title_en": null,
       "url": "https://bigislandnow.com/2022/05/27/early-morning-power-outage-in-hilo-affects-2700-customers/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Okinaka said a rat caught in equipment was to blame.",
       "affected 2,709 electric customers"
     ],
+    "evidence_en": {
+      "Okinaka said a rat caught in equipment was to blame.": null,
+      "affected 2,709 electric customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

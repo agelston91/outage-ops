@@ -5,6 +5,7 @@
       "published": "2024-02-02T01:52:00Z",
       "publisher": "CTV News Toronto",
       "title": "How did a raccoon knock out power for large swaths of downtown Toronto last night?",
+      "title_en": null,
       "url": "https://www.ctvnews.ca/toronto/article/how-did-a-raccoon-knock-out-power-for-large-swaths-of-downtown-toronto-last-night/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-02-02",
       "publisher": "CBC News",
       "title": "Raccoon blamed for outage that left thousands without power in Toronto",
+      "title_en": null,
       "url": "https://www.cbc.ca/lite/story/1.7102645",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2024-02-02T14:26:47-05:00",
       "publisher": "The Globe and Mail",
       "title": "Raccoon ‘perished’ after knocking out power to thousands in Toronto, Hydro One says",
+      "title_en": null,
       "url": "https://www.theglobeandmail.com/canada/article-raccoon-perished-after-knocking-out-power-to-thousands-in-toronto/",
       "via": "lead"
     },
@@ -29,6 +32,7 @@
       "published": "2024-02-02T20:01:19.843Z",
       "publisher": "CBC News",
       "title": "Raccoon responsible for knocking out power was dead when crews arrived, Hydro One says",
+      "title_en": null,
       "url": "https://www.cbc.ca/news/canada/toronto/raccoon-hydro-one-update-1.7103453",
       "via": "lead"
     }
@@ -46,6 +50,10 @@
       "A raccoon was behind the massive power outage",
       "knocked out electricity to some 7,000 customers in downtown Toronto"
     ],
+    "evidence_en": {
+      "A raccoon was behind the massive power outage": null,
+      "knocked out electricity to some 7,000 customers in downtown Toronto": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -57,6 +65,14 @@
       "rail"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

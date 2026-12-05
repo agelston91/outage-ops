@@ -15,20 +15,43 @@
       "title": "Power restored, again, in Rankin Inlet with no need for rotating blackouts, says Qulliq Energy - CBC",
       "url": "https://www.cbc.ca/news/canada/north/power-restored-again-in-rankin-inlet-with-no-need-for-rotating-blackouts-says-qulliq-energy-9.7445109",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ca.news.yahoo.com/state-emergency-declared-rankin-inlet-003526519.html",
+      "published": "2026-12-04T12:49:15Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "State of emergency declared in Rankin Inlet, Nunavut, over power outages",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/state-emergency-declared-rankin-inlet-003526519.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/canada/article/nunavut-declares-state-of-emergency-in-rankin-inlet-over-power-outages",
+      "published": "2026-12-04T20:27:19Z",
+      "publisher": "ctvnews.ca",
+      "title": "Nunavut declares state of emergency in Rankin Inlet over power outages - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/canada/article/nunavut-declares-state-of-emergency-in-rankin-inlet-over-power-outages/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-04T08:05:35Z",
   "extraction": {
     "cause": "unknown",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "customers": null,
-    "date": "2026-12-03",
-    "date_basis": "published",
+    "date": "2026-12-02",
+    "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Rankin Inlet, Nunavut, facing yet another power outage",
-      "Power restored, again, in Rankin Inlet with no need for rotating blackouts"
+      "a series of power outages that have left residents without heat for hours at…",
+      "The government of Nunavut has declared a state of emergency in Rankin Inlet",
+      "Rankin Inlet, Nunavut, facing yet another power outage"
     ],
+    "evidence_en": {
+      "The government of Nunavut has declared a state of emergency in Rankin Inlet": null,
+      "a series of power outages that have left residents without heat for hours at…": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -44,6 +67,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
     }
   ],
   "flags": [

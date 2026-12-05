@@ -5,6 +5,7 @@
       "published": "2026-11-29T03:59:42Z",
       "publisher": "Yahoo News (KHQ)",
       "title": "Pend Oreille power outage caused by turkey",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/articles/pend-oreille-power-outage-caused-035942849.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2026-11-29T01:42:44+00:00",
       "publisher": "Hyperlocal Loop",
       "title": "Pend Oreille PUD restores power after turkey disrupts Box Canyon substation",
+      "title_en": null,
       "url": "https://hyperlocalloop.com/pend-oreille-pud-restores-power-after-turkey-disrupts-box-canyon-substation/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "a turkey flew into \"a piece of equipment\" at the Box Canyon Substation",
       "caused a short circuit that temporarily disabled service for 39 customers"
     ],
+    "evidence_en": {
+      "a turkey flew into \"a piece of equipment\" at the Box Canyon Substation": null,
+      "caused a short circuit that temporarily disabled service for 39 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

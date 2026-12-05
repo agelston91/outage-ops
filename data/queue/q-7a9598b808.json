@@ -5,6 +5,7 @@
       "published": "2021-08-22T15:47:09.000Z",
       "publisher": "WTVC NewsChannel 9",
       "title": "Squirrel causes power outage at UTC",
+      "title_en": null,
       "url": "https://newschannel9.com/news/local/utc-investigating-campus-power-outage",
       "via": "lead"
     }
@@ -23,6 +24,11 @@
       "the outage happened around 8:40 am",
       "power was restored at 11:21 am"
     ],
+    "evidence_en": {
+      "a squirrel is to blame for a power outage on campus": null,
+      "power was restored at 11:21 am": null,
+      "the outage happened around 8:40 am": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -34,6 +40,14 @@
       "university"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

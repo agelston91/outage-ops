@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://tippahnews.com/mississippi-news/severe-storms-cause-4162-power-outages-in-central-mississippi",
+      "published": "2026-12-05T07:12:15Z",
+      "publisher": "tippahnews.com",
+      "title": "Severe storms cause 4162 power outages in Central Mississippi - Tippah News",
+      "title_en": null,
+      "url": "https://tippahnews.com/mississippi-news/severe-storms-cause-4162-power-outages-in-central-mississippi/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wjtv.com/weather/severe-weather/storms-cause-power-outages-in-central-mississippi",
+      "published": "2026-12-05T10:59:51Z",
+      "publisher": "wjtv.com",
+      "title": "Storms cause power outages in Central Mississippi - WJTV",
+      "title_en": null,
+      "url": "https://www.wjtv.com/weather/severe-weather/storms-cause-power-outages-in-central-mississippi/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T20:44:44Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 5906,
+    "date": "2026-12-04",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Severe storms caused power outages in Central Mississippi on December 4, 2026.",
+      "there were 5,906 power outages of 11:16 a.m.",
+      "The majority of the outages were reported in Hinds County."
+    ],
+    "evidence_en": {
+      "Severe storms caused power outages in Central Mississippi on December 4, 2026.": null,
+      "The majority of the outages were reported in Hinds County.": null,
+      "there were 5,906 power outages of 11:16 a.m.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Clinton",
+      "country": "US",
+      "region": "MS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4422133,
+        "lat": 32.34153,
+        "lon": -90.32176,
+        "name": "Clinton",
+        "population": 25254,
+        "region": "Mississippi"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4422133,
+      "lat": 32.34153,
+      "lon": -90.32176,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5926ae13a1"
+}

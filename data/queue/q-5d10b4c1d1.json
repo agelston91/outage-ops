@@ -5,6 +5,7 @@
       "published": "2026-04-21T15:16:47Z",
       "publisher": "Yahoo News Canada",
       "title": "Thousands in East Pierce lost power after raccoon gets into transmission line",
+      "title_en": null,
       "url": "https://ca.news.yahoo.com/thousands-east-pierce-lost-power-151647924.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2026-04-21T13:23:44.376Z",
       "publisher": "KIRO 7 News Seattle",
       "title": "More than 6,000 customers lose power across Sumner, Bonney Lake, Puyallup",
+      "title_en": null,
       "url": "https://www.kiro7.com/news/local/more-than-6000-customers-lose-power-across-sumner-bonney-lake-puyallup/UA54ZEYYENG2TPEJEISFEIC5LM/",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://mynorthwest.com/local/power-outage-sumner-bonney-lake/4230384",
       "publisher": "MyNorthwest",
       "title": "Raccoons cause power outage affecting more than 6,000 customers across Sumner, Bonney Lake, Puyallup",
+      "title_en": null,
       "url": "https://mynorthwest.com/local/power-outage-sumner-bonney-lake/4230384",
       "via": "lead"
     },
@@ -28,6 +31,7 @@
       "published": "2026-04-21T13:13:48.000Z",
       "publisher": "Ground News",
       "title": "Raccoons cause power outage affecting more than 6,000 customers across Sumner, Bonney Lake, Puyallup",
+      "title_en": null,
       "url": "https://ground.news/article/raccoons-cause-power-outage-affecting-more-than-6-000-customers-across-sumner-bonney-lake-puyallup",
       "via": "lead"
     }
@@ -45,6 +49,10 @@
       "a raccoon got into a transmission line connecting to a substation",
       "affecting 6,472 customers"
     ],
+    "evidence_en": {
+      "a raccoon got into a transmission line connecting to a substation": null,
+      "affecting 6,472 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -56,6 +64,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

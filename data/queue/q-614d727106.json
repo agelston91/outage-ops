@@ -5,6 +5,7 @@
       "published": "2021-09-10",
       "publisher": "NBC 26 Green Bay",
       "title": "Raccoon causes thousands of We Energies power outages",
+      "title_en": null,
       "url": "https://www.nbc26.com/news/local-news/we-energies-reporting-thousands-of-power-outages",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-09-10",
       "publisher": "TMJ4 News",
       "title": "Raccoon causes thousands of We Energies power outages in northeast Wisconsin",
+      "title_en": null,
       "url": "https://www.tmj4.com/news/local-news/raccoon-causes-thousands-of-we-energies-power-outages-in-northeast-wisconsin",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2021-09-10T10:20:03.828Z",
       "publisher": "WBAY",
       "title": "Raccoon responsible for power outage in Outagamie County",
+      "title_en": null,
       "url": "https://www.wbay.com/2021/09/10/we-energies-reports-thousands-customers-without-power/",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "caused by a raccoon that got into some equipment at a substation",
       "nearly 10,000 customers are out of service"
     ],
+    "evidence_en": {
+      "caused by a raccoon that got into some equipment at a substation": null,
+      "nearly 10,000 customers are out of service": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -49,6 +56,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_from_named_town"
   ],

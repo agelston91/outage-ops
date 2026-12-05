@@ -5,6 +5,7 @@
       "published": "2023-01-15T19:18:25.000Z",
       "publisher": "Daily Hive",
       "title": "Squirrel behind power outage that affected 9,000 North Vancouver customers",
+      "title_en": null,
       "url": "https://dailyhive.com/vancouver/squirrel-power-outage-north-vancouver-hydro",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://nsnews.com/local-news/north-vancouver-power-outage-caused-by-squirrel-6379694",
       "publisher": "North Shore News",
       "title": "North Vancouver power outage caused by squirrel",
+      "title_en": null,
       "url": "https://nsnews.com/local-news/north-vancouver-power-outage-caused-by-squirrel-6379694",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "crews then found a squirrel that managed to enter the substation",
       "knocked out power for more than 9,000 BC Hydro customers in North Vancouver"
     ],
+    "evidence_en": {
+      "crews then found a squirrel that managed to enter the substation": null,
+      "knocked out power for more than 9,000 BC Hydro customers in North Vancouver": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

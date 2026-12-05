@@ -5,6 +5,7 @@
       "published": "2026-12-02T04:28:03Z",
       "publisher": "centraloregondaily.com",
       "title": "Flooding, outages hit LA as storm sweeps Southern California. Updates | National/World",
+      "title_en": null,
       "url": "https://www.centraloregondaily.com/news/nation-world/flooding-outages-hit-la-as-storm-sweeps-southern-california-updates/article_3d274971-b624-5369-b4ad-f2989df5f19b.html",
       "via": "rss"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "Flooding, outages hit LA as storm sweeps Southern California"
     ],
+    "evidence_en": {
+      "Flooding, outages hit LA as storm sweeps Southern California": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -36,6 +40,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

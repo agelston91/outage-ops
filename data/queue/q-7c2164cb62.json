@@ -5,6 +5,7 @@
       "published": "2026-06-24T19:51:34.33Z",
       "publisher": "Primera Hora",
       "title": "Culebra provoca tremenda explosión y deja miles sin luz en Florida",
+      "title_en": "Snake causes huge explosion and leaves thousands without power in Florida",
       "url": "https://www.primerahora.com/noticias/puerto-rico/notas/culebra-provoca-tremenda-explosion-y-deja-miles-sin-luz-en-florida/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "había una culebra en un poste, casi encima de un transformador",
       "dejó sin luz a entre 5 o 6 mil abonados de LUMA Energy"
     ],
+    "evidence_en": {
+      "dejó sin luz a entre 5 o 6 mil abonados de LUMA Energy": "left between 5 or 6 thousand LUMA Energy customers without power",
+      "había una culebra en un poste, casi encima de un transformador": "there was a snake on a pole, almost on top of a transformer"
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +35,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

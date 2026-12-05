@@ -5,6 +5,7 @@
       "published": "2023-02-21T18:04:13Z",
       "publisher": "Point Pleasant Patch",
       "title": "'Animal Contact' Knocks Out Power To 1,900 In Point Pleasant, Bay Head",
+      "title_en": null,
       "url": "https://patch.com/new-jersey/pointpleasant/animal-contact-knocks-out-power-1-900-point-pleasant-bay-head",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "caused by \"animal contact at the substation,\"",
       "knocked out service to more than 1,900 homes and businesses"
     ],
+    "evidence_en": {
+      "caused by \"animal contact at the substation,\"": null,
+      "knocked out service to more than 1,900 homes and businesses": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2022-03-30T09:00:17+11:00",
       "publisher": "Shepparton News",
       "title": "News blog, March 30: Cockatoo leaves region in darkness; grassfire at Waranga Shores",
+      "title_en": null,
       "url": "https://www.sheppnews.com.au/news/news-blog-march-30-residents-left-without-power-a-two-year-olds-cancer-journey/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "caused by one culprit, a cockatoo",
       "the bird came into contact with electrical conductors"
     ],
+    "evidence_en": {
+      "caused by one culprit, a cockatoo": null,
+      "the bird came into contact with electrical conductors": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

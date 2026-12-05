@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cityofgp.com/city-services/service-updates/update-city-facilities-reopen-following-power-outage",
+      "published": "2026-12-04T23:01:59Z",
+      "publisher": "cityofgp.com",
+      "title": "UPDATE: City facilities reopen following power outage | City of Grande Prairie",
+      "title_en": null,
+      "url": "https://cityofgp.com/city-services/service-updates/update-city-facilities-reopen-following-power-outage",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-05T20:44:44Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "several City facilities are temporarily closed to the public due to a power outage",
+      "Power has been restored to Bonnetts Energy Centre, Keyera Place and Ernie Radbourne Pavilion."
+    ],
+    "evidence_en": {
+      "Power has been restored to Bonnetts Energy Centre, Keyera Place and Ernie Radbourne Pavilion.": null,
+      "several City facilities are temporarily closed to the public due to a power outage": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Grande Prairie",
+      "country": "CA",
+      "region": "AB"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5964347,
+        "lat": 55.16667,
+        "lon": -118.80271,
+        "name": "Grande Prairie",
+        "population": 70385,
+        "region": "Alberta"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5964347,
+      "lat": 55.16667,
+      "lon": -118.80271,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-80a31ab45a"
+}

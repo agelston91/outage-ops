@@ -5,6 +5,7 @@
       "published": "2025-06-24T14:19:20.000Z",
       "publisher": "KGAN (CBS 2 Iowa)",
       "title": "Animal causes power outage in North Liberty and Coralville, affecting 2,500 members",
+      "title_en": null,
       "url": "https://cbs2iowa.com/news/local/animal-causes-power-outage-in-north-liberty-and-coralville-affecting-2500-members-subsation-the-linn-county-rural-electric-cooperative-damage-to-breakers-rerouted-breif-interruption-repairs",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "caused by an animal at a substation, resulting in damage to breakers",
       "affecting approximately 2,500 members in the North Liberty and Coralville area"
     ],
+    "evidence_en": {
+      "affecting approximately 2,500 members in the North Liberty and Coralville area": null,
+      "caused by an animal at a substation, resulting in damage to breakers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

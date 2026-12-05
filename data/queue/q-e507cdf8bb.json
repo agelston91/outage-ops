@@ -15,6 +15,15 @@
       "title": "Power outages recur in Rankin Inlet amid generator failures and severe cold",
       "url": "https://arabcanadanews.ca/en/article/power-outages-recur-in-rankin-inlet-amid-generator-failures-and-severe-cold",
       "via": "rss"
+    },
+    {
+      "canonical": "https://nunatsiaq.com/stories/article/rankin-inlet-rolling-with-the-punches-during-power-outages",
+      "published": "2026-12-05T10:17:06Z",
+      "publisher": "nunatsiaq.com",
+      "title": "Rankin Inlet 'rolling with the punches' during power outages - Nunatsiaq News",
+      "title_en": null,
+      "url": "https://nunatsiaq.com/stories/article/rankin-inlet-rolling-with-the-punches-during-power-outages/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-03T19:14:33Z",
@@ -48,7 +57,9 @@
       "prison",
       "courthouse",
       "business",
-      "broadcast"
+      "broadcast",
+      "bank",
+      "retail"
     ]
   },
   "extractors": [
@@ -57,6 +68,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
     }
   ],
   "flags": [],

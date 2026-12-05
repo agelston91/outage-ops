@@ -5,6 +5,7 @@
       "published": "2025-05-20T21:35:57+12:00",
       "publisher": "RNZ",
       "title": "Power outage on Kāpiti Coast affects nearly 30,000 properties",
+      "title_en": null,
       "url": "https://www.rnz.co.nz/news/national/561567/power-outage-on-kapiti-coast-affects-nearly-30-000-properties",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Transpower said it was likely the outage was caused by birds.",
       "cut supply to the Electra network for about 15 minutes"
     ],
+    "evidence_en": {
+      "Transpower said it was likely the outage was caused by birds.": null,
+      "cut supply to the Electra network for about 15 minutes": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +35,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "geocode_low"

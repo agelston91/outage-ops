@@ -5,6 +5,7 @@
       "published": "2021-06-18T10:14:39.000Z",
       "publisher": "KPEL 96.5",
       "title": "Squirrel Causes Major Power Outage In Lafayette",
+      "title_en": null,
       "url": "https://kpel965.com/squirrel-causes-major-power-outage-in-lafayette/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-06-18T10:14:39.000Z",
       "publisher": "99.9 KTDY",
       "title": "Squirrel Causes Major Power Outage In Lafayette",
+      "title_en": null,
       "url": "https://999ktdy.com/squirrel-causes-major-power-outage-in-lafayette/",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2021-06-17",
       "publisher": "KATC",
       "title": "Thousands of LUS customers lose power Thursday after shortage involving squirrel",
+      "title_en": null,
       "url": "https://www.katc.com/news/lafayette-parish/thousands-of-lus-customers-lose-power-thursday-after-shortage-involving-squirrel",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "a squirrel shorted out a distribution bus",
       "The power was restored to the area about 40 minutes after the incident occurred."
     ],
+    "evidence_en": {
+      "The power was restored to the area about 40 minutes after the incident occurred.": null,
+      "a squirrel shorted out a distribution bus": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

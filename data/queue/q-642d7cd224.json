@@ -5,6 +5,7 @@
       "published": "2025-09-05T12:56:19+12:00",
       "publisher": "RNZ",
       "title": "Power cut for some Auckland households",
+      "title_en": null,
       "url": "https://www.rnz.co.nz/news/business/572148/power-cut-for-some-auckland-households",
       "via": "lead"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "attributed to damage to power lines caused by a bird"
     ],
+    "evidence_en": {
+      "attributed to damage to power lines caused by a bird": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +34,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

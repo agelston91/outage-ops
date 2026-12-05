@@ -5,6 +5,7 @@
       "published": "2024-04-25T12:26:38.456Z",
       "publisher": "Dakota News Now",
       "title": "Update: Power outages in southeastern South Dakota caused by animal contact",
+      "title_en": null,
       "url": "https://www.dakotanewsnow.com/2024/04/25/power-outages-reported-southeastern-south-dakota/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the cause of the outage was an animal contact getting into electrical equipment",
       "8,483 customers were affected"
     ],
+    "evidence_en": {
+      "8,483 customers were affected": null,
+      "the cause of the outage was an animal contact getting into electrical equipment": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [
