@@ -23,12 +23,19 @@
   "sources": [
     {
       "archive": {
-        "status": "B"
+        "checked": "2026-12-05T01:35:50Z",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20170713162945/http://www.wrganews.com/common/page.php?id=106561&is_corp=1"
       },
       "publisher": "wrganews.com",
       "url": "http://www.wrganews.com/common/page.php?id=106561&is_corp=1"
     },
     {
+      "archive": {
+        "checked": "2026-12-05T01:35:55Z",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20170919055626/http://johndruckenmiller.com/blog/2017/07/13/wrga-thursday-morning-power-outage-caused-by-squirrel-power-now-restored-local-radio-stations-working-to-get-back-on-air/"
+      },
       "publisher": "johndruckenmiller.com",
       "url": "http://johndruckenmiller.com/blog/2017/07/13/wrga-thursday-morning-power-outage-caused-by-squirrel-power-now-restored-local-radio-stations-working-to-get-back-on-air/"
     }

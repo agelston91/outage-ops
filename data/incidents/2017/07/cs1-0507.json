@@ -23,12 +23,19 @@
   "sources": [
     {
       "archive": {
-        "status": "B"
+        "checked": "2026-12-05T01:36:19Z",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20261205013601/http://www.theindependent.com/news/local/ravenna-loses-power-tuesday-afternoon/article_0070b10e-6680-11e7-bf56-3bbdd21c63de.html"
       },
       "publisher": "theindependent.com",
       "url": "http://www.theindependent.com/news/local/ravenna-loses-power-tuesday-afternoon/article_0070b10e-6680-11e7-bf56-3bbdd21c63de.html"
     },
     {
+      "archive": {
+        "checked": "2026-12-05T01:36:45Z",
+        "status": "Y",
+        "url": "https://web.archive.org/web/20261205013625/http://www.kearneyhub.com/news/local/bird-cause-for-power-outage-in-ravenna/article_49fdcc74-d947-5300-82e2-d61bcd6ceb98.html"
+      },
       "publisher": "kearneyhub.com",
       "url": "http://www.kearneyhub.com/news/local/bird-cause-for-power-outage-in-ravenna/article_49fdcc74-d947-5300-82e2-d61bcd6ceb98.html"
     }
