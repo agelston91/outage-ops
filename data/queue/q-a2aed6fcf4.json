@@ -5,6 +5,7 @@
       "published": "2022-10-19T14:44:29.560Z",
       "publisher": "WHIO",
       "title": "UPDATE: Power restored to AES Ohio customers after ‘animal’ causes outages",
+      "title_en": null,
       "url": "https://www.whio.com/news/local/over-5000-without-power-montgomery-county/4ZIAHBBRIVCWZPVLZAFQ5OPKR4/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-10-19T14:42:46Z",
       "publisher": "Yahoo News (WHIO)",
       "title": "UPDATE: Power restored to AES Ohio customers after ‘animal’ causes outages",
+      "title_en": null,
       "url": "https://news.yahoo.com/over-5-000-without-power-133431529.html",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "caused by an “animal” at a substation in Englewood",
       "5,311 customers are without power as of 9:30 a.m."
     ],
+    "evidence_en": {
+      "5,311 customers are without power as of 9:30 a.m.": null,
+      "caused by an “animal” at a substation in Englewood": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2023-11-16",
       "publisher": "Columbia Basin Herald",
       "title": "Bird likely cause of Moses Lake outage",
+      "title_en": null,
       "url": "https://columbiabasinherald.com/news/2023/nov/16/bird-likely-cause-of-moses-lake-outage",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A bird touched an energized component in the (Wheeler substation)",
       "lasted about two hours Thursday morning"
     ],
+    "evidence_en": {
+      "A bird touched an energized component in the (Wheeler substation)": null,
+      "lasted about two hours Thursday morning": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

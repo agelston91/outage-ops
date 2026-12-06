@@ -5,6 +5,7 @@
       "published": "2025-10-06T03:05:52.83Z",
       "publisher": "Action News 5 (WMC)",
       "title": "Raccoon to blame for massive MLGW outage in Southeast Memphis",
+      "title_en": null,
       "url": "https://www.actionnews5.com/2025/10/06/raccoon-blame-massive-mlgw-outage-southeast-memphis/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-10-06T09:45:00-05:00",
       "publisher": "FOX13 Memphis",
       "title": "Raccoon identified as culprit in MLGW power outage that left 7.5K customers in the dark",
+      "title_en": null,
       "url": "https://www.fox13memphis.com/news/over-7-500-mlgw-customers-without-power/article_949524cf-7f1f-4d1f-a0bb-6c6f6a230587.html",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "A raccoon is to blame for a major power outage",
       "Power was fully restored by 11:19 p.m. on Sunday."
     ],
+    "evidence_en": {
+      "A raccoon is to blame for a major power outage": null,
+      "Power was fully restored by 11:19 p.m. on Sunday.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

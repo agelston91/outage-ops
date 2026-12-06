@@ -5,6 +5,7 @@
       "published": "2021-01-28T18:17:13+00:00",
       "publisher": "Shannonside.ie",
       "title": "Birdlife collision caused Longford electricity disruption",
+      "title_en": null,
       "url": "https://www.shannonside.ie/news/birdlife-collision-power-lines-electricity-175632",
       "via": "lead"
     }
@@ -23,6 +24,11 @@
       "The outage initially impacted on 1,600 homes, farms and businesses",
       "tripped this afternoon at 3:35 pm"
     ],
+    "evidence_en": {
+      "The outage initially impacted on 1,600 homes, farms and businesses": null,
+      "caused by a bird strike on power lines between Longford and Ballinalee": null,
+      "tripped this afternoon at 3:35 pm": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +39,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

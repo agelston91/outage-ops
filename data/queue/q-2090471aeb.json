@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.lanouvelle.net/faits-divers/un-arbre-en-cause-dans-une-panne-de-courant",
+      "published": "2026-12-05T13:09:01Z",
+      "publisher": "lanouvelle.net",
+      "title": "Un arbre en cause dans une panne de courant - La Nouvelle Union",
+      "title_en": "A tree blamed for a power outage - La Nouvelle Union",
+      "url": "https://www.lanouvelle.net/faits-divers/un-arbre-en-cause-dans-une-panne-de-courant/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-06T07:54:24Z",
+  "extraction": {
+    "agent": "tree",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 1142,
+    "date": "2026-12-05",
+    "date_basis": "published",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Un arbre sur des fils électriques sur la route Pouliot",
+      "a causé une panne de courant pour 1142 adresses",
+      "La situation touche l’Hôtel-Dieu d’Arthabaska."
+    ],
+    "evidence_en": {
+      "La situation touche l’Hôtel-Dieu d’Arthabaska.": "The situation affects the Hôtel-Dieu d'Arthabaska.",
+      "Un arbre sur des fils électriques sur la route Pouliot": "A tree on power lines on Pouliot road",
+      "a causé une panne de courant pour 1142 adresses": "caused a power outage for 1,142 addresses"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Saint-Christophe-d'Arthabaska",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": [
+      "hospital"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 13732488,
+        "lat": 46.03416,
+        "lon": -71.94011,
+        "name": "Saint-Christophe-d'Arthabaska",
+        "population": 3021,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 13732488,
+      "lat": 46.03416,
+      "lon": -71.94011,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2090471aeb"
+}

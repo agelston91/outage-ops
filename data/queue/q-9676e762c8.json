@@ -5,6 +5,7 @@
       "published": "2025-08-11T10:00:00Z",
       "publisher": "WJXT (News4JAX)",
       "title": "Owl caused power outage at Ribault High School, JEA says",
+      "title_en": null,
       "url": "https://www.news4jax.com/news/local/2025/08/11/watch-news4jax-captures-video-of-power-line-sparking-flashing-before-power-outage-at-ribault-high-school/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "an owl caused the outage",
       "power had been fully restored"
     ],
+    "evidence_en": {
+      "an owl caused the outage": null,
+      "power had been fully restored": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

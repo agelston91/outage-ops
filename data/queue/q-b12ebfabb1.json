@@ -5,6 +5,7 @@
       "published": "2022-03-09T23:35:26Z",
       "publisher": "WWL-TV",
       "title": "Bird in electrical equipment knocks out power to 10,000",
+      "title_en": null,
       "url": "https://www.wwltv.com/article/news/local/orleans/bird-in-electrical-equipment-knocks-out-power-to-10000/289-cd69a534-1db8-4364-a078-94fd12adbe43",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-03-09T16:48:31.468Z",
       "publisher": "FOX 8 WVUE",
       "title": "‘Animal damage’ causes city power outages Wednesday morning, Entergy spokesperson says",
+      "title_en": null,
       "url": "https://www.fox8live.com/2022/03/09/animal-damage-cause-power-outages-wednesday-morning-spokesperson-says/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "an animal, believed to be a bird, caused a power outage",
       "9,800 Entergy New Orleans customers who lost power"
     ],
+    "evidence_en": {
+      "9,800 Entergy New Orleans customers who lost power": null,
+      "an animal, believed to be a bird, caused a power outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -42,6 +48,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected"
   ],

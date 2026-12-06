@@ -5,6 +5,7 @@
       "published": "2024-05-22T23:35:33Z",
       "publisher": "Yahoo News (KOIN)",
       "title": "Pacific Power outage that impacted 33K customers caused by beaver chewing through tree",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/pacific-power-reports-outage-impacting-233533968.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-05-23T17:29:47-07:00",
       "publisher": "The Daily Chronicle",
       "title": "Beaver causes power outage in Portland, overcoming safeguards against 'wildlife interference'",
+      "title_en": null,
       "url": "https://chronline.com/stories/beaver-causes-power-outage-in-portland-overcoming-safeguards-against-wildlife-interference,340861",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "The beaver chewed through a tree that made contact with a transmission line",
       "left more than 33,000 people without power Wednesday afternoon"
     ],
+    "evidence_en": {
+      "The beaver chewed through a tree that made contact with a transmission line": null,
+      "left more than 33,000 people without power Wednesday afternoon": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

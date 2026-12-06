@@ -5,6 +5,7 @@
       "published": "2021-09-13T04:48:00+00:00",
       "publisher": "Lookout Santa Cruz",
       "title": "PG&E sheds light on Ben Lomond power outage, what was tripping the ‘fast trip’ tech: It was squirrels",
+      "title_en": null,
       "url": "https://lookout.co/pge-ben-lomond-power-outages-squirrels-customers-without-power/story",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "squirrels biting or touching a line triggered the new “fast trip” mechanism",
       "Over 3,000 customers in the San Lorenzo Valley had no power"
     ],
+    "evidence_en": {
+      "Over 3,000 customers in the San Lorenzo Valley had no power": null,
+      "squirrels biting or touching a line triggered the new “fast trip” mechanism": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

@@ -5,6 +5,7 @@
       "published": "2021-07-19T14:08:00Z",
       "publisher": "WDSU",
       "title": "Majority of power restored to New Orleans Entergy customers after animal entered Derbigny substation",
+      "title_en": null,
       "url": "https://www.wdsu.com/article/more-than-8000-people-without-power-in-multiple-neighborhoods-across-new-orleans/37065893",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-07-19",
       "publisher": "FOX 8 WVUE",
       "title": "Majority of power restored after animal came into contact with equipment",
+      "title_en": null,
       "url": "https://www.fox8live.com/2021/07/19/6700-entergy-customers-without-power-after-animal-came-into-contact-with-equipment/",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2021-07-19T20:29:00Z",
       "publisher": "News Talk 99.5 WRNO",
       "title": "Entergy New Orleans Says Monday Power Outage Due To Animal In Substation",
+      "title_en": null,
       "url": "https://wrno.iheart.com/content/2021-07-19-entergy-new-orleans-says-monday-power-outage-due-to-animal-in-substation/",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "an animal got into the Derbigny substation, causing the outage",
       "At its highest, more than 8,000 customers were without power."
     ],
+    "evidence_en": {
+      "At its highest, more than 8,000 customers were without power.": null,
+      "an animal got into the Derbigny substation, causing the outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

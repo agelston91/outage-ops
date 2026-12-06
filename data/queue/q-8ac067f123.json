@@ -5,6 +5,7 @@
       "published": "2024-08-15T18:01:07+09:00",
       "publisher": "The Asia Business Daily",
       "title": "Power Outage Hits 1,000 Apartment Units After Crow Collides with Utility Pole Amid Heatwave",
+      "title_en": null,
       "url": "https://view.asiae.co.kr/en/article/2024081517583253024",
       "via": "lead"
     }
@@ -23,6 +24,11 @@
       "about 1,000 households in four apartment buildings in the Oryu-dong area",
       "Power supply was restored at around 11:19 a.m. the same day"
     ],
+    "evidence_en": {
+      "Power supply was restored at around 11:19 a.m. the same day": null,
+      "a crow made contact with a utility pole near an officetel in Guro-gu": null,
+      "about 1,000 households in four apartment buildings in the Oryu-dong area": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -32,6 +38,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_from_named_town"
   ],

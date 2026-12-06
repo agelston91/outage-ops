@@ -5,6 +5,7 @@
       "published": "2025-12-11",
       "publisher": "KMVT",
       "title": "Squirrel causes power outage for more than 8,300 Twin Falls residents",
+      "title_en": null,
       "url": "https://www.kmvt.com/news/2025/12/11/squirrel-causes-power-outage-more-than-8300-twin-falls-residents",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-12-10T17:03:49.000Z",
       "publisher": "KOOL 96.5",
       "title": "Twin Falls Power Outage Affecting 8,300 Homes and Businesses. When Will It Be Back?",
+      "title_en": null,
       "url": "https://kool965.com/twin-falls-power-outage-december-10/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "One of our friendly woodland creatures got inside a substation",
       "More than 8,300 Twin Falls businesses and homes experienced a power outage Wednesday"
     ],
+    "evidence_en": {
+      "More than 8,300 Twin Falls businesses and homes experienced a power outage Wednesday": null,
+      "One of our friendly woodland creatures got inside a substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -41,6 +47,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

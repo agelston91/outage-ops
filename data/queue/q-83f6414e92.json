@@ -5,6 +5,7 @@
       "published": "2024-08-21T16:20:55Z",
       "publisher": "Yahoo News (WBTW)",
       "title": "‘Took out the whole thing’: Squirrel blamed for outage that left more than 6,600 without power in Garden City, Murrells Inlet areas",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/more-6-600-without-power-162055740.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A squirrel got into the substation and took out the whole thing",
       "more than 6,600 Santee Cooper customers"
     ],
+    "evidence_en": {
+      "A squirrel got into the substation and took out the whole thing": null,
+      "more than 6,600 Santee Cooper customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

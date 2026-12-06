@@ -5,6 +5,7 @@
       "published": "2021-03-30T22:15:21Z",
       "publisher": "Otago Daily Times",
       "title": "Birds blow fuses, put power out in Te Anau",
+      "title_en": null,
       "url": "https://www.odt.co.nz/news/southland/birds-blow-fuses-put-power-out-in-te-anau-jynrnzvh",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-03-31T15:30:21Z",
       "publisher": "Otago Daily Times",
       "title": "Stickybeaks cut electricity",
+      "title_en": null,
       "url": "https://www.odt.co.nz/news/southland/stickybeaks-cut-electricity-bx0w4fa1",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "a pair of birds which \"tampered with\" network equipment, causing two fuses to blow",
       "The outage affected 25 customers for about an hour."
     ],
+    "evidence_en": {
+      "The outage affected 25 customers for about an hour.": null,
+      "a pair of birds which \"tampered with\" network equipment, causing two fuses to blow": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

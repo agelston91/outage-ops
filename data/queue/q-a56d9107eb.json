@@ -5,6 +5,7 @@
       "published": "2024-05-15T18:50:47+00:00",
       "publisher": "CFJC Today Kamloops",
       "title": "Power restored after squirrel causes outage affecting thousands: Toronto Hydro",
+      "title_en": null,
       "url": "https://cfjctoday.com/2024/05/15/power-restored-after-squirrel-causes-outage-affecting-thousands-toronto-hydro/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-05-15",
       "publisher": "CBC News",
       "title": "Power restored after squirrel sparks Toronto outage",
+      "title_en": null,
       "url": "https://amp.cbc.ca/lite/story/1.7204934",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://globalnews.ca/video/10499101/power-restored-to-thousands-in-toronto-after-squirrel-knocks-out-power",
       "publisher": "Global News",
       "title": "Power restored to thousands in Toronto after squirrel knocks out power",
+      "title_en": null,
       "url": "https://globalnews.ca/video/10499101/power-restored-to-thousands-in-toronto-after-squirrel-knocks-out-power/",
       "via": "lead"
     }
@@ -37,6 +40,10 @@
       "when the animal came into contact with power equipment",
       "about 6,500 customers were affected"
     ],
+    "evidence_en": {
+      "about 6,500 customers were affected": null,
+      "when the animal came into contact with power equipment": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -46,6 +53,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

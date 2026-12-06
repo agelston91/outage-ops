@@ -5,6 +5,7 @@
       "published": "2026-12-03T22:52:06Z",
       "publisher": "kutv.com",
       "title": "Thousands lose power in Bluffdale after rat causes electrical issue at substation - KUTV",
+      "title_en": null,
       "url": "https://kutv.com/newsletter-daily/gallery/thousands-lose-power-in-bluffdale-after-rat-causes-electrical-issue-at-substation",
       "via": "rss"
     }
@@ -20,6 +21,9 @@
     "evidence": [
       "Thousands lose power in Bluffdale after rat causes electrical issue at substation"
     ],
+    "evidence_en": {
+      "Thousands lose power in Bluffdale after rat causes electrical issue at substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -35,6 +39,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

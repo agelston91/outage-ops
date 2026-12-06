@@ -5,6 +5,7 @@
       "published": "2026-07-16T13:58:49.236Z",
       "publisher": "WITN",
       "title": "Squirrel causes thousands of GUC customers in Pitt County to lose power",
+      "title_en": null,
       "url": "https://www.witn.com/2026/07/16/power-out-thousands-guc-customers-pitt-county/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2026-07-16T16:09:16+00:00",
       "publisher": "WNCT via AOL",
       "title": "Squirrel causes brief power outage in Pitt County area",
+      "title_en": null,
       "url": "https://www.aol.com/articles/squirrel-causes-brief-power-outage-160916000.html",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "A squirrel this morning caused thousands of Greenville Utilities customers to lose power",
       "7,813 homes and businesses lost power around 9:30 a.m."
     ],
+    "evidence_en": {
+      "7,813 homes and businesses lost power around 9:30 a.m.": null,
+      "A squirrel this morning caused thousands of Greenville Utilities customers to lose power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

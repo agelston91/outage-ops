@@ -5,6 +5,7 @@
       "published": "2024-05-06T09:02:59Z",
       "publisher": "Times Union",
       "title": "Animal in substation likely caused outages in Saratoga, Washington counties",
+      "title_en": null,
       "url": "https://www.timesunion.com/news/article/power-outages-reported-saratoga-county-19441165.php",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A small animal getting into a substation is to blame for damage",
       "the creature is the likely culprit for the trouble at the substation"
     ],
+    "evidence_en": {
+      "A small animal getting into a substation is to blame for damage": null,
+      "the creature is the likely culprit for the trouble at the substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected"
   ],

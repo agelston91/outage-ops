@@ -4,6 +4,7 @@
       "canonical": "https://newjersey.news12.com/jcpl-squirrel-causes-power-outage-in-monmouth-county-for-2nd-time-in-as-many-months",
       "publisher": "News 12 New Jersey",
       "title": "JCP&L: Squirrel causes power outage in Monmouth County for 2nd time in as many months",
+      "title_en": null,
       "url": "https://newjersey.news12.com/jcpl-squirrel-causes-power-outage-in-monmouth-county-for-2nd-time-in-as-many-months",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "published": "2024-10-18T16:41:12+00:00",
       "publisher": "Business Insurance",
       "title": "Curious squirrel culprit in latest power outage, again",
+      "title_en": null,
       "url": "https://www.businessinsurance.com/curious-squirrel-culprit-in-latest-power-outage-again/",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "About 13,000 customers were left in the dark on Thursday in Monmouth County",
       "the squirrel left a blown insulator and a damaged disc"
     ],
+    "evidence_en": {
+      "About 13,000 customers were left in the dark on Thursday in Monmouth County": null,
+      "the squirrel left a blown insulator and a damaged disc": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

@@ -5,6 +5,7 @@
       "published": "2026-12-02T13:36:39Z",
       "publisher": "yahoo.com",
       "title": "Kyiv electricity operator's website hacked amid widespread power outage - Yahoo",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/world/articles/kyiv-electricity-operators-website-hacked-130814367.html",
       "via": "rss"
     }
@@ -22,6 +23,11 @@
       "emergency outages were in effect in Kyiv, Kyiv Oblast, and Kharkiv Oblast",
       "following a massive Russian daytime attack on the capital on Dec. 1"
     ],
+    "evidence_en": {
+      "emergency outages were in effect in Kyiv, Kyiv Oblast, and Kharkiv Oblast": null,
+      "energy crews in Kyiv work around the clock to deal with widespread power cuts": null,
+      "following a massive Russian daytime attack on the capital on Dec. 1": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

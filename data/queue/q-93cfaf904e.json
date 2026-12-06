@@ -5,6 +5,7 @@
       "published": "2025-07-24T14:46:18.302Z",
       "publisher": "Metro Puerto Rico",
       "title": "Miles se quedan sin luz por culpa de una culebra en Manatí",
+      "title_en": "Thousands lose power because of a snake in Manatí",
       "url": "https://www.metro.pr/noticias/2025/07/24/miles-se-quedan-sin-luz-por-culpa-de-una-culebra-en-manati/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "una culebra en una subestación de LUMA Energy",
       "alrededor de ocho mil clientes se quedaron sin servicio"
     ],
+    "evidence_en": {
+      "alrededor de ocho mil clientes se quedaron sin servicio": "around eight thousand customers were left without service",
+      "una culebra en una subestación de LUMA Energy": "a snake in a LUMA Energy substation"
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +35,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

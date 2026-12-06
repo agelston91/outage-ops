@@ -5,6 +5,7 @@
       "published": "2026-01-22T17:45:05Z",
       "publisher": "DC News Now (via Yahoo News)",
       "title": "Squirrel causes power outage in Arlington County for thousands of customers",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/articles/squirrel-causes-power-outage-arlington-174505625.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a squirrel got into the equipment",
       "more than 2,800 customers were impacted"
     ],
+    "evidence_en": {
+      "a squirrel got into the equipment": null,
+      "more than 2,800 customers were impacted": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

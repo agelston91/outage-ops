@@ -5,6 +5,7 @@
       "published": "2025-02-10",
       "publisher": "Daily Mirror (Sri Lanka)",
       "title": "Even a monkey can cause an islandwide blackout to Sri Lanka's outdated grid",
+      "title_en": null,
       "url": "https://www.dailymirror.lk/breaking-news/Even-a-monkey-can-cause-an-islandwide-blackout-to-Sri-Lanka-s-outdated-grid/108-302042",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-02-10T13:57:01-05:00",
       "publisher": "Popular Science",
       "title": "Fighting monkeys cause nationwide blackout in Sri Lanka",
+      "title_en": null,
       "url": "https://www.popsci.com/environment/sri-lanka-monkey-blackout/",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://www.aa.com.tr/en/energy/general/monkey-triggers-nationwide-power-outage-in-sri-lanka/47407",
       "publisher": "Anadolu Agency",
       "title": "Monkey triggers nationwide power outage in Sri Lanka",
+      "title_en": null,
       "url": "https://www.aa.com.tr/en/energy/general/monkey-triggers-nationwide-power-outage-in-sri-lanka/47407",
       "via": "lead"
     },
@@ -28,6 +31,7 @@
       "published": "2025-02-10",
       "publisher": "UPI",
       "title": "Sri Lanka blackout blamed on monkey",
+      "title_en": null,
       "url": "https://www.upi.com/Odd_News/2025/02/10/srilanka-blackout-monkey-Colombo-Sri-Lanka/5501739212048/",
       "via": "lead"
     }
@@ -46,6 +50,11 @@
       "an islandwide power outage hit the districts at around 10.45 am",
       "fully restored power by 9.45 p.m."
     ],
+    "evidence_en": {
+      "A monkey has come into contact with our grid transformer": null,
+      "an islandwide power outage hit the districts at around 10.45 am": null,
+      "fully restored power by 9.45 p.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -54,6 +63,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

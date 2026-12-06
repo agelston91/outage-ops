@@ -5,6 +5,7 @@
       "published": "2020-12-17T22:59:00Z",
       "publisher": "ITV News",
       "title": "Roosting starlings behind mysterious power cuts in Scottish village",
+      "title_en": null,
       "url": "https://www.itv.com/news/2020-12-17/roosting-starlings-behind-mysterious-power-cuts-in-scottish-village",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2020-12-17T13:25:51+00:00",
       "publisher": "STV News",
       "title": "Mystery power cuts caused by spectacular 'dancing' starlings",
+      "title_en": null,
       "url": "https://news.stv.tv/east-central/mystery-power-cuts-caused-by-spectacular-dancing-starlings",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2020-12-17",
       "publisher": "SP Energy Networks",
       "title": "Starling murmurings cause power trips",
+      "title_en": null,
       "url": "https://www.spenergynetworks.co.uk/news/pages/move_over_starling.aspx",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "Electricity in approximately 50 homes in Airth, near Falkirk, cut off briefly",
       "thousands of starlings unsettling the cables"
     ],
+    "evidence_en": {
+      "Electricity in approximately 50 homes in Airth, near Falkirk, cut off briefly": null,
+      "thousands of starlings unsettling the cables": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

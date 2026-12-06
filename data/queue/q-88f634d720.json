@@ -5,6 +5,7 @@
       "published": "2023-10-12T16:48:10+00:00",
       "publisher": "KTVZ",
       "title": "Squirrel in Bend substation causes power outage that affected 18,000 Pacific Power customers, many for hours",
+      "title_en": null,
       "url": "https://ktvz.com/news/accidents-crashes/2023/10/12/squirrel-in-bend-substation-causes-power-outage-that-affected-18000-pacific-power-customers-many-for-hours/",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://bendbulletin.com?p=495331",
       "publisher": "The Bulletin",
       "title": "Squirrel causes Pacific Power outage throughout Bend",
+      "title_en": null,
       "url": "https://bendbulletin.com/?p=495331",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "A squirrel at the downtown Bend Pacific Power substation caused a large power outage",
       "affecting more than 18,000 customers, some for several hours"
     ],
+    "evidence_en": {
+      "A squirrel at the downtown Bend Pacific Power substation caused a large power outage": null,
+      "affecting more than 18,000 customers, some for several hours": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -43,6 +49,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected"
   ],

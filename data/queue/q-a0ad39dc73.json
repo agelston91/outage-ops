@@ -5,6 +5,7 @@
       "published": "2023-06-09T00:30:45+00:00",
       "publisher": "INthehammer",
       "title": "Update: Over 2500 businesses and homes face power outage in Hamilton",
+      "title_en": null,
       "url": "https://hamilton.insauga.com/over-2500-business-and-homes-face-power-outage-in-hamilton/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "The cause for this disruption was due to animal contact.",
       "impacted 2,598 homes and businesses according to Alectra Utilities"
     ],
+    "evidence_en": {
+      "The cause for this disruption was due to animal contact.": null,
+      "impacted 2,598 homes and businesses according to Alectra Utilities": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

@@ -5,6 +5,7 @@
       "published": "2026-12-02T03:41:28Z",
       "publisher": "ctinsider.com",
       "title": "Connecticut power outages mostly restored after high winds - CT Insider",
+      "title_en": null,
       "url": "https://www.ctinsider.com/news/article/ct-power-outages-monday-wind-22557523.php",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-02T15:28:04Z",
       "publisher": "thehour.com",
       "title": "Connecticut power outages mostly restored after high winds - TheHour",
+      "title_en": null,
       "url": "https://www.thehour.com/news/article/ct-power-outages-monday-wind-22557523.php",
       "via": "rss"
     }
@@ -29,6 +31,9 @@
     "evidence": [
       "Connecticut power outages mostly restored after high winds"
     ],
+    "evidence_en": {
+      "Connecticut power outages mostly restored after high winds": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -43,6 +48,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

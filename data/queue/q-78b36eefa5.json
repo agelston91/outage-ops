@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.stamfordadvocate.com/news/article/connecticut-power-outages-saturday-22565866.php",
+      "published": "2026-12-05T18:41:24Z",
+      "publisher": "stamfordadvocate.com",
+      "title": "Manchester CT power outages drop to 199 customers - Stamford Advocate",
+      "title_en": null,
+      "url": "https://www.stamfordadvocate.com/news/article/connecticut-power-outages-saturday-22565866.php",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-06T07:54:24Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": 199,
+    "date": "2026-12-05",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Manchester CT power outages drop to 199 customers"
+    ],
+    "evidence_en": {
+      "Manchester CT power outages drop to 199 customers": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Manchester",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4838174,
+        "lat": 41.77593,
+        "lon": -72.52148,
+        "name": "Manchester",
+        "population": 30577,
+        "region": "Connecticut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4838174,
+      "lat": 41.77593,
+      "lon": -72.52148,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-78b36eefa5"
+}

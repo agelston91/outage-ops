@@ -5,6 +5,7 @@
       "published": "2026-12-03T09:20:48Z",
       "publisher": "cbc.ca",
       "title": "Rankin Inlet, Nunavut, facing yet another power outage | CBC.ca",
+      "title_en": null,
       "url": "https://www.cbc.ca/player/play/video/9.7445419",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-03T09:40:13Z",
       "publisher": "cbc.ca",
       "title": "Power restored, again, in Rankin Inlet with no need for rotating blackouts, says Qulliq Energy - CBC",
+      "title_en": null,
       "url": "https://www.cbc.ca/news/canada/north/power-restored-again-in-rankin-inlet-with-no-need-for-rotating-blackouts-says-qulliq-energy-9.7445109",
       "via": "rss"
     },
@@ -49,6 +51,7 @@
       "Rankin Inlet, Nunavut, facing yet another power outage"
     ],
     "evidence_en": {
+      "Rankin Inlet, Nunavut, facing yet another power outage": null,
       "The government of Nunavut has declared a state of emergency in Rankin Inlet": null,
       "a series of power outages that have left residents without heat for hours at…": null
     },
@@ -73,6 +76,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v2",
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

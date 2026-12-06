@@ -5,6 +5,7 @@
       "published": "2023-08-15T22:01:45+00:00",
       "publisher": "KTVZ",
       "title": "Animals cause 2 C.O. Pacific Power outages; ‘sensitive’ line settings to reduce fire risk raise blackout potential",
+      "title_en": null,
       "url": "https://ktvz.com/news/local-news/2023/08/15/animals-cause-2-c-o-pacific-power-outages-sensitive-line-settings-to-reduce-fire-risk-raise-blackout-potential/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "believed to be an animal or bird interfering with our equipment",
       "2,554 customers were affected"
     ],
+    "evidence_en": {
+      "2,554 customers were affected": null,
+      "believed to be an animal or bird interfering with our equipment": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected"
   ],

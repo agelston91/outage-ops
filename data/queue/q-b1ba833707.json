@@ -5,6 +5,7 @@
       "published": "2025-05-18T16:27:00Z",
       "publisher": "WMUR",
       "title": "Squirrel causes about 18,000 Unitil customers on the Seacoast to lose power",
+      "title_en": null,
       "url": "https://www.wmur.com/article/squirrel-unitil-power-outage-new-hampshire-51825/64804475",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A squirrel at a substation caused the large outage.",
       "The outage was for about 90 minutes, from 10:40 p.m. to 12:10 a.m."
     ],
+    "evidence_en": {
+      "A squirrel at a substation caused the large outage.": null,
+      "The outage was for about 90 minutes, from 10:40 p.m. to 12:10 a.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

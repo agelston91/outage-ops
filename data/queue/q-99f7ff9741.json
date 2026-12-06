@@ -5,6 +5,7 @@
       "published": "2024-04-20T22:00:24-05:00",
       "publisher": "FOX6 News Milwaukee",
       "title": "Oak Creek power outage, We Energies says raccoon to blame",
+      "title_en": null,
       "url": "https://www.fox6now.com/news/we-energies-power-outage-oak-creek-raccoon",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-04-21T03:48:00Z",
       "publisher": "WISN",
       "title": "Raccoon causes power outages in Oak Creek and South Milwaukee",
+      "title_en": null,
       "url": "https://www.wisn.com/article/raccoon-causes-power-outages-in-oak-creek-and-south-milwaukee/60557403",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://www.cbs58.com/news/we-energies-outage-map-shows-around-15-000-outages-in-milwaukee-county",
       "publisher": "CBS58",
       "title": "We Energies: Raccoon gets into equipment, causes power outage for around 16,000 people",
+      "title_en": null,
       "url": "https://www.cbs58.com/news/we-energies-outage-map-shows-around-15-000-outages-in-milwaukee-county",
       "via": "lead"
     }
@@ -37,6 +40,10 @@
       "a raccoon got into some equipment and caused an outage",
       "around 16,000 people"
     ],
+    "evidence_en": {
+      "a raccoon got into some equipment and caused an outage": null,
+      "around 16,000 people": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -46,6 +53,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

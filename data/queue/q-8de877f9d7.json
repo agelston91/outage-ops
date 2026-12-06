@@ -5,6 +5,7 @@
       "published": "2021-09-16",
       "publisher": "Newsweek",
       "title": "Entire Town Nearly Left Without Power After Snake Started Electrical Fire",
+      "title_en": null,
       "url": "https://www.newsweek.com/entire-town-nearly-left-without-power-after-snake-started-electrical-fire-1629986",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-09-16",
       "publisher": "UPI",
       "title": "Snake knocks out power for entire North Carolina town",
+      "title_en": null,
       "url": "https://www.upi.com/Odd_News/2021/09/16/substation-snake-Duke-Energy-Denton-North-Carolina/5881631810630/",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2021-09-15",
       "publisher": "WNCT",
       "title": "Snake knocks out power for more than 1,000 people in Denton",
+      "title_en": null,
       "url": "https://www.wnct.com/news/north-carolina/snake-knocks-out-power-for-more-than-1000-people-in-denton/",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "approximately 1,400 Duke Energy customers lost power at around 10:00 am Wednesday",
       "Fire at the Duke Substation has been extinguished"
     ],
+    "evidence_en": {
+      "Fire at the Duke Substation has been extinguished": null,
+      "approximately 1,400 Duke Energy customers lost power at around 10:00 am Wednesday": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

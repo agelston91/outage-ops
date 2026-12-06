@@ -5,6 +5,7 @@
       "published": "2022-10-12T04:00:00.408Z",
       "publisher": "WHIO TV 7 and WHIO Radio",
       "title": "UPDATE: Electric service restored to large portion of Kettering to end outage caused by squirrel",
+      "title_en": null,
       "url": "https://www.whio.com/news/local/power-outage-affectin-chunk-kettering-this-evening-traced-squirrel-aes-ohio-official-says/WERRVZBLDJHRNDAMY3QK6JPSNE/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A squirrel that came in contact with a switcher gets the blame",
       "approximately 4,289 AES Ohio customers in the Kettering area"
     ],
+    "evidence_en": {
+      "A squirrel that came in contact with a switcher gets the blame": null,
+      "approximately 4,289 AES Ohio customers in the Kettering area": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

@@ -5,6 +5,7 @@
       "published": "2021-10-17T23:13:12+00:00",
       "publisher": "CHEK News",
       "title": "BC Hydro restores power to nearly 2,000 customers in Saanich Peninsula after bird hits wires",
+      "title_en": null,
       "url": "https://cheknews.ca/nearly-2000-without-power-in-saanich-peninsula-900858/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "BC Hydro says the outage was caused after a bird struck some power lines.",
       "a total of 1,937 customers in an area covering parts of North Saanich"
     ],
+    "evidence_en": {
+      "BC Hydro says the outage was caused after a bird struck some power lines.": null,
+      "a total of 1,937 customers in an area covering parts of North Saanich": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [
