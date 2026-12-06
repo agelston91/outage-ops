@@ -4,6 +4,7 @@
       "canonical": "https://hydroottawa.com/en/blog/top-5-noteworthy-outage-incidents-2021",
       "publisher": "Hydro Ottawa",
       "title": "Top 5 noteworthy outage incidents of 2021",
+      "title_en": null,
       "url": "https://hydroottawa.com/en/blog/top-5-noteworthy-outage-incidents-2021",
       "via": "lead"
     }
@@ -21,6 +22,10 @@
       "On September 22, 4,050 customers in the Somerset ward were affected",
       "outage caused by a love-struck squirrel"
     ],
+    "evidence_en": {
+      "On September 22, 4,050 customers in the Somerset ward were affected": null,
+      "outage caused by a love-struck squirrel": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +35,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

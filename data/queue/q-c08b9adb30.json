@@ -5,6 +5,7 @@
       "published": "2023-03-10T14:25:30+00:00",
       "publisher": "ALXnow",
       "title": "Wayward crow behind Potomac and Del Ray power outage this morning",
+      "title_en": null,
       "url": "https://www.alxnow.com/2023/03/10/lynhaven-and-parts-of-del-ray-hit-with-power-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "an investigation found a crow flew into a critical power line",
       "A crow that flew into a line affected 11,853 customers this morning"
     ],
+    "evidence_en": {
+      "A crow that flew into a line affected 11,853 customers this morning": null,
+      "an investigation found a crow flew into a critical power line": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

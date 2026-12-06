@@ -5,6 +5,7 @@
       "published": "2024-01-07T16:39:16-08:00",
       "publisher": "FOX 13 Seattle",
       "title": "Bald eagle electrocuted in West Seattle, knocking out power in neighborhood",
+      "title_en": null,
       "url": "https://www.fox13seattle.com/news/bald-eagle-electrocuted-in-west-seattle-knocking-out-power-in-neighborhood",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "The collision caused a small power outage for 145 customers in the area.",
       "the eagle cross-phased the narrow two-phase line configuration"
     ],
+    "evidence_en": {
+      "The collision caused a small power outage for 145 customers in the area.": null,
+      "the eagle cross-phased the narrow two-phase line configuration": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [],

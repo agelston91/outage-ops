@@ -5,6 +5,7 @@
       "published": "2024-03-05T00:05:00+08:00",
       "publisher": "The Manila Times",
       "title": "Cat causes blackout in Palawan",
+      "title_en": null,
       "url": "https://www.manilatimes.net/2024/03/05/regions/cat-causes-blackout-in-palawan/1935389",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.pna.gov.ph/articles/1220061",
       "publisher": "Philippine News Agency",
       "title": "Cat causes blackout in parts of Palawan",
+      "title_en": null,
       "url": "https://www.pna.gov.ph/articles/1220061",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "a stray cat got electrocuted inside a major power plant",
       "causing a blackout in this city and seven other municipalities"
     ],
+    "evidence_en": {
+      "a stray cat got electrocuted inside a major power plant": null,
+      "causing a blackout in this city and seven other municipalities": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

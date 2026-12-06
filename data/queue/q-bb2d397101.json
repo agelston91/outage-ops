@@ -5,6 +5,7 @@
       "published": "2025-12-27T18:58:12.947Z",
       "publisher": "AZFamily",
       "title": "Power restored after bird causes power outage in northern Arizona",
+      "title_en": null,
       "url": "https://www.azfamily.com/2025/12/27/power-restored-after-bird-caused-power-outage-northern-arizona/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Officials say the bird came into contact with the equipment.",
       "APS reported an outage impacting over 1,200 people in Williams."
     ],
+    "evidence_en": {
+      "APS reported an outage impacting over 1,200 people in Williams.": null,
+      "Officials say the bird came into contact with the equipment.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

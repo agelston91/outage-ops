@@ -5,6 +5,7 @@
       "published": "2026-12-02T17:15:40Z",
       "publisher": "pmg-va.com",
       "title": "High winds cause widspread damage and power outages over Thanksgiving - pmg-va.com",
+      "title_en": null,
       "url": "https://www.pmg-va.com/bedford_bulletin/news/high-winds-cause-widspread-damage-and-power-outages-over-thanksgiving/article_442ba071-884a-5807-928b-ec8130193d27.html",
       "via": "rss"
     }
@@ -23,6 +24,11 @@
       "more than 2000 residents without power",
       "cutting power to Bedford Memorial Hospital"
     ],
+    "evidence_en": {
+      "cutting power to Bedford Memorial Hospital": null,
+      "more than 2000 residents without power": null,
+      "numerous power outages across Bedford County early morning on Thanksgiving Day": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -40,6 +46,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

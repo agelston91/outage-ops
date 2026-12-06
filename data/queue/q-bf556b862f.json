@@ -5,6 +5,7 @@
       "published": "2023-10-22T21:03:38Z",
       "publisher": "NEWS CENTER Maine",
       "title": "Squirrel causes power outage for some Camden-area residents",
+      "title_en": null,
       "url": "https://www.newscentermaine.com/article/news/local/squirrel-knocks-out-power-for-some-camden-area-residents-maine-utilities-central-maine-power-cmp/97-93d65796-656b-40d2-9701-420f127e9871",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a squirrel got into the Camden substation and knocked out power",
       "affected about 2,600 people in Camden and Rockport"
     ],
+    "evidence_en": {
+      "a squirrel got into the Camden substation and knocked out power": null,
+      "affected about 2,600 people in Camden and Rockport": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people",
     "runner_up"

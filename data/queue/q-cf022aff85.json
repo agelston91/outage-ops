@@ -5,6 +5,7 @@
       "published": "2026-07-10T10:41:37.491Z",
       "publisher": "WMBF",
       "title": "Power restored after snake causes outage in Red Hill area",
+      "title_en": null,
       "url": "https://www.wmbfnews.com/2026/07/10/power-restored-after-snake-causes-outage-red-hill-area/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a snake at the Red Hill substation caused the outage",
       "reportedly affecting 2,596 customers"
     ],
+    "evidence_en": {
+      "a snake at the Red Hill substation caused the outage": null,
+      "reportedly affecting 2,596 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_ambiguous",
     "runner_up"

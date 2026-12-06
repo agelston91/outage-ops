@@ -5,6 +5,7 @@
       "published": "2025-02-23T03:16:00+00:00",
       "publisher": "Newcastle Herald",
       "title": "Possum puts out power for thousands in Mayfield",
+      "title_en": null,
       "url": "https://www.newcastleherald.com.au/story/8899704/possum-causes-early-morning-power-outage-in-mayfield/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a possum had hit the wires on Macquarie and Fitzroy streets",
       "Ausgrid worked to restore power to 2000 homes"
     ],
+    "evidence_en": {
+      "Ausgrid worked to restore power to 2000 homes": null,
+      "a possum had hit the wires on Macquarie and Fitzroy streets": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

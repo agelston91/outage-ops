@@ -5,6 +5,7 @@
       "published": "2026-12-03T17:09:49Z",
       "publisher": "foxbaltimore.com",
       "title": "BGE substation issue left 35K without power in Baltimore County on Thursday morning",
+      "title_en": null,
       "url": "https://foxbaltimore.com/news/local/gallery/power-outages-bge-baltimore-county-maryland?photo=1",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-03T17:09:49Z",
       "publisher": "foxbaltimore.com",
       "title": "BGE substation issue left 35K without power in Baltimore County on Thursday morning",
+      "title_en": null,
       "url": "https://foxbaltimore.com/news/local/gallery/power-outages-bge-baltimore-county-maryland?photo=2",
       "via": "rss"
     },
@@ -21,6 +23,7 @@
       "published": "2026-12-04T02:09:08Z",
       "publisher": "foxbaltimore.com",
       "title": "BGE substation issue left 35K without power in Baltimore County on Thursday morning",
+      "title_en": null,
       "url": "https://foxbaltimore.com/news/local/power-outages-bge-baltimore-county-maryland",
       "via": "rss"
     }
@@ -39,6 +42,11 @@
       "a substation equipment issued caused the outage in the Hunt Valley to Parkville area",
       "crews responded and restored service before 9 a.m."
     ],
+    "evidence_en": {
+      "About 35,000 people were without power in Baltimore County on Thursday morning": null,
+      "a substation equipment issued caused the outage in the Hunt Valley to Parkville area": null,
+      "crews responded and restored service before 9 a.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -54,6 +62,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

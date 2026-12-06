@@ -5,6 +5,7 @@
       "published": "2026-12-02T09:37:25Z",
       "publisher": "bayfm.ca",
       "title": "UPDATED: Power outages affecting multiple areas | 100.1 BayFM (CKVB-FM)",
+      "title_en": null,
       "url": "https://www.bayfm.ca/2026/12/01/power-outage-affecting-part-of-corner-brook/",
       "via": "rss"
     }
@@ -22,6 +23,11 @@
       "The outage began at approximately 5:23 p.m. Tuesday",
       "Power has been restored to areas of Corner Brook as of 6:45 p.m. Tuesday"
     ],
+    "evidence_en": {
+      "Power has been restored to areas of Corner Brook as of 6:45 p.m. Tuesday": null,
+      "The outage began at approximately 5:23 p.m. Tuesday": null,
+      "unplanned power outage affecting 872 customers in Corner Brook due to severe weather conditions": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -37,6 +43,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

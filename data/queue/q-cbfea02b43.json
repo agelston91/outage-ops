@@ -5,6 +5,7 @@
       "published": "2023-02-01T19:03:03.000Z",
       "publisher": "WKRC Local 12",
       "title": "Here's what caused the substation fire in Anderson that could be seen for miles",
+      "title_en": null,
       "url": "https://local12.com/news/local/heres-what-caused-the-substation-fire-in-anderson-that-could-be-seen-for-miles-cincinnati-duke-energy-markley-dunn-power-outage-animal",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2023-02-01T14:33:13Z",
       "publisher": "Yahoo News (Cincinnati Enquirer)",
       "title": "There were 2 substation outages overnight. Here's what caused them",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/were-2-substation-outages-overnight-143313962.html",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2023-02-01T12:22:03Z",
       "publisher": "Yahoo",
       "title": "Power restored to thousands after Anderson Township substation fire",
+      "title_en": null,
       "url": "https://sports.yahoo.com/fires-anderson-township-substation-fire-021018010.html",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "An animal caused the substation fire that could be seen for miles",
       "More than 2,300 customers - mostly in Anderson Township - were without power"
     ],
+    "evidence_en": {
+      "An animal caused the substation fire that could be seen for miles": null,
+      "More than 2,300 customers - mostly in Anderson Township - were without power": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

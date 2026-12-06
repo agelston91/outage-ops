@@ -5,6 +5,7 @@
       "published": "2026-12-04T05:04:33Z",
       "publisher": "owensborotimes.com",
       "title": "DCSO: Lonesome Pine Trail closed after injury crash damages utility pole",
+      "title_en": null,
       "url": "https://www.owensborotimes.com/news/2026/12/dcso-lonesome-pine-trail-closed-after-injury-crash-damages-utility-pole/",
       "via": "rss"
     }
@@ -23,6 +24,11 @@
       "struck a utility pole and trees",
       "Kenergy crews are on scene"
     ],
+    "evidence_en": {
+      "Kenergy crews are on scene": null,
+      "a crash that injured one person and interrupted power in the area": null,
+      "struck a utility pole and trees": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -37,6 +43,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

@@ -5,6 +5,7 @@
       "published": "2024-09-02T23:36:20Z",
       "publisher": "WWL-TV",
       "title": "Trash bandits blamed for blackouts on the bayou",
+      "title_en": null,
       "url": "https://wwltv.com/article/news/local/lafourche-terrebonne/unlikely-culprit-causes-power-outages-in-terrebonne-parish/289-4cd8e036-be3e-4db1-8492-1e22fc0364b6",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "we found a raccoon, unfortunately, the second raccoon in about two weeks",
       "after 6,000 customers, including his own family, lost electricity"
     ],
+    "evidence_en": {
+      "after 6,000 customers, including his own family, lost electricity": null,
+      "we found a raccoon, unfortunately, the second raccoon in about two weeks": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

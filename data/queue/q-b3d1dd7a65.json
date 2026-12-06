@@ -5,6 +5,7 @@
       "published": "2023-06-05T06:11:00+00:00",
       "publisher": "Port Macquarie News",
       "title": "Bird to blame for blackout; power now restored to customers",
+      "title_en": null,
       "url": "https://portnews.com.au/story/8222680/bird-to-blame-for-blackout-power-now-restored-to-customers",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "The outage was caused after a bird flew into wires at the substation.",
       "Power has now been restored to over 7800 customers in Port Macquarie"
     ],
+    "evidence_en": {
+      "Power has now been restored to over 7800 customers in Port Macquarie": null,
+      "The outage was caused after a bird flew into wires at the substation.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "retail"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

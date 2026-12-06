@@ -5,6 +5,7 @@
       "published": "2026-04-22",
       "publisher": "WOSU Public Media",
       "title": "Spring is peak season for osprey-related power outages in central Ohio",
+      "title_en": null,
       "url": "https://www.wosu.org/2026-04-22/spring-is-peak-season-for-osprey-related-power-outages-in-central-ohio",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2026-05-11T18:58:00.000-04:00",
       "publisher": "Spectrum News 1 Ohio",
       "title": "AEP keeping lights on and ospreys safe",
+      "title_en": null,
       "url": "https://spectrumnews1.com/oh/columbus/news/2026/05/11/aep-keeping-lights-on-and-ospreys-safe",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "nest on a nearby power line fell onto circuits",
       "about 5,000 nearby AEP Ohio customers lost power"
     ],
+    "evidence_en": {
+      "about 5,000 nearby AEP Ohio customers lost power": null,
+      "nest on a nearby power line fell onto circuits": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "low_confidence"
   ],

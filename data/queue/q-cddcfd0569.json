@@ -5,6 +5,7 @@
       "published": "2021-05-21T12:46:17.766Z",
       "publisher": "WMBF",
       "title": "Squirrel getting into substation causes widespread power outage in Pawleys Island area",
+      "title_en": null,
       "url": "https://www.wmbfnews.com/2021/05/21/widespread-power-outage-reported-pawleys-island-area/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-05-21T12:37:07.000Z",
       "publisher": "WPDE",
       "title": "Power restored to 3K Pawleys Island customers after squirrel gets into substation",
+      "title_en": null,
       "url": "https://wpde.com/news/local/more-than-3000-customers-affected-by-power-outage-in-pawleys-island-area",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2021-05-21",
       "publisher": "WBTW",
       "title": "Power restored after squirrel causes outage for more than 3K on Pawleys Island",
+      "title_en": null,
       "url": "https://www.wbtw.com/news/more-than-3000-without-power-on-pawleys-island/",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "the outage was the result of a squirrel getting into a substation",
       "affecting around 3,200 customers"
     ],
+    "evidence_en": {
+      "affecting around 3,200 customers": null,
+      "the outage was the result of a squirrel getting into a substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

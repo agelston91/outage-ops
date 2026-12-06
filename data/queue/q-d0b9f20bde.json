@@ -5,6 +5,7 @@
       "published": "2023-08-10T11:40:26+00:00",
       "publisher": "WAVY",
       "title": "3K-plus lose power in Suffolk after squirrel jumps on power line",
+      "title_en": null,
       "url": "https://www.wavy.com/news/local-news/3k-plus-lose-power-in-suffolk/amp/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Dominion says a squirrel jumped on a power line and caused the outage.",
       "3,634 Dominion Energy customers didn't have power"
     ],
+    "evidence_en": {
+      "3,634 Dominion Energy customers didn't have power": null,
+      "Dominion says a squirrel jumped on a power line and caused the outage.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

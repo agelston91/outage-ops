@@ -5,6 +5,7 @@
       "published": "2025-03-26T08:05:02+00:00",
       "publisher": "ABC 6 News (KAAL)",
       "title": "UPDATE: RPU says raccoon that caused early morning Rochester power outage survived",
+      "title_en": null,
       "url": "https://www.kaaltv.com/news/power-outage-affects-thousands-in-rochester-wednesday-morning-according-to-rpu/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-03-27T09:56:00-05:00",
       "publisher": "CBS News Minnesota",
       "title": "Raccoon knocks power out for thousands of Minnesota residents, utility officials say",
+      "title_en": null,
       "url": "https://www.cbsnews.com/minnesota/news/raccoon-causes-minnesota-rochester-power-outage/",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2025-03-27T17:22:20Z",
       "publisher": "Yahoo News",
       "title": "Raccoon survives after causing power outage in Rochester",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/raccoon-survives-causing-power-outage-172220375.html",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "A raccoon on a transformer caused the outage, according to RPU.",
       "Over 4,000 customers are affected by a power outage in Rochester"
     ],
+    "evidence_en": {
+      "A raccoon on a transformer caused the outage, according to RPU.": null,
+      "Over 4,000 customers are affected by a power outage in Rochester": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

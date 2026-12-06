@@ -5,6 +5,7 @@
       "published": "2023-02-16T16:32:47Z",
       "publisher": "10TV",
       "title": "Squirrels caused power outages in Hilliard, AEP Ohio says",
+      "title_en": null,
       "url": "https://www.10tv.com/article/news/local/hilliard-power-outage-severe-weather/530-eb729a34-b894-4d1d-b585-8546b6d3b531",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "AEP Ohio reported more than 4,000 people were without power in Hilliard",
       "A spokesperson from the power company was told squirrels got into equipment."
     ],
+    "evidence_en": {
+      "A spokesperson from the power company was told squirrels got into equipment.": null,
+      "AEP Ohio reported more than 4,000 people were without power in Hilliard": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -34,6 +39,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

@@ -5,6 +5,7 @@
       "published": "2022-05-12T21:10:08-04:00",
       "publisher": "Global News",
       "title": "Fourth Lake Country power outage within 10 days due to osprey nesting",
+      "title_en": null,
       "url": "https://globalnews.ca/news/8832001/fourth-power-outage-10-days-lake-country-osprey-nesting",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "More than 3,500 BC Hydro customers were without power on Thursday",
       "The osprey have been dropping debris and sticks onto the cross arm"
     ],
+    "evidence_en": {
+      "More than 3,500 BC Hydro customers were without power on Thursday": null,
+      "The osprey have been dropping debris and sticks onto the cross arm": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

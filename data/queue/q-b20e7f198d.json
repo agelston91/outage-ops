@@ -5,6 +5,7 @@
       "published": "2024-10-18T20:36:21+00:00",
       "publisher": "KTVZ",
       "title": "Power outage hits downtown Bend for over an hour, with a familiar cause: a wayward squirrel's substation intrusion",
+      "title_en": null,
       "url": "https://ktvz.com/news/accidents-crashes/2024/10/18/power-outage-hits-downtown-bend-for-over-an-hour-with-familiar-cause-a-wayward-squirrels-substation-intrusion",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "found a squirrel",
       "The power went out for 5,576 customers around 12:37 p.m."
     ],
+    "evidence_en": {
+      "The power went out for 5,576 customers around 12:37 p.m.": null,
+      "found a squirrel": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -36,6 +41,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

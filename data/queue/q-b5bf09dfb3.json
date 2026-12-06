@@ -5,6 +5,7 @@
       "published": "2021-06-25T17:45:57+01:00",
       "publisher": "The Southern Star",
       "title": "ESB says swan may have caused power outage in 973 Mizen homes",
+      "title_en": null,
       "url": "https://www.southernstar.ie/news/esb-says-swan-may-have-caused-power-outage-in-973-mizen-homes-4225681",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-06-25T17:09:00+01:00",
       "publisher": "Irish Examiner",
       "title": "Sparks fly in Mizen as 1,000 homes without electricity after swan hits power lines",
+      "title_en": null,
       "url": "https://www.irishexaminer.com/news/munster/arid-40322678.html",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "Conductors on the infrastructure were damaged, apparently by a swan impacting on the line",
       "The ESB says 973 customers are currently affected"
     ],
+    "evidence_en": {
+      "Conductors on the infrastructure were damaged, apparently by a swan impacting on the line": null,
+      "The ESB says 973 customers are currently affected": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "geocode_low"

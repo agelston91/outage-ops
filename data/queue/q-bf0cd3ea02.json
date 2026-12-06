@@ -5,6 +5,7 @@
       "published": "2025-11-06T16:00:00+00:00",
       "publisher": "Sandbach Nub News",
       "title": "Wildlife has been blamed for a power cut involving thousands of homes in Sandbach",
+      "title_en": null,
       "url": "https://sandbach.nub.news/news/local-news/wildlife-has-been-blamed-for-a-power-cut-involving-thousands-of-homes-in-sandbach-278039",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Wildlife on the overhead line network is being blamed for the power cut",
       "power was restored to the remaining affected customers by 14.45 pm"
     ],
+    "evidence_en": {
+      "Wildlife on the overhead line network is being blamed for the power cut": null,
+      "power was restored to the remaining affected customers by 14.45 pm": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

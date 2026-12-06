@@ -5,6 +5,7 @@
       "published": "2022-03-07T08:40:00+00:00",
       "publisher": "Thunder Radio",
       "title": "Widespread outage causes 7,000 DREMC customers to lose power Sunday evening",
+      "title_en": null,
       "url": "https://archive.thunder1320.com/news/widespread-outage-causes-7000-dremc-customers-to-lose-power-sunday-evening/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-03-08",
       "publisher": "Tullahoma News",
       "title": "Animal knocks out power in Manchester",
+      "title_en": null,
       "url": "https://www.tullahomanews.com/news/local/animal-knocks-out-power-in-manchester/article_63c4906e-a167-11ec-a011-db159f0d4d8a.html",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "about 7,000 customers were without power for a little less than an hour",
       "a substation went down due to “animal contact.”"
     ],
+    "evidence_en": {
+      "a substation went down due to “animal contact.”": null,
+      "about 7,000 customers were without power for a little less than an hour": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

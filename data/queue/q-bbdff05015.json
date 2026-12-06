@@ -5,6 +5,7 @@
       "published": "2023-03-01T04:00:00+00:00",
       "publisher": "The Examiner",
       "title": "Inquisitive possum sparks power outage",
+      "title_en": null,
       "url": "https://www.examiner.com.au/story/8104887/inquisitive-possum-sparks-power-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "TasNetworks confirmed a possum had strayed across electrical equipment",
       "a momentary outage for about 1900 homes"
     ],
+    "evidence_en": {
+      "TasNetworks confirmed a possum had strayed across electrical equipment": null,
+      "a momentary outage for about 1900 homes": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

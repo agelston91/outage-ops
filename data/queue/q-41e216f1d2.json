@@ -1,0 +1,63 @@
+{
+  "articles": [
+    {
+      "canonical": "https://wisevoter.com/world/us/mo/2026/12/06/storms-power-outages-heartland-missouri",
+      "published": "2026-12-06T13:56:49Z",
+      "publisher": "wisevoter.com",
+      "title": "Storms Cause Hundreds of Power Outages in Heartland - Wisevoter",
+      "title_en": null,
+      "url": "https://wisevoter.com/world/us/mo/2026/12/06/storms-power-outages-heartland-missouri",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-06T20:46:20Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Strong to severe storms caused hundreds of power outages across the Heartland on Sunday,…",
+      "Ameren Missouri reported 55 customers without power in Cape Girardeau County"
+    ],
+    "evidence_en": {
+      "Ameren Missouri reported 55 customers without power in Cape Girardeau County": null,
+      "Strong to severe storms caused hundreds of power outages across the Heartland on Sunday,…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "MO"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4393217,
+      "lat": 39.09973,
+      "lon": -94.57857,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-41e216f1d2"
+}

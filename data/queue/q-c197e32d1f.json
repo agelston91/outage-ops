@@ -5,6 +5,7 @@
       "published": "2021-02-07T19:48:42.000Z",
       "publisher": "KTVL",
       "title": "Mischievous squirrel causes power outages to hundreds within hours of Super Bowl",
+      "title_en": null,
       "url": "https://ktvl.com/news/local/power-outage-affects-hundreds-of-resident-in-ashland-on-super-bowl-sunday",
       "via": "lead"
     }
@@ -23,6 +24,11 @@
       "as many as 890 customers",
       "power was restored by 12:20 pm"
     ],
+    "evidence_en": {
+      "a squirrel got into some of the equipment": null,
+      "as many as 890 customers": null,
+      "power was restored by 12:20 pm": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -32,6 +38,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

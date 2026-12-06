@@ -5,6 +5,7 @@
       "published": "2023-04-17T23:24:57.000Z",
       "publisher": "Daily Hive",
       "title": "An eagle knocked out power to some hydro customers in Vancouver",
+      "title_en": null,
       "url": "https://dailyhive.com/vancouver/eagle-bc-hydro-power-outage",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "after an eagle collided with the power line Monday morning",
       "resulted in a power outage for about 1,600 customers"
     ],
+    "evidence_en": {
+      "after an eagle collided with the power line Monday morning": null,
+      "resulted in a power outage for about 1,600 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "traffic_signals"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

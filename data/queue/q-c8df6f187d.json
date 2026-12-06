@@ -5,6 +5,7 @@
       "published": "2023-06-30T09:14:08+12:00",
       "publisher": "RNZ",
       "title": "Cat that caused power cut got into 'worst possible' substation site, Transpower says",
+      "title_en": null,
       "url": "https://www.rnz.co.nz/news/national/492908/cat-that-caused-power-cut-got-into-worst-possible-substation-site-transpower-says",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2023-06-29T03:33:56.984Z",
       "publisher": "NZ Herald",
       "title": "Wednesday night blackout: It was the cat’s volt",
+      "title_en": null,
       "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/napier-power-cut-it-was-the-cats-volt/CR6BYPT7ABA4DIWYR3VZ2GRDPM",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://www.nzherald.co.nz/hawkes-bay-today/news/over-6000-homes-without-power-in-napier/PL7IWSF5TVDELAGMY5IKGZLU4A",
       "publisher": "NZ Herald",
       "title": "Over 6000 homes without power in Napier",
+      "title_en": null,
       "url": "https://www.nzherald.co.nz/hawkes-bay-today/news/over-6000-homes-without-power-in-napier/PL7IWSF5TVDELAGMY5IKGZLU4A/",
       "via": "lead"
     },
@@ -27,6 +30,7 @@
       "canonical": "https://www.odt.co.nz/news/national/cat-thought-cause-major-power-cut",
       "publisher": "Otago Daily Times",
       "title": "Cat thought cause of major power cut",
+      "title_en": null,
       "url": "https://www.odt.co.nz/news/national/cat-thought-cause-major-power-cut",
       "via": "lead"
     }
@@ -44,6 +48,10 @@
       "knocking out electricity to 50,000 properties",
       "electricity cut out for about 45 minutes before 7pm"
     ],
+    "evidence_en": {
+      "electricity cut out for about 45 minutes before 7pm": null,
+      "knocking out electricity to 50,000 properties": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -53,6 +61,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

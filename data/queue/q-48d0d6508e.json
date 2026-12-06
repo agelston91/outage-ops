@@ -1,0 +1,133 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/thv11-524540/5051250772247-siloam-springs-tornado-causes-damage-power-outages",
+      "published": "2026-12-06T09:39:43Z",
+      "publisher": "newsbreak.com",
+      "title": "Siloam Springs tornado causes damage, power outages - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/thv11-524540/5051250772247-siloam-springs-tornado-causes-damage-power-outages",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://rollingout.com/2026/12/06/siloam-springs-arkansas-tornado-power",
+      "published": "2026-12-06T10:34:48Z",
+      "publisher": "rollingout.com",
+      "title": "Siloam Springs, Arkansas tornado: Over 9,000 without power, highway 412 closed",
+      "title_en": null,
+      "url": "https://rollingout.com/2026/12/06/siloam-springs-arkansas-tornado-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.5newsonline.com/video/weather/weather-impact/overnight-tornado-leaves-behind-damage-and-power-outages-in-western-benton-county/527-85f0ff2d-32d7-4b37-bd95-e79523b49de2",
+      "published": "2026-12-06T12:26:42Z",
+      "publisher": "5newsonline.com",
+      "title": "Overnight tornado leaves behind damage and power outages in western Benton County",
+      "title_en": null,
+      "url": "https://www.5newsonline.com/video/weather/weather-impact/overnight-tornado-leaves-behind-damage-and-power-outages-in-western-benton-county/527-85f0ff2d-32d7-4b37-bd95-e79523b49de2",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://news.cgtn.com/news/2026-12-06/news-1SEASUxZXry/share_amp.html",
+      "published": "2026-12-06T13:23:59Z",
+      "publisher": "news.cgtn.com",
+      "title": "Damage, power outages reported after tornado in Siloam Springs, US - CGTN",
+      "title_en": null,
+      "url": "https://news.cgtn.com/news/2026-12-06/news-1SEASUxZXry/share_amp.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.5newsonline.com/article/weather/weather-impact/damage-outages-tornado-siloam-springs/527-16aea34a-1417-4f78-ab6e-5b72e8aaa6a0",
+      "published": "2026-12-06T13:43:17Z",
+      "publisher": "5newsonline.com",
+      "title": "Siloam Springs tornado causes damage, power outages | 5newsonline.com",
+      "title_en": null,
+      "url": "https://www.5newsonline.com/article/weather/weather-impact/damage-outages-tornado-siloam-springs/527-16aea34a-1417-4f78-ab6e-5b72e8aaa6a0",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/thv11-524540/5051250772247-tornado-in-siloam-springs-causes-damage-power-outages",
+      "published": "2026-12-06T14:31:05Z",
+      "publisher": "newsbreak.com",
+      "title": "Tornado in Siloam Springs causes damage, power outages - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/thv11-524540/5051250772247-tornado-in-siloam-springs-causes-damage-power-outages",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://nypost.com/2026/12/06/us-news/tornado-outbreak-strikes-arkansas-overnight",
+      "published": "2026-12-06T16:00:00Z",
+      "publisher": "nypost.com",
+      "title": "Tornado outbreak strikes Arkansas overnight",
+      "title_en": null,
+      "url": "https://nypost.com/2026/12/06/us-news/tornado-outbreak-strikes-arkansas-overnight/",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-06T20:46:20Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 9000,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "More than 9,000 customers lost electricity, according to 40/29 News.",
+      "Traffic lights are out in parts of Siloam Springs.",
+      "knocked out power and caused gas leaks across the Benton County city"
+    ],
+    "evidence_en": {
+      "More than 9,000 customers lost electricity, according to 40/29 News.": null,
+      "Traffic lights are out in parts of Siloam Springs.": null,
+      "knocked out power and caused gas leaks across the Benton County city": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Siloam Springs",
+      "country": "US",
+      "region": "AR"
+    },
+    "targets": [
+      "traffic_signals",
+      "university"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4131116,
+        "lat": 36.18814,
+        "lon": -94.5405,
+        "name": "Siloam Springs",
+        "population": 16081,
+        "region": "Arkansas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4131116,
+      "lat": 36.18814,
+      "lon": -94.5405,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-48d0d6508e"
+}

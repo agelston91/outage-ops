@@ -5,6 +5,7 @@
       "published": "2026-12-04T03:05:45Z",
       "publisher": "wwlp.com",
       "title": "Ludlow police investigating crash that downed power line, left hundreds without power",
+      "title_en": null,
       "url": "https://www.wwlp.com/news/local-news/hampden-county/ludlow-police-investigating-crash-that-downed-power-line-left-hundreds-without-power/",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-04T03:26:01Z",
       "publisher": "youtube.com",
       "title": "Ludlow police investigating crash that downed power line, left hundreds without power",
+      "title_en": null,
       "url": "https://www.youtube.com/watch?v=L99n8MVqoX0",
       "via": "rss"
     }
@@ -29,6 +31,9 @@
     "evidence": [
       "Ludlow police investigating crash that downed power line, left hundreds without power"
     ],
+    "evidence_en": {
+      "Ludlow police investigating crash that downed power line, left hundreds without power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -44,6 +49,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

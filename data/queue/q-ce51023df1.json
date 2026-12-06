@@ -5,6 +5,7 @@
       "published": "2024-11-06T01:15:55+00:00",
       "publisher": "Livermore Vine",
       "title": "Birds to blame for recent power outages in Dublin",
+      "title_en": null,
       "url": "https://www.livermorevine.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2024-11-06T01:15:55+00:00",
       "publisher": "Danville San Ramon",
       "title": "Birds to blame for recent power outages in Dublin",
+      "title_en": null,
       "url": "https://www.danvillesanramon.com/dublin/2024/11/05/birds-to-blame-for-recent-power-outages-in-dublin/",
       "via": "lead"
     }
@@ -29,6 +31,9 @@
     "evidence": [
       "animal contact or suspected animal contact with our lines"
     ],
+    "evidence_en": {
+      "animal contact or suspected animal contact with our lines": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -38,6 +43,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "low_confidence"

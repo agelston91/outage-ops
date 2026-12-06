@@ -5,6 +5,7 @@
       "published": "2025-11-18T14:46:00+01:00",
       "publisher": "Stuttgarter Zeitung",
       "title": "Tier legt ganzes Stromnetz lahm",
+      "title_en": "Animal knocks out entire power grid",
       "url": "https://www.stuttgarter-zeitung.de/lokales/esslingen/17000-haushalte-stromausfall-marder-esslingen-ostfildern-denkendorf-78878743.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Verantwortlich ist den weiteren Angaben zufolge ein Marder gewesen",
       "wir gehen aber von rund 17.000 aus"
     ],
+    "evidence_en": {
+      "Verantwortlich ist den weiteren Angaben zufolge ein Marder gewesen": "According to further information, a marten was responsible",
+      "wir gehen aber von rund 17.000 aus": "but we assume around 17,000"
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

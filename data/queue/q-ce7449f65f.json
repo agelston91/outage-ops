@@ -5,6 +5,7 @@
       "published": "2024-03-29T15:02:00.000-04:00",
       "publisher": "Spectrum News 1 Ohio",
       "title": "FirstEnergy working to restore Summit County power outage",
+      "title_en": null,
       "url": "https://spectrumnews1.com/oh/columbus/news/2024/03/29/summit-county-power-outage-animal",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "caused by an animal coming into contact with substation equipment",
       "working to restore the remaining 8,770 customers by 5:30 p.m."
     ],
+    "evidence_en": {
+      "caused by an animal coming into contact with substation equipment": null,
+      "working to restore the remaining 8,770 customers by 5:30 p.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

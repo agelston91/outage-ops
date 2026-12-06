@@ -5,6 +5,7 @@
       "published": "2022-06-05T08:00:00-05:00",
       "publisher": "CBS News Minnesota",
       "title": "Squirrel causes brief power outage in Prior Lake",
+      "title_en": null,
       "url": "https://www.cbsnews.com/minnesota/news/squirrel-causes-power-outage-prior-lake/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-06-05T16:48:08-05:00",
       "publisher": "FOX 9",
       "title": "Squirrel knocks out power for thousands of Prior Lake residents",
+      "title_en": null,
       "url": "https://www.fox9.com/news/squirrel-knocks-out-power-for-thousands-of-prior-lake-residents",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://www.upi.com/Odd_News/2022/06/06/4000-lose-power-due-to-squirrel-Minnesota/6261654550309",
       "publisher": "UPI",
       "title": "Nearly 4,000 lose power in Minnesota due to squirrel",
+      "title_en": null,
       "url": "https://www.upi.com/Odd_News/2022/06/06/4000-lose-power-due-to-squirrel-Minnesota/6261654550309",
       "via": "lead"
     }
@@ -37,6 +40,10 @@
       "a squirrel \"in contact with the substation equipment\" caused the power outage",
       "About 4,000 people were affected."
     ],
+    "evidence_en": {
+      "About 4,000 people were affected.": null,
+      "a squirrel \"in contact with the substation equipment\" caused the power outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -46,6 +53,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

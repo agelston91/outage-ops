@@ -5,6 +5,7 @@
       "published": "2022-03-18",
       "publisher": "China News Service",
       "title": "台湾一再停电，怪野生动物？",
+      "title_en": "Repeated power outages in Taiwan—are wild animals to blame?",
       "url": "https://www.chinanews.com.cn/tw/2022/03-18/9706175.shtml",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-03-15T13:00:19.000Z",
       "publisher": "TVBS",
       "title": "1隻鳥害高2千戶停電 王美花：鄉下還有蛇、猴、松鼠",
+      "title_en": "One bird causes power outage for 2,000 households in Kaohsiung; Wang Mei-hua: in the countryside there are also snakes, monkeys, and squirrels",
       "url": "https://news.tvbs.com.tw/politics/1741011",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "导致总计7831户停电",
       "发现有一只烧焦的松鼠"
     ],
+    "evidence_en": {
+      "发现有一只烧焦的松鼠": "found a burnt squirrel",
+      "导致总计7831户停电": "resulting in power outages for a total of 7,831 households"
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2026-12-02T02:45:00Z",
       "publisher": "cbc.ca",
       "title": "Strawberry Blonde Bakery closes Kanata location after transformer explosion left business without power",
+      "title_en": null,
       "url": "https://www.cbc.ca/news/canada/ottawa/strawberry-blonde-bakery-closes-kanata-location-after-summer-transformer-explosion-9.7443562",
       "via": "gdelt"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "closes Kanata location after transformer explosion left business without power"
     ],
+    "evidence_en": {
+      "closes Kanata location after transformer explosion left business without power": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +43,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

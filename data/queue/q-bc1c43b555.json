@@ -5,6 +5,7 @@
       "published": "2021-05-03T17:00:00-05:00",
       "publisher": "Verona Press",
       "title": "Friday power outage caused by raccoon",
+      "title_en": null,
       "url": "https://www.veronapress.com/news/friday-power-outage-caused-by-raccoon/article_94093b40-78a6-5c42-9d24-eb3d40b066c4.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-05-01T12:25:00Z",
       "publisher": "1310 WIBA",
       "title": "11,500+ without power on Madison’s west side",
+      "title_en": null,
       "url": "https://wiba.iheart.com/alternate/amp/2021-05-01-11500-without-power-on-madisons-west-side/",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2021-05-01",
       "publisher": "Becker’s Hospital Review",
       "title": "Epic campus loses power after raccoon sparks widespread outage",
+      "title_en": null,
       "url": "https://www.beckershospitalreview.com/ehrs/epic-campus-loses-power-after-raccoon-sparks-widespread-outage.html",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "A raccoon caused an Alliant Energy power outage Friday, April 30",
       "The power went out for around 11,500 customers"
     ],
+    "evidence_en": {
+      "A raccoon caused an Alliant Energy power outage Friday, April 30": null,
+      "The power went out for around 11,500 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -49,6 +56,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [
