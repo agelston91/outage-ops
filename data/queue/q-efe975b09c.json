@@ -5,6 +5,7 @@
       "published": "2026-10-20T11:18:50.000Z",
       "publisher": "98.1 Minnesota's New Country",
       "title": "Beaver Chews Through Power Pole Near Outing, Crow Wing Power Responds With Replacement",
+      "title_en": null,
       "url": "https://minnesotasnewcountry.com/beaver-chews-power-pole-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A beaver took it upon itself to chew through a power pole,",
       "The area around Outing in Cass County was briefly without power on Monday"
     ],
+    "evidence_en": {
+      "A beaver took it upon itself to chew through a power pole,": null,
+      "The area around Outing in Cass County was briefly without power on Monday": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_low"
   ],

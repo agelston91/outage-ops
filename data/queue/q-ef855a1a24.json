@@ -5,6 +5,7 @@
       "published": "2023-09-18",
       "publisher": "Montana Public Radio",
       "title": "Squirrels take out thousands of Missoula residents’ electricity",
+      "title_en": null,
       "url": "https://www.mtpr.org/montana-news/2023-09-18/squirrels-take-out-thousands-of-missoula-residents-electricity",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "after a squirrel damaged a local substation",
       "nearly 15,000 NorthWestern Energy customers lost power for roughly 45 minutes"
     ],
+    "evidence_en": {
+      "after a squirrel damaged a local substation": null,
+      "nearly 15,000 NorthWestern Energy customers lost power for roughly 45 minutes": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

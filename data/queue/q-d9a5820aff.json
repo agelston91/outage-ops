@@ -5,6 +5,7 @@
       "published": "2026-12-04T02:38:26Z",
       "publisher": "yahoo.com",
       "title": "South Portland crash downs utility pole, leaving hundreds without power - Yahoo",
+      "title_en": null,
       "url": "https://www.yahoo.com/news/weather-news/articles/south-portland-crash-downs-utility-224127712.html",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-04T03:21:13Z",
       "publisher": "newsbreak.com",
       "title": "South Portland crash downs utility pole, leaving hundreds without power - NewsBreak",
+      "title_en": null,
       "url": "https://www.newsbreak.com/news-center-maine-524552/5046540322241-south-portland-crash-downs-utility-pole-leaving-hundreds-without-power",
       "via": "rss"
     },
@@ -21,6 +23,7 @@
       "published": "2026-12-04T04:43:33Z",
       "publisher": "newscentermaine.com",
       "title": "South Portland crash downs utility pole, leaving hundreds without power | newscentermaine.com",
+      "title_en": null,
       "url": "https://www.newscentermaine.com/article/traffic/incidents/south-portland-crash-downs-utility-pole-leaving-hundreds-without-power/97-0173000f-2352-4d53-8b4b-b66123a4341d",
       "via": "rss"
     }
@@ -39,6 +42,11 @@
       "the power outage is affecting 542 nearby customers",
       "crash on Ocean Street around 4:40 p.m."
     ],
+    "evidence_en": {
+      "More than 500 people are without power after a crash downed a utility pole": null,
+      "crash on Ocean Street around 4:40 p.m.": null,
+      "the power outage is affecting 542 nearby customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -54,6 +62,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

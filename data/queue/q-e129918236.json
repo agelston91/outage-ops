@@ -5,6 +5,7 @@
       "published": "2026-12-04T05:42:52Z",
       "publisher": "youtube.com",
       "title": "Squirrel blamed for Baltimore County power outage - YouTube",
+      "title_en": null,
       "url": "https://www.youtube.com/watch?v=lVLbKWpjvII",
       "via": "rss"
     },
@@ -32,7 +33,8 @@
       "'Wildlife' likely behind widespread power outage in Baltimore County, BGE says"
     ],
     "evidence_en": {
-      "'Wildlife' likely behind widespread power outage in Baltimore County, BGE says": null
+      "'Wildlife' likely behind widespread power outage in Baltimore County, BGE says": null,
+      "Squirrel blamed for Baltimore County power outage": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -54,6 +56,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v2",
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

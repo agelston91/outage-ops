@@ -5,6 +5,7 @@
       "published": "2023-05-09",
       "publisher": "News 3 WTKR",
       "title": "Snake causes more than 5,000 customers in Virginia Beach to lose power",
+      "title_en": null,
       "url": "https://www.wtkr.com/news/in-the-community/virginia-beach/snake-causes-more-than-5-000-customers-in-virginia-beach-to-lose-power",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "outage caused when a snake got into some of our equipment",
       "Dominion Energy crews restored service in about an hour"
     ],
+    "evidence_en": {
+      "Dominion Energy crews restored service in about an hour": null,
+      "outage caused when a snake got into some of our equipment": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

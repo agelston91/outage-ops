@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://wisevoter.com/world/us/ma/waltham/2026/12/06/car-crashes-utility-pole-waltham",
+      "published": "2026-12-07T02:01:59Z",
+      "publisher": "wisevoter.com",
+      "title": "Car Crashes Into Utility Pole in Waltham | Wisevoter",
+      "title_en": null,
+      "url": "https://wisevoter.com/world/us/ma/waltham/2026/12/06/car-crashes-utility-pole-waltham",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://walthamtimes.org/2026/12/06/pick-up-truck-crashes-into-utility-pole-knocks-out-power-one-taken-to-hospital",
+      "published": "2026-12-07T03:01:52Z",
+      "publisher": "walthamtimes.org",
+      "title": "Pick-up truck crashes into utility pole, knocks out power, one taken to hospital",
+      "title_en": null,
+      "url": "https://walthamtimes.org/2026/12/06/pick-up-truck-crashes-into-utility-pole-knocks-out-power-one-taken-to-hospital/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-07T08:41:34Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.95,
+    "customers": 1674,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "duration_min": 90,
+    "evidence": [
+      "knocked out power to nearly a dozen customers",
+      "A car crashed into a utility pole on Trapelo Road in Waltham, Massachusetts",
+      "Eversource said power should be back on around noon."
+    ],
+    "evidence_en": {
+      "A car crashed into a utility pole on Trapelo Road in Waltham, Massachusetts": null,
+      "Eversource said power should be back on around noon.": null,
+      "knocked out power to nearly a dozen customers": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Waltham",
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4954380,
+        "lat": 42.37649,
+        "lon": -71.23561,
+        "name": "Waltham",
+        "population": 63378,
+        "region": "Massachusetts"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4954380,
+      "lat": 42.37649,
+      "lon": -71.23561,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0c1bc2413f"
+}

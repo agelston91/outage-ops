@@ -1,0 +1,56 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.botasot.info/en/kosova/2530609/vetura-godet-shtyllen-elektrike-nje-pjese-e-qendres-se-zubin-potokut-mbetet-pa-rryme",
+      "published": "2026-12-06T20:49:59Z",
+      "publisher": "botasot.info",
+      "title": "​Vehicle hits electric pole, part of Zubin Potok center remains without power - Bota Sot",
+      "title_en": null,
+      "url": "https://www.botasot.info/en/kosova/2530609/vetura-godet-shtyllen-elektrike-nje-pjese-e-qendres-se-zubin-potokut-mbetet-pa-rryme/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-07T08:41:34Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-09-22",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Part of the center of Zubin Potok has been left without electricity",
+      "a car collided with an electric pole"
+    ],
+    "evidence_en": {
+      "Part of the center of Zubin Potok has been left without electricity": null,
+      "a car collided with an electric pole": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Zubin Potok"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:XK",
+    "geocode_none"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-e7a73b42c1"
+}

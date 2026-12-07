@@ -5,6 +5,7 @@
       "published": "2022-09-08T09:41:15-07:00",
       "publisher": "Palo Alto Daily Post",
       "title": "Mistake leads to blackout in Palo Alto",
+      "title_en": null,
       "url": "https://padailypost.com/2022/09/07/mistake-leads-to-blackout-in-palo-alto/",
       "via": "lead"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "A bird in a transformer knocked out power to 60 customers"
     ],
+    "evidence_en": {
+      "A bird in a transformer knocked out power to 60 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +34,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

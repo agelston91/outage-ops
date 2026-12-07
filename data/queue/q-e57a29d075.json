@@ -5,6 +5,7 @@
       "published": "2022-08-17T23:55:24+00:00",
       "publisher": "Fairhaven Neighborhood News",
       "title": "Power outage caused by squirrel",
+      "title_en": null,
       "url": "https://fairhavenneighborhoodnews.com/power-outage-caused-by-squirrel/",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://fun107.com/fairhaven-explosion-squirrel-fire-power-outage",
       "publisher": "FUN 107",
       "title": "Fairhaven Explosion Causes Fire, Power Outage",
+      "title_en": null,
       "url": "https://fun107.com/fairhaven-explosion-squirrel-fire-power-outage/",
       "via": "lead"
     }
@@ -29,6 +31,10 @@
       "Eversource reported a squirrel shorted out two phases at a switch location",
       "Eversource quickly restored power to Fairhaven in less than 10 minutes"
     ],
+    "evidence_en": {
+      "Eversource quickly restored power to Fairhaven in less than 10 minutes": null,
+      "Eversource reported a squirrel shorted out two phases at a switch location": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -38,6 +44,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

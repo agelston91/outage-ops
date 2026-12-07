@@ -5,6 +5,7 @@
       "published": "2023-11-07",
       "publisher": "KSHB 41",
       "title": "Over 3,100 Evergy customers lost power Tuesday morning in Raymore after squirrel interfered with equipment",
+      "title_en": null,
       "url": "https://www.kshb.com/news/local-news/3-400-evergy-customers-without-power-tuesday-morning-in-raymore",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "after a squirrel interfered with Evergy equipment",
       "the 3,185 Evergy customers that were impacted at the height of the outage"
     ],
+    "evidence_en": {
+      "after a squirrel interfered with Evergy equipment": null,
+      "the 3,185 Evergy customers that were impacted at the height of the outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -33,6 +38,14 @@
       "school"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -5,6 +5,7 @@
       "published": "2023-10-30T22:00:00Z",
       "publisher": "SunStar Cebu",
       "title": "Power outage disrupts polls",
+      "title_en": null,
       "url": "https://www.sunstar.com.ph/cebu/power-outage-disrupts-polls",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "AN ELECTROCUTED bird became the reason for a 20-minute power interruption",
       "the interruption was caused by an electrocuted bird on one of the electrical posts"
     ],
+    "evidence_en": {
+      "AN ELECTROCUTED bird became the reason for a 20-minute power interruption": null,
+      "the interruption was caused by an electrocuted bird on one of the electrical posts": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -34,6 +39,14 @@
       "elections"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

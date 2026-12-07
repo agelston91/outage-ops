@@ -5,6 +5,7 @@
       "published": "2023-07-20T15:37:00.456Z",
       "publisher": "WAFF",
       "title": "Snake causes power outage in substation serving areas of Athens, West Limestone",
+      "title_en": null,
       "url": "https://www.waff.com/2023/07/20/snake-causes-power-outage-substation-serving-areas-athens-west-limestone/",
       "via": "lead"
     }
@@ -21,6 +22,9 @@
     "evidence": [
       "the snake disrupted power at the Athens Primary Substation on Elkton Rd"
     ],
+    "evidence_en": {
+      "the snake disrupted power at the Athens Primary Substation on Elkton Rd": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +34,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

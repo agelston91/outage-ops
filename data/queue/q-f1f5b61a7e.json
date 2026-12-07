@@ -5,6 +5,7 @@
       "published": "2023-10-23T17:51:40+00:00",
       "publisher": "KMOX (Audacy)",
       "title": "Illinois residents experience power outage Monday morning after squirrel chewed through wires at Ameren substation",
+      "title_en": null,
       "url": "https://www.audacy.com/kmox/news/local/illinois-power-outage-cause-by-squirrel-chewing-through-wire",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A squirrel chewed through wires at a Ameren substation in Illinois Monday",
       "The power outage for West Alton and Woodriver residents lasted for three hours"
     ],
+    "evidence_en": {
+      "A squirrel chewed through wires at a Ameren substation in Illinois Monday": null,
+      "The power outage for West Alton and Woodriver residents lasted for three hours": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

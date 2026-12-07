@@ -1,0 +1,53 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nacionale.com/en/articles/why-is-power-out-halifax-peninsula-kempt-road-substation-outage-december-6",
+      "published": "2026-12-07T05:31:02Z",
+      "publisher": "nacionale.com",
+      "title": "Halifax outage: substation fault cut 14,000; power back - Nacionale",
+      "title_en": null,
+      "url": "https://www.nacionale.com/en/articles/why-is-power-out-halifax-peninsula-kempt-road-substation-outage-december-6",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-07T08:41:34Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.7,
+    "customers": 14000,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Halifax outage: substation fault cut 14,000; power back"
+    ],
+    "evidence_en": {
+      "Halifax outage: substation fault cut 14,000; power back": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Halifax"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-26aa48a03b"
+}

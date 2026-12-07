@@ -5,6 +5,7 @@
       "published": "2022-07-24T17:54:43-04:00",
       "publisher": "NBC4 Washington",
       "title": "Power Restored to 6,500 Residents in Montgomery County",
+      "title_en": null,
       "url": "https://www.nbcwashington.com/weather/weather-stories/6500-residents-without-power-in-montgomery-county-after-outage-caused-by-animal-contact/3115021/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-07-25T12:04:42+00:00",
       "publisher": "The MoCo Show",
       "title": "Power Restored For 6,000+ Germantown Residents",
+      "title_en": null,
       "url": "https://mocoshow.com/2022/07/25/power-restored-for-6000-germantown-residents/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "an animal that came into contact with electrical equipment caused the outage",
       "More than 6,500 residents have power once again after an outage"
     ],
+    "evidence_en": {
+      "More than 6,500 residents have power once again after an outage": null,
+      "an animal that came into contact with electrical equipment caused the outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -42,6 +48,14 @@
       "business"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_are_people"
   ],

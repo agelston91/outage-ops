@@ -5,6 +5,7 @@
       "published": "2026-03-30T14:47:31.256Z",
       "publisher": "CTV News Ottawa",
       "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+      "title_en": null,
       "url": "https://www.ctvnews.ca/ottawa/article/widespread-power-outage-in-gatineau-caused-by-raccoon-entering-substation-hydro-quebec/",
       "via": "lead"
     },
@@ -12,6 +13,7 @@
       "canonical": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec",
       "publisher": "CP24",
       "title": "Widespread power outage in Gatineau caused by raccoon entering substation: Hydro-Québec",
+      "title_en": null,
       "url": "https://www.cp24.com/news/canada/2026/03/29/widespread-power-outage-in-gatineau-caused-by-racoon-entering-substation-hydro-quebec/",
       "via": "lead"
     }
@@ -30,6 +32,11 @@
       "impacted around 10,700 customers",
       "fully restored by 1:45 p.m."
     ],
+    "evidence_en": {
+      "a raccoon entered a substation and triggered an outage": null,
+      "fully restored by 1:45 p.m.": null,
+      "impacted around 10,700 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +46,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

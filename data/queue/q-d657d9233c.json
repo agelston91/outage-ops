@@ -5,6 +5,7 @@
       "published": "2025-07-16T15:33:17+00:00",
       "publisher": "rdnewsnow.com",
       "title": "City shares cause of power outage in north Red Deer",
+      "title_en": null,
       "url": "https://rdnewsnow.com/2025/07/16/city-shares-cause-of-power-outage-in-north-red-deer/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "caused by a bird on a power pole",
       "About 3,000 customers were affected."
     ],
+    "evidence_en": {
+      "About 3,000 customers were affected.": null,
+      "caused by a bird on a power pole": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

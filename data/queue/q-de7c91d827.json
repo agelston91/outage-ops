@@ -5,6 +5,7 @@
       "published": "2022-06-15T06:33:00-05:00",
       "publisher": "WXOW",
       "title": "UPDATE: Power mostly restored after affecting more than 9,000 in La Crosse",
+      "title_en": null,
       "url": "https://www.wxow.com/news/power-outage-affecting-more-than-9-000-customers-in-la-crosse/article_ee5de658-ec9e-11ec-b2e0-872217283cfa.html",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2022-06-15T07:38:02-05:00",
       "publisher": "News8000.com",
       "title": "UPDATE: Power restored to 9,300 La Crosse Xcel customers Wednesday morning",
+      "title_en": null,
       "url": "https://www.news8000.com/news/local-news/la-crosse/update-power-restored-to-9-300-la-crosse-xcel-customers-wednesday-morning/article_4dc054ed-89e1-5a9e-8ff6-4f60159408d9.html",
       "via": "lead"
     }
@@ -31,6 +33,11 @@
       "It affected more than 9,300 customers in the city",
       "The outage affected several traffic lights and even the jail."
     ],
+    "evidence_en": {
+      "It affected more than 9,300 customers in the city": null,
+      "The outage affected several traffic lights and even the jail.": null,
+      "a small animal got inside a substation and caused the outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -43,6 +50,14 @@
       "prison"
     ]
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

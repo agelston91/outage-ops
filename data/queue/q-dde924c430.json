@@ -5,6 +5,7 @@
       "published": "2025-07-28T14:21:00Z",
       "publisher": "Newsradio WOOD 1300 and 106.9 FM",
       "title": "Widely scattered power outages in West Michigan",
+      "title_en": null,
       "url": "https://woodradio.iheart.com/alternate/amp/2025-07-28-power-outage-in-parts-of-grand-rapids-on-near-west-and-southwest-sides",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-07-28",
       "publisher": "FOX 17",
       "title": "Power restored in southwest Grand Rapids",
+      "title_en": null,
       "url": "https://www.fox17online.com/news/local-news/grand-rapids/power-outage-affects-people-in-southwest-grand-rapids",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "a squirrel that got into a substation caused about 4,300 outages",
       "a squirrel caused the issue at the Wealthy Street Substation"
     ],
+    "evidence_en": {
+      "a squirrel caused the issue at the Wealthy Street Substation": null,
+      "a squirrel that got into a substation caused about 4,300 outages": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

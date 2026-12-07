@@ -5,6 +5,7 @@
       "published": "2026-12-01T21:25:48Z",
       "publisher": "arabcanadanews.ca",
       "title": "Thousands affected by power outages in New Brunswick and Nova Scotia due to strong winds",
+      "title_en": null,
       "url": "https://arabcanadanews.ca/en/article/thousands-affected-by-power-outages-in-new-brunswick-and-nova-scotia-due-to-strong-winds",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-01T22:32:02Z",
       "publisher": "arabcanadanews.ca",
       "title": "Des milliers d'abonnés sans électricité au Nouveau-Brunswick et en Nouvelle-Écosse en ...",
+      "title_en": "Thousands of subscribers without electricity in New Brunswick and in Nova Scotia in ...",
       "url": "https://arabcanadanews.ca/fr/article/des-milliers-dabonnes-sans-electricite-au-nouveau-brunswick-et-en-nouvelle-ecosse-en-raison-des-vents-forts",
       "via": "rss"
     },
@@ -21,6 +23,7 @@
       "published": "2026-12-02T07:09:18Z",
       "publisher": "news.ssbcrack.com",
       "title": "Thousands without power in New Brunswick and Nova Scotia as strong winds sweep ...",
+      "title_en": null,
       "url": "https://news.ssbcrack.com/thousands-without-power-in-new-brunswick-and-nova-scotia-as-strong-winds-sweep-atlantic-canada/",
       "via": "rss"
     },
@@ -29,6 +32,7 @@
       "published": "2026-12-02T16:08:28Z",
       "publisher": "ground.news",
       "title": "Thousands without power in New Brunswick and Nova Scotia amid wind warnings",
+      "title_en": null,
       "url": "https://ground.news/article/thousands-without-power-in-new-brunswick-and-nova-scotia-amid-wind-warnings",
       "via": "rss"
     }
@@ -47,6 +51,11 @@
       "The number had fallen from more than 6,500 earlier in the morning",
       "more than 3,800 customers were without power"
     ],
+    "evidence_en": {
+      "The number had fallen from more than 6,500 earlier in the morning": null,
+      "more than 3,800 customers were without power": null,
+      "more than 4,000 customers across New Brunswick remained without power by 10 a.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -61,6 +70,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

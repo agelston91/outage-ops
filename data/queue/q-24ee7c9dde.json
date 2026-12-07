@@ -1,0 +1,53 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=bR7poK2esmc",
+      "published": "2026-12-07T01:47:53Z",
+      "publisher": "youtube.com",
+      "title": "Crash leaves dozen without power in Waltham - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=bR7poK2esmc",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-07T08:41:34Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.7,
+    "customers": 12,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Crash leaves dozen without power in Waltham"
+    ],
+    "evidence_en": {
+      "Crash leaves dozen without power in Waltham": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Waltham"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-24ee7c9dde"
+}

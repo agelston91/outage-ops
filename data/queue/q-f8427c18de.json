@@ -5,6 +5,7 @@
       "published": "2025-06-25",
       "publisher": "Cascadia Daily News",
       "title": "Puget Sound Energy outage: Oops, it was actually a squirrel",
+      "title_en": null,
       "url": "https://www.cascadiadaily.com/2025/jun/25/puget-sound-energy-outage-oops-it-was-actually-a-squirrel/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "crews found a squirrel in PSE equipment that caused the outage",
       "impacted more than 4,600 customers around 9:30 a.m."
     ],
+    "evidence_en": {
+      "crews found a squirrel in PSE equipment that caused the outage": null,
+      "impacted more than 4,600 customers around 9:30 a.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

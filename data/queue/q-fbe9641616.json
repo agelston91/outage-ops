@@ -5,6 +5,7 @@
       "published": "2026-06-15T19:33:00Z",
       "publisher": "WMTW",
       "title": "Thousands of customers lose power due to animal contact at Scarborough substation",
+      "title_en": null,
       "url": "https://www.wmtw.com/article/thousands-customers-lose-power-animal-contact-maine-substation/71593613",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "an animal contact issue",
       "At one point, CMP reported more than 5,000 customers without power."
     ],
+    "evidence_en": {
+      "At one point, CMP reported more than 5,000 customers without power.": null,
+      "an animal contact issue": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

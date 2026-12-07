@@ -5,6 +5,7 @@
       "published": "2023-07-28",
       "publisher": "Record-Courier",
       "title": "Birds cited in second outage, fire in three days",
+      "title_en": null,
       "url": "https://www.recordcourier.com/news/2023/jul/28/birds-cited-in-second-outage-fire-in-three-days/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "Electricity went out to 1,536 customers at 12:42 p.m. Friday",
       "it appeared to be another bird-related incident"
     ],
+    "evidence_en": {
+      "Electricity went out to 1,536 customers at 12:42 p.m. Friday": null,
+      "it appeared to be another bird-related incident": null
+    },
     "fire": true,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "cause_suspected",
     "runner_up"

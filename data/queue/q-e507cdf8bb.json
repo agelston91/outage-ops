@@ -5,6 +5,7 @@
       "published": "2026-12-02T07:17:11Z",
       "publisher": "nunavutnews.com",
       "title": "Power fully restored in Rankin Inlet after three days of outages - Nunavut News",
+      "title_en": null,
       "url": "https://nunavutnews.com/2026/12/01/power-fully-restored-in-rankin-inlet-after-three-days-of-outages/",
       "via": "rss"
     },
@@ -13,6 +14,7 @@
       "published": "2026-12-02T19:07:45Z",
       "publisher": "arabcanadanews.ca",
       "title": "Power outages recur in Rankin Inlet amid generator failures and severe cold",
+      "title_en": null,
       "url": "https://arabcanadanews.ca/en/article/power-outages-recur-in-rankin-inlet-amid-generator-failures-and-severe-cold",
       "via": "rss"
     },
@@ -40,6 +42,11 @@
       "the power supply problems began at about 10:22 a.m. on Nov. 28, when generator…",
       "The district education authority closed schools to students"
     ],
+    "evidence_en": {
+      "Power is back on in Rankin Inlet after a weekend where residents had to…": null,
+      "The district education authority closed schools to students": null,
+      "the power supply problems began at about 10:22 a.m. on Nov. 28, when generator…": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -74,6 +81,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v2",
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

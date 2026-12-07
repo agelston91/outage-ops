@@ -5,6 +5,7 @@
       "published": "2021-05-11T14:18:20+00:00",
       "publisher": "DayakDaily",
       "title": "Monkey causes power outage in Matu and Daro, long rural power lines vulnerable to wildlife disturbance",
+      "title_en": null,
       "url": "https://dayakdaily.com/monkey-causes-power-outage-in-matu-and-daro-long-rural-power-lines-vulnerable-to-wildlife-disturbance/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2021-05-11",
       "publisher": "Sarawak Energy",
       "title": "Monkey cause of Matu and Daro outage",
+      "title_en": null,
       "url": "https://www.sarawakenergy.com/media-info/media-releases/2021/monkey-cause-of-matu-and-daro-outage",
       "via": "lead"
     },
@@ -21,6 +23,7 @@
       "published": "2021-05-12",
       "publisher": "Malay Mail",
       "title": "Monkey business causes outage in Sarawak’s Matu Daro district",
+      "title_en": null,
       "url": "https://www.malaymail.com/amp/news/malaysia/2021/05/12/monkey-business-causes-outage-in-sarawaks-matu-daro-district/1973568",
       "via": "lead"
     }
@@ -38,6 +41,10 @@
       "A monkey disrupted the electricity supply and caused a one-and-a-half hour power outage",
       "power supply to the affected area was fully restored at 3.46pm"
     ],
+    "evidence_en": {
+      "A monkey disrupted the electricity supply and caused a one-and-a-half hour power outage": null,
+      "power supply to the affected area was fully restored at 3.46pm": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -47,6 +54,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

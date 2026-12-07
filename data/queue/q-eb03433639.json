@@ -4,6 +4,7 @@
       "canonical": "https://pasadenanow.com/main/wildlife-causes-power-outage-in-pasadena-affecting-3000-customers",
       "publisher": "Pasadena Now",
       "title": "Wildlife Causes Power Outage in Pasadena, Affecting 3,000 Customers",
+      "title_en": null,
       "url": "https://pasadenanow.com/main/wildlife-causes-power-outage-in-pasadena-affecting-3000-customers",
       "via": "lead"
     }
@@ -21,6 +22,10 @@
       "The cause of the outage was wildlife",
       "started at 7:40 p.m. and ended at 8:24 p.m."
     ],
+    "evidence_en": {
+      "The cause of the outage was wildlife": null,
+      "started at 7:40 p.m. and ended at 8:24 p.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +35,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

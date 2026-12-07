@@ -5,6 +5,7 @@
       "published": "2021-05-01T11:30:19-07:00",
       "publisher": "The Columbian",
       "title": "Power outage affects nearly 7,000 utility customers in Salmon Creek",
+      "title_en": null,
       "url": "https://www.columbian.com/news/2021/may/01/power-outage-affects-more-than-4000-customers-in-salmon-creek/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "A bird that blundered into a power substation knocked out power",
       "The outage affected 6,971 customers"
     ],
+    "evidence_en": {
+      "A bird that blundered into a power substation knocked out power": null,
+      "The outage affected 6,971 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

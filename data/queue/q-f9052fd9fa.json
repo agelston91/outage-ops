@@ -5,6 +5,7 @@
       "published": "2024-06-06T13:34:00-07:00",
       "publisher": "KXLY",
       "title": "Coeur d'Alene power outage caused by animal",
+      "title_en": null,
       "url": "https://www.kxly.com/news/coeur-dalene-power-outage-caused-by-animal/article_1f44e5f8-2444-11ef-bed6-43ce08263ac3.html",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a Marmot entered the Appleway substation on June 6, causing the power outage",
       "Over 8,500 Avista customers were without power"
     ],
+    "evidence_en": {
+      "Over 8,500 Avista customers were without power": null,
+      "a Marmot entered the Appleway substation on June 6, causing the power outage": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

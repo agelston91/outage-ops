@@ -5,6 +5,7 @@
       "published": "2026-05-29T02:16:35.357Z",
       "publisher": "WSMV",
       "title": "Snake caused power outage that affected about 3K in Gallatin",
+      "title_en": null,
       "url": "https://www.wsmv.com/2026/05/29/snake-caused-power-outage-that-affected-about-3k-gallatin/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "They say the outage was caused by a snake in the substation.",
       "a power outage affected about 3,300 members"
     ],
+    "evidence_en": {
+      "They say the outage was caused by a snake in the substation.": null,
+      "a power outage affected about 3,300 members": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

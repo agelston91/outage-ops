@@ -5,6 +5,7 @@
       "published": "2025-04-30T14:40:34+00:00",
       "publisher": "Manitowoc Public Utilities",
       "title": "Power Outage April 30, 2025",
+      "title_en": null,
       "url": "https://www.mpu.org/power-outage-april-30-2025/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2025-04-30T13:30:24+00:00",
       "publisher": "Seehafer News",
       "title": "MPU Says Animal Causes Temporary Power Outage",
+      "title_en": null,
       "url": "https://www.seehafernews.com/2025/04/30/mpu-says-animal-causes-temporary-power-outage/",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "A raccoon got into a substation causing the transmission breakers to open",
       "approximately 4,500 customers"
     ],
+    "evidence_en": {
+      "A raccoon got into a substation causing the transmission breakers to open": null,
+      "approximately 4,500 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

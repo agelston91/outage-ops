@@ -5,6 +5,7 @@
       "published": "2026-09-19T17:45:21.59Z",
       "publisher": "WSMV",
       "title": "NES says this animal was the cause of thousands of outages in South Nashville",
+      "title_en": null,
       "url": "https://www.wsmv.com/2026/09/19/nes-says-this-animal-was-cause-thousands-outages-south-nashville/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "caused by a crow getting into a local substation",
       "over 3,000 customers were without power in South Nashville"
     ],
+    "evidence_en": {
+      "caused by a crow getting into a local substation": null,
+      "over 3,000 customers were without power in South Nashville": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

@@ -5,6 +5,7 @@
       "published": "2026-12-03T05:07:49Z",
       "publisher": "nunatsiaq.com",
       "title": "Rankin Inlet endures another outage as power plant repairs continue - Nunatsiaq News",
+      "title_en": null,
       "url": "https://nunatsiaq.com/stories/article/rankin-inlet-endures-another-outage-as-power-plant-repairs-continue/",
       "via": "rss"
     }
@@ -22,6 +23,11 @@
       "The community lost power for four hours Wednesday before it was partially restored.",
       "problems with all four of the community’s main generators forced QEC to impose rotating…"
     ],
+    "evidence_en": {
+      "Rankin Inlet is partially without electricity again Wednesday.": null,
+      "The community lost power for four hours Wednesday before it was partially restored.": null,
+      "problems with all four of the community’s main generators forced QEC to impose rotating…": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -37,6 +43,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

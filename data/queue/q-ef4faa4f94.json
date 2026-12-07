@@ -5,6 +5,7 @@
       "published": "2023-10-24",
       "publisher": "TMJ4",
       "title": "Beaver to blame for tree falling, causing power outage in Milwaukee",
+      "title_en": null,
       "url": "https://www.tmj4.com/news/local-news/beaver-to-blame-for-tree-falling-causing-power-outage-in-milwaukee",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the critter gnawed on a tree, causing it to fall on utility equipment",
       "affected 2,800 customers"
     ],
+    "evidence_en": {
+      "affected 2,800 customers": null,
+      "the critter gnawed on a tree, causing it to fall on utility equipment": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

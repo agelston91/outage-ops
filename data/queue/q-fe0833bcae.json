@@ -5,6 +5,7 @@
       "published": "2023-05-17T12:38:24.000Z",
       "publisher": "KOMO",
       "title": "Texas power company says snake cut power for thousands of customers",
+      "title_en": null,
       "url": "https://komonews.com/news/offbeat/austin-energy-texas-power-company-says-snake-cut-power-for-thousands-of-customers-service-disruption-utility-electricity",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2023-05-17",
       "publisher": "UPI",
       "title": "Snake slithers into Texas substation, knocks out power for 16,000",
+      "title_en": null,
       "url": "https://www.upi.com/Odd_News/2023/05/17/snake-substation-Austin-Energy-outage-Texas/6801684341717/",
       "via": "lead"
     },
@@ -20,6 +22,7 @@
       "canonical": "https://cbsaustin.com/news/local/austin-energy-says-a-snake-resulted-in-thousands-of-power-outages-for-customers",
       "publisher": "CBS Austin",
       "title": "Austin Energy says a snake resulted in thousands of power outages for customers",
+      "title_en": null,
       "url": "https://cbsaustin.com/news/local/austin-energy-says-a-snake-resulted-in-thousands-of-power-outages-for-customers",
       "via": "lead"
     }
@@ -37,6 +40,10 @@
       "At the peak, approximately 16,000 customers were without power.",
       "a snake that slithered into a substation and contacted an electrified circuit"
     ],
+    "evidence_en": {
+      "At the peak, approximately 16,000 customers were without power.": null,
+      "a snake that slithered into a substation and contacted an electrified circuit": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -46,6 +53,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

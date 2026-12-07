@@ -1,0 +1,85 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wgnsradio.com/amp/article/102392/utility-pole-crash-creates-traffic-headaches-near-bethlehem-marketplace-sunday",
+      "published": "2026-12-06T22:45:20Z",
+      "publisher": "wgnsradio.com",
+      "title": "Utility Pole Crash Creates Traffic Headaches Near Bethlehem Marketplace Sunday",
+      "title_en": null,
+      "url": "https://www.wgnsradio.com/amp/article/102392/utility-pole-crash-creates-traffic-headaches-near-bethlehem-marketplace-sunday",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wisevoter.com/world/us/tn/murfreesboro/2026/12/06/murfreesboro-crash-utility-pole-traffic-signal",
+      "published": "2026-12-07T06:17:02Z",
+      "publisher": "wisevoter.com",
+      "title": "Crash Knocks Down Utility Pole in Murfreesboro - Wisevoter",
+      "title_en": null,
+      "url": "https://wisevoter.com/world/us/tn/murfreesboro/2026/12/06/murfreesboro-crash-utility-pole-traffic-signal",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-07T08:41:34Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "knocked down a utility pole and collapsed the traffic signal on Sunday, Dec. 6,…",
+      "rehanging the traffic signal and restoring power",
+      "resulted in a utility pole being knocked down, causing the traffic signal to collapse"
+    ],
+    "evidence_en": {
+      "knocked down a utility pole and collapsed the traffic signal on Sunday, Dec. 6,…": null,
+      "rehanging the traffic signal and restoring power": null,
+      "resulted in a utility pole being knocked down, causing the traffic signal to collapse": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Murfreesboro",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4644312,
+        "lat": 35.84562,
+        "lon": -86.39027,
+        "name": "Murfreesboro",
+        "population": 165430,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4644312,
+      "lat": 35.84562,
+      "lon": -86.39027,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-14a8cca152"
+}

@@ -5,6 +5,7 @@
       "published": "2023-12-24T14:40:00-08:00",
       "publisher": "The Spokesman-Review",
       "title": "Turkey shorts power line, cutting electricity for 4,000 homes in Sacramento, utility district says",
+      "title_en": null,
       "url": "https://www.spokesman.com/stories/2023/dec/24/turkey-shorts-power-line-cutting-electricity-for-4/",
       "via": "lead"
     },
@@ -13,6 +14,7 @@
       "published": "2023-12-25",
       "publisher": "Newsweek",
       "title": "Wild turkey cuts power to thousands of homes on Christmas Eve",
+      "title_en": null,
       "url": "https://www.newsweek.com/wild-turkey-cuts-power-thousands-homes-christmas-eve-1855320",
       "via": "lead"
     }
@@ -30,6 +32,10 @@
       "A wild turkey made a fatal connection with a power line Sunday afternoon",
       "briefly cutting power to more than 4,000 customers"
     ],
+    "evidence_en": {
+      "A wild turkey made a fatal connection with a power line Sunday afternoon": null,
+      "briefly cutting power to more than 4,000 customers": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +45,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

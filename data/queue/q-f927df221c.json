@@ -5,6 +5,7 @@
       "published": "2021-08-03T16:26:52-04:00",
       "publisher": "WLEN-FM Radio 103.9",
       "title": "Squirrel Damaged Equipment at Substation, Leaving Over 2,100 Consumers Energy Customers Without Power Monday",
+      "title_en": null,
       "url": "https://www.wlen.com/2021/08/03/squirrel-damaged-equipment-at-substation-leaving-over-2100-consumers-energy-customers-without-power-monday/",
       "via": "lead"
     }
@@ -23,6 +24,11 @@
       "Over 2,100 lost power at around 9:10am.",
       "The full outage was restored by 2:05pm Monday afternoon."
     ],
+    "evidence_en": {
+      "A squirrel damaged equipment at a Consumers Energy substation": null,
+      "Over 2,100 lost power at around 9:10am.": null,
+      "The full outage was restored by 2:05pm Monday afternoon.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -32,6 +38,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

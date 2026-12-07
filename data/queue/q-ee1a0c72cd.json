@@ -5,6 +5,7 @@
       "published": "2023-12-04T19:30:46+00:00",
       "publisher": "The Martha's Vineyard Times",
       "title": "Pigeon causes large power outage",
+      "title_en": null,
       "url": "https://www.mvtimes.com/2023/12/04/thousands-hit-island-power-outage/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "a pigeon had come into contact with a piece of electric equipment",
       "all remaining customers were restored at 1:15 p.m."
     ],
+    "evidence_en": {
+      "a pigeon had come into contact with a piece of electric equipment": null,
+      "all remaining customers were restored at 1:15 p.m.": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "customers_summed"
   ],

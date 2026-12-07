@@ -1,0 +1,82 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/daily-voice-525087/5050630233945-crash-downs-pole-near-bergen-town-center-intersection-without-power",
+      "published": "2026-12-06T12:11:00Z",
+      "publisher": "newsbreak.com",
+      "title": "Crash Downs Pole Near Bergen Town Center, Intersection Without Power - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/daily-voice-525087/5050630233945-crash-downs-pole-near-bergen-town-center-intersection-without-power",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://dailyvoice.com/article/crash-downs-pole-near-bergen-town-center-intersection-without-power",
+      "published": "2026-12-07T01:12:04Z",
+      "publisher": "dailyvoice.com",
+      "title": "Crash Downs Pole Near Bergen Town Center, Intersection Without Power - Daily Voice",
+      "title_en": null,
+      "url": "https://dailyvoice.com/article/crash-downs-pole-near-bergen-town-center-intersection-without-power/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-07T08:41:34Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-06",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Crash Downs Pole Near Bergen Town Center, Intersection Without Power"
+    ],
+    "evidence_en": {
+      "Crash Downs Pole Near Bergen Town Center, Intersection Without Power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Paramus",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5102387,
+        "lat": 40.94454,
+        "lon": -74.07542,
+        "name": "Paramus",
+        "population": 26974,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5102387,
+      "lat": 40.94454,
+      "lon": -74.07542,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7237612082"
+}

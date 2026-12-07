@@ -5,6 +5,7 @@
       "published": "2024-08-22T12:44:32.686Z",
       "publisher": "WSMV",
       "title": "NES outage affected more than 4,000 in West Nashville",
+      "title_en": null,
       "url": "https://www.wsmv.com/2024/08/22/nes-outage-affected-more-than-4000-west-nashville/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the outage was caused by a squirrel that came into contact with electrical equipment",
       "more than 4,300 customers were without electricity"
     ],
+    "evidence_en": {
+      "more than 4,300 customers were without electricity": null,
+      "the outage was caused by a squirrel that came into contact with electrical equipment": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

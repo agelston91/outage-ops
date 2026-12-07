@@ -1,0 +1,81 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.chosun.com/english/national-en/2026/12/07/BMD5ELYEWVCKHCMUQMGNQNBDY4",
+      "published": "2026-12-07T06:23:10Z",
+      "publisher": "chosun.com",
+      "title": "Fire Extinguishing Agent Released at Paju Substation, 5,000 Households Temporarily Lose Power",
+      "title_en": null,
+      "url": "https://www.chosun.com/english/national-en/2026/12/07/BMD5ELYEWVCKHCMUQMGNQNBDY4/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-07T08:41:34Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": 5000,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Fire Extinguishing Agent Released at Paju Substation, 5,000 Households Temporarily Lose Power"
+    ],
+    "evidence_en": {
+      "Fire Extinguishing Agent Released at Paju Substation, 5,000 Households Temporarily Lose Power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Paju",
+      "country": "KR",
+      "region": "Gyeonggi"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_ambiguous",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "KR",
+        "geonames_id": 1840898,
+        "lat": 37.761,
+        "lon": 126.77272,
+        "name": "Paju",
+        "population": 465617,
+        "region": "Gyeonggi-do"
+      },
+      {
+        "country": "KR",
+        "geonames_id": 1951567,
+        "lat": 37.83278,
+        "lon": 126.81694,
+        "name": "Paju",
+        "population": 0,
+        "region": "Gyeonggi-do"
+      }
+    ],
+    "confidence": "medium",
+    "geo": {
+      "geonames_id": 1840898,
+      "lat": 37.761,
+      "lon": 126.77272,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-6ba1526208"
+}

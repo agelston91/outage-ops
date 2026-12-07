@@ -5,6 +5,7 @@
       "published": "2026-12-02T14:53:12Z",
       "publisher": "cbc.ca",
       "title": "Power outage in Bonne Bay stretches into Day 2, as warming centre opens in Gros Morne",
+      "title_en": null,
       "url": "https://www.cbc.ca/lite/story/9.7444575",
       "via": "rss"
     }
@@ -18,6 +19,9 @@
     "evidence": [
       "Power outage in Bonne Bay stretches into Day 2, as warming centre opens in…"
     ],
+    "evidence_en": {
+      "Power outage in Bonne Bay stretches into Day 2, as warming centre opens in…": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -32,6 +36,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [

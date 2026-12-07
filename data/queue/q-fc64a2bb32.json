@@ -5,6 +5,7 @@
       "published": "2023-02-16T01:03:00.022Z",
       "publisher": "WKMG",
       "title": "Squirrel sparks power outage for thousands in Lake Mary",
+      "title_en": null,
       "url": "https://www.clickorlando.com/news/local/2023/02/16/squirrel-sparks-power-outage-for-thousands-in-lake-mary/",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "the squirrel came into contact with a line near the Rinehart Road substation",
       "3,864 customers were left without power"
     ],
+    "evidence_en": {
+      "3,864 customers were left without power": null,
+      "the squirrel came into contact with a line near the Rinehart Road substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "runner_up"
   ],

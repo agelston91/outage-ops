@@ -5,6 +5,7 @@
       "published": "2026-12-04T02:12:52Z",
       "publisher": "beavercountyradio.com",
       "title": "Power outage at the Beaver Valley Mall closes Center at the Mall until further notice",
+      "title_en": null,
       "url": "https://beavercountyradio.com/news/power-outage-at-the-beaver-valley-mall-closes-center-at-the-mall-until-further-notice/",
       "via": "rss"
     }
@@ -21,6 +22,10 @@
       "closed ... because of a major power failure that occurred at the Beaver Valley…",
       "Power outage at the Beaver Valley Mall closes Center at the Mall until further…"
     ],
+    "evidence_en": {
+      "Power outage at the Beaver Valley Mall closes Center at the Mall until further…": null,
+      "closed ... because of a major power failure that occurred at the Beaver Valley…": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -39,6 +44,12 @@
       "model": "claude-sonnet-5-5",
       "prompt": "extract-v1",
       "prompt_sha256": "a2edfb2b602b9fc430eaedad61281a4ef09db9a562d2fe2f1acb4c0ab3a95922"
+    },
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
     }
   ],
   "flags": [],

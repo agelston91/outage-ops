@@ -5,6 +5,7 @@
       "published": "2025-08-05T23:49:20.438Z",
       "publisher": "CBC",
       "title": "Osprey responsible for power outage in parts of central, western P.E.I.",
+      "title_en": null,
       "url": "https://www.cbc.ca/news/canada/prince-edward-island/power-outage-customers-western-pei-1.7601927",
       "via": "lead"
     }
@@ -22,6 +23,10 @@
       "an osprey is responsible for knocking out power to 27,000 customers Tuesday evening",
       "made contact with a transmission line in the Sherbrooke Substation"
     ],
+    "evidence_en": {
+      "an osprey is responsible for knocking out power to 27,000 customers Tuesday evening": null,
+      "made contact with a transmission line in the Sherbrooke Substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -31,6 +36,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [
     "geocode_from_named_town",
     "runner_up"
