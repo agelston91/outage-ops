@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.herald-citizen.com/news/local/sunday-storms-cause-power-outages-minor-damage/article_6ac296c2-a5e3-5e9f-b81c-072695098f28.html",
+      "published": "2026-12-07T15:23:56Z",
+      "publisher": "herald-citizen.com",
+      "title": "Sunday storms cause power outages, minor damage | Local News | herald-citizen.com",
+      "title_en": null,
+      "url": "https://www.herald-citizen.com/news/local/sunday-storms-cause-power-outages-minor-damage/article_6ac296c2-a5e3-5e9f-b81c-072695098f28.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Sunday storms cause power outages, minor damage",
+      "trees fallen across roadways and some ponding and flooding in flood-prone areas"
+    ],
+    "evidence_en": {
+      "Sunday storms cause power outages, minor damage": null,
+      "trees fallen across roadways and some ponding and flooding in flood-prone areas": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4644585,
+      "lat": 36.16589,
+      "lon": -86.78444,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-79b5012208"
+}

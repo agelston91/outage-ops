@@ -1,0 +1,95 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.sylacauganews.com/local/21000-lost-power-as-severe-sunday-storms-moved-across-alabama",
+      "published": "2026-12-07T13:38:04Z",
+      "publisher": "sylacauganews.com",
+      "title": "21,000+ lost power as severe Sunday storms moved across Alabama - Sylacauga News",
+      "title_en": null,
+      "url": "https://www.sylacauganews.com/local/21000-lost-power-as-severe-sunday-storms-moved-across-alabama/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://1819news.com/news/item/severe-storms-tornadoes-cause-widespread-power-outages-flight-delays",
+      "published": "2026-12-07T14:01:04Z",
+      "publisher": "1819news.com",
+      "title": "Severe storms and tornadoes cause widespread power outages, flight delays - 1819 News",
+      "title_en": null,
+      "url": "https://1819news.com/news/item/severe-storms-tornadoes-cause-widespread-power-outages-flight-delays",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wbrc.com/2026/12/07/more-than-6000-without-power-severe-storms-move-across-alabama",
+      "published": "2026-12-07T14:26:36Z",
+      "publisher": "wbrc.com",
+      "title": "More than 6,000 without power as severe storms move across Alabama - WBRC",
+      "title_en": null,
+      "url": "https://www.wbrc.com/2026/12/07/more-than-6000-without-power-severe-storms-move-across-alabama/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.al.com/news/birmingham/2026/12/thousands-in-central-alabama-without-power-following-weekend-storms.html",
+      "published": "2026-12-07T14:48:57Z",
+      "publisher": "al.com",
+      "title": "Thousands in central Alabama without power following weekend storms - al.com",
+      "title_en": null,
+      "url": "https://www.al.com/news/birmingham/2026/12/thousands-in-central-alabama-without-power-following-weekend-storms.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 21884,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "As severe storms moved across Alabama on Sunday, more than 21,000 customers lost power.",
+      "Outages peaked at 21,884 customers statewide during the Dec. 6 storm.",
+      "Alabama Power responded to thousands of outages across the entire state."
+    ],
+    "evidence_en": {
+      "Alabama Power responded to thousands of outages across the entire state.": null,
+      "As severe storms moved across Alabama on Sunday, more than 21,000 customers lost power.": null,
+      "Outages peaked at 21,884 customers statewide during the Dec. 6 storm.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "AL"
+    },
+    "targets": [
+      "airport"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4068590,
+      "lat": 34.7304,
+      "lon": -86.58594,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-74f6a8fc5e"
+}

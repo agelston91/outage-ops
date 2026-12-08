@@ -4,6 +4,7 @@
       "canonical": "https://nebraskapublicmedia.org/en/news/news-articles/squirrels-are-the-leading-cause-of-power-outages-in-the-midwest-and-its-driving-power-companies-nuts",
       "publisher": "Nebraska Public Media",
       "title": "Squirrels are the leading cause of power outages in the Midwest, and it’s driving power companies nuts",
+      "title_en": null,
       "url": "https://nebraskapublicmedia.org/en/news/news-articles/squirrels-are-the-leading-cause-of-power-outages-in-the-midwest-and-its-driving-power-companies-nuts/",
       "via": "lead"
     }
@@ -21,6 +22,10 @@
       "On Oct. 8, about 5,000 electric customers lost power in Grand Island.",
       "a squirrel that snuck into their main power substation"
     ],
+    "evidence_en": {
+      "On Oct. 8, about 5,000 electric customers lost power in Grand Island.": null,
+      "a squirrel that snuck into their main power substation": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -30,6 +35,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

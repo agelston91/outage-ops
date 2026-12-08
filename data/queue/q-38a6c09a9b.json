@@ -1,0 +1,111 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.discoverdade.com/local/more-than-900-residents-without-power-in-new-salem-following-severe-storms",
+      "published": "2026-12-07T14:15:46Z",
+      "publisher": "discoverdade.com",
+      "title": "More Than 900 Residents Without Power in New Salem Following Severe Storms",
+      "title_en": null,
+      "url": "https://www.discoverdade.com/local/more-than-900-residents-without-power-in-new-salem-following-severe-storms/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 907,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Approximately 907 residents are reportedly without electricity following the storm",
+      "A large portion of the New Salem community in Dade County is without power…",
+      "Georgia Power is aware of the outage."
+    ],
+    "evidence_en": {
+      "A large portion of the New Salem community in Dade County is without power…": null,
+      "Approximately 907 residents are reportedly without electricity following the storm": null,
+      "Georgia Power is aware of the outage.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "New Salem",
+      "country": "US",
+      "region": "GA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4945228,
+        "lat": 42.50426,
+        "lon": -72.33203,
+        "name": "New Salem",
+        "population": 945,
+        "region": "Massachusetts"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5690709,
+        "lat": 46.845,
+        "lon": -101.41125,
+        "name": "New Salem",
+        "population": 896,
+        "region": "North Dakota"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4559991,
+        "lat": 39.90149,
+        "lon": -76.78942,
+        "name": "New Salem",
+        "population": 777,
+        "region": "Pennsylvania"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5203254,
+        "lat": 40.98812,
+        "lon": -79.24421,
+        "name": "New Salem",
+        "population": 631,
+        "region": "Pennsylvania"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4559990,
+        "lat": 39.92424,
+        "lon": -79.8356,
+        "name": "New Salem",
+        "population": 579,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4180439,
+      "lat": 33.749,
+      "lon": -84.38798,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-38a6c09a9b"
+}

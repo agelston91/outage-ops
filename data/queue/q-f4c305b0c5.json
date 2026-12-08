@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=QLCEaxRbFtc",
+      "published": "2026-12-07T14:01:02Z",
+      "publisher": "youtube.com",
+      "title": "Severe Storms Sweep Across Southern US Leaving Thousands Without Power | WION News",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=QLCEaxRbFtc",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Severe Storms Sweep Across Southern US Leaving Thousands Without Power"
+    ],
+    "evidence_en": {
+      "Severe Storms Sweep Across Southern US Leaving Thousands Without Power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4140963,
+      "lat": 38.89511,
+      "lon": -77.03637,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f4c305b0c5"
+}

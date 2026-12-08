@@ -5,6 +5,7 @@
       "published": "2024-09-12T12:00:00Z",
       "publisher": "Cornwall Electric",
       "title": "Unplanned Power Outage - September 12, 2024",
+      "title_en": null,
       "url": "https://www.cornwallelectric.com/about-us/customer-news-media/unplanned-power-outage-september-12-2024",
       "via": "lead"
     }
@@ -23,6 +24,11 @@
       "impacting over 9,000 customers on the east end of Cornwall",
       "All power was restored within 18 minutes."
     ],
+    "evidence_en": {
+      "All power was restored within 18 minutes.": null,
+      "due to wildlife in one of Cornwall Electric’s critical system components": null,
+      "impacting over 9,000 customers on the east end of Cornwall": null
+    },
     "fire": false,
     "is_power_outage": true,
     "place": {
@@ -32,6 +38,14 @@
     },
     "targets": []
   },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "translate-v1",
+      "prompt_sha256": "afdfd491a4286c6bb96a564010ffc3b54f4bb457182b3911ee889aa9c7aabe37"
+    }
+  ],
   "flags": [],
   "geocode": {
     "candidates": [

@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.midcoastvillager.com/news/publicsafety/power-outages-grow-as-winds-peak-in-midcoast/article_8aa2f119-18ab-4310-b071-f9aa496f321c.html",
+      "published": "2026-12-07T13:51:11Z",
+      "publisher": "midcoastvillager.com",
+      "title": "Power Outages Grow as Winds Peak in Midcoast | Public Safety | midcoastvillager.com",
+      "title_en": null,
+      "url": "https://www.midcoastvillager.com/news/publicsafety/power-outages-grow-as-winds-peak-in-midcoast/article_8aa2f119-18ab-4310-b071-f9aa496f321c.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.pressherald.com/2026/12/07/thousands-of-mainers-without-power-amid-strong-gusts-coastal-winds",
+      "published": "2026-12-07T14:33:43Z",
+      "publisher": "pressherald.com",
+      "title": "Thousands of Mainers without power amid strong gusts, coastal winds",
+      "title_en": null,
+      "url": "https://www.pressherald.com/2026/12/07/thousands-of-mainers-without-power-amid-strong-gusts-coastal-winds/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wgme.com/news/local/maine-faces-heavy-rain-gusty-winds-and-possible-power-outages-weather-12-04-2026",
+      "published": "2026-12-07T15:12:04Z",
+      "publisher": "wgme.com",
+      "title": "Heavy rain, gusty winds cause power outages in Maine - WGME",
+      "title_en": null,
+      "url": "https://wgme.com/news/local/maine-faces-heavy-rain-gusty-winds-and-possible-power-outages-weather-12-04-2026",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 16000,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Central Maine Power is currently reporting over 16,000 outages.",
+      "Strong winds and heavy rain are causing thousands of power outages in parts of…",
+      "Power Outages Grow as Winds Peak in Midcoast"
+    ],
+    "evidence_en": {
+      "Central Maine Power is currently reporting over 16,000 outages.": null,
+      "Power Outages Grow as Winds Peak in Midcoast": null,
+      "Strong winds and heavy rain are causing thousands of power outages in parts of…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4975802,
+      "lat": 43.65737,
+      "lon": -70.2589,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-acd66d3bd1"
+}

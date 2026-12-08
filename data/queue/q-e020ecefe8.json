@@ -1,0 +1,111 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/nova-scotia/power-outage-affects-thousands-in-halifax-9.7450439",
+      "published": "2026-12-06T23:05:47Z",
+      "publisher": "cbc.ca",
+      "title": "Power outage affects thousands in Halifax | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/power-outage-affects-thousands-in-halifax-9.7450439",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://waterfrontmediahfx.ca/news/large-power-outage-in-halifax",
+      "published": "2026-12-07T09:04:59Z",
+      "publisher": "waterfrontmediahfx.ca",
+      "title": "(Update) Large power outage in Halifax - Waterfront Media HFX",
+      "title_en": null,
+      "url": "https://waterfrontmediahfx.ca/news/large-power-outage-in-halifax",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/nova-scotia/power-restored-for-more-than-13-000-nova-scotia-power-customers-in-halifax-9.7450439",
+      "published": "2026-12-07T09:50:10Z",
+      "publisher": "cbc.ca",
+      "title": "Power restored for more than 13,000 Nova Scotia Power customers in Halifax | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/power-restored-for-more-than-13-000-nova-scotia-power-customers-in-halifax-9.7450439",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://yourhalifaxnow.ca/14k-customers-without-electricity-on-halifax-peninsula",
+      "published": "2026-12-07T10:02:48Z",
+      "publisher": "yourhalifaxnow.ca",
+      "title": "Update: power restored to 14K customers on Halifax peninsula",
+      "title_en": null,
+      "url": "https://yourhalifaxnow.ca/14k-customers-without-electricity-on-halifax-peninsula/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/lite/story/9.7450439",
+      "published": "2026-12-07T11:05:52Z",
+      "publisher": "cbc.ca",
+      "title": "Power restored for more than 13,000 Nova Scotia Power customers in Halifax - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/lite/story/9.7450439",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.95,
+    "customers": 16000,
+    "date": "2026-12-06",
+    "date_basis": "published",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Roughly 14,000 Nova Scotia Power customers have regained electricity, Sunday evening.",
+      "the restoration time was about 9:45 p.m., with the cause being investigated.",
+      "Power outage affects thousands in Halifax"
+    ],
+    "evidence_en": {
+      "Power outage affects thousands in Halifax": null,
+      "Roughly 14,000 Nova Scotia Power customers have regained electricity, Sunday evening.": null,
+      "the restoration time was about 9:45 p.m., with the cause being investigated.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Halifax",
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6324729,
+        "lat": 44.64269,
+        "lon": -63.57688,
+        "name": "Halifax",
+        "population": 471559,
+        "region": "Nova Scotia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6324729,
+      "lat": 44.64269,
+      "lon": -63.57688,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e020ecefe8"
+}

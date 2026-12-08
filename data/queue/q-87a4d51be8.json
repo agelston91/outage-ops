@@ -1,0 +1,64 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/delco-today-512673/5054108928292-power-outage-triggers-59-000-gallon-sewage-spill-into-local-creek",
+      "published": "2026-12-07T22:38:49Z",
+      "publisher": "newsbreak.com",
+      "title": "Power Outage Triggers 59,000-Gallon Sewage Spill Into Local Creek - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/delco-today-512673/5054108928292-power-outage-triggers-59-000-gallon-sewage-spill-into-local-creek",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "A power outage and subsequent backup generator failure sent 59,000 gallons of sewage flowing…",
+      "The discharge originated at a Delaware County Regional Water Quality Control..."
+    ],
+    "evidence_en": {
+      "A power outage and subsequent backup generator failure sent 59,000 gallons of sewage flowing…": null,
+      "The discharge originated at a Delaware County Regional Water Quality Control...": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": [
+      "water_plant"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4560349,
+      "lat": 39.95238,
+      "lon": -75.16362,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-87a4d51be8"
+}

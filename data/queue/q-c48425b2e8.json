@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.pembroketoday.ca/2026/12/06/hydro-alert-deep-river-area",
+      "published": "2026-12-07T08:44:13Z",
+      "publisher": "pembroketoday.ca",
+      "title": "HYDRO ALERT: Deep River Area Outage Update - 104.9 Pembroke Today",
+      "title_en": null,
+      "url": "https://www.pembroketoday.ca/2026/12/06/hydro-alert-deep-river-area/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Hydro One has reports of outages affecting the Deep River area.",
+      "there is a power line down as a result of high winds",
+      "power will be restored around 3 p.m."
+    ],
+    "evidence_en": {
+      "Hydro One has reports of outages affecting the Deep River area.": null,
+      "power will be restored around 3 p.m.": null,
+      "there is a power line down as a result of high winds": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Deep River",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5937073,
+        "lat": 46.10012,
+        "lon": -77.49949,
+        "name": "Deep River",
+        "population": 4296,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5937073,
+      "lat": 46.10012,
+      "lon": -77.49949,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c48425b2e8"
+}

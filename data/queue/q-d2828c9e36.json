@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.myhometowntoday.com/news/regional-news/elmira-corning/high-winds-leave-thousands-without-power-across-southern-tier",
+      "published": "2026-12-07T13:42:39Z",
+      "publisher": "myhometowntoday.com",
+      "title": "High winds leave thousands without power across Southern Tier - MyHometownToday.com",
+      "title_en": null,
+      "url": "https://www.myhometowntoday.com/news/regional-news/elmira-corning/high-winds-leave-thousands-without-power-across-southern-tier/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://northcountrynow.com/stories/hundreds-of-st-lawrence-county-residents-still-without-power-after-overnight-wind-storm,403644",
+      "published": "2026-12-07T15:04:08Z",
+      "publisher": "northcountrynow.com",
+      "title": "Hundreds of St. Lawrence County residents still without power after overnight wind storm",
+      "title_en": null,
+      "url": "https://northcountrynow.com/stories/hundreds-of-st-lawrence-county-residents-still-without-power-after-overnight-wind-storm,403644",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.syracuse.com/news/2026/12/high-winds-down-trees-power-lines-leaving-thousands-without-power-in-central-ny-and-upstate.html",
+      "published": "2026-12-07T15:17:03Z",
+      "publisher": "syracuse.com",
+      "title": "High winds down trees, power lines leaving thousands without power in Central NY and Upstate",
+      "title_en": null,
+      "url": "https://www.syracuse.com/news/2026/12/high-winds-down-trees-power-lines-leaving-thousands-without-power-in-central-ny-and-upstate.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 110000,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "National Grid reported 571 customers without power across St. Lawrence County early Monday morning",
+      "following strong winds overnight",
+      "More than 110,000 customers had been affected since Sunday."
+    ],
+    "evidence_en": {
+      "More than 110,000 customers had been affected since Sunday.": null,
+      "National Grid reported 571 customers without power across St. Lawrence County early Monday morning": null,
+      "following strong winds overnight": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5128581,
+      "lat": 40.71427,
+      "lon": -74.00597,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d2828c9e36"
+}

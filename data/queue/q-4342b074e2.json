@@ -1,0 +1,63 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.mynbc5.com/article/strong-wind-will-lead-to-power-outages-monday-12-6-26/74624776",
+      "published": "2026-12-07T15:11:33Z",
+      "publisher": "mynbc5.com",
+      "title": "NBC5 First Warning Weather: strong wind leads to power outages Monday - WPTZ",
+      "title_en": null,
+      "url": "https://www.mynbc5.com/article/strong-wind-will-lead-to-power-outages-monday-12-6-26/74624776",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.5,
+    "customers": null,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Stronger gusts up to 65 mph will be possible along Route 11, where widespread…",
+      "Additional power outages are possible throughout Monday evening."
+    ],
+    "evidence_en": {
+      "Additional power outages are possible throughout Monday evening.": null,
+      "Stronger gusts up to 65 mph will be possible along Route 11, where widespread…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "VT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5234372,
+      "lat": 44.47588,
+      "lon": -73.21207,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4342b074e2"
+}

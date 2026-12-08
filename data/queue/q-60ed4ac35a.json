@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://fox8.com/news/outages-and-flooding-follow-uncommon-december-storm",
+      "published": "2026-12-07T14:29:04Z",
+      "publisher": "fox8.com",
+      "title": "Outages and flooding follow uncommon December storm - FOX 8 News",
+      "title_en": null,
+      "url": "https://fox8.com/news/outages-and-flooding-follow-uncommon-december-storm/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wjhl.com/news/local/power-outages-around-the-area-due-to-storms-throughout-the-region",
+      "published": "2026-12-07T15:08:18Z",
+      "publisher": "wjhl.com",
+      "title": "Power outages around the area due to storms throughout the region | WJHL",
+      "title_en": null,
+      "url": "https://www.wjhl.com/news/local/power-outages-around-the-area-due-to-storms-throughout-the-region/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Outages and flooding follow uncommon December storm",
+      "Power outages around the area due to storms throughout the region"
+    ],
+    "evidence_en": {
+      "Outages and flooding follow uncommon December storm": null,
+      "Power outages around the area due to storms throughout the region": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-60ed4ac35a"
+}

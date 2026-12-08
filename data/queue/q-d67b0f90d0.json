@@ -1,0 +1,81 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thestar.com/news/canada/nunavut/federal-minister-approves-army-support-for-nunavut-power-outage-response/article_9d1da3bb-8d6a-513f-964e-c40678023742.html",
+      "published": "2026-12-07T10:36:38Z",
+      "publisher": "thestar.com",
+      "title": "Federal minister approves army support for Nunavut power outage response - Toronto Star",
+      "title_en": null,
+      "url": "https://www.thestar.com/news/canada/nunavut/federal-minister-approves-army-support-for-nunavut-power-outage-response/article_9d1da3bb-8d6a-513f-964e-c40678023742.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/canada/article/federal-minister-approves-army-support-for-nunavut-power-outage-response",
+      "published": "2026-12-07T10:48:18Z",
+      "publisher": "ctvnews.ca",
+      "title": "Federal minister approves army support for Nunavut power outage response - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/canada/article/federal-minister-approves-army-support-for-nunavut-power-outage-response/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.nationalobserver.com/2026/12/07/news/federal-minister-approves-army-support-nunavut-power-outage-response",
+      "published": "2026-12-07T11:13:54Z",
+      "publisher": "nationalobserver.com",
+      "title": "Federal minister approves army support for Nunavut a power outage response",
+      "title_en": null,
+      "url": "https://www.nationalobserver.com/2026/12/07/news/federal-minister-approves-army-support-nunavut-power-outage-response",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T02:24:03Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Federal minister approves army support for Nunavut power outage response",
+      "Federal minister approves army support for Nunavut a power outage response"
+    ],
+    "evidence_en": {
+      "Federal minister approves army support for Nunavut a power outage response": null,
+      "Federal minister approves army support for Nunavut power outage response": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NU"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5983720,
+      "lat": 63.74697,
+      "lon": -68.51727,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d67b0f90d0"
+}
