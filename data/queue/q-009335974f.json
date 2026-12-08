@@ -8,6 +8,24 @@
       "title_en": null,
       "url": "https://www.ctinsider.com/weather/article/connecticut-power-outages-monday-eversource-ui-22568306.php",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.stamfordadvocate.com/weather/article/connecticut-power-outages-monday-eversource-ui-22568306.php",
+      "published": "2026-12-07T23:07:43Z",
+      "publisher": "stamfordadvocate.com",
+      "title": "Thousands of CT power outages reported Monday amid strong winds - Stamford Advocate",
+      "title_en": null,
+      "url": "https://www.stamfordadvocate.com/weather/article/connecticut-power-outages-monday-eversource-ui-22568306.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wtnh.com/news/connecticut/new-haven/thousands-of-eversource-customers-lose-power-in-connecticut-amid-rain-wind",
+      "published": "2026-12-08T06:13:36Z",
+      "publisher": "wtnh.com",
+      "title": "Wind rips through Connecticut, leaving thousands without power - WTNH.com",
+      "title_en": null,
+      "url": "https://www.wtnh.com/news/connecticut/new-haven/thousands-of-eversource-customers-lose-power-in-connecticut-amid-rain-wind/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-08T02:24:03Z",
@@ -20,10 +38,14 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Thousands of CT power outages reported Monday afternoon amid strong winds"
+      "Thousands of CT power outages reported Monday afternoon amid strong winds",
+      "Thousands of CT power outages reported Monday amid strong winds",
+      "Wind rips through Connecticut, leaving thousands without power"
     ],
     "evidence_en": {
-      "Thousands of CT power outages reported Monday afternoon amid strong winds": null
+      "Thousands of CT power outages reported Monday afternoon amid strong winds": null,
+      "Thousands of CT power outages reported Monday amid strong winds": null,
+      "Wind rips through Connecticut, leaving thousands without power": null
     },
     "fire": false,
     "is_power_outage": true,

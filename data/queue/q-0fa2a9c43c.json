@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://hoodline.com/2026/12/stray-mylar-balloon-knocks-out-power-to-2-200-plus-henderson-customers",
+      "published": "2026-12-07T22:35:56Z",
+      "publisher": "hoodline.com",
+      "title": "Henderson Power Outage: Mylar Balloon Hits 2,221 Customers - Hoodline",
+      "title_en": null,
+      "url": "https://hoodline.com/2026/12/stray-mylar-balloon-knocks-out-power-to-2-200-plus-henderson-customers/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wisevoter.com/world/us/nv/henderson/2026/12/07/mylar-balloon-henderson-power-outage",
+      "published": "2026-12-08T03:21:35Z",
+      "publisher": "wisevoter.com",
+      "title": "Mylar Balloon Causes Henderson Power Outage - Wisevoter",
+      "title_en": null,
+      "url": "https://wisevoter.com/world/us/nv/henderson/2026/12/07/mylar-balloon-henderson-power-outage",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "agent": "balloon",
+    "cause": "other",
+    "confidence": 0.97,
+    "customers": 2221,
+    "date": "2026-12-06",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "More than 2,200 customers in Henderson lost power Sunday afternoon after a Mylar balloon…",
+      "it was still affecting 2,221 customers in ZIP code 89074",
+      "causing an outage that affected 2,221 NV Energy customers in ZIP code 89074 in…"
+    ],
+    "evidence_en": {
+      "More than 2,200 customers in Henderson lost power Sunday afternoon after a Mylar balloon…": null,
+      "causing an outage that affected 2,221 NV Energy customers in ZIP code 89074 in…": null,
+      "it was still affecting 2,221 customers in ZIP code 89074": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Henderson",
+      "country": "US",
+      "region": "NV"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5505411,
+        "lat": 36.0397,
+        "lon": -114.98194,
+        "name": "Henderson",
+        "population": 285667,
+        "region": "Nevada"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5505411,
+      "lat": 36.0397,
+      "lon": -114.98194,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0fa2a9c43c"
+}

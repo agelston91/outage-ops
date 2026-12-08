@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "canonical": "https://westchester.news12.com/2026/12/07/blown-transformer-in-mount-vernon-leaves-businesses-without-power/1F3II5Sl6JRgSztU525rob",
+      "published": "2026-12-07T21:52:31Z",
+      "publisher": "westchester.news12.com",
+      "title": "News 12 | Westchester | Blown Transformer In Mount Vernon Leaves Businesses Without Power",
+      "title_en": null,
+      "url": "https://westchester.news12.com/2026/12/07/blown-transformer-in-mount-vernon-leaves-businesses-without-power/1F3II5Sl6JRgSztU525rob",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": null,
+    "date": "2026-12-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A blown transformer in Mount Vernon temporarily knocked out power Monday",
+      "I had two customers today, and I had to turn them away because there…",
+      "Power has since been restored and the roadway has reopened."
+    ],
+    "evidence_en": {
+      "A blown transformer in Mount Vernon temporarily knocked out power Monday": null,
+      "I had two customers today, and I had to turn them away because there…": null,
+      "Power has since been restored and the roadway has reopened.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Mount Vernon",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": [
+      "business",
+      "retail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5127835,
+        "lat": 40.9126,
+        "lon": -73.83708,
+        "name": "Mount Vernon",
+        "population": 68628,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5127835,
+      "lat": 40.9126,
+      "lon": -73.83708,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a45c139f4a"
+}

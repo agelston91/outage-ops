@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.romesentinel.com/entertainment-life/utica-zoo-power-outage/article_ded3b8ab-8748-4ba9-a478-1529e70488cf.html",
+      "published": "2026-12-08T17:15:00Z",
+      "publisher": "romesentinel.com",
+      "title": "Power outage temporarily closes Utica Zoo",
+      "title_en": null,
+      "url": "https://www.romesentinel.com/entertainment-life/utica-zoo-power-outage/article_ded3b8ab-8748-4ba9-a478-1529e70488cf.html",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-08",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power outage temporarily closes Utica Zoo"
+    ],
+    "evidence_en": {
+      "Power outage temporarily closes Utica Zoo": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Utica",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5142056,
+        "lat": 43.1009,
+        "lon": -75.23266,
+        "name": "Utica",
+        "population": 61100,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5142056,
+      "lat": 43.1009,
+      "lon": -75.23266,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-24204af62e"
+}

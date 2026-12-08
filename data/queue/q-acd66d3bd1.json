@@ -26,6 +26,42 @@
       "title_en": null,
       "url": "https://wgme.com/news/local/maine-faces-heavy-rain-gusty-winds-and-possible-power-outages-weather-12-04-2026",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=UGzUdAwlMaU",
+      "published": "2026-12-08T01:18:49Z",
+      "publisher": "youtube.com",
+      "title": "Thousands without power as strong storm moves through Maine - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=UGzUdAwlMaU",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newscentermaine.com/article/weather/severe-weather/thousands-without-power-as-strong-storm-moves-through-maine/97-5e87b2d2-ed74-4051-801d-c8363387f610",
+      "published": "2026-12-08T02:11:55Z",
+      "publisher": "newscentermaine.com",
+      "title": "Thousands without power as strong storm moves through Maine | newscentermaine.com",
+      "title_en": null,
+      "url": "https://www.newscentermaine.com/article/weather/severe-weather/thousands-without-power-as-strong-storm-moves-through-maine/97-5e87b2d2-ed74-4051-801d-c8363387f610",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wisevoter.com/world/us/me/2026/12/07/maine-storm-power-outages",
+      "published": "2026-12-08T05:36:48Z",
+      "publisher": "wisevoter.com",
+      "title": "Storm Leaves Thousands Without Power in Maine | Wisevoter",
+      "title_en": null,
+      "url": "https://wisevoter.com/world/us/me/2026/12/07/maine-storm-power-outages",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.pressherald.com/2026/12/07/thousands-of-mainers-without-power-amid-strong-gusts-coastal-winds-2",
+      "published": "2026-12-08T06:13:26Z",
+      "publisher": "pressherald.com",
+      "title": "Thousands of Mainers lose power amid rain, coastal gusts - The Portland Press Herald",
+      "title_en": null,
+      "url": "https://www.pressherald.com/2026/12/07/thousands-of-mainers-without-power-amid-strong-gusts-coastal-winds-2/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-08T02:24:03Z",
@@ -36,6 +72,7 @@
     "customers": 16000,
     "date": "2026-12-07",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "Central Maine Power is currently reporting over 16,000 outages.",

@@ -8,6 +8,24 @@
       "title_en": null,
       "url": "https://hoodline.com/2026/12/overnight-storms-knock-out-power-to-nearly-10-000-in-western-pennsylvania/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.2822news.com/news/thousands-without-power-as-high-winds-hit-nepa",
+      "published": "2026-12-08T02:32:15Z",
+      "publisher": "2822news.com",
+      "title": "Thousands without power as high winds hit NEPA | 28/22 News - WBRE",
+      "title_en": null,
+      "url": "https://www.2822news.com/news/thousands-without-power-as-high-winds-hit-nepa/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.lehighvalleylive.com/weather/2026/12/thousands-lose-power-in-lehigh-valley-region-with-gusts-approaching-50-mph.html",
+      "published": "2026-12-08T05:38:57Z",
+      "publisher": "lehighvalleylive.com",
+      "title": "Thousands lose power in Lehigh Valley region, with gusts approaching 50 mph",
+      "title_en": null,
+      "url": "https://www.lehighvalleylive.com/weather/2026/12/thousands-lose-power-in-lehigh-valley-region-with-gusts-approaching-50-mph.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-08T02:24:03Z",
@@ -46,7 +64,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

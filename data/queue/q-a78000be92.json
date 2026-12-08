@@ -1,0 +1,77 @@
+{
+  "articles": [
+    {
+      "canonical": "https://fox56.com/news/local/thousands-without-power-as-outages-hit-wayne-county-and-other-parts-of-nepa",
+      "published": "2026-12-08T02:50:25Z",
+      "publisher": "fox56.com",
+      "title": "Thousands without power as outages hit Wayne County and other parts of NEPA - Fox 56",
+      "title_en": null,
+      "url": "https://fox56.com/news/local/thousands-without-power-as-outages-hit-wayne-county-and-other-parts-of-nepa",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://fox56.com/news/local/gallery/thousands-without-power-as-outages-hit-wayne-county-and-other-parts-of-nepa",
+      "published": "2026-12-08T03:45:53Z",
+      "publisher": "fox56.com",
+      "title": "Thousands without power as outages hit Wayne County and other parts of NEPA - Fox 56",
+      "title_en": null,
+      "url": "https://fox56.com/news/local/gallery/thousands-without-power-as-outages-hit-wayne-county-and-other-parts-of-nepa",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 7000,
+    "date": "2026-12-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "PPL Electric Utilities reported nearly 7,000 customers without power in Wayne County Monday evening",
+      "A wind advisory was in effect through 10 p.m. Monday",
+      "It’s been on and off all day."
+    ],
+    "evidence_en": {
+      "A wind advisory was in effect through 10 p.m. Monday": null,
+      "It’s been on and off all day.": null,
+      "PPL Electric Utilities reported nearly 7,000 customers without power in Wayne County Monday evening": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Lake Ariel",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": [
+      "retail",
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4560349,
+      "lat": 39.95238,
+      "lon": -75.16362,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a78000be92"
+}

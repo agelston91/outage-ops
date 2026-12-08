@@ -1,0 +1,136 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.malaymail.com/news/malaysia/2026/12/08/fire-at-tnb-substation-sends-huge-smoke-plume-over-bangsar/246418",
+      "published": "2026-12-08T03:53:18Z",
+      "publisher": "malaymail.com",
+      "title": "Fire at TNB substation sends huge smoke plume over Bangsar - Malay Mail",
+      "title_en": null,
+      "url": "https://www.malaymail.com/news/malaysia/2026/12/08/fire-at-tnb-substation-sends-huge-smoke-plume-over-bangsar/246418",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://newswav.com/article/fire-at-tnb-substation-sends-huge-smoke-plume-over-bangsar-A2612_Kr9sRY",
+      "published": "2026-12-08T03:55:37Z",
+      "publisher": "newswav.com",
+      "title": "Fire at TNB substation sends huge smoke plume over Bangsar - Newswav",
+      "title_en": null,
+      "url": "https://newswav.com/article/fire-at-tnb-substation-sends-huge-smoke-plume-over-bangsar-A2612_Kr9sRY",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.malaymail.com/news/malaysia/2026/12/08/pantai-substation-fire-tnb-restores-99pc-of-power-supply-to-nearby-areas/246434",
+      "published": "2026-12-08T05:33:28Z",
+      "publisher": "malaymail.com",
+      "title": "Pantai substation fire: TNB restores 99pc of power supply to nearby areas | Malay Mail",
+      "title_en": null,
+      "url": "https://www.malaymail.com/news/malaysia/2026/12/08/pantai-substation-fire-tnb-restores-99pc-of-power-supply-to-nearby-areas/246434",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.bloomberg.com/news/articles/2026-12-08/tenaga-substation-fire-disrupts-power-in-malaysia-s-capital",
+      "published": "2026-12-08T05:34:07Z",
+      "publisher": "bloomberg.com",
+      "title": "Tenaga Substation Fire Disrupts Power in Malaysia's Capital - Bloomberg.com",
+      "title_en": null,
+      "url": "https://www.bloomberg.com/news/articles/2026-12-08/tenaga-substation-fire-disrupts-power-in-malaysia-s-capital",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=BVPhxoO8Y5c",
+      "published": "2026-12-08T05:34:12Z",
+      "publisher": "youtube.com",
+      "title": "Fire at TNB substation cuts power to UM, parts of Bangsar - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=BVPhxoO8Y5c",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.gurufocus.com/news/9243587/tnb-kuala-lumpur-substation-fire-disrupts-power-and-campus-services",
+      "published": "2026-12-08T05:50:30Z",
+      "publisher": "gurufocus.com",
+      "title": "(TNB) Kuala Lumpur Substation Fire Disrupts Power and Campus Services - GuruFocus",
+      "title_en": null,
+      "url": "https://www.gurufocus.com/news/9243587/tnb-kuala-lumpur-substation-fire-disrupts-power-and-campus-services",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://newswav.com/article/tnb-working-to-restore-power-after-pantai-substation-fire-A2612_TLgn5u",
+      "published": "2026-12-08T05:52:50Z",
+      "publisher": "newswav.com",
+      "title": "TNB working to restore power after Pantai substation fire - Newswav",
+      "title_en": null,
+      "url": "https://newswav.com/article/tnb-working-to-restore-power-after-pantai-substation-fire-A2612_TLgn5u",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-12-08",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "nearly 99 per centof electricity supply to areas around its Pantai Main Intake Substation…",
+      "A fire at Tenaga Nasional Berhad’s (TNB) Pantai Main Intake Substation (PMU) in Bangsar,…",
+      "power had been restored in stages to areas including PantaiHospital, Universiti Malaya"
+    ],
+    "evidence_en": {
+      "A fire at Tenaga Nasional Berhad’s (TNB) Pantai Main Intake Substation (PMU) in Bangsar,…": null,
+      "nearly 99 per centof electricity supply to areas around its Pantai Main Intake Substation…": null,
+      "power had been restored in stages to areas including PantaiHospital, Universiti Malaya": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kuala Lumpur",
+      "country": "MY",
+      "region": "Kuala Lumpur"
+    },
+    "targets": [
+      "hospital",
+      "university",
+      "rail",
+      "retail",
+      "phones",
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "MY",
+        "geonames_id": 1735161,
+        "lat": 3.1412,
+        "lon": 101.68653,
+        "name": "Kuala Lumpur",
+        "population": 1453975,
+        "region": "Kuala Lumpur"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1735161,
+      "lat": 3.1412,
+      "lon": 101.68653,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-847b088ec2"
+}

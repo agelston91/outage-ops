@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.5newsonline.com/article/weather/weather-impact/power-outage-benton-county/527-7beee1c1-94c2-48ef-93e7-1bae8dc145c4",
+      "published": "2026-12-08T01:36:36Z",
+      "publisher": "5newsonline.com",
+      "title": "Thousands without power in Benton County | 5newsonline.com",
+      "title_en": null,
+      "url": "https://www.5newsonline.com/article/weather/weather-impact/power-outage-benton-county/527-7beee1c1-94c2-48ef-93e7-1bae8dc145c4",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands without power in Benton County"
+    ],
+    "evidence_en": {
+      "Thousands without power in Benton County": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "AR"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4119403,
+      "lat": 34.74648,
+      "lon": -92.28959,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-35811f537a"
+}

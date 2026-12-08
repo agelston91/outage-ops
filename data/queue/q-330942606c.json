@@ -8,22 +8,36 @@
       "title_en": null,
       "url": "https://www.wjtv.com/weather/severe-weather/storms-cause-widespread-outages-across-mississippi/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.wlbt.com/2026/12/06/reeves-one-injured-thousands-without-power-severe-weather-moves-through-mississippi",
+      "published": "2026-12-08T04:27:55Z",
+      "publisher": "wlbt.com",
+      "title": "Reeves: One injured, thousands without power as severe weather moves through Mississippi - WLBT",
+      "title_en": null,
+      "url": "https://www.wlbt.com/2026/12/06/reeves-one-injured-thousands-without-power-severe-weather-moves-through-mississippi/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-06T20:46:20Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.8,
-    "customers": null,
+    "confidence": 0.85,
+    "customers": 8399,
     "date": "2026-12-06",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
+      "state officials are also tracking more than 8,399 power outages across Mississippi",
+      "thousands without power as severe weather moves through Mississippi",
       "Storms cause widespread outages across Mississippi"
     ],
     "evidence_en": {
-      "Storms cause widespread outages across Mississippi": null
+      "Storms cause widespread outages across Mississippi": null,
+      "state officials are also tracking more than 8,399 power outages across Mississippi": null,
+      "thousands without power as severe weather moves through Mississippi": null
     },
     "fire": false,
     "is_power_outage": true,

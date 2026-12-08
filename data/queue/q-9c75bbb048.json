@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://gazettengr.com/unilag-says-outage-to-linger-as-repair-works-continue-on-faulty-transformer",
+      "published": "2026-12-08T02:13:55Z",
+      "publisher": "gazettengr.com",
+      "title": "UNILAG says outage to linger as repair works continue on faulty transformer",
+      "title_en": null,
+      "url": "https://gazettengr.com/unilag-says-outage-to-linger-as-repair-works-continue-on-faulty-transformer/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-12-07",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the transformer tripped in the early hours of Sunday, disrupting electricity supply across the…",
+      "parts of its campus will remain without electricity"
+    ],
+    "evidence_en": {
+      "parts of its campus will remain without electricity": null,
+      "the transformer tripped in the early hours of Sunday, disrupting electricity supply across the…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Lagos",
+      "country": "NG",
+      "region": "Lagos"
+    },
+    "targets": [
+      "university"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NG",
+        "geonames_id": 2332459,
+        "lat": 6.45407,
+        "lon": 3.39467,
+        "name": "Lagos",
+        "population": 15388000,
+        "region": "Lagos"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2332459,
+      "lat": 6.45407,
+      "lon": 3.39467,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-9c75bbb048"
+}

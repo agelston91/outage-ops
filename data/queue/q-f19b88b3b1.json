@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wktv.com/news/local/thousands-lose-power-in-oneonta-area-due-to-strong-winds/article_45f4fc1d-33cf-4998-84c2-41b0412529bf.html",
+      "published": "2026-12-08T06:24:52Z",
+      "publisher": "wktv.com",
+      "title": "Thousands Lose Power in Oneonta Area Due to Strong Winds | Local - WKTV",
+      "title_en": null,
+      "url": "https://www.wktv.com/news/local/thousands-lose-power-in-oneonta-area-due-to-strong-winds/article_45f4fc1d-33cf-4998-84c2-41b0412529bf.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.92,
+    "customers": 12000,
+    "date": "2026-12-08",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "High winds left thousands of utility customers across New York without power",
+      "A downed transmission line left more than 12,000 customers without power"
+    ],
+    "evidence_en": {
+      "A downed transmission line left more than 12,000 customers without power": null,
+      "High winds left thousands of utility customers across New York without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Oneonta",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5129852,
+        "lat": 42.45286,
+        "lon": -75.06377,
+        "name": "Oneonta",
+        "population": 13862,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5129852,
+      "lat": 42.45286,
+      "lon": -75.06377,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f19b88b3b1"
+}

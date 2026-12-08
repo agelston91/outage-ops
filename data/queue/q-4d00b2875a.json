@@ -1,0 +1,117 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.freemalaysiatoday.com/category/nation/2026/12/08/fire-at-pantai-tnb-substation-disrupts-power-supply-at-um",
+      "published": "2026-12-08T03:05:10Z",
+      "publisher": "freemalaysiatoday.com",
+      "title": "Fire at Pantai TNB substation disrupts power supply in Bangsar - FMT",
+      "title_en": null,
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/08/fire-at-pantai-tnb-substation-disrupts-power-supply-at-um",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://weirdkaya.com/tnb-substation-catches-fire-in-bangsar-disrupting-power-at-um",
+      "published": "2026-12-08T03:32:53Z",
+      "publisher": "weirdkaya.com",
+      "title": "TNB Substation Catches Fire In Bangsar, Disrupting Power At UM | WeirdKaya",
+      "title_en": null,
+      "url": "https://weirdkaya.com/tnb-substation-catches-fire-in-bangsar-disrupting-power-at-um/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thevibes.com/articles/news/130488/power-supply-disruption-in-bangsar-due-to-fire-at-main-distribution-substation-pmu",
+      "published": "2026-12-08T04:23:37Z",
+      "publisher": "thevibes.com",
+      "title": "Power supply disruption in Bangsar due to fire at main distribution substation (PMU)",
+      "title_en": null,
+      "url": "https://www.thevibes.com/articles/news/130488/power-supply-disruption-in-bangsar-due-to-fire-at-main-distribution-substation-pmu",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=Wd_rzZhYnLA",
+      "published": "2026-12-08T04:44:37Z",
+      "publisher": "youtube.com",
+      "title": "Fire at TNB substation in Bangsar disrupts electricity supply to several areas - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=Wd_rzZhYnLA",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.freemalaysiatoday.com/videos/akkutMVHvoU",
+      "published": "2026-12-08T05:48:32Z",
+      "publisher": "freemalaysiatoday.com",
+      "title": "Fire at Pantai TNB substation disrupts power supply in Bangsar | Free Malaysia Today",
+      "title_en": null,
+      "url": "https://www.freemalaysiatoday.com/videos/akkutMVHvoU",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-08T18:52:40Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-12-08",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "A fire at a Tenaga Nasional Bhd (TNB) main intake substation near Pantai Hospital…",
+      "nearly 99% of electricity supply had been restored as of 12.10pm",
+      "The incident also disrupted electricity supply to Universiti Malaya (UM)"
+    ],
+    "evidence_en": {
+      "A fire at a Tenaga Nasional Bhd (TNB) main intake substation near Pantai Hospital…": null,
+      "The incident also disrupted electricity supply to Universiti Malaya (UM)": null,
+      "nearly 99% of electricity supply had been restored as of 12.10pm": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bangsar",
+      "country": "MY",
+      "region": "Kuala Lumpur"
+    },
+    "targets": [
+      "university",
+      "hospital",
+      "rail",
+      "retail",
+      "phones"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "MY",
+        "geonames_id": 12750575,
+        "lat": 3.12945,
+        "lon": 101.67004,
+        "name": "Bangsar",
+        "population": 40000,
+        "region": "Kuala Lumpur"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 12750575,
+      "lat": 3.12945,
+      "lon": 101.67004,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4d00b2875a"
+}
