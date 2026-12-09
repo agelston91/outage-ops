@@ -160,6 +160,10 @@ type FakeOptions = {
   filterFails?: boolean;
   tilesBytes?: number;
   timestamp?: string;
+  /** Each extract download and tippecanoe last until this settles; a download writes part of its file first. */
+  slow?: (step: "download" | "tippecanoe") => Promise<void>;
+  /** What tippecanoe writes to stderr, line by line. */
+  tippecanoeSays?: string[];
 };
 /** The -w value the build gives a HEAD request: the final status and redirect address on a line after the headers. */
 const HEAD_FORMAT = "\\n%{http_code} %{redirect_url}";
@@ -168,7 +172,7 @@ const dated = (url: string) => url.replace("-latest.osm.pbf", "-261203.osm.pbf")
 function fakeTools(opts: FakeOptions): Fake {
   const calls: [string, string[]][] = [];
   const events: string[] = [];
-  const exec: Exec = async (cmd, args) => {
+  const exec: Exec = async (cmd, args, options) => {
     calls.push([cmd, args]);
     const url = args.at(-1)!;
     if (args[0] === "--version") return cmd === "osmium" ? { stdout: "osmium version 1.19.0\nlibosmium version 2.22.0\n", stderr: "" } : { stdout: "", stderr: "tippecanoe v2.53.0\n" };
@@ -194,6 +198,10 @@ function fakeTools(opts: FakeOptions): Fake {
     if (cmd === "curl") {
       const others = readdirSync(opts.workDir).filter((f) => f.endsWith("-extract.osm.pbf"));
       events.push(`download ${url} with ${others.length} other extracts on disk`);
+      if (opts.slow) {
+        writeFileSync(out(args), "half");
+        await opts.slow("download");
+      }
       writeFileSync(out(args), `extract of ${url}`);
       if (opts.downloadExit !== undefined) throw new ExecError("curl -fsSL failed: curl: (23) Failure writing output to destination", opts.downloadExit);
       return { stdout: "", stderr: "" };
@@ -214,6 +222,8 @@ function fakeTools(opts: FakeOptions): Fake {
       return { stdout: "", stderr: "" };
     }
     if (cmd === "tippecanoe") {
+      for (const line of opts.tippecanoeSays ?? []) options?.onStderrLine?.(line);
+      if (opts.slow) await opts.slow("tippecanoe");
       const bytes = Buffer.alloc(opts.tilesBytes ?? 2048);
       Buffer.from("PMTiles\u0003").copy(bytes);
       writeFileSync(out(args), bytes);
@@ -434,4 +444,101 @@ test("with from, the build reads the local files: no request, nothing deleted, a
   assert.equal(manifest.source, "Test fixture");
   assert.equal(manifest.asOf, "2026-12-04");
   assert.deepEqual(manifest.extracts, [{ id: "region", url: config.sources[0]!.regions[0]!.url, md5: md5(readFileSync(join(fixtures, "region.osm"))), timestamp: "2026-12-04T00:00:00Z" }]);
+});
+
+// ---- where the time goes (Grid #1 ran out its 3 hours without saying) ----
+
+type Logged = { line: string; kind: string };
+const logger = () => {
+  const lines: Logged[] = [];
+  return { lines, log: (line: string, kind: string) => lines.push({ line, kind }) };
+};
+/** The stage lines, with every duration and rate as N. */
+const stages = (lines: Logged[]) => lines.filter((l) => l.kind === "stage").map((l) => l.line.replace(/\d+(\.\d+)? (s|MB\/s)\b/g, "N $2"));
+
+test("buildGrid logs each stage: each region's address and size, then its download, md5 and filter, then merge, export, the counts and tippecanoe", async () => {
+  const dirs = setup();
+  const fake = fakeTools({ workDir: dirs.workDir, tippecanoeSays: ["Read 0.00 million features", "  12.5%  5/3/4  ", "::error::forged by a tile"] });
+  const { lines, log } = logger();
+  await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
+  assert.deepEqual(stages(lines), [
+    "tools: osmium 1.19.0, tippecanoe 2.53.0",
+    `us-west: 1,000 bytes at ${GF}/us-west/us-west-261203.osm.pbf`,
+    "us-west: downloaded in N s (N MB/s)",
+    "us-west: md5 matched in N s",
+    "us-west: filtered in N s",
+    `canada: 1,000 bytes at ${GF}/canada/canada-261203.osm.pbf`,
+    "canada: downloaded in N s (N MB/s)",
+    "canada: md5 matched in N s",
+    "canada: filtered in N s",
+    "Geofabrik: every region in N s",
+    "merged in N s",
+    "exported in N s",
+    "features: line 1, minor_line 1, cable 1, substation 1, plant 1 in N s",
+    "tippecanoe: started",
+    "tippecanoe: finished in N s, 2,048 bytes",
+  ]);
+  const said = lines.filter((l) => l.line.startsWith("tippecanoe: ") && l.kind === "detail").map((l) => l.line);
+  assert.deepEqual(said, ["tippecanoe: Read 0.00 million features", "tippecanoe:   12.5%  5/3/4", "tippecanoe: ::error::forged by a tile"], "its lines, each after a prefix");
+  const args = fake.calls.find(([c, a]) => c === "tippecanoe" && a[0] !== "--version")![1];
+  assert.ok(args.includes("--progress-interval=60"), "progress at most once a minute");
+});
+
+test("a long stage says how far it has got: the bytes downloaded so far, and tippecanoe's latest line", async () => {
+  const dirs = setup();
+  const { lines, log } = logger();
+  // Each slow step lasts until its heartbeat has been logged (5 s at most), however busy the test runner is.
+  const until = (pattern: RegExp) => {
+    const started = Date.now();
+    return new Promise<void>((done) => {
+      const look = () => (lines.some((l) => pattern.test(l.line)) || Date.now() - started > 5000 ? done() : setTimeout(look, 5));
+      look();
+    });
+  };
+  const slow = (step: "download" | "tippecanoe") => until(step === "download" ? /^still downloading us-west / : /^still running tippecanoe /);
+  const fake = fakeTools({ workDir: dirs.workDir, slow, tippecanoeSays: ["  45.3%  11/350/800  "] });
+  await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log, heartbeatMs: 20 });
+  const progress = lines.filter((l) => l.kind === "progress").map((l) => l.line);
+  assert.ok(progress.some((l) => /^still downloading us-west after \d+ s: 4 of 1,000 bytes$/.test(l)), progress.join("\n"));
+  assert.ok(progress.some((l) => /^still running tippecanoe after \d+ s: 45\.3%  11\/350\/800$/.test(l)), progress.join("\n"));
+});
+
+test("a stage's start is a progress line, so a notice names a stage that has just begun; the .md5 has a time limit", async () => {
+  const dirs = setup();
+  const fake = fakeTools({ workDir: dirs.workDir });
+  const { lines, log } = logger();
+  await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
+  const progress = lines.filter((l) => l.kind === "progress").map((l) => l.line);
+  for (const start of ["resolving us-west", "fetching us-west's md5", "downloading us-west", "checking us-west's md5", "reading us-west's timestamp", "filtering us-west", "merging", "exporting", "reading the features", "running tippecanoe"]) {
+    assert.ok(progress.includes(start), `${start}: ${progress.join(" | ")}`);
+  }
+  const md5 = fake.calls.find(([c, a]) => c === "curl" && a.at(-1)!.endsWith(".md5"))![1];
+  assert.deepEqual(md5.slice(md5.indexOf("--max-time"), md5.indexOf("--max-time") + 2), ["--max-time", "120"]);
+});
+
+test("tippecanoe's tiles over the size limit are never quiet: the first three as stage lines, and a count at the end", async () => {
+  const dirs = setup();
+  const over = (tile: string, detail: number) => `tile ${tile} size is 620000 with detail ${detail}, >500000    `;
+  const says = [over("10/200/300", 12), over("10/200/300", 11), "  50.0%  10/200/300  ", over("11/1/2", 12), over("11/1/3", 12), over("11/1/4", 12)];
+  const fake = fakeTools({ workDir: dirs.workDir, tippecanoeSays: says });
+  const { lines, log } = logger();
+  await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
+  const tiles = stages(lines).filter((l) => l.startsWith("tippecanoe: "));
+  assert.deepEqual(tiles, [
+    "tippecanoe: started",
+    "tippecanoe: tile 10/200/300 size is 620000 with detail 12, >500000 (1 tile over the size limit so far)",
+    "tippecanoe: tile 11/1/2 size is 620000 with detail 12, >500000 (2 tiles over the size limit so far)",
+    "tippecanoe: tile 11/1/3 size is 620000 with detail 12, >500000 (3 tiles over the size limit so far)",
+    "tippecanoe: finished in N s, 2,048 bytes; 4 tiles over the size limit were written at a lower detail",
+  ]);
+  assert.ok(lines.some((l) => l.kind === "detail" && l.line === "tippecanoe: tile 11/1/4 size is 620000 with detail 12, >500000"), "the fourth is still printed");
+});
+
+test("a source that fails is logged as a stage, with its time and the reason", async () => {
+  const dirs = setup();
+  const fake = fakeTools({ workDir: dirs.workDir, emptySum: (url) => url.includes("geofabrik") });
+  const { lines, log } = logger();
+  await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
+  assert.ok(stages(lines).includes("Geofabrik failed after N s (us-west: the .md5 file has no checksum); trying the next source"), stages(lines).join("\n"));
+  assert.ok(stages(lines).includes("OpenStreetMap France: every region in N s"));
 });

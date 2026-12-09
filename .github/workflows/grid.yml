@@ -21,7 +21,12 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-26.04
-    timeout-minutes: 180
+    # 350 of the 360 minutes GitHub gives a job on its own runners, which keeps it clear of their hard stop. The build
+    # step has 330 of them, so a build that ends just in time still leaves the upload its minutes. Grid #1 (4 December
+    # 2026) ran out the 180 the job had then inside "Build the grid". The build prints a timed line for each stage and
+    # posts "Grid timing" notices, which can be read without signing in, so a run cut off again still says where its
+    # time went (docs/runbook.md, "Power grid").
+    timeout-minutes: 350
     permissions:
       contents: read
     outputs:
@@ -43,7 +48,10 @@ jobs:
           df -h .
       - run: npm ci
       - name: Build the grid
-        run: npm run grid:build -- --out grid-out
+        timeout-minutes: 330
+        # exec: node takes the shell's place, so the runner's SIGINT and SIGTERM on a cancel or this step's timeout
+        # reach it and it posts its last notice. bash would hold the one and die on the other without passing it on.
+        run: exec node packages/pipeline/src/grid/build.ts --out grid-out
       - name: Name the artifact
         id: name
         # The attempt that built it, as intake.yml does: the release job reads the name from this job's outputs, so
