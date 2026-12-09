@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.quintenews.com/2026/12/07/major-power-outage-in-belleville",
+      "published": "2026-12-08T23:18:07Z",
+      "publisher": "quintenews.com",
+      "title": "Major power outage in Belleville - Quinte News",
+      "title_en": null,
+      "url": "https://www.quintenews.com/2026/12/07/major-power-outage-in-belleville/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-09T11:45:56Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.95,
+    "customers": 3000,
+    "date": "2026-12-08",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "power has gone out for over three thousand Elexicon customers",
+      "The outage began just after 4 p.m.",
+      "Crews are still investigating the cause of the outage"
+    ],
+    "evidence_en": {
+      "Crews are still investigating the cause of the outage": null,
+      "The outage began just after 4 p.m.": null,
+      "power has gone out for over three thousand Elexicon customers": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Belleville",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5897884,
+        "lat": 44.16682,
+        "lon": -77.38277,
+        "name": "Belleville",
+        "population": 50716,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5897884,
+      "lat": 44.16682,
+      "lon": -77.38277,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-34b5e60ef7"
+}

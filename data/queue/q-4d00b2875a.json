@@ -44,6 +44,24 @@
       "title_en": null,
       "url": "https://www.freemalaysiatoday.com/videos/akkutMVHvoU",
       "via": "rss"
+    },
+    {
+      "canonical": "https://newswav.com/article/tnb-restores-power-after-fire-at-pantai-substation-A2612_7a5D0Z",
+      "published": "2026-12-08T10:39:49Z",
+      "publisher": "newswav.com",
+      "title": "TNB restores power after fire at Pantai substation - Newswav",
+      "title_en": null,
+      "url": "https://newswav.com/article/tnb-restores-power-after-fire-at-pantai-substation-A2612_7a5D0Z",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thevibes.com/articles/news/130503/tnb-restores-power-after-fire-at-pantai-substation",
+      "published": "2026-12-08T19:55:41Z",
+      "publisher": "thevibes.com",
+      "title": "TNB restores power after fire at Pantai substation | Malaysia - The Vibes",
+      "title_en": null,
+      "url": "https://www.thevibes.com/articles/news/130503/tnb-restores-power-after-fire-at-pantai-substation",
+      "via": "rss"
     }
   ],
   "created": "2026-12-08T18:52:40Z",
@@ -54,7 +72,7 @@
     "customers": null,
     "date": "2026-12-08",
     "date_basis": "published",
-    "duration_min": null,
+    "duration_min": 260,
     "evidence": [
       "A fire at a Tenaga Nasional Bhd (TNB) main intake substation near Pantai Hospital…",
       "nearly 99% of electricity supply had been restored as of 12.10pm",

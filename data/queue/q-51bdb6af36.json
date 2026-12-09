@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.bayshorebroadcasting.ca/2026/12/07/power-outages-reported-in-grey-bruce/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/barrie/article/strong-winds-leave-thousands-across-simcoe-county-without-power",
+      "published": "2026-12-08T23:18:13Z",
+      "publisher": "ctvnews.ca",
+      "title": "Strong winds leave thousands across Simcoe County without power - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/barrie/article/strong-winds-leave-thousands-across-simcoe-county-without-power/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-08T02:24:03Z",
@@ -21,11 +30,13 @@
     "duration_min": null,
     "evidence": [
       "Scattered power outages are reported throughout Bruce and Grey counties from high winds in…",
-      "According to Hydro One, around 2,000 customers are affected."
+      "According to Hydro One, around 2,000 customers are affected.",
+      "Strong winds leave thousands across Simcoe County without power"
     ],
     "evidence_en": {
       "According to Hydro One, around 2,000 customers are affected.": null,
-      "Scattered power outages are reported throughout Bruce and Grey counties from high winds in…": null
+      "Scattered power outages are reported throughout Bruce and Grey counties from high winds in…": null,
+      "Strong winds leave thousands across Simcoe County without power": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -44,7 +55,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "text_not_story"
   ],
   "geocode": {
     "candidates": [],

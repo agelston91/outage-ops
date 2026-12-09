@@ -1,0 +1,69 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.therecord.com/news/canada/power-outages-continue-to-affect-hydro-one-customers-across-muskoka-and-parry-sound-here-s-what-you-need-to-know/article_c542c8d7-4f89-565b-9fee-7a12d4c433e1.html",
+      "published": "2026-12-08T21:55:47Z",
+      "publisher": "therecord.com",
+      "title": "Power outages continue to affect Hydro One customers across Muskoka and Parry Sound ...",
+      "title_en": null,
+      "url": "https://www.therecord.com/news/canada/power-outages-continue-to-affect-hydro-one-customers-across-muskoka-and-parry-sound-here-s-what-you-need-to-know/article_c542c8d7-4f89-565b-9fee-7a12d4c433e1.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wellandtribune.ca/news/canada/power-outages-continue-to-affect-hydro-one-customers-across-muskoka-and-parry-sound-here-s-what-you-need-to-know/article_4152acfb-a69a-528e-9234-ef961f35947b.html",
+      "published": "2026-12-08T22:00:09Z",
+      "publisher": "wellandtribune.ca",
+      "title": "Power outages continue to affect Hydro One customers across Muskoka and Parry Sound ...",
+      "title_en": null,
+      "url": "https://www.wellandtribune.ca/news/canada/power-outages-continue-to-affect-hydro-one-customers-across-muskoka-and-parry-sound-here-s-what-you-need-to-know/article_4152acfb-a69a-528e-9234-ef961f35947b.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-09T11:45:56Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-08",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power outages continue to affect Hydro One customers across Muskoka and Parry Sound"
+    ],
+    "evidence_en": {
+      "Power outages continue to affect Hydro One customers across Muskoka and Parry Sound": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6167865,
+      "lat": 43.65333,
+      "lon": -79.38389,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cbad1a3021"
+}

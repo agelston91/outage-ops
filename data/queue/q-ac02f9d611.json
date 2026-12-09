@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://local12.com/news/local/gallery/crash-into-utility-pole-knocks-out-power-in-cincinnati-neighborhood-william-howard-taft-vehicle-east-walnut-hills?photo=3",
+      "published": "2026-12-07T15:12:23Z",
+      "publisher": "local12.com",
+      "title": "Crash into utility pole knocks out power in Cincinnati neighborhood - Local 12",
+      "title_en": null,
+      "url": "https://local12.com/news/local/gallery/crash-into-utility-pole-knocks-out-power-in-cincinnati-neighborhood-william-howard-taft-vehicle-east-walnut-hills?photo=3",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-09T11:45:56Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Crash into utility pole knocks out power in Cincinnati neighborhood"
+    ],
+    "evidence_en": {
+      "Crash into utility pole knocks out power in Cincinnati neighborhood": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Cincinnati",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4508722,
+        "lat": 39.12711,
+        "lon": -84.51439,
+        "name": "Cincinnati",
+        "population": 311097,
+        "region": "Ohio"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4508722,
+      "lat": 39.12711,
+      "lon": -84.51439,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ac02f9d611"
+}

@@ -62,26 +62,98 @@
       "title_en": null,
       "url": "https://newswav.com/article/tnb-working-to-restore-power-after-pantai-substation-fire-A2612_TLgn5u",
       "via": "rss"
+    },
+    {
+      "canonical": "https://gutzy.asia/2026/12/08/fire-at-kuala-lumpur-power-substation-cuts-electricity-in-bangsar-forces-evacuation-of-hospital-clinics",
+      "published": "2026-12-08T08:48:31Z",
+      "publisher": "gutzy.asia",
+      "title": "Fire at Kuala Lumpur power substation cuts electricity in Bangsar, forces evacuation of ... - Gutzy Asia",
+      "title_en": null,
+      "url": "https://gutzy.asia/2026/12/08/fire-at-kuala-lumpur-power-substation-cuts-electricity-in-bangsar-forces-evacuation-of-hospital-clinics",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.malaymail.com/news/malaysia/2026/12/08/tnb-pantai-substation-fire-80pc-under-control-no-injuries-as-power-restored-to-pantai-hospital-universiti-malaya/246441",
+      "published": "2026-12-08T13:11:11Z",
+      "publisher": "malaymail.com",
+      "title": "TNB Pantai substation fire 80pc under control, no injuries as power restored to Pantai ...",
+      "title_en": null,
+      "url": "https://www.malaymail.com/news/malaysia/2026/12/08/tnb-pantai-substation-fire-80pc-under-control-no-injuries-as-power-restored-to-pantai-hospital-universiti-malaya/246441",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.malaymail.com/news/malaysia/2026/12/08/pantai-substation-fire-believed-to-have-started-in-sub-basement-cause-under-investigation-says-fire-and-rescue-department/246464",
+      "published": "2026-12-08T18:59:57Z",
+      "publisher": "malaymail.com",
+      "title": "Pantai substation fire believed to have started in sub-basement, cause under investigation ...",
+      "title_en": null,
+      "url": "https://www.malaymail.com/news/malaysia/2026/12/08/pantai-substation-fire-believed-to-have-started-in-sub-basement-cause-under-investigation-says-fire-and-rescue-department/246464",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://newswav.com/article/tnb-substation-fire-power-supply-fully-restored-at-universiti-malaya-campus-A2612_RjM3yh",
+      "published": "2026-12-08T19:15:52Z",
+      "publisher": "newswav.com",
+      "title": "TNB substation fire: Power supply fully restored at Universiti Malaya campus - Newswav",
+      "title_en": null,
+      "url": "https://newswav.com/article/tnb-substation-fire-power-supply-fully-restored-at-universiti-malaya-campus-A2612_RjM3yh",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.moomoo.com/news/post/1007049644/tenaga-nasional-restores-power-after-fire-at-kuala-lumpur-substation",
+      "published": "2026-12-09T02:09:10Z",
+      "publisher": "moomoo.com",
+      "title": "Tenaga Nasional Restores Power After Fire at Kuala Lumpur Substation - Moomoo",
+      "title_en": null,
+      "url": "https://www.moomoo.com/news/post/1007049644/tenaga-nasional-restores-power-after-fire-at-kuala-lumpur-substation",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.freemalaysiatoday.com/category/nation/2026/12/08/power-fully-restored-after-pantai-tnb-substation-fire-no-casualties-reported",
+      "published": "2026-12-09T02:20:43Z",
+      "publisher": "freemalaysiatoday.com",
+      "title": "Power fully restored after Pantai TNB substation fire, no casualties reported - FMT",
+      "title_en": null,
+      "url": "https://www.freemalaysiatoday.com/category/nation/2026/12/08/power-fully-restored-after-pantai-tnb-substation-fire-no-casualties-reported",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.marketscreener.com/news/tenaga-nasional-restores-power-after-fire-at-kuala-lumpur-substation-ce7850dadf8ef727",
+      "published": "2026-12-09T02:59:16Z",
+      "publisher": "marketscreener.com",
+      "title": "Tenaga Nasional Restores Power After Fire at Kuala Lumpur Substation - MarketScreener",
+      "title_en": null,
+      "url": "https://www.marketscreener.com/news/tenaga-nasional-restores-power-after-fire-at-kuala-lumpur-substation-ce7850dadf8ef727",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://newswav.com/article/tnb-substation-fire-anxious-moments-for-pantai-hospital-kuala-lumpur-patien-A2612_HCsT2e",
+      "published": "2026-12-09T03:53:26Z",
+      "publisher": "newswav.com",
+      "title": "TNB substation fire: Anxious moments for Pantai Hospital Kuala Lumpur patients, staff",
+      "title_en": null,
+      "url": "https://newswav.com/article/tnb-substation-fire-anxious-moments-for-pantai-hospital-kuala-lumpur-patien-A2612_HCsT2e",
+      "via": "rss"
     }
   ],
   "created": "2026-12-08T18:52:40Z",
   "extraction": {
     "agent": "substation",
     "cause": "equipment",
-    "confidence": 0.93,
+    "confidence": 0.95,
     "customers": null,
     "date": "2026-12-08",
     "date_basis": "text",
-    "duration_min": null,
+    "duration_min": 260,
     "evidence": [
-      "nearly 99 per centof electricity supply to areas around its Pantai Main Intake Substation…",
-      "A fire at Tenaga Nasional Berhad’s (TNB) Pantai Main Intake Substation (PMU) in Bangsar,…",
-      "power had been restored in stages to areas including PantaiHospital, Universiti Malaya"
+      "the power outage affected areas around Pantai, Bangsar and their surroundings",
+      "electricity supply to all areas affected by the fire incident was fully restored at…",
+      "Pantai Hospital and Universiti Malaya among the critical customers prioritised for restoration"
     ],
     "evidence_en": {
-      "A fire at Tenaga Nasional Berhad’s (TNB) Pantai Main Intake Substation (PMU) in Bangsar,…": null,
-      "nearly 99 per centof electricity supply to areas around its Pantai Main Intake Substation…": null,
-      "power had been restored in stages to areas including PantaiHospital, Universiti Malaya": null
+      "Pantai Hospital and Universiti Malaya among the critical customers prioritised for restoration": null,
+      "electricity supply to all areas affected by the fire incident was fully restored at…": null,
+      "the power outage affected areas around Pantai, Bangsar and their surroundings": null
     },
     "fire": true,
     "is_power_outage": true,
@@ -96,7 +168,8 @@
       "rail",
       "retail",
       "phones",
-      "traffic_signals"
+      "traffic_signals",
+      "business"
     ]
   },
   "extractors": [

@@ -1,0 +1,102 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.dallasnews.com/news/community-news/news/public-safety/article/brief-power-outage-uptown-electrical-explosion-22569953.php",
+      "published": "2026-12-08T03:47:10Z",
+      "publisher": "dallasnews.com",
+      "title": "Power outage reported in Dallas' Uptown neighborhood after vehicle crashes into pole",
+      "title_en": null,
+      "url": "https://www.dallasnews.com/news/community-news/news/public-safety/article/brief-power-outage-uptown-electrical-explosion-22569953.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/articles/nearly-200-without-power-following-083625181.html",
+      "published": "2026-12-09T02:23:14Z",
+      "publisher": "yahoo.com",
+      "title": "VIDEO: Crash takes out power pole, electrical transformer blows in Dallas - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/articles/nearly-200-without-power-following-083625181.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wfaa.com/article/news/local/dallas-county/nearly-200-without-power-following-major-accident-in-uptown-dallas/287-22e2e659-aa1d-42c9-8cfe-57f57f7edfa1",
+      "published": "2026-12-09T04:49:26Z",
+      "publisher": "wfaa.com",
+      "title": "VIDEO: Crash takes out power pole, electrical transformer blows in Dallas | wfaa.com",
+      "title_en": null,
+      "url": "https://www.wfaa.com/article/news/local/dallas-county/nearly-200-without-power-following-major-accident-in-uptown-dallas/287-22e2e659-aa1d-42c9-8cfe-57f57f7edfa1",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.dallasnews.com/news/public-safety/article/brief-power-outage-uptown-electrical-explosion-22569953.php",
+      "published": "2026-12-09T06:46:33Z",
+      "publisher": "dallasnews.com",
+      "title": "Man faces driving while intoxicated charge after crash linked to Uptown power outage",
+      "title_en": null,
+      "url": "https://www.dallasnews.com/news/public-safety/article/brief-power-outage-uptown-electrical-explosion-22569953.php",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-09T11:45:56Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.97,
+    "customers": 200,
+    "date": "2026-12-07",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Nearly 200 residents went without power Monday night following a major accident in Uptown…",
+      "Police said a driver hit a power pole.",
+      "Power was fully stored to the area overnight"
+    ],
+    "evidence_en": {
+      "Nearly 200 residents went without power Monday night following a major accident in Uptown…": null,
+      "Police said a driver hit a power pole.": null,
+      "Power was fully stored to the area overnight": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Dallas",
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4684888,
+        "lat": 32.78306,
+        "lon": -96.80667,
+        "name": "Dallas",
+        "population": 1326087,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4684888,
+      "lat": 32.78306,
+      "lon": -96.80667,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0c82ebc550"
+}
