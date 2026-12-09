@@ -1,0 +1,2232 @@
+{
+  "events": [
+    {
+      "area": "Southwest Louisiana",
+      "began": "2010-01-06",
+      "began_time": "18:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100106-80a588",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2010-01-08",
+      "restored_time": "18:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern and Central Florida",
+      "began": "2010-01-11",
+      "began_time": "03:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Interruptible Load Shed/Made Public Appeals",
+      "id": "oe417-20100111-5c963f",
+      "nerc": "FRCC/SERC",
+      "outage": false,
+      "restored": "2010-01-11",
+      "restored_time": "09:57",
+      "states": [
+        "FL"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern and Central California",
+      "began": "2010-01-18",
+      "began_time": "11:30",
+      "cause": "weather",
+      "customers": 1700000,
+      "demand_mw": 290,
+      "event_type": "Severe Storm",
+      "id": "oe417-20100118-5fa30d",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-01-28",
+      "restored_time": "08:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "San Diego and Orange Counties",
+      "began": "2010-01-19",
+      "began_time": "14:30",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": 2650,
+      "event_type": "Severe Storm",
+      "id": "oe417-20100119-303d5c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-01-20",
+      "restored_time": "15:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "San Francisco",
+      "began": "2010-01-19",
+      "began_time": "07:30",
+      "cause": "weather",
+      "customers": 30000,
+      "demand_mw": 300,
+      "event_type": "Severe Storm",
+      "id": "oe417-20100119-50aaee",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-01-19",
+      "restored_time": "12:24",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "City of Los Angeles, California",
+      "began": "2010-01-20",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 147223,
+      "demand_mw": null,
+      "event_type": "Severe Storm",
+      "id": "oe417-20100120-0d8097",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-01-24",
+      "restored_time": "18:10",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Oklahoma",
+      "began": "2010-01-28",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 68705,
+      "demand_mw": null,
+      "event_type": "Ice Storm",
+      "id": "oe417-20100128-a0b693",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2010-02-02",
+      "restored_time": "12:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Oklahoma",
+      "began": "2010-02-01",
+      "began_time": "14:32",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 30,
+      "event_type": "Ice Storm/Electrical System Separation",
+      "id": "oe417-20100201-986d95",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2010-02-01",
+      "restored_time": "17:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "North and South Carolina",
+      "began": "2010-02-05",
+      "began_time": "18:48",
+      "cause": "weather",
+      "customers": 74000,
+      "demand_mw": 500,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100205-020f2d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-02-07",
+      "restored_time": "17:00",
+      "states": [
+        "SC"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern NJ",
+      "began": "2010-02-05",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 221000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100205-2898f1",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-02-13",
+      "restored_time": "16:00",
+      "states": [],
+      "year": 2010
+    },
+    {
+      "area": "Indiana, Ohio, W. Virginia and Virginia",
+      "began": "2010-02-05",
+      "began_time": "23:30",
+      "cause": "weather",
+      "customers": 102225,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100205-362b66",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-02-07",
+      "restored_time": "02:38",
+      "states": [
+        "IN",
+        "OH",
+        "VA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southwestern Pennsylvania",
+      "began": "2010-02-05",
+      "began_time": "22:30",
+      "cause": "weather",
+      "customers": 57000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100205-6dd5ea",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-02-12",
+      "restored_time": "12:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "District of Columbia, Prince Georges and Montgomery Co. MD",
+      "began": "2010-02-05",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 97651,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100205-e6ced6",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-02-12",
+      "restored_time": "15:46",
+      "states": [
+        "DC"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Delmarva Peninsula",
+      "began": "2010-02-06",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 58491,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100206-662cde",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-02-06",
+      "restored_time": "09:00",
+      "states": [],
+      "year": 2010
+    },
+    {
+      "area": "Virginia, North Carolina",
+      "began": "2010-02-06",
+      "began_time": "02:30",
+      "cause": "weather",
+      "customers": 104736,
+      "demand_mw": 600,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100206-a749be",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-02-07",
+      "restored_time": "07:00",
+      "states": [
+        "VA",
+        "NC"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeastern Pennsylvania",
+      "began": "2010-02-09",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 223000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100209-774471",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-02-14",
+      "restored_time": "16:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Dallas/Fort Worth and East Texas",
+      "began": "2010-02-11",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 500000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100211-fd509b",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2010-02-15",
+      "restored_time": "21:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "East Texas, Western Arkansas, Northern Lousiania",
+      "began": "2010-02-12",
+      "began_time": "05:00",
+      "cause": "weather",
+      "customers": 52999,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100212-df9b60",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2010-02-12",
+      "restored_time": "17:00",
+      "states": [
+        "TX",
+        "AR"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Western Pennsylvania nd Northeast Central WV",
+      "began": "2010-02-14",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 190000,
+      "demand_mw": 900,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100214-df4909",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-02-14",
+      "restored_time": "12:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "San Joaquin Field Division/Bakersfield, CA",
+      "began": "2010-02-19",
+      "began_time": "20:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 1000,
+      "event_type": "Firm System Load Shed",
+      "id": "oe417-20100219-2f7db8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-02-20",
+      "restored_time": "04:01",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Upstate New York",
+      "began": "2010-02-23",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 150000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100223-fee09a",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-02-25",
+      "restored_time": "16:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "New York City",
+      "began": "2010-02-25",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 55000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100225-37b834",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-03-02",
+      "restored_time": "19:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeastern New York, Northern New Jersey",
+      "began": "2010-02-25",
+      "began_time": "00:01",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100225-b4df70",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-02-26",
+      "restored_time": "21:00",
+      "states": [
+        "NY",
+        "NJ"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern Maine and New Hampshire",
+      "began": "2010-02-25",
+      "began_time": "23:53",
+      "cause": "weather",
+      "customers": 509606,
+      "demand_mw": 510,
+      "event_type": "Winter Storm",
+      "id": "oe417-20100225-ecb29c",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-03-01",
+      "restored_time": "16:40",
+      "states": [
+        "ME",
+        "NH"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Long Island",
+      "began": "2010-03-13",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 153000,
+      "demand_mw": null,
+      "event_type": "High Winds and Rain",
+      "id": "oe417-20100313-0f123d",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-03-17",
+      "restored_time": "16:00",
+      "states": [],
+      "year": 2010
+    },
+    {
+      "area": "Central New Jersey and Northern New Jersey",
+      "began": "2010-03-13",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 180000,
+      "demand_mw": null,
+      "event_type": "High Winds and Flooding",
+      "id": "oe417-20100313-183559",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-03-16",
+      "restored_time": "00:00",
+      "states": [
+        "NJ"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Connecticut",
+      "began": "2010-03-13",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 50246,
+      "demand_mw": 50,
+      "event_type": "High Winds and Rain",
+      "id": "oe417-20100313-425351",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-03-15",
+      "restored_time": "20:05",
+      "states": [
+        "CT"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeasten Pennsylvania",
+      "began": "2010-03-13",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 177528,
+      "demand_mw": null,
+      "event_type": "High Winds and rain",
+      "id": "oe417-20100313-682ba9",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-03-16",
+      "restored_time": "18:40",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "New York City and Westchester County",
+      "began": "2010-03-13",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 173000,
+      "demand_mw": null,
+      "event_type": "High Winds and Rain",
+      "id": "oe417-20100313-6aec45",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-03-20",
+      "restored_time": "09:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern, Central and Northern New Jersey",
+      "began": "2010-03-13",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 360000,
+      "demand_mw": 100,
+      "event_type": "High Winds and Rain",
+      "id": "oe417-20100313-b70661",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-03-20",
+      "restored_time": "12:59",
+      "states": [
+        "NJ"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "San Diego",
+      "began": "2010-03-31",
+      "began_time": "23:59",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 324,
+      "event_type": "Shed Firm Load",
+      "id": "oe417-20100331-643896",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-04-01",
+      "restored_time": "00:38",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "San Diego and Orange Counties",
+      "began": "2010-03-31",
+      "began_time": "23:59",
+      "cause": "demand",
+      "customers": 290000,
+      "demand_mw": 324,
+      "event_type": "Shed Firm Load",
+      "id": "oe417-20100331-d57ada",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-04-01",
+      "restored_time": "00:55",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southwestern Pennsylvania",
+      "began": "2010-04-16",
+      "began_time": "17:15",
+      "cause": "weather",
+      "customers": 120000,
+      "demand_mw": 15,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20100416-96d5b0",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-04-18",
+      "restored_time": "17:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Iberville, Parish, Louisiana",
+      "began": "2010-04-21",
+      "began_time": "15:05",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Generator Tripped",
+      "id": "oe417-20100421-148305",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2010-04-21",
+      "restored_time": "20:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Rocky Mount, NC",
+      "began": "2010-04-27",
+      "began_time": "14:55",
+      "cause": "equipment",
+      "customers": 29376,
+      "demand_mw": null,
+      "event_type": "Transmission System Interruption",
+      "id": "oe417-20100427-6ab778",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-04-27",
+      "restored_time": "14:55",
+      "states": [
+        "NC"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Tennessee and Mississippi",
+      "began": "2010-05-02",
+      "began_time": "14:40",
+      "cause": "weather",
+      "customers": 50500,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100502-ef4385",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-05-09",
+      "restored_time": "19:30",
+      "states": [
+        "TN",
+        "MS"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Central California",
+      "began": "2010-05-18",
+      "began_time": "08:15",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 318,
+      "event_type": "Breakers Tripped",
+      "id": "oe417-20100518-acf243",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-05-18",
+      "restored_time": "22:46",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Maryland, Pennsylvania, West Virginia, Virginia",
+      "began": "2010-05-26",
+      "began_time": "11:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal - System Drill",
+      "id": "oe417-20100526-78827a",
+      "nerc": "RFC, SERC",
+      "outage": false,
+      "restored": "2010-05-26",
+      "restored_time": "15:00",
+      "states": [
+        "MD",
+        "PA",
+        "WV",
+        "VA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southwestern Indiana",
+      "began": "2010-06-01",
+      "began_time": "22:03",
+      "cause": "demand",
+      "customers": 1,
+      "demand_mw": 500,
+      "event_type": "Firm Load Shed",
+      "id": "oe417-20100601-314f79",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-18",
+      "restored_time": "00:30",
+      "states": [
+        "IN"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "San Antonio, TX",
+      "began": "2010-06-02",
+      "began_time": "20:18",
+      "cause": "weather",
+      "customers": 126000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100602-3936f6",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2010-06-04",
+      "restored_time": "08:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern California",
+      "began": "2010-06-06",
+      "began_time": "04:45",
+      "cause": "equipment",
+      "customers": 2650,
+      "demand_mw": 3,
+      "event_type": "Electric System Separation",
+      "id": "oe417-20100606-102159",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-06-06",
+      "restored_time": "05:35",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Denver Metropolitan Area",
+      "began": "2010-06-07",
+      "began_time": "18:29",
+      "cause": "demand",
+      "customers": 31000,
+      "demand_mw": 300,
+      "event_type": "Firm Load Shed",
+      "id": "oe417-20100607-7775cd",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-06-08",
+      "restored_time": "01:00",
+      "states": [
+        "CO"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeastern Texas",
+      "began": "2010-06-08",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 79741,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100608-a043f6",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2010-06-08",
+      "restored_time": "17:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Edenton, NC",
+      "began": "2010-06-09",
+      "began_time": "14:18",
+      "cause": "equipment",
+      "customers": 4196,
+      "demand_mw": null,
+      "event_type": "Transmission System Interruption",
+      "id": "oe417-20100609-273dd8",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-06-09",
+      "restored_time": "15:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "New York (Rockland and Orange Counties)",
+      "began": "2010-06-16",
+      "began_time": "11:11",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Voltage Reduction (System Test)",
+      "id": "oe417-20100616-6ca69a",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2010-06-16",
+      "restored_time": "11:32",
+      "states": [
+        "NY"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Eastern Montana",
+      "began": "2010-06-17",
+      "began_time": "10:49",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Electrical System Separation",
+      "id": "oe417-20100617-17b99f",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2010-06-17",
+      "restored_time": "11:02",
+      "states": [
+        "MT"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Morgan City, LA",
+      "began": "2010-06-17",
+      "began_time": "08:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal",
+      "id": "oe417-20100617-292451",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2010-06-17",
+      "restored_time": "17:47",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern Louisiana",
+      "began": "2010-06-17",
+      "began_time": "09:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal",
+      "id": "oe417-20100617-765293",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2010-06-17",
+      "restored_time": "17:17",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern Louisiana",
+      "began": "2010-06-17",
+      "began_time": "09:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal",
+      "id": "oe417-20100617-765293-2",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2010-06-17",
+      "restored_time": "16:40",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southwestern Louisiana",
+      "began": "2010-06-17",
+      "began_time": "09:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal",
+      "id": "oe417-20100617-e5df34",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2010-06-17",
+      "restored_time": "16:40",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northwest Indiana",
+      "began": "2010-06-18",
+      "began_time": "15:30",
+      "cause": "weather",
+      "customers": 94345,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100618-2e6b78",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-20",
+      "restored_time": "00:30",
+      "states": [
+        "IN"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Detroit, MI",
+      "began": "2010-06-18",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 150000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100618-3e3999",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-22",
+      "restored_time": "19:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Indiana, Michigan",
+      "began": "2010-06-18",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 79000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100618-676286",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-21",
+      "restored_time": "10:45",
+      "states": [
+        "IN",
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern Portion of Lower Michigan",
+      "began": "2010-06-18",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 100000,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100618-854375",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-19",
+      "restored_time": "05:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Chicago, IL",
+      "began": "2010-06-18",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 400000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100618-f2e51a",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-20",
+      "restored_time": "13:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Cincinnati, OH",
+      "began": "2010-06-21",
+      "began_time": "13:48",
+      "cause": "weather",
+      "customers": 50636,
+      "demand_mw": 400,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100621-5cefe4",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-22",
+      "restored_time": "20:31",
+      "states": [
+        "OH"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "West/Central Arkansas",
+      "began": "2010-06-22",
+      "began_time": "15:34",
+      "cause": "demand",
+      "customers": 25159,
+      "demand_mw": 84,
+      "event_type": "Made Public Appeal/Transmission Equipment Failure",
+      "id": "oe417-20100622-9e2d0e",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-06-22",
+      "restored_time": "19:00",
+      "states": [
+        "AR"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Chicago, IL",
+      "began": "2010-06-23",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 300000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100623-00e66c",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-25",
+      "restored_time": "13:40",
+      "states": [
+        "IL"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northwest Indiana",
+      "began": "2010-06-23",
+      "began_time": "17:48",
+      "cause": "weather",
+      "customers": 53000,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100623-931b9a",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-24",
+      "restored_time": "02:21",
+      "states": [
+        "IN"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeastern Pennsylvania",
+      "began": "2010-06-24",
+      "began_time": "15:30",
+      "cause": "weather",
+      "customers": 355000,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100624-8c54cf",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-29",
+      "restored_time": "23:59",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southwestern New Jersey",
+      "began": "2010-06-24",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 150000,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100624-a693f6",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-06-29",
+      "restored_time": "12:00",
+      "states": [
+        "NJ"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern California",
+      "began": "2010-06-25",
+      "began_time": "23:36",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Electrical System Separation",
+      "id": "oe417-20100625-085a50",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2010-06-26",
+      "restored_time": "01:38",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Newark, DE",
+      "began": "2010-07-06",
+      "began_time": "03:47",
+      "cause": "equipment",
+      "customers": 18400,
+      "demand_mw": 95,
+      "event_type": "Transformer Outage",
+      "id": "oe417-20100706-9557ae",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-07-06",
+      "restored_time": "04:37",
+      "states": [
+        "DE"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "York, South Central Pennsylvania",
+      "began": "2010-07-07",
+      "began_time": "16:13",
+      "cause": "equipment",
+      "customers": 43903,
+      "demand_mw": null,
+      "event_type": "Loss of Transmission Equipment",
+      "id": "oe417-20100707-1d9fcf",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-07-07",
+      "restored_time": "22:29",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2010-07-15",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 127534,
+      "demand_mw": 540,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100715-2545c1",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-07-19",
+      "restored_time": "23:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Minnesota",
+      "began": "2010-07-17",
+      "began_time": "20:30",
+      "cause": "weather",
+      "customers": 63000,
+      "demand_mw": null,
+      "event_type": "Strong Winds, Tornadoes",
+      "id": "oe417-20100717-216e3f",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2010-07-19",
+      "restored_time": "22:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Connecticut",
+      "began": "2010-07-21",
+      "began_time": "18:44",
+      "cause": "weather",
+      "customers": 50100,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100721-028731",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-07-21",
+      "restored_time": "20:00",
+      "states": [
+        "CT"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern Utah",
+      "began": "2010-07-23",
+      "began_time": "10:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 40702,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100723-17a4c7",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-07-24",
+      "restored_time": "23:55",
+      "states": [
+        "UT"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2010-07-23",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 82000,
+      "demand_mw": 400,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100723-3852d6",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-07-26",
+      "restored_time": "18:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Washington, DC Region",
+      "began": "2010-07-25",
+      "began_time": "15:10",
+      "cause": "weather",
+      "customers": 297700,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100725-2bf34a",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-07-30",
+      "restored_time": "23:30",
+      "states": [
+        "DC"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Central Maryland",
+      "began": "2010-07-25",
+      "began_time": "15:20",
+      "cause": "weather",
+      "customers": 124000,
+      "demand_mw": 480,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100725-382e93",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-07-27",
+      "restored_time": "18:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern Virginia",
+      "began": "2010-07-25",
+      "began_time": "16:11",
+      "cause": "weather",
+      "customers": 81000,
+      "demand_mw": 900,
+      "demand_text": "900-1000",
+      "event_type": "Severe Weather",
+      "id": "oe417-20100725-6d65b0",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-07-25",
+      "restored_time": "20:06",
+      "states": [
+        "VA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Virginia",
+      "began": "2010-07-29",
+      "began_time": "17:43",
+      "cause": "weather",
+      "customers": 55000,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100729-64e5b0",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-07-29",
+      "restored_time": "20:07",
+      "states": [
+        "VA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern California",
+      "began": "2010-07-29",
+      "began_time": "18:39",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 522,
+      "event_type": "Shed Interruptible Load, Wildfire",
+      "id": "oe417-20100729-e9396f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-07-29",
+      "restored_time": "19:26",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern California",
+      "began": "2010-07-29",
+      "began_time": "18:39",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 522,
+      "event_type": "Shed Interruptible Load, Wildfire",
+      "id": "oe417-20100729-e9396f-2",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-07-29",
+      "restored_time": "19:26",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southwestern Louisiana",
+      "began": "2010-08-02",
+      "began_time": "12:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100802-47b5f9",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2010-08-04",
+      "restored_time": "11:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern Louisiana",
+      "began": "2010-08-02",
+      "began_time": "12:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100802-bbd9ee",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2010-08-04",
+      "restored_time": "11:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern Louisiana",
+      "began": "2010-08-02",
+      "began_time": "12:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100802-bbd9ee-2",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2010-08-04",
+      "restored_time": "11:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern Louisiana",
+      "began": "2010-08-02",
+      "began_time": "12:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100802-bbd9ee-3",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2010-08-04",
+      "restored_time": "11:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Central California",
+      "began": "2010-08-02",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Deficiency (Hydro)",
+      "id": "oe417-20100802-ebc702",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2010-08-02",
+      "restored_time": "23:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern Texas, Eastern New Mexico",
+      "began": "2010-08-04",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100804-d2fecc",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2010-08-04",
+      "restored_time": "22:00",
+      "states": [
+        "TX",
+        "NM"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Ohio, West Virginia, Kentucky",
+      "began": "2010-08-04",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 37000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100804-ef1d40",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-08-06",
+      "restored_time": "04:00",
+      "states": [
+        "OH",
+        "WV",
+        "KY"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Western Pennsylvania, Northwestern and Central West Virginia",
+      "began": "2010-08-04",
+      "began_time": "16:45",
+      "cause": "weather",
+      "customers": 11186,
+      "demand_mw": 60,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100804-f0ea52",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-08-07",
+      "restored_time": "00:00",
+      "states": [
+        "PA",
+        "WV"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern Virginia",
+      "began": "2010-08-05",
+      "began_time": "15:54",
+      "cause": "weather",
+      "customers": 145157,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100805-10a39e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-08-08",
+      "restored_time": "00:00",
+      "states": [
+        "VA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "District of Columbia, Maryland",
+      "began": "2010-08-05",
+      "began_time": "15:30",
+      "cause": "weather",
+      "customers": 76729,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100805-7cf47a",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-08-05",
+      "restored_time": "22:00",
+      "states": [
+        "DC",
+        "MD"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Upstate New York",
+      "began": "2010-08-09",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Defiency",
+      "id": "oe417-20100809-e39501",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2010-08-16",
+      "restored_time": "12:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Ohio",
+      "began": "2010-08-11",
+      "began_time": "15:21",
+      "cause": "weather",
+      "customers": 57000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100811-924716",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-08-11",
+      "restored_time": "12:12",
+      "states": [
+        "OH"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "City of Oshkosh, Wisconsin",
+      "began": "2010-08-12",
+      "began_time": "15:42",
+      "cause": "demand",
+      "customers": 7600,
+      "demand_mw": 30,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100812-657be1",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2010-08-12",
+      "restored_time": "22:10",
+      "states": [
+        "WI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "District of Columbia, Maryland",
+      "began": "2010-08-12",
+      "began_time": "06:45",
+      "cause": "weather",
+      "customers": 101003,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100812-7950f4",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-08-12",
+      "restored_time": "21:00",
+      "states": [
+        "DC",
+        "MD"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Central Nebraska",
+      "began": "2010-08-12",
+      "began_time": "08:21",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 65,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20100812-9c522e",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2010-08-12",
+      "restored_time": "11:00",
+      "states": [
+        "NE"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2010-08-19",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 80000,
+      "demand_mw": 340,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100819-93498a",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-08-23",
+      "restored_time": "15:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Houston, Texas",
+      "began": "2010-08-23",
+      "began_time": "17:50",
+      "cause": "weather",
+      "customers": 81586,
+      "demand_mw": 746,
+      "event_type": "Severe Weather",
+      "id": "oe417-20100823-b1b18f",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2010-08-24",
+      "restored_time": "09:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Pittsburg (Bay Area), California",
+      "began": "2010-09-01",
+      "began_time": "10:20",
+      "cause": "equipment",
+      "customers": 15000,
+      "demand_mw": 31,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20100901-69bd6e",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-09-01",
+      "restored_time": "12:44",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "San Antonio, Texas",
+      "began": "2010-09-07",
+      "began_time": "14:02",
+      "cause": "weather",
+      "customers": 340350,
+      "demand_mw": null,
+      "event_type": "Tropical Storm",
+      "id": "oe417-20100907-7079d5",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2010-09-08",
+      "restored_time": "01:27",
+      "states": [
+        "TX"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "King George County, Virginia",
+      "began": "2010-09-20",
+      "began_time": "17:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Low Flying Helicopter",
+      "id": "oe417-20100920-dde098",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2010-09-20",
+      "restored_time": "17:30",
+      "states": [
+        "VA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Central and Southern Michigan",
+      "began": "2010-09-21",
+      "began_time": "21:31",
+      "cause": "weather",
+      "customers": 138000,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100921-287458",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-09-22",
+      "restored_time": "14:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "City of Pittsburgh, Pennsylvania",
+      "began": "2010-09-22",
+      "began_time": "16:08",
+      "cause": "weather",
+      "customers": 52000,
+      "demand_mw": 156,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100922-3d2777",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-09-26",
+      "restored_time": "00:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Western Pennsylvania",
+      "began": "2010-09-22",
+      "began_time": "17:38",
+      "cause": "weather",
+      "customers": 82861,
+      "demand_mw": 389,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20100922-67b3f2",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-09-24",
+      "restored_time": "23:30",
+      "states": [
+        "PA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Bakersfield, California",
+      "began": "2010-09-22",
+      "began_time": "06:12",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 526,
+      "event_type": "Firm Load Shed",
+      "id": "oe417-20100922-808efd",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-09-22",
+      "restored_time": "23:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Central and Southern California",
+      "began": "2010-09-27",
+      "began_time": "15:15",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 595,
+      "event_type": "Interruptible Load Shed",
+      "id": "oe417-20100927-9d468b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-09-27",
+      "restored_time": "18:12",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "City of Los Angeles, California",
+      "began": "2010-10-05",
+      "began_time": "05:45",
+      "cause": "weather",
+      "customers": 73514,
+      "demand_mw": null,
+      "event_type": "Rain and High Winds",
+      "id": "oe417-20101005-36e872",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-10-07",
+      "restored_time": "06:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Minnesota",
+      "began": "2010-10-26",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": null,
+      "event_type": "High Winds",
+      "id": "oe417-20101026-c8504b",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2010-10-28",
+      "restored_time": "22:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2010-10-26",
+      "began_time": "09:00",
+      "cause": "weather",
+      "customers": 192106,
+      "demand_mw": null,
+      "event_type": "Thunderstorms",
+      "id": "oe417-20101026-e9ba0e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-10-28",
+      "restored_time": "11:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern California",
+      "began": "2010-10-27",
+      "began_time": "17:16",
+      "cause": "equipment",
+      "customers": 2674,
+      "demand_mw": 16,
+      "event_type": "Electrical System Separation-Islanding",
+      "id": "oe417-20101027-1fa32b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-10-27",
+      "restored_time": "17:27",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northeast and North Central Wisconsin",
+      "began": "2010-10-27",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 63000,
+      "demand_mw": null,
+      "event_type": "High Winds",
+      "id": "oe417-20101027-91c194",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2010-10-27",
+      "restored_time": "12:00",
+      "states": [
+        "WI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Michigan's Northerly Lower Peninsula",
+      "began": "2010-10-27",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 285000,
+      "demand_mw": 240,
+      "event_type": "High Winds",
+      "id": "oe417-20101027-9fae7e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-10-29",
+      "restored_time": "07:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2010-10-27",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 127000,
+      "demand_mw": null,
+      "event_type": "High Winds",
+      "id": "oe417-20101027-d58ddc",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-10-29",
+      "restored_time": "04:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Bakersfield, California",
+      "began": "2010-10-31",
+      "began_time": "22:26",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 500,
+      "event_type": "Firm System Load Loss",
+      "id": "oe417-20101031-d6b459",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-11-01",
+      "restored_time": "01:45",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Rock Springs, Wyoming",
+      "began": "2010-11-04",
+      "began_time": "09:46",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Transmission Equipment Failure/Interruptible Load Shed",
+      "id": "oe417-20101104-ca17fe",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2010-11-04",
+      "restored_time": "10:47",
+      "states": [
+        "WY"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern California",
+      "began": "2010-11-06",
+      "began_time": "15:53",
+      "cause": "equipment",
+      "customers": 4,
+      "demand_mw": 20,
+      "event_type": "Electrical System Separation - Islanding",
+      "id": "oe417-20101106-df36a9",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-11-06",
+      "restored_time": "18:08",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Maine",
+      "began": "2010-11-08",
+      "began_time": "06:47",
+      "cause": "weather",
+      "customers": 60863,
+      "demand_mw": null,
+      "event_type": "Snow and High Winds",
+      "id": "oe417-20101108-6f31e3",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2010-11-08",
+      "restored_time": "18:00",
+      "states": [
+        "ME"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Minnesota",
+      "began": "2010-11-13",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 60000,
+      "demand_mw": null,
+      "event_type": "Winter Storm",
+      "id": "oe417-20101113-1418dc",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2010-11-14",
+      "restored_time": "22:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Puget Sound Region",
+      "began": "2010-11-15",
+      "began_time": "23:00",
+      "cause": "weather",
+      "customers": 149256,
+      "demand_mw": 391,
+      "event_type": "High Winds",
+      "id": "oe417-20101115-835d4f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-11-16",
+      "restored_time": "02:14",
+      "states": [],
+      "year": 2010
+    },
+    {
+      "area": "Northern and Central California",
+      "began": "2010-11-21",
+      "began_time": "01:39",
+      "cause": "weather",
+      "customers": 60000,
+      "demand_mw": 75,
+      "event_type": "Winter Storm",
+      "id": "oe417-20101121-69de01",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-11-24",
+      "restored_time": "16:46",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Puget Sound Region, Washington",
+      "began": "2010-11-22",
+      "began_time": "23:00",
+      "cause": "weather",
+      "customers": 123535,
+      "demand_mw": 420,
+      "event_type": "Winter Storm",
+      "id": "oe417-20101122-341acf",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-11-24",
+      "restored_time": "20:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Northern California",
+      "began": "2010-11-23",
+      "began_time": "14:01",
+      "cause": "equipment",
+      "customers": 7077,
+      "demand_mw": 22,
+      "event_type": "Electrical System Separation - Islanding",
+      "id": "oe417-20101123-603cb1",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-11-23",
+      "restored_time": "18:12",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "California",
+      "began": "2010-12-03",
+      "began_time": "21:32",
+      "cause": "equipment",
+      "customers": 7077,
+      "demand_mw": 22,
+      "event_type": "Electrical System Separation - Islanding",
+      "id": "oe417-20101203-be7791",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-12-04",
+      "restored_time": "02:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2010-12-12",
+      "began_time": "16:30",
+      "cause": "weather",
+      "customers": 60175,
+      "demand_mw": 210,
+      "event_type": "Severe Weather",
+      "id": "oe417-20101212-0879f5",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2010-12-15",
+      "restored_time": "14:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "California",
+      "began": "2010-12-14",
+      "began_time": "07:20",
+      "cause": "equipment",
+      "customers": 6635,
+      "demand_mw": 9,
+      "event_type": "Electrical System Separation - Islanding",
+      "id": "oe417-20101214-1e83da",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-12-14",
+      "restored_time": "07:25",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Southern California",
+      "began": "2010-12-14",
+      "began_time": "07:36",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 464,
+      "event_type": "Transmission Equipment/Firm System Load",
+      "id": "oe417-20101214-906503",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-12-15",
+      "restored_time": "09:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Redmond, Washington",
+      "began": "2010-12-18",
+      "began_time": "05:00",
+      "cause": "weather",
+      "customers": 92090,
+      "demand_mw": 184,
+      "event_type": "Severe Weather",
+      "id": "oe417-20101218-e1de24",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2010-12-19",
+      "restored_time": "22:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2010
+    },
+    {
+      "area": "Carolina",
+      "began": "2010-12-26",
+      "began_time": "08:15",
+      "cause": "weather",
+      "customers": 42000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20101226-d5a234",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2010-12-26",
+      "restored_time": "16:15",
+      "states": [],
+      "year": 2010
+    },
+    {
+      "area": "New York",
+      "began": "2010-12-30",
+      "began_time": "14:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 300,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20101230-02b3c6",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2011-01-12",
+      "restored_time": "06:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2010
+    }
+  ],
+  "source": {
+    "file": "2010_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "7e9ffa09f026ff0ef038542a535305f254cf2cb290e2e6d5b543b4b39029bbc7"
+  },
+  "year": 2010
+}

@@ -1,0 +1,5299 @@
+{
+  "events": [
+    {
+      "alert": "Complete loss of Interpersonal Communication and Alternative Interpersonal Communication capability affecting its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Washington:",
+      "began": "2019-01-05",
+      "began_time": "13:19",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190105-049a03",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-01-05",
+      "restored_time": "15:07",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California: Sacramento County;",
+      "began": "2019-01-06",
+      "began_time": "17:56",
+      "cause": "weather",
+      "customers": 90382,
+      "demand_mw": 300,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190106-2d7369",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-01-06",
+      "restored_time": "21:52",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Washington:",
+      "began": "2019-01-06",
+      "began_time": "03:00",
+      "cause": "weather",
+      "customers": 230000,
+      "demand_mw": 230,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190106-638a25",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-01-09",
+      "restored_time": "07:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Washington: King County, Thurston County, Pierce County;",
+      "began": "2019-01-06",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 230000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190106-e47a95",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-01-06",
+      "restored_time": "12:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Michigan:",
+      "began": "2019-01-07",
+      "began_time": "20:57",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190107-8ae5fa",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-01-07",
+      "restored_time": "21:32",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "New Mexico: San Juan County;",
+      "began": "2019-01-09",
+      "began_time": "11:55",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190109-6aa1b2",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-01-09",
+      "restored_time": "11:56",
+      "states": [
+        "NM"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Montana: Valley County;",
+      "began": "2019-01-10",
+      "began_time": "12:19",
+      "cause": "equipment",
+      "customers": 2,
+      "demand_mw": 11,
+      "event_type": "System Operations",
+      "id": "oe417-20190110-d3f0b8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-01-10",
+      "restored_time": "12:48",
+      "states": [
+        "MT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maine:",
+      "began": "2019-01-11",
+      "began_time": "11:36",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190111-45677e",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-01-11",
+      "restored_time": "12:43",
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Missouri: Jackson County; Kansas: Johnson County;",
+      "began": "2019-01-12",
+      "began_time": "11:30",
+      "cause": "weather",
+      "customers": 112530,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190112-6286ba",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-01-13",
+      "restored_time": "22:00",
+      "states": [
+        "MO",
+        "KS"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New Hampshire:",
+      "began": "2019-01-12",
+      "began_time": "19:20",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190112-74086a",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-01-12",
+      "restored_time": "21:38",
+      "states": [
+        "NH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Missouri: Nebraska:",
+      "began": "2019-01-12",
+      "began_time": "11:30",
+      "cause": "weather",
+      "customers": 116600,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190112-9f9530",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "MO",
+        "NE"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "North Carolina: South Carolina:",
+      "began": "2019-01-13",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 133200,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190113-24cb97",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-01-15",
+      "restored_time": "17:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Michigan:",
+      "began": "2019-01-14",
+      "began_time": "11:10",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20190114-1eafaa",
+      "nerc": "RF",
+      "outage": false,
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Pennsylvania:",
+      "began": "2019-01-15",
+      "began_time": "08:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190115-6e75e9",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-01-15",
+      "restored_time": "08:02",
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Texas: Nueces County;",
+      "began": "2019-01-16",
+      "began_time": "05:19",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190116-6f7e3d",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-01-16",
+      "restored_time": "07:14",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California:",
+      "began": "2019-01-16",
+      "began_time": "17:26",
+      "cause": "weather",
+      "customers": 126700,
+      "demand_mw": 190,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190116-c6bef9",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-01-17",
+      "restored_time": "12:19",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Nebraska:",
+      "began": "2019-01-18",
+      "began_time": "21:54",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 8,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190118-6804b9",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2019-01-19",
+      "restored_time": "00:19",
+      "states": [
+        "NE"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Colorado: Larimer County;",
+      "began": "2019-01-23",
+      "began_time": "07:26",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190123-e03861",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-01-23",
+      "restored_time": "17:05",
+      "states": [
+        "CO"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Ohio:",
+      "began": "2019-01-24",
+      "began_time": "04:39",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190124-bda66f",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-01-24",
+      "restored_time": "05:16",
+      "states": [
+        "OH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Utah: Iron County;",
+      "began": "2019-01-28",
+      "began_time": "13:35",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20190128-d5c6ff",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-01-28",
+      "restored_time": "13:40",
+      "states": [
+        "UT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Louisiana: Washington Parish;",
+      "began": "2019-01-29",
+      "began_time": "18:34",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190129-47609a",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-01-29",
+      "restored_time": "18:36",
+      "states": [
+        "LA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability.",
+      "area": "Illinois: Scott County;",
+      "began": "2019-01-30",
+      "began_time": "04:23",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20190130-099ba0",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-02-02",
+      "restored_time": "09:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity for purposes of maintaining the continuity of the Bulk Electric System.",
+      "area": "Michigan:",
+      "began": "2019-01-30",
+      "began_time": "09:30",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190130-47a239",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-01-31",
+      "restored_time": "18:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Washington:",
+      "began": "2019-01-30",
+      "began_time": "16:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190130-605345",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability.",
+      "area": "Illinois: Pike County;",
+      "began": "2019-01-30",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190130-e10316",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-01-30",
+      "restored_time": "08:08",
+      "states": [
+        "IL"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California:",
+      "began": "2019-01-31",
+      "began_time": "21:33",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190131-f24afe",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-01-31",
+      "restored_time": "21:34",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Nevada",
+      "began": "2019-02-01",
+      "began_time": "23:57",
+      "cause": "vandalism",
+      "customers": 1,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20190201-0938a8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-02-02",
+      "restored_time": "08:49",
+      "states": [
+        "NV"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Massachusetts",
+      "began": "2019-02-01",
+      "began_time": "05:35",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190201-9719df",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-02-01",
+      "restored_time": "06:10",
+      "states": [
+        "MA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "California",
+      "began": "2019-02-02",
+      "began_time": "10:28",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190202-507861",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-02-02",
+      "restored_time": "10:29",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of power grid remain(s) operational in an otherwise blocked out area or within the partial failure of an integrated electrical system.",
+      "area": "California",
+      "began": "2019-02-05",
+      "began_time": "18:17",
+      "cause": "weather",
+      "customers": 33200,
+      "demand_mw": 42,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190205-c8c3d3",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-02-05",
+      "restored_time": "20:26",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Michigan",
+      "began": "2019-02-07",
+      "began_time": "08:55",
+      "cause": "weather",
+      "customers": 233000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190207-38afca",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-02-09",
+      "restored_time": "16:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Arkansas",
+      "began": "2019-02-07",
+      "began_time": "07:39",
+      "cause": "weather",
+      "customers": 3370,
+      "demand_mw": 3,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190207-dc9f3e",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-02-07",
+      "restored_time": "07:40",
+      "states": [
+        "AR"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Pennsylvania",
+      "began": "2019-02-08",
+      "began_time": "10:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190208-0ae63f",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-02-08",
+      "restored_time": "10:30",
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Washington",
+      "began": "2019-02-08",
+      "began_time": "18:30",
+      "cause": "weather",
+      "customers": 50940,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190208-b5d925",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California",
+      "began": "2019-02-13",
+      "began_time": "02:48",
+      "cause": "weather",
+      "customers": 121000,
+      "demand_mw": 182,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190213-33bd31",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-02-15",
+      "restored_time": "00:28",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "New Jersey",
+      "began": "2019-02-14",
+      "began_time": "08:50",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190214-686829",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-02-14",
+      "restored_time": "12:10",
+      "states": [
+        "NJ"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Utah",
+      "began": "2019-02-14",
+      "began_time": "12:15",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190214-cfc5cb",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-02-14",
+      "restored_time": "12:16",
+      "states": [
+        "UT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Texas",
+      "began": "2019-02-19",
+      "began_time": "09:45",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190219-9f9b0d",
+      "nerc": "TRE",
+      "outage": false,
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Wisconsin, Minnesota, Iowa, Illinois",
+      "began": "2019-02-20",
+      "began_time": "12:50",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 740,
+      "event_type": "System Operations",
+      "id": "oe417-20190220-fdd20f",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2019-02-20",
+      "restored_time": "13:32",
+      "states": [
+        "WI",
+        "MN",
+        "IA",
+        "IL"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Virginia",
+      "began": "2019-02-23",
+      "began_time": "14:05",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190223-04152a",
+      "nerc": "SERC",
+      "outage": false,
+      "states": [
+        "VA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Michigan",
+      "began": "2019-02-24",
+      "began_time": "20:02",
+      "cause": "weather",
+      "customers": 115000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190224-04db1c",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-02-25",
+      "restored_time": "14:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Pennsylvania",
+      "began": "2019-02-24",
+      "began_time": "18:47",
+      "cause": "weather",
+      "customers": 137216,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190224-2a350f",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-02-25",
+      "restored_time": "13:55",
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Pennsylvania",
+      "began": "2019-02-24",
+      "began_time": "14:33",
+      "cause": "weather",
+      "customers": 94048,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190224-3438f6",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-02-24",
+      "restored_time": "18:03",
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Pennsylvania",
+      "began": "2019-02-24",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 132000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190224-4cdc2b",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-02-25",
+      "restored_time": "22:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Ohio",
+      "began": "2019-02-24",
+      "began_time": "12:31",
+      "cause": "weather",
+      "customers": 157274,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190224-b25513",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-02-24",
+      "restored_time": "14:57",
+      "states": [
+        "OH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Ohio, Virginia, West Virginia",
+      "began": "2019-02-24",
+      "began_time": "11:21",
+      "cause": "weather",
+      "customers": 118781,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190224-bcd655",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-02-26",
+      "restored_time": "17:29",
+      "states": [
+        "OH",
+        "VA",
+        "WV"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Massachusetts",
+      "began": "2019-02-25",
+      "began_time": "07:45",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190225-6a7192",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-02-25",
+      "restored_time": "18:40",
+      "states": [
+        "MA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Connecticut, Massachusetts, New Hampshire, Maine, Vermont, Rhode Island",
+      "began": "2019-02-25",
+      "began_time": "13:35",
+      "cause": "weather",
+      "customers": 72332,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190225-712867",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2019-02-26",
+      "restored_time": "02:50",
+      "states": [
+        "CT",
+        "MA",
+        "NH",
+        "ME",
+        "VT",
+        "RI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "South Carolina",
+      "began": "2019-02-27",
+      "began_time": "21:35",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190227-22156f",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-02-27",
+      "restored_time": "21:45",
+      "states": [
+        "SC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Iowa",
+      "began": "2019-02-27",
+      "began_time": "11:25",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190227-7e7942",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-02-27",
+      "restored_time": "17:39",
+      "states": [
+        "IA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Oklahoma, Arkansas, Louisiana",
+      "began": "2019-02-28",
+      "began_time": "07:02",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190228-49d93f",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-02-28",
+      "restored_time": "07:33",
+      "states": [
+        "OK",
+        "AR",
+        "LA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Oklahoma:",
+      "began": "2019-03-04",
+      "began_time": "11:39",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190304-8c6959",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-03-08",
+      "restored_time": "16:52",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Cyber event that causes interruptions of electrical system operations.",
+      "area": "California: Kern County, Los Angeles County; Utah: Salt Lake County; Wyoming: Converse County;",
+      "began": "2019-03-05",
+      "began_time": "09:12",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190305-849a4a",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-03-05",
+      "restored_time": "18:57",
+      "states": [
+        "CA",
+        "UT",
+        "WY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Colorado: Jefferson County;",
+      "began": "2019-03-13",
+      "began_time": "11:29",
+      "cause": "weather",
+      "customers": 58379,
+      "demand_mw": 58,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190313-08a2d7",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-03-14",
+      "restored_time": "21:11",
+      "states": [
+        "CO"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Kansas: Oklahoma:",
+      "began": "2019-03-13",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 66000,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190313-395c82",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-03-14",
+      "restored_time": "00:00",
+      "states": [
+        "TX",
+        "KS",
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Los Angeles County;",
+      "began": "2019-03-13",
+      "began_time": "06:12",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190313-426d1c",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-03-13",
+      "restored_time": "06:13",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas:",
+      "began": "2019-03-13",
+      "began_time": "15:51",
+      "cause": "weather",
+      "customers": 54290,
+      "demand_mw": 50,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190313-52d606",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-03-16",
+      "restored_time": "18:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Midland County, Ector County, Tarrant County, Dallas County, Wichita County, Brown County;",
+      "began": "2019-03-13",
+      "began_time": "05:50",
+      "cause": "weather",
+      "customers": 154124,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190313-bb8f73",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-03-13",
+      "restored_time": "10:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Oklahoma:",
+      "began": "2019-03-19",
+      "began_time": "22:53",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190319-8e374a",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-03-19",
+      "restored_time": "22:54",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Utah: Salt Lake County;",
+      "began": "2019-03-21",
+      "began_time": "10:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190321-d93347",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-03-21",
+      "restored_time": "10:05",
+      "states": [
+        "UT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Oregon: Lane County;",
+      "began": "2019-03-25",
+      "began_time": "07:47",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": 5,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20190325-0a9b73",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-03-25",
+      "restored_time": "07:48",
+      "states": [
+        "OR"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "California: San Diego County, Los Angeles County;",
+      "began": "2019-03-29",
+      "began_time": "23:36",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190329-342000",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-03-30",
+      "restored_time": "02:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Nevada: Carson City, Consolidated Municipality of[19], Washoe County, Churchill County;",
+      "began": "2019-04-01",
+      "began_time": "14:15",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20190401-934e46",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-06",
+      "restored_time": "17:20",
+      "states": [
+        "NV"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New York: Broome County;",
+      "began": "2019-04-01",
+      "began_time": "06:51",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190401-93e8e9",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-04-01",
+      "restored_time": "07:53",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New York: Monroe County;",
+      "began": "2019-04-01",
+      "began_time": "06:51",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190401-9a9827",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-04-01",
+      "restored_time": "07:53",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Kern County;",
+      "began": "2019-04-02",
+      "began_time": "08:33",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190402-0d2ef3",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-02",
+      "restored_time": "09:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Utah: Salt Lake County;",
+      "began": "2019-04-02",
+      "began_time": "10:15",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190402-5e13c9",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-02",
+      "restored_time": "10:16",
+      "states": [
+        "UT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability.",
+      "area": "California: Fresno County;",
+      "began": "2019-04-03",
+      "began_time": "05:15",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20190403-e72ec1",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-03",
+      "restored_time": "12:39",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Montana:",
+      "began": "2019-04-04",
+      "began_time": "10:13",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190404-c81921",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-04",
+      "restored_time": "12:08",
+      "states": [
+        "MT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas:",
+      "began": "2019-04-07",
+      "began_time": "13:46",
+      "cause": "weather",
+      "customers": 231956,
+      "demand_mw": 537,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190407-93edaf",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-04-08",
+      "restored_time": "17:50",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Virginia:",
+      "began": "2019-04-10",
+      "began_time": "11:59",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190410-baff14",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-04-10",
+      "restored_time": "12:00",
+      "states": [
+        "VA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Oregon: Washington:",
+      "began": "2019-04-11",
+      "began_time": "19:48",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190411-0014f9",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-11",
+      "restored_time": "20:00",
+      "states": [
+        "OR",
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Minnesota: Martin County;",
+      "began": "2019-04-12",
+      "began_time": "11:20",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190412-cd287f",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-04-12",
+      "restored_time": "12:46",
+      "states": [
+        "MN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Mississippi: Arkansas: Texas: Louisiana:",
+      "began": "2019-04-13",
+      "began_time": "18:15",
+      "cause": "weather",
+      "customers": 60467,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190413-08e59e",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-04-13",
+      "restored_time": "23:15",
+      "states": [
+        "MS",
+        "AR",
+        "TX",
+        "LA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Virginia:",
+      "began": "2019-04-15",
+      "began_time": "04:35",
+      "cause": "weather",
+      "customers": 75290,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190415-215b50",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-04-15",
+      "restored_time": "14:40",
+      "states": [
+        "VA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Minnesota:",
+      "began": "2019-04-15",
+      "began_time": "10:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190415-73d3ae",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-04-15",
+      "restored_time": "14:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Kern County;",
+      "began": "2019-04-16",
+      "began_time": "10:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190416-658801",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-16",
+      "restored_time": "11:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Arizona:",
+      "began": "2019-04-17",
+      "began_time": "19:38",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190417-0411ca",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-17",
+      "restored_time": "23:52",
+      "states": [
+        "AZ"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Alabama: Mississippi: Georgia: Florida:",
+      "began": "2019-04-18",
+      "began_time": "19:55",
+      "cause": "weather",
+      "customers": 34695,
+      "demand_mw": 116,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190418-8f940f",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-04-19",
+      "restored_time": "17:29",
+      "states": [
+        "AL",
+        "MS",
+        "GA",
+        "FL"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Colorado: Clear Creek County;",
+      "began": "2019-04-18",
+      "began_time": "20:08",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190418-ed3ae6",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-19",
+      "restored_time": "11:00",
+      "states": [
+        "CO"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Utah: Salt Lake County;",
+      "began": "2019-04-21",
+      "began_time": "10:40",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190421-bcac19",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-04-21",
+      "restored_time": "10:45",
+      "states": [
+        "UT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Firm load shedding of 100 Megawatts or more implemented under emergency operational policy.",
+      "area": "Arizona: Maricopa County;",
+      "began": "2019-04-25",
+      "began_time": "18:03",
+      "cause": "demand",
+      "customers": 51366,
+      "demand_mw": 150,
+      "event_type": "Generation Inadequacy",
+      "id": "oe417-20190425-94dd72",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-04-25",
+      "restored_time": "18:32",
+      "states": [
+        "AZ"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Pennsylvania:",
+      "began": "2019-04-26",
+      "began_time": "01:00",
+      "cause": "equipment",
+      "customers": 5830,
+      "demand_mw": 7,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190426-11c9e9",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-04-26",
+      "restored_time": "13:27",
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Massachusetts: Hampden County[13];",
+      "began": "2019-04-26",
+      "began_time": "15:16",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190426-370294",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-04-26",
+      "restored_time": "15:17",
+      "states": [
+        "MA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "North Carolina: South Carolina:",
+      "began": "2019-04-26",
+      "began_time": "17:46",
+      "cause": "weather",
+      "customers": 54071,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190426-848737",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-04-27",
+      "restored_time": "11:49",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Ohio:",
+      "began": "2019-04-28",
+      "began_time": "10:43",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190428-cefd22",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-04-29",
+      "restored_time": "02:06",
+      "states": [
+        "OH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "South Carolina:",
+      "began": "2019-04-28",
+      "began_time": "13:40",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190428-e5b7b3",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-04-28",
+      "restored_time": "14:49",
+      "states": [
+        "SC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Virginia: Surry County;",
+      "began": "2019-04-29",
+      "began_time": "17:17",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190429-78319e",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-04-30",
+      "restored_time": "09:22",
+      "states": [
+        "VA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Indiana:",
+      "began": "2019-04-30",
+      "began_time": "12:25",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190430-42cdbd",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-04-30",
+      "restored_time": "13:11",
+      "states": [
+        "IN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Pennsylvania: Mercer County;",
+      "began": "2019-05-08",
+      "began_time": "09:22",
+      "cause": "equipment",
+      "customers": 1,
+      "demand_mw": 29,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190508-bfcf4e",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-05-08",
+      "restored_time": "09:56",
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Louisiana: Texas:",
+      "began": "2019-05-08",
+      "began_time": "15:50",
+      "cause": "weather",
+      "customers": 65844,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Distribution Interruption",
+      "id": "oe417-20190508-d58867",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-05-13",
+      "restored_time": "00:00",
+      "states": [
+        "LA",
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Harris County;",
+      "began": "2019-05-09",
+      "began_time": "17:55",
+      "cause": "weather",
+      "customers": 238015,
+      "demand_mw": 691,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190509-ee032f",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-05-11",
+      "restored_time": "20:50",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Texas: Harris County;",
+      "began": "2019-05-09",
+      "began_time": "19:06",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190509-f74fca",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-05-10",
+      "restored_time": "02:57",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas:",
+      "began": "2019-05-10",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 61008,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190510-c7b1f5",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-05-10",
+      "restored_time": "12:15",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Kern County;",
+      "began": "2019-05-11",
+      "began_time": "14:08",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190511-f7ebcd",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-05-11",
+      "restored_time": "15:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "West Virginia:",
+      "began": "2019-05-15",
+      "began_time": "12:10",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190515-6ddfb1",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-05-15",
+      "restored_time": "12:11",
+      "states": [
+        "WV"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Colorado: Wyoming: Nebraska: Utah: Daggett County; New Mexico:",
+      "began": "2019-05-18",
+      "began_time": "01:55",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 30,
+      "event_type": "Vandalism",
+      "id": "oe417-20190518-180f40",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-05-18",
+      "restored_time": "15:06",
+      "states": [
+        "CO",
+        "WY",
+        "NE",
+        "UT",
+        "NM"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Ector County, Midland County, Tarrant County, Dallas County, Stephens County, Anderson County, McLennan County, Ellis County, Hunt County, Young County, Bell County, Limestone County, Collin County, Rockwall County, Henderson County, Parker County, Falls County, Freestone County, Kaufman County, Grayson County, Smith County;",
+      "began": "2019-05-18",
+      "began_time": "15:45",
+      "cause": "weather",
+      "customers": 68000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190518-233603",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-05-20",
+      "restored_time": "04:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Indiana:",
+      "began": "2019-05-23",
+      "began_time": "01:11",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190523-787f47",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-05-23",
+      "restored_time": "12:00",
+      "states": [
+        "IN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Virginia:",
+      "began": "2019-05-23",
+      "began_time": "16:55",
+      "cause": "weather",
+      "customers": 100000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190523-ca865d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-05-23",
+      "restored_time": "23:40",
+      "states": [
+        "VA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Kentucky: Shelby County;",
+      "began": "2019-05-24",
+      "began_time": "07:28",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190524-05cc42",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-05-24",
+      "restored_time": "08:30",
+      "states": [
+        "KY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "North Dakota: Minnesota:",
+      "began": "2019-05-24",
+      "began_time": "20:09",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190524-aee363",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-05-25",
+      "restored_time": "14:23",
+      "states": [
+        "ND",
+        "MN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of power grid remain(s) operational in an otherwise blocked out area or within the partial failure of an integrated electrical system",
+      "area": "California:",
+      "began": "2019-05-24",
+      "began_time": "21:47",
+      "cause": "weather",
+      "customers": 10961,
+      "demand_mw": 20,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190524-e8c329",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-05-24",
+      "restored_time": "23:58",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Ohio: Montgomery County, Darke County, Mercer County, Miami County, Greene County;",
+      "began": "2019-05-27",
+      "began_time": "22:07",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": 347,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190527-d6f9ff",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-05-28",
+      "restored_time": "03:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of power grid remain(s) operational in an otherwise blocked out area or within the partial failure of an integrated electrical system.",
+      "area": "California:",
+      "began": "2019-06-02",
+      "began_time": "18:19",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190602-3bd28c",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-06-02",
+      "restored_time": "20:43",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Nevada: Washoe County;",
+      "began": "2019-06-04",
+      "began_time": "10:15",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190604-20306d",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-06-04",
+      "restored_time": "13:15",
+      "states": [
+        "NV"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Idaho: Bannock County;",
+      "began": "2019-06-05",
+      "began_time": "08:37",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190605-740f56",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-06-05",
+      "restored_time": "08:40",
+      "states": [
+        "ID"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "South Dakota: Lincoln County;",
+      "began": "2019-06-05",
+      "began_time": "10:16",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190605-a6a934",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-06-05",
+      "restored_time": "10:17",
+      "states": [
+        "SD"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Kern County;",
+      "began": "2019-06-05",
+      "began_time": "09:46",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190605-b3c1a1",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-06-05",
+      "restored_time": "12:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Bexar County;",
+      "began": "2019-06-06",
+      "began_time": "18:09",
+      "cause": "weather",
+      "customers": 55017,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190606-45f66a",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-06-06",
+      "restored_time": "18:35",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Texas: Pecos County;",
+      "began": "2019-06-07",
+      "began_time": "14:43",
+      "cause": "equipment",
+      "customers": 1,
+      "demand_mw": 8,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190607-4ef6fc",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-06-07",
+      "restored_time": "16:20",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Texas: Potter County;",
+      "began": "2019-06-08",
+      "began_time": "15:50",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190608-b4e0c1",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-06-08",
+      "restored_time": "19:40",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Collin County, Dallas County, Denton County, Palo Pinto County, Tarrant County, Ellis County, Williamson County;",
+      "began": "2019-06-09",
+      "began_time": "14:45",
+      "cause": "weather",
+      "customers": 558000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190609-0c1a47",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-06-13",
+      "restored_time": "22:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Utah:",
+      "began": "2019-06-11",
+      "began_time": "07:52",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190611-51592b",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-06-11",
+      "restored_time": "07:53",
+      "states": [
+        "UT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "North Dakota: Mountrail County, Williams County;",
+      "began": "2019-06-11",
+      "began_time": "15:11",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190611-d222ec",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-06-11",
+      "restored_time": "17:00",
+      "states": [
+        "ND"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Firm load shedding of 100 Megawatts or more implemented under emergency operational policy.",
+      "area": "California: Imperial County, Riverside County;",
+      "began": "2019-06-12",
+      "began_time": "14:56",
+      "cause": "demand",
+      "customers": 30907,
+      "demand_mw": 982,
+      "event_type": "Generation Inadequacy",
+      "id": "oe417-20190612-e5c13a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-06-12",
+      "restored_time": "15:50",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Dallas County, Tarrant County, Collin County, Denton County;",
+      "began": "2019-06-16",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 340000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190616-a9fa3f",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-06-17",
+      "restored_time": "23:59",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Oklahoma:",
+      "began": "2019-06-16",
+      "began_time": "03:25",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190616-ee6e12",
+      "nerc": "SPP RE",
+      "outage": false,
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Washington: Grant County;",
+      "began": "2019-06-18",
+      "began_time": "06:21",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190618-26315d",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-06-18",
+      "restored_time": "06:40",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Oklahoma:",
+      "began": "2019-06-19",
+      "began_time": "11:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190619-1565ef",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-06-19",
+      "restored_time": "11:01",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Arkansas:",
+      "began": "2019-06-19",
+      "began_time": "22:30",
+      "cause": "weather",
+      "customers": 82045,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190619-5d11fb",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-06-20",
+      "restored_time": "19:00",
+      "states": [
+        "AR"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Nevada: Clark County;",
+      "began": "2019-06-19",
+      "began_time": "15:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190619-7a86e0",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "NV"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Virginia:",
+      "began": "2019-06-20",
+      "began_time": "16:11",
+      "cause": "weather",
+      "customers": 60000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190620-f0584e",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-06-21",
+      "restored_time": "12:45",
+      "states": [
+        "VA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of power grid remain(s) operational in an otherwise blocked out area or within the partial failure of an integrated electrical system.",
+      "area": "Kentucky: Tennessee:",
+      "began": "2019-06-21",
+      "began_time": "19:15",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190621-2af1ad",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "KY",
+        "TN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maine:",
+      "began": "2019-06-21",
+      "began_time": "18:36",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190621-9e965c",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-06-21",
+      "restored_time": "19:27",
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Kern County;",
+      "began": "2019-06-21",
+      "began_time": "10:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190621-f846b2",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-06-21",
+      "restored_time": "11:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Alabama: Georgia:",
+      "began": "2019-06-22",
+      "began_time": "20:46",
+      "cause": "weather",
+      "customers": 34637,
+      "demand_mw": 115,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190622-fbe84e",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-06-23",
+      "restored_time": "00:30",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Arkansas:",
+      "began": "2019-06-23",
+      "began_time": "05:13",
+      "cause": "equipment",
+      "customers": 16199,
+      "demand_mw": 47,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190623-48835d",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-06-23",
+      "restored_time": "10:58",
+      "states": [
+        "AR"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Dallas County, Denton County, Ellis County, Collin County, Ellis County, Hood County, Johnson County, Kaufman County;",
+      "began": "2019-06-23",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 265000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190623-fea206",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-06-25",
+      "restored_time": "23:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Oklahoma: Oklahoma County;",
+      "began": "2019-06-24",
+      "began_time": "09:40",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190624-4a79b7",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-06-24",
+      "restored_time": "15:17",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Arkansas:",
+      "began": "2019-06-24",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": 56451,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190624-7a4e70",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-06-24",
+      "restored_time": "08:45",
+      "states": [
+        "AR"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "North Dakota: Williams County;",
+      "began": "2019-06-26",
+      "began_time": "13:58",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 53,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190626-12b08e",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2019-06-26",
+      "restored_time": "14:03",
+      "states": [
+        "ND"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Idaho: Nez Perce County;",
+      "began": "2019-06-28",
+      "began_time": "14:25",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190628-79f02b",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "ID"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "New York: Nassau County, Suffolk County;",
+      "began": "2019-06-30",
+      "began_time": "15:15",
+      "cause": "weather",
+      "customers": 52498,
+      "demand_mw": 3189,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190630-3a2ddd",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2019-06-30",
+      "restored_time": "16:15",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Illinois: Cook County, DeKalb County, DuPage County, Grundy County, Iroquois County, Ford County, Lake County, Kendall County, Kankakee County, Kane County, Ogle County;",
+      "began": "2019-06-30",
+      "began_time": "15:30",
+      "cause": "weather",
+      "customers": 100000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190630-3c82f4",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-06-30",
+      "restored_time": "20:30",
+      "states": [
+        "IL"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Idaho: Ada County;",
+      "began": "2019-07-02",
+      "began_time": "13:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190702-224a40",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-07-02",
+      "restored_time": "13:22",
+      "states": [
+        "ID"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Mississippi: Panola County;",
+      "began": "2019-07-06",
+      "began_time": "22:00",
+      "cause": "vandalism",
+      "customers": 3000,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20190706-e6fa83",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-07-07",
+      "restored_time": "13:57",
+      "states": [
+        "MS"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Texas: Louisiana: Arkansas: Mississippi:",
+      "began": "2019-07-09",
+      "began_time": "01:59",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190709-82f8c9",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-07-09",
+      "restored_time": "15:50",
+      "states": [
+        "TX",
+        "LA",
+        "AR",
+        "MS"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Utah: Salt Lake County;",
+      "began": "2019-07-10",
+      "began_time": "12:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190710-5d7668",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-07-10",
+      "restored_time": "12:15",
+      "states": [
+        "UT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Collin County, Dallas County, Denton County, Hood County, Johnson County, Tarrant County;",
+      "began": "2019-07-10",
+      "began_time": "12:10",
+      "cause": "weather",
+      "customers": 57000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190710-711982",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-07-12",
+      "restored_time": "12:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Texas: Lynn County;",
+      "began": "2019-07-11",
+      "began_time": "11:08",
+      "cause": "equipment",
+      "customers": 2043,
+      "demand_mw": 26,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190711-bd78ca",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-07-11",
+      "restored_time": "11:13",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Louisiana: Acadia Parish, Avoyelles Parish, Catahoula Parish, Evangeline Parish, Grant Parish, Iberia Parish, LaSalle Parish, Natchitoches Parish, Rapides Parish, Sabine Parish, St. Landry Parish, St. Martin Parish, St. Mary Parish, St. Tammany Parish, Allen Parish, Beauregard Parish, Calcasieu Parish, Vermilion Parish, De Soto Parish, Jefferson Davis Parish, Red River Parish, Tangipahoa Parish, Vernon Parish, Washington Parish;",
+      "began": "2019-07-13",
+      "began_time": "23:55",
+      "cause": "weather",
+      "customers": 63000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190713-414542",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-07-14",
+      "restored_time": "13:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for 15 minutes or more from a single incident",
+      "area": "New York: New York County;",
+      "began": "2019-07-13",
+      "began_time": "18:47",
+      "cause": "equipment",
+      "customers": 72669,
+      "demand_mw": 452,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190713-885b37",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2019-07-13",
+      "restored_time": "23:37",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Louisiana:",
+      "began": "2019-07-13",
+      "began_time": "07:15",
+      "cause": "weather",
+      "customers": 55730,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190713-fe3c0e",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-07-14",
+      "restored_time": "17:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Oklahoma: Oklahoma County;",
+      "began": "2019-07-17",
+      "began_time": "14:12",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190717-2b259d",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-07-17",
+      "restored_time": "14:30",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Wisconsin: Dane County;",
+      "began": "2019-07-19",
+      "began_time": "09:55",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "System Operations",
+      "id": "oe417-20190719-69288d",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-07-19",
+      "restored_time": "13:00",
+      "states": [
+        "WI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Michigan:",
+      "began": "2019-07-19",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 400000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190719-f9c87e",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-07-21",
+      "restored_time": "20:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Michigan: Kent County, Newaygo County, Mecosta County, Montcalm County, Isabella County, Ionia County, Allegan County, Barry County;",
+      "began": "2019-07-20",
+      "began_time": "03:00",
+      "cause": "weather",
+      "customers": 160000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190720-8ad7c5",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-07-22",
+      "restored_time": "07:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Bulk Electric System control center, excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the control center. Or suspicious device or activity at its Bulk Electric System control center.",
+      "area": "Missouri: Boone County;",
+      "began": "2019-07-20",
+      "began_time": "07:37",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190720-a8351a",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-07-20",
+      "restored_time": "09:20",
+      "states": [
+        "MO"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Wisconsin: Michigan:",
+      "began": "2019-07-20",
+      "began_time": "11:55",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": 200,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190720-f100f1",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-07-23",
+      "restored_time": "00:00",
+      "states": [
+        "WI",
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "New York: Kings County, New York County, Queens County, Bronx County, Westchester County, Richmond County;",
+      "began": "2019-07-21",
+      "began_time": "23:00",
+      "cause": "weather",
+      "customers": 45000,
+      "demand_mw": 60,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190721-51faee",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2019-07-22",
+      "restored_time": "20:54",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "New Jersey: Gloucester County;",
+      "began": "2019-07-22",
+      "began_time": "17:50",
+      "cause": "weather",
+      "customers": 95600,
+      "demand_mw": 49,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190722-abe303",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-07-25",
+      "restored_time": "13:15",
+      "states": [
+        "NJ"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Pennsylvania: Bucks County, Delaware County;",
+      "began": "2019-07-22",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 165000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190722-d61518",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-07-24",
+      "restored_time": "23:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Santa Cruz County;",
+      "began": "2019-07-23",
+      "began_time": "03:22",
+      "cause": "vandalism",
+      "customers": 25,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20190723-0729db",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-07-23",
+      "restored_time": "05:40",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Nebraska:",
+      "began": "2019-07-23",
+      "began_time": "23:55",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190723-0f3e33",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-07-23",
+      "restored_time": "23:56",
+      "states": [
+        "NE"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Nebraska: Scotts Bluff County;",
+      "began": "2019-07-23",
+      "began_time": "23:55",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190723-303cc3",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-07-24",
+      "restored_time": "05:22",
+      "states": [
+        "NE"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Massachusetts:",
+      "began": "2019-07-23",
+      "began_time": "15:39",
+      "cause": "weather",
+      "customers": 54535,
+      "demand_mw": 54,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190723-7e3e74",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2019-07-23",
+      "restored_time": "19:00",
+      "states": [
+        "MA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maine:",
+      "began": "2019-07-24",
+      "began_time": "08:01",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190724-35335f",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-07-24",
+      "restored_time": "12:49",
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Utah: Iron County;",
+      "began": "2019-07-24",
+      "began_time": "13:30",
+      "cause": "vandalism",
+      "customers": 1,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20190724-b981ff",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-07-24",
+      "restored_time": "13:31",
+      "states": [
+        "UT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Michigan:",
+      "began": "2019-07-28",
+      "began_time": "18:48",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190728-55fe37",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-07-28",
+      "restored_time": "19:18",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Louisiana:",
+      "began": "2019-07-30",
+      "began_time": "08:45",
+      "cause": "weather",
+      "customers": 13720,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190730-7db899",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-07-30",
+      "restored_time": "09:45",
+      "states": [
+        "LA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Washington: Clark County;",
+      "began": "2019-08-02",
+      "began_time": "18:24",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190802-42ec31",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-08-02",
+      "restored_time": "19:28",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Minnesota: Chisago County;",
+      "began": "2019-08-02",
+      "began_time": "01:49",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190802-4f94b9",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-08-02",
+      "restored_time": "01:55",
+      "states": [
+        "MN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Oregon: Umatilla County;",
+      "began": "2019-08-05",
+      "began_time": "17:23",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 66,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190805-0b3345",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-08-06",
+      "restored_time": "00:02",
+      "states": [
+        "OR"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maine:",
+      "began": "2019-08-07",
+      "began_time": "09:30",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190807-17c82d",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-08-07",
+      "restored_time": "11:15",
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Kern County;",
+      "began": "2019-08-07",
+      "began_time": "15:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190807-95bc51",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-08-07",
+      "restored_time": "15:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Washington: Pierce County;",
+      "began": "2019-08-07",
+      "began_time": "08:40",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190807-eca150",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Ohio:",
+      "began": "2019-08-08",
+      "began_time": "16:16",
+      "cause": "weather",
+      "customers": 5600,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190808-0a010b",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-08-08",
+      "restored_time": "22:41",
+      "states": [
+        "OH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Texas: Travis County;",
+      "began": "2019-08-09",
+      "began_time": "09:53",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190809-7821b6",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-08-09",
+      "restored_time": "10:46",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Michigan:",
+      "began": "2019-08-10",
+      "began_time": "19:59",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190810-8fa3e8",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-08-10",
+      "restored_time": "21:04",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Michigan:",
+      "began": "2019-08-10",
+      "began_time": "16:11",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190810-f8a82b",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-08-10",
+      "restored_time": "16:46",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for 15 minutes or more from a single incident.",
+      "area": "California: Placer County;",
+      "began": "2019-08-13",
+      "began_time": "10:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190813-584cd6",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-08-13",
+      "restored_time": "11:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity for purposes of maintaining the continuity of the Bulk Electric System.",
+      "area": "Texas: Williamson County;",
+      "began": "2019-08-13",
+      "began_time": "15:10",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190813-db570d",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-08-13",
+      "restored_time": "17:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "North Dakota: Mercer County;",
+      "began": "2019-08-13",
+      "began_time": "00:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20190813-e93173",
+      "nerc": "MRO",
+      "outage": false,
+      "states": [
+        "ND"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "District of Columbia: Maryland:",
+      "began": "2019-08-15",
+      "began_time": "03:07",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190815-0d9798",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-08-15",
+      "restored_time": "03:56",
+      "states": [
+        "DC",
+        "MD"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability.",
+      "area": "New York: Tompkins County;",
+      "began": "2019-08-15",
+      "began_time": "08:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 150,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20190815-22f849",
+      "nerc": "NPCC",
+      "outage": true,
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Kentucky: Ohio County;",
+      "began": "2019-08-15",
+      "began_time": "11:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190815-24b118",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-08-15",
+      "restored_time": "15:30",
+      "states": [
+        "KY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California: Marin County;",
+      "began": "2019-08-15",
+      "began_time": "23:03",
+      "cause": "equipment",
+      "customers": 61318,
+      "demand_mw": 80,
+      "event_type": "Distribution Interruption",
+      "id": "oe417-20190815-509d23",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-08-16",
+      "restored_time": "00:37",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity for purposes of maintaining the continuity of the Bulk Electric System.",
+      "area": "Texas:",
+      "began": "2019-08-15",
+      "began_time": "15:11",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190815-6859ba",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-08-15",
+      "restored_time": "18:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas:",
+      "began": "2019-08-18",
+      "began_time": "16:30",
+      "cause": "equipment",
+      "customers": 61000,
+      "demand_mw": 259,
+      "event_type": "Transmission Interruption/Distribution Interruption",
+      "id": "oe417-20190818-2dc065",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-08-18",
+      "restored_time": "22:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for 15 minutes or more from a single incident",
+      "area": "Texas:",
+      "began": "2019-08-18",
+      "began_time": "16:47",
+      "cause": "equipment",
+      "customers": 86373,
+      "demand_mw": 752,
+      "event_type": "Distribution Interruption",
+      "id": "oe417-20190818-b4c70a",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2018-08-18",
+      "restored_time": "23:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Firm load shedding of 100 Megawatts or more implemented under emergency operational policy.",
+      "area": "Louisiana: Texas:",
+      "began": "2019-08-18",
+      "began_time": "15:59",
+      "cause": "equipment",
+      "customers": 86373,
+      "demand_mw": 271,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190818-c8521e",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-08-18",
+      "restored_time": "23:00",
+      "states": [
+        "LA",
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Ohio:",
+      "began": "2019-08-21",
+      "began_time": "07:56",
+      "cause": "vandalism",
+      "customers": 1397,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20190821-9add1c",
+      "nerc": "RF",
+      "outage": true,
+      "states": [
+        "OH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Massachusetts: Middlesex County[13];",
+      "began": "2019-08-21",
+      "began_time": "15:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190821-d2ede1",
+      "nerc": "NPCC",
+      "outage": false,
+      "states": [
+        "MA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Cyber event that could potentially impact electric power system adequacy or reliability.",
+      "area": "Washington:",
+      "began": "2019-08-24",
+      "began_time": "16:10",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190824-fe772a",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-08-24",
+      "restored_time": "19:28",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Washington: King County;",
+      "began": "2019-08-25",
+      "began_time": "01:44",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190825-21f195",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-08-25",
+      "restored_time": "02:20",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Oklahoma:",
+      "began": "2019-08-26",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 95000,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20190826-342a87",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-08-27",
+      "restored_time": "03:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "North Dakota:",
+      "began": "2019-08-26",
+      "began_time": "09:09",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190826-61f890",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-08-26",
+      "restored_time": "13:34",
+      "states": [
+        "ND"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Oklahoma:",
+      "began": "2019-08-26",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 103779,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190826-691f4b",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-08-29",
+      "restored_time": "13:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Michigan:",
+      "began": "2019-08-29",
+      "began_time": "23:30",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190829-a2316c",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-08-30",
+      "restored_time": "17:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Pennsylvania: New Jersey:",
+      "began": "2019-08-31",
+      "began_time": "15:05",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190831-e19efa",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-08-31",
+      "restored_time": "15:46",
+      "states": [
+        "PA",
+        "NJ"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Calaveras County;",
+      "began": "2019-08-31",
+      "began_time": "16:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190831-fe0b6d",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-09-02",
+      "restored_time": "06:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maryland: District of Columbia:",
+      "began": "2019-09-04",
+      "began_time": "11:13",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190904-03272d",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-09-04",
+      "restored_time": "11:57",
+      "states": [
+        "MD",
+        "DC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity for purposes of maintaining the continuity of the Bulk Electric System.",
+      "area": "Texas:",
+      "began": "2019-09-04",
+      "began_time": "14:30",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190904-c400f3",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-09-06",
+      "restored_time": "18:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "South Carolina:",
+      "began": "2019-09-05",
+      "began_time": "04:15",
+      "cause": "weather",
+      "customers": 172278,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190905-18f7e9",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-09-05",
+      "restored_time": "15:17",
+      "states": [
+        "SC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "North Carolina: South Carolina:",
+      "began": "2019-09-05",
+      "began_time": "22:36",
+      "cause": "weather",
+      "customers": 116000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190905-5821b5",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-09-06",
+      "restored_time": "16:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "North Carolina:",
+      "began": "2019-09-05",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 2000,
+      "demand_mw": 3,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190905-d0cc30",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-09-06",
+      "restored_time": "12:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maine:",
+      "began": "2019-09-05",
+      "began_time": "10:08",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190905-e7c060",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-09-05",
+      "restored_time": "12:08",
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "North Carolina:",
+      "began": "2019-09-06",
+      "began_time": "08:20",
+      "cause": "weather",
+      "customers": 77000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190906-7ea175",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "NC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Wyoming: Sweetwater County;",
+      "began": "2019-09-10",
+      "began_time": "21:22",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 885,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190910-759f6e",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-09-10",
+      "restored_time": "21:23",
+      "states": [
+        "WY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Michigan: Ionia County, Kent County, Barry County, Montcalm County, Allegan County, Ottawa County, Newaygo County;",
+      "began": "2019-09-11",
+      "began_time": "22:35",
+      "cause": "weather",
+      "customers": 54000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190911-19f0c4",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-09-11",
+      "restored_time": "23:59",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Tennessee:",
+      "began": "2019-09-13",
+      "began_time": "02:31",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190913-1e2c30",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-09-16",
+      "restored_time": "17:00",
+      "states": [
+        "TN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Minnesota: Washington County;",
+      "began": "2019-09-19",
+      "began_time": "18:40",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190919-b93599",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-09-19",
+      "restored_time": "18:46",
+      "states": [
+        "MN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability.",
+      "area": "Arizona: Pima County;",
+      "began": "2019-09-19",
+      "began_time": "05:55",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20190919-bf63b3",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-09-19",
+      "restored_time": "14:30",
+      "states": [
+        "AZ"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Oklahoma: Oklahoma County;",
+      "began": "2019-09-20",
+      "began_time": "00:21",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190920-b3d472",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-09-20",
+      "restored_time": "12:04",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Washington: King County;",
+      "began": "2019-09-24",
+      "began_time": "15:56",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190924-a0e4fc",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-09-26",
+      "restored_time": "19:25",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California: Napa County, Nevada County, Placer County, Plumas County, Sonoma County, Butte County, Yuba County;",
+      "began": "2019-09-25",
+      "began_time": "03:47",
+      "cause": "weather",
+      "customers": 69524,
+      "demand_mw": 25,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190925-8be143",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-09-25",
+      "restored_time": "15:40",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Wisconsin: Marathon County;",
+      "began": "2019-09-25",
+      "began_time": "17:25",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20190925-bbe0f1",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-09-25",
+      "restored_time": "18:16",
+      "states": [
+        "WI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Texas:",
+      "began": "2019-09-25",
+      "began_time": "09:59",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20190925-ed3b83",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-09-25",
+      "restored_time": "10:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maryland: Baltimore County;",
+      "began": "2019-09-26",
+      "began_time": "14:31",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190926-57e399",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-09-26",
+      "restored_time": "15:14",
+      "states": [
+        "MD"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California: Alameda County;",
+      "began": "2019-09-29",
+      "began_time": "07:38",
+      "cause": "equipment",
+      "customers": 50072,
+      "demand_mw": null,
+      "event_type": "Distribution Interruption",
+      "id": "oe417-20190929-9b60b8",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Idaho: Bonneville County;",
+      "began": "2019-09-30",
+      "began_time": "10:53",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20190930-37e35c",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-09-30",
+      "restored_time": "10:54",
+      "states": [
+        "ID"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Washington: King County;",
+      "began": "2019-09-30",
+      "began_time": "05:35",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190930-794fbd",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-09-30",
+      "restored_time": "08:10",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Nevada: Clark County;",
+      "began": "2019-09-30",
+      "began_time": "12:17",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 3736,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20190930-f3ffd3",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-09-30",
+      "restored_time": "12:58",
+      "states": [
+        "NV"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Missouri: Reynolds County;",
+      "began": "2019-10-03",
+      "began_time": "00:13",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20191003-1f9c07",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-10-03",
+      "restored_time": "04:00",
+      "states": [
+        "MO"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability.",
+      "area": "California:",
+      "began": "2019-10-04",
+      "began_time": "05:15",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20191004-191e6d",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability.",
+      "area": "California:",
+      "began": "2019-10-06",
+      "began_time": "05:15",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20191006-016532",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Texas: Hidalgo County, Cameron County;",
+      "began": "2019-10-06",
+      "began_time": "14:50",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191006-878fb1",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-10-06",
+      "restored_time": "15:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California:",
+      "began": "2019-10-09",
+      "began_time": "00:27",
+      "cause": "weather",
+      "customers": 737808,
+      "demand_mw": 2400,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20191009-c7b4c8",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Colorado: Jefferson County;",
+      "began": "2019-10-10",
+      "began_time": "00:22",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191010-4b1b0c",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-10-10",
+      "restored_time": "02:12",
+      "states": [
+        "CO"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maine:",
+      "began": "2019-10-10",
+      "began_time": "02:06",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191010-b4b257",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-10-10",
+      "restored_time": "05:05",
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Michigan: Wayne County;",
+      "began": "2019-10-11",
+      "began_time": "10:56",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191011-96ddb9",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-10-11",
+      "restored_time": "11:46",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Texas:",
+      "began": "2019-10-12",
+      "began_time": "15:00",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191012-3d6328",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-10-12",
+      "restored_time": "16:21",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Ohio:",
+      "began": "2019-10-15",
+      "began_time": "03:19",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191015-149392",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-10-15",
+      "restored_time": "06:38",
+      "states": [
+        "OH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Kansas: Shawnee County;",
+      "began": "2019-10-15",
+      "began_time": "19:57",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191015-5a9ba9",
+      "nerc": "SPP RE",
+      "outage": false,
+      "restored": "2019-10-15",
+      "restored_time": "20:44",
+      "states": [
+        "KS"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Texas: Louisiana: Arkansas: Mississippi:",
+      "began": "2019-10-16",
+      "began_time": "07:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20191016-e9b9d5",
+      "nerc": "SPP RE",
+      "outage": false,
+      "states": [
+        "TX",
+        "LA",
+        "AR",
+        "MS"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Connecticut: Rhode Island: Massachusetts: Vermont: New Hampshire: Maine:",
+      "began": "2019-10-17",
+      "began_time": "00:45",
+      "cause": "weather",
+      "customers": 101683,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191017-9b78de",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2019-10-19",
+      "restored_time": "09:30",
+      "states": [
+        "CT",
+        "RI",
+        "MA",
+        "VT",
+        "NH",
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "South Dakota: Codington County; Nebraska: Scotts Bluff County;",
+      "began": "2019-10-19",
+      "began_time": "05:57",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191019-4a7ee6",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-10-19",
+      "restored_time": "13:58",
+      "states": [
+        "SD",
+        "NE"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "California: Imperial County;",
+      "began": "2019-10-19",
+      "began_time": "14:00",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191019-839be6",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-10-19",
+      "restored_time": "21:07",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Texas: Cass County, Cameron County, Collin County, Dallas County, Ellis County, Erath County, Hunt County, Kaufman County, Lamar County, Panola County, Rains County, Rockwall County, Rusk County, Tarrant County, Van Zandt County, Wood County;",
+      "began": "2019-10-20",
+      "began_time": "22:15",
+      "cause": "weather",
+      "customers": 400000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191020-ac6e33",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2019-10-25",
+      "restored_time": "02:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New York: Monroe County;",
+      "began": "2019-10-23",
+      "began_time": "00:49",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191023-411758",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-10-23",
+      "restored_time": "04:05",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California:",
+      "began": "2019-10-23",
+      "began_time": "14:36",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20191023-52411f",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New York: Broome County;",
+      "began": "2019-10-23",
+      "began_time": "00:49",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191023-56df45",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-10-23",
+      "restored_time": "04:05",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability.",
+      "area": "California:",
+      "began": "2019-10-24",
+      "began_time": "05:15",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20191024-7fe8c7",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Ohio: Lorain County;",
+      "began": "2019-10-24",
+      "began_time": "17:02",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191024-937f52",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-10-24",
+      "restored_time": "17:09",
+      "states": [
+        "OH"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "South Carolina: Cherokee County;",
+      "began": "2019-10-25",
+      "began_time": "02:53",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20191025-69e4ea",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-10-25",
+      "restored_time": "04:37",
+      "states": [
+        "SC"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Louisiana:",
+      "began": "2019-10-26",
+      "began_time": "05:15",
+      "cause": "weather",
+      "customers": 82124,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191026-0146c2",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2019-10-26",
+      "restored_time": "17:31",
+      "states": [
+        "LA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Tennessee:",
+      "began": "2019-10-26",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191026-788319",
+      "nerc": "SERC",
+      "outage": true,
+      "states": [
+        "TN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California:",
+      "began": "2019-10-26",
+      "began_time": "18:20",
+      "cause": "weather",
+      "customers": 972000,
+      "demand_mw": 3190,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20191026-ac1df2",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-10-31",
+      "restored_time": "01:27",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maine:",
+      "began": "2019-10-26",
+      "began_time": "08:07",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191026-eab789",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-10-26",
+      "restored_time": "08:45",
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Wisconsin: Brown County, Manitowoc County, Calumet County, Winnebago County, Kewaunee County, Door County, Oconto County, Marinette County, Forest County, Langlade County, Oneida County, Vilas County, Lincoln County, Oneida County, Portage County;",
+      "began": "2019-10-29",
+      "began_time": "13:46",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191029-0d644a",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-10-29",
+      "restored_time": "14:49",
+      "states": [
+        "WI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California: Los Angeles County, Orange County, Riverside County, San Bernardino County, Ventura County, Kern County;",
+      "began": "2019-10-30",
+      "began_time": "06:32",
+      "cause": "weather",
+      "customers": 114402,
+      "demand_mw": 285,
+      "event_type": "Severe Weather/Distribution Interruption",
+      "id": "oe417-20191030-50e5c7",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-11-01",
+      "restored_time": "13:29",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Pennsylvania:",
+      "began": "2019-10-31",
+      "began_time": "22:00",
+      "cause": "weather",
+      "customers": 53943,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Distribution Interruption",
+      "id": "oe417-20191031-5ca197",
+      "nerc": "RF",
+      "outage": true,
+      "states": [
+        "PA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "New York:",
+      "began": "2019-11-01",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 8000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191101-1e953a",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2019-11-03",
+      "restored_time": "13:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Connecticut: Maine: Massachusetts: Rhode Island: New Hampshire: Vermont:",
+      "began": "2019-11-01",
+      "began_time": "01:15",
+      "cause": "weather",
+      "customers": 80066,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191101-25a5fd",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2019-11-02",
+      "restored_time": "21:30",
+      "states": [
+        "CT",
+        "ME",
+        "MA",
+        "RI",
+        "NH",
+        "VT"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New York: Monroe County;",
+      "began": "2019-11-01",
+      "began_time": "23:45",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191101-35ad90",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-11-02",
+      "restored_time": "00:48",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New York: Broome County;",
+      "began": "2019-11-01",
+      "began_time": "23:45",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191101-7b796b",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-11-02",
+      "restored_time": "00:48",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "New York: Broome County;",
+      "began": "2019-11-01",
+      "began_time": "02:41",
+      "cause": "weather",
+      "customers": 66325,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191101-9d09d2",
+      "nerc": "NPCC",
+      "outage": true,
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Minnesota: Sherburne County;",
+      "began": "2019-11-03",
+      "began_time": "22:17",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191103-8a6dbf",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-11-04",
+      "restored_time": "11:10",
+      "states": [
+        "MN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Florida: Duval County;",
+      "began": "2019-11-05",
+      "began_time": "08:56",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 1500,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191105-6022c1",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2019-11-05",
+      "restored_time": "11:51",
+      "states": [
+        "FL"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Idaho: Elmore County;",
+      "began": "2019-11-05",
+      "began_time": "15:40",
+      "cause": "vandalism",
+      "customers": 131,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20191105-7a9cec",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-11-05",
+      "restored_time": "17:11",
+      "states": [
+        "ID"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Indiana:",
+      "began": "2019-11-05",
+      "began_time": "08:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20191105-b820cb",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-11-05",
+      "restored_time": "16:16",
+      "states": [
+        "IN"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of power grid remain(s) operational in an otherwise blocked out area or within the partial failure of an integrated electrical system.",
+      "area": "Utah: California: Oregon: Wyoming:",
+      "began": "2019-11-08",
+      "began_time": "05:50",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 72,
+      "event_type": "System Operations",
+      "id": "oe417-20191108-583fdb",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-11-08",
+      "restored_time": "06:10",
+      "states": [
+        "UT",
+        "CA",
+        "OR",
+        "WY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Oregon: Lane County;",
+      "began": "2019-11-16",
+      "began_time": "16:11",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20191116-399e84",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-11-16",
+      "restored_time": "17:01",
+      "states": [
+        "OR"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Texas: New York: Dutchess County;",
+      "began": "2019-11-16",
+      "began_time": "06:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20191116-5c2e1b",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-11-16",
+      "restored_time": "17:45",
+      "states": [
+        "TX",
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "California: Imperial County;",
+      "began": "2019-11-20",
+      "began_time": "16:55",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191120-48fa83",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-11-20",
+      "restored_time": "17:37",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California: Colusa County, Lake County, Mendocino County, Napa County, Solano County, Sonoma County, Yolo County, Shasta County, Tehama County;",
+      "began": "2019-11-20",
+      "began_time": "09:49",
+      "cause": "weather",
+      "customers": 54000,
+      "demand_mw": 178,
+      "event_type": "Severe Weather/Transmission Interruption",
+      "id": "oe417-20191120-f65e0d",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-11-20",
+      "restored_time": "15:20",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New York: Monroe County;",
+      "began": "2019-11-22",
+      "began_time": "00:00",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191122-414846",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-11-22",
+      "restored_time": "01:10",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "New York: Broome County;",
+      "began": "2019-11-22",
+      "began_time": "00:00",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191122-90ffef",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-11-22",
+      "restored_time": "01:10",
+      "states": [
+        "NY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "California:",
+      "began": "2019-11-26",
+      "began_time": "18:07",
+      "cause": "weather",
+      "customers": 93000,
+      "demand_mw": 300,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191126-31185e",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-11-27",
+      "restored_time": "12:27",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Santa Clara County;",
+      "began": "2019-11-27",
+      "began_time": "02:44",
+      "cause": "vandalism",
+      "customers": 2,
+      "demand_mw": 35,
+      "event_type": "Vandalism",
+      "id": "oe417-20191127-0cde65",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2019-11-27",
+      "restored_time": "16:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more.",
+      "area": "Michigan: Tuscola County, Sanilac County, Huron County, St. Clair County, Macomb County, Oakland County, Wayne County, Livingston County, Washtenaw County, Monroe County;",
+      "began": "2019-11-27",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 107000,
+      "demand_mw": 30,
+      "event_type": "Severe Weather",
+      "id": "oe417-20191127-bb1abe",
+      "nerc": "RF",
+      "outage": true,
+      "restored": "2019-11-30",
+      "restored_time": "02:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of a Facility within its Reliability Coordinator Area, Balancing Authority Area or Transmission Operator Area that results in action(s) to avoid a Bulk Electric System Emergency.",
+      "area": "Texas: Dawson County;",
+      "began": "2019-11-29",
+      "began_time": "00:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20191129-b2b9c6",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-12-01",
+      "restored_time": "00:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Alabama: Covington County;",
+      "began": "2019-12-03",
+      "began_time": "19:16",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191203-17f24f",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-12-03",
+      "restored_time": "19:49",
+      "states": [
+        "AL"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "California: Fresno County;",
+      "began": "2019-12-03",
+      "began_time": "06:55",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20191203-39783f",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Washington: Chelan County;",
+      "began": "2019-12-05",
+      "began_time": "00:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20191205-4279cc",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Ohio: Kentucky:",
+      "began": "2019-12-05",
+      "began_time": "16:48",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191205-faaef9",
+      "nerc": "RF",
+      "outage": false,
+      "restored": "2019-12-09",
+      "restored_time": "05:16",
+      "states": [
+        "OH",
+        "KY"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that causes major interruptions or impacts to critical infrastructure or to operations.",
+      "area": "Oklahoma: Stephens County;",
+      "began": "2019-12-07",
+      "began_time": "06:10",
+      "cause": "vandalism",
+      "customers": 400,
+      "demand_mw": 2,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20191207-e89808",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-12-08",
+      "restored_time": "02:20",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Damage or destruction of its Facility that results from actual or suspected intentional human action.",
+      "area": "Texas: Dallas County;",
+      "began": "2019-12-08",
+      "began_time": "13:40",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20191208-472d5f",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-12-08",
+      "restored_time": "13:41",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Maine:",
+      "began": "2019-12-11",
+      "began_time": "13:22",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191211-0f5f42",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2019-12-11",
+      "restored_time": "16:28",
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that causes major interruptions or impacts to critical infrastructure or to operations.",
+      "area": "Oklahoma: Stephens County;",
+      "began": "2019-12-11",
+      "began_time": "20:53",
+      "cause": "vandalism",
+      "customers": 392,
+      "demand_mw": 1,
+      "event_type": "Actual Physical Attack",
+      "id": "oe417-20191211-375d03",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-12-11",
+      "restored_time": "21:33",
+      "states": [
+        "OK"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "North Dakota: Burleigh County;",
+      "began": "2019-12-11",
+      "began_time": "13:27",
+      "cause": "equipment",
+      "customers": 1,
+      "demand_mw": 18,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191211-66e0a0",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2019-12-11",
+      "restored_time": "13:51",
+      "states": [
+        "ND"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unexpected Transmission loss within its area, contrary to design, of three or more Bulk Electric System Facilities caused by a common disturbance (excluding successful automatic reclosing).",
+      "area": "Texas:",
+      "began": "2019-12-16",
+      "began_time": "23:55",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191216-b9e9b6",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-12-17",
+      "restored_time": "01:47",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Unplanned evacuation from its Bulk Electric System control center facility for 30 continuous minutes or more.",
+      "area": "Texas: Nueces County;",
+      "began": "2019-12-18",
+      "began_time": "14:30",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191218-a28bfd",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2019-12-18",
+      "restored_time": "15:25",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Complete loss of monitoring or control capability at its staffed Bulk Electric System control center for 30 continuous minutes or more.",
+      "area": "Nebraska:",
+      "began": "2019-12-19",
+      "began_time": "02:58",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20191219-5287da",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2019-12-19",
+      "restored_time": "03:46",
+      "states": [
+        "NE"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical threat to its Facility excluding weather or natural disaster related threats, which has the potential to degrade the normal operation of the Facility. Or suspicious device or activity at its Facility.",
+      "area": "Illinois:",
+      "began": "2019-12-24",
+      "began_time": "15:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20191224-1f9169",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2019-12-24",
+      "restored_time": "19:34",
+      "states": [
+        "IL"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Physical attack that could potentially impact electric power system adequacy or reliability; or vandalism which targets components of any security systems.",
+      "area": "Washington:",
+      "began": "2019-12-31",
+      "began_time": "12:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20191231-c01728",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2019-12-31",
+      "restored_time": "13:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of power grid remain(s) operational in an otherwise blocked out area or within the partial failure of an integrated electrical system.",
+      "area": "Texas: Nueces County;",
+      "began": "2019-12-31",
+      "began_time": "11:03",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 25,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20191231-c8a6f4",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2020-01-01",
+      "restored_time": "10:59",
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    }
+  ],
+  "source": {
+    "file": "2019_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "29a57d832afa1997ff135c0e81be8c1d2c2956c3a506b073ab95dd449951af9d"
+  },
+  "year": 2019
+}

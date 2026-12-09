@@ -1,0 +1,82 @@
+---
+// /official/<YYYY>/ (T5.4): every row of DOE's summary for the year, with our cause and the incidents linked to it,
+// each row with an anchor (its id). Every DOE string is escaped by Astro.
+import type { GetStaticPaths } from "astro";
+import Base from "../../layouts/Base.astro";
+import { CAUSE_LABELS } from "../../lib/causes.ts";
+import { officialData } from "../../lib/data.ts";
+import { formatCount } from "../../lib/format.ts";
+import { doeFigure, doeWhen, officialCredit, rowWords } from "../../lib/official.ts";
+import { href } from "../../lib/url.ts";
+
+export const getStaticPaths = (() => (officialData()?.years ?? []).map((year) => ({ params: { year: String(year) } }))) satisfies GetStaticPaths;
+
+const year = Number(Astro.params.year);
+const data = officialData();
+if (!data) throw new Error("no DOE reports in this build");
+const events = data.events.filter((e) => e.year === year);
+const retrieved = data.retrievedOn[String(year)];
+const credit = officialCredit({ years: [year], ...(retrieved ? { retrieved } : {}) });
+const label = (c: string) => CAUSE_LABELS[c as keyof typeof CAUSE_LABELS] ?? c;
+---
+
+<Base title={`DOE reports, ${year}`} description={`The U.S. Department of Energy's ${year} reports of major power disturbances (Form DOE-417), with links to our news outages.`}>
+  <div class="page official-year">
+    <h1>DOE reports, {year}</h1>
+    <p class="lede">
+      {formatCount(events.length)} reports of major power disturbances in DOE's {year} summary, as DOE gives them. Our
+      cause is how we read DOE's event type. <a href={href("official/")}>About DOE's reports</a>.
+    </p>
+    <p class="notice" data-testid="official-credit">{credit}</p>
+    <div class="table-scroll">
+    <table class="official-table" data-testid="official-rows">
+      <thead>
+        <tr>
+          <th scope="col">Began</th>
+          <th scope="col">Area (DOE)</th>
+          <th scope="col">States</th>
+          <th scope="col">Event type (DOE)</th>
+          <th scope="col">Our cause</th>
+          <th scope="col">Outage</th>
+          <th scope="col" class="count">Demand loss (DOE)</th>
+          <th scope="col" class="count">Customers (DOE)</th>
+          <th scope="col">Our incidents</th>
+        </tr>
+      </thead>
+      <tbody>
+        {
+          events.map((e) => {
+            const w = rowWords(e, label);
+            return (
+              <tr id={e.id} data-id={e.id}>
+                <td>{doeWhen(e.began, e.began_time, true)}</td>
+                <td>{e.area || "Not given"}</td>
+                <td>{w.states}</td>
+                <td>{e.event_type}</td>
+                <td>{w.cause}</td>
+                <td>{w.outage}</td>
+                <td class="count">{doeFigure(e.demand_mw, "MW", e.demand_text)}</td>
+                <td class="count">{doeFigure(e.customers, "", e.customers_text)}</td>
+                <td>
+                  {e.incidents.length === 0
+                    ? "None linked"
+                    : e.incidents.map((id, n) => (
+                        <>
+                          {n > 0 ? ", " : ""}
+                          <a href={href(`incident/${id}/`)}>{id}</a>
+                        </>
+                      ))}
+                </td>
+              </tr>
+            );
+          })
+        }
+      </tbody>
+    </table>
+    </div>
+    <p class="hint">
+      DOE's customers are everyone affected during the event, not the most out at one time, and are never copied into
+      an incident. <a href={href("data/official/oe417.csv")} download>Download every year as CSV</a>. {credit}
+    </p>
+  </div>
+</Base>

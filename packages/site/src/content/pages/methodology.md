@@ -44,6 +44,10 @@ Where an archive row's place was misspelt, ambiguous or filed under the wrong co
 
 Every source should have a copy in the Internet Archive's [Wayback Machine](https://web.archive.org/), so the outage can still be checked after the original page goes. Each source's code says where its copy stands: saved (Y), the site blocks archiving (B), excluded at the site's request (E) or not yet saved (N). The archive's sources start with CyberSquirrel1's codes, and ours replace them whenever a source is checked again: new stories' sources after they are approved, N weekly, and B and E monthly, except four of the archive's links, whose story comes after a #! in the address: the Wayback Machine would keep only the site's front page. A copy counts only when it is of the story itself: when a link now leads to the site's front page, or to another page without the story, its copy doesn't count. A saved copy is final.
 
+## DOE's reports
+
+Utilities in the United States must report major power disturbances to the U.S. Department of Energy on Form DOE-417, and DOE publishes a summary of them for each year. The map has them as an optional layer, "DOE reports (US)", off by default, with one badge per state, and they are listed on [their own pages](../official/). They are DOE's records, not ours: they never count in our totals. A person links a DOE report to one of our incidents only after checking that the news outage was DOE's event or part of it; nothing in the incident changes. DOE counts every customer affected during an event, and places it by state and county, so its figures and ours differ.
+
 ## Corrections
 
 If something here is wrong, [tell us](../about/#contact). Corrections are made in the open: every change is a commit in the project's history. An outage that turns out not to be one is retracted, with the reason, rather than deleted, and listed on the [Data page](../data/).

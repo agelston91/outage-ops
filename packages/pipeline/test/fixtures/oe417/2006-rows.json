@@ -1,0 +1,113 @@
+{
+  "note": "Real rows of DOE's 2006 summary (public domain), as readSheet reads its .xlsx: [row number, cells], rows 1–3 and 107–114; rows between them are blank.",
+  "rows": [
+    [
+      1,
+      [
+        "Table B.2.  Major Disturbances and Unusual Occurrences, Year-to-Date through December 2006"
+      ]
+    ],
+    [
+      2,
+      [
+        "Date",
+        "NERC Region",
+        "Time",
+        "Area Affected",
+        "Type of Disturbance",
+        "Loss (megawatts)",
+        "Number of Customers Affected 1",
+        "Restoration"
+      ]
+    ],
+    [
+      3,
+      [
+        "January"
+      ]
+    ],
+    [
+      107,
+      [
+        "39065",
+        "WECC",
+        "7:00 p.m.",
+        "Oregon Counties: Multnomah, Clackamas, Washington, Marion",
+        "High Winds",
+        "N/A",
+        "249500",
+        "8:00 p.m. December 17"
+      ]
+    ],
+    [
+      108,
+      [
+        "39067",
+        "WECC",
+        "7:30 p.m.",
+        "Oregon Counties:  Washington, Yamhill",
+        "Transmission Equipment/Fire",
+        "350",
+        "84500",
+        "1:00 a.m. December 17"
+      ]
+    ],
+    [
+      109,
+      [
+        "39077",
+        "WECC",
+        "12:01 a.m.",
+        "Northern California",
+        "Severe Weather",
+        "420",
+        "850068",
+        "9:13 a.m. December 31"
+      ]
+    ],
+    [
+      110,
+      [
+        "39080",
+        "PR",
+        "4:25 p.m.",
+        "North Part of the Island",
+        "Main Power Transformer Failure/Voltage Reduction/Fire",
+        "50",
+        "18386",
+        "6:59 p.m. December 31"
+      ]
+    ],
+    [
+      111,
+      [
+        "39081",
+        "MRO",
+        "10:25 p.m.",
+        "Gosper, Harlan, Franklin, Webster, Clay, Adams, Kearney, Phelps, Dawson, Buffalo, Hall, Hamilton, Sherman, Custer, Valley, Greeley, Howard, Merrick, York, Fillmore, Nance, Boone, Wheeler, Madison, Antelope, Pierce, Platte and Seward Counties in Central Nebraska",
+        "Severe Weather",
+        "300-500",
+        "15000",
+        "2:25 p.m. January 06"
+      ]
+    ],
+    [
+      112,
+      [
+        "[1] Estimated values."
+      ]
+    ],
+    [
+      113,
+      [
+        "  Note: Estimates for 2004 and 2005 are preliminary.  "
+      ]
+    ],
+    [
+      114,
+      [
+        "  Source: Form OE-417, \"Electric Emergency Incident and Disturbance Report.\""
+      ]
+    ]
+  ]
+}

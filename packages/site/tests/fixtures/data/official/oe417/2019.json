@@ -1,0 +1,77 @@
+{
+  "events": [
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Missouri: Jackson County; Kansas: Johnson County;",
+      "began": "2019-01-12",
+      "began_time": "08:50",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190112-6cc4cc",
+      "nerc": "SPP RE",
+      "outage": true,
+      "restored": "2019-01-13",
+      "restored_time": "10:00",
+      "states": [
+        "MO",
+        "KS"
+      ],
+      "year": 2019
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Maine: Penobscot County;",
+      "began": "2019-01-16",
+      "began_time": "06:30",
+      "cause": "equipment",
+      "customers": 52000,
+      "demand_mw": 120,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20190116-c85b47",
+      "nerc": "NPCC",
+      "outage": true,
+      "states": [
+        "ME"
+      ],
+      "year": 2019
+    },
+    {
+      "area": "Texas:",
+      "began": "2019-02-03",
+      "began_time": "14:15",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20190203-e78979",
+      "nerc": "TRE",
+      "outage": false,
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    },
+    {
+      "area": "Texas: <script>alert(1)</script> County;",
+      "began": "2019-06-20",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": 300,
+      "event_type": "Severe Weather",
+      "id": "oe417-20190620-a9cc0b",
+      "outage": true,
+      "states": [
+        "TX"
+      ],
+      "year": 2019
+    }
+  ],
+  "source": {
+    "file": "2019_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  },
+  "year": 2019
+}

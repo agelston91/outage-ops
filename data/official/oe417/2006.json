@@ -1,0 +1,1659 @@
+{
+  "events": [
+    {
+      "area": "Chester, Montgomery, Delaware, Philadelphia and Bucks Counties, Pennsylvania",
+      "began": "2006-01-14",
+      "began_time": "15:45",
+      "cause": "weather",
+      "customers": 142315,
+      "demand_mw": null,
+      "event_type": "High Winds",
+      "id": "oe417-20060114-0af303",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-01-16",
+      "restored_time": "17:30",
+      "states": [
+        "PA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Southern and Central Maine",
+      "began": "2006-01-18",
+      "began_time": "15:16",
+      "cause": "weather",
+      "customers": 63000,
+      "demand_mw": 75,
+      "event_type": "Severe Storm",
+      "id": "oe417-20060118-2c968e",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2006-01-18",
+      "restored_time": "18:34",
+      "states": [
+        "ME"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Snohomish County, Washington",
+      "began": "2006-02-04",
+      "began_time": "01:34",
+      "cause": "weather",
+      "customers": 123827,
+      "demand_mw": 150,
+      "event_type": "Strong Winds",
+      "id": "oe417-20060204-1ec537",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-02-06",
+      "restored_time": "00:01",
+      "states": [
+        "WA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Western Washington",
+      "began": "2006-02-04",
+      "began_time": "04:30",
+      "cause": "weather",
+      "customers": 140000,
+      "demand_mw": null,
+      "event_type": "Severe Windstorm",
+      "id": "oe417-20060204-64cfc2",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-02-08",
+      "restored_time": "08:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Baltimore Metropolitan and Central Maryland",
+      "began": "2006-02-11",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 180000,
+      "demand_mw": 500,
+      "event_type": "Major Snow Storm",
+      "id": "oe417-20060211-60aa86",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-02-14",
+      "restored_time": "23:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Northern and Northwestern Virginia",
+      "began": "2006-02-12",
+      "began_time": "05:55",
+      "cause": "weather",
+      "customers": 126000,
+      "demand_mw": 250,
+      "event_type": "Severe Snow Storm",
+      "id": "oe417-20060212-49f81e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-02-12",
+      "restored_time": "14:00",
+      "states": [
+        "VA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Washington DC, Montgomery and Prince Georges Counties MD",
+      "began": "2006-02-12",
+      "began_time": "00:06",
+      "cause": "weather",
+      "customers": 60000,
+      "demand_mw": 300,
+      "event_type": "Major Snow Storm",
+      "id": "oe417-20060212-6f4eab",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-02-14",
+      "restored_time": "17:44",
+      "states": [
+        "DC"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Entire Delmarva Power service territory",
+      "began": "2006-02-12",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 58000,
+      "demand_mw": 50,
+      "event_type": "Winter Snow/Ice Storm",
+      "id": "oe417-20060212-d47213",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-02-13",
+      "restored_time": "07:00",
+      "states": [],
+      "year": 2006
+    },
+    {
+      "area": "Entire Atlantic City Electric territory Southern New Jersey",
+      "began": "2006-02-12",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 130000,
+      "demand_mw": 80,
+      "event_type": "Winter Snow/Ice Storm",
+      "id": "oe417-20060212-fba293",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-02-14",
+      "restored_time": "16:00",
+      "states": [
+        "NJ"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "North Dakota",
+      "began": "2006-02-16",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 1650,
+      "event_type": "Fuel Supply - Deficiency Coal Rail Transportation Interruption",
+      "id": "oe417-20060216-f0ad28",
+      "nerc": "MRO",
+      "outage": true,
+      "states": [
+        "ND"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Muskegon, Michigan easterly to Bay City, Michigan",
+      "began": "2006-02-16",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 252089,
+      "demand_mw": 100,
+      "event_type": "Severe Thunderstorm/ Snow/Ice Storm",
+      "id": "oe417-20060216-f47a0b",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-02-20",
+      "restored_time": "23:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Upstate New York",
+      "began": "2006-02-17",
+      "began_time": "04:32",
+      "cause": "weather",
+      "customers": 200000,
+      "demand_mw": 250,
+      "event_type": "Severe Weather",
+      "id": "oe417-20060217-143a69",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2006-02-17",
+      "restored_time": "12:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Colorado",
+      "began": "2006-02-18",
+      "began_time": "08:50",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 428,
+      "event_type": "Inadequate Electric Resources to Serve Load",
+      "id": "oe417-20060218-41bb74",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-02-18",
+      "restored_time": "16:09",
+      "states": [
+        "CO"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Northern and Central California",
+      "began": "2006-02-27",
+      "began_time": "18:25",
+      "cause": "weather",
+      "customers": 160000,
+      "demand_mw": null,
+      "event_type": "Severe Winter Storm",
+      "id": "oe417-20060227-a03623",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-03-01",
+      "restored_time": "14:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Arkansas, Mississippi, Louisiana, Southeast Texas",
+      "began": "2006-03-09",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 73000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20060309-bc6394",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-03-09",
+      "restored_time": "22:00",
+      "states": [
+        "AR",
+        "MS",
+        "LA",
+        "TX"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Springfield, Illinois and vicinity",
+      "began": "2006-03-12",
+      "began_time": "20:30",
+      "cause": "weather",
+      "customers": 65400,
+      "demand_mw": 200,
+      "event_type": "Severe Weather",
+      "id": "oe417-20060312-7be2d4",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-03-14",
+      "restored_time": "12:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Southern half of Indiana",
+      "began": "2006-04-02",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 186000,
+      "demand_mw": 1000,
+      "event_type": "Major Storms/Tornadoes",
+      "id": "oe417-20060402-5ba4bc",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-04-05",
+      "restored_time": "04:25",
+      "states": [
+        "IN"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2006-04-07",
+      "began_time": "08:43",
+      "cause": "demand",
+      "customers": 54700,
+      "demand_mw": 116,
+      "event_type": "Voltage Reduction/Load Shed",
+      "id": "oe417-20060407-934ece",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2006-04-07",
+      "restored_time": "09:29",
+      "states": [
+        "PR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "North and Central Alabama and Northern Georgia areas",
+      "began": "2006-04-08",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 115589,
+      "demand_mw": 300,
+      "event_type": "Severe Weather/ Tornadoes",
+      "id": "oe417-20060408-b60092",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-04-08",
+      "restored_time": "11:00",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "AEP Texas Central/Texas North",
+      "began": "2006-04-17",
+      "began_time": "16:35",
+      "cause": "demand",
+      "customers": 51404,
+      "demand_mw": 108,
+      "event_type": "Load Shed/Declared EECP",
+      "id": "oe417-20060417-0bb12d",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2006-04-17",
+      "restored_time": "18:10",
+      "states": [
+        "TX"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "North and East Texas",
+      "began": "2006-04-17",
+      "began_time": "16:11",
+      "cause": "demand",
+      "customers": 489478,
+      "demand_mw": 380,
+      "event_type": "Load Shed/ Declared EECP",
+      "id": "oe417-20060417-62ccfe",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2006-04-17",
+      "restored_time": "19:20",
+      "states": [
+        "TX"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "ERCOT Region of Texas",
+      "began": "2006-04-17",
+      "began_time": "15:25",
+      "cause": "demand",
+      "customers": 200000,
+      "demand_mw": 1000,
+      "event_type": "Load Shed/Declared EECP",
+      "id": "oe417-20060417-9f79fe",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2006-04-17",
+      "restored_time": "19:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "System-wide greater Houston metro area (and across ERCOT)",
+      "began": "2006-04-17",
+      "began_time": "16:10",
+      "cause": "demand",
+      "customers": 68000,
+      "demand_mw": 260,
+      "event_type": "Load Shed/Made Public Appeals/Rolling Blackouts",
+      "id": "oe417-20060417-ec3023",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2006-04-17",
+      "restored_time": "18:11",
+      "states": [
+        "TX"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "State of Texas (all of Austin Energy)",
+      "began": "2006-04-17",
+      "began_time": "16:20",
+      "cause": "demand",
+      "customers": 8000,
+      "customers_text": "8,000 -10,000",
+      "demand_mw": 37,
+      "demand_text": "37- 40",
+      "event_type": "Load Shed/Made Public Appeals/Rolling Blackouts",
+      "id": "oe417-20060417-fbf34b",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2006-04-17",
+      "restored_time": "18:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "System-wide greater Houston metro area",
+      "began": "2006-04-21",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 82000,
+      "demand_mw": 219,
+      "event_type": "Severe Weather",
+      "id": "oe417-20060421-84c106",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2006-04-21",
+      "restored_time": "10:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2006-04-29",
+      "began_time": "14:55",
+      "cause": "weather",
+      "customers": 164105,
+      "demand_mw": 237,
+      "event_type": "Lightning Storm",
+      "id": "oe417-20060429-dd187f",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2006-04-29",
+      "restored_time": "15:45",
+      "states": [
+        "PR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "City of Bakersfield area",
+      "began": "2006-05-03",
+      "began_time": "15:30",
+      "cause": "equipment",
+      "customers": 55655,
+      "demand_mw": 300,
+      "event_type": "Transmission Equipment Failure/Fire",
+      "id": "oe417-20060503-51b144",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-05-03",
+      "restored_time": "21:35",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2006-05-04",
+      "began_time": "14:12",
+      "cause": "demand",
+      "customers": 94639,
+      "demand_mw": 140,
+      "event_type": "Load Shed",
+      "id": "oe417-20060504-af7eb6",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2006-05-04",
+      "restored_time": "14:45",
+      "states": [
+        "PR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "San Francisco Bay area, California",
+      "began": "2006-05-19",
+      "began_time": "15:13",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 133,
+      "event_type": "Lightning Strike",
+      "id": "oe417-20060519-14c884",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-05-19",
+      "restored_time": "22:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Southwest Ohio, Northern Kentucky, Central Indiana",
+      "began": "2006-05-25",
+      "began_time": "19:50",
+      "cause": "weather",
+      "customers": 210000,
+      "demand_mw": 800,
+      "event_type": "Severe Weather",
+      "id": "oe417-20060525-10952a",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-05-27",
+      "restored_time": "09:00",
+      "states": [
+        "OH",
+        "KY",
+        "IN"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Chester, Montgomery, Delaware, Philadelphia and Bucks Counties, Pennsylvania",
+      "began": "2006-06-01",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 111555,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20060601-20c0ff",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-06-03",
+      "restored_time": "09:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Central Maryland",
+      "began": "2006-06-01",
+      "began_time": "18:30",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": 335,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20060601-852b1d",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-06-03",
+      "restored_time": "14:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Island of Oahu",
+      "began": "2006-06-01",
+      "began_time": "14:12",
+      "cause": "demand",
+      "customers": 29300,
+      "demand_mw": 120,
+      "event_type": "Load Shed",
+      "id": "oe417-20060601-8561bb",
+      "nerc": "HECO",
+      "outage": true,
+      "restored": "2006-06-01",
+      "restored_time": "18:09",
+      "states": [
+        "HI"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Charlotte, North Carolina Metropolitan area",
+      "began": "2006-06-11",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 72000,
+      "demand_mw": 70,
+      "event_type": "Severe Thunderstorm",
+      "id": "oe417-20060611-b63483",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-06-11",
+      "restored_time": "21:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Ohio and Indiana",
+      "began": "2006-06-22",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 195000,
+      "demand_mw": 750,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20060622-d6f98d",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-06-27",
+      "restored_time": "23:00",
+      "states": [
+        "OH",
+        "IN"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Northern Virginia",
+      "began": "2006-07-02",
+      "began_time": "18:39",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": 300,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20060702-5c6530",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-07-03",
+      "restored_time": "00:31",
+      "states": [
+        "VA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Northern Virginia",
+      "began": "2006-07-04",
+      "began_time": "17:30",
+      "cause": "weather",
+      "customers": 67000,
+      "demand_mw": 335,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20060704-9a6673",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-07-04",
+      "restored_time": "20:18",
+      "states": [
+        "VA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Middle 1/3 of Michigan Lower Peninsula",
+      "began": "2006-07-16",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 315000,
+      "demand_mw": 150,
+      "event_type": "Severe Lightning Storms",
+      "id": "oe417-20060716-cfd85d",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-07-21",
+      "restored_time": "00:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Northern Counties of Illinois",
+      "began": "2006-07-17",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 170519,
+      "demand_mw": null,
+      "event_type": "Severe Lightning Storms",
+      "id": "oe417-20060717-df147b",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-07-18",
+      "restored_time": "09:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Northwest Queens, New York City",
+      "began": "2006-07-17",
+      "began_time": "18:50",
+      "cause": "weather",
+      "customers": 25000,
+      "demand_mw": null,
+      "event_type": "Severe Weather/Public Appeals Made/Voltage Reduction",
+      "id": "oe417-20060717-e08254",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2006-07-25",
+      "restored_time": "03:06",
+      "states": [
+        "NY"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Chester, Montgomery, Delaware, Philadelphia and Bucks Counties, Pennsylvania",
+      "began": "2006-07-18",
+      "began_time": "18:36",
+      "cause": "weather",
+      "customers": 492955,
+      "demand_mw": null,
+      "event_type": "Severe Lightning Storms",
+      "id": "oe417-20060718-655447",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-07-23",
+      "restored_time": "23:59",
+      "states": [
+        "PA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Norwalk, Stamford, Connecticut",
+      "began": "2006-07-18",
+      "began_time": "20:07",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Lightning Storms/Tripped Lines",
+      "id": "oe417-20060718-f16f7c",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2006-07-18",
+      "restored_time": "22:32",
+      "states": [
+        "CT"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Greater St. Louis Metropolitan area (Missouri and Illinois)",
+      "began": "2006-07-19",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "700,000 (peak) 2,500,000 (actual)",
+      "demand_mw": 1500,
+      "event_type": "Severe Storms (3) (Many customers experienced multiple outages.)",
+      "id": "oe417-20060719-b3eaf2",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2006-07-31",
+      "restored_time": "08:00",
+      "states": [
+        "MO",
+        "IL"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Greater Little Rock, Arkansas",
+      "began": "2006-07-19",
+      "began_time": "11:00",
+      "cause": "demand",
+      "customers": 8000,
+      "demand_mw": 40,
+      "event_type": "Load Reduction/Public Appeals Made",
+      "id": "oe417-20060719-c87001",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-07-19",
+      "restored_time": "17:54",
+      "states": [
+        "AR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "California",
+      "began": "2006-07-22",
+      "began_time": "13:09",
+      "cause": "weather",
+      "customers": 1271893,
+      "demand_mw": 200,
+      "event_type": "Widespread Heat Wave/Public Appeals Made",
+      "id": "oe417-20060722-3d13a8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-07-27",
+      "restored_time": "16:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "California",
+      "began": "2006-07-24",
+      "began_time": "14:33",
+      "cause": "weather",
+      "customers": null,
+      "customers_text": "Interruptible Tarriff 1-6 customers",
+      "demand_mw": 414,
+      "event_type": "Widespread Heat Wave/CAISO Implementation of Stage 2 Electrical Emergency Plan",
+      "id": "oe417-20060724-b11df1",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-07-24",
+      "restored_time": "17:33",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "California",
+      "began": "2006-07-24",
+      "began_time": "14:33",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 695,
+      "event_type": "Widespread Heat Wave/CAISO Implementation of Stage 2 Electrical Emergency Plan",
+      "id": "oe417-20060724-b11df1-2",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-07-24",
+      "restored_time": "17:33",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Chester, Montgomery, Delaware, Philadelphia and Bucks Counties, Pennsylvania",
+      "began": "2006-07-27",
+      "began_time": "18:38",
+      "cause": "weather",
+      "customers": 167564,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20060727-629f58",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-07-29",
+      "restored_time": "21:36",
+      "states": [
+        "PA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Ohio, Indiana, Kentucky",
+      "began": "2006-08-01",
+      "began_time": "13:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 90,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20060801-21ca77",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-08-01",
+      "restored_time": "20:30",
+      "states": [
+        "OH",
+        "IN",
+        "KY"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Northern Ohio",
+      "began": "2006-08-01",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeals/Heat Wave",
+      "id": "oe417-20060801-412621",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2006-08-01",
+      "restored_time": "19:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Midwest ISO's Market Sub-regions: AMRN, CIN, CILC, CWLD, CWLP, FE, HE, IP, IPL, LGEE, MECS, NIPS, SIGE, SIPC",
+      "began": "2006-08-02",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Declared Energy Emergency Alert 2/Heat Wave",
+      "id": "oe417-20060802-7ad0ca",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2006-08-02",
+      "restored_time": "16:45",
+      "states": [],
+      "year": 2006
+    },
+    {
+      "area": "New England",
+      "began": "2006-08-02",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 77000,
+      "demand_mw": 100,
+      "demand_text": "100-140",
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20060802-8e81b7",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2006-08-03",
+      "restored_time": "01:00",
+      "states": [],
+      "year": 2006
+    },
+    {
+      "area": "New England",
+      "began": "2006-08-02",
+      "began_time": "13:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "System Wide Voltage Reduction",
+      "id": "oe417-20060802-aa5e26",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2006-08-02",
+      "restored_time": "16:35",
+      "states": [],
+      "year": 2006
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2006-08-03",
+      "began_time": "14:16",
+      "cause": "demand",
+      "customers": 227480,
+      "demand_mw": 369,
+      "event_type": "Shed Firm Load",
+      "id": "oe417-20060803-047526",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2006-08-03",
+      "restored_time": "14:46",
+      "states": [
+        "PR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Tulsa, Oklahoma",
+      "began": "2006-08-07",
+      "began_time": "13:00",
+      "cause": "demand",
+      "customers": null,
+      "customers_text": "Major Industrial Customer Load Reduction",
+      "demand_mw": 75,
+      "event_type": "Made Public Appeals",
+      "id": "oe417-20060807-211cbf",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-08-07",
+      "restored_time": "18:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Southwest Idaho and Eastern Oregon",
+      "began": "2006-08-10",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": 80,
+      "demand_text": "80 to 100",
+      "event_type": "Severe Thunderstorm",
+      "id": "oe417-20060810-ca34d5",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-08-12",
+      "restored_time": "12:00",
+      "states": [
+        "ID",
+        "OR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2006-08-24",
+      "began_time": "21:58",
+      "cause": "demand",
+      "customers": 106000,
+      "demand_mw": 180,
+      "event_type": "Shed Firm Load/Reduced Voltage",
+      "id": "oe417-20060824-9f3ff0",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2006-08-24",
+      "restored_time": "23:25",
+      "states": [
+        "PR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Southern Delmarva Peninsula",
+      "began": "2006-09-01",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 105000,
+      "demand_mw": 380,
+      "event_type": "Tropical Storm Ernesto",
+      "id": "oe417-20060901-62776b",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-09-04",
+      "restored_time": "14:00",
+      "states": [],
+      "year": 2006
+    },
+    {
+      "area": "Chester, Montgomery, Delaware, Philadelphia and Bucks Counties, Pennsylvania",
+      "began": "2006-09-01",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 146094,
+      "demand_mw": null,
+      "event_type": "Tropical Storm Ernesto",
+      "id": "oe417-20060901-7f2ed0",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-09-04",
+      "restored_time": "23:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Eastern North Carolina",
+      "began": "2006-09-01",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": 61000,
+      "demand_mw": null,
+      "event_type": "Tropical Storm Ernesto",
+      "id": "oe417-20060901-a84c87",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-09-01",
+      "restored_time": "10:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Southern New Jersey Counties",
+      "began": "2006-09-01",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 100000,
+      "demand_mw": 400,
+      "event_type": "Tropical Storm Ernesto",
+      "id": "oe417-20060901-bf42a0",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-09-04",
+      "restored_time": "17:00",
+      "states": [
+        "NJ"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Virginia and North Carolina",
+      "began": "2006-09-01",
+      "began_time": "06:41",
+      "cause": "weather",
+      "customers": 333000,
+      "demand_mw": 500,
+      "event_type": "Tropical Storm Ernesto",
+      "id": "oe417-20060901-c19d83",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-09-03",
+      "restored_time": "15:25",
+      "states": [
+        "VA",
+        "NC"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2006-09-14",
+      "began_time": "08:56",
+      "cause": "demand",
+      "customers": 34716,
+      "demand_mw": 59,
+      "event_type": "Shed Firm Load/ Reduced Voltage",
+      "id": "oe417-20060914-73127c",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2006-09-14",
+      "restored_time": "09:08",
+      "states": [
+        "PR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "North, Central and Eastern Virginia and Northern North Carolina",
+      "began": "2006-09-28",
+      "began_time": "20:08",
+      "cause": "weather",
+      "customers": 56500,
+      "demand_mw": 84,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20060928-7c0ca8",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-09-28",
+      "restored_time": "22:10",
+      "states": [
+        "VA",
+        "NC"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Newhall, San Frenando, Saugus, and Santa Clarita, California",
+      "began": "2006-10-02",
+      "began_time": "15:05",
+      "cause": "demand",
+      "customers": 130000,
+      "demand_mw": 308,
+      "event_type": "Shed Firm Load",
+      "id": "oe417-20061002-8744e0",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-10-02",
+      "restored_time": "20:39",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Chicago Metro, Northeast Illinois",
+      "began": "2006-10-02",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 471932,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20061002-b740bd",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-10-03",
+      "restored_time": "18:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Grimes, Robertson, Fort Bend, Brazos, Burleson and Walker Counties",
+      "began": "2006-10-03",
+      "began_time": "17:28",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 339,
+      "event_type": "Shed Firm Load",
+      "id": "oe417-20061003-ae570d",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2006-10-03",
+      "restored_time": "21:59",
+      "states": [],
+      "year": 2006
+    },
+    {
+      "area": "Western New York State",
+      "began": "2006-10-12",
+      "began_time": "17:48",
+      "cause": "weather",
+      "customers": 250000,
+      "demand_mw": 600,
+      "event_type": "Snow Storm",
+      "id": "oe417-20061012-a6cef8",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2006-10-23",
+      "restored_time": "00:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Western New York State",
+      "began": "2006-10-12",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 120000,
+      "demand_mw": 353,
+      "event_type": "Snow Storm",
+      "id": "oe417-20061012-ffa8e9",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2006-10-21",
+      "restored_time": "23:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Island of Oahu",
+      "began": "2006-10-15",
+      "began_time": "07:09",
+      "cause": "weather",
+      "customers": 291000,
+      "demand_mw": 1170,
+      "event_type": "Earthquakes",
+      "id": "oe417-20061015-41679d",
+      "nerc": "HECO",
+      "outage": true,
+      "restored": "2006-10-16",
+      "restored_time": "14:55",
+      "states": [
+        "HI"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Island of Maui",
+      "began": "2006-10-15",
+      "began_time": "07:09",
+      "cause": "weather",
+      "customers": 59886,
+      "demand_mw": 110,
+      "event_type": "Earthquakes",
+      "id": "oe417-20061015-9eb8ee",
+      "nerc": "MECO",
+      "outage": true,
+      "restored": "2006-10-15",
+      "restored_time": "16:12",
+      "states": [
+        "HI"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Chester, Montgomery, Delaware, Philadelphia and Bucks Counties, Pennsylvania",
+      "began": "2006-10-20",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 90000,
+      "demand_mw": null,
+      "event_type": "High Winds",
+      "id": "oe417-20061020-14e565",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-10-22",
+      "restored_time": "17:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Metro Denver and Boulder, Colorado",
+      "began": "2006-10-26",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": null,
+      "event_type": "Wet Snow/Winds",
+      "id": "oe417-20061026-c45535",
+      "nerc": "MR0",
+      "outage": true,
+      "restored": "2006-10-27",
+      "restored_time": "17:10",
+      "states": [
+        "CO"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Whatcom and Skagit Counties, Washington",
+      "began": "2006-11-15",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": 50,
+      "event_type": "High Winds",
+      "id": "oe417-20061115-4185d8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-11-19",
+      "restored_time": "02:35",
+      "states": [
+        "WA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Georgia",
+      "began": "2006-11-15",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 109000,
+      "demand_mw": 363,
+      "event_type": "Severe Weather",
+      "id": "oe417-20061115-69efe8",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2006-11-15",
+      "restored_time": "17:00",
+      "states": [
+        "GA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "System-wide greater Houston area",
+      "began": "2006-11-15",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 83000,
+      "demand_mw": 221,
+      "event_type": "High Winds",
+      "id": "oe417-20061115-6d5319",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2006-11-15",
+      "restored_time": "20:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Snohomish County, Washington",
+      "began": "2006-11-26",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 63992,
+      "demand_mw": 180,
+      "event_type": "Wind/Snow Storm",
+      "id": "oe417-20061126-6da0ba",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-02",
+      "restored_time": "18:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Missouri and Illinois",
+      "began": "2006-11-30",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 550000,
+      "demand_mw": null,
+      "event_type": "Ice Storm",
+      "id": "oe417-20061130-530515",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2006-12-09",
+      "restored_time": "18:00",
+      "states": [
+        "MO",
+        "IL"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Ohio",
+      "began": "2006-12-01",
+      "began_time": "18:20",
+      "cause": "weather",
+      "customers": 59106,
+      "demand_mw": null,
+      "event_type": "Wind Storm",
+      "id": "oe417-20061201-462a9e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2006-12-02",
+      "restored_time": "06:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "San Francisco Bay area, California",
+      "began": "2006-12-10",
+      "began_time": "19:35",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 220,
+      "event_type": "Unit Tripped",
+      "id": "oe417-20061210-8e7d21",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-10",
+      "restored_time": "22:14",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Western Washington",
+      "began": "2006-12-13",
+      "began_time": "04:30",
+      "cause": "weather",
+      "customers": 700000,
+      "demand_mw": null,
+      "event_type": "Wind Storm",
+      "id": "oe417-20061213-fc9e45",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-28",
+      "restored_time": "23:59",
+      "states": [
+        "WA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Oregon Counties: Multnomah, Clackamas, Washington, Marion",
+      "began": "2006-12-14",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 249500,
+      "demand_mw": null,
+      "event_type": "High Winds",
+      "id": "oe417-20061214-054bf0",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-17",
+      "restored_time": "20:00",
+      "states": [
+        "OR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Greater Tacoma area (City of Fircrest, University Place, City of Lakeland) and portions of South Pierce County in State of Washington",
+      "began": "2006-12-14",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": 280,
+      "event_type": "High Winds",
+      "id": "oe417-20061214-2050b6",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-16",
+      "restored_time": "16:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "City of Seattle, Washington",
+      "began": "2006-12-14",
+      "began_time": "00:01",
+      "cause": "weather",
+      "customers": 175000,
+      "demand_mw": 750,
+      "event_type": "Wind Storm",
+      "id": "oe417-20061214-27a68d",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-15",
+      "restored_time": "08:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Snohomish County, Washington",
+      "began": "2006-12-14",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": 172060,
+      "demand_mw": 360,
+      "event_type": "Wind Storm",
+      "id": "oe417-20061214-9766ea",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-20",
+      "restored_time": "22:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "State of Oregon Coastal area",
+      "began": "2006-12-14",
+      "began_time": "12:07",
+      "cause": "weather",
+      "customers": 111000,
+      "customers_text": "111,000 (peak)",
+      "demand_mw": null,
+      "event_type": "HIgh Winds",
+      "id": "oe417-20061214-a58875",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-17",
+      "restored_time": "12:00",
+      "states": [
+        "OR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Oregon, Washington, Idaho, Montana",
+      "began": "2006-12-14",
+      "began_time": "09:44",
+      "cause": "weather",
+      "customers": 24,
+      "demand_mw": 258,
+      "event_type": "Wind Storm",
+      "id": "oe417-20061214-d957d5",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-31",
+      "restored_time": "14:34",
+      "states": [
+        "OR",
+        "WA",
+        "ID",
+        "MT"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Oregon Counties: Washington, Yamhill",
+      "began": "2006-12-16",
+      "began_time": "19:30",
+      "cause": "equipment",
+      "customers": 84500,
+      "demand_mw": 350,
+      "event_type": "Transmission Equipment/Fire",
+      "id": "oe417-20061216-15ba8f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-17",
+      "restored_time": "01:00",
+      "states": [
+        "OR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Northern California",
+      "began": "2006-12-26",
+      "began_time": "00:01",
+      "cause": "weather",
+      "customers": 850068,
+      "demand_mw": 420,
+      "event_type": "Severe Weather",
+      "id": "oe417-20061226-b2dd6b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2006-12-31",
+      "restored_time": "09:13",
+      "states": [
+        "CA"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "North Part of the Island",
+      "began": "2006-12-29",
+      "began_time": "16:25",
+      "cause": "equipment",
+      "customers": 18386,
+      "demand_mw": 50,
+      "event_type": "Main Power Transformer Failure/Voltage Reduction/Fire",
+      "id": "oe417-20061229-bbe5d0",
+      "nerc": "PR",
+      "outage": true,
+      "restored": "2006-12-31",
+      "restored_time": "18:59",
+      "states": [
+        "PR"
+      ],
+      "year": 2006
+    },
+    {
+      "area": "Gosper, Harlan, Franklin, Webster, Clay, Adams, Kearney, Phelps, Dawson, Buffalo, Hall, Hamilton, Sherman, Custer, Valley, Greeley, Howard, Merrick, York, Fillmore, Nance, Boone, Wheeler, Madison, Antelope, Pierce, Platte and Seward Counties in Central Nebraska",
+      "began": "2006-12-30",
+      "began_time": "22:25",
+      "cause": "weather",
+      "customers": 15000,
+      "demand_mw": 300,
+      "demand_text": "300-500",
+      "event_type": "Severe Weather",
+      "id": "oe417-20061230-041a62",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2007-01-06",
+      "restored_time": "14:25",
+      "states": [
+        "NE"
+      ],
+      "year": 2006
+    }
+  ],
+  "source": {
+    "file": "2006_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "7f3c83a5d4a5519b84686e4dcb1a4622aac0c8845c2b23fa2077f475585ad0f7"
+  },
+  "year": 2006
+}

@@ -1,0 +1,338 @@
+{
+  "AK": {
+    "geonames_id": 5869956,
+    "lat": 60.69028,
+    "lon": -151.28889,
+    "name": "Nikiski"
+  },
+  "AL": {
+    "geonames_id": 4069722,
+    "lat": 32.95985,
+    "lon": -86.74665,
+    "name": "Jemison"
+  },
+  "AR": {
+    "geonames_id": 4106458,
+    "lat": 35.0887,
+    "lon": -92.4421,
+    "name": "Conway"
+  },
+  "AS": {
+    "geonames_id": 5880755,
+    "lat": -14.26417,
+    "lon": -170.65083,
+    "name": "Āfono"
+  },
+  "AZ": {
+    "geonames_id": 5311414,
+    "lat": 33.72254,
+    "lon": -111.67569,
+    "name": "Rio Verde"
+  },
+  "CA": {
+    "geonames_id": 5364937,
+    "lat": 36.43051,
+    "lon": -119.93097,
+    "name": "Lanare"
+  },
+  "CO": {
+    "geonames_id": 5412500,
+    "lat": 39.40554,
+    "lon": -105.47333,
+    "name": "Bailey"
+  },
+  "CT": {
+    "geonames_id": 4838633,
+    "lat": 41.56232,
+    "lon": -72.65065,
+    "name": "Middletown"
+  },
+  "DC": {
+    "geonames_id": 4137775,
+    "lat": 38.91678,
+    "lon": -77.01137,
+    "name": "Bloomingdale"
+  },
+  "DE": {
+    "geonames_id": 4142290,
+    "lat": 39.15817,
+    "lon": -75.52437,
+    "name": "Dover"
+  },
+  "FL": {
+    "geonames_id": 4163954,
+    "lat": 27.9678,
+    "lon": -81.97342,
+    "name": "Medulla"
+  },
+  "GA": {
+    "geonames_id": 4197938,
+    "lat": 33.00958,
+    "lon": -83.53378,
+    "name": "Gray"
+  },
+  "GU": {
+    "geonames_id": 4043615,
+    "lat": 13.44741,
+    "lon": 144.75902,
+    "name": "Chalan Pago-Ordot Village"
+  },
+  "HI": {
+    "geonames_id": 13117894,
+    "lat": 21.29684,
+    "lon": -157.6717,
+    "name": "Kalama Valley"
+  },
+  "IA": {
+    "geonames_id": 4852282,
+    "lat": 42.01777,
+    "lon": -93.31521,
+    "name": "Colo"
+  },
+  "ID": {
+    "geonames_id": 5588524,
+    "lat": 44.50464,
+    "lon": -114.23173,
+    "name": "Challis"
+  },
+  "IL": {
+    "geonames_id": 4899670,
+    "lat": 40.64142,
+    "lon": -88.7834,
+    "name": "Lexington"
+  },
+  "IN": {
+    "geonames_id": 4926367,
+    "lat": 40.13504,
+    "lon": -86.22055,
+    "name": "Sheridan"
+  },
+  "KS": {
+    "geonames_id": 4273003,
+    "lat": 38.35196,
+    "lon": -97.20447,
+    "name": "Hillsboro"
+  },
+  "KY": {
+    "geonames_id": 4284890,
+    "lat": 37.91034,
+    "lon": -85.31662,
+    "name": "Bloomfield"
+  },
+  "LA": {
+    "geonames_id": 4315546,
+    "lat": 30.84046,
+    "lon": -91.66151,
+    "name": "Batchelor"
+  },
+  "MA": {
+    "geonames_id": 4929283,
+    "lat": 42.26121,
+    "lon": -71.4634,
+    "name": "Ashland"
+  },
+  "MD": {
+    "geonames_id": 4049032,
+    "lat": 39.14927,
+    "lon": -76.77525,
+    "name": "Jessup"
+  },
+  "ME": {
+    "geonames_id": 4956545,
+    "lat": 44.53229,
+    "lon": -69.44254,
+    "name": "Albion"
+  },
+  "MI": {
+    "geonames_id": 4997346,
+    "lat": 43.2917,
+    "lon": -84.6075,
+    "name": "Ithaca"
+  },
+  "MN": {
+    "geonames_id": 5017660,
+    "lat": 45.3933,
+    "lon": -93.87692,
+    "name": "Becker"
+  },
+  "MO": {
+    "geonames_id": 4413557,
+    "lat": 38.48892,
+    "lon": -92.17435,
+    "name": "Wardsville"
+  },
+  "MP": {
+    "geonames_id": 13645574,
+    "lat": 15.14118,
+    "lon": 145.70049,
+    "name": "Chalan Piao village"
+  },
+  "MS": {
+    "geonames_id": 4420799,
+    "lat": 32.73264,
+    "lon": -89.53618,
+    "name": "Carthage"
+  },
+  "MT": {
+    "geonames_id": 5686092,
+    "lat": 46.54828,
+    "lon": -110.90216,
+    "name": "White Sulphur Springs"
+  },
+  "NC": {
+    "geonames_id": 4488289,
+    "lat": 35.43403,
+    "lon": -79.58697,
+    "name": "Robbins"
+  },
+  "ND": {
+    "geonames_id": 5059181,
+    "lat": 47.64917,
+    "lon": -99.62929,
+    "name": "Fessenden"
+  },
+  "NE": {
+    "geonames_id": 5077237,
+    "lat": 41.21473,
+    "lon": -98.45812,
+    "name": "Saint Paul"
+  },
+  "NH": {
+    "geonames_id": 5084190,
+    "lat": 43.33702,
+    "lon": -71.56535,
+    "name": "Canterbury"
+  },
+  "NJ": {
+    "geonames_id": 5103523,
+    "lat": 40.3365,
+    "lon": -74.47349,
+    "name": "Rossmoor"
+  },
+  "NM": {
+    "geonames_id": 5478673,
+    "lat": 34.80144,
+    "lon": -106.54363,
+    "name": "Meadow Lake"
+  },
+  "NV": {
+    "geonames_id": 5513795,
+    "lat": 38.06716,
+    "lon": -117.23008,
+    "name": "Tonopah"
+  },
+  "NY": {
+    "geonames_id": 5134366,
+    "lat": 41.93314,
+    "lon": -74.9135,
+    "name": "Roscoe"
+  },
+  "OH": {
+    "geonames_id": 5149595,
+    "lat": 40.30451,
+    "lon": -82.69628,
+    "name": "Centerburg"
+  },
+  "OK": {
+    "geonames_id": 4542564,
+    "lat": 35.5034,
+    "lon": -96.9028,
+    "name": "Meeker"
+  },
+  "OR": {
+    "geonames_id": 5740602,
+    "lat": 44.75401,
+    "lon": -122.47814,
+    "name": "Mill City"
+  },
+  "PA": {
+    "geonames_id": 5215538,
+    "lat": 40.56453,
+    "lon": -77.23721,
+    "name": "Thompsontown"
+  },
+  "PR": {
+    "geonames_id": 4566454,
+    "lat": 18.2269,
+    "lon": -66.391,
+    "name": "Orocovis"
+  },
+  "RI": {
+    "geonames_id": 5225627,
+    "lat": 41.69689,
+    "lon": -71.52194,
+    "name": "West Warwick"
+  },
+  "SC": {
+    "geonames_id": 4593724,
+    "lat": 34.043,
+    "lon": -81.101,
+    "name": "Saint Andrews"
+  },
+  "SD": {
+    "geonames_id": 5227856,
+    "lat": 44.0686,
+    "lon": -99.43788,
+    "name": "Fort Thompson"
+  },
+  "TN": {
+    "geonames_id": 4668717,
+    "lat": 35.82757,
+    "lon": -86.07166,
+    "name": "Woodbury"
+  },
+  "TX": {
+    "geonames_id": 4725807,
+    "lat": 30.94713,
+    "lon": -97.53862,
+    "name": "Salado"
+  },
+  "UT": {
+    "geonames_id": 5784572,
+    "lat": 40.06079,
+    "lon": -111.78827,
+    "name": "West Mountain"
+  },
+  "VA": {
+    "geonames_id": 4784711,
+    "lat": 37.79875,
+    "lon": -78.49556,
+    "name": "Scottsville"
+  },
+  "VI": {
+    "geonames_id": 4795577,
+    "lat": 18.33134,
+    "lon": -64.79375,
+    "name": "Cruz Bay"
+  },
+  "VT": {
+    "geonames_id": 5240140,
+    "lat": 43.92507,
+    "lon": -72.66594,
+    "name": "Randolph"
+  },
+  "WA": {
+    "geonames_id": 7315428,
+    "lat": 47.44697,
+    "lon": -121.76857,
+    "name": "Wilderness Rim"
+  },
+  "WI": {
+    "geonames_id": 5278669,
+    "lat": 43.88359,
+    "lon": -89.49346,
+    "name": "Westfield"
+  },
+  "WV": {
+    "geonames_id": 4806781,
+    "lat": 38.67315,
+    "lon": -80.77482,
+    "name": "Gassaway"
+  },
+  "WY": {
+    "geonames_id": 5838312,
+    "lat": 43.23579,
+    "lon": -108.11037,
+    "name": "Shoshoni"
+  }
+}

@@ -42,6 +42,8 @@ export type SiteIndex = {
   years: { year: number; count: number; file: string }[];
   /** When news intake last ran (ISO 8601, UTC), from data/runs/; absent before the first run (T3.6). */
   lastIntakeRun?: string;
+  /** DOE's reports (T5.4), when data/official/oe417/ exists: never part of `total`. */
+  official?: { file: string; events: number; linked: number };
 };
 
 /** One month's numbers (T5.1): by outage date, `month` as YYYY-MM. */

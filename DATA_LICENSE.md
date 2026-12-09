@@ -4,13 +4,21 @@ The code in this repository is MIT-licensed (see `LICENSE`). The data is not.
 
 ## The outage data
 
-Everything under `data/` that this project publishes — the incident files in `data/incidents/`, the reference lists in `data/reference/*.json`, the overrides in `data/overrides/`, the intake and review records in `data/queue/`, `data/rejected/`, `data/runs/`, `data/reviews/` and `data/leads/`, and every download built from them — is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), except the news headlines and quotes described below.
+Everything under `data/` that this project publishes — the incident files in `data/incidents/`, the reference lists in `data/reference/*.json`, the overrides in `data/overrides/`, the intake and review records in `data/queue/`, `data/rejected/`, `data/runs/`, `data/reviews/` and `data/leads/`, and every download built from them — is licensed under the [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International License](https://creativecommons.org/licenses/by-nc-sa/4.0/) (CC BY-NC-SA 4.0), except the news headlines and quotes described below, and DOE's reports (public domain, below).
 
 It is built on the CyberSquirrel1 archive, so it inherits that archive's licence and must carry its credit:
 
 > This data by Space Rogue and Cyber Squirrel 1 is licensed under CC BY-NC-SA 4.0.
 
 The archive itself is in `data/raw/cs1/` exactly as released on 19 January 2021 ([archive.org/details/cybersquirrel1](https://archive.org/details/cybersquirrel1)); its own terms are in `data/raw/cs1/README-CS1.txt`. This project is not CyberSquirrel1 and is not endorsed by its authors.
+
+## DOE's reports (public domain)
+
+The U.S. Department of Energy's Form DOE-417 annual summaries of major power disturbances are public domain, as works of the U.S. Government: DOE's files in `data/raw/oe417/`, their `.xlsx` copies in `data/official/oe417/converted/`, and the events read from them in `data/official/oe417/<YYYY>.json`, `/data/official/oe417.json` and `/data/official/oe417.csv`. Credit them as:
+
+> Source: U.S. Department of Energy (CESER), Electric Emergency Incident and Disturbance Report, Form DOE-417 (formerly OE-417), annual summaries \<years>, doe417.pnnl.gov, retrieved \<date>. Public domain. Not endorsed by DOE; the links to news reports are ours.
+
+This project is not endorsed by DOE. Our links between DOE's events and our incidents (the review log's `link` lines, and the `incidents` field and column built from them) and the anchors in `data/reference/us-anchors.json` are ours, under CC BY-NC-SA 4.0 like the rest of the data. DOE's reports never count in our totals.
 
 ## Coordinates
 

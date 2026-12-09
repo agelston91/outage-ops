@@ -1,9 +1,9 @@
-// npm run validate — checks every incident file, queue item, review log line, lead line and eval scores line against
-// the schemas and the reference lists.
+// npm run validate — checks every incident file, queue item, review log line, lead line, eval scores line and DOE
+// year file against the schemas and the reference lists.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join, relative, sep } from "node:path";
 import { fileURLToPath } from "node:url";
-import { LeadLineSchema, QueueItemSchema, ReviewLineSchema, ScoreLineSchema, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
+import { LeadLineSchema, Oe417AreaExactSchema, Oe417AreasSchema, Oe417TypesSchema, Oe417YearFileSchema, QueueItemSchema, ReviewLineSchema, ScoreLineSchema, UsAnchorsSchema, incidentPath, loadReference, makeIncidentSchema } from "@oo/schema";
 import type { Incident } from "@oo/schema";
 import { qidFor } from "./intake/queue.ts";
 import { stableJson } from "./json.ts";
@@ -203,6 +203,71 @@ export function validateScores(dataDir: string): ValidationResult {
   return { count, errors };
 }
 
+/**
+ * DOE's reports (T5.4): data/official/oe417/<YYYY>.json against the schema, each in its own year's file, ids unique
+ * across the years, every event type in oe417-types.json; and the three reference files, when the import has run.
+ */
+export function validateOfficial(dataDir: string, refDir: string): ValidationResult {
+  const dir = join(dataDir, "official", "oe417");
+  const errors: string[] = [];
+  const reference: [string, { safeParse: (v: unknown) => { success: boolean; error?: { issues: { path: PropertyKey[]; message: string }[] } } }][] = [
+    ["oe417-types", Oe417TypesSchema],
+    ["oe417-areas", Oe417AreasSchema],
+    ["us-anchors", UsAnchorsSchema],
+    ["oe417-area-exact", Oe417AreaExactSchema],
+  ];
+  const types: Record<string, { cause?: string }> = {};
+  const anchors: Record<string, unknown> = {};
+  for (const [name, schema] of reference) {
+    const file = join(refDir, `${name}.json`);
+    if (!existsSync(file)) {
+      if (existsSync(dir) && name !== "oe417-area-exact") errors.push(`reference/${name}.json: missing, and data/official/oe417/ needs it`);
+      continue;
+    }
+    let raw: unknown;
+    try {
+      raw = JSON.parse(readFileSync(file, "utf8"));
+    } catch (error) {
+      errors.push(`reference/${name}.json: not valid JSON (${(error as Error).message})`);
+      continue;
+    }
+    const parsed = schema.safeParse(raw);
+    if (!parsed.success) for (const issue of parsed.error?.issues ?? []) errors.push(`reference/${name}.json: ${issue.path.map(String).join(".") || "(file)"}: ${issue.message}`);
+    else if (name === "oe417-types") Object.assign(types, raw);
+    else if (name === "us-anchors") Object.assign(anchors, raw);
+  }
+  if (!existsSync(dir)) return { count: 0, errors };
+  const files = readdirSync(dir).filter((n) => n.endsWith(".json")).sort();
+  const seen = new Map<string, string>();
+  for (const name of files) {
+    const where = `official/oe417/${name}`;
+    let raw: unknown;
+    try {
+      raw = JSON.parse(readFileSync(join(dir, name), "utf8"));
+    } catch (error) {
+      errors.push(`${where}: not valid JSON (${(error as Error).message})`);
+      continue;
+    }
+    const parsed = Oe417YearFileSchema.safeParse(raw);
+    if (!parsed.success) {
+      for (const issue of parsed.error.issues.slice(0, 20)) errors.push(`${where}: ${issue.path.join(".") || "(file)"}: ${issue.message}`);
+      continue;
+    }
+    if (name !== `${parsed.data.year}.json`) errors.push(`${where}: should be ${parsed.data.year}.json`);
+    for (const e of parsed.data.events) {
+      if (e.year !== parsed.data.year) errors.push(`${where}: ${e.id}: year ${e.year} in the ${parsed.data.year} file`);
+      const other = seen.get(e.id);
+      if (other) errors.push(`${where}: duplicate id ${e.id}, also in ${other}`);
+      else seen.set(e.id, where);
+      const type = types[e.event_type.replace(/\s+/g, " ").trim().toLowerCase()];
+      if (!type) errors.push(`${where}: ${e.id}: event type "${e.event_type}" isn't in oe417-types.json`);
+      else if (type.cause !== e.cause) errors.push(`${where}: ${e.id}: cause ${e.cause}, but oe417-types.json says ${type.cause}: re-run npm run official:import`);
+      for (const code of e.states) if (!anchors[code]) errors.push(`${where}: ${e.id}: state ${code} has no anchor in us-anchors.json`);
+    }
+  }
+  return { count: files.length, errors };
+}
+
 if (isMainModule(import.meta.url)) {
   const root = fileURLToPath(new URL("../../../", import.meta.url));
   const [dataDir, refDir] = [join(root, "data"), join(root, "data", "reference")];
@@ -211,17 +276,18 @@ if (isMainModule(import.meta.url)) {
   const reviews = validateReviews(dataDir);
   const leads = validateLeadLines(dataDir);
   const scores = validateScores(dataDir);
+  const official = validateOfficial(dataDir, refDir);
   const config: string[] = [];
   try {
     loadLeadsConfig(join(root, "config", "leads.json"));
   } catch (error) {
     config.push((error as Error).message);
   }
-  const errors = [...incidents.errors, ...queue.errors, ...reviews.errors, ...leads.errors, ...scores.errors, ...config];
+  const errors = [...incidents.errors, ...queue.errors, ...reviews.errors, ...leads.errors, ...scores.errors, ...official.errors, ...config];
   if (errors.length > 0) {
     for (const line of errors.slice(0, 100)) console.error(line);
     if (errors.length > 100) console.error(`… and ${errors.length - 100} more`);
-    console.error(`${errors.length} problem(s) in ${incidents.count} incident file(s), ${queue.count} queue item(s), ${reviews.count} review line(s), ${leads.count} lead line(s) and ${scores.count} scores line(s).`);
+    console.error(`${errors.length} problem(s) in ${incidents.count} incident file(s), ${queue.count} queue item(s), ${reviews.count} review line(s), ${leads.count} lead line(s), ${scores.count} scores line(s) and ${official.count} DOE year file(s).`);
     process.exit(1);
   }
   console.log(`${incidents.count} incident file(s) valid.`);
@@ -229,4 +295,5 @@ if (isMainModule(import.meta.url)) {
   console.log(`${reviews.count} review line(s) valid.`);
   console.log(`${leads.count} lead line(s) valid.`);
   console.log(`${scores.count} scores line(s) valid.`);
+  console.log(`${official.count} DOE year file(s) valid.`);
 }

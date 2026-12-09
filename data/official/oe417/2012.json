@@ -1,0 +1,3545 @@
+{
+  "events": [
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-01-04",
+      "began_time": "12:14",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected physical attack",
+      "id": "oe417-20120104-341dae",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-01-04",
+      "restored_time": "12:14",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "CSWS/AEP West territory, Oklahoma",
+      "began": "2012-01-05",
+      "began_time": "10:35",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20120105-029d87",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2012-01-05",
+      "restored_time": "12:25",
+      "states": [
+        "OK"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Creek County, Oklahoma",
+      "began": "2012-01-05",
+      "began_time": "10:28",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected physical attack",
+      "id": "oe417-20120105-73a82b",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2012-01-05",
+      "restored_time": "12:25",
+      "states": [
+        "OK"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Watertown, Connecticut",
+      "began": "2012-01-09",
+      "began_time": "14:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120109-070dd6",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-01-09",
+      "restored_time": "15:30",
+      "states": [
+        "CT"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Louisiana",
+      "began": "2012-01-09",
+      "began_time": "13:36",
+      "cause": "demand",
+      "customers": 1,
+      "demand_mw": 150,
+      "event_type": "Load Shed",
+      "id": "oe417-20120109-246e6d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-01-11",
+      "restored_time": "01:05",
+      "states": [
+        "LA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Rusk County, Texas",
+      "began": "2012-01-10",
+      "began_time": "21:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Load Shed",
+      "id": "oe417-20120110-49ca35",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2012-01-10",
+      "restored_time": "21:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Nevada",
+      "began": "2012-01-11",
+      "began_time": "07:19",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120111-5710e5",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-01-11",
+      "restored_time": "09:07",
+      "states": [
+        "NV"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2012-01-12",
+      "began_time": "08:26",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120112-3c5eb3",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-01-12",
+      "restored_time": "08:26",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2012-01-13",
+      "began_time": "09:20",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120113-f26f2c",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-01-13",
+      "restored_time": "09:20",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-01-15",
+      "began_time": "09:35",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120115-7870ee",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-01-15",
+      "restored_time": "09:35",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Austin, Texas",
+      "began": "2012-01-17",
+      "began_time": "10:31",
+      "cause": "cyber",
+      "customers": 0,
+      "demand_mw": null,
+      "event_type": "Suspected Cyber Attack",
+      "id": "oe417-20120117-2153bf",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2012-01-17",
+      "restored_time": "17:21",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "King, Pierce and Thurston Counties, Washington",
+      "began": "2012-01-19",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 426000,
+      "demand_mw": 1600,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20120119-4d354a",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-01-20",
+      "restored_time": "15:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-01-24",
+      "began_time": "11:22",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120124-87036e",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-01-24",
+      "restored_time": "11:22",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Frederickson Substation, Spanaway, Washington",
+      "began": "2012-01-27",
+      "began_time": "09:40",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120127-f58c3f",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-01-27",
+      "restored_time": "09:40",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Roosevelt Substation, Tacoma, Washington",
+      "began": "2012-01-29",
+      "began_time": "12:45",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120129-b49d7b",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-01-29",
+      "restored_time": "12:45",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-02-11",
+      "began_time": "08:55",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120211-7c0f9a",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-02-11",
+      "restored_time": "08:55",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Lamar, Colorado",
+      "began": "2012-02-11",
+      "began_time": "08:47",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120211-b368fb",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-02-11",
+      "restored_time": "10:30",
+      "states": [
+        "CO"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Asheville, North Carolina",
+      "began": "2012-02-13",
+      "began_time": "07:02",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120213-f42fa9",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2012-02-13",
+      "restored_time": "16:25",
+      "states": [
+        "NC"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-02-14",
+      "began_time": "19:20",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120214-2a5bd5",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-02-15",
+      "restored_time": "16:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Port Orchard, Washington",
+      "began": "2012-02-15",
+      "began_time": "05:33",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120215-033c81",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-02-15",
+      "restored_time": "17:30",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Little Rock, Arkansas",
+      "began": "2012-02-17",
+      "began_time": "03:00",
+      "cause": "cyber",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Cyber Attack",
+      "id": "oe417-20120217-0d0d93",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2012-02-17",
+      "restored_time": "11:33",
+      "states": [
+        "AR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Kentucky, Virginia, West Virginia",
+      "began": "2012-02-19",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 90000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20120219-678c89",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-02-21",
+      "restored_time": "07:33",
+      "states": [
+        "KY",
+        "VA",
+        "WV"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Londonderry, New Hampshire",
+      "began": "2012-02-23",
+      "began_time": "23:12",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120223-03975c",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-02-24",
+      "restored_time": "01:00",
+      "states": [
+        "NH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "South East College Station, Texas",
+      "began": "2012-02-23",
+      "began_time": "05:45",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120223-608974",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2012-02-23",
+      "restored_time": "15:02",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Spanaway, Washington",
+      "began": "2012-02-24",
+      "began_time": "11:24",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120224-b2336e",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-02-24",
+      "restored_time": "11:49",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Coos County Oregon",
+      "began": "2012-02-28",
+      "began_time": "07:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120228-411d02",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-02-28",
+      "restored_time": "07:00",
+      "states": [
+        "OR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Sacramento, California",
+      "began": "2012-02-28",
+      "began_time": "02:59",
+      "cause": "equipment",
+      "customers": 1,
+      "demand_mw": 1,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20120228-b10f32",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-02-28",
+      "restored_time": "06:12",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Lower Peninsula, Michigan",
+      "began": "2012-03-02",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 140000,
+      "demand_mw": 50,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20120302-0d1651",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-03-04",
+      "restored_time": "17:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Piggott, Arkansas",
+      "began": "2012-03-02",
+      "began_time": "13:45",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Operational Failure/Equipment Malfunction",
+      "id": "oe417-20120302-cc2895",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2012-03-02",
+      "restored_time": "15:30",
+      "states": [
+        "AR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Southeastern, Michigan",
+      "began": "2012-03-02",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 130000,
+      "demand_mw": 371,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20120302-d662e7",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-03-05",
+      "restored_time": "16:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern Alabama; Southeast Tennessee",
+      "began": "2012-03-02",
+      "began_time": "12:37",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 500,
+      "event_type": "Severe Weather - Tornadoes",
+      "id": "oe417-20120302-f063ad",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-03-05",
+      "restored_time": "12:01",
+      "states": [
+        "AL",
+        "TN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Texas",
+      "began": "2012-03-04",
+      "began_time": "13:38",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120304-58b151",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2012-03-05",
+      "restored_time": "11:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Prince Georges County, Maryland",
+      "began": "2012-03-04",
+      "began_time": "01:27",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120304-891108",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-03-04",
+      "restored_time": "06:58",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New Castle, Delaware",
+      "began": "2012-03-16",
+      "began_time": "16:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120316-ab3f15",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-03-16",
+      "restored_time": "16:00",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Houston, Texas",
+      "began": "2012-03-20",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 96000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120320-5fc22a",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2012-03-20",
+      "restored_time": "13:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2012-03-23",
+      "began_time": "19:34",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120323-c4916a",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-03-23",
+      "restored_time": "19:34",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-03-26",
+      "began_time": "13:24",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120326-72a696",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-03-26",
+      "restored_time": "13:24",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Graham, Washington",
+      "began": "2012-03-28",
+      "began_time": "10:17",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120328-8b84fd",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-03-28",
+      "restored_time": "10:17",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Lansing, Michigan",
+      "began": "2012-03-29",
+      "began_time": "12:01",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": null,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20120329-ed1c71",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-03-29",
+      "restored_time": "12:02",
+      "states": [
+        "MI"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Vermont",
+      "began": "2012-03-30",
+      "began_time": "11:10",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120330-42e30a",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-03-30",
+      "restored_time": "11:30",
+      "states": [
+        "VT"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Council Bluffs, Iowa",
+      "began": "2012-04-01",
+      "began_time": "20:27",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20120401-2e2442",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2012-04-03",
+      "restored_time": "08:28",
+      "states": [
+        "IA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "West Rutland, Vermont",
+      "began": "2012-04-03",
+      "began_time": "11:10",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20120403-811ee9",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-04-03",
+      "restored_time": "11:25",
+      "states": [
+        "VT"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Seattle, Washington",
+      "began": "2012-04-03",
+      "began_time": "15:33",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120403-f2bf07",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-04-03",
+      "restored_time": "20:25",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "WAPA-SNR Regional Office, California",
+      "began": "2012-04-04",
+      "began_time": "15:32",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120404-b6e8fe",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-04-06",
+      "restored_time": "15:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2012-04-07",
+      "began_time": "14:35",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120407-250a05",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-04-07",
+      "restored_time": "14:36",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2012-04-07",
+      "began_time": "09:31",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120407-54b65a",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-04-07",
+      "restored_time": "09:32",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2012-04-07",
+      "began_time": "12:25",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120407-cc9cd1",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-04-07",
+      "restored_time": "12:26",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "North Attleboro, Massachusetts",
+      "began": "2012-04-11",
+      "began_time": "09:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20120411-03825a",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-04-11",
+      "restored_time": "09:00",
+      "states": [
+        "MA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-04-12",
+      "began_time": "08:08",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120412-661a42",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-04-12",
+      "restored_time": "16:30",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Georgia",
+      "began": "2012-04-15",
+      "began_time": "19:38",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120415-e80a25",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2012-04-15",
+      "restored_time": "21:26",
+      "states": [
+        "GA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Southeast, Michigan",
+      "began": "2012-04-16",
+      "began_time": "15:46",
+      "cause": "weather",
+      "customers": 111393,
+      "demand_mw": 218,
+      "event_type": "Severe Weather - High Winds",
+      "id": "oe417-20120416-cefa6e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-04-19",
+      "restored_time": "02:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "San Diego County, California",
+      "began": "2012-04-17",
+      "began_time": "06:11",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120417-f91c0e",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-04-17",
+      "restored_time": "17:48",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-04-19",
+      "began_time": "07:53",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120419-fd966b",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-04-19",
+      "restored_time": "16:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Metropolitan Houston, Texas",
+      "began": "2012-04-20",
+      "began_time": "14:27",
+      "cause": "weather",
+      "customers": 120377,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120420-cd92f6",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2012-04-21",
+      "restored_time": "04:27",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-04-21",
+      "began_time": "20:55",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120421-02801b",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-04-23",
+      "restored_time": "16:30",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "East Bridgewater, Massachusetts",
+      "began": "2012-04-21",
+      "began_time": "15:02",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120421-86ab13",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-04-21",
+      "restored_time": "20:09",
+      "states": [
+        "MA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northwest Indiana",
+      "began": "2012-04-23",
+      "began_time": "08:11",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120423-b731a3",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-04-23",
+      "restored_time": "12:47",
+      "states": [
+        "IN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Snohomish County, Washington",
+      "began": "2012-04-23",
+      "began_time": "11:56",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120423-d192ce",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-04-23",
+      "restored_time": "15:35",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Eastern Ohio",
+      "began": "2012-05-07",
+      "began_time": "17:45",
+      "cause": "demand",
+      "customers": 1,
+      "demand_mw": 420,
+      "event_type": "Load Shed/Severe Weather - Lightning Storm",
+      "id": "oe417-20120507-4281a2",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-05-07",
+      "restored_time": "18:06",
+      "states": [
+        "OH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Williston, Vermont",
+      "began": "2012-05-07",
+      "began_time": "12:50",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20120507-65c630",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-05-07",
+      "restored_time": "14:00",
+      "states": [
+        "VT"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Lakewood, Washington",
+      "began": "2012-05-11",
+      "began_time": "11:05",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120511-a2f733",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-05-11",
+      "restored_time": "11:20",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tyngsborough, Massachusetts",
+      "began": "2012-05-24",
+      "began_time": "15:20",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120524-65dbd7",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-05-25",
+      "restored_time": "17:29",
+      "states": [
+        "MA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Alder Dam, Pierce County, Washington",
+      "began": "2012-05-29",
+      "began_time": "18:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120529-966915",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-05-29",
+      "restored_time": "19:40",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Oklahoma City Metro Area, Oklahoma",
+      "began": "2012-05-29",
+      "began_time": "20:35",
+      "cause": "weather",
+      "customers": 112000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120529-fb7e11",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2012-05-31",
+      "restored_time": "10:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Columbus, Ohio",
+      "began": "2012-05-31",
+      "began_time": "23:45",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120531-718fb0",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-06-01",
+      "restored_time": "04:30",
+      "states": [
+        "OH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "San Francisco, California",
+      "began": "2012-06-02",
+      "began_time": "07:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120602-18fb28",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-06-02",
+      "restored_time": "11:35",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Columbia Heights, NW, Washington DC",
+      "began": "2012-06-06",
+      "began_time": "12:37",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20120606-f1c1e8",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-06-06",
+      "restored_time": "12:37",
+      "states": [
+        "DC"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Delhi, New York",
+      "began": "2012-06-06",
+      "began_time": "08:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120606-f5b37e",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-06-06",
+      "restored_time": "08:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Denver Metro Area, Colorado",
+      "began": "2012-06-08",
+      "began_time": "17:20",
+      "cause": "demand",
+      "customers": 30379,
+      "demand_mw": 120,
+      "event_type": "Load Shed",
+      "id": "oe417-20120608-4f5292",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-06-08",
+      "restored_time": "17:25",
+      "states": [
+        "CO"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "North/Central Alabama; North/Central Georgia",
+      "began": "2012-06-11",
+      "began_time": "19:50",
+      "cause": "weather",
+      "customers": 110591,
+      "demand_mw": 368,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120611-8154d6",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-06-12",
+      "restored_time": "15:00",
+      "states": [
+        "AL",
+        "GA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Houston, Texas",
+      "began": "2012-06-12",
+      "began_time": "15:57",
+      "cause": "weather",
+      "customers": 175000,
+      "demand_mw": 920,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120612-86371e",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2012-06-14",
+      "restored_time": "04:57",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "San Juan County, New Mexico",
+      "began": "2012-06-13",
+      "began_time": "16:55",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20120613-ae6377",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-06-13",
+      "restored_time": "22:09",
+      "states": [
+        "NM"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "CAISO Territory California",
+      "began": "2012-06-19",
+      "began_time": "05:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Deficiency (Water)",
+      "id": "oe417-20120619-64ba2d",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-06-21",
+      "restored_time": "05:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Minneapolis/St. Paul, Minnesota",
+      "began": "2012-06-19",
+      "began_time": "04:30",
+      "cause": "weather",
+      "customers": 68200,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120619-ecb718",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2012-06-20",
+      "restored_time": "23:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "North Shore, Massachusetts",
+      "began": "2012-06-23",
+      "began_time": "18:57",
+      "cause": "demand",
+      "customers": 29250,
+      "demand_mw": 51,
+      "event_type": "Load Shed",
+      "id": "oe417-20120623-8f1237",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-06-23",
+      "restored_time": "19:28",
+      "states": [
+        "MA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Central Virginia",
+      "began": "2012-06-25",
+      "began_time": "16:04",
+      "cause": "weather",
+      "customers": 190000,
+      "demand_mw": 600,
+      "event_type": "Severe Weather - Wind & Rain",
+      "id": "oe417-20120625-71864f",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-06-26",
+      "restored_time": "13:45",
+      "states": [
+        "VA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Eastern Indiana; Northern Kentucky; Greater Cincinnati area Ohio",
+      "began": "2012-06-29",
+      "began_time": "17:15",
+      "cause": "weather",
+      "customers": 4645572,
+      "demand_mw": 2946,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-089c8d",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-02",
+      "restored_time": "23:59",
+      "states": [
+        "IN",
+        "KY",
+        "OH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Montgomery and Prince Georges Counties, Maryland; District of Columbia",
+      "began": "2012-06-29",
+      "began_time": "22:15",
+      "cause": "weather",
+      "customers": 425000,
+      "demand_mw": 3000,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-0f10dd",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-05",
+      "restored_time": "12:52",
+      "states": [
+        "MD",
+        "DC"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New Castle, Delaware",
+      "began": "2012-06-29",
+      "began_time": "10:45",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack",
+      "id": "oe417-20120629-1c33d1",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-06-29",
+      "restored_time": "10:45",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Eastern, Arkansas",
+      "began": "2012-06-29",
+      "began_time": "16:00",
+      "cause": "demand",
+      "customers": 7935,
+      "demand_mw": 45,
+      "event_type": "Public Appeal to Reduce Electricity Usage",
+      "id": "oe417-20120629-5cec0d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-06-29",
+      "restored_time": "21:00",
+      "states": [
+        "AR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Indiana; Michigan; Ohio; West Virginia",
+      "began": "2012-06-29",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 1355919,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-653e9f",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-02",
+      "restored_time": "16:00",
+      "states": [
+        "IN",
+        "MI",
+        "OH",
+        "WV"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Maryland; West Virginia",
+      "began": "2012-06-29",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 145000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-9179b2",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-07",
+      "restored_time": "19:43",
+      "states": [
+        "MD",
+        "WV"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northeast Illinois",
+      "began": "2012-06-29",
+      "began_time": "23:30",
+      "cause": "weather",
+      "customers": 109000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-acad54",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-06-30",
+      "restored_time": "02:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "West Virginia",
+      "began": "2012-06-29",
+      "began_time": "18:24",
+      "cause": "weather",
+      "customers": 265000,
+      "demand_mw": 700,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-bae074",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-06",
+      "restored_time": "10:00",
+      "states": [
+        "WV"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Puerto Rico",
+      "began": "2012-06-29",
+      "began_time": "12:10",
+      "cause": "equipment",
+      "customers": 900000,
+      "demand_mw": 1800,
+      "event_type": "Equipment Trip & Failure",
+      "id": "oe417-20120629-ddf104",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2012-06-29",
+      "restored_time": "17:02",
+      "states": [
+        "PR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Virginia",
+      "began": "2012-06-29",
+      "began_time": "22:29",
+      "cause": "weather",
+      "customers": 880000,
+      "demand_mw": 5000,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-ec51d6",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-07-04",
+      "restored_time": "15:36",
+      "states": [
+        "VA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Dayton, Ohio",
+      "began": "2012-06-29",
+      "began_time": "14:10",
+      "cause": "weather",
+      "customers": 175000,
+      "demand_mw": 500,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-f5ac12",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-04",
+      "restored_time": "18:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Greater Baltimore area, Maryland",
+      "began": "2012-06-29",
+      "began_time": "22:43",
+      "cause": "weather",
+      "customers": 600000,
+      "demand_mw": 1465,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120629-fb2be1",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-05",
+      "restored_time": "11:50",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Atlantic City Electric Service Territory New Jersey",
+      "began": "2012-06-30",
+      "began_time": "01:15",
+      "cause": "weather",
+      "customers": 205000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120630-1085eb",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-07",
+      "restored_time": "17:33",
+      "states": [
+        "NJ"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Delaware; Maryland",
+      "began": "2012-06-30",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 86390,
+      "demand_mw": 0,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120630-b1ed73",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-03",
+      "restored_time": "01:00",
+      "states": [
+        "DE",
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northeast Tennessee",
+      "began": "2012-06-30",
+      "began_time": "15:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Public Appeal to Reduce Electricity Usage",
+      "id": "oe417-20120630-c6f3d2",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2012-07-02",
+      "restored_time": "12:00",
+      "states": [
+        "TN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Calvert, Charles, St. Mary's, Prince Georges Counties Maryland",
+      "began": "2012-06-30",
+      "began_time": "22:30",
+      "cause": "weather",
+      "customers": 60000,
+      "demand_mw": 354,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120630-ceee4d",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-02",
+      "restored_time": "08:11",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Illinois",
+      "began": "2012-07-01",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 320000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120701-1805de",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-03",
+      "restored_time": "15:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern, Central and Eastern North Carolina",
+      "began": "2012-07-01",
+      "began_time": "17:45",
+      "cause": "weather",
+      "customers": 69106,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20120701-3c5fd4",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-07-01",
+      "restored_time": "22:15",
+      "states": [
+        "NC"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tarboro, North Carolina",
+      "began": "2012-07-01",
+      "began_time": "16:47",
+      "cause": "equipment",
+      "customers": 6100,
+      "demand_mw": 48,
+      "event_type": "Operational Failure; Storm Damage",
+      "id": "oe417-20120701-63e4e4",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-07-01",
+      "restored_time": "23:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Lower Peninsula Michigan",
+      "began": "2012-07-05",
+      "began_time": "00:00",
+      "cause": "weather",
+      "customers": 111000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120705-17dbb0",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-06",
+      "restored_time": "20:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northeast Tennessee",
+      "began": "2012-07-05",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 50001,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Wind & Storms",
+      "id": "oe417-20120705-465825",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-07-06",
+      "restored_time": "16:00",
+      "states": [
+        "TN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-07-06",
+      "began_time": "15:05",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120706-e38bfa",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-07-06",
+      "restored_time": "15:06",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "CAISO California",
+      "began": "2012-07-07",
+      "began_time": "04:00",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Deficiency (Water)",
+      "id": "oe417-20120707-06a8e0",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-07-10",
+      "restored_time": "04:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Lower Valley, Central, Susquehanna Regions Pennsylvania",
+      "began": "2012-07-07",
+      "began_time": "06:06",
+      "cause": "weather",
+      "customers": 64500,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120707-77eda7",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-09",
+      "restored_time": "23:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Central and Northern New Jersey",
+      "began": "2012-07-07",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 95400,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120707-8980a1",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-09",
+      "restored_time": "19:01",
+      "states": [
+        "NJ"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Alberta, Canada",
+      "began": "2012-07-09",
+      "began_time": "12:15",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 9896,
+      "event_type": "Energy Deficiency Alert",
+      "id": "oe417-20120709-7d572b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-07-09",
+      "restored_time": "16:14",
+      "states": [],
+      "year": 2012
+    },
+    {
+      "area": "Little Rock, Arkansas",
+      "began": "2012-07-16",
+      "began_time": "11:27",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Public Appeal to Reduce Energy Usage",
+      "id": "oe417-20120716-7cd8ad",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2012-07-16",
+      "restored_time": "12:29",
+      "states": [
+        "AR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Eastern Ohio",
+      "began": "2012-07-18",
+      "began_time": "16:20",
+      "cause": "weather",
+      "customers": 67000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120718-0db83f",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-18",
+      "restored_time": "19:05",
+      "states": [
+        "OH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2012-07-18",
+      "began_time": "23:00",
+      "cause": "weather",
+      "customers": 181000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120718-2d413d",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-19",
+      "restored_time": "06:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Southeast Ohio, Northern Kentucky, Southern Indiana",
+      "began": "2012-07-18",
+      "began_time": "14:16",
+      "cause": "weather",
+      "customers": 103000,
+      "demand_mw": 480,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120718-e72120",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-19",
+      "restored_time": "23:58",
+      "states": [
+        "OH",
+        "KY",
+        "IN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2012-07-19",
+      "began_time": "12:32",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120719-667097",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-07-19",
+      "restored_time": "12:33",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Niagara County, New York",
+      "began": "2012-07-19",
+      "began_time": "10:30",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 675,
+      "event_type": "Fuel Supply Deficiency (Coal)",
+      "id": "oe417-20120719-739f98",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-07-31",
+      "restored_time": "11:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "City of Lubbock, Texas",
+      "began": "2012-07-21",
+      "began_time": "02:19",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": 220,
+      "event_type": "Severe Weather; Equipment Failure",
+      "id": "oe417-20120721-208a40",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2012-07-21",
+      "restored_time": "05:20",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2012-07-24",
+      "began_time": "07:30",
+      "cause": "weather",
+      "customers": 330000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120724-573951",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-24",
+      "restored_time": "22:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern Indiana",
+      "began": "2012-07-24",
+      "began_time": "07:01",
+      "cause": "weather",
+      "customers": 82621,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120724-dfc5ae",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-24",
+      "restored_time": "16:30",
+      "states": [
+        "IN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Eastern Ohio",
+      "began": "2012-07-26",
+      "began_time": "18:30",
+      "cause": "weather",
+      "customers": 57054,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120726-1d653c",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-27",
+      "restored_time": "17:22",
+      "states": [
+        "OH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "North/Central Pennsylvania",
+      "began": "2012-07-26",
+      "began_time": "18:21",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120726-27f5d0",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-28",
+      "restored_time": "23:30",
+      "states": [
+        "PA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Western Pennsylvania",
+      "began": "2012-07-26",
+      "began_time": "18:14",
+      "cause": "weather",
+      "customers": 65112,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120726-2e3ce8",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-27",
+      "restored_time": "18:14",
+      "states": [
+        "PA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Central Indiana",
+      "began": "2012-07-27",
+      "began_time": "17:19",
+      "cause": "weather",
+      "customers": 52702,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120727-07d5a0",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-07-28",
+      "restored_time": "17:19",
+      "states": [
+        "IN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Oklahoma, Arkansas",
+      "began": "2012-08-01",
+      "began_time": "12:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Public Appeal to Reduce Electricity Usage",
+      "id": "oe417-20120801-ac3119",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2012-08-01",
+      "restored_time": "12:00",
+      "states": [
+        "OK",
+        "AR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northeast Illinois",
+      "began": "2012-08-04",
+      "began_time": "17:30",
+      "cause": "weather",
+      "customers": 325000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120804-1a5561",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-08-05",
+      "restored_time": "12:10",
+      "states": [
+        "IL"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern Indiana",
+      "began": "2012-08-04",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 61413,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120804-b511af",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-08-04",
+      "restored_time": "07:20",
+      "states": [
+        "IN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Temblor Substation in McKittrick, California",
+      "began": "2012-08-04",
+      "began_time": "03:55",
+      "cause": "equipment",
+      "customers": 127,
+      "demand_mw": 5,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20120804-e92d20",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-08-04",
+      "restored_time": "04:21",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-08-11",
+      "began_time": "12:45",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120811-30a686",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-08-11",
+      "restored_time": "17:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "CFE (Mexico & U.S.)",
+      "began": "2012-08-13",
+      "began_time": "15:52",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 655,
+      "event_type": "Severe Weather - Dust Storm; Load Shed Event",
+      "id": "oe417-20120813-770f80",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-08-13",
+      "restored_time": "19:44",
+      "states": [],
+      "year": 2012
+    },
+    {
+      "area": "Knoxville, Tennessee",
+      "began": "2012-08-13",
+      "began_time": "13:15",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20120813-822ee3",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2012-08-13",
+      "restored_time": "13:15",
+      "states": [
+        "TN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern Indiana",
+      "began": "2012-08-16",
+      "began_time": "13:13",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20120816-3c4b3c",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-08-16",
+      "restored_time": "13:13",
+      "states": [
+        "IN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "El Paso, Texas",
+      "began": "2012-08-19",
+      "began_time": "08:42",
+      "cause": "vandalism",
+      "customers": 3314,
+      "demand_mw": 12,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120819-71401f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-08-19",
+      "restored_time": "12:08",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Florida",
+      "began": "2012-08-26",
+      "began_time": "22:04",
+      "cause": "weather",
+      "customers": 440000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - TS Isaac",
+      "id": "oe417-20120826-5f10fe",
+      "nerc": "FRCC",
+      "outage": true,
+      "restored": "2012-08-27",
+      "restored_time": "02:04",
+      "states": [
+        "FL"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Arkansas, Louisiana, Mississippi",
+      "began": "2012-08-28",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 770000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Isaac",
+      "id": "oe417-20120828-fa0bb3",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-09-04",
+      "restored_time": "08:00",
+      "states": [
+        "AR",
+        "LA",
+        "MS"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Louisiana",
+      "began": "2012-08-29",
+      "began_time": "09:48",
+      "cause": "weather",
+      "customers": 95000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Isaac",
+      "id": "oe417-20120829-33dbad",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2012-08-31",
+      "restored_time": "12:55",
+      "states": [
+        "LA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Louisiana",
+      "began": "2012-08-29",
+      "began_time": "09:00",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": 300,
+      "event_type": "Severe Weather - Hurricane Isaac",
+      "id": "oe417-20120829-bf045c",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-08-31",
+      "restored_time": "12:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Louisiana",
+      "began": "2012-08-29",
+      "began_time": "06:53",
+      "cause": "weather",
+      "customers": 68018,
+      "demand_mw": 150,
+      "event_type": "Severe Weather - Hurricane Isaac",
+      "id": "oe417-20120829-cfa32d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-08-30",
+      "restored_time": "14:00",
+      "states": [
+        "LA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Alberta, Canada",
+      "began": "2012-09-05",
+      "began_time": "10:56",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20120905-d1026d",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-09-05",
+      "restored_time": "11:27",
+      "states": [],
+      "year": 2012
+    },
+    {
+      "area": "Oroville, California",
+      "began": "2012-09-06",
+      "began_time": "04:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Deficiency (Water)",
+      "id": "oe417-20120906-67ffd5",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Arkansas",
+      "began": "2012-09-07",
+      "began_time": "21:30",
+      "cause": "weather",
+      "customers": 64951,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120907-a97b16",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-09-08",
+      "restored_time": "01:00",
+      "states": [
+        "AR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Prince George's County, Montgomery County Maryland; D.C.",
+      "began": "2012-09-08",
+      "began_time": "15:40",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120908-1c9101",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-09-08",
+      "restored_time": "18:45",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Virginia",
+      "began": "2012-09-08",
+      "began_time": "15:53",
+      "cause": "weather",
+      "customers": 119000,
+      "demand_mw": 475,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20120908-71d31e",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-09-09",
+      "restored_time": "19:46",
+      "states": [
+        "VA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Alberta, Canada",
+      "began": "2012-09-11",
+      "began_time": "13:00",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20120911-b36360",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-09-11",
+      "restored_time": "13:58",
+      "states": [],
+      "year": 2012
+    },
+    {
+      "area": "Brighton, Maryland",
+      "began": "2012-09-24",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20120924-814ef7",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-09-25",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Puerto Rico",
+      "began": "2012-09-26",
+      "began_time": "21:16",
+      "cause": "demand",
+      "customers": 371526,
+      "demand_mw": 600,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20120926-20474b",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2012-09-26",
+      "restored_time": "22:18",
+      "states": [
+        "PR"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Greater Sacramento, California",
+      "began": "2012-10-05",
+      "began_time": "17:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20121005-76bd93",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-10-05",
+      "restored_time": "17:50",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Seat Pleasant, Maryland",
+      "began": "2012-10-09",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalsim",
+      "id": "oe417-20121009-4120b5",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-09",
+      "restored_time": "00:01",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Seat Pleasant, Maryland",
+      "began": "2012-10-11",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalsim",
+      "id": "oe417-20121011-fbce8f",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-11",
+      "restored_time": "00:01",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern California",
+      "began": "2012-10-14",
+      "began_time": "10:36",
+      "cause": "equipment",
+      "customers": 2035,
+      "demand_mw": 3,
+      "event_type": "Electrical System Separation (Islanding)",
+      "id": "oe417-20121014-747e24",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-10-14",
+      "restored_time": "10:50",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Southeast Vermont",
+      "began": "2012-10-15",
+      "began_time": "14:15",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism; Theft",
+      "id": "oe417-20121015-773ed4",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-10-15",
+      "restored_time": "14:16",
+      "states": [
+        "VT"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Norbeck, Maryland",
+      "began": "2012-10-22",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121022-b2da28",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-22",
+      "restored_time": "00:01",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Crawfordsville, Indiana",
+      "began": "2012-10-23",
+      "began_time": "09:10",
+      "cause": "equipment",
+      "customers": 9800,
+      "demand_mw": 49,
+      "event_type": "Transmission System Interruption",
+      "id": "oe417-20121023-10d1d9",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-10-23",
+      "restored_time": "09:16",
+      "states": [
+        "IN"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Brighton, Maryland",
+      "began": "2012-10-24",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20121024-45fd30",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-24",
+      "restored_time": "00:01",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Frankford, Delaware",
+      "began": "2012-10-24",
+      "began_time": "15:15",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121024-72cb0f",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-24",
+      "restored_time": "15:16",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Kingswood, Maryland",
+      "began": "2012-10-24",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121024-d3bf21",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-24",
+      "restored_time": "00:01",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Newark, Delaware",
+      "began": "2012-10-25",
+      "began_time": "18:51",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121025-2cf840",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-25",
+      "restored_time": "19:30",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "West Lanham, Maryland",
+      "began": "2012-10-25",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121025-5a0d28",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-25",
+      "restored_time": "00:01",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Pueblo, Colorado",
+      "began": "2012-10-25",
+      "began_time": "14:39",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121025-8bd3a0",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-10-25",
+      "restored_time": "18:00",
+      "states": [
+        "CO"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Central Pennsylvania",
+      "began": "2012-10-29",
+      "began_time": "18:11",
+      "cause": "weather",
+      "customers": 400000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-0faa2a",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-04",
+      "restored_time": "22:50",
+      "states": [
+        "PA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New York",
+      "began": "2012-10-29",
+      "began_time": "18:48",
+      "cause": "weather",
+      "customers": 371000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-1e8c94",
+      "nerc": "NP",
+      "outage": true,
+      "restored": "2012-11-04",
+      "restored_time": "11:36",
+      "states": [
+        "NY"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Greater New York City, New York",
+      "began": "2012-10-29",
+      "began_time": "16:01",
+      "cause": "weather",
+      "customers": 818000,
+      "demand_mw": 0,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-207557",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-11-08",
+      "restored_time": "19:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Southeast and Seacoast Maine",
+      "began": "2012-10-29",
+      "began_time": "19:15",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-312ff5",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-10-30",
+      "restored_time": "15:02",
+      "states": [
+        "ME"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Boston, Southeast Massachusetts",
+      "began": "2012-10-29",
+      "began_time": "14:40",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-33590a",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-10-30",
+      "restored_time": "18:16",
+      "states": [
+        "MA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Connecticut, Western Massachusetts",
+      "began": "2012-10-29",
+      "began_time": "15:15",
+      "cause": "weather",
+      "customers": 649075,
+      "demand_mw": 0,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-4968cb",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-11-04",
+      "restored_time": "20:00",
+      "states": [
+        "CT",
+        "MA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New Hampshire",
+      "began": "2012-10-29",
+      "began_time": "16:45",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-6044a7",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-10-31",
+      "restored_time": "11:00",
+      "states": [
+        "NH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Virginia",
+      "began": "2012-10-29",
+      "began_time": "18:12",
+      "cause": "weather",
+      "customers": 156000,
+      "demand_mw": 520,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-6b3510",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-10-30",
+      "restored_time": "19:35",
+      "states": [
+        "VA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Eastern Massachusetts",
+      "began": "2012-10-29",
+      "began_time": "14:45",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-8e0ca6",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-11-01",
+      "restored_time": "01:30",
+      "states": [
+        "MA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Greater Cleveland Ohio",
+      "began": "2012-10-29",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 346000,
+      "demand_mw": 0,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-91af43",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-05",
+      "restored_time": "23:59",
+      "states": [
+        "OH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Maryland; West Virginia",
+      "began": "2012-10-29",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 150000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-97b164",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-08",
+      "restored_time": "17:08",
+      "states": [
+        "MD",
+        "WV"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Greater Philadelphia Pennsylvania",
+      "began": "2012-10-29",
+      "began_time": "17:30",
+      "cause": "weather",
+      "customers": 850000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-995e5c",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-06",
+      "states": [
+        "PA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Indiana; Kentucky; Michigan; Ohio",
+      "began": "2012-10-29",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 173273,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Nor'easter",
+      "id": "oe417-20121029-b2eae7",
+      "nerc": "RFC; SERC",
+      "outage": true,
+      "restored": "2012-11-02",
+      "restored_time": "05:00",
+      "states": [
+        "IN",
+        "KY",
+        "MI",
+        "OH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Long Island, New York",
+      "began": "2012-10-29",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 632816,
+      "demand_mw": 0,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-b44c45",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-11-12",
+      "restored_time": "14:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New Jersey",
+      "began": "2012-10-29",
+      "began_time": "12:00",
+      "cause": "weather",
+      "customers": 217000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-b79149",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-04",
+      "restored_time": "23:00",
+      "states": [
+        "NJ"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Greater Baltimore Maryland",
+      "began": "2012-10-29",
+      "began_time": "17:13",
+      "cause": "weather",
+      "customers": 219000,
+      "demand_mw": 0,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-c1d6b9",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-10-31",
+      "restored_time": "11:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New Jersey",
+      "began": "2012-10-29",
+      "began_time": "16:03",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-c2566e",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2012-11-06",
+      "restored_time": "12:00",
+      "states": [
+        "NJ"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "West Virginia",
+      "began": "2012-10-29",
+      "cause": "weather",
+      "customers": 208000,
+      "demand_mw": 0,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-c50791",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-09",
+      "restored_time": "23:59",
+      "states": [
+        "WV"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Eastern Pennsylvania",
+      "began": "2012-10-29",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 270000,
+      "demand_mw": 0,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-d15f92",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-07",
+      "restored_time": "23:48",
+      "states": [
+        "PA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Las Vegas, Nevada",
+      "began": "2012-10-29",
+      "began_time": "15:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20121029-d99a10",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-10-29",
+      "restored_time": "15:01",
+      "states": [
+        "NV"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Southeast New York; New Jersey",
+      "began": "2012-10-29",
+      "began_time": "18:46",
+      "cause": "weather",
+      "customers": 200000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-e1a3b9",
+      "nerc": "NPCC; RFC",
+      "outage": true,
+      "restored": "2012-11-03",
+      "restored_time": "10:45",
+      "states": [
+        "NY",
+        "NJ"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Delaware, Maryland",
+      "began": "2012-10-29",
+      "began_time": "09:00",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-ed3e29",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-02",
+      "restored_time": "18:00",
+      "states": [
+        "DE",
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "LaGrande, Washington",
+      "began": "2012-10-29",
+      "began_time": "09:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121029-f677b7",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-10-29",
+      "restored_time": "09:01",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New Jersey",
+      "began": "2012-10-29",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Hurricane Sandy",
+      "id": "oe417-20121029-fe6cce",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-11-04",
+      "restored_time": "23:00",
+      "states": [
+        "NJ"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Pueblo, Colorado",
+      "began": "2012-10-30",
+      "began_time": "15:00",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121030-adec21",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-10-30",
+      "restored_time": "15:01",
+      "states": [
+        "CO"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Fitzwilliam, New Hampshire",
+      "began": "2012-10-30",
+      "began_time": "13:20",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20121030-cf648b",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-10-30",
+      "restored_time": "13:25",
+      "states": [
+        "NH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Hyattsville, Maryland",
+      "began": "2012-10-30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121030-d39391",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-10-30",
+      "restored_time": "00:02",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Greater Detroit Michigan",
+      "began": "2012-10-30",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 133777,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Nor'easter",
+      "id": "oe417-20121030-e4ee26",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2012-11-01",
+      "restored_time": "22:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Concord, Vermont",
+      "began": "2012-11-02",
+      "began_time": "09:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121102-89a205",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-11-02",
+      "restored_time": "12:10",
+      "states": [
+        "VT"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New Hampshire",
+      "began": "2012-11-07",
+      "began_time": "14:21",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121107-630517",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-11-07",
+      "restored_time": "14:48",
+      "states": [
+        "NH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Bishopville, Maryland",
+      "began": "2012-11-08",
+      "began_time": "09:34",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121108-7d0dfc",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-11-08",
+      "restored_time": "09:35",
+      "states": [
+        "MD"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Iowa; Michigan",
+      "began": "2012-11-15",
+      "began_time": "21:09",
+      "cause": "cyber",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspected Cyber Attack",
+      "id": "oe417-20121115-c716c8",
+      "nerc": "MRO",
+      "outage": false,
+      "restored": "2012-11-15",
+      "restored_time": "21:26",
+      "states": [
+        "IA",
+        "MI"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Southeast Massachusetts",
+      "began": "2012-11-15",
+      "began_time": "05:38",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121115-f8f581",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-11-15",
+      "restored_time": "05:39",
+      "states": [
+        "MA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Comanche Peak, Texas",
+      "began": "2012-11-17",
+      "began_time": "10:00",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 1231,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20121117-aaad90",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2012-11-18",
+      "restored_time": "10:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Bethany Beach, Delaware",
+      "began": "2012-11-21",
+      "began_time": "14:50",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121121-458ab0",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-11-21",
+      "restored_time": "14:51",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Georgetown, Delaware",
+      "began": "2012-11-26",
+      "began_time": "15:07",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121126-7046b3",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-11-26",
+      "restored_time": "15:08",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Frankfort, Delaware",
+      "began": "2012-11-26",
+      "began_time": "12:37",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121126-b66acc",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2012-11-26",
+      "restored_time": "12:38",
+      "states": [
+        "DE"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "New Hampshire",
+      "began": "2012-11-27",
+      "began_time": "13:07",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Physical Attack; Vandalism",
+      "id": "oe417-20121127-8be322",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2012-11-27",
+      "restored_time": "13:40",
+      "states": [
+        "NH"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Northern California",
+      "began": "2012-12-02",
+      "began_time": "05:20",
+      "cause": "weather",
+      "customers": 125000,
+      "demand_mw": 250,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20121202-56e590",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-12-04",
+      "restored_time": "09:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-12-03",
+      "began_time": "12:02",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20121203-1d0342",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-12-03",
+      "restored_time": "12:30",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Greater San Jose, California",
+      "began": "2012-12-06",
+      "began_time": "21:18",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 390,
+      "event_type": "Load Shed",
+      "id": "oe417-20121206-9a12ce",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2012-12-06",
+      "restored_time": "21:31",
+      "states": [
+        "CA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Tacoma, Washington",
+      "began": "2012-12-17",
+      "began_time": "06:55",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspected Physical Attack",
+      "id": "oe417-20121217-6a2864",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2012-12-17",
+      "restored_time": "07:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Houston, Texas",
+      "began": "2012-12-25",
+      "began_time": "09:28",
+      "cause": "weather",
+      "customers": 262000,
+      "demand_mw": 294,
+      "event_type": "Severe Weather - Cold Front, High Winds",
+      "id": "oe417-20121225-63dc1d",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2012-12-26",
+      "restored_time": "16:28",
+      "states": [
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Arkansas; Louisiana; Mississippi; Texas",
+      "began": "2012-12-25",
+      "began_time": "00:45",
+      "cause": "weather",
+      "customers": 242509,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter Storm",
+      "id": "oe417-20121225-70be84",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2012-12-28",
+      "restored_time": "16:15",
+      "states": [
+        "AR",
+        "LA",
+        "MS",
+        "TX"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "Stantonsburg, North Carolina",
+      "began": "2012-12-26",
+      "began_time": "14:50",
+      "cause": "weather",
+      "customers": 1200,
+      "demand_mw": 3,
+      "event_type": "Severe Weather - Thunderstorm",
+      "id": "oe417-20121226-b3d560",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-12-26",
+      "restored_time": "19:40",
+      "states": [
+        "NC"
+      ],
+      "year": 2012
+    },
+    {
+      "area": "North Carolina",
+      "began": "2012-12-31",
+      "began_time": "14:21",
+      "cause": "equipment",
+      "customers": 12000,
+      "demand_mw": 40,
+      "event_type": "Transmission Interruption",
+      "id": "oe417-20121231-30fe49",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2012-12-31",
+      "restored_time": "16:30",
+      "states": [
+        "NC"
+      ],
+      "year": 2012
+    }
+  ],
+  "source": {
+    "file": "2012_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "1454f07975f558900338927c1209de8bcc4a5570c9ea1161111b9a882bbbef20"
+  },
+  "year": 2012
+}

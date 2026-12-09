@@ -6,7 +6,7 @@ const PAGES = ["./", "scoreboard/", "data/", "about/", "methodology/"];
 const CREDIT =
   "Archive data: CyberSquirrel1 by Space Rogue, CC BY-NC-SA 4.0 (changes made). " +
   "Map © OpenFreeMap © OpenMapTiles, data © OpenStreetMap contributors. Places: GeoNames (CC BY 4.0). " +
-  "News search: GDELT Project.";
+  "News search: GDELT Project. Official reports: U.S. Department of Energy, Form DOE-417 summaries (public domain).";
 
 const CREDIT_LINKS: [name: string, url: string][] = [
   ["CyberSquirrel1", "https://archive.org/details/cybersquirrel1"],
@@ -18,6 +18,7 @@ const CREDIT_LINKS: [name: string, url: string][] = [
   ["GeoNames", "https://www.geonames.org/"],
   ["CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"],
   ["GDELT Project", "https://www.gdeltproject.org/"],
+  ["U.S. Department of Energy, Form DOE-417 summaries", "https://doe417.pnnl.gov/"],
 ];
 
 test.describe("site shell", { tag: "@smoke" }, () => {

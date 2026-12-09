@@ -1,0 +1,1427 @@
+{
+  "events": [
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2007-01-05",
+      "began_time": "10:44",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20070105-d01331",
+      "nerc": "PR",
+      "outage": false,
+      "restored": "2007-01-05",
+      "restored_time": "11:13",
+      "states": [
+        "PR"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Eastern and Lower Michigan",
+      "began": "2007-01-13",
+      "began_time": "07:30",
+      "cause": "weather",
+      "customers": 129607,
+      "demand_mw": 500,
+      "event_type": "Ice Storm",
+      "id": "oe417-20070113-d0066f",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-01-19",
+      "restored_time": "16:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Missouri and Illinois",
+      "began": "2007-01-13",
+      "began_time": "05:00",
+      "cause": "weather",
+      "customers": 225000,
+      "demand_mw": null,
+      "event_type": "Ice Storm",
+      "id": "oe417-20070113-e7ba4f",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2007-01-19",
+      "restored_time": "12:00",
+      "states": [
+        "MO",
+        "IL"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Snohomish County, Washington",
+      "began": "2007-01-16",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 110433,
+      "demand_mw": 260,
+      "event_type": "Major Windstorm",
+      "id": "oe417-20070116-104aa7",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-01-17",
+      "restored_time": "00:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Indiana and Southwest Ohio",
+      "began": "2007-02-13",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 367500,
+      "demand_mw": 250,
+      "event_type": "Ice/Wind Storm",
+      "id": "oe417-20070213-3ddf70",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-02-16",
+      "restored_time": "00:00",
+      "states": [
+        "IN",
+        "OH"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Central Maryland",
+      "began": "2007-02-13",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 155183,
+      "demand_mw": 400,
+      "event_type": "Winter Storm",
+      "id": "oe417-20070213-ab07e9",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-02-17",
+      "restored_time": "05:30",
+      "states": [
+        "MD"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "NE quarter of State of Iowa and Rock Island, Illinois",
+      "began": "2007-02-24",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": 210,
+      "event_type": "Ice Storm",
+      "id": "oe417-20070224-8dac7c",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2007-03-04",
+      "restored_time": "00:57",
+      "states": [
+        "IA",
+        "IL"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Cedar Rapids, Iowa",
+      "began": "2007-02-24",
+      "began_time": "19:23",
+      "cause": "weather",
+      "customers": 215000,
+      "demand_mw": 750,
+      "event_type": "Ice Storm",
+      "id": "oe417-20070224-90be3a",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-02-25",
+      "restored_time": "00:47",
+      "states": [
+        "IA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Central Iowa and Cedar Rapids areas",
+      "began": "2007-02-24",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 140000,
+      "demand_mw": 400,
+      "event_type": "Ice Storm",
+      "id": "oe417-20070224-91ede7",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2007-02-24",
+      "restored_time": "23:47",
+      "states": [
+        "IA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Northern California",
+      "began": "2007-02-28",
+      "began_time": "00:45",
+      "cause": "weather",
+      "customers": 671189,
+      "demand_mw": 110,
+      "event_type": "Winter Storm",
+      "id": "oe417-20070228-c92b07",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-03-02",
+      "restored_time": "20:45",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Parts of Alabama, Mississippi, Georgia, Florida",
+      "began": "2007-03-01",
+      "began_time": "21:40",
+      "cause": "weather",
+      "customers": 25445,
+      "demand_mw": 95,
+      "event_type": "Major Storm",
+      "id": "oe417-20070301-0a94ab",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2007-03-02",
+      "restored_time": "23:30",
+      "states": [
+        "AL",
+        "MS",
+        "GA",
+        "FL"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Houston, Texas",
+      "began": "2007-03-31",
+      "began_time": "07:30",
+      "cause": "weather",
+      "customers": 67000,
+      "demand_mw": 179,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20070331-dab7b6",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2007-03-31",
+      "restored_time": "19:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southern and Coastal Maine",
+      "began": "2007-04-05",
+      "began_time": "21:20",
+      "cause": "weather",
+      "customers": 117142,
+      "demand_mw": null,
+      "event_type": "Heavy Snow Storm",
+      "id": "oe417-20070405-0c2dcb",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-04-06",
+      "restored_time": "13:10",
+      "states": [
+        "ME"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "San Francisco Bay Area, California",
+      "began": "2007-04-12",
+      "began_time": "09:09",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 130,
+      "event_type": "Trip of a Unit",
+      "id": "oe417-20070412-989c07",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-04-12",
+      "restored_time": "11:23",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "City of Los Angeles, California",
+      "began": "2007-04-12",
+      "began_time": "00:32",
+      "cause": "weather",
+      "customers": 158977,
+      "demand_mw": 200,
+      "event_type": "High Winds",
+      "id": "oe417-20070412-fe7028",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-04-12",
+      "restored_time": "21:02",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Massachusetts, New Hampshire, Rhode Island",
+      "began": "2007-04-14",
+      "began_time": "09:00",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": 65,
+      "demand_text": "65-80",
+      "event_type": "High Winds",
+      "id": "oe417-20070414-36ac1c",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-04-14",
+      "restored_time": "11:00",
+      "states": [
+        "MA",
+        "NH",
+        "RI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southern and Coastal Maine",
+      "began": "2007-04-16",
+      "began_time": "10:14",
+      "cause": "weather",
+      "customers": 127545,
+      "demand_mw": null,
+      "event_type": "Heavy Snow Storm",
+      "id": "oe417-20070416-1c8eb3",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-04-18",
+      "restored_time": "22:18",
+      "states": [
+        "ME"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "North, East and Central Virginia/Parts of Northeast North Carolina",
+      "began": "2007-04-16",
+      "began_time": "14:04",
+      "cause": "weather",
+      "customers": 242000,
+      "demand_mw": 90,
+      "event_type": "High Winds",
+      "id": "oe417-20070416-9755e8",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2007-04-16",
+      "restored_time": "19:03",
+      "states": [
+        "VA",
+        "NC"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Central Maryland - Baltimore City and surrounding Counties",
+      "began": "2007-04-16",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": 138000,
+      "demand_mw": 160,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20070416-9c7d06",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-04-18",
+      "restored_time": "17:00",
+      "states": [
+        "MD"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "New Hampshire",
+      "began": "2007-04-16",
+      "began_time": "08:00",
+      "cause": "weather",
+      "customers": 102568,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20070416-a0ba73",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-04-16",
+      "restored_time": "19:00",
+      "states": [
+        "NH"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "North and South Carolina",
+      "began": "2007-04-16",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 33000,
+      "demand_mw": null,
+      "event_type": "HIgh Winds",
+      "id": "oe417-20070416-c84664",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2007-04-16",
+      "restored_time": "19:00",
+      "states": [
+        "SC"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "North Texas, Dallas Fort Worth Metroplex and Surrounding Counties, South to Waco and North to Red River",
+      "began": "2007-05-02",
+      "began_time": "13:30",
+      "cause": "weather",
+      "customers": 300000,
+      "demand_mw": null,
+      "event_type": "Severe Storms",
+      "id": "oe417-20070502-8b9b56",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2007-05-03",
+      "restored_time": "20:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "San Francisco Bay Area, California",
+      "began": "2007-05-10",
+      "began_time": "09:57",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 150,
+      "event_type": "Unit Tripped",
+      "id": "oe417-20070510-728f08",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-05-10",
+      "restored_time": "13:47",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "San Francisco Bay Area, California",
+      "began": "2007-05-14",
+      "began_time": "11:15",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 150,
+      "event_type": "Unit Tripped",
+      "id": "oe417-20070514-9a69e0",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-05-14",
+      "restored_time": "13:50",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2007-05-15",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 66000,
+      "demand_mw": 500,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20070515-d0f63e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-05-17",
+      "restored_time": "07:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "All of Connecticut",
+      "began": "2007-05-16",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 67000,
+      "demand_mw": null,
+      "event_type": "Severe Storm",
+      "id": "oe417-20070516-9a4bd6",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-05-19",
+      "restored_time": "05:00",
+      "states": [
+        "CT"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "San Franscisco Bay Area, California",
+      "began": "2007-05-21",
+      "began_time": "13:48",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 140,
+      "event_type": "Unit Tripped",
+      "id": "oe417-20070521-3b3fb5",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-05-21",
+      "restored_time": "16:50",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Restricted Hydroelectric Capability",
+      "began": "2007-06-01",
+      "began_time": "13:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20070601-0861d0",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [],
+      "year": 2007
+    },
+    {
+      "area": "Southwest Idaho and Eastern Oregon",
+      "began": "2007-06-05",
+      "began_time": "10:56",
+      "cause": "demand",
+      "customers": 80000,
+      "demand_mw": 424,
+      "event_type": "Load Shedding",
+      "id": "oe417-20070605-3c15d9",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-06-05",
+      "restored_time": "11:51",
+      "states": [
+        "ID",
+        "OR"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "New York State",
+      "began": "2007-06-27",
+      "began_time": "15:42",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 460,
+      "event_type": "Loss of Load",
+      "id": "oe417-20070627-3f31aa",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-06-27",
+      "restored_time": "16:30",
+      "states": [
+        "NY"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Northern Manhattan NY (Yorkville) and SW Bronx (Motthaven, Melrose, High Bridge Sections)",
+      "began": "2007-06-27",
+      "began_time": "15:41",
+      "cause": "weather",
+      "customers": 137000,
+      "demand_mw": 460,
+      "event_type": "Lightning",
+      "id": "oe417-20070627-8a71a9",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-06-27",
+      "restored_time": "16:30",
+      "states": [
+        "NY"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Metropolitan Phoenix Area",
+      "began": "2007-06-29",
+      "began_time": "09:23",
+      "cause": "equipment",
+      "customers": 98700,
+      "demand_mw": 399,
+      "event_type": "Loss of Load",
+      "id": "oe417-20070629-418145",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-06-29",
+      "restored_time": "10:09",
+      "states": [
+        "AZ"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "CAISO Controlled Grid",
+      "began": "2007-07-03",
+      "began_time": "10:59",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Public Appeal",
+      "id": "oe417-20070703-86de20",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2007-07-05",
+      "restored_time": "18:00",
+      "states": [],
+      "year": 2007
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2007-07-05",
+      "began_time": "19:00",
+      "cause": "weather",
+      "customers": 69000,
+      "demand_mw": null,
+      "event_type": "Severe Storm",
+      "id": "oe417-20070705-b0275f",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-07-08",
+      "restored_time": "07:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southeast Idaho and Eastern Oregon",
+      "began": "2007-07-06",
+      "began_time": "17:18",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 60,
+      "event_type": "Electrical Separation/Load Shedding/Made Public Appeal",
+      "id": "oe417-20070706-9c6f98",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-07-06",
+      "restored_time": "18:20",
+      "states": [
+        "ID",
+        "OR"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Eastern New York",
+      "began": "2007-07-10",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 300000,
+      "demand_mw": 650,
+      "event_type": "Major Storms",
+      "id": "oe417-20070710-266e53",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-07-12",
+      "restored_time": "06:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "St. George, Utah",
+      "began": "2007-07-16",
+      "began_time": "16:17",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 306,
+      "event_type": "Fire/Load Shedding",
+      "id": "oe417-20070716-2eba70",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-07-16",
+      "restored_time": "21:00",
+      "states": [
+        "UT"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Northern Counties of Illinois",
+      "began": "2007-07-18",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 135000,
+      "demand_mw": 300,
+      "event_type": "Severe Weather",
+      "id": "oe417-20070718-0fbc68",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-07-19",
+      "restored_time": "02:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southwestern Region of Service Territory",
+      "began": "2007-07-19",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 60000,
+      "demand_mw": null,
+      "event_type": "Major Storm",
+      "id": "oe417-20070719-9c44e7",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-07-22",
+      "restored_time": "23:30",
+      "states": [],
+      "year": 2007
+    },
+    {
+      "area": "North, East and Central Virginia",
+      "began": "2007-07-19",
+      "began_time": "15:50",
+      "cause": "weather",
+      "customers": 107000,
+      "demand_mw": 72,
+      "event_type": "Major Storms",
+      "id": "oe417-20070719-ec201c",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2007-07-19",
+      "restored_time": "22:15",
+      "states": [
+        "VA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Mid-Altantic Region of PJM",
+      "began": "2007-08-08",
+      "began_time": "15:56",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Voltage Reduction/Made Public Appeal",
+      "id": "oe417-20070808-4f3559",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2007-08-08",
+      "restored_time": "17:59",
+      "states": [],
+      "year": 2007
+    },
+    {
+      "area": "Portions of North Carolina and South Carolina",
+      "began": "2007-08-08",
+      "began_time": "13:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal",
+      "id": "oe417-20070808-b21244",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2007-08-08",
+      "restored_time": "21:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Portions of North Carolina and South Carolina",
+      "began": "2007-08-09",
+      "began_time": "12:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal",
+      "id": "oe417-20070809-6d687e",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2007-08-09",
+      "restored_time": "21:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Highland Area of Pittsburgh, Pennsylvania",
+      "began": "2007-08-09",
+      "began_time": "14:53",
+      "cause": "weather",
+      "customers": 55000,
+      "demand_mw": 90,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20070809-d6b698",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-08-09",
+      "restored_time": "16:11",
+      "states": [
+        "PA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Portions of North Carolina and South Carolina",
+      "began": "2007-08-10",
+      "began_time": "12:20",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal",
+      "id": "oe417-20070810-99a393",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2007-08-10",
+      "restored_time": "21:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "State of Missouri",
+      "began": "2007-08-13",
+      "began_time": "01:30",
+      "cause": "weather",
+      "customers": 63000,
+      "demand_mw": null,
+      "event_type": "Severe Thunderstorm",
+      "id": "oe417-20070813-5a70e4",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2007-08-14",
+      "restored_time": "00:00",
+      "states": [
+        "MO"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "CSWS Control Area of Southwest Power Pool Parts of Oklahoma, Texas, Louisiana, Arkansas",
+      "began": "2007-08-14",
+      "began_time": "14:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": 20,
+      "event_type": "Declared Energy Emergency Alert2/Heat Wave",
+      "id": "oe417-20070814-e7291d",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2007-08-14",
+      "restored_time": "18:00",
+      "states": [
+        "OK",
+        "TX",
+        "LA",
+        "AR"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Virginia and Eastern North Carolina - Primarily in Central Virginia",
+      "began": "2007-08-16",
+      "began_time": "21:30",
+      "cause": "weather",
+      "customers": 93300,
+      "demand_mw": 200,
+      "event_type": "Severe Weather",
+      "id": "oe417-20070816-95d24d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2007-08-17",
+      "restored_time": "22:49",
+      "states": [
+        "VA",
+        "NC"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Central and Eastern Virginia",
+      "began": "2007-08-19",
+      "began_time": "23:34",
+      "cause": "weather",
+      "customers": 58500,
+      "demand_mw": 100,
+      "event_type": "Severe Thunderstorms",
+      "id": "oe417-20070819-a2041c",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2007-08-20",
+      "restored_time": "01:10",
+      "states": [
+        "VA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Northern Illinois",
+      "began": "2007-08-23",
+      "began_time": "16:00",
+      "cause": "weather",
+      "customers": 629590,
+      "demand_mw": null,
+      "event_type": "Severe Storms",
+      "id": "oe417-20070823-c63c56",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-08-28",
+      "restored_time": "22:49",
+      "states": [
+        "IL"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southeastern Michigan",
+      "began": "2007-08-24",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 75000,
+      "demand_mw": null,
+      "event_type": "Severe Storm",
+      "id": "oe417-20070824-b5c460",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-08-28",
+      "restored_time": "06:30",
+      "states": [
+        "MI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Modesto California and the Surrounding Areas",
+      "began": "2007-08-29",
+      "began_time": "13:53",
+      "cause": "demand",
+      "customers": 26000,
+      "demand_mw": 180,
+      "event_type": "Shed Load",
+      "id": "oe417-20070829-01ca7b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-08-29",
+      "restored_time": "14:57",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "CAISO Controlled Grid",
+      "began": "2007-08-29",
+      "began_time": "16:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Made Public Appeal",
+      "id": "oe417-20070829-ccaeb7",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2007-08-30",
+      "restored_time": "18:00",
+      "states": [],
+      "year": 2007
+    },
+    {
+      "area": "CAISO Controlled Grid",
+      "began": "2007-08-31",
+      "began_time": "12:45",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Declared Energy Emergency Alert 1/Heat wave",
+      "id": "oe417-20070831-36917b",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2007-08-31",
+      "restored_time": "20:00",
+      "states": [],
+      "year": 2007
+    },
+    {
+      "area": "San Diego County, Southern Orange County, California",
+      "began": "2007-09-03",
+      "began_time": "12:30",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "High Temperatures/Made Public Appeals",
+      "id": "oe417-20070903-4d9ea6",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2007-09-03",
+      "restored_time": "17:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "San Diego County, Southern Orange County, California",
+      "began": "2007-09-04",
+      "began_time": "08:30",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "High Temperatures/Made Public Appeals",
+      "id": "oe417-20070904-a0a015",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2007-09-04",
+      "restored_time": "15:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Central Texas, ERCOT Grid",
+      "began": "2007-09-05",
+      "began_time": "07:53",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": 1084,
+      "event_type": "Severe Weather/Transmission Fault-Units Tripped",
+      "id": "oe417-20070905-f08237",
+      "nerc": "ERCOT",
+      "outage": true,
+      "restored": "2007-09-05",
+      "restored_time": "13:11",
+      "states": [
+        "TX"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Hydro Electric System",
+      "began": "2007-09-06",
+      "began_time": "20:00",
+      "cause": "demand",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Fuel Supply Deficiency",
+      "id": "oe417-20070906-2735d7",
+      "nerc": "WECC",
+      "outage": false,
+      "states": [],
+      "year": 2007
+    },
+    {
+      "area": "Between Galveston and Beaumont, Texas",
+      "began": "2007-09-13",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 118000,
+      "demand_mw": null,
+      "event_type": "Hurricane Humberto",
+      "id": "oe417-20070913-701ecf",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2007-09-14",
+      "restored_time": "07:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "City of Crawfordsville, Indiana",
+      "began": "2007-09-17",
+      "began_time": "19:01",
+      "cause": "equipment",
+      "customers": 9600,
+      "demand_mw": 50,
+      "event_type": "Electrical System Separation",
+      "id": "oe417-20070917-3ef717",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-09-17",
+      "restored_time": "19:48",
+      "states": [
+        "IN"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Minnesota, Wisconsin, North Dakota, South Dakota and Michigan",
+      "began": "2007-09-18",
+      "began_time": "05:14",
+      "cause": "equipment",
+      "customers": 6000,
+      "demand_mw": 16,
+      "event_type": "Electrical System Separation/Load Shedding/ Implemented Emergency Alert/Severe Storms",
+      "id": "oe417-20070918-1bceab",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2007-09-18",
+      "restored_time": "06:10",
+      "states": [
+        "MN",
+        "WI",
+        "ND",
+        "SD",
+        "MI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Minnesota, North Dakota, Manitoba",
+      "began": "2007-09-18",
+      "began_time": "05:15",
+      "cause": "equipment",
+      "customers": null,
+      "customers_text": "GRE (1,900) Total 11,175",
+      "demand_mw": 8000,
+      "demand_text": "8,000-10,000",
+      "event_type": "Electrical System Separation/Load Shedding/ Implemented Emergency Alert/Severe Storms",
+      "id": "oe417-20070918-41ec80",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2007-09-18",
+      "restored_time": "06:30",
+      "states": [
+        "MN",
+        "ND"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Manitoba, Minnesota, North Dakota, Portions of South Dakota and Wisconsin. Midwest ISO's Market subregions: OTP, NSP, GRE, ALTW, MP",
+      "began": "2007-09-18",
+      "began_time": "05:15",
+      "cause": "equipment",
+      "customers": 11175,
+      "demand_mw": 8000,
+      "demand_text": "8,000-10,000",
+      "event_type": "Electrical System Separation/Load Shedding/ Implemented Emergency Alert/ Severe Storms",
+      "id": "oe417-20070918-f5bc46",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-09-18",
+      "restored_time": "00:00",
+      "states": [
+        "MN",
+        "ND",
+        "SD",
+        "WI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southwest Michigan",
+      "began": "2007-09-24",
+      "began_time": "13:38",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 320,
+      "event_type": "Unit Tripped",
+      "id": "oe417-20070924-0de664",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-09-24",
+      "restored_time": "16:26",
+      "states": [
+        "MI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Western Washington",
+      "began": "2007-10-18",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": 160000,
+      "demand_mw": null,
+      "event_type": "High Winds",
+      "id": "oe417-20071018-faa331",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-10-22",
+      "restored_time": "11:36",
+      "states": [
+        "WA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southern California",
+      "began": "2007-10-22",
+      "began_time": "14:05",
+      "cause": "weather",
+      "customers": 300000,
+      "demand_mw": 700,
+      "event_type": "Brush Fire/Load Shedding",
+      "id": "oe417-20071022-204d3f",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-10-22",
+      "restored_time": "14:22",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southern California",
+      "began": "2007-10-22",
+      "began_time": "14:01",
+      "cause": "weather",
+      "customers": 90323,
+      "demand_mw": 451,
+      "event_type": "Brush Fire/Load Shedding/Implemented Emergency Alert",
+      "id": "oe417-20071022-23dcc1",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-10-22",
+      "restored_time": "14:22",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "San Diego County, California",
+      "began": "2007-10-22",
+      "began_time": "14:06",
+      "cause": "weather",
+      "customers": 68780,
+      "demand_mw": 199,
+      "event_type": "Brush Fire/Load Shedding",
+      "id": "oe417-20071022-380411",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-10-22",
+      "restored_time": "14:43",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Riverside, California",
+      "began": "2007-10-26",
+      "began_time": "06:44",
+      "cause": "demand",
+      "customers": 104000,
+      "demand_mw": 240,
+      "event_type": "Load Shedding",
+      "id": "oe417-20071026-16cac5",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-10-26",
+      "restored_time": "10:43",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Southern Califonia",
+      "began": "2007-10-26",
+      "began_time": "06:44",
+      "cause": "weather",
+      "customers": 20345,
+      "demand_mw": 280,
+      "event_type": "Brush Fire/Load Shedding",
+      "id": "oe417-20071026-62a196",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2007-10-26",
+      "restored_time": "10:46",
+      "states": [
+        "CA"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Eastern Massachusetts, Rhode Island, Cape Cod",
+      "began": "2007-11-03",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 62843,
+      "demand_mw": 100,
+      "event_type": "Tropical Storm",
+      "id": "oe417-20071103-8f6de0",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2007-11-04",
+      "restored_time": "06:00",
+      "states": [
+        "MA",
+        "RI"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "State of Maine",
+      "began": "2007-12-01",
+      "began_time": "18:04",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Voltage Reduction/Made Public Appeal/Fuel Deficiency",
+      "id": "oe417-20071201-dadb6e",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2007-12-02",
+      "restored_time": "22:00",
+      "states": [
+        "ME"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2007-12-04",
+      "began_time": "14:16",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20071204-87d55a",
+      "nerc": "PR",
+      "outage": false,
+      "restored": "2007-12-04",
+      "restored_time": "17:53",
+      "states": [
+        "PR"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Tulsa, Oklahoma",
+      "began": "2007-12-10",
+      "began_time": "03:08",
+      "cause": "weather",
+      "customers": 256663,
+      "demand_mw": null,
+      "event_type": "Ice Storm",
+      "id": "oe417-20071210-b71b9f",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2007-12-19",
+      "restored_time": "08:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Island of Puerto Rico",
+      "began": "2007-12-11",
+      "began_time": "20:57",
+      "cause": "demand",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Voltage Reduction",
+      "id": "oe417-20071211-aef1b2",
+      "nerc": "PR",
+      "outage": false,
+      "restored": "2007-12-11",
+      "restored_time": "21:22",
+      "states": [
+        "PR"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Eastern half of the State of Kansas",
+      "began": "2007-12-11",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 95000,
+      "demand_mw": 500,
+      "event_type": "Ice Storm",
+      "id": "oe417-20071211-d98597",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2007-12-20",
+      "restored_time": "15:30",
+      "states": [
+        "KS"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "The Entire ComEd Service Territory",
+      "began": "2007-12-23",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 237000,
+      "demand_mw": null,
+      "event_type": "Severe Storm",
+      "id": "oe417-20071223-5d63da",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-12-23",
+      "restored_time": "21:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2007
+    },
+    {
+      "area": "Lower 2/3 of Michigan Lower Peninsula",
+      "began": "2007-12-23",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": 134288,
+      "demand_mw": 50,
+      "event_type": "Winter Storm",
+      "id": "oe417-20071223-ecbe8c",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2007-12-25",
+      "restored_time": "18:07",
+      "states": [
+        "MI"
+      ],
+      "year": 2007
+    }
+  ],
+  "source": {
+    "file": "2007_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "46737ce27589a2b1b05e20b1b390e4492793d9d3c95e4c8fc549337606a688a2"
+  },
+  "year": 2007
+}

@@ -2,6 +2,7 @@
 // names the version of the card it was made on, and the server refuses it (409) when the card has changed since.
 import type { Incident, IncidentInput } from "@oo/schema";
 import type { QueueEntry } from "../shared/input.ts";
+import type { OfficialCard } from "../shared/official.ts";
 import type { FormReference } from "./form.ts";
 
 export class ApiError extends Error {
@@ -71,3 +72,8 @@ export const getIncident = (id: string) => call<{ incident: Incident; version: s
 export const correctIncident = (id: string, input: IncidentInput, fix: { version: string; seconds: number; source?: string; note?: string }) =>
   call<{ changed: string[] }>(`/api/incidents/${encodeURIComponent(id)}`, { method: "PUT", body: JSON.stringify({ input, ...fix }) });
 export const retractIncident = (id: string, reason: string, fix: { version: string; seconds: number; source?: string }) => call<void>(`/api/incidents/${encodeURIComponent(id)}/retract`, post({ reason, ...fix }));
+
+/** DOE's reports (T5.4): the undecided candidates or the linked pairs. */
+export const getOfficial = (which: "candidates" | "linked") => call<OfficialCard[]>(`/api/official/${which}`);
+/** Links a DOE event to a published incident, or dismisses the pair (or unlinks a linked one). */
+export const decideOfficial = (event: string, id: string, decision: "link" | "dismiss", seconds: number) => call<void>("/api/official/decide", post({ event, id, decision, seconds }));

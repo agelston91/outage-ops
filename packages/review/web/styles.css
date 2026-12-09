@@ -385,3 +385,30 @@ kbd {
   border: 1px solid var(--line);
   border-radius: 4px;
 }
+
+/* DOE reports (T5.4): DOE's row beside our incident. */
+.doe-pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: 1rem 2rem;
+}
+
+.doe-pair h3 {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0;
+}
+
+.facts dt {
+  font-weight: 600;
+}
+
+.facts dd {
+  margin: 0;
+}

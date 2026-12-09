@@ -983,6 +983,36 @@ a.button-secondary {
   }
 }
 
+/* DOE reports (T5.4): the badge in the map's key, the popup, and the year pages' wide table. */
+.official-swatch {
+  display: inline-block;
+  padding: 0 0.3rem;
+  border: 2px solid #1f2937;
+  background: #ffffff;
+  color: #1f2937;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.oo-doe ul {
+  margin: 0.25rem 0;
+  padding-left: 1.1rem;
+}
+
+.oo-doe-credit {
+  font-size: 0.75rem;
+  color: #4b5563;
+}
+
+.official-year .official-table {
+  font-size: 0.875rem;
+}
+
+.doe-facts {
+  margin-bottom: 1rem;
+}
+
 /* The monthly pages (T5.1). */
 .month-list {
   padding: 0;

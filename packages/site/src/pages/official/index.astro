@@ -1,0 +1,72 @@
+---
+// /official/ (T5.4): what DOE's reports are, the years with their counts, the CSV, how the links to our incidents
+// are made, and why DOE's counts differ from ours. The map layer's text alternative. Every DOE string is escaped.
+import Base from "../../layouts/Base.astro";
+import { officialData } from "../../lib/data.ts";
+import { formatCount } from "../../lib/format.ts";
+import { DOE_URL, officialCredit, yearSpan, yearSummaries } from "../../lib/official.ts";
+import { href } from "../../lib/url.ts";
+
+const data = officialData();
+const years = data ? yearSummaries(data) : [];
+const credit = data ? officialCredit(data) : "";
+const total = years.reduce((n, y) => n + y.events, 0);
+---
+
+<Base title="DOE reports" description="The U.S. Department of Energy's reports of major power disturbances (Form DOE-417), with links to the news outages they cover.">
+  <div class="page prose official-page">
+    <h1>DOE reports</h1>
+    <p class="lede">
+      Utilities in the United States must report major power disturbances to the U.S. Department of Energy on Form
+      DOE-417. DOE publishes a summary of them for each year. This site shows them beside the news outages, and links
+      the two where a person has checked that a news outage was DOE's event or part of it.
+    </p>
+    {
+      data ? (
+        <>
+          <p class="notice" data-testid="official-credit">{credit}</p>
+          <h2 id="years">Years</h2>
+          <table class="official-years">
+            <thead>
+              <tr><th scope="col">Year</th><th scope="col" class="count">Reports</th><th scope="col" class="count">Outages</th><th scope="col" class="count">Linked to our incidents</th></tr>
+            </thead>
+            <tbody>
+              {years.map((y) => (
+                <tr data-year={y.year}>
+                  <th scope="row"><a href={href(`official/${y.year}/`)}>{y.year}</a></th>
+                  <td class="count">{formatCount(y.events)}</td>
+                  <td class="count">{formatCount(y.outages)}</td>
+                  <td class="count">{formatCount(y.linked)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h2 id="download">Download</h2>
+          <p>
+            <a href={href("data/official/oe417.csv")} download>oe417.csv</a>: all {formatCount(total)} reports of {yearSpan(data.years)}, one row each, with our
+            states, cause and whether it was an outage, and the ids of the incidents linked to it.
+          </p>
+          <p class="hint">{credit}</p>
+        </>
+      ) : (
+        <p>This build has no DOE reports.</p>
+      )
+    }
+    <h2 id="links">How the links are made</h2>
+    <p>
+      For every outage DOE reports in a state, the review desk proposes our published incidents in that state from a
+      day before to two days after it began, whose cause the event type allows. A person decides each pair: a link
+      means the news outage was DOE's event or part of it. An event may link to several incidents, and an incident to
+      several events. Nothing in an incident changes, and the reports never count in our totals, the scoreboard or the
+      downloads of outages.
+    </p>
+    <h2 id="counts">Why DOE's counts differ from ours</h2>
+    <ul>
+      <li>DOE's reports are only the major disturbances utilities must report, mostly those that cut power to 50,000 customers or more, or a large load. Most news outages are smaller.</li>
+      <li>DOE counts every customer affected during the event; a news report usually gives the most out at one time.</li>
+      <li>DOE places an event by state and county, not by town: on the map, a badge sits at the state.</li>
+      <li>DOE's event types are its own. We read each as a cause (severe weather as weather, a transmission interruption as equipment), which may not be the news report's cause.</li>
+    </ul>
+    <p class="hint">DOE's files: <a href={DOE_URL}>doe417.pnnl.gov</a>. Not endorsed by DOE.</p>
+  </div>
+</Base>

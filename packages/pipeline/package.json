@@ -24,7 +24,10 @@
     "./geo/gazetteer": "./src/geo/gazetteer.ts",
     "./geo/geocode": "./src/geo/geocode.ts",
     "./intake/config": "./src/intake/config.ts",
-    "./intake/http": "./src/intake/http.ts"
+    "./intake/http": "./src/intake/http.ts",
+    "./build/official": "./src/build/official.ts",
+    "./official/decisions": "./src/official/decisions.ts",
+    "./official/match": "./src/official/match.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.16.0",

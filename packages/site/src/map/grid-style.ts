@@ -3,7 +3,7 @@
 import type { LayerSpecification } from "maplibre-gl";
 import { formatDate } from "../lib/format.ts";
 import { escapeHtml } from "./escape.ts";
-import { LAYERS, SOURCE_ID } from "./layers.ts";
+import { LAYERS, OFFICIAL_LAYER_IDS, OFFICIAL_SOURCE, SOURCE_ID } from "./layers.ts";
 
 export const GRID_SOURCE = "grid";
 /** tippecanoe's layer name (-l power). */
@@ -65,10 +65,11 @@ export function gridLayers(): LayerSpecification[] {
  * clusters (T5.4's badges go above the grid too). Symbol layers of our own sources never count as the basemap's.
  */
 export function gridBeforeLayer(layers: readonly { id: string; type: string; source?: unknown }[]): string | undefined {
-  const ours = new Set<unknown>([SOURCE_ID, GRID_SOURCE]);
+  const ours = new Set<unknown>([SOURCE_ID, GRID_SOURCE, OFFICIAL_SOURCE]);
   const label = layers.find((l) => l.type === "symbol" && !ours.has(l.source));
   if (label) return label.id;
-  return layers.find((l) => l.id === LAYERS.clusters)?.id;
+  // Below DOE's badges when they are on the map already, so they draw above the grid whichever came first.
+  return layers.find((l) => l.id === OFFICIAL_LAYER_IDS.badges)?.id ?? layers.find((l) => l.id === LAYERS.clusters)?.id;
 }
 
 /** The ODbL credit the attribution and the key show while the layer is on, with the grid's date. Markup is escaped. */

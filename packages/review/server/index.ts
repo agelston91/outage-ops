@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import type { Context } from "hono";
-import { CAUSES, REJECT_REASONS } from "@oo/schema";
+import { CAUSES, ID_PATTERN, OE417_ID_PATTERN, REJECT_REASONS } from "@oo/schema";
 import { loadReference } from "@oo/schema";
 import type { IncidentInput, QueueItem, RejectReason } from "@oo/schema";
 import { loadGazetteer } from "@oo/pipeline/geo/gazetteer";
@@ -227,6 +227,18 @@ export function makeApp(store: Store, opts: AppOptions): Hono {
 
   // The whole queue in the desk's order; the page shows one view of it at a time.
   app.get("/api/queue", async (c) => c.json(await store.list()));
+
+  // DOE's reports (T5.4): candidates and linked pairs, and a reviewer's link or dismiss.
+  app.get("/api/official/candidates", async (c) => c.json(await store.official("candidates")));
+  app.get("/api/official/linked", async (c) => c.json(await store.official("linked")));
+  app.post("/api/official/decide", async (c) => {
+    const body = await bodyOf(c);
+    if (typeof body.event !== "string" || !OE417_ID_PATTERN.test(body.event)) throw new StoreError(400, "event is a DOE report's id (oe417-YYYYMMDD-xxxxxx)");
+    if (typeof body.id !== "string" || !ID_PATTERN.test(body.id)) throw new StoreError(400, "id is a published incident's id");
+    if (body.decision !== "link" && body.decision !== "dismiss") throw new StoreError(400, "decision is link or dismiss");
+    await store.decideOfficial(body.event, body.id, body.decision, opts.reviewer, secondsOf(body.seconds));
+    return c.body(null, 204);
+  });
 
   app.post("/api/queue/reject", async (c) => {
     const body = await bodyOf(c);

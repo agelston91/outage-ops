@@ -1,0 +1,2731 @@
+{
+  "events": [
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "Tennessee",
+      "began": "2015-01-07",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150107-19096f",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2015-01-08",
+      "restored_time": "08:35",
+      "states": [
+        "TN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "Tennessee, Kentucky, Virginia, North Carolina, Georgia, Alabama, Missouri",
+      "began": "2015-01-07",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150107-f04629",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2015-01-08",
+      "restored_time": "08:35",
+      "states": [
+        "TN",
+        "KY",
+        "VA",
+        "NC",
+        "GA",
+        "AL",
+        "MO"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Portland, Oregon",
+      "began": "2015-01-22",
+      "began_time": "04:24",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150122-50b046",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-01-22",
+      "restored_time": "05:55",
+      "states": [
+        "OR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Cave Junction, Oregon",
+      "began": "2015-01-26",
+      "began_time": "14:39",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150126-857a0f",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-01-26",
+      "restored_time": "14:40",
+      "states": [
+        "OR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Kountze, Texas",
+      "began": "2015-01-27",
+      "began_time": "10:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20150127-298655",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2015-01-27",
+      "restored_time": "10:31",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Weber County, Utah",
+      "began": "2015-02-01",
+      "began_time": "11:24",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150201-ee9da6",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-02-01",
+      "restored_time": "11:44",
+      "states": [
+        "UT"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Conroe, Texas",
+      "began": "2015-02-02",
+      "began_time": "09:40",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Sabotage",
+      "id": "oe417-20150202-6eeed2",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2015-02-02",
+      "restored_time": "09:41",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Vollmers, California",
+      "began": "2015-02-04",
+      "began_time": "11:55",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150204-8fd49b",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-02-04",
+      "restored_time": "11:56",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Dunismuir, California",
+      "began": "2015-02-05",
+      "began_time": "11:20",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150205-34858f",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-02-05",
+      "restored_time": "11:21",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Cameron, Arizona",
+      "began": "2015-02-05",
+      "began_time": "08:15",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150205-7b38ad",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-02-05",
+      "restored_time": "08:17",
+      "states": [
+        "AZ"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Northern California",
+      "began": "2015-02-06",
+      "began_time": "20:58",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Wind",
+      "id": "oe417-20150206-ee6770",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Colorado Springs, Colorado",
+      "began": "2015-02-09",
+      "began_time": "11:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Sabotage",
+      "id": "oe417-20150209-04e843",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-02-09",
+      "restored_time": "13:15",
+      "states": [
+        "CO"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Northern/North Eastern, Georgia",
+      "began": "2015-02-16",
+      "began_time": "21:41",
+      "cause": "weather",
+      "customers": 186035,
+      "demand_mw": 620,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150216-58a446",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-02-18",
+      "restored_time": "07:00",
+      "states": [
+        "GA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Tennessee, Kentucky, Virginia, North Carolina, Georgia, Alabama, Missouri",
+      "began": "2015-02-16",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 67189,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150216-c91030",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-02-18",
+      "restored_time": "14:00",
+      "states": [
+        "TN",
+        "KY",
+        "VA",
+        "NC",
+        "GA",
+        "AL",
+        "MO"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "North Carolina, South Carolina",
+      "began": "2015-02-17",
+      "began_time": "09:00",
+      "cause": "weather",
+      "customers": 52000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150217-41242d",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-02-18",
+      "restored_time": "23:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Prescott Valley, Arizona",
+      "began": "2015-02-17",
+      "began_time": "06:20",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150217-c919cf",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-02-17",
+      "restored_time": "07:30",
+      "states": [
+        "AZ"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "North Carolina, South Carolina",
+      "began": "2015-02-17",
+      "began_time": "02:12",
+      "cause": "weather",
+      "customers": 68000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150217-ef7e0b",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-02-18",
+      "restored_time": "16:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "Tennessee, Kentucky, Virginia, North Carolina, Georgia, Alabama, Missouri",
+      "began": "2015-02-18",
+      "began_time": "15:00",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150218-670843",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2015-02-20",
+      "restored_time": "09:00",
+      "states": [
+        "TN",
+        "KY",
+        "VA",
+        "NC",
+        "GA",
+        "AL",
+        "MO"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Winslow, Arizona",
+      "began": "2015-02-19",
+      "began_time": "14:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150219-95fa66",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-02-19",
+      "restored_time": "15:20",
+      "states": [
+        "AZ"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "System-wide voltage reductions of 3 percent or more",
+      "area": "North Carolina, South Carolina",
+      "began": "2015-02-20",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150220-8e9a82",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2015-02-20",
+      "restored_time": "10:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Fentress County, Tennessee",
+      "began": "2015-02-21",
+      "began_time": "08:34",
+      "cause": "weather",
+      "customers": 50000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150221-d85e3e",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-02-21",
+      "restored_time": "12:45",
+      "states": [
+        "TN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "North Carolina, South Carolina",
+      "began": "2015-02-26",
+      "began_time": "03:12",
+      "cause": "weather",
+      "customers": 124000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150226-3f6966",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-02-26",
+      "restored_time": "20:00",
+      "states": [
+        "NC",
+        "SC"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "North Carolina",
+      "began": "2015-02-26",
+      "began_time": "03:30",
+      "cause": "weather",
+      "customers": 103776,
+      "demand_mw": 400,
+      "event_type": "Severe Weather - Winter",
+      "id": "oe417-20150226-a7bd5a",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-02-27",
+      "restored_time": "12:00",
+      "states": [
+        "NC"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Johnson City , Tennessee",
+      "began": "2015-03-04",
+      "began_time": "09:05",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150304-c69b89",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2015-03-04",
+      "restored_time": "14:15",
+      "states": [
+        "TN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Washington",
+      "began": "2015-03-09",
+      "began_time": "23:50",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150309-8ddbff",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-03-10",
+      "restored_time": "10:53",
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Greater Portland & Salem , Oregon",
+      "began": "2015-03-15",
+      "began_time": "15:30",
+      "cause": "weather",
+      "customers": 71000,
+      "demand_mw": 210,
+      "event_type": "Severe Weather - Wind",
+      "id": "oe417-20150315-48bc81",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-03-15",
+      "restored_time": "19:00",
+      "states": [
+        "OR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Winona , Minnesota",
+      "began": "2015-03-16",
+      "began_time": "07:31",
+      "cause": "vandalism",
+      "customers": 5941,
+      "demand_mw": 20,
+      "event_type": "Sabotage",
+      "id": "oe417-20150316-55c0bb",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2015-03-16",
+      "restored_time": "10:06",
+      "states": [
+        "MN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Southwest Kansas",
+      "began": "2015-03-19",
+      "began_time": "18:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150319-023dbe",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2015-03-19",
+      "restored_time": "21:37",
+      "states": [
+        "KS"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "West Virginia",
+      "began": "2015-03-22",
+      "began_time": "16:25",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 24,
+      "event_type": "Vandalism",
+      "id": "oe417-20150322-358094",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-03-22",
+      "restored_time": "16:26",
+      "states": [
+        "WV"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "Contra Costa County, California",
+      "began": "2015-03-26",
+      "began_time": "15:21",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 15,
+      "event_type": "System Operations",
+      "id": "oe417-20150326-c2f1ae",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-03-26",
+      "restored_time": "16:59",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "California",
+      "began": "2015-03-29",
+      "began_time": "04:26",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150329-55fc88",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-03-29",
+      "restored_time": "09:21",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "San Juan County, Utah",
+      "began": "2015-04-01",
+      "began_time": "18:25",
+      "cause": "vandalism",
+      "customers": 37,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150401-6590ad",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-04-01",
+      "restored_time": "18:26",
+      "states": [
+        "UT"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "San Juan County, Utah",
+      "began": "2015-04-02",
+      "began_time": "07:04",
+      "cause": "vandalism",
+      "customers": 5763,
+      "demand_mw": 6,
+      "event_type": "Vandalism",
+      "id": "oe417-20150402-3bee38",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-04-02",
+      "restored_time": "08:57",
+      "states": [
+        "UT"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Harvey, Reno, and Sedgwick Counties, Kansas",
+      "began": "2015-04-03",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": null,
+      "event_type": "Severe Weather - Thunderstorms",
+      "id": "oe417-20150403-815ea3",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2015-04-03",
+      "restored_time": "07:48",
+      "states": [
+        "KS"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Butte County, California",
+      "began": "2015-04-06",
+      "began_time": "08:12",
+      "cause": "equipment",
+      "customers": 80000,
+      "demand_mw": null,
+      "event_type": "System Operations",
+      "id": "oe417-20150406-0d548c",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-04-06",
+      "restored_time": "12:08",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "California",
+      "began": "2015-04-07",
+      "began_time": "15:34",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20150407-a089b4",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-04-07",
+      "restored_time": "15:46",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "Unknown",
+      "began": "2015-04-07",
+      "began_time": "12:30",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "System Operations",
+      "id": "oe417-20150407-d07fe8",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-04-07",
+      "restored_time": "17:34",
+      "states": [],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "Canada",
+      "began": "2015-04-17",
+      "began_time": "09:16",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 9300,
+      "event_type": "System Operations",
+      "id": "oe417-20150417-13bcd3",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-04-17",
+      "restored_time": "11:00",
+      "states": [],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Houston, Texas",
+      "began": "2015-04-17",
+      "began_time": "21:30",
+      "cause": "weather",
+      "customers": 280982,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150417-ec28a5",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2015-04-19",
+      "restored_time": "23:50",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Dallas, Fort Worth, Texas",
+      "began": "2015-04-18",
+      "began_time": "21:00",
+      "cause": "weather",
+      "customers": 89000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150418-dafe34",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2015-04-21",
+      "restored_time": "04:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Dallas, Fort Worth, Texas",
+      "began": "2015-04-24",
+      "began_time": "19:10",
+      "cause": "weather",
+      "customers": 57000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150424-aa0c1b",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2015-04-26",
+      "restored_time": "16:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Louisiana and Texas",
+      "began": "2015-04-27",
+      "began_time": "10:30",
+      "cause": "weather",
+      "customers": 199000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150427-66dfde",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-04-28",
+      "restored_time": "18:45",
+      "states": [
+        "LA",
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Franklin County, Tennessee",
+      "began": "2015-05-02",
+      "began_time": "22:51",
+      "cause": "vandalism",
+      "customers": 215,
+      "demand_mw": 1,
+      "event_type": "Vandalism",
+      "id": "oe417-20150502-f35940",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-05-03",
+      "restored_time": "00:26",
+      "states": [
+        "TN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Salt Lake County, Utah",
+      "began": "2015-05-04",
+      "began_time": "15:25",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150504-70c5ec",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-05-04",
+      "restored_time": "15:26",
+      "states": [
+        "UT"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Shasta County, California",
+      "began": "2015-05-11",
+      "began_time": "08:32",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20150511-0afca0",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-05-11",
+      "restored_time": "08:33",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Coahoma County, Mississippi",
+      "began": "2015-05-12",
+      "began_time": "00:40",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20150512-f28c2c",
+      "nerc": "SERC",
+      "outage": false,
+      "restored": "2015-05-12",
+      "restored_time": "00:45",
+      "states": [
+        "MS"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "Washington",
+      "began": "2015-05-18",
+      "began_time": "15:28",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 275,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150518-7cbfaa",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-05-18",
+      "restored_time": "15:47",
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas",
+      "began": "2015-05-25",
+      "began_time": "20:30",
+      "cause": "weather",
+      "customers": 57531,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150525-0da217",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2015-05-26",
+      "restored_time": "18:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "North Texas",
+      "began": "2015-05-25",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 454000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150525-400869",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2015-05-29",
+      "restored_time": "07:15",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas, Louisiana, Arkansas",
+      "began": "2015-05-25",
+      "began_time": "20:30",
+      "cause": "weather",
+      "customers": 57351,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150525-69b78f",
+      "nerc": "SPP",
+      "outage": true,
+      "states": [
+        "TX",
+        "LA",
+        "AR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Fort Bend County, & Harris County ,Texas",
+      "began": "2015-05-25",
+      "began_time": "22:45",
+      "cause": "weather",
+      "customers": 61000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150525-afe995",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2015-05-28",
+      "restored_time": "01:25",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas, Louisiana, Arkansas, Mississippi",
+      "began": "2015-05-26",
+      "began_time": "05:30",
+      "cause": "weather",
+      "customers": 78515,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150526-cb5d85",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-05-27",
+      "restored_time": "19:00",
+      "states": [
+        "TX",
+        "LA",
+        "AR",
+        "MS"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "California",
+      "began": "2015-06-01",
+      "began_time": "19:19",
+      "cause": "equipment",
+      "customers": 484,
+      "demand_mw": 5,
+      "event_type": "System Operations",
+      "id": "oe417-20150601-92c59e",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-06-02",
+      "restored_time": "08:36",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Daviess County, Kentucky",
+      "began": "2015-06-01",
+      "began_time": "00:27",
+      "cause": "vandalism",
+      "customers": 110,
+      "demand_mw": 2,
+      "event_type": "Vandalism",
+      "id": "oe417-20150601-ef2060",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-06-01",
+      "restored_time": "02:15",
+      "states": [
+        "KY"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "California",
+      "began": "2015-06-02",
+      "began_time": "18:58",
+      "cause": "equipment",
+      "customers": 727,
+      "demand_mw": 5,
+      "event_type": "System Operations",
+      "id": "oe417-20150602-d4725b",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-06-02",
+      "restored_time": "19:24",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "Texas",
+      "began": "2015-06-03",
+      "began_time": "15:00",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "System Operations",
+      "id": "oe417-20150603-2548dc",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2015-06-05",
+      "restored_time": "17:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident System-wide voltage reductions of 3 percent or more",
+      "area": "Shelby County, Tennessee",
+      "began": "2015-06-07",
+      "began_time": "13:54",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 926,
+      "event_type": "System Operations",
+      "id": "oe417-20150607-6b93b3",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-06-07",
+      "restored_time": "14:13",
+      "states": [
+        "TN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "Tennessee",
+      "began": "2015-06-07",
+      "began_time": "13:52",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "System Operations",
+      "id": "oe417-20150607-815db5",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-06-07",
+      "restored_time": "14:13",
+      "states": [
+        "TN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "Merced County, California",
+      "began": "2015-06-08",
+      "began_time": "00:00",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 176,
+      "event_type": "System Operations",
+      "id": "oe417-20150608-55e38c",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Solano County, California",
+      "began": "2015-06-20",
+      "began_time": "13:52",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150620-cf3b28",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-06-20",
+      "restored_time": "15:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Connecticut, Maine, Massachusetts, New Hampshire, Rhode Island, Vermont",
+      "began": "2015-06-23",
+      "began_time": "18:30",
+      "cause": "weather",
+      "customers": 62442,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150623-3cef0f",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2015-06-24",
+      "restored_time": "05:00",
+      "states": [
+        "CT",
+        "ME",
+        "MA",
+        "NH",
+        "RI",
+        "VT"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Delaware County, PA; Chester County, PA",
+      "began": "2015-06-23",
+      "began_time": "17:30",
+      "cause": "weather",
+      "customers": 200000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150623-663e67",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-06-23",
+      "restored_time": "19:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Gloucester County, Burlington County, Atlantic County, Cape May County, New Jersey",
+      "began": "2015-06-23",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 263000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150623-7300e1",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-06-30",
+      "restored_time": "18:00",
+      "states": [
+        "NJ"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Load shedding of 100 Megawatts or more implemented under emergency operational policy Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "New Jersey",
+      "began": "2015-06-23",
+      "began_time": "18:18",
+      "cause": "equipment",
+      "customers": 156338,
+      "demand_mw": 198,
+      "event_type": "System Operations",
+      "id": "oe417-20150623-c9469e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-06-23",
+      "restored_time": "20:30",
+      "states": [
+        "NJ"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "New Castle County, Delaware",
+      "began": "2015-06-23",
+      "began_time": "17:06",
+      "cause": "weather",
+      "customers": 65000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150623-eb024b",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-06-26",
+      "restored_time": "16:00",
+      "states": [
+        "DE"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "New Jersey",
+      "began": "2015-06-23",
+      "began_time": "18:26",
+      "cause": "weather",
+      "customers": 73000,
+      "demand_mw": 90,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150623-ed795c",
+      "nerc": "NPCC",
+      "outage": true,
+      "states": [
+        "NJ"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Kansas",
+      "began": "2015-06-26",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 110000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150626-6fef5a",
+      "nerc": "SPP",
+      "outage": true,
+      "states": [
+        "KS"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Wayne County, Michigan",
+      "began": "2015-06-27",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 68000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150627-462ee3",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-06-30",
+      "restored_time": "17:18",
+      "states": [
+        "MI"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "Washington",
+      "began": "2015-06-29",
+      "began_time": "19:21",
+      "cause": "weather",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150629-94a9d8",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-06-29",
+      "restored_time": "19:42",
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "California",
+      "began": "2015-06-30",
+      "began_time": "14:00",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150630-c1b416",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-06-30",
+      "restored_time": "21:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "California",
+      "began": "2015-06-30",
+      "began_time": "10:50",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150630-cb4f82",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-07-01",
+      "restored_time": "21:00",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "Texas",
+      "began": "2015-07-03",
+      "began_time": "17:17",
+      "cause": "equipment",
+      "customers": 30000,
+      "demand_mw": 350,
+      "event_type": "System Operations",
+      "id": "oe417-20150703-7f2bbd",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2015-07-03",
+      "restored_time": "23:30",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Butte County, California",
+      "began": "2015-07-03",
+      "began_time": "08:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20150703-cc7de4",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-07-03",
+      "restored_time": "14:30",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Ohio, Kentucky",
+      "began": "2015-07-13",
+      "began_time": "14:14",
+      "cause": "weather",
+      "customers": 68339,
+      "demand_mw": 480,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150713-345a3c",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-07-16",
+      "restored_time": "06:00",
+      "states": [
+        "OH",
+        "KY"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Virginia",
+      "began": "2015-07-13",
+      "began_time": "19:40",
+      "cause": "weather",
+      "customers": 52739,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150713-f25bb4",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-07-15",
+      "restored_time": "12:15",
+      "states": [
+        "VA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "Arkansas",
+      "began": "2015-07-14",
+      "began_time": "15:29",
+      "cause": "weather",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150714-545f29",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2015-07-15",
+      "restored_time": "11:55",
+      "states": [
+        "AR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Alabama",
+      "began": "2015-07-14",
+      "began_time": "20:00",
+      "cause": "weather",
+      "customers": 111644,
+      "demand_mw": 366,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150714-9f02f2",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-07-15",
+      "restored_time": "09:23",
+      "states": [
+        "AL"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "California",
+      "began": "2015-07-15",
+      "began_time": "02:00",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 360,
+      "event_type": "System Operations",
+      "id": "oe417-20150715-6b3930",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-07-15",
+      "restored_time": "02:55",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Load shedding of 100 Megawatts or more implemented under emergency operational policy",
+      "area": "Texas",
+      "began": "2015-07-16",
+      "began_time": "16:45",
+      "cause": "equipment",
+      "customers": 17311,
+      "demand_mw": 117,
+      "event_type": "System Operations",
+      "id": "oe417-20150716-c26b08",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2015-07-16",
+      "restored_time": "17:48",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California",
+      "began": "2015-07-18",
+      "began_time": "19:59",
+      "cause": "weather",
+      "customers": 78164,
+      "demand_mw": 160,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150718-1f1cb0",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-07-18",
+      "restored_time": "22:45",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Henepin and Ramsey County, Minnesota",
+      "began": "2015-07-18",
+      "began_time": "02:00",
+      "cause": "weather",
+      "customers": 250000,
+      "demand_mw": 250,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150718-a2da26",
+      "nerc": "MRO",
+      "outage": true,
+      "restored": "2015-07-19",
+      "restored_time": "07:00",
+      "states": [
+        "MN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "California",
+      "began": "2015-07-18",
+      "began_time": "18:26",
+      "cause": "equipment",
+      "customers": 70,
+      "demand_mw": 30,
+      "event_type": "System Operations",
+      "id": "oe417-20150718-ab2c94",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-07-18",
+      "restored_time": "21:03",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Load shedding of 100 Megawatts or more implemented under emergency operational policy",
+      "area": "Washington",
+      "began": "2015-07-21",
+      "began_time": "12:47",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 200,
+      "event_type": "System Operations",
+      "id": "oe417-20150721-eef9a7",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-07-21",
+      "restored_time": "13:12",
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "California",
+      "began": "2015-07-27",
+      "began_time": "03:52",
+      "cause": "equipment",
+      "customers": 484,
+      "demand_mw": null,
+      "event_type": "System Operations",
+      "id": "oe417-20150727-8390da",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-07-27",
+      "restored_time": "04:36",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "System-wide voltage reductions of 3 percent or more",
+      "area": "Puerto Rico",
+      "began": "2015-07-28",
+      "began_time": "12:05",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 150,
+      "event_type": "System Operations",
+      "id": "oe417-20150728-d59a18",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2015-07-28",
+      "restored_time": "12:26",
+      "states": [
+        "PR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Fuel supply emergencies that could impact electric power system adequacy or reliability",
+      "area": "New York",
+      "began": "2015-07-29",
+      "began_time": "16:45",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 500,
+      "event_type": "System Operations",
+      "id": "oe417-20150729-cf277a",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2015-07-29",
+      "restored_time": "21:00",
+      "states": [
+        "NY"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "Texas",
+      "began": "2015-07-30",
+      "began_time": "09:50",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "System Operations",
+      "id": "oe417-20150730-153bd8",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2015-07-30",
+      "restored_time": "19:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Tennessee",
+      "began": "2015-07-30",
+      "began_time": "13:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20150730-b23b1b",
+      "nerc": "SERC",
+      "outage": false,
+      "states": [
+        "TN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "Washington",
+      "began": "2015-07-31",
+      "began_time": "10:55",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 9,
+      "event_type": "System Operations",
+      "id": "oe417-20150731-3261fa",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan: Emmet County; Grand Traverse County; Leelanau County; Kalkaska County; Benzie County; Manistee County; Wexford County; Missaukee County; Mecosta County;",
+      "began": "2015-08-02",
+      "began_time": "17:45",
+      "cause": "weather",
+      "customers": 162000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150802-6642a9",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-08-04",
+      "restored_time": "03:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan",
+      "began": "2015-08-03",
+      "began_time": "01:00",
+      "cause": "weather",
+      "customers": 72520,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150803-58936e",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-08-05",
+      "restored_time": "00:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Arizona: New Mexico",
+      "began": "2015-08-03",
+      "began_time": "08:27",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20150803-7af43c",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-08-04",
+      "restored_time": "01:18",
+      "states": [
+        "AZ",
+        "NM"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Illinois",
+      "began": "2015-08-03",
+      "began_time": "00:30",
+      "cause": "weather",
+      "customers": 115000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150803-7ffd52",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-08-03",
+      "restored_time": "02:00",
+      "states": [
+        "IL"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Massachusetts: Rhode Island:",
+      "began": "2015-08-04",
+      "began_time": "07:17",
+      "cause": "weather",
+      "customers": 132000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150804-635099",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2015-08-05",
+      "restored_time": "12:52",
+      "states": [
+        "MA",
+        "RI"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas: Houston;",
+      "began": "2015-08-11",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 100000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150811-fc2f51",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2015-08-13",
+      "restored_time": "04:05",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "Texas: Williamson County;",
+      "began": "2015-08-13",
+      "began_time": "15:15",
+      "cause": "unknown",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Other",
+      "id": "oe417-20150813-e7fabe",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2015-08-13",
+      "restored_time": "19:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident / Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Puerto Rico",
+      "began": "2015-08-27",
+      "began_time": "21:51",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 360,
+      "event_type": "System Operations",
+      "id": "oe417-20150827-148541",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-08-28",
+      "restored_time": "18:00",
+      "states": [
+        "PR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington: King County;",
+      "began": "2015-08-29",
+      "began_time": "13:00",
+      "cause": "weather",
+      "customers": 64000,
+      "demand_mw": 1200,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150829-02f734",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-08-31",
+      "restored_time": "07:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "King County, Skagit County, Whatcom County, Kitsap County, Pierce County, Thurston County, Island County, Washington",
+      "began": "2015-08-29",
+      "began_time": "11:00",
+      "cause": "weather",
+      "customers": 250000,
+      "demand_mw": 250,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150829-2c0ce8",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-09-04",
+      "restored_time": "15:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington",
+      "began": "2015-08-29",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 500000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150829-dc0e62",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan",
+      "began": "2015-09-03",
+      "began_time": "02:33",
+      "cause": "weather",
+      "customers": 50114,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20150903-a48e8b",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-09-03",
+      "restored_time": "06:25",
+      "states": [
+        "MI"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "New York: Dutchess County;",
+      "began": "2015-09-13",
+      "began_time": "17:56",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20150913-337de4",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2015-09-13",
+      "restored_time": "20:37",
+      "states": [
+        "NY"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Load shedding of 100 Megawatts or more implemented under emergency operational policy",
+      "area": "California",
+      "began": "2015-09-20",
+      "began_time": "13:12",
+      "cause": "equipment",
+      "customers": null,
+      "demand_mw": 150,
+      "event_type": "System Operations",
+      "id": "oe417-20150920-08e381",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-09-20",
+      "restored_time": "13:44",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Oregon",
+      "began": "2015-09-29",
+      "began_time": "15:40",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20150929-172b29",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-09-29",
+      "restored_time": "15:41",
+      "states": [
+        "OR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "Texas",
+      "began": "2015-10-13",
+      "began_time": "10:25",
+      "cause": "unknown",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Other",
+      "id": "oe417-20151013-56300b",
+      "nerc": "TRE",
+      "outage": false,
+      "restored": "2015-10-13",
+      "restored_time": "18:00",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "California",
+      "began": "2015-10-13",
+      "began_time": "16:32",
+      "cause": "unknown",
+      "customers": null,
+      "demand_mw": 41788,
+      "event_type": "Other",
+      "id": "oe417-20151013-700db9",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-10-13",
+      "restored_time": "20:39",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Utah: Emery County;",
+      "began": "2015-10-13",
+      "began_time": "06:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20151013-9de926",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-10-13",
+      "restored_time": "08:30",
+      "states": [
+        "UT"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Utah",
+      "began": "2015-10-16",
+      "began_time": "12:25",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20151016-46ec59",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-10-16",
+      "restored_time": "12:56",
+      "states": [
+        "UT"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "California: Central Coast area;",
+      "began": "2015-10-18",
+      "began_time": "07:00",
+      "cause": "weather",
+      "customers": 55677,
+      "demand_mw": 88,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151018-bb0a72",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-10-18",
+      "restored_time": "23:29",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of power grid remain(s) operational / Load shedding of 100 Megawatts or more implemented under emergency operational policy / System-wide voltage reductions of 3 percent of more / Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Puerto Rico",
+      "began": "2015-10-23",
+      "began_time": "09:42",
+      "cause": "equipment",
+      "customers": 300000,
+      "demand_mw": 500,
+      "event_type": "System Operations",
+      "id": "oe417-20151023-6c2691",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2015-10-23",
+      "restored_time": "13:26",
+      "states": [
+        "PR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Pennsylvania: Columbia County; Montour County; Northumberland County;",
+      "began": "2015-10-28",
+      "began_time": "13:38",
+      "cause": "unknown",
+      "customers": 35000,
+      "demand_mw": null,
+      "event_type": "Other",
+      "id": "oe417-20151028-790b6c",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-10-29",
+      "restored_time": "17:00",
+      "states": [
+        "PA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Oregon: Josephine County;",
+      "began": "2015-10-30",
+      "began_time": "15:00",
+      "cause": "unknown",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Other",
+      "id": "oe417-20151030-8abee0",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-10-30",
+      "restored_time": "16:00",
+      "states": [
+        "OR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas: Harris County;",
+      "began": "2015-10-31",
+      "began_time": "00:45",
+      "cause": "weather",
+      "customers": 130252,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151031-b767d9",
+      "nerc": "TRE",
+      "outage": true,
+      "restored": "2015-11-01",
+      "restored_time": "16:05",
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Ohio: Hamilton County;",
+      "began": "2015-11-01",
+      "began_time": "11:53",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20151101-6585da",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2015-11-01",
+      "restored_time": "12:00",
+      "states": [
+        "OH"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Arkansas: Hot Spring County;",
+      "began": "2015-11-02",
+      "began_time": "17:37",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 4,
+      "event_type": "Sabotage",
+      "id": "oe417-20151102-6c6974",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-11-04",
+      "restored_time": "09:00",
+      "states": [
+        "AR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Indiana: Dearborn County;",
+      "began": "2015-11-10",
+      "began_time": "12:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20151110-bf847f",
+      "nerc": "RFC",
+      "outage": false,
+      "restored": "2015-11-10",
+      "restored_time": "14:00",
+      "states": [
+        "IN"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "New York",
+      "began": "2015-11-13",
+      "began_time": "11:30",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Suspicious Activity",
+      "id": "oe417-20151113-b683cd",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2015-11-13",
+      "restored_time": "11:35",
+      "states": [
+        "NY"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington: Snohomish County;",
+      "began": "2015-11-17",
+      "began_time": "09:00",
+      "cause": "weather",
+      "customers": 89000,
+      "demand_mw": 900,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151117-656a7c",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington",
+      "began": "2015-11-17",
+      "began_time": "10:00",
+      "cause": "weather",
+      "customers": 300000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151117-7ad8c3",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington: Stevens County, Lincoln County, Adams County, Whitman County, Spokane County; Idaho: Bonner County, Kootenai County, Shoshone County, Benewah County, Idaho County;",
+      "began": "2015-11-17",
+      "began_time": "13:30",
+      "cause": "weather",
+      "customers": 182000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151117-bc1e48",
+      "nerc": "WECC",
+      "outage": true,
+      "states": [
+        "WA",
+        "ID"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan",
+      "began": "2015-11-21",
+      "began_time": "20:30",
+      "cause": "weather",
+      "customers": 60000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151121-bd391b",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-11-23",
+      "restored_time": "01:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Oklahoma",
+      "began": "2015-11-28",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 55609,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151128-fcb946",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2015-11-30",
+      "restored_time": "13:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Oklahoma",
+      "began": "2015-11-28",
+      "began_time": "06:00",
+      "cause": "weather",
+      "customers": 35000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151128-fcb946-2",
+      "nerc": "SPP",
+      "outage": true,
+      "states": [
+        "OK"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "System-wide voltage reductions of 3 percent or more",
+      "area": "Puerto Rico",
+      "began": "2015-11-29",
+      "began_time": "16:48",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20151129-df23b6",
+      "nerc": "N/A",
+      "outage": false,
+      "restored": "2015-11-29",
+      "restored_time": "18:20",
+      "states": [
+        "PR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "System-wide voltage reductions of 3 percent or more",
+      "area": "Puerto Rico",
+      "began": "2015-11-30",
+      "began_time": "06:18",
+      "cause": "equipment",
+      "customers": 86559,
+      "demand_mw": 100,
+      "event_type": "System Operations",
+      "id": "oe417-20151130-58f324",
+      "nerc": "N/A",
+      "outage": true,
+      "restored": "2015-11-30",
+      "restored_time": "21:18",
+      "states": [
+        "PR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Kansas: Thomas County;",
+      "began": "2015-12-02",
+      "began_time": "13:03",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20151202-b8105e",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2015-12-03",
+      "restored_time": "12:29",
+      "states": [
+        "KS"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "New York: Orange County, Sullivan County; Pennsylvania: Pike County;",
+      "began": "2015-12-05",
+      "began_time": "19:22",
+      "cause": "unknown",
+      "customers": 52476,
+      "demand_mw": 110,
+      "event_type": "Other",
+      "id": "oe417-20151205-3b2060",
+      "nerc": "NPCC",
+      "outage": true,
+      "restored": "2015-12-06",
+      "restored_time": "05:27",
+      "states": [
+        "NY",
+        "PA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Kansas",
+      "began": "2015-12-05",
+      "began_time": "21:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Vandalism",
+      "id": "oe417-20151205-4ecfb6",
+      "nerc": "SPP",
+      "outage": false,
+      "restored": "2015-12-05",
+      "restored_time": "22:30",
+      "states": [
+        "KS"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Nevada: Clark County;",
+      "began": "2015-12-08",
+      "began_time": "14:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20151208-2e7112",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-12-08",
+      "restored_time": "14:01",
+      "states": [
+        "NV"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Washington",
+      "began": "2015-12-09",
+      "began_time": "04:00",
+      "cause": "weather",
+      "customers": 76300,
+      "demand_mw": 115,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151209-05648e",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-12-09",
+      "restored_time": "11:00",
+      "states": [
+        "WA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "System-wide voltage reductions of 3 percent or more",
+      "area": "Puerto Rico",
+      "began": "2015-12-09",
+      "began_time": "18:06",
+      "cause": "equipment",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "System Operations",
+      "id": "oe417-20151209-f99f40",
+      "outage": false,
+      "restored": "2015-12-09",
+      "restored_time": "21:52",
+      "states": [
+        "PR"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "California: Stanislaus County;",
+      "began": "2015-12-10",
+      "began_time": "17:55",
+      "cause": "vandalism",
+      "customers": null,
+      "demand_mw": null,
+      "event_type": "Vandalism",
+      "id": "oe417-20151210-369ea8",
+      "nerc": "WECC",
+      "outage": false,
+      "restored": "2015-12-10",
+      "restored_time": "17:56",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "California: Plumas County",
+      "began": "2015-12-10",
+      "began_time": "03:53",
+      "cause": "weather",
+      "customers": 9956,
+      "demand_mw": 24,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151210-3c5755",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-12-10",
+      "restored_time": "04:08",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Uncontrolled loss of 300 Megawatts or more of firm system loads for more than 15 minutes from a single incident",
+      "area": "Missouri: New Madrid County;",
+      "began": "2015-12-10",
+      "began_time": "21:25",
+      "cause": "equipment",
+      "customers": 1,
+      "demand_mw": 400,
+      "event_type": "System Operations",
+      "id": "oe417-20151210-a44262",
+      "nerc": "SERC",
+      "outage": true,
+      "restored": "2015-12-10",
+      "restored_time": "22:30",
+      "states": [
+        "MO"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Electrical System Separation (Islanding) where part or parts of a power grid remain(s) operational",
+      "area": "California: Northern;",
+      "began": "2015-12-10",
+      "began_time": "06:01",
+      "cause": "weather",
+      "customers": 9956,
+      "demand_mw": 29,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151210-f8cae9",
+      "nerc": "WECC",
+      "outage": true,
+      "restored": "2015-12-10",
+      "restored_time": "07:13",
+      "states": [
+        "CA"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Michigan: Antrim County, Charlevoix County, Manistee County, Mecosta County, Kalkaska County, Grand Traverse County, Osceola County, Lake County, Newaygo County, Clare County, Isabella County;",
+      "began": "2015-12-24",
+      "began_time": "03:00",
+      "cause": "weather",
+      "customers": 168000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151224-068928",
+      "nerc": "RFC",
+      "outage": true,
+      "restored": "2015-12-26",
+      "restored_time": "00:00",
+      "states": [
+        "MI"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas: Oklahoma:",
+      "began": "2015-12-26",
+      "began_time": "18:00",
+      "cause": "weather",
+      "customers": 116800,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151226-da8a46",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2015-12-30",
+      "restored_time": "06:00",
+      "states": [
+        "TX",
+        "OK"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Texas",
+      "began": "2015-12-26",
+      "began_time": "19:30",
+      "cause": "weather",
+      "customers": 70000,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151226-fa84da",
+      "nerc": "TRE",
+      "outage": true,
+      "states": [
+        "TX"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Oklahoma",
+      "began": "2015-12-27",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 50500,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151227-85ef18",
+      "nerc": "SPP",
+      "outage": true,
+      "states": [
+        "OK"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Loss of electric service to more than 50,000 customers for 1 hour or more",
+      "area": "Oklahoma",
+      "began": "2015-12-27",
+      "began_time": "23:38",
+      "cause": "weather",
+      "customers": 54476,
+      "demand_mw": null,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151227-cfb11d",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2015-12-28",
+      "restored_time": "17:00",
+      "states": [
+        "OK"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Maine",
+      "began": "2015-12-29",
+      "began_time": "08:30",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20151229-8cf261",
+      "nerc": "NPCC",
+      "outage": false,
+      "restored": "2015-12-29",
+      "restored_time": "08:31",
+      "states": [
+        "ME"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Suspected Physical Attack",
+      "area": "Missouri",
+      "began": "2015-12-31",
+      "began_time": "11:00",
+      "cause": "vandalism",
+      "customers": 0,
+      "demand_mw": 0,
+      "event_type": "Sabotage",
+      "id": "oe417-20151231-0c1c34",
+      "nerc": "SERC",
+      "outage": false,
+      "states": [
+        "MO"
+      ],
+      "year": 2015
+    },
+    {
+      "alert": "Public appeal to reduce the use of electricity",
+      "area": "Oklahoma: Blaine County;",
+      "began": "2015-12-31",
+      "began_time": "17:00",
+      "cause": "weather",
+      "customers": 1500,
+      "demand_mw": 8,
+      "event_type": "Severe Weather",
+      "id": "oe417-20151231-484362",
+      "nerc": "SPP",
+      "outage": true,
+      "restored": "2015-12-31",
+      "restored_time": "21:40",
+      "states": [
+        "OK"
+      ],
+      "year": 2015
+    }
+  ],
+  "source": {
+    "file": "2015_Annual_Summary.xls",
+    "retrieved": "2026-12-04",
+    "sha256": "af1d4474cab0e14cd389b8133b5a0e5926d1acb0158d17dc2076066e8dc3f691"
+  },
+  "year": 2015
+}
