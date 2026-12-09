@@ -1,15 +1,15 @@
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { dirname, join, relative } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import { incidentPath } from "@oo/schema";
 import type { Incident, Source } from "@oo/schema";
 import { RETRY_AFTER_MS, applyArchiveLines, formatArchiveCsv, lineOf, parseArchiveCsv } from "../src/archive/overrides.ts";
-import { CAPTURE_SPACING_MS, archiveCli, archivePending, isDue } from "../src/archive/run.ts";
+import { CAPTURE_SPACING_MS, archiveCli, archivePending, isDue, parseArchiveArgs } from "../src/archive/run.ts";
 import type { WaybackHttp } from "../src/archive/run.ts";
-import { CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
+import { AvailabilityError, CaptureRefused, KeysRefused, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "../src/archive/wayback.ts";
 import { migrateCs1 } from "../src/cs1/migrate.ts";
 import { stableJson } from "../src/json.ts";
 import { listJsonFiles, validateIncidents } from "../src/validate.ts";
@@ -229,6 +229,26 @@ test("checkAvailability: only a status-200 capture counts as saved; an error, a 
   assert.deepEqual(await checkAvailability(A, answer({ archived_snapshots: {} })), { archived: false });
 
   await assert.rejects(checkAvailability(A, answer({ error: "backend unavailable", archived_snapshots: {} })), /availability API.*backend unavailable/);
+  // archive.org's own errors are an object (Archive #3 to #9, December 2026): its code and message are read and printed.
+  const refused = { archived_snapshots: {}, error: { code: "upstream_error", message: "query failed with status_code=403" } };
+  await assert.rejects(checkAvailability(A, answer(refused), { timestamp: "20240906" }), (error: unknown) => {
+    assert.ok(error instanceof AvailabilityError);
+    assert.equal(error.message, "availability API: upstream_error (query failed with status_code=403)");
+    assert.deepEqual([error.code, error.refused], ["upstream_error", true]);
+    return true;
+  });
+  const timeout = { archived_snapshots: {}, error: { code: "timeout", message: "client timeout at 5.0 seconds" } };
+  await assert.rejects(checkAvailability(A, answer(timeout)), (error: unknown) => error instanceof AvailabilityError && !error.refused && error.message === "availability API: timeout (client timeout at 5.0 seconds)");
+  const upstream500 = { archived_snapshots: {}, error: { code: "upstream_error", message: "query failed with status_code=500" } };
+  await assert.rejects(checkAvailability(A, answer(upstream500)), (error: unknown) => error instanceof AvailabilityError && !error.refused, "only a 403 is a refusal");
+  const hostile = { error: { code: "bad code\n::error::x", message: `line\u0000break ${"y".repeat(500)}` } };
+  await assert.rejects(checkAvailability(A, answer(hostile)), (error: unknown) => {
+    assert.ok(error instanceof AvailabilityError);
+    assert.equal(error.code, "unknown");
+    assert.match(error.message, /^availability API: unknown \(line break y+\)$/);
+    assert.ok(error.message.length <= 240, `${error.message.length} characters`);
+    return true;
+  });
   await assert.rejects(checkAvailability(A, answer("Service Unavailable", 503)), /availability API: HTTP 503/);
   await assert.rejects(checkAvailability(A, answer("<html>busy</html>")), /availability API: not JSON/);
   await assert.rejects(checkAvailability(A, answer({ unexpected: true })), /availability API: no archived_snapshots/);
@@ -651,6 +671,92 @@ test("a failed availability lookup is no answer: no capture, the source left for
   const failing = fakeWayback(d, { available: () => new Response("Internal Server Error", { status: 500 }) });
   await archiveCli([], { dataDir: again, env: { IA_ACCESS_KEY: "test-access", IA_SECRET_KEY: "test-secret" }, print: (l) => printed.push(l), http: failing.http, now: d.now, sleep: d.sleep });
   assert.match(printed.at(-1) ?? "", /; 1 skipped, their site refused Save Page Now or got no answer earlier in this run; tried again next run\.$/);
+});
+
+// Archive #3 to #9 (5 to 8 December 2026): the same three links led every run, the availability API answered each with
+// {"code": "upstream_error", "message": "query failed with status_code=403"}, and three of those stopped the run.
+
+const REFUSED = { archived_snapshots: {}, error: { code: "upstream_error", message: "query failed with status_code=403" } };
+const TIMED_OUT = { archived_snapshots: {}, error: { code: "timeout", message: "client timeout at 5.0 seconds" } };
+
+test("a link whose lookup archive.org refuses (upstream_error, 403) goes to Save Page Now, whose answer decides", async () => {
+  const c = clock();
+  const jammed = ["wbir.example.com", "wkyc.example.com", "tennessean.example.com"].map((host, k) => incident(`cs1-02${k}0`, `2024-0${9 - k}-06`, [{ url: `https://${host}/news/squirrel-outage-${k}` }]));
+  const after = incident("cs1-0300", "2019-01-01", [{ url: "https://katu.example.com/news/squirrel-outage" }]);
+  const dir = dataDir([...jammed, after]);
+  const refusedHosts = /wbir|wkyc|tennessean/;
+  const { http, calls } = fakeWayback(c, {
+    available: (url) => (refusedHosts.test(url) ? REFUSED : url.includes("katu") ? { archived_snapshots: { closest: { available: true, status: "200", timestamp: "20190102030405", url: "x" } } } : undefined),
+    status: (jobId) => (jobId === "job-2" ? undefined : { status: "error", status_ext: jobId === "job-1" ? "error:blocked" : "error:blocked-url", message: "This site is excluded." }),
+  });
+  const printed: string[] = [];
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep, print: (l) => printed.push(l) });
+  assert.deepEqual(
+    [report.checked, report.saved, report.blocked, report.unanswered, report.stoppedEarly],
+    [4, 2, 2, 0, false],
+    printed.join("\n"),
+  );
+  assert.equal(calls.filter((x) => x.kind === "save").length, 3, "one capture for each refused lookup, none for the copy found");
+  assert.deepEqual(jammed.map((i) => read(dir, i).sources[0]?.archive?.status), ["B", "Y", "B"]);
+  assert.equal(read(dir, after).sources[0]?.archive?.url, "https://web.archive.org/web/20190102030405/https://katu.example.com/news/squirrel-outage");
+  assert.match(printed.find((l) => l.includes("wbir")) ?? "", /^B cs1-0200 .*error:blocked.*the availability API refused the lookup: upstream_error \(query failed with status_code=403\)/);
+});
+
+test("an error from the availability API is an answer from archive.org: the source waits, its site is held off, and it never stops the run", async () => {
+  const c = clock();
+  const slowSites = [0, 1, 2, 3].map((k) => incident(`2026120${k + 1}-ee${k}0ee`, `2026-12-0${k + 1}`, [{ url: `https://slow${k}.example.com/outage` }]));
+  const sameSite = incident("20261130-ee90ee", "2026-11-30", [{ url: "https://slow3.example.com/other-outage" }]);
+  const fine = incident("20261129-ee99ee", "2026-11-29", [{ url: B }]);
+  const dir = dataDir([...slowSites, sameSite, fine]);
+  const before = files(dir);
+  const { http } = fakeWayback(c, { available: (url) => (url.includes("slow") ? TIMED_OUT : undefined) });
+  const printed: string[] = [];
+  const code = await archiveCli([], { dataDir: dir, env: { IA_ACCESS_KEY: "a", IA_SECRET_KEY: "s" }, print: (l) => printed.push(l), http, now: c.now, sleep: c.sleep });
+  assert.equal(code, 0, "a source got an answer");
+  assert.equal(printed.some((l) => l.startsWith("Stopped early")), false, printed.join("\n"));
+  assert.match(printed.join("\n"), /slow0\.example\.com\/outage: no answer \(the availability lookup failed \(availability API: timeout \(client timeout at 5\.0 seconds\)\)\); tried again next run/);
+  assert.match(printed.join("\n"), /slow3\.example\.com\/other-outage: skipped, slow3\.example\.com got an error from the availability API earlier in this run/);
+  assert.equal(read(dir, fine).sources[0]?.archive?.status, "Y");
+  const left = files(dir);
+  for (const i of [...slowSites, sameSite]) assert.equal(left[incidentPath(i).split("/").join(sep)], before[incidentPath(i).split("/").join(sep)]);
+});
+
+test("real silence still stops the run: three links in a row without any answer, an error answer between them breaking the row", async () => {
+  const c = clock();
+  const sites = [0, 1, 2, 3, 4, 5].map((k) => incident(`2026120${k + 1}-ff${k}0ff`, `2026-12-0${k + 1}`, [{ url: `https://site${k}.example.com/outage` }]));
+  const dir = dataDir(sites);
+  // Newest first: site5, site4 (an error answer), site3, site2, site1 (no answer at all), then site0.
+  const { http, calls } = fakeWayback(c, { available: (url) => (url.includes("site4") ? TIMED_OUT : new Response("Bad Gateway", { status: 502 })) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.equal(report.stoppedEarly, true);
+  assert.match(report.stopped ?? "", /isn't answering: 3 links in a row/);
+  assert.equal(report.checked, 5, "site5, site4's answer, then site3, site2 and site1");
+  assert.equal(calls.some((x) => x.url.includes("site0")), false);
+});
+
+test("--turn moves where the backlog starts, so links that keep getting no answer can't lead every run; new stories still go first", async () => {
+  const c = clock();
+  const fresh = incident("20261202-ab12ab", "2026-12-02", [{ url: "https://new.example.com/today" }]);
+  const backlog = [1, 2, 3, 4, 5, 6].map((k) => incident(`cs1-00${k}0`, `2020-0${7 - k}-01`, [{ url: `https://host${k}.example.com/story` }]));
+  const dir = dataDir([fresh, ...backlog]);
+  // Every lookup answers an error, so nothing is written and each run meets the same list.
+  const looked = async (turn: number | undefined) => {
+    const { http, calls } = fakeWayback(c, { available: () => TIMED_OUT });
+    await archivePending(dir, KEYS, { maxPerRun: 3, http, now: c.now, sleep: c.sleep, ...(turn === undefined ? {} : { turn }) });
+    return calls.filter((x) => x.kind === "available").map((x) => new URL(new URL(x.url).searchParams.get("url") as string).hostname.split(".")[0]);
+  };
+  assert.deepEqual(await looked(undefined), ["new", "host1", "host2"], "no turn: the backlog in its order");
+  assert.deepEqual(await looked(1), ["new", "host3", "host4"]);
+  assert.deepEqual(await looked(2), ["new", "host5", "host6"]);
+  assert.deepEqual(await looked(3), ["new", "host1", "host2"], "round again");
+  assert.deepEqual(await looked(5), ["new", "host5", "host6"]);
+
+  const printed: string[] = [];
+  const { http } = fakeWayback(c, { available: () => TIMED_OUT });
+  await archiveCli(["--max", "3", "--turn", "1"], { dataDir: dir, env: { IA_ACCESS_KEY: "a", IA_SECRET_KEY: "s" }, print: (l) => printed.push(l), http, now: c.now, sleep: c.sleep });
+  assert.equal(printed[0], "7 source(s) due (7 link(s)); this run tries at most 3, starting the backlog at its link 3 of 6 (turn 1).");
+  assert.throws(() => parseArchiveArgs(["--turn", "x"]), /--turn needs a whole number/);
+  assert.deepEqual(parseArchiveArgs(["--turn", "12"]), { max: 50, turn: 12 });
 });
 
 test("an N is tried again a week after its check, not before, a new story's too; B and E wait a month", async () => {

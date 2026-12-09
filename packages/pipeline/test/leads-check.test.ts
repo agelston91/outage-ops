@@ -89,8 +89,11 @@ test("a 404 with no copy is dead; a status-200 capture is archived; a 404 captur
 test("a 403 page without a copy is retry; a lookup that answers an error, a 5xx or a 429 is unanswered, the 429 busy", async () => {
   assert.deepEqual(await checkLead(LEAD, fakes(() => page("no", LEAD.url, { status: 403 })).http), { status: "retry", reason: "HTTP 403, and no copy" });
   const gone = () => page("gone", LEAD.url, { status: 404 });
-  for (const answer of [() => new Response(JSON.stringify({ error: "upstream_error" })), () => new Response("down", { status: 503 })]) {
-    assert.deepEqual(await checkLead(LEAD, fakes(gone, answer).http), { status: "unanswered", reason: "the availability API didn't answer" });
+  assert.deepEqual(await checkLead(LEAD, fakes(gone, () => new Response("down", { status: 503 })).http), { status: "unanswered", reason: "the availability API didn't answer" });
+  // archive.org's own errors (its 5-second timeout; a refused lookup) are answers from it: still nothing known.
+  for (const error of ["upstream_error", { code: "upstream_error", message: "query failed with status_code=403" }, { code: "timeout", message: "client timeout at 5.0 seconds" }]) {
+    const answer = () => new Response(JSON.stringify({ archived_snapshots: {}, error }));
+    assert.deepEqual(await checkLead(LEAD, fakes(gone, answer).http), { status: "unanswered", reason: "the availability API answered with an error", answered: true });
   }
   const busy = await checkLead(LEAD, fakes(gone, () => new Response("slow down", { status: 429 })).http);
   assert.deepEqual(busy, { status: "unanswered", reason: "the availability API answered 429", busy: true });
@@ -356,6 +359,17 @@ test("3 unanswered lookups in a row end the checks; a 429 ends them at once; one
   const states = new Map((await linesOf(one)).map((l) => [l.key, l.status]));
   assert.equal(states.has(leads[0]!.key), false);
   assert.deepEqual(leads.slice(1, 4).map((l) => states.get(l.key)), ["dead", "dead", "dead"]);
+});
+
+test("lookups the availability API answers with an error never end the checks: archive.org answered (Archive #3 to #9's jam)", async () => {
+  const dir = dataDir(0);
+  const refused = () => new Response(JSON.stringify({ archived_snapshots: {}, error: { code: "upstream_error", message: "query failed with status_code=403" } }));
+  const odd = fakes((url) => page("gone", url, { status: 404 }), refused);
+  const run = await runIntakeDetailed({ ...window, dataDir: dir }, deps(odd.http, { leads: { maxChecksPerRun: 5 } }));
+  assert.equal(run.line.leads?.checked, 5);
+  assert.equal(run.line.leads?.unanswered, 5);
+  assert.equal(run.line.leads?.stopped, "maxChecksPerRun (5)");
+  assert.equal(existsSync(leadStateFile(dir)), false, "nothing is known, so nothing is written");
 });
 
 test("L's releases today count toward the share kept for them: 2 released and a copy waiting leave 3", async () => {

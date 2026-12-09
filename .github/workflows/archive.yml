@@ -70,7 +70,9 @@ jobs:
           # The report prints links and archive.org's messages: no line of it may run as a workflow command.
           token="$(openssl rand -hex 16)"
           echo "::stop-commands::${token}"
-          npm run --silent archive -- --max "${MAX}" --max-minutes 40 2>&1 | tee archive.txt
+          # --turn: each run starts the backlog where the last one's room ended, so links that keep getting no answer
+          # can't lead every run (Archive #3 to #9 met the same three first, 5 to 8 December 2026).
+          npm run --silent archive -- --max "${MAX}" --max-minutes 40 --turn "${GITHUB_RUN_NUMBER}" 2>&1 | tee archive.txt
           status="${PIPESTATUS[0]}"
           echo "::${token}::"
           exit "${status}"

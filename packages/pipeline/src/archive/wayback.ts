@@ -29,6 +29,24 @@ export class CaptureRefused extends Error {
   }
 }
 
+/**
+ * The availability API answered, with an error in its JSON: archive.org is up, but this lookup failed. Its `code` and
+ * message are archive.org's: `timeout` ("client timeout at 5.0 seconds", its own limit, which passes) or
+ * `upstream_error` ("query failed with status_code=403"). That 403 is `refused`: archive.org refused lookups of the
+ * link, on every try (wbir.com, wkyc.com and tennessean.com in December 2026, perhaps the publishers' exclusion).
+ */
+export class AvailabilityError extends Error {
+  readonly code: string;
+  readonly detail: string;
+  readonly refused: boolean;
+  constructor(code: string, detail: string) {
+    super(`availability API: ${code}${detail ? ` (${detail})` : ""}`);
+    this.code = code;
+    this.detail = detail;
+    this.refused = code === "upstream_error" && /\bstatus_code=403\b/.test(detail);
+  }
+}
+
 let shared: HttpGet | undefined;
 /** For callers that pass no http: one polite client, with the User-Agent every intake request sends. */
 function defaultHttp(): HttpGet {
@@ -59,6 +77,14 @@ async function jsonOf(res: Response, what: string): Promise<Record<string, unkno
   return body as Record<string, unknown>;
 }
 
+/** The API's `error`, an object ({code, message}) or, once, a string: a code that looks like one, and the message cleaned and short. */
+function availabilityError(error: unknown): AvailabilityError {
+  if (typeof error === "string") return new AvailabilityError("error", clean(error)?.slice(0, 200) ?? "");
+  const e = (typeof error === "object" ? error : {}) as { code?: unknown; message?: unknown };
+  const code = typeof e.code === "string" && /^[a-z0-9_.-]{1,60}$/i.test(e.code) ? e.code : "unknown";
+  return new AvailabilityError(code, clean(e.message)?.slice(0, 200) ?? "");
+}
+
 export type Availability = {
   /** True only for a capture of the page itself (status 200), not of a 404 or a redirect. */
   archived: boolean;
@@ -70,8 +96,8 @@ export type Availability = {
 
 /**
  * The capture closest to `timestamp` (1 to 14 digits of YYYYMMDDhhmmss; the latest when absent). Only a capture with
- * status 200 counts as saved. An error field, a 5xx, a body that isn't the API's JSON or a timeout throws, so the
- * caller tries again later instead of reading a failed lookup as "never saved".
+ * status 200 counts as saved. An error field (AvailabilityError), a 5xx, a body that isn't the API's JSON or a timeout
+ * throws, so the caller doesn't read a failed lookup as "never saved".
  */
 export async function checkAvailability(url: string, http: HttpGet = defaultHttp(), opts: { timestamp?: string } = {}): Promise<Availability> {
   if (opts.timestamp !== undefined && !/^\d{1,14}$/.test(opts.timestamp)) throw new Error(`availability API: timestamp must be 1 to 14 digits (YYYYMMDDhhmmss), got "${opts.timestamp}"`);
@@ -86,7 +112,7 @@ export async function checkAvailability(url: string, http: HttpGet = defaultHttp
     throw new Error(`availability API: HTTP ${res.status}`);
   }
   const body = await jsonOf(res, "availability API");
-  if (body.error !== undefined && body.error !== null) throw new Error(`availability API: ${clean(body.error) ?? "error"}`);
+  if (body.error !== undefined && body.error !== null) throw availabilityError(body.error);
   const snapshots = body.archived_snapshots;
   if (!snapshots || typeof snapshots !== "object") throw new Error("availability API: no archived_snapshots in the answer");
   const closest = (snapshots as { closest?: Record<string, unknown> }).closest;

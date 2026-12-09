@@ -22,7 +22,7 @@ import { isMainModule } from "../main.ts";
 import { listJsonFiles } from "../validate.ts";
 import { RETRY_AFTER_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, upsertLine } from "./overrides.ts";
 import type { Archive, RunStatus } from "./overrides.ts";
-import { CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
+import { AvailabilityError, CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
 import type { CaptureStatus, IaKeys } from "./wayback.ts";
 
 /** At most 7 captures a minute (60 / 7 = 8.57 seconds apart). */
@@ -73,6 +73,8 @@ export type ArchiveOptions = {
   /** No link is started after this time (milliseconds since 1970). */
   deadline?: number;
   print?: (line: string) => void;
+  /** Where the backlog starts (rotation): the workflow's run number; 0, its own order, by default. */
+  turn?: number;
 };
 
 // isDue (overrides.ts): not checked, or never tried here (CS1's B, E and N): now. Y: never again. N once `checked` is
@@ -85,9 +87,13 @@ export type ArchiveOptions = {
  * its story from where a redirect lands (the place's own page among them).
  */
 type Due = { file: string; id: string; row?: number; index: number; url: string; title: string; place: string[]; archive?: Archive; date: string; published?: string };
+/**
+ * `none` is no answer about the page; `answered` when archive.org did answer, with an error (AvailabilityError), so it
+ * isn't silence. `note` says how an answer was reached, when it matters (a refused lookup).
+ */
 type Outcome =
-  | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean }
-  | { kind: "none"; reason: string }
+  | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean; note?: string }
+  | { kind: "none"; reason: string; answered?: true }
   | { kind: "stop"; reason: string; fatal?: boolean };
 
 const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z");
@@ -141,6 +147,22 @@ function dueSources(dataDir: string, now: number): Due[] {
 }
 
 /**
+ * The links in the order this run tries them. Never-tried new stories first, always; then the backlog (CS1's links
+ * and the retries, in dueSources' order), which turn N starts at N times the run's room for it, going round. A run
+ * tries at most maxPerRun links, so without it links that get no answer (they stay due) would lead every run: with
+ * the workflow's run number as the turn, each run starts where the last one's room ended, and no state is kept.
+ * `start` is undefined when the turn changes nothing: none given, or a backlog that fits in one run.
+ */
+function rotation(links: [string, Due[]][], turn: number, maxPerRun: number): { links: [string, Due[]][]; start?: number; backlog: number } {
+  const fresh = links.filter(([, entries]) => rank(entries[0] as Due) === 0);
+  const backlog = links.filter(([, entries]) => rank(entries[0] as Due) !== 0);
+  const room = Math.max(1, maxPerRun - fresh.length);
+  if (turn === 0 || backlog.length <= room) return { links: [...fresh, ...backlog], backlog: backlog.length };
+  const start = (turn * room) % backlog.length;
+  return { links: [...fresh, ...backlog.slice(start), ...backlog.slice(0, start)], start, backlog: backlog.length };
+}
+
+/**
  * What a capture of `url`, the story `title` names at `place`, comes to. SPN2's own trouble isn't an answer about the
  * page; some reasons stop the run. A success is a Y only when it captured the story (sameStory): one that a redirect
  * took to the front page, a section, the place's page or any page without the story's words is an N.
@@ -180,19 +202,38 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
   const groups = new Map<string, Due[]>();
   for (const d of due) groups.set(d.url, [...(groups.get(d.url) ?? []), d]);
   const report: ArchiveReport = { checked: 0, saved: 0, blocked: 0, failed: 0, unanswered: 0, skipped: 0, stoppedEarly: false, due: due.length };
-  print(`${due.length} source(s) due (${groups.size} link(s)); this run tries at most ${opts.maxPerRun}.`);
+  const { links, start, backlog } = rotation([...groups], opts.turn ?? 0, opts.maxPerRun);
+  const from = start === undefined ? "" : `, starting the backlog at its link ${start + 1} of ${backlog} (turn ${opts.turn})`;
+  print(`${due.length} source(s) due (${groups.size} link(s)); this run tries at most ${opts.maxPerRun}${from}.`);
   let lastCapture = Number.NEGATIVE_INFINITY;
 
   const tryLink = async (url: string, timestamp: string, title: string, place: string[]): Promise<Outcome> => {
+    const capture = await lookUp(url, timestamp);
+    if (capture.kind !== "capture") return capture;
+    const outcome = await captureLink(url, title, place);
+    return capture.note && outcome.kind === "answer" ? { ...outcome, note: capture.note } : outcome;
+  };
+
+  /** The availability lookup: a copy found, or go on to a capture, or no answer (the source waits). */
+  const lookUp = async (url: string, timestamp: string): Promise<Outcome | { kind: "capture"; note?: string }> => {
     try {
       const found = await checkAvailability(url, http.availability, { timestamp });
       if (found.archived && found.timestamp) return { kind: "answer", status: "Y", timestamp: found.timestamp };
+      return { kind: "capture" };
     } catch (error) {
       if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
+      // archive.org refuses lookups of this link (Archive #3 to #9, December 2026), and would on every run: no copy
+      // can be found, so Save Page Now's answer decides (its error:blocked is a B, as for any link).
+      if (error instanceof AvailabilityError && error.refused) return { kind: "capture", note: `the availability API refused the lookup: ${error.code} (${error.detail})` };
       // A failed lookup says nothing either way, and a capture now could miss the copy from the story's own date (and
       // a capture's answer stands for a week or a month, a Y's for good): the source waits for the next run.
-      return { kind: "none", reason: `the availability lookup failed (${(error as Error).message})` };
+      const reason = `the availability lookup failed (${(error as Error).message})`;
+      return error instanceof AvailabilityError ? { kind: "none", reason, answered: true } : { kind: "none", reason };
     }
+  };
+
+  /** Save Page Now: a capture, at least 8.6 seconds after the one before, and its job polled until it ends. */
+  const captureLink = async (url: string, title: string, place: string[]): Promise<Outcome> => {
     const wait = lastCapture + CAPTURE_SPACING_MS - now();
     if (wait > 0) await sleep(wait);
     lastCapture = now();
@@ -245,7 +286,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
    * one site that keeps failing can't stop every run before the rest of the backlog.
    */
   const heldOff = new Map<string, string>();
-  for (const [url, entries] of groups) {
+  for (const [url, entries] of links) {
     if (tried >= opts.maxPerRun) break;
     const ids = entries.map((e) => e.id).join(", ");
     const host = hostOf(url);
@@ -272,18 +313,25 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
       if (outcome.status === "Y") report.saved += entries.length;
       else if (outcome.status === "B") report.blocked += entries.length;
       else report.failed += entries.length;
-      print(`${outcome.status} ${ids} ${url}${archive.url ? ` -> ${archive.url}` : ` (${outcome.reason ?? "not saved"})`}`);
+      const said = archive.url ? ` -> ${archive.url}${outcome.note ? ` (${outcome.note})` : ""}` : ` (${[outcome.reason ?? "not saved", outcome.note].filter(Boolean).join("; ")})`;
+      print(`${outcome.status} ${ids} ${url}${said}`);
       continue;
     }
     report.failed += entries.length;
     report.unanswered += entries.length;
-    heldOff.set(host, "got no answer");
+    const answered = outcome.kind === "none" && outcome.answered === true;
+    heldOff.set(host, answered ? "got an error from the availability API" : "got no answer");
     print(`- ${ids} ${url}: no answer (${outcome.reason}); tried again next run`);
     if (outcome.kind === "stop") {
       report.stoppedEarly = true;
       report.stopped = outcome.reason;
       if (outcome.fatal) report.fatal = true;
       break;
+    }
+    // archive.org answered, with an error: not the silence that means the Wayback Machine is down.
+    if (answered) {
+      silent = 0;
+      continue;
     }
     if (++silent >= SILENT_IN_A_ROW) {
       report.stoppedEarly = true;
@@ -303,7 +351,7 @@ export function realHttp(): WaybackHttp {
   };
 }
 
-export type ArchiveArgs = { max: number; maxMinutes?: number };
+export type ArchiveArgs = { max: number; maxMinutes?: number; turn?: number };
 const whole = (flag: string, value: string | undefined) => {
   if (value === undefined || !/^\d+$/.test(value) || Number(value) < 1) throw new Error(`${flag} needs a whole number above 0, e.g. ${flag} 50`);
   return Number(value);
@@ -315,7 +363,8 @@ export function parseArchiveArgs(argv: string[]): ArchiveArgs {
     const flag = argv[i];
     if (flag === "--max") args.max = whole(flag, argv[++i]);
     else if (flag === "--max-minutes") args.maxMinutes = whole(flag, argv[++i]);
-    else throw new Error(`unknown argument "${flag}"; use --max or --max-minutes`);
+    else if (flag === "--turn") args.turn = whole(flag, argv[++i]);
+    else throw new Error(`unknown argument "${flag}"; use --max, --max-minutes or --turn`);
   }
   return args;
 }
@@ -351,6 +400,7 @@ export async function archiveCli(argv: string[], deps: ArchiveCliDeps): Promise<
     ...(deps.sleep ? { sleep: deps.sleep } : {}),
     print,
     ...(args.maxMinutes ? { deadline: now() + args.maxMinutes * 60_000 } : {}),
+    ...(args.turn ? { turn: args.turn } : {}),
   });
   if (report.stoppedEarly) print(`Stopped early: ${report.stopped}`);
   print(
