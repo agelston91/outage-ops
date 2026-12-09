@@ -1,18 +1,23 @@
 // The grid build's timing lines and notices (T5.5 follow-up), and defaultExec's streaming of a program's stderr.
 // Grid #1 ran out its 3 hours without saying which stage took them: these lines say where the time went.
 import assert from "node:assert/strict";
+import { mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
-import { ExecError, defaultExec } from "../src/grid/build.ts";
+import { ExecError, defaultExec, runMain } from "../src/grid/build.ts";
+import type { GridManifest } from "../src/grid/build.ts";
 import { createTimingLog, noticeCommand, timingLine } from "../src/grid/timing.ts";
 
 const AT = new Date("2026-12-04T13:18:19.750Z");
 
 test("timingLine starts with the time, to the second, and keeps whatever it's given on one line", () => {
   assert.equal(timingLine(AT, "us-west: downloaded in 312 s"), "2026-12-04T13:18:19Z us-west: downloaded in 312 s");
-  const hostile = timingLine(AT, "tippecanoe: x\n::error::forged\r::add-mask::y" + String.fromCharCode(0x2028) + "::z\u0000");
+  const hostile = timingLine(AT, "tippecanoe: x\n::error::forged\r::add-mask::y" + String.fromCharCode(0x2028) + "::z\u0000 ##[error]old ##[add-mask]form");
   assert.equal(hostile.split(new RegExp("[\\n\\r\\u2028\\u2029]")).length, 1, "one line");
   assert.ok(hostile.startsWith("2026-12-04T13:18:19Z "), "no line starts with ::, the start of a workflow command");
   assert.equal(/[\u0000-\u001f\u007f]/.test(hostile), false);
+  assert.equal(hostile.includes("##["), false, "the runner's older ##[command] form, which it finds anywhere in a line");
 });
 
 test("noticeCommand is one ::notice line, its message escaped as GitHub's runner reads it", () => {
@@ -58,6 +63,37 @@ test("the notices: stage lines kept, only the latest progress line, at most `per
   assert.match(decodeURIComponent(notices[2]!), /us-west: downloaded in 700 s[^\n]*\n[^\n]*cancelled \(SIGTERM\) after 10,800 s$/);
 });
 
+const PREFIX = "::notice title=Grid timing::";
+const messageOf = (command: string) => decodeURIComponent(command.slice(PREFIX.length));
+
+test("a notice stays under GitHub's 4,096 characters: the newest lines, after a line counting the ones left out", () => {
+  const written: string[] = [];
+  const timing = createTimingLog({ write: (l) => written.push(l), now: () => AT, github: true });
+  for (let i = 1; i <= 60; i++) timing.log(`region-${i}: 1,234,567,890 bytes at https://download.geofabrik.de/north-america/us/region-${i}-261203.osm.pbf (100%)`, "stage");
+  timing.log("still running tippecanoe after 600 s: 45.3%  11/350/800", "progress");
+  timing.notice();
+  const command = written.at(-1)!;
+  assert.ok(command.length - PREFIX.length <= 4000, `${command.length - PREFIX.length} characters`);
+  const lines = messageOf(command).split("\n");
+  const left = Number(/^\((\d+) earlier lines in the log\)$/.exec(lines[0]!)?.[1]);
+  assert.equal(left + lines.length - 1, 61, "every line is either in the notice or counted");
+  assert.match(lines.at(-2)!, /region-60: /);
+  assert.match(lines.at(-1)!, /still running tippecanoe after 600 s/, "the latest progress line is kept");
+  timing.finish(`failed after 700 s: tippecanoe -o failed: ${"x".repeat(9000)}%`);
+  const last = messageOf(written.at(-1)!).split("\n");
+  assert.ok(written.at(-1)!.length - PREFIX.length <= 4000);
+  assert.match(last.at(-2)!, /still running tippecanoe after 600 s/, "how far the running stage had got, before the outcome");
+  assert.match(last.at(-1)!, /^2026-12-04T13:18:19Z failed after 700 s: tippecanoe -o failed: x+…$/, "a long outcome is cut, not lost");
+});
+
+test("a notice that fits is left whole", () => {
+  const written: string[] = [];
+  const timing = createTimingLog({ write: (l) => written.push(l), now: () => AT, github: true });
+  timing.log("merged in 12 s", "stage");
+  timing.finish("finished in 20 s");
+  assert.deepEqual(messageOf(written.at(-1)!).split("\n"), ["2026-12-04T13:18:19Z merged in 12 s", "2026-12-04T13:18:19Z finished in 20 s"]);
+});
+
 test("off GitHub, no notices", () => {
   const written: string[] = [];
   const timing = createTimingLog({ write: (l) => written.push(l), now: () => AT, github: false });
@@ -82,7 +118,7 @@ test("defaultExec keeps only stderr's tail, so a program that writes 70 MB to it
   let count = 0;
   const script = "const s='x'.repeat(1<<20)+'\\n';for(let i=0;i<70;i++)process.stderr.write(s);process.stderr.write('done\\n')";
   const result = await defaultExec(node, ["-e", script], { onStderrLine: () => count++ });
-  assert.equal(count, 71);
+  assert.equal(count, 70 * 16 + 1, "each 1 MB line in 64 KB pieces, then the last");
   assert.ok(result.stderr.length <= 64 * 1024, `${result.stderr.length} characters kept`);
   assert.match(result.stderr, /done\n$/);
 });
@@ -96,4 +132,107 @@ test("defaultExec rejects a failed program with its exit code and stderr's last 
     return true;
   });
   await assert.rejects(defaultExec("oo-no-such-program", ["--version"]), (error: unknown) => error instanceof ExecError && error.exitCode === undefined);
+});
+
+test("defaultExec leaves blank lines out of a failure's last lines", async () => {
+  const script = "console.error('first');console.error('');console.error('   ');console.error('last');process.exit(2)";
+  await assert.rejects(defaultExec(node, ["-e", script]), /failed: first \/ last$/);
+});
+
+test(
+  "defaultExec names the signal that stopped a program, even when it wrote to stderr",
+  { skip: process.platform === "win32" ? "on Windows a program can't die by its own signal" : false },
+  async () => {
+    const script = "console.error('  45.3%  11/350/800');process.kill(process.pid,'SIGKILL')";
+    await assert.rejects(defaultExec(node, ["-e", script]), /failed: 45\.3% {2}11\/350\/800 \(stopped by SIGKILL\)$/);
+  },
+);
+
+test("defaultExec stops a program whose stdout passes 64 MB", async () => {
+  const script = "const s='x'.repeat(1<<20);let i=0;const w=()=>{while(i<65){i++;if(!process.stdout.write(s))return process.stdout.once('drain',w)}};w()";
+  await assert.rejects(defaultExec(node, ["-e", script]), (error: unknown) => {
+    assert.ok(error instanceof ExecError);
+    assert.equal(error.exitCode, undefined);
+    assert.match(error.message, /its output passed 67108864 bytes$/);
+    return true;
+  });
+});
+
+test("defaultExec hands over a stderr line with no break in pieces of at most 64 KB", async () => {
+  const lines: string[] = [];
+  const script = "const s='y'.repeat(1<<16);for(let i=0;i<16;i++)process.stderr.write(s)";
+  await defaultExec(node, ["-e", script], { onStderrLine: (l) => lines.push(l) });
+  assert.ok(lines.every((l) => l.length <= 64 * 1024), lines.map((l) => l.length).join(", "));
+  assert.equal(lines.join("").length, 16 * 65536);
+});
+
+// ---- the command itself: its notices, a stop signal and a failure ----
+
+type Handlers = Partial<Record<"SIGINT" | "SIGTERM", () => void>>;
+function mainDeps(build: () => Promise<GridManifest>) {
+  const written: string[] = [];
+  const handlers: Handlers = {};
+  const exits: number[] = [];
+  const timers: { ms: number; fn: () => void; stopped: boolean }[] = [];
+  const outDir = mkdtempSync(join(tmpdir(), "oo-grid-main-"));
+  const deps = {
+    args: ["--out", outDir],
+    github: true,
+    write: (l: string) => written.push(l),
+    onSignal: (signal: "SIGINT" | "SIGTERM", handler: () => void) => {
+      handlers[signal] = handler;
+    },
+    exit: (code: number) => exits.push(code),
+    every: (fn: () => void, ms: number) => {
+      const timer = { ms, fn, stopped: false };
+      timers.push(timer);
+      return () => {
+        timer.stopped = true;
+      };
+    },
+    build,
+  };
+  const notices = () => written.filter((l) => l.startsWith(PREFIX));
+  return { deps, written, handlers, exits, timers, notices };
+}
+const MANIFEST = { file: "power-2026-12-09.pmtiles", bytes: 2048, asOf: "2026-12-08", source: "Geofabrik", counts: { line: 1, minor_line: 0, cable: 0, substation: 0, plant: 0 } } as GridManifest;
+
+test("runMain: a notice every 40 minutes, and the last one when the build ends", async () => {
+  const m = mainDeps(async () => MANIFEST);
+  assert.equal(await runMain(m.deps), 0);
+  assert.equal(m.timers.length, 1);
+  assert.equal(m.timers[0]!.ms, 40 * 60 * 1000);
+  assert.equal(m.timers[0]!.stopped, true, "the timer stops with the build");
+  assert.equal(m.notices().length, 1);
+  assert.match(messageOf(m.notices()[0]!), /Z finished in \d+ s$/);
+  m.timers[0]!.fn();
+  assert.equal(m.notices().length, 1, "nothing after the end");
+});
+
+for (const [signal, code] of [["SIGINT", 130], ["SIGTERM", 143]] as const) {
+  test(`runMain: ${signal} posts the last notice, once, and exits ${code}`, async () => {
+    let fail: (error: Error) => void = () => undefined;
+    const m = mainDeps(() => new Promise((_, reject) => (fail = reject)));
+    const run = runMain(m.deps);
+    m.timers[0]!.fn();
+    assert.equal(m.notices().length, 1, "the timer's notice");
+    m.handlers[signal]!();
+    assert.deepEqual(m.exits, [code]);
+    assert.equal(m.notices().length, 2);
+    assert.match(messageOf(m.notices()[1]!), new RegExp(`Z stopped by ${signal} after \\d+ s$`));
+    fail(new Error("killed"));
+    await run;
+    assert.equal(m.notices().length, 2, "a build that ends after the signal posts nothing more");
+  });
+}
+
+test("runMain: a failure goes through the timing line, so a program's words never start a line", async () => {
+  const m = mainDeps(async () => {
+    throw new Error("curl -fsSL failed: (22)\n::error::forged");
+  });
+  assert.equal(await runMain(m.deps), 1);
+  const failed = m.written.filter((l) => !l.startsWith(PREFIX)).at(-1)!;
+  assert.match(failed, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ failed after \d+ s: curl -fsSL failed: \(22\) ::error::forged$/);
+  assert.equal(m.notices().length, 1);
+  assert.equal(m.written.some((l) => l.startsWith("::error")), false);
 });
