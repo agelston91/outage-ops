@@ -101,7 +101,7 @@ test("anything but an archive result in an incident file is refused, file by fil
   r.put(withArchive({ ...at("20261201-aaaaa2"), updated: "2026-12-03T10:00:05Z" }, 0, { status: "N", checked: CHECKED }));
   r.put(withArchive(at("20261201-aaaaa3"), 0, { status: "Y", url: "https://elsewhere.example.com/copy", checked: CHECKED }));
   r.put(withArchive(at("20261201-aaaaa4"), 0, { status: "B", checked: CHECKED, note: "hello" } as unknown as Source["archive"]));
-  r.put(withArchive(at("20261201-aaaaa5"), 0, { status: "E", checked: CHECKED }));
+  r.put(withArchive(at("20261201-aaaaa5"), 0, { status: "R", checked: CHECKED } as unknown as Source["archive"]));
   const six = at("20261201-aaaaa6");
   r.put({ ...six, sources: six.sources.map(({ archive: _, ...s }) => s) });
   const seven = withArchive(at("20261201-aaaaa7"), 0, { status: "N", checked: CHECKED });
@@ -113,7 +113,7 @@ test("anything but an archive result in an incident file is refused, file by fil
     `${r.path("20261201-aaaaa2")}: changes more than sources[].archive`,
     `${r.path("20261201-aaaaa3")}: source 1: its snapshot link isn't https://web.archive.org/web/<timestamp>/<its own link>`,
     `${r.path("20261201-aaaaa4")}: source 1: its archive has a field a run doesn't write`,
-    `${r.path("20261201-aaaaa5")}: source 1: its archive status isn't Y, B or N`,
+    `${r.path("20261201-aaaaa5")}: source 1: its archive status isn't Y, B, E or N`,
     `${r.path("20261201-aaaaa6")}: source 1: its archive field was removed or isn't an object`,
     `${r.path("20261201-aaaaa7")}: not in the repo's format (sorted keys, 2-space indent, trailing newline)`,
     `${r.path("cs1-0002")}: source 1: an archive row's result needs its line in ${CSV}, or the next migration undoes it`,
@@ -124,6 +124,28 @@ test("anything but an archive result in an incident file is refused, file by fil
   r2.s.write(r2.dir, CSV, `${HEADER}2,"${link(21)}",Y,20261203100000,${CHECKED}\n`);
   r2.commit("Archive: a line alone");
   assert.deepEqual(r2.check(r2.base), [`${CSV}: row 2's line for ${link(21)} doesn't match its incident's source`]);
+});
+
+test("an E, a link archive.org refuses to look up, passes with its check and no link; a snapshot link, or a missing line, is refused", () => {
+  const r = based();
+  const at = (id: string) => r.incidents.get(id) as Incident;
+  r.put(withArchive(at("20261201-aaaaa1"), 0, { status: "E", checked: CHECKED }));
+  r.put(withArchive(at("cs1-0002"), 0, { status: "E", checked: CHECKED }));
+  r.s.write(r.dir, CSV, `${HEADER}2,"${link(21)}",E,,${CHECKED}\n`);
+  const good = r.commit("Archive: run 1");
+  assert.deepEqual(r.check(r.base), []);
+  r.put(withArchive(at("20261201-aaaaa2"), 0, { status: "E", url: snapshot(link(2)), checked: CHECKED }));
+  r.put(withArchive(at("20261201-aaaaa3"), 0, { status: "E" }));
+  r.put(withArchive(at("cs1-0001"), 0, { status: "E", checked: CHECKED }));
+  // aaaaa1's E is a day old: no run would have tried it.
+  r.put(withArchive(at("20261201-aaaaa1"), 0, { status: "N", checked: "2026-12-04T10:00:05Z" }));
+  r.commit("Forged");
+  assert.deepEqual(r.check(good).sort(), [
+    `${r.path("20261201-aaaaa1")}: source 1: it changes a result before a run tries it again (an N a week after its check, a B or E a month after)`,
+    `${r.path("20261201-aaaaa2")}: source 1: only a Y has a snapshot link`,
+    `${r.path("20261201-aaaaa3")}: source 1: its archive's checked isn't a real UTC time to the second`,
+    `${r.path("cs1-0001")}: source 1: an archive row's result needs its line in ${CSV}, or the next migration undoes it`,
+  ].sort());
 });
 
 test("new, deleted or renamed files, code, and anything but a plain file are refused before anything is read", () => {
@@ -179,7 +201,7 @@ test("an N may be tried again a week after its check, a new story's too, and a B
   assert.deepEqual(r.check(r.base), []);
   r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "N", checked: "2026-12-01T16:47:10Z" }));
   r.commit("Forged: the next run");
-  assert.match(r.check(first).join(" "), /changes a result before a run tries it again \(an N a week after its check, a B a month after\)/);
+  assert.match(r.check(first).join(" "), /changes a result before a run tries it again \(an N a week after its check, a B or E a month after\)/);
   r.put(withArchive(get("20261201-aaaaa1"), 0, { status: "Y", url: snapshot(link(1)), checked: "2026-12-08T10:00:04Z" }));
   r.commit("Forged: a second early");
   assert.match(r.check(first).join(" "), /changes a result before a run tries it again/);

@@ -20,8 +20,13 @@ export const STATUS_API = "https://web.archive.org/save/status/";
 export class WaybackBusy extends Error {}
 /** archive.org refused the keys (HTTP 401 or 403 on a capture): every capture would fail the same way. */
 export class KeysRefused extends Error {}
+/**
+ * archive.org answered, but said nothing about the page: an error of its own in JSON, or an HTTP 4xx. Any other
+ * failure (a network error, our timeout, a 5xx, a body that isn't the API's JSON) is silence: archive.org may be down.
+ */
+export class AnsweredError extends Error {}
 /** SPN2 refused a capture at once, with its reason (status_ext). */
-export class CaptureRefused extends Error {
+export class CaptureRefused extends AnsweredError {
   readonly statusExt: string;
   constructor(statusExt: string, message: string) {
     super(message);
@@ -30,22 +35,24 @@ export class CaptureRefused extends Error {
 }
 
 /**
- * The availability API answered, with an error in its JSON: archive.org is up, but this lookup failed. Its `code` and
- * message are archive.org's: `timeout` ("client timeout at 5.0 seconds", its own limit, which passes) or
- * `upstream_error` ("query failed with status_code=403"). That 403 is `refused`: archive.org refused lookups of the
- * link, on every try (wbir.com, wkyc.com and tennessean.com in December 2026, perhaps the publishers' exclusion).
+ * The availability API answered a lookup with an error. Its `code` and message are archive.org's: `timeout` ("client
+ * timeout at 5.0 seconds", its own limit, which passes) or `upstream_error` ("query failed with status_code=403").
+ * That 403 is `refused`: archive.org won't look the link up. Every lookup of wbir.com, wkyc.com and tennessean.com got
+ * it in December 2026, and CyberSquirrel1 had coded 8 of its 9 sources there E, excluded. It says so of a link only
+ * while other lookups work (controlLookup).
  */
-export class AvailabilityError extends Error {
+export class AvailabilityError extends AnsweredError {
   readonly code: string;
-  readonly detail: string;
   readonly refused: boolean;
-  constructor(code: string, detail: string) {
+  constructor(code: string, detail = "") {
     super(`availability API: ${code}${detail ? ` (${detail})` : ""}`);
     this.code = code;
-    this.detail = detail;
     this.refused = code === "upstream_error" && /\bstatus_code=403\b/.test(detail);
   }
 }
+
+/** An HTTP failure: a 4xx is archive.org answering, a 5xx isn't. */
+const httpError = (what: string, status: number) => (status < 500 ? new AnsweredError(`${what}: HTTP ${status}`) : new Error(`${what}: HTTP ${status}`));
 
 let shared: HttpGet | undefined;
 /** For callers that pass no http: one polite client, with the User-Agent every intake request sends. */
@@ -77,12 +84,17 @@ async function jsonOf(res: Response, what: string): Promise<Record<string, unkno
   return body as Record<string, unknown>;
 }
 
-/** The API's `error`, an object ({code, message}) or, once, a string: a code that looks like one, and the message cleaned and short. */
-function availabilityError(error: unknown): AvailabilityError {
-  if (typeof error === "string") return new AvailabilityError("error", clean(error)?.slice(0, 200) ?? "");
+/**
+ * The API's `error`, an object ({code, message}) or a string: a code that looks like one, and the message cleaned and
+ * short. Its backend's 429 is archive.org asking for fewer requests, whatever the HTTP status says.
+ */
+function availabilityError(error: unknown): Error {
+  if (typeof error === "string") return new AvailabilityError("error", clean(error)?.slice(0, 200));
   const e = (typeof error === "object" ? error : {}) as { code?: unknown; message?: unknown };
   const code = typeof e.code === "string" && /^[a-z0-9_.-]{1,60}$/i.test(e.code) ? e.code : "unknown";
-  return new AvailabilityError(code, clean(e.message)?.slice(0, 200) ?? "");
+  const detail = clean(e.message)?.slice(0, 200);
+  if (code === "upstream_error" && /\bstatus_code=429\b/.test(detail ?? "")) return new WaybackBusy(`availability API: ${code} (${detail})`);
+  return new AvailabilityError(code, detail);
 }
 
 export type Availability = {
@@ -96,8 +108,8 @@ export type Availability = {
 
 /**
  * The capture closest to `timestamp` (1 to 14 digits of YYYYMMDDhhmmss; the latest when absent). Only a capture with
- * status 200 counts as saved. An error field (AvailabilityError), a 5xx, a body that isn't the API's JSON or a timeout
- * throws, so the caller doesn't read a failed lookup as "never saved".
+ * status 200 counts as saved. An error field or a 4xx (AvailabilityError), a 5xx, a body that isn't the API's JSON or a
+ * timeout throws, so the caller doesn't read a failed lookup as "never saved".
  */
 export async function checkAvailability(url: string, http: HttpGet = defaultHttp(), opts: { timestamp?: string } = {}): Promise<Availability> {
   if (opts.timestamp !== undefined && !/^\d{1,14}$/.test(opts.timestamp)) throw new Error(`availability API: timestamp must be 1 to 14 digits (YYYYMMDDhhmmss), got "${opts.timestamp}"`);
@@ -109,6 +121,7 @@ export async function checkAvailability(url: string, http: HttpGet = defaultHttp
   }
   if (!res.ok) {
     await res.body?.cancel();
+    if (res.status < 500) throw new AvailabilityError(`HTTP ${res.status}`);
     throw new Error(`availability API: HTTP ${res.status}`);
   }
   const body = await jsonOf(res, "availability API");
@@ -128,9 +141,39 @@ export async function checkAvailability(url: string, http: HttpGet = defaultHttp
   };
 }
 
+/** A page the Wayback Machine surely has, looked up near a date it has a copy from. */
+export const CONTROL = { url: "https://example.com/", timestamp: "20200101" };
+/**
+ * Tries of the control before lookups are taken to be broken: archive.org's 5-second timeout hits a working lookup now
+ * and then (example.com's own, on 9 December 2026). The client spaces them, as any lookups.
+ */
+export const CONTROL_TRIES = 3;
+
+/**
+ * Whether lookups work at all, asked after one got an error: undefined when the control's copy is found, or why not.
+ * Without it an outage that answers in JSON, or an index refusing everyone, would read as each link's own refusal. A
+ * 429 throws WaybackBusy.
+ */
+export async function controlLookup(http: HttpGet = defaultHttp()): Promise<string | undefined> {
+  let why = "";
+  for (let i = 0; i < CONTROL_TRIES; i++) {
+    try {
+      if ((await checkAvailability(CONTROL.url, http, { timestamp: CONTROL.timestamp })).archived) return undefined;
+      why = "availability API: no copy found";
+    } catch (error) {
+      if (error instanceof WaybackBusy) throw error;
+      why = (error as Error).message;
+    }
+  }
+  return `the control lookup of ${CONTROL.url} failed ${CONTROL_TRIES} times (${why})`;
+}
+
 const authorized = (keys: IaKeys) => ({ Accept: "application/json", Authorization: `LOW ${keys.access}:${keys.secret}` });
 
-/** Asks SPN2 to capture the page: its job id, to poll. A 429 throws WaybackBusy and refused keys KeysRefused. */
+/**
+ * Asks SPN2 to capture the page: its job id, to poll. A 429 throws WaybackBusy, refused keys KeysRefused, and an answer
+ * without a job AnsweredError (CaptureRefused when it gives a reason).
+ */
 export async function submitCapture(url: string, keys: IaKeys, http: HttpGet = defaultHttp()): Promise<{ jobId: string }> {
   const res = await http(SAVE_API, {
     method: "POST",
@@ -147,13 +190,13 @@ export async function submitCapture(url: string, keys: IaKeys, http: HttpGet = d
   }
   if (!res.ok) {
     await res.body?.cancel();
-    throw new Error(`Save Page Now: HTTP ${res.status}`);
+    throw httpError("Save Page Now", res.status);
   }
   const body = await jsonOf(res, "Save Page Now");
   if (typeof body.job_id === "string" && body.job_id.length > 0 && body.job_id.length <= 200) return { jobId: body.job_id };
   const message = clean(body.message);
   if (body.status === "error") throw new CaptureRefused(statusExtOf(body.status_ext), `Save Page Now refused the capture: ${message ?? statusExtOf(body.status_ext)}`);
-  throw new Error(`Save Page Now gave no job id${message ? `: ${message}` : ""}`);
+  throw new AnsweredError(`Save Page Now gave no job id${message ? `: ${message}` : ""}`);
 }
 
 export type CaptureStatus = {
@@ -179,7 +222,7 @@ export async function pollCapture(jobId: string, keys: IaKeys, http: HttpGet = d
   }
   if (!res.ok) {
     await res.body?.cancel();
-    throw new Error(`Save Page Now status: HTTP ${res.status}`);
+    throw httpError("Save Page Now status", res.status);
   }
   const body = await jsonOf(res, "Save Page Now status");
   if (body.status === "pending") return { status: "pending" };
@@ -193,7 +236,7 @@ export async function pollCapture(jobId: string, keys: IaKeys, http: HttpGet = d
     const message = clean(body.message);
     return { status: "error", statusExt: statusExtOf(body.status_ext), ...(message ? { message } : {}) };
   }
-  throw new Error(`Save Page Now status: unexpected status ${JSON.stringify(clean(String(body.status)))}`);
+  throw new AnsweredError(`Save Page Now status: unexpected status ${JSON.stringify(clean(String(body.status)))}`);
 }
 
 /** Query pairs that never tell two stories apart: tracking parameters, and the AMP switch. */

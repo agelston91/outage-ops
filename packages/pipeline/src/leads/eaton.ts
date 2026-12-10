@@ -464,8 +464,8 @@ export async function leadSurvey(n: number, opts: { dataDir: string; xlsxPath: s
       copies.push({ lead, url: c.snapshotUrl.replace(/^http:/, "https:") });
     }
     if ((i + 1) % 10 === 0) print(`  checked ${i + 1} of ${drawn.length}`);
-    if (c.status === "unanswered" && c.busy) {
-      print("  the availability API answered 429: stopping the checks.");
+    if (c.status === "unanswered" && (c.busy || c.down)) {
+      print(`  ${c.reason}: stopping the checks.`);
       break;
     }
   }

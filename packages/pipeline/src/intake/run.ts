@@ -718,7 +718,7 @@ export async function intake(argv: string[], deps: IntakeDeps): Promise<number> 
   const leads = line.leads;
   const leadSourceLine = line.sources.find((s) => s.name === LEAD_SOURCE_NAME);
   if (leads) {
-    print(`Leads (${LEAD_SOURCE_NAME}): checked ${leads.checked}: ${leads.live} live, handed to intake; ${leads.archived} with only a copy, for the desk's L; ${leads.dead} dead; ${leads.retry} to try again.${leads.stopped ? ` Stopped: ${leads.stopped}.` : ""}`);
+    print(`Leads (${LEAD_SOURCE_NAME}): checked ${leads.checked}: ${leads.live} live, handed to intake; ${leads.archived} with only a copy, for the desk's L; ${leads.dead} dead; ${leads.retry} to try again${leads.unanswered ? `; ${leads.unanswered} without an answer from the availability API` : ""}.${leads.stopped ? ` Stopped: ${leads.stopped}.` : ""}`);
   }
   if (leadSourceLine?.error) print(`Leads failed: ${leadSourceLine.error}`);
   if (r.skipped) print(`  Reading stopped: ${r.skipped}. ${r.capped} story group(s) left unread for a later run.`);

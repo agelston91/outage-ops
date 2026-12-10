@@ -14,7 +14,7 @@ import type { IntakeConfig } from "../src/intake/config.ts";
 import { makeHttp } from "../src/intake/http.ts";
 import { FakeLlm } from "../src/intake/llm.ts";
 import { loadIntakeRules } from "../src/intake/prefilter.ts";
-import { runIntakeDetailed } from "../src/intake/run.ts";
+import { intake, runIntakeDetailed } from "../src/intake/run.ts";
 import type { RunDeps } from "../src/intake/run.ts";
 import type { HttpGet } from "../src/intake/types.ts";
 import { stableJson } from "../src/json.ts";
@@ -41,6 +41,11 @@ const page = (html: string, url: string, init: ResponseInit = {}) => {
 };
 const story = (title: string, extra = "") => `<html><head><title>${title}</title>${extra}</head><body>…</body></html>`;
 const noCopy = () => new Response(JSON.stringify({ archived_snapshots: {} }));
+/** archive.org's own errors, and the control lookup a refused one is checked with. */
+const apiError = (code: string, message: string) => () => new Response(JSON.stringify({ archived_snapshots: {}, error: { code, message } }));
+const refused = apiError("upstream_error", "query failed with status_code=403");
+const timedOut = apiError("timeout", "client timeout at 5.0 seconds");
+const isControl = (u: string) => u.includes(encodeURIComponent("https://example.com/"));
 const copy = (status: string, timestamp = "20160705120000") => new Response(JSON.stringify({ archived_snapshots: { closest: { available: true, status, timestamp, url: "x" } } }));
 
 /** Fake clients that record every address asked. */
@@ -90,13 +95,25 @@ test("a 403 page without a copy is retry; a lookup that answers an error, a 5xx 
   assert.deepEqual(await checkLead(LEAD, fakes(() => page("no", LEAD.url, { status: 403 })).http), { status: "retry", reason: "HTTP 403, and no copy" });
   const gone = () => page("gone", LEAD.url, { status: 404 });
   assert.deepEqual(await checkLead(LEAD, fakes(gone, () => new Response("down", { status: 503 })).http), { status: "unanswered", reason: "the availability API didn't answer" });
-  // archive.org's own errors (its 5-second timeout; a refused lookup) are answers from it: still nothing known.
-  for (const error of ["upstream_error", { code: "upstream_error", message: "query failed with status_code=403" }, { code: "timeout", message: "client timeout at 5.0 seconds" }]) {
-    const answer = () => new Response(JSON.stringify({ archived_snapshots: {}, error }));
+  // archive.org's own errors are answers from it: still nothing known of the page.
+  for (const answer of [() => new Response(JSON.stringify({ error: "upstream_error" })), timedOut, () => new Response("bad request", { status: 400 })]) {
     assert.deepEqual(await checkLead(LEAD, fakes(gone, answer).http), { status: "unanswered", reason: "the availability API answered with an error", answered: true });
   }
   const busy = await checkLead(LEAD, fakes(gone, () => new Response("slow down", { status: 429 })).http);
   assert.deepEqual(busy, { status: "unanswered", reason: "the availability API answered 429", busy: true });
+});
+
+test("a refused lookup (upstream_error, 403) leaves the page to decide, once the control lookup works; with that failing too, nothing is known", async () => {
+  const works = (u: string) => (isControl(u) ? copy("200", "20200101231047") : refused());
+  const gone = fakes(() => page("gone", LEAD.url, { status: 404 }), works);
+  assert.deepEqual(await checkLead(LEAD, gone.http), { status: "dead", reason: "HTTP 404, and the Wayback Machine excludes it" });
+  assert.deepEqual(gone.asked.filter(isControl).length, 1);
+  assert.deepEqual(await checkLead(LEAD, fakes(() => page("no", LEAD.url, { status: 403 }), works).http), { status: "retry", reason: "HTTP 403, and the Wayback Machine excludes it" });
+  assert.equal((await checkLead(LEAD, fakes(() => page(story("Bear blamed for Castle Rock outage"), LEAD.url), works).http)).status, "live", "a live page is never looked up");
+  // Dead is for good, so a general refusal must not say it.
+  assert.deepEqual(await checkLead(LEAD, fakes(() => page("gone", LEAD.url, { status: 404 }), refused).http), { status: "unanswered", reason: "the availability API's lookups aren't working", down: true });
+  const busy = (u: string) => (isControl(u) ? new Response("slow down", { status: 429 }) : refused());
+  assert.equal((await checkLead(LEAD, fakes(() => page("gone", LEAD.url, { status: 404 }), busy).http) as { busy?: true }).busy, true);
 });
 
 test("page text: character references beyond Unicode don't throw, hex ones are read; a published time without a year is none", async () => {
@@ -326,13 +343,13 @@ test("a lookup the API doesn't answer (a 503, a timeout) writes no line and cost
     const run = await runIntakeDetailed({ ...window, dataDir: dir }, deps(first.http, { leads: { maxChecksPerRun: 2 } }));
     assert.deepEqual(await linesOf(dir), [], "nothing known, nothing written");
     assert.equal(run.line.leads?.unanswered, 2);
-    // The next run checks the others first (F4); the one after, with nothing left unanswered, comes back to them.
+    // The next runs check the others first (F4), and keep a quarter of their checks for coming back to these.
     const second = fakes((url) => page("gone", url, { status: 404 }));
     await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T13:00:00Z") }, deps(second.http, { leads: { maxChecksPerRun: 1 } }));
     assert.deepEqual(second.asked[0], leads[2]?.url);
     const third = fakes((url) => page("gone", url, { status: 404 }));
-    await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T14:00:00Z") }, deps(third.http, { leads: { maxChecksPerRun: 1 } }));
-    assert.deepEqual(third.asked[0], leads[0]?.url, "checked again, with no strike");
+    await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T14:00:00Z") }, deps(third.http, { leads: { maxChecksPerRun: 4 } }));
+    assert.deepEqual(third.asked.filter((u) => !u.includes("archive.org")), [...leads.slice(3, 6), leads[0]!].map((l) => l.url), "checked again, with no strike");
     const states = new Map((await linesOf(dir)).map((l) => [l.key, l.status]));
     assert.deepEqual([states.get(leads[0]!.key), states.get(leads[1]!.key), states.get(leads[2]!.key)], ["dead", undefined, "dead"]);
   }
@@ -361,15 +378,41 @@ test("3 unanswered lookups in a row end the checks; a 429 ends them at once; one
   assert.deepEqual(leads.slice(1, 4).map((l) => states.get(l.key)), ["dead", "dead", "dead"]);
 });
 
-test("lookups the availability API answers with an error never end the checks: archive.org answered (Archive #3 to #9's jam)", async () => {
+test("error answers never end the checks, and the summary counts them; lookups broken for everyone do", async () => {
+  const gone = (url: string) => page("gone", url, { status: 404 });
   const dir = dataDir(0);
-  const refused = () => new Response(JSON.stringify({ archived_snapshots: {}, error: { code: "upstream_error", message: "query failed with status_code=403" } }));
-  const odd = fakes((url) => page("gone", url, { status: 404 }), refused);
-  const run = await runIntakeDetailed({ ...window, dataDir: dir }, deps(odd.http, { leads: { maxChecksPerRun: 5 } }));
-  assert.equal(run.line.leads?.checked, 5);
-  assert.equal(run.line.leads?.unanswered, 5);
-  assert.equal(run.line.leads?.stopped, "maxChecksPerRun (5)");
+  const run = await runIntakeDetailed({ ...window, dataDir: dir }, deps(fakes(gone, timedOut).http, { leads: { maxChecksPerRun: 5 } }));
+  assert.deepEqual([run.line.leads?.checked, run.line.leads?.unanswered, run.line.leads?.stopped], [5, 5, "maxChecksPerRun (5)"]);
   assert.equal(existsSync(leadStateFile(dir)), false, "nothing is known, so nothing is written");
+
+  const printed: string[] = [];
+  await intake(["--since", "6h"], { ...deps(fakes(gone, timedOut).http, { leads: { maxChecksPerRun: 5 } }), dataDir: dataDir(0), now: NOW, print: (l) => printed.push(l) });
+  assert.match(printed.find((l) => l.startsWith("Leads (")) ?? "", /checked 5: .*; 0 to try again; 5 without an answer from the availability API\. Stopped: maxChecksPerRun \(5\)\.$/);
+
+  // Refused leads are settled on their pages, with the control up; with it down, the first ends the checks.
+  const up = dataDir(0);
+  const settled = await runIntakeDetailed({ ...window, dataDir: up }, deps(fakes(gone, (u) => (isControl(u) ? copy("200") : refused())).http, { leads: { maxChecksPerRun: 5 } }));
+  assert.deepEqual([settled.line.leads?.dead, settled.line.leads?.unanswered], [5, 0]);
+  const down = dataDir(0);
+  const broken = await runIntakeDetailed({ ...window, dataDir: down }, deps(fakes(gone, refused).http));
+  assert.deepEqual([broken.line.leads?.checked, broken.line.leads?.stopped], [1, "the availability API's lookups aren't working"]);
+  assert.equal(existsSync(leadStateFile(down)), false);
+});
+
+test("leads that never get an answer can't fill every run, however many there are, nor after a run with no room", async () => {
+  const dir = dataDir(0);
+  const stuck = new Set(leads.slice(0, 24).map((l) => encodeURIComponent(l.url)));
+  const http = () => fakes((url) => page("gone", url, { status: 404 }), (u) => ([...stuck].some((s) => u.includes(`url=${s}&`)) ? timedOut() : noCopy()));
+  const run = async (hour: number, over: Partial<LeadsConfig> = {}) => {
+    const { line } = await runIntakeDetailed({ ...window, dataDir: dir, now: new Date(`2026-12-04T${hour}:00:00Z`) }, deps(http().http, { leads: { maxChecksPerRun: 12, ...over } }));
+    return [line.leads?.dead, line.leads?.unanswered];
+  };
+  assert.deepEqual(await run(12), [0, 12], "the newest twelve");
+  assert.deepEqual(await run(13, { dailyCap: 0 }), [0, 0], "no room");
+  assert.deepEqual(await run(14), [0, 12], "nine more, and three of the first again");
+  assert.deepEqual(await run(15), [6, 6], "the last three, six others, and three again");
+  assert.deepEqual(await run(16), [9, 3], "from here on nine others, and three of the stuck ones");
+  assert.deepEqual(await run(17), [9, 3]);
 });
 
 test("L's releases today count toward the share kept for them: 2 released and a copy waiting leave 3", async () => {
@@ -469,6 +512,6 @@ test("leads whose lookup got no answer go last in the next run, so three that ne
   assert.match(r1.line.leads?.stopped ?? "", /3 lookups in a row/);
   const second = fakes((url) => page("gone", url, { status: 404 }), answer);
   const r2 = await runIntakeDetailed({ ...window, dataDir: dir, now: new Date("2026-12-04T13:00:00Z") }, deps(second.http, { leads: { maxChecksPerRun: 4 } }));
-  assert.deepEqual(second.asked.filter((u) => !u.includes("archive.org")), leads.slice(3, 7).map((l) => l.url), "the others first");
-  assert.equal(r2.line.leads?.dead, 4);
+  assert.deepEqual(second.asked.filter((u) => !u.includes("archive.org")), [...leads.slice(3, 6), leads[0]!].map((l) => l.url), "the others first, then a quarter of the checks for the unanswered");
+  assert.equal(r2.line.leads?.dead, 3);
 });
