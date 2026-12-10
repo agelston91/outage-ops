@@ -8,7 +8,7 @@ import { execFileSync } from "node:child_process";
 import { isDeepStrictEqual } from "node:util";
 import { stableJson } from "../json.ts";
 import { isMainModule } from "../main.ts";
-import { archiveOf, formatArchiveCsv, isDue, isTime, parseArchiveCsv, snapshotTimestamp } from "./overrides.ts";
+import { RUN_STATUSES, archiveOf, formatArchiveCsv, isDue, isTime, parseArchiveCsv, snapshotTimestamp } from "./overrides.ts";
 import type { Archive, ArchiveLine } from "./overrides.ts";
 
 /** How far ahead of the check's own clock a run's `checked` may be: the two jobs' clocks, a few minutes apart at most. */
@@ -36,13 +36,13 @@ function notOurs(source: Json, before: unknown, now: number): string | undefined
   const a = source.archive;
   if (!isObject(a)) return "its archive field was removed or isn't an object";
   if (Object.keys(a).some((k) => !["status", "checked", "url"].includes(k))) return "its archive has a field a run doesn't write";
-  if (a.status !== "Y" && a.status !== "B" && a.status !== "N") return "its archive status isn't Y, B or N";
+  if (!(RUN_STATUSES as readonly unknown[]).includes(a.status)) return "its archive status isn't Y, B, E or N";
   if (typeof a.checked !== "string" || !isTime(a.checked)) return "its archive's checked isn't a real UTC time to the second";
   const at = Date.parse(a.checked);
   if (at > now + CLOCK_SLACK_MS) return "its archive's checked is later than now";
   const old = isObject(before) ? (before as Archive) : undefined;
   if (old?.status === "Y") return "it replaces a saved copy (Y), which a run never tries again";
-  if (!isDue(old, at)) return "it changes a result before a run tries it again (an N a week after its check, a B a month after)";
+  if (!isDue(old, at)) return "it changes a result before a run tries it again (an N a week after its check, a B or E a month after)";
   if (a.status !== "Y") return "url" in a ? "only a Y has a snapshot link" : undefined;
   if (typeof a.url !== "string" || typeof source.url !== "string" || !snapshotTimestamp(a.url, source.url)) return "its snapshot link isn't https://web.archive.org/web/<timestamp>/<its own link>";
   return undefined;
@@ -51,7 +51,7 @@ function notOurs(source: Json, before: unknown, now: number): string | undefined
 /**
  * Every problem with the change from `from` to HEAD, or none. Allowed: plain files only (mode 100644), no renames or
  * deletions; existing incident files whose only change is in sources[].archive, each changed archive one a run
- * writes (Y with the snapshot link to that source, B or N, and the time checked), in the repo's JSON format; and
+ * writes (Y with the snapshot link to that source, B, E or N, and the time checked), in the repo's JSON format; and
  * data/overrides/archive.csv in its one form, keeping every line it had, with a line for each archive row's source
  * that changed and each new or changed line matching its incident.
  */

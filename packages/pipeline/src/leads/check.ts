@@ -1,7 +1,7 @@
 // A lead's check and intake's `eaton-leads` source (docs/PLAN.md T5.6). A lead is live when its page still reads as
 // the story; otherwise the Wayback Machine's availability API is asked for a copy near its date. Only the link and
 // archive.org/wayback/available are asked: a scheduled check never opens a web.archive.org page.
-import { checkAvailability, WaybackBusy } from "../archive/wayback.ts";
+import { AnsweredError, AvailabilityError, checkAvailability, controlLookup, WaybackBusy } from "../archive/wayback.ts";
 import { canonicalUrl, domainOf } from "../intake/canonical.ts";
 import { BlockedAddress, makeGuardedFetch } from "../intake/guard.ts";
 import type { GuardOptions } from "../intake/guard.ts";
@@ -23,16 +23,17 @@ import type { Lead, LeadDeps, LeadState } from "./eaton.ts";
 import type { LeadLine } from "@oo/schema";
 
 /**
- * A lead's check. `unanswered`: the availability API didn't answer (a 5xx, a timeout, a bad body, a 429: `busy`), so
- * nothing is known and nothing is written; the lead is checked again by a later run.
+ * A lead's check. `unanswered`: the availability API didn't answer (a 5xx, a timeout, a bad body, a 429: `busy`), or
+ * answered with an error of its own (`answered`), or its lookups are broken for everyone (`down`), so nothing is known
+ * and nothing is written; the lead is checked again by a later run.
  */
 export type LeadCheck =
   | { status: "live"; url: string; title: string; published?: string }
   | { status: "archived"; snapshotUrl: string; timestamp: string }
   | { status: "dead" | "retry"; reason: string }
-  | { status: "unanswered"; reason: string; busy?: true };
+  | { status: "unanswered"; reason: string; busy?: true; answered?: true; down?: true };
 
-/** `unansweredKeys`: the leads whose lookup got no answer, which the next run checks last. */
+/** `unansweredKeys`: the leads whose lookup got no answer, which later runs check last (checkOrder). */
 export type LeadReport = { checked: number; live: number; archived: number; dead: number; retry: number; unanswered?: number; unansweredKeys?: string[]; unread?: number; stopped?: string };
 
 /**
@@ -49,6 +50,7 @@ export const LEAD_REASONS = {
   notPage: "the link isn't a page",
   wayback: "the link leads to the Wayback Machine",
   noCopy: "and no copy",
+  excluded: "and the Wayback Machine excludes it",
   thirdRetry: "third retry",
 } as const;
 
@@ -138,12 +140,15 @@ const codeOf = (error: unknown) => {
  * link's last segment has 3 or more words of 3 or more letters, whose title shares one of them. Otherwise the
  * availability API is asked for a copy near the lead's date: a status-200 capture is archived. With none, a 404, a 410,
  * an unknown host, a refused address or a page that isn't the story (a soft 404) is dead, and a 403, 429 or 5xx page
- * is retry. A lookup that throws is unanswered (busy for a 429): nothing is known, so nothing is written.
+ * is retry. A link archive.org refuses to look up has no copy anyone could open, so it goes the same way, but only
+ * while the control lookup works, since dead is for good. Any other lookup that throws is unanswered (busy for a 429):
+ * nothing is known, so nothing is written.
  */
 export async function checkLead(lead: Lead, http: LeadDeps["http"]): Promise<LeadCheck> {
   const R = LEAD_REASONS;
   let why: string;
   let busy = false;
+  let copies: string = R.noCopy;
   if (isArchiveHost(lead.url)) why = R.wayback;
   else {
     try {
@@ -190,9 +195,21 @@ export async function checkLead(lead: Lead, http: LeadDeps["http"]): Promise<Lea
     const copy = await checkAvailability(lead.url, http.wayback, { timestamp: stampOf(lead.date) });
     if (copy.archived && copy.snapshotUrl && copy.timestamp) return { status: "archived", snapshotUrl: copy.snapshotUrl, timestamp: copy.timestamp };
   } catch (error) {
-    return error instanceof WaybackBusy ? { status: "unanswered", reason: "the availability API answered 429", busy: true } : { status: "unanswered", reason: "the availability API didn't answer" };
+    const unanswered = (e: unknown): LeadCheck =>
+      e instanceof WaybackBusy
+        ? { status: "unanswered", reason: "the availability API answered 429", busy: true }
+        : e instanceof AnsweredError
+          ? { status: "unanswered", reason: "the availability API answered with an error", answered: true }
+          : { status: "unanswered", reason: "the availability API didn't answer" };
+    if (!(error instanceof AvailabilityError && error.refused)) return unanswered(error);
+    try {
+      if (await controlLookup(http.wayback)) return { status: "unanswered", reason: "the availability API's lookups aren't working", down: true };
+    } catch (e) {
+      return unanswered(e);
+    }
+    copies = R.excluded;
   }
-  return { status: busy ? "retry" : "dead", reason: `${why}, ${R.noCopy}` };
+  return { status: busy ? "retry" : "dead", reason: `${why}, ${copies}` };
 }
 
 /** A retry that would be a lead's third is its end. */
@@ -201,14 +218,29 @@ export const MAX_RETRIES = 3;
 export const MAX_UNANSWERED = 3;
 
 /**
+ * The order a run checks leads in: those no lookup of which went unanswered in `lines` (this month's and last month's
+ * run lines) first; then, for the last quarter of the run's `max` checks, those that did, the longest ago first; then
+ * the rest of each. So leads that never get an answer take at most a quarter of a run while others wait, however many
+ * they are, and one whose lookup failed once still comes round again.
+ */
+function checkOrder(leads: Lead[], lines: { leads?: { unansweredKeys?: string[] } }[], max: number): Lead[] {
+  const last = new Map<string, number>();
+  lines.forEach((l, i) => l.leads?.unansweredKeys?.forEach((key) => last.set(key, i)));
+  const others = leads.filter((l) => !last.has(l.key));
+  const before = leads.filter((l) => last.has(l.key)).sort((a, b) => (last.get(a.key) as number) - (last.get(b.key) as number));
+  const again = Math.min(before.length, Math.floor(max / 4));
+  return [...others.slice(0, max - again), ...before.slice(0, again), ...others.slice(max - again), ...before.slice(again)];
+}
+
+/**
  * Intake's `eaton-leads` source: checks waiting leads, newest first, and hands the live ones over as articles (via
  * 'lead'). A UTC day brings at most `dailyCap` leads to the desk (its intake and released lines), none while open work
  * is at `maxOpenWork`, and a run no more than `maxOpenWork` minus the open work; while archive-only leads wait,
  * `archiveShare` of the day's leads are kept for the desk's L (its releases today count toward that share). At most
- * `maxChecksPerRun` checks, stopping when the room is used, when the availability API says 429, or after 3 lookups in
- * a row that got no answer; an unanswered lead gets no line and no strike. The lines (archived, dead, retry) are for
- * the caller to write with the run's other files; a live lead's `intake` line waits until intake has queued it, ruled
- * it out or found it seen.
+ * `maxChecksPerRun` checks (checkOrder), stopping when the room is used, when the availability API says 429 or its
+ * lookups are broken, or after 3 lookups in a row that got no answer at all (an error of its own breaks the row); an
+ * unanswered lead gets no line and no strike. The lines (archived, dead, retry) are for the caller to write with the
+ * run's other files; a live lead's `intake` line waits until intake has queued it, ruled it out or found it seen.
  */
 export async function leadSource(
   opts: { dataDir: string; xlsxPath?: string; now: Date },
@@ -221,15 +253,13 @@ export async function leadSource(
   const lines = await readLeadLines(opts.dataDir);
   const states = leadStates(lines);
   const built = buildLeads(parseEatonRows(opts.xlsxPath ?? EATON_XLSX, deps.ref), await knownIndex(opts.dataDir)).leads;
-  // Leads whose lookup got no answer in the last run with leads go last, so a few that never get one can't hold the
-  // head of the list and stop every run's checks.
   const month = opts.now.toISOString().slice(0, 7);
   const [y = 0, m = 1] = month.split("-").map(Number);
   const before = m === 1 ? `${y - 1}-12` : `${y}-${String(m - 1).padStart(2, "0")}`;
-  const lastRun = (await readRunLines(opts.dataDir, [before, month])).filter((l) => l.leads).at(-1);
-  const unansweredBefore = new Set(lastRun?.leads?.unansweredKeys ?? []);
-  const leads = [...built.filter((l) => !unansweredBefore.has(l.key)), ...built.filter((l) => unansweredBefore.has(l.key))];
-  const waiting = leads.some((l) => states.get(l.key)?.last.status === "archived");
+  /** Not checked yet, or due another try. */
+  const checkable = (s: LeadState | undefined) => !s || s.last.status === "retry";
+  const leads = checkOrder(built.filter((l) => checkable(states.get(l.key))), await readRunLines(opts.dataDir, [before, month]), config.maxChecksPerRun);
+  const waiting = built.some((l) => states.get(l.key)?.last.status === "archived");
   const open = (await openWork(opts.dataDir)).total;
   const today = opts.now.toISOString().slice(0, 10);
   const todays = (status: string) => lines.filter((l) => l.status === status && l.at.slice(0, 10) === today).length;
@@ -238,8 +268,6 @@ export async function leadSource(
   const articles: { key: string; article: Article }[] = [];
   const out: LeadLine[] = [];
   if (room === 0) return { articles, lines: out, report: { ...report, stopped: open >= config.maxOpenWork ? `open work is ${open} of ${config.maxOpenWork}` : "the day's leads are in" } };
-  /** Not checked yet, or due another try. */
-  const checkable = (s: LeadState | undefined) => !s || s.last.status === "retry";
   let unansweredInRow = 0;
   for (const lead of leads) {
     if (articles.length >= room) break;
@@ -248,15 +276,20 @@ export async function leadSource(
       break;
     }
     const state = states.get(lead.key);
-    if (!checkable(state)) continue;
     const check = await checkLead(lead, deps.http);
     report.checked++;
     if (check.status === "unanswered") {
       report.unanswered = (report.unanswered ?? 0) + 1;
       report.unansweredKeys = [...(report.unansweredKeys ?? []), lead.key];
-      unansweredInRow++;
+      // An error from archive.org is an answer, not the silence that means the API is down (Archive #3 to #9: three
+      // refused lookups in a row stopped every run).
+      unansweredInRow = check.answered ? 0 : unansweredInRow + 1;
       if (check.busy) {
         report.stopped = "the availability API answered 429";
+        break;
+      }
+      if (check.down) {
+        report.stopped = check.reason;
         break;
       }
       if (unansweredInRow >= MAX_UNANSWERED) {

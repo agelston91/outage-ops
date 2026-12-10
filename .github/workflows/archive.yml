@@ -70,7 +70,9 @@ jobs:
           # The report prints links and archive.org's messages: no line of it may run as a workflow command.
           token="$(openssl rand -hex 16)"
           echo "::stop-commands::${token}"
-          npm run --silent archive -- --max "${MAX}" --max-minutes 40 2>&1 | tee archive.txt
+          # --turn: each run shuffles the list by its number, so links that never get an answer don't hold the same place
+          # in every run and keep the ones behind them from being tried (Archive #3 to #9, 5 to 8 December 2026).
+          npm run --silent archive -- --max "${MAX}" --max-minutes 40 --turn "${GITHUB_RUN_NUMBER}" 2>&1 | tee archive.txt
           status="${PIPESTATUS[0]}"
           echo "::${token}::"
           exit "${status}"
@@ -105,7 +107,7 @@ jobs:
       - name: Fail the run when archiving failed
         if: steps.archive.outcome == 'failure'
         run: |
-          echo "::error::npm run archive failed: a key is missing or refused, or no source got an answer (archive.org refusing this runner?). The run summary has its report."
+          echo "::error::npm run archive failed: a key is missing or refused, archive.org's lookups are broken, or no source got an answer (archive.org refusing this runner?). The run summary has its report."
           exit 1
 
   commit:
