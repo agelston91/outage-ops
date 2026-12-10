@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://komonews.com/news/local/weather-western-washington-forecast-winter-storm-warning-heavy-rain-wind-advisory-mountain-snow-power-outages-tree-damage",
+      "published": "2026-12-10T17:11:18Z",
+      "publisher": "komonews.com",
+      "title": "Latest storm bringing heavy rain, gusty winds, mountain snow with outages possible - KOMO News",
+      "title_en": null,
+      "url": "https://komonews.com/news/local/weather-western-washington-forecast-winter-storm-warning-heavy-rain-wind-advisory-mountain-snow-power-outages-tree-damage",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.king5.com/article/weather/severe-weather/live-map-power-outages-puget-sound-washington-december-10/281-d9de6b7d-9225-4cca-ba07-b92e226ab57c",
+      "published": "2026-12-10T18:29:24Z",
+      "publisher": "king5.com",
+      "title": "LIVE MAP: Over 30,000 power outages reported as heavy rain, gusty winds hit Puget Sound",
+      "title_en": null,
+      "url": "https://www.king5.com/article/weather/severe-weather/live-map-power-outages-puget-sound-washington-december-10/281-d9de6b7d-9225-4cca-ba07-b92e226ab57c",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T23:14:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 86321,
+    "date": "2026-12-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Over 30,000 power outages reported as heavy rain, gusty winds hit Puget Sound",
+      "Puget Sound Energy was reporting 310 outages and 86,321 customers without power due to…",
+      "SR 161 is closed in Graham near E 234th St. due to a downed…"
+    ],
+    "evidence_en": {
+      "Over 30,000 power outages reported as heavy rain, gusty winds hit Puget Sound": null,
+      "Puget Sound Energy was reporting 310 outages and 86,321 customers without power due to…": null,
+      "SR 161 is closed in Graham near E 234th St. due to a downed…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5809844,
+      "lat": 47.60621,
+      "lon": -122.33207,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4d35a78a7b"
+}

@@ -1,0 +1,55 @@
+{
+  "articles": [
+    {
+      "canonical": "https://weather.com/2026/12/10/news/weather/video/paraguay-wind-storm-deaths-asuncion-power-outage",
+      "published": "2026-12-10T16:37:56Z",
+      "publisher": "weather.com",
+      "title": "Paraguay storms kill 11, knock out power in Asunción - The Weather Channel",
+      "title_en": null,
+      "url": "https://weather.com/2026/12/10/news/weather/video/paraguay-wind-storm-deaths-asuncion-power-outage",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T23:14:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "deaths": 11,
+    "duration_min": null,
+    "evidence": [
+      "Paraguay storms kill 11, knock out power in Asunción"
+    ],
+    "evidence_en": {
+      "Paraguay storms kill 11, knock out power in Asunción": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Asunción"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:PY",
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-e977ce2830"
+}

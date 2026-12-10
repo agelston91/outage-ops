@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.donegaldaily.com/lead-stories/thousands-in-the-dark-as-letterkenny-hit-by-major-power-outage-662134",
+      "published": "2026-12-10T18:14:29Z",
+      "publisher": "donegaldaily.com",
+      "title": "Thousands in the dark as Letterkenny hit by major power outage - Donegal Daily",
+      "title_en": null,
+      "url": "https://www.donegaldaily.com/lead-stories/thousands-in-the-dark-as-letterkenny-hit-by-major-power-outage-662134",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T23:14:58Z",
+  "extraction": {
+    "cause": "equipment",
+    "confidence": 0.95,
+    "customers": 6353,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Over 6,300 premises in the town have been affected by the loss of supply.",
+      "A total of 6,353 homes and businesses are affected, according to the ESB.",
+      "We are currently working to repair a fault affecting your premises"
+    ],
+    "evidence_en": {
+      "A total of 6,353 homes and businesses are affected, according to the ESB.": null,
+      "Over 6,300 premises in the town have been affected by the loss of supply.": null,
+      "We are currently working to repair a fault affecting your premises": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Letterkenny",
+      "country": "IE",
+      "region": "Donegal"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "IE",
+        "geonames_id": 2962961,
+        "lat": 54.95,
+        "lon": -7.73333,
+        "name": "Letterkenny",
+        "population": 22549,
+        "region": "Ulster"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2962961,
+      "lat": 54.95,
+      "lon": -7.73333,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-031841bad4"
+}

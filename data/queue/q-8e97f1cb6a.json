@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/news/5060204879835-thousands-lose-power-near-durham-after-car-crashes-into-utility-pole",
+      "published": "2026-12-10T14:02:56Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands lose power near Durham after car crashes into utility pole - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5060204879835-thousands-lose-power-near-durham-after-car-crashes-into-utility-pole",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wral.com/news/local/thousands-lose-power-durham-car-utility-pole-crash-december-2026",
+      "published": "2026-12-10T15:34:27Z",
+      "publisher": "wral.com",
+      "title": "Thousands lose power near Durham after car crashes into utility pole - WRAL",
+      "title_en": null,
+      "url": "https://www.wral.com/news/local/thousands-lose-power-durham-car-utility-pole-crash-december-2026/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T23:14:58Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands lose power near Durham after car crashes into utility pole"
+    ],
+    "evidence_en": {
+      "Thousands lose power near Durham after car crashes into utility pole": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Durham"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-8e97f1cb6a"
+}

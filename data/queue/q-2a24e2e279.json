@@ -17,26 +17,53 @@
       "title_en": null,
       "url": "https://komonews.com/news/local/power-outages-reported-across-western-washington-as-wind-rain-move-through-region-areas-without-power-peninsulas-snohomish-pse",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/thousands-key-peninsula-without-power-230845596.html",
+      "published": "2026-12-09T02:19:16Z",
+      "publisher": "yahoo.com",
+      "title": "Thousands on Key Peninsula without power. Here's what we know - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/thousands-key-peninsula-without-power-230845596.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/fox-13-seattle-287734250/5056412477763-wa-power-outages-thousands-without-power-due-to-strong-winds",
+      "published": "2026-12-09T05:13:05Z",
+      "publisher": "newsbreak.com",
+      "title": "WA power outages: Thousands without power due to strong winds - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fox-13-seattle-287734250/5056412477763-wa-power-outages-thousands-without-power-due-to-strong-winds",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/wa-power-outages-thousands-without-200936469.html",
+      "published": "2026-12-09T19:52:01Z",
+      "publisher": "yahoo.com",
+      "title": "WA power outages: Thousands without power due to strong winds - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/wa-power-outages-thousands-without-200936469.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-10T03:26:07Z",
   "extraction": {
     "agent": "wind",
     "cause": "weather",
-    "confidence": 0.9,
+    "confidence": 0.93,
     "customers": 7780,
     "date": "2026-12-08",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Power outages were reported across western Washington as gusty winds and rain moved through…",
-      "7,780 PSE customers affected by 85 outages scattered across the service area as of…",
-      "Track power outages across Washington as storms move through"
+      "knocking out power to more than 7,400 utility customers across the region as of…",
+      "Rain and gusty winds returned to western Washington on Tuesday, causing thousands of outages",
+      "Over 6,000 Peninsula Light Co. customers lack power from a transmission outage Tuesday afternoon"
     ],
     "evidence_en": {
-      "7,780 PSE customers affected by 85 outages scattered across the service area as of…": null,
-      "Power outages were reported across western Washington as gusty winds and rain moved through…": null,
-      "Track power outages across Washington as storms move through": null
+      "Over 6,000 Peninsula Light Co. customers lack power from a transmission outage Tuesday afternoon": null,
+      "Rain and gusty winds returned to western Washington on Tuesday, causing thousands of outages": null,
+      "knocking out power to more than 7,400 utility customers across the region as of…": null
     },
     "fire": false,
     "is_power_outage": true,

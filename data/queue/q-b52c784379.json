@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/wben-930am-560204/5058676137412-power-outage-at-erie-county-correctional-facility",
+      "published": "2026-12-09T20:51:39Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage at Erie County Correctional Facility - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/wben-930am-560204/5058676137412-power-outage-at-erie-county-correctional-facility",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T23:14:58Z",
+  "extraction": {
+    "agent": "cable",
+    "cause": "equipment",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-12-08",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "A power outage is affecting operations at the Erie County Correctional Facility.",
+      "The power outage began yesterday morning after a fire broke out at the top…"
+    ],
+    "evidence_en": {
+      "A power outage is affecting operations at the Erie County Correctional Facility.": null,
+      "The power outage began yesterday morning after a fire broke out at the top…": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Alden",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": [
+      "prison"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5106877,
+        "lat": 42.90006,
+        "lon": -78.49197,
+        "name": "Alden",
+        "population": 2589,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5106877,
+      "lat": 42.90006,
+      "lon": -78.49197,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b52c784379"
+}

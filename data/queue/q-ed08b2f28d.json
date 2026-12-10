@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.bignewsnetwork.com/news/279494915/damaging-storms-cause-widespread-power-outages-in-western-australia",
+      "published": "2026-12-10T13:18:38Z",
+      "publisher": "bignewsnetwork.com",
+      "title": "Damaging storms cause widespread power outages in Western Australia",
+      "title_en": null,
+      "url": "https://www.bignewsnetwork.com/news/279494915/damaging-storms-cause-widespread-power-outages-in-western-australia",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T23:14:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 4000,
+    "date": "2026-12-09",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "more than 4,000 homes were affected by blackouts on Thursday morning",
+      "Thousands of homes in the southern region of Western Australia (WA) have been left…",
+      "unplanned outages remained in place across the state's south on Thursday afternoon"
+    ],
+    "evidence_en": {
+      "Thousands of homes in the southern region of Western Australia (WA) have been left…": null,
+      "more than 4,000 homes were affected by blackouts on Thursday morning": null,
+      "unplanned outages remained in place across the state's south on Thursday afternoon": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Gnowangerup",
+      "country": "AU",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "AU",
+        "geonames_id": 2070753,
+        "lat": -33.93698,
+        "lon": 118.00904,
+        "name": "Gnowangerup",
+        "population": 594,
+        "region": "Western Australia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2070753,
+      "lat": -33.93698,
+      "lon": 118.00904,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ed08b2f28d"
+}

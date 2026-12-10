@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.inkl.com/news/at-least-11-dead-and-thousands-without-power-as-paraguay-hit-with-63mph-winds",
+      "published": "2026-12-10T04:30:45Z",
+      "publisher": "inkl.com",
+      "title": "At least 11 dead and thousands without power as Paraguay hit with 63mph winds - inkl",
+      "title_en": null,
+      "url": "https://www.inkl.com/news/at-least-11-dead-and-thousands-without-power-as-paraguay-hit-with-63mph-winds",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.usnews.com/news/world/articles/2026-12-10/in-paraguay-nearly-300-000-people-remain-without-power-after-storm",
+      "published": "2026-12-10T14:13:28Z",
+      "publisher": "usnews.com",
+      "title": "In Paraguay Nearly 300,000 People Remain Without Power After Storm - USNews.com",
+      "title_en": null,
+      "url": "https://www.usnews.com/news/world/articles/2026-12-10/in-paraguay-nearly-300-000-people-remain-without-power-after-storm",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://egyptian-gazette.com/world/paraguay-storm-leaves-nearly-300000-without-power",
+      "published": "2026-12-10T14:26:42Z",
+      "publisher": "egyptian-gazette.com",
+      "title": "Paraguay storm leaves nearly 300,000 without power - Egyptian Gazette",
+      "title_en": null,
+      "url": "https://egyptian-gazette.com/world/paraguay-storm-leaves-nearly-300000-without-power/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T23:14:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 270000,
+    "date": "2026-12-09",
+    "date_basis": "text",
+    "deaths": 12,
+    "duration_min": null,
+    "evidence": [
+      "At least 270,000 people remained without electricity in Paraguay on Thursday",
+      "The deadly storm, which hit Paraguay overnight into Wednesday killing at least 12 people",
+      "At least 11 dead and thousands without power as Paraguay hit with 63mph winds"
+    ],
+    "evidence_en": {
+      "At least 11 dead and thousands without power as Paraguay hit with 63mph winds": null,
+      "At least 270,000 people remained without electricity in Paraguay on Thursday": null,
+      "The deadly storm, which hit Paraguay overnight into Wednesday killing at least 12 people": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:PY",
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-bb4524a2f4"
+}

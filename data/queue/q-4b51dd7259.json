@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://aldergrovestar.com/2026/12/10/winter-winds-bring-langley-outages-damage",
+      "published": "2026-12-10T16:59:47Z",
+      "publisher": "aldergrovestar.com",
+      "title": "Winter winds bring Langley outages, damage | Aldergrove Star",
+      "title_en": null,
+      "url": "https://aldergrovestar.com/2026/12/10/winter-winds-bring-langley-outages-damage/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://langleyadvancetimes.com/2026/12/10/winter-winds-bring-langley-outages-damage",
+      "published": "2026-12-10T17:00:24Z",
+      "publisher": "langleyadvancetimes.com",
+      "title": "Winter winds bring Langley outages, damage",
+      "title_en": null,
+      "url": "https://langleyadvancetimes.com/2026/12/10/winter-winds-bring-langley-outages-damage/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T23:14:58Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 5300,
+    "date": "2026-12-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "there were more than 5,300 Langley homes without power, according to the BC Hydro…",
+      "the Langley School District listed power failures at the following schools",
+      "A downed tree forced the closure of 200 Street northbound"
+    ],
+    "evidence_en": {
+      "A downed tree forced the closure of 200 Street northbound": null,
+      "the Langley School District listed power failures at the following schools": null,
+      "there were more than 5,300 Langley homes without power, according to the BC Hydro…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Langley",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6049429,
+        "lat": 49.10107,
+        "lon": -122.65883,
+        "name": "Langley",
+        "population": 132603,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6049429,
+      "lat": 49.10107,
+      "lon": -122.65883,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4b51dd7259"
+}
