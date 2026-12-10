@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nj.com/weather/2026/12/nj-live-power-outage-tracker-strong-winds-cut-power-to-thousands-of-homes.html",
+      "published": "2026-12-09T00:45:10Z",
+      "publisher": "nj.com",
+      "title": "N.J. live power outage tracker: Strong winds cut power to 40K+ homes - nj.com",
+      "title_en": null,
+      "url": "https://www.nj.com/weather/2026/12/nj-live-power-outage-tracker-strong-winds-cut-power-to-thousands-of-homes.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T03:26:07Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 40000,
+    "date": "2026-12-08",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Strong winds cut power to 40K+ homes"
+    ],
+    "evidence_en": {
+      "Strong winds cut power to 40K+ homes": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5101798,
+      "lat": 40.73566,
+      "lon": -74.17237,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-40b7665788"
+}

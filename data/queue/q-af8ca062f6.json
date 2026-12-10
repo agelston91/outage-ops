@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wfmz.com/news/area/berks/southern-berks-county/hundreds-without-power-in-berks-county-due-to-strong-winds-excavation-mishap/article_6118df09-aa26-45e0-a357-5b62576618b7.html",
+      "published": "2026-12-09T04:15:29Z",
+      "publisher": "wfmz.com",
+      "title": "Hundreds without power in Berks County due to strong winds, excavation mishap",
+      "title_en": null,
+      "url": "https://www.wfmz.com/news/area/berks/southern-berks-county/hundreds-without-power-in-berks-county-due-to-strong-winds-excavation-mishap/article_6118df09-aa26-45e0-a357-5b62576618b7.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-10T03:26:07Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 946,
+    "date": "2026-12-08",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "As of late Monday, there were still 946 outages in Berks County",
+      "strong winds and heavy rains from a storm system moving through the region",
+      "damaged electric equipment, resulting in 616 customers losing power"
+    ],
+    "evidence_en": {
+      "As of late Monday, there were still 946 outages in Berks County": null,
+      "damaged electric equipment, resulting in 616 customers losing power": null,
+      "strong winds and heavy rains from a storm system moving through the region": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "West Reading",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5218867,
+        "lat": 40.3337,
+        "lon": -75.94743,
+        "name": "West Reading",
+        "population": 4191,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5218867,
+      "lat": 40.3337,
+      "lon": -75.94743,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-af8ca062f6"
+}

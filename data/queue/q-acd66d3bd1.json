@@ -62,6 +62,15 @@
       "title_en": null,
       "url": "https://www.pressherald.com/2026/12/07/thousands-of-mainers-without-power-amid-strong-gusts-coastal-winds-2/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.wmtw.com/article/cmp-prepares-for-strong-winds-forecast-in-maine/74624609",
+      "published": "2026-12-08T22:38:21Z",
+      "publisher": "wmtw.com",
+      "title": "Power outages in Maine climb past 21,000 amid strong winds - WMTW",
+      "title_en": null,
+      "url": "https://www.wmtw.com/article/cmp-prepares-for-strong-winds-forecast-in-maine/74624609",
+      "via": "rss"
     }
   ],
   "created": "2026-12-08T02:24:03Z",
@@ -69,7 +78,7 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.93,
-    "customers": 16000,
+    "customers": 21000,
     "date": "2026-12-07",
     "date_basis": "published",
     "deaths": 0,
