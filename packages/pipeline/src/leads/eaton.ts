@@ -455,8 +455,9 @@ export async function leadSurvey(n: number, opts: { dataDir: string; xlsxPath: s
   const tally = { live: 0, archived: 0, dead: 0, retry: 0, unanswered: 0, mismatch: 0 };
   const copies: { lead: Lead; url: string }[] = [];
   const drawn = sampleLeads(leads, n);
+  const lookups = {};
   for (const [i, lead] of drawn.entries()) {
-    const c = await checkLead(lead, opts.http);
+    const c = await checkLead(lead, opts.http, lookups);
     tally[c.status]++;
     if (c.status === "archived") {
       const day = `${c.timestamp.slice(0, 4)}-${c.timestamp.slice(4, 6)}-${c.timestamp.slice(6, 8)}`;

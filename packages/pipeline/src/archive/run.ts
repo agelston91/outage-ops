@@ -24,8 +24,8 @@ import { isMainModule } from "../main.ts";
 import { listJsonFiles } from "../validate.ts";
 import { RETRY_AFTER_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, upsertLine } from "./overrides.ts";
 import type { Archive, RunStatus } from "./overrides.ts";
-import { AnsweredError, AvailabilityError, CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, checkAvailability, controlLookup, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
-import type { CaptureStatus, IaKeys } from "./wayback.ts";
+import { AnsweredError, CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, lookUp, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
+import type { CaptureStatus, IaKeys, LookupState } from "./wayback.ts";
 
 /** At most 7 captures a minute (60 / 7 = 8.57 seconds apart). */
 export const CAPTURE_SPACING_MS = 8_600;
@@ -45,8 +45,8 @@ export { RETRY_AFTER_MS, isDue };
 export const SILENT_IN_A_ROW = 3;
 /** Sources tried, none with an answer about its page, that make a failed run though archive.org did answer. */
 export const UNANSWERED_FAILS = 10;
-/** The share of a run the backlog keeps when more new stories wait than it can try. */
-const BACKLOG_SHARE = 0.2;
+/** New stories tried before each older link while both wait, so a crowd of them leaves the older links a fifth of a run. */
+const NEW_PER_OLDER = 4;
 
 /** One client for the availability API (archive.org) and one for Save Page Now (web.archive.org). */
 export type WaybackHttp = { availability: HttpGet; save: HttpGet };
@@ -66,7 +66,7 @@ export type ArchiveReport = {
   unanswered: number;
   /** Of `unanswered`, those archive.org gave no answer at all for. */
   silent: number;
-  /** Sources not tried because their site, or three new stories in a row, got a refusal or no answer earlier in this run: left due for the next run. */
+  /** Sources not tried because their site, or three links in a row, got a refusal or no answer earlier in this run: left due for the next run. */
   skipped: number;
   stoppedEarly: boolean;
   /** Why the run stopped early. */
@@ -161,26 +161,29 @@ function dueSources(dataDir: string, now: number): Due[] {
 }
 
 type Link = [url: string, entries: Due[]];
+/** A new story, never tried: the rest (CS1's links, and the retries) are the backlog. */
+const isNew = ([, entries]: Link) => rank(entries[0] as Due) === 0;
 /**
- * The links in the order this run tries them, in lanes: the new stories never tried, the backlog (CS1's links and the
- * retries), then any new stories left over, so that a crowd of them leaves the backlog BACKLOG_SHARE of the run.
+ * The links in the order this run tries them: the new stories first, with one link of the backlog after every
+ * NEW_PER_OLDER of them, then the rest of the backlog. One by one, the backlog gets its share even of a run the time
+ * limit ends early.
  *
  * A turn shuffles the links within the new stories and within the backlog, the same way for the same turn. A link that
  * gets no answer stays due, and three silent ones in a row stop the run, so in a fixed order the same few could end
  * every run before the links behind them, even when the whole list fits in one run; starting the list elsewhere each
  * time would still leave them side by side.
  */
-function inTurn(links: Link[], turn: number | undefined, maxPerRun: number): Link[][] {
+function inTurn(links: Link[], turn: number | undefined): Link[] {
   const shuffled = (list: Link[]) => {
     if (turn === undefined) return list;
     const key = new Map(list.map(([url]) => [url, createHash("sha256").update(`${turn} ${url}`).digest("hex")]));
     return [...list].sort((a, b) => order(key.get(a[0]) as string, key.get(b[0]) as string));
   };
-  const isNew = ([, entries]: Link) => rank(entries[0] as Due) === 0;
   const fresh = shuffled(links.filter(isNew));
   const backlog = shuffled(links.filter((l) => !isNew(l)));
-  const room = maxPerRun - Math.min(backlog.length, Math.floor(maxPerRun * BACKLOG_SHARE));
-  return [fresh.slice(0, room), backlog, fresh.slice(room)];
+  const all: Link[] = [];
+  while (fresh.length > 0) all.push(...fresh.splice(0, NEW_PER_OLDER), ...backlog.splice(0, 1));
+  return [...all, ...backlog];
 }
 
 /**
@@ -209,15 +212,15 @@ function outcomeOf(r: CaptureStatus, url: string, title: string, place: string[]
  * is captured, captures at least 8.6 seconds apart. An answer about the page sets each source's archive (Y with the
  * snapshot link, B, E or N, with `checked`); no answer (a failed lookup included) leaves the source as it was.
  *
- * A lookup archive.org refuses makes the link E, and it is never captured: a capture could succeed and give readers a
- * Y, final, whose copy they can't open. That is believed only while the control lookup works, asked each time. Any
- * other error answer asks it once a run. When it fails, lookups are broken for everyone, and the run stops (`down`).
+ * A link archive.org refuses to look up (lookUp: three times, with the control lookup working) is E, and never
+ * captured: a capture could succeed and give readers a Y, final, whose copy they can't open. When the control fails,
+ * lookups are broken for everyone, and the run stops (`down`).
  *
  * A site that refuses Save Page Now (error:too-many-requests) gives that link N; it, or a link without an answer, holds
  * off its site's other links until the next run, without counting toward maxPerRun or the silent links. The run stops
  * on archive.org's 429, SPN2's limits on us, refused keys, the deadline, and three silent links in a row (so three
- * sites): no answer at all, which an error of archive.org's own or a capture still pending isn't. Three silent new
- * stories only end the new stories: the backlog then has its own three.
+ * sites): no answer at all, which an error of archive.org's own or a capture still pending isn't. The first three in a
+ * row with a new story among them only end the new stories, so silent ones can't keep every run from the backlog.
  */
 export async function archivePending(dataDir: string, keys: IaKeys, opts: ArchiveOptions): Promise<ArchiveReport> {
   const now = opts.now ?? Date.now;
@@ -230,30 +233,20 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
   const groups = new Map<string, Due[]>();
   for (const d of due) groups.set(d.url, [...(groups.get(d.url) ?? []), d]);
   const report: ArchiveReport = { checked: 0, saved: 0, blocked: 0, excluded: 0, failed: 0, unanswered: 0, silent: 0, skipped: 0, stoppedEarly: false, due: due.length };
-  const lanes = inTurn([...groups], opts.turn, opts.maxPerRun);
+  const links = inTurn([...groups], opts.turn);
   print(`${due.length} source(s) due (${groups.size} link(s)); this run tries at most ${opts.maxPerRun}${opts.turn === undefined ? "" : `, in turn ${opts.turn}'s order`}.`);
   let lastCapture = Number.NEGATIVE_INFINITY;
 
-  /** The control lookup has worked in this run. */
-  let lookupsWork = false;
+  const lookups: LookupState = {};
 
   const tryLink = async (url: string, timestamp: string, title: string, place: string[]): Promise<Outcome> => {
     try {
-      const found = await checkAvailability(url, http.availability, { timestamp });
+      const found = await lookUp(url, http.availability, { timestamp }, lookups);
+      if ("down" in found) return { kind: "stop", reason: `archive.org's lookups aren't working: ${found.down}`, down: true };
+      if ("refused" in found) return { kind: "answer", status: "E", reason: `archive.org refuses lookups of it: ${found.refused}` };
       if (found.archived && found.timestamp) return { kind: "answer", status: "Y", timestamp: found.timestamp };
     } catch (error) {
       if (error instanceof WaybackBusy) return { kind: "stop", reason: error.message };
-      if (error instanceof AvailabilityError && (error.refused || !lookupsWork)) {
-        try {
-          const broken = await controlLookup(http.availability);
-          if (broken) return { kind: "stop", reason: `archive.org's lookups aren't working: ${error.message}; ${broken}`, down: true };
-        } catch (busy) {
-          if (busy instanceof WaybackBusy) return { kind: "stop", reason: busy.message };
-          throw busy;
-        }
-        lookupsWork = true;
-        if (error.refused) return { kind: "answer", status: "E", reason: `archive.org refuses lookups of it: ${error.message}` };
-      }
       // A failed lookup says nothing either way, and a capture now could miss the copy from the story's own date (and
       // a capture's answer stands for a week or a month, a Y's for good): the source waits for the next run.
       return noAnswer(error, `the availability lookup failed (${(error as Error).message})`);
@@ -312,72 +305,75 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
    * one site that keeps failing can't stop every run before the rest of the backlog.
    */
   const heldOff = new Map<string, string>();
-  const [first = [], backlog = []] = lanes;
-  /** Three new stories in a row got no answer: the others wait for the next run. */
+  const older = links.filter((l) => !isNew(l)).length;
+  /** Three links in a row, a new story among them, got no answer: the other new stories wait for the next run. */
   let newOnesWait = false;
-  for (const lane of lanes) {
-    let silent = 0;
-    for (const [url, entries] of lane) {
-      if (tried >= opts.maxPerRun) return report;
-      const ids = entries.map((e) => e.id).join(", ");
-      if (newOnesWait && lane !== backlog) {
-        report.skipped += entries.length;
-        print(`- ${ids} ${url}: skipped, ${SILENT_IN_A_ROW} new stories in a row got no answer earlier in this run; tried again next run`);
-        continue;
-      }
-      const host = hostOf(url);
-      const why = heldOff.get(host);
-      if (why) {
-        report.skipped += entries.length;
-        print(`- ${ids} ${url}: skipped, ${host} ${why} earlier in this run; tried again next run`);
-        continue;
-      }
-      if (opts.deadline !== undefined && now() >= opts.deadline) {
-        report.stoppedEarly = true;
-        report.stopped = `time limit: no link started after ${iso(opts.deadline)} (--max-minutes)`;
-        return report;
-      }
-      tried++;
-      const cited = entries[0] as Due;
-      const outcome = await tryLink(url, (cited.published ?? cited.date).slice(0, 10).replaceAll("-", ""), cited.title, cited.place);
-      report.checked += entries.length;
-      if (outcome.kind === "answer") {
-        silent = 0;
-        if (outcome.hostRefused) heldOff.set(host, "refused Save Page Now");
-        const archive: Archive = { status: outcome.status, checked: iso(now()), ...(outcome.status === "Y" ? { url: snapshotUrl(outcome.timestamp as string, url) } : {}) };
-        await record(entries, archive);
-        if (outcome.status === "Y") report.saved += entries.length;
-        else if (outcome.status === "B") report.blocked += entries.length;
-        else if (outcome.status === "E") report.excluded += entries.length;
-        else report.failed += entries.length;
-        print(`${outcome.status} ${ids} ${url}${archive.url ? ` -> ${archive.url}` : ` (${outcome.reason ?? "not saved"})`}`);
-        continue;
-      }
-      report.failed += entries.length;
-      report.unanswered += entries.length;
-      heldOff.set(host, "got no answer");
-      print(`- ${ids} ${url}: no answer (${outcome.reason}); tried again next run`);
-      if (outcome.kind === "stop") {
-        report.stoppedEarly = true;
-        report.stopped = outcome.reason;
-        if (outcome.fatal) report.fatal = true;
-        if (outcome.down) report.down = true;
-        return report;
-      }
-      if (!outcome.silent) {
-        silent = 0;
-        continue;
-      }
-      report.silent += entries.length;
-      if (++silent < SILENT_IN_A_ROW) continue;
-      if (lane === first && backlog.length > 0) {
-        newOnesWait = true;
-        continue;
-      }
-      report.stoppedEarly = true;
-      report.stopped = `the Wayback Machine isn't answering: ${SILENT_IN_A_ROW} links in a row without an answer (${outcome.reason})`;
-      return report;
+  let silent = 0;
+  let newInRow = false;
+  for (const link of links) {
+    const [url, entries] = link;
+    if (tried >= opts.maxPerRun) break;
+    const ids = entries.map((e) => e.id).join(", ");
+    if (newOnesWait && isNew(link)) {
+      report.skipped += entries.length;
+      print(`- ${ids} ${url}: skipped, ${SILENT_IN_A_ROW} links in a row got no answer earlier in this run; tried again next run`);
+      continue;
     }
+    const host = hostOf(url);
+    const why = heldOff.get(host);
+    if (why) {
+      report.skipped += entries.length;
+      print(`- ${ids} ${url}: skipped, ${host} ${why} earlier in this run; tried again next run`);
+      continue;
+    }
+    if (opts.deadline !== undefined && now() >= opts.deadline) {
+      report.stoppedEarly = true;
+      report.stopped = `time limit: no link started after ${iso(opts.deadline)} (--max-minutes)`;
+      break;
+    }
+    tried++;
+    const first = entries[0] as Due;
+    const outcome = await tryLink(url, (first.published ?? first.date).slice(0, 10).replaceAll("-", ""), first.title, first.place);
+    report.checked += entries.length;
+    if (outcome.kind !== "none" || !outcome.silent) {
+      silent = 0;
+      newInRow = false;
+    }
+    if (outcome.kind === "answer") {
+      if (outcome.hostRefused) heldOff.set(host, "refused Save Page Now");
+      const archive: Archive = { status: outcome.status, checked: iso(now()), ...(outcome.status === "Y" ? { url: snapshotUrl(outcome.timestamp as string, url) } : {}) };
+      await record(entries, archive);
+      if (outcome.status === "Y") report.saved += entries.length;
+      else if (outcome.status === "B") report.blocked += entries.length;
+      else if (outcome.status === "E") report.excluded += entries.length;
+      else report.failed += entries.length;
+      print(`${outcome.status} ${ids} ${url}${archive.url ? ` -> ${archive.url}` : ` (${outcome.reason ?? "not saved"})`}`);
+      continue;
+    }
+    report.failed += entries.length;
+    report.unanswered += entries.length;
+    heldOff.set(host, "got no answer");
+    print(`- ${ids} ${url}: no answer (${outcome.reason}); tried again next run`);
+    if (outcome.kind === "stop") {
+      report.stoppedEarly = true;
+      report.stopped = outcome.reason;
+      if (outcome.fatal) report.fatal = true;
+      if (outcome.down) report.down = true;
+      break;
+    }
+    if (!outcome.silent) continue;
+    report.silent += entries.length;
+    newInRow ||= isNew(link);
+    if (++silent < SILENT_IN_A_ROW) continue;
+    if (newInRow && !newOnesWait && older > 0) {
+      newOnesWait = true;
+      silent = 0;
+      newInRow = false;
+      continue;
+    }
+    report.stoppedEarly = true;
+    report.stopped = `the Wayback Machine isn't answering: ${SILENT_IN_A_ROW} links in a row without an answer (${outcome.reason})`;
+    break;
   }
   return report;
 }

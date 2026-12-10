@@ -1,7 +1,8 @@
 // A lead's check and intake's `eaton-leads` source (docs/PLAN.md T5.6). A lead is live when its page still reads as
 // the story; otherwise the Wayback Machine's availability API is asked for a copy near its date. Only the link and
 // archive.org/wayback/available are asked: a scheduled check never opens a web.archive.org page.
-import { AnsweredError, AvailabilityError, checkAvailability, controlLookup, WaybackBusy } from "../archive/wayback.ts";
+import { AnsweredError, lookUp, WaybackBusy } from "../archive/wayback.ts";
+import type { LookupState } from "../archive/wayback.ts";
 import { canonicalUrl, domainOf } from "../intake/canonical.ts";
 import { BlockedAddress, makeGuardedFetch } from "../intake/guard.ts";
 import type { GuardOptions } from "../intake/guard.ts";
@@ -140,11 +141,12 @@ const codeOf = (error: unknown) => {
  * link's last segment has 3 or more words of 3 or more letters, whose title shares one of them. Otherwise the
  * availability API is asked for a copy near the lead's date: a status-200 capture is archived. With none, a 404, a 410,
  * an unknown host, a refused address or a page that isn't the story (a soft 404) is dead, and a 403, 429 or 5xx page
- * is retry. A link archive.org refuses to look up has no copy anyone could open, so it goes the same way, but only
- * while the control lookup works, since dead is for good. Any other lookup that throws is unanswered (busy for a 429):
- * nothing is known, so nothing is written.
+ * is retry. A link archive.org refuses to look up (lookUp: three times, with the control lookup working, since dead is
+ * for good) has no copy anyone could open, so it goes the same way. Any other lookup that throws is unanswered (busy
+ * for a 429), and so is every lead while lookups are broken for everyone (`down`): nothing is known, so nothing is
+ * written. `lookups` is one object for a run's checks.
  */
-export async function checkLead(lead: Lead, http: LeadDeps["http"]): Promise<LeadCheck> {
+export async function checkLead(lead: Lead, http: LeadDeps["http"], lookups: LookupState = {}): Promise<LeadCheck> {
   const R = LEAD_REASONS;
   let why: string;
   let busy = false;
@@ -192,22 +194,14 @@ export async function checkLead(lead: Lead, http: LeadDeps["http"]): Promise<Lea
     }
   }
   try {
-    const copy = await checkAvailability(lead.url, http.wayback, { timestamp: stampOf(lead.date) });
-    if (copy.archived && copy.snapshotUrl && copy.timestamp) return { status: "archived", snapshotUrl: copy.snapshotUrl, timestamp: copy.timestamp };
+    const copy = await lookUp(lead.url, http.wayback, { timestamp: stampOf(lead.date) }, lookups);
+    if ("down" in copy) return { status: "unanswered", reason: "the availability API's lookups aren't working", down: true };
+    if ("refused" in copy) copies = R.excluded;
+    else if (copy.archived && copy.snapshotUrl && copy.timestamp) return { status: "archived", snapshotUrl: copy.snapshotUrl, timestamp: copy.timestamp };
   } catch (error) {
-    const unanswered = (e: unknown): LeadCheck =>
-      e instanceof WaybackBusy
-        ? { status: "unanswered", reason: "the availability API answered 429", busy: true }
-        : e instanceof AnsweredError
-          ? { status: "unanswered", reason: "the availability API answered with an error", answered: true }
-          : { status: "unanswered", reason: "the availability API didn't answer" };
-    if (!(error instanceof AvailabilityError && error.refused)) return unanswered(error);
-    try {
-      if (await controlLookup(http.wayback)) return { status: "unanswered", reason: "the availability API's lookups aren't working", down: true };
-    } catch (e) {
-      return unanswered(e);
-    }
-    copies = R.excluded;
+    if (error instanceof WaybackBusy) return { status: "unanswered", reason: "the availability API answered 429", busy: true };
+    if (error instanceof AnsweredError) return { status: "unanswered", reason: "the availability API answered with an error", answered: true };
+    return { status: "unanswered", reason: "the availability API didn't answer" };
   }
   return { status: busy ? "retry" : "dead", reason: `${why}, ${copies}` };
 }
@@ -269,6 +263,7 @@ export async function leadSource(
   const out: LeadLine[] = [];
   if (room === 0) return { articles, lines: out, report: { ...report, stopped: open >= config.maxOpenWork ? `open work is ${open} of ${config.maxOpenWork}` : "the day's leads are in" } };
   let unansweredInRow = 0;
+  const lookups: LookupState = {};
   for (const lead of leads) {
     if (articles.length >= room) break;
     if (report.checked >= config.maxChecksPerRun) {
@@ -276,7 +271,7 @@ export async function leadSource(
       break;
     }
     const state = states.get(lead.key);
-    const check = await checkLead(lead, deps.http);
+    const check = await checkLead(lead, deps.http, lookups);
     report.checked++;
     if (check.status === "unanswered") {
       report.unanswered = (report.unanswered ?? 0) + 1;

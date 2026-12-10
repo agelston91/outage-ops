@@ -95,9 +95,10 @@ test("a 403 page without a copy is retry; a lookup that answers an error, a 5xx 
   assert.deepEqual(await checkLead(LEAD, fakes(() => page("no", LEAD.url, { status: 403 })).http), { status: "retry", reason: "HTTP 403, and no copy" });
   const gone = () => page("gone", LEAD.url, { status: 404 });
   assert.deepEqual(await checkLead(LEAD, fakes(gone, () => new Response("down", { status: 503 })).http), { status: "unanswered", reason: "the availability API didn't answer" });
-  // archive.org's own errors are answers from it: still nothing known of the page.
+  // archive.org's own errors are answers from it, while the control lookup works: still nothing known of the page.
   for (const answer of [() => new Response(JSON.stringify({ error: "upstream_error" })), timedOut, () => new Response("bad request", { status: 400 })]) {
-    assert.deepEqual(await checkLead(LEAD, fakes(gone, answer).http), { status: "unanswered", reason: "the availability API answered with an error", answered: true });
+    assert.deepEqual(await checkLead(LEAD, fakes(gone, (u) => (isControl(u) ? copy("200") : answer())).http), { status: "unanswered", reason: "the availability API answered with an error", answered: true });
+    assert.deepEqual(await checkLead(LEAD, fakes(gone, answer).http), { status: "unanswered", reason: "the availability API's lookups aren't working", down: true });
   }
   const busy = await checkLead(LEAD, fakes(gone, () => new Response("slow down", { status: 429 })).http);
   assert.deepEqual(busy, { status: "unanswered", reason: "the availability API answered 429", busy: true });
@@ -107,9 +108,14 @@ test("a refused lookup (upstream_error, 403) leaves the page to decide, once the
   const works = (u: string) => (isControl(u) ? copy("200", "20200101231047") : refused());
   const gone = fakes(() => page("gone", LEAD.url, { status: 404 }), works);
   assert.deepEqual(await checkLead(LEAD, gone.http), { status: "dead", reason: "HTTP 404, and the Wayback Machine excludes it" });
-  assert.deepEqual(gone.asked.filter(isControl).length, 1);
+  assert.equal(gone.asked.filter(isControl).length, 1);
+  assert.equal(gone.asked.filter((u) => u.includes("archive.org") && !isControl(u)).length, 3, "refused three times, not once");
   assert.deepEqual(await checkLead(LEAD, fakes(() => page("no", LEAD.url, { status: 403 }), works).http), { status: "retry", reason: "HTTP 403, and the Wayback Machine excludes it" });
   assert.equal((await checkLead(LEAD, fakes(() => page(story("Bear blamed for Castle Rock outage"), LEAD.url), works).http)).status, "live", "a live page is never looked up");
+  // Refused once, then found: the copy counts.
+  let asked = 0;
+  const once = (u: string) => (isControl(u) || ++asked > 1 ? copy("200") : refused());
+  assert.equal((await checkLead(LEAD, fakes(() => page("gone", LEAD.url, { status: 404 }), once).http)).status, "archived");
   // Dead is for good, so a general refusal must not say it.
   assert.deepEqual(await checkLead(LEAD, fakes(() => page("gone", LEAD.url, { status: 404 }), refused).http), { status: "unanswered", reason: "the availability API's lookups aren't working", down: true });
   const busy = (u: string) => (isControl(u) ? new Response("slow down", { status: 429 }) : refused());
@@ -380,29 +386,37 @@ test("3 unanswered lookups in a row end the checks; a 429 ends them at once; one
 
 test("error answers never end the checks, and the summary counts them; lookups broken for everyone do", async () => {
   const gone = (url: string) => page("gone", url, { status: 404 });
+  const slow = () => {
+    const f = fakes(gone, (u) => (isControl(u) ? copy("200") : timedOut()));
+    return { ...f, controls: () => f.asked.filter(isControl).length };
+  };
   const dir = dataDir(0);
-  const run = await runIntakeDetailed({ ...window, dataDir: dir }, deps(fakes(gone, timedOut).http, { leads: { maxChecksPerRun: 5 } }));
+  const first = slow();
+  const run = await runIntakeDetailed({ ...window, dataDir: dir }, deps(first.http, { leads: { maxChecksPerRun: 5 } }));
   assert.deepEqual([run.line.leads?.checked, run.line.leads?.unanswered, run.line.leads?.stopped], [5, 5, "maxChecksPerRun (5)"]);
+  assert.equal(first.controls(), 1, "the control is asked at the run's first error only");
   assert.equal(existsSync(leadStateFile(dir)), false, "nothing is known, so nothing is written");
 
   const printed: string[] = [];
-  await intake(["--since", "6h"], { ...deps(fakes(gone, timedOut).http, { leads: { maxChecksPerRun: 5 } }), dataDir: dataDir(0), now: NOW, print: (l) => printed.push(l) });
+  await intake(["--since", "6h"], { ...deps(slow().http, { leads: { maxChecksPerRun: 5 } }), dataDir: dataDir(0), now: NOW, print: (l) => printed.push(l) });
   assert.match(printed.find((l) => l.startsWith("Leads (")) ?? "", /checked 5: .*; 0 to try again; 5 without an answer from the availability API\. Stopped: maxChecksPerRun \(5\)\.$/);
 
   // Refused leads are settled on their pages, with the control up; with it down, the first ends the checks.
   const up = dataDir(0);
   const settled = await runIntakeDetailed({ ...window, dataDir: up }, deps(fakes(gone, (u) => (isControl(u) ? copy("200") : refused())).http, { leads: { maxChecksPerRun: 5 } }));
   assert.deepEqual([settled.line.leads?.dead, settled.line.leads?.unanswered], [5, 0]);
-  const down = dataDir(0);
-  const broken = await runIntakeDetailed({ ...window, dataDir: down }, deps(fakes(gone, refused).http));
-  assert.deepEqual([broken.line.leads?.checked, broken.line.leads?.stopped], [1, "the availability API's lookups aren't working"]);
-  assert.equal(existsSync(leadStateFile(down)), false);
+  for (const answer of [refused, timedOut, () => new Response("Forbidden", { status: 403 })]) {
+    const down = dataDir(0);
+    const broken = await runIntakeDetailed({ ...window, dataDir: down }, deps(fakes(gone, answer).http));
+    assert.deepEqual([broken.line.leads?.checked, broken.line.leads?.stopped], [1, "the availability API's lookups aren't working"]);
+    assert.equal(existsSync(leadStateFile(down)), false);
+  }
 });
 
 test("leads that never get an answer can't fill every run, however many there are, nor after a run with no room", async () => {
   const dir = dataDir(0);
   const stuck = new Set(leads.slice(0, 24).map((l) => encodeURIComponent(l.url)));
-  const http = () => fakes((url) => page("gone", url, { status: 404 }), (u) => ([...stuck].some((s) => u.includes(`url=${s}&`)) ? timedOut() : noCopy()));
+  const http = () => fakes((url) => page("gone", url, { status: 404 }), (u) => ([...stuck].some((s) => u.includes(`url=${s}&`)) ? timedOut() : isControl(u) ? copy("200") : noCopy()));
   const run = async (hour: number, over: Partial<LeadsConfig> = {}) => {
     const { line } = await runIntakeDetailed({ ...window, dataDir: dir, now: new Date(`2026-12-04T${hour}:00:00Z`) }, deps(http().http, { leads: { maxChecksPerRun: 12, ...over } }));
     return [line.leads?.dead, line.leads?.unanswered];

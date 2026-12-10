@@ -712,6 +712,7 @@ test("a link whose lookup archive.org refuses (upstream_error, 403) is E, with n
   assert.deepEqual([report.checked, report.saved, report.excluded, report.blocked, report.failed, report.stoppedEarly], [4, 1, 3, 0, 0, false], printed.join("\n"));
   assert.equal(count(first.calls, "save"), 0, "no capture: readers couldn't open its copy");
   assert.equal(count(first.calls, "control"), 3, "the control is asked before each E");
+  assert.equal(count(first.calls, "available"), 3 * 3 + 1, "and the link twice more");
   assert.equal(new URL(first.calls.find((x) => x.kind === "control")?.url as string).search, "?url=https%3A%2F%2Fexample.com%2F&timestamp=20200101");
   for (const i of excluded) {
     const archive = read(dir, i).sources[0]?.archive;
@@ -759,12 +760,35 @@ test("a refused lookup while the control fails too is archive.org down: nothing 
   assert.equal(count(busy.calls, "control"), 1, "a 429 isn't asked again");
 });
 
+test("a link refused once isn't E: a copy found on another try is used, and one found without a copy waits for the next run", async () => {
+  // archive.org's index refusing some lookups at random, the control's among them, would otherwise cost each link a month.
+  const answers: [unknown[], string | undefined][] = [
+    [[REFUSED, found("20200101000000")], "Y"],
+    [[REFUSED, REFUSED, found("20200101000000")], "Y"],
+    [[REFUSED, { archived_snapshots: {} }], undefined],
+    [[REFUSED, REFUSED, TIMED_OUT], undefined],
+    [[REFUSED, BAD_GATEWAY()], undefined],
+    [[REFUSED, REFUSED, REFUSED], "E"],
+  ];
+  for (const [replies, status] of answers) {
+    const c = clock();
+    const row = rows(1);
+    const dir = dataDir(row);
+    const left = [...replies];
+    const { http, calls } = fakeWayback(c, { available: () => left.shift() });
+    const report = await archivePending(dir, KEYS, { maxPerRun: 5, http, now: c.now, sleep: c.sleep });
+    assert.equal(read(dir, row[0] as Incident).sources[0]?.archive?.status, status, JSON.stringify(report));
+    assert.deepEqual([count(calls, "available"), count(calls, "save")], [replies.length, 0]);
+    assert.equal(report.unanswered, status ? 0 : 1);
+  }
+});
+
 test("a general refusal that starts partway through a run writes no E", async () => {
   const c = clock();
   const dir = dataDir(rows(4));
   // host1 is refused while lookups work; from host2 on, every lookup is, the control's too.
   let broken = false;
-  const { http } = fakeWayback(c, { available: (url) => ((broken ||= url.includes("host2")), REFUSED), control: () => (broken ? REFUSED : found("20200101231047")) });
+  const { http } = fakeWayback(c, { available: (url) => ((broken ||= url.includes("host2.")), REFUSED), control: () => (broken ? REFUSED : found("20200101231047")) });
   const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
   assert.deepEqual([report.checked, report.excluded, report.unanswered, report.down], [2, 1, 1, true]);
 });
@@ -896,7 +920,7 @@ test("--turn shuffles the list, new stories still first, and a fifth of a run st
   assert.deepEqual(await looked(dir, 4, 3), turns[2], "one turn, one order");
 
   const crowded = await looked(dataDir([...stories(20), ...rows(6)]), 10, 1);
-  assert.deepEqual([crowded.length, crowded.filter((h) => h.startsWith("host")).length], [10, 2]);
+  assert.deepEqual(crowded.map((h) => h.slice(0, 1)).join(""), "nnnnhnnnnh", "one older link after every four new ones, so a time limit can't cost the older links their share");
 
   const printed: string[] = [];
   await archiveCli(["--max", "3", "--turn", "1"], { dataDir: dir, env: ENV, print: (l) => printed.push(l), http: fakeWayback(c, { available: () => TIMED_OUT }).http, now: c.now, sleep: c.sleep });

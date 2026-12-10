@@ -168,6 +168,43 @@ export async function controlLookup(http: HttpGet = defaultHttp()): Promise<stri
   return `the control lookup of ${CONTROL.url} failed ${CONTROL_TRIES} times (${why})`;
 }
 
+/** Times a link's lookup must be refused, in all, before archive.org is taken to refuse the link. */
+const REFUSED_TRIES = 3;
+
+/** What a run knows of archive.org's lookups: `works` once its control lookup has. One object a run. */
+export type LookupState = { works?: boolean };
+
+/**
+ * A link's lookup as a run needs it: the API's answer; `refused`, when archive.org won't look this link up; or
+ * `down`, when its lookups are broken for everyone. Each of the two says why. Anything else throws, as
+ * checkAvailability does.
+ *
+ * The run's first error answer, and every refusal, asks the control first. Then a refused link is looked up twice
+ * more: an index refusing only some lookups lets the control through, and its one refusal would otherwise cost an
+ * ordinary link a month as E, or a lead for good. A copy found on a later try counts; an answer without one, from an
+ * index that has just refused the same link, is no answer.
+ */
+export async function lookUp(url: string, http: HttpGet, opts: { timestamp?: string }, state: LookupState): Promise<Availability | { refused: string } | { down: string }> {
+  let refusal: AvailabilityError | undefined;
+  for (let i = 0; i < REFUSED_TRIES; i++) {
+    try {
+      const found = await checkAvailability(url, http, opts);
+      if (refusal && !found.archived) throw new AnsweredError(`${refusal.message}, then no copy`);
+      return found;
+    } catch (error) {
+      if (!(error instanceof AvailabilityError)) throw error;
+      if (!refusal && (error.refused || !state.works)) {
+        const broken = await controlLookup(http);
+        if (broken) return { down: `${error.message}; ${broken}` };
+        state.works = true;
+      }
+      if (!error.refused) throw error;
+      refusal = error;
+    }
+  }
+  return { refused: refusal?.message ?? "" };
+}
+
 const authorized = (keys: IaKeys) => ({ Accept: "application/json", Authorization: `LOW ${keys.access}:${keys.secret}` });
 
 /**
@@ -338,7 +375,7 @@ export function toArchiveStatus(r: CaptureStatus): "Y" | "B" | "N" {
  * SPN2's reason when the page's own site sends Save Page Now a 429 (SPN2's docs): about that host, not about us. The
  * link gets N with the time it was checked, like any page not saved (tried again a week later), and the host's other
  * links wait for the next run. Stopping the run on it held the whole backlog behind one refusing site (twitter.com);
- * leaving the link due would put it at the head of every run.
+ * leaving the link due would have every run ask that site again.
  */
 export const HOST_REFUSES = "error:too-many-requests";
 
@@ -349,8 +386,8 @@ export const STOPS_THE_RUN = new Set(["error:user-session-limit", "error:max-dai
  * SPN2 reasons that say nothing about the page: SPN2's own trouble, or limits that pass (the link's captures for the
  * day, the host's bandwidth). The source stays as it was and is tried on the next run, and the run holds off the
  * link's site until then. Every other reason is an answer about the page, error:browsing-timeout too: like
- * error:soft-time-limit-exceeded, it is most often a page too heavy for SPN2's browser, and as no answer it would
- * stand at the head of every run.
+ * error:soft-time-limit-exceeded, it is most often a page too heavy for SPN2's browser, and as no answer it would be
+ * tried, for minutes, on every run.
  */
 export const NOT_ABOUT_THE_PAGE = new Set([
   ...STOPS_THE_RUN,
