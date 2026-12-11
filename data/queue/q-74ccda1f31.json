@@ -1,0 +1,69 @@
+{
+  "articles": [
+    {
+      "canonical": "https://theday.com/news/944694/norwich-crash-snaps-pole-knocks-out-power-to-surrounding-area",
+      "published": "2026-12-11T02:31:06Z",
+      "publisher": "theday.com",
+      "title": "Norwich crash snaps pole, knocks out power to surrounding area | The Day",
+      "title_en": null,
+      "url": "https://theday.com/news/944694/norwich-crash-snaps-pole-knocks-out-power-to-surrounding-area/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Norwich crash snaps pole, knocks out power to surrounding area"
+    ],
+    "evidence_en": {
+      "Norwich crash snaps pole, knocks out power to surrounding area": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Norwich",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4839843,
+        "lat": 41.52426,
+        "lon": -72.07591,
+        "name": "Norwich",
+        "population": 39899,
+        "region": "Connecticut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4839843,
+      "lat": 41.52426,
+      "lon": -72.07591,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-74ccda1f31"
+}

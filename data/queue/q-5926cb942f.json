@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/shorts/8xYNicug4QY",
+      "published": "2026-12-10T23:35:35Z",
+      "publisher": "youtube.com",
+      "title": "Storm causes power outages and road closures in Olympia - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/shorts/8xYNicug4QY",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Storm causes power outages and road closures in Olympia"
+    ],
+    "evidence_en": {
+      "Storm causes power outages and road closures in Olympia": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Olympia",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5805687,
+        "lat": 47.04491,
+        "lon": -122.90169,
+        "name": "Olympia",
+        "population": 55733,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5805687,
+      "lat": 47.04491,
+      "lon": -122.90169,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5926cb942f"
+}

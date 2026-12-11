@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://yoursouthshore.ca/police-operation-prompts-road-closures-power-outage-in-downtown-lunenburg",
+      "published": "2026-12-10T20:41:41Z",
+      "publisher": "yoursouthshore.ca",
+      "title": "Police operation prompts road closures, power outage in downtown Lunenburg",
+      "title_en": null,
+      "url": "https://yoursouthshore.ca/police-operation-prompts-road-closures-power-outage-in-downtown-lunenburg/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "cause": "other",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "power had been temporarily shut off in the immediate area to support the operation",
+      "multiple road closures and a temporary power outage"
+    ],
+    "evidence_en": {
+      "multiple road closures and a temporary power outage": null,
+      "power had been temporarily shut off in the immediate area to support the operation": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Lunenburg",
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6062069,
+        "lat": 44.37847,
+        "lon": -64.31658,
+        "name": "Lunenburg",
+        "population": 2396,
+        "region": "Nova Scotia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6062069,
+      "lat": 44.37847,
+      "lon": -64.31658,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ff82161d3c"
+}

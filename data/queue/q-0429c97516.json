@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.castanet.net/news/Kelowna/640754/Power-mostly-restored-in-Kelowna-s-Black-Mountain-more-outages-in-Lake-Country",
+      "published": "2026-12-10T23:50:58Z",
+      "publisher": "castanet.net",
+      "title": "Power mostly restored in Kelowna's Black Mountain, more outages in Lake Country",
+      "title_en": null,
+      "url": "https://www.castanet.net/news/Kelowna/640754/Power-mostly-restored-in-Kelowna-s-Black-Mountain-more-outages-in-Lake-Country",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power mostly restored in Kelowna's Black Mountain, more outages in Lake Country"
+    ],
+    "evidence_en": {
+      "Power mostly restored in Kelowna's Black Mountain, more outages in Lake Country": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kelowna",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5990579,
+        "lat": 49.88307,
+        "lon": -119.48568,
+        "name": "Kelowna",
+        "population": 144576,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5990579,
+      "lat": 49.88307,
+      "lon": -119.48568,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0429c97516"
+}

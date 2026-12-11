@@ -26,6 +26,60 @@
       "title_en": null,
       "url": "https://egyptian-gazette.com/world/paraguay-storm-leaves-nearly-300000-without-power/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.reuters.com/world/americas/paraguay-nearly-300000-people-remain-without-power-after-storm-2026-12-10",
+      "published": "2026-12-10T22:45:56Z",
+      "publisher": "reuters.com",
+      "title": "Paraguay races to restore services after storm leaves thousands without power - Reuters",
+      "title_en": null,
+      "url": "https://www.reuters.com/world/americas/paraguay-nearly-300000-people-remain-without-power-after-storm-2026-12-10/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47L0EJ:0-paraguay-races-to-restore-services-after-storm-leaves-thousands-without-power",
+      "published": "2026-12-10T23:00:53Z",
+      "publisher": "tradingview.com",
+      "title": "Paraguay races to restore services after storm leaves thousands without power",
+      "title_en": null,
+      "url": "https://www.tradingview.com/news/reuters.com,2026:newsml_L1N47L0EJ:0-paraguay-races-to-restore-services-after-storm-leaves-thousands-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.reutersconnect.com/item/satellite-pictures-show-power-outage-after-storm-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMkI1UEFSTkJONQ",
+      "published": "2026-12-10T23:26:37Z",
+      "publisher": "reutersconnect.com",
+      "title": "Satellite pictures show power outage after storm in Paraguay | Reuters Connect",
+      "title_en": null,
+      "url": "https://www.reutersconnect.com/item/satellite-pictures-show-power-outage-after-storm-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMkI1UEFSTkJONQ",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.reutersconnect.com/item/satellite-pictures-show-power-outage-after-storm-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMkI1UEE2RUk3Ng",
+      "published": "2026-12-10T23:26:37Z",
+      "publisher": "reutersconnect.com",
+      "title": "Satellite pictures show power outage after storm in Paraguay | Reuters Connect",
+      "title_en": null,
+      "url": "https://www.reutersconnect.com/item/satellite-pictures-show-power-outage-after-storm-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMkI1UEE2RUk3Ng",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.reutersconnect.com/item/satellite-pictures-show-power-outage-after-storm-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMjU1UEFLN05aSA",
+      "published": "2026-12-10T23:26:38Z",
+      "publisher": "reutersconnect.com",
+      "title": "Satellite pictures show power outage after storm in Paraguay | Reuters Connect",
+      "title_en": null,
+      "url": "https://www.reutersconnect.com/item/satellite-pictures-show-power-outage-after-storm-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMjU1UEFLN05aSA",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=MZlNL8IMZWk",
+      "published": "2026-12-11T00:00:46Z",
+      "publisher": "youtube.com",
+      "title": "At Least 290000 Customers Without Power and 12 Dead After Storms in Paraguay",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=MZlNL8IMZWk",
+      "via": "rss"
     }
   ],
   "created": "2026-12-10T23:14:58Z",
@@ -33,7 +87,7 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.95,
-    "customers": 270000,
+    "customers": 290000,
     "date": "2026-12-09",
     "date_basis": "text",
     "deaths": 12,

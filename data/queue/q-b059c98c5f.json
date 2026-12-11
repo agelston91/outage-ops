@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.botasot.info/en/evrope-bota/1714849/mijera-njerez-pa-energji-elektrike-ne-britani-te-madhe-pas-stuhise",
+      "published": "2026-12-10T21:27:48Z",
+      "publisher": "botasot.info",
+      "title": "Thousands of people without power in the UK after storms - World Today News - Bota Sot",
+      "title_en": null,
+      "url": "https://www.botasot.info/en/evrope-bota/1714849/mijera-njerez-pa-energji-elektrike-ne-britani-te-madhe-pas-stuhise/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 40000,
+    "date": "2021-11-28",
+    "date_basis": "text",
+    "deaths": 3,
+    "duration_min": null,
+    "evidence": [
+      "Tens of thousands of people in Scotland and northern England are without power",
+      "working on repairs so that 40.000 households can receive electricity",
+      "Three people died on Friday in Storm Arwen"
+    ],
+    "evidence_en": {
+      "Tens of thousands of people in Scotland and northern England are without power": null,
+      "Three people died on Friday in Storm Arwen": null,
+      "working on repairs so that 40.000 households can receive electricity": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "GB"
+    },
+    "targets": [
+      "rail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 2643743,
+      "lat": 51.50853,
+      "lon": -0.12574,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b059c98c5f"
+}

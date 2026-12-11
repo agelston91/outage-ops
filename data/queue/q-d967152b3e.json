@@ -1,0 +1,93 @@
+{
+  "articles": [
+    {
+      "canonical": "https://fraservalleytoday.ca/2026/12/10/storm-leaves-more-50-thousand-bc-hydro-customers-without-power",
+      "published": "2026-12-10T19:19:08Z",
+      "publisher": "fraservalleytoday.ca",
+      "title": "Storm leaves more 50 thousand BC Hydro customers without power | Fraser Valley Today",
+      "title_en": null,
+      "url": "https://fraservalleytoday.ca/2026/12/10/storm-leaves-more-50-thousand-bc-hydro-customers-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://dailyhive.com/vancouver/metro-vancouver-power-outages-storm-bc-hydro",
+      "published": "2026-12-10T19:39:51Z",
+      "publisher": "dailyhive.com",
+      "title": "Tens of thousands without power in Metro Vancouver as 'damaging' storm hits - Daily Hive",
+      "title_en": null,
+      "url": "https://dailyhive.com/vancouver/metro-vancouver-power-outages-storm-bc-hydro",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://globalnews.ca/news/12187923/bc-second-atmospheric-river-power-outages-evacuations-warnings",
+      "published": "2026-12-10T21:28:41Z",
+      "publisher": "globalnews.ca",
+      "title": "Power outages, evacuations and warnings as 2nd atmospheric river in a week hits B.C.",
+      "title_en": null,
+      "url": "https://globalnews.ca/news/12187923/bc-second-atmospheric-river-power-outages-evacuations-warnings/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/vancouver/article/power-restored-for-most-after-wind-storm-left-54000-bc-hydro-customers-in-the-dark",
+      "published": "2026-12-11T00:48:27Z",
+      "publisher": "ctvnews.ca",
+      "title": "B.C. storm: Power restored for most after 54K lost it",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/vancouver/article/power-restored-for-most-after-wind-storm-left-54000-bc-hydro-customers-in-the-dark/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 54000,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "about 54,000 customers are without power, with Surrey, Langley and Mission among the hardest-hit…",
+      "The storm has brought down trees and debris onto electrical infrastructure.",
+      "About 54,000 BC Hydro customers are without power as strong winds and heavy rain…"
+    ],
+    "evidence_en": {
+      "About 54,000 BC Hydro customers are without power as strong winds and heavy rain…": null,
+      "The storm has brought down trees and debris onto electrical infrastructure.": null,
+      "about 54,000 customers are without power, with Surrey, Langley and Mission among the hardest-hit…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6173331,
+      "lat": 49.24966,
+      "lon": -123.11934,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d967152b3e"
+}

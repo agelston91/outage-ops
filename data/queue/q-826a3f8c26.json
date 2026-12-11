@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/thousands-without-power-oregon-atmospheric-200147695.html",
+      "published": "2026-12-10T21:12:01Z",
+      "publisher": "yahoo.com",
+      "title": "Thousands without power in Oregon as atmospheric river rolls through PNW - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/thousands-without-power-oregon-atmospheric-200147695.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 4700,
+    "date": "2026-12-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Pacific Power is reporting 29 outages impacting 3,200 customers.",
+      "Portland General Electric is also seeing 60 active outages with 1,500 customers affected.",
+      "Thousands of Oregonians are without power Thursday as an atmospheric river rolls in"
+    ],
+    "evidence_en": {
+      "Pacific Power is reporting 29 outages impacting 3,200 customers.": null,
+      "Portland General Electric is also seeing 60 active outages with 1,500 customers affected.": null,
+      "Thousands of Oregonians are without power Thursday as an atmospheric river rolls in": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Portland",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5746545,
+        "lat": 45.52345,
+        "lon": -122.67621,
+        "name": "Portland",
+        "population": 652503,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5746545,
+      "lat": 45.52345,
+      "lon": -122.67621,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-826a3f8c26"
+}

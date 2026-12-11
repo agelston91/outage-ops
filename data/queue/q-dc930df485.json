@@ -1,0 +1,91 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wbtv.com/2026/12/11/over-1k-lose-power-cleveland-county-following-thursday-storm",
+      "published": "2026-12-11T00:24:59Z",
+      "publisher": "wbtv.com",
+      "title": "Over 1K lose power in Cleveland County amid severe storm Thursday - WBTV",
+      "title_en": null,
+      "url": "https://www.wbtv.com/2026/12/11/over-1k-lose-power-cleveland-county-following-thursday-storm/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wcnc.com/article/weather/severe-weather/storm-leaves-a-trail-of-downed-trees-damaged-property-power-outages-in-grover-lines-tornado-warning-hail/275-c8bfcd3f-bc13-48c1-b148-afea5e921333",
+      "published": "2026-12-11T02:50:16Z",
+      "publisher": "wcnc.com",
+      "title": "Storm leaves a trail of downed trees, damaged property, power outages in Grover - WCNC",
+      "title_en": null,
+      "url": "https://www.wcnc.com/article/weather/severe-weather/storm-leaves-a-trail-of-downed-trees-damaged-property-power-outages-in-grover-lines-tornado-warning-hail/275-c8bfcd3f-bc13-48c1-b148-afea5e921333",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/storm-leaves-trail-downed-trees-024548063.html",
+      "published": "2026-12-11T04:08:32Z",
+      "publisher": "yahoo.com",
+      "title": "Storm leaves a trail of downed trees, damaged property, power outages in Grover - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/storm-leaves-trail-downed-trees-024548063.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 1200,
+    "date": "2026-12-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "there were more than 1,200 Duke Energy customers without power in the Grover area",
+      "More than 1,000 Duke Energy customers lost power in Cleveland County on Thursday",
+      "some using flashlights to make their way home in the dark after losing electricity…"
+    ],
+    "evidence_en": {
+      "More than 1,000 Duke Energy customers lost power in Cleveland County on Thursday": null,
+      "some using flashlights to make their way home in the dark after losing electricity…": null,
+      "there were more than 1,200 Duke Energy customers without power in the Grover area": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Grover",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4469357,
+        "lat": 35.17458,
+        "lon": -81.44981,
+        "name": "Grover",
+        "population": 701,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4469357,
+      "lat": 35.17458,
+      "lon": -81.44981,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-dc930df485"
+}

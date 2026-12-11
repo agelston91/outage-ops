@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.castanet.net/news/West-Kelowna/640763/Some-power-restored-in-West-Kelowna-as-one-of-two-major-outages-remains",
+      "published": "2026-12-11T03:21:31Z",
+      "publisher": "castanet.net",
+      "title": "Some power restored in West Kelowna, as one of two major outages remains - Castanet",
+      "title_en": null,
+      "url": "https://www.castanet.net/news/West-Kelowna/640763/Some-power-restored-in-West-Kelowna-as-one-of-two-major-outages-remains",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Some power restored in West Kelowna, as one of two major outages remains"
+    ],
+    "evidence_en": {
+      "Some power restored in West Kelowna, as one of two major outages remains": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "West Kelowna",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 7281936,
+        "lat": 49.8625,
+        "lon": -119.58333,
+        "name": "West Kelowna",
+        "population": 28793,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 7281936,
+      "lat": 49.8625,
+      "lon": -119.58333,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e43c081fee"
+}

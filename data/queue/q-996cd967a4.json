@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/stringershub-2556449/5055194450826-malaysia-thick-smoke-billows-as-fire-hits-tnb-substation-in-kuala-lumpur-2",
+      "published": "2026-12-10T08:39:32Z",
+      "publisher": "newsbreak.com",
+      "title": "Malaysia: Thick Smoke Billows as Fire Hits TNB Substation in Kuala Lumpur 2 - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/stringershub-2556449/5055194450826-malaysia-thick-smoke-billows-as-fire-hits-tnb-substation-in-kuala-lumpur-2",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-10",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thick Smoke Billows as Fire Hits TNB Substation in Kuala Lumpur"
+    ],
+    "evidence_en": {
+      "Thick Smoke Billows as Fire Hits TNB Substation in Kuala Lumpur": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kuala Lumpur",
+      "country": "MY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "MY",
+        "geonames_id": 1735161,
+        "lat": 3.1412,
+        "lon": 101.68653,
+        "name": "Kuala Lumpur",
+        "population": 1453975,
+        "region": "Kuala Lumpur"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1735161,
+      "lat": 3.1412,
+      "lon": 101.68653,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-996cd967a4"
+}

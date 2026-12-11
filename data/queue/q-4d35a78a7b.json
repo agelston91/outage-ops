@@ -17,26 +17,80 @@
       "title_en": null,
       "url": "https://www.king5.com/article/weather/severe-weather/live-map-power-outages-puget-sound-washington-december-10/281-d9de6b7d-9225-4cca-ba07-b92e226ab57c",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=NHrBoJuuPt4",
+      "published": "2026-12-10T23:01:31Z",
+      "publisher": "youtube.com",
+      "title": "100,000+ without power as winds hit Washington - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=NHrBoJuuPt4",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5061160462743-wa-power-outages-affect-nearly-79-000-customers-as-strong-winds-sweep-region",
+      "published": "2026-12-10T23:07:12Z",
+      "publisher": "newsbreak.com",
+      "title": "WA power outages affect nearly 79000 customers as strong winds sweep region",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5061160462743-wa-power-outages-affect-nearly-79-000-customers-as-strong-winds-sweep-region",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5060914835095-wind-gusts-over-60-mph-leave-thousands-without-power-in-whatcom-county",
+      "published": "2026-12-11T00:13:46Z",
+      "publisher": "newsbreak.com",
+      "title": "Wind gusts over 60 mph leave thousands without power in Whatcom County - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5060914835095-wind-gusts-over-60-mph-leave-thousands-without-power-in-whatcom-county",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.kiro7.com/news/local/high-winds-causing-power-outages-downed-trees/fda93e60-01fd-4335-8545-fc86efdd5ebd",
+      "published": "2026-12-11T02:51:39Z",
+      "publisher": "kiro7.com",
+      "title": "High winds causing power outages and downed trees – KIRO 7 News Seattle",
+      "title_en": null,
+      "url": "https://www.kiro7.com/news/local/high-winds-causing-power-outages-downed-trees/fda93e60-01fd-4335-8545-fc86efdd5ebd/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/videos/high-winds-causing-power-outages-024911860.html",
+      "published": "2026-12-11T03:23:05Z",
+      "publisher": "yahoo.com",
+      "title": "High winds causing power outages and downed trees - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/videos/high-winds-causing-power-outages-024911860.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=jcIawFlI9Es",
+      "published": "2026-12-11T04:32:51Z",
+      "publisher": "youtube.com",
+      "title": "High winds causing power outages and downed trees throughout Washington - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=jcIawFlI9Es",
+      "via": "rss"
     }
   ],
   "created": "2026-12-10T23:14:58Z",
   "extraction": {
-    "agent": "storm",
+    "agent": "wind",
     "cause": "weather",
-    "confidence": 0.85,
-    "customers": 86321,
+    "confidence": 0.9,
+    "customers": 100000,
     "date": "2026-12-10",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Over 30,000 power outages reported as heavy rain, gusty winds hit Puget Sound",
-      "Puget Sound Energy was reporting 310 outages and 86,321 customers without power due to…",
-      "SR 161 is closed in Graham near E 234th St. due to a downed…"
+      "Power has mostly been restored across Washington after strong winds swept the region Thursday…",
+      "Earlier in the day, more than 90,000 were without power throughout the state.",
+      "100,000+ without power as winds hit Washington"
     ],
     "evidence_en": {
-      "Over 30,000 power outages reported as heavy rain, gusty winds hit Puget Sound": null,
-      "Puget Sound Energy was reporting 310 outages and 86,321 customers without power due to…": null,
-      "SR 161 is closed in Graham near E 234th St. due to a downed…": null
+      "100,000+ without power as winds hit Washington": null,
+      "Earlier in the day, more than 90,000 were without power throughout the state.": null,
+      "Power has mostly been restored across Washington after strong winds swept the region Thursday…": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -56,7 +110,8 @@
   ],
   "flags": [
     "geocode_low",
-    "headline_only"
+    "headline_only",
+    "text_not_story"
   ],
   "geocode": {
     "candidates": [],

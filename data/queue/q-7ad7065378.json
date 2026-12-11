@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.jsonline.com/story/communities/north/2026/12/09/transformer-failure-in-cedarburg-leads-to-fire-power-outage-for-2400/93164798007",
+      "published": "2026-12-10T22:13:39Z",
+      "publisher": "jsonline.com",
+      "title": "Transformer failure in Cedarburg causes fire, outages for 2400",
+      "title_en": null,
+      "url": "https://www.jsonline.com/story/communities/north/2026/12/09/transformer-failure-in-cedarburg-leads-to-fire-power-outage-for-2400/93164798007/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.98,
+    "customers": 2400,
+    "date": "2026-12-09",
+    "date_basis": "text",
+    "duration_min": 55,
+    "evidence": [
+      "2,400 customers in the City of Cedarburg who lost power for around an hour",
+      "It began at around 8:22 a.m., he said.",
+      "three of the district's five schools lost power for an hour"
+    ],
+    "evidence_en": {
+      "2,400 customers in the City of Cedarburg who lost power for around an hour": null,
+      "It began at around 8:22 a.m., he said.": null,
+      "three of the district's five schools lost power for an hour": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Cedarburg",
+      "country": "US",
+      "region": "WI"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5248171,
+        "lat": 43.29667,
+        "lon": -87.98759,
+        "name": "Cedarburg",
+        "population": 11482,
+        "region": "Wisconsin"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5248171,
+      "lat": 43.29667,
+      "lon": -87.98759,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7ad7065378"
+}

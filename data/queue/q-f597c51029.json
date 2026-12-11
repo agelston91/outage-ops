@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://wisevoter.com/world/us/nc/durham/2026/12/10/durham-car-crash-utility-pole-power-outage",
+      "published": "2026-12-11T00:50:58Z",
+      "publisher": "wisevoter.com",
+      "title": "Car Crash Into Durham Utility Pole Leaves Over 4100 Customers Without Power",
+      "title_en": null,
+      "url": "https://wisevoter.com/world/us/nc/durham/2026/12/10/durham-car-crash-utility-pole-power-outage",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.97,
+    "customers": 4100,
+    "date": "2026-12-10",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A car crashed into a utility pole on N.C. Highway 98 near Rochelle Street…",
+      "At its peak, more than 4,100 customers were without power.",
+      "The outage was first reported around midnight."
+    ],
+    "evidence_en": {
+      "A car crashed into a utility pole on N.C. Highway 98 near Rochelle Street…": null,
+      "At its peak, more than 4,100 customers were without power.": null,
+      "The outage was first reported around midnight.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Durham",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4464368,
+        "lat": 35.99403,
+        "lon": -78.89862,
+        "name": "Durham",
+        "population": 257636,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4464368,
+      "lat": 35.99403,
+      "lon": -78.89862,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f597c51029"
+}

@@ -8,6 +8,24 @@
       "title_en": null,
       "url": "https://www.yahoo.com/news/weather-news/articles/thousands-without-power-across-sound-165912628.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.theolympian.com/news/local/article318492787.html",
+      "published": "2026-12-10T18:48:17Z",
+      "publisher": "theolympian.com",
+      "title": "Power outages affect thousands Thurston County residents | The Olympian",
+      "title_en": null,
+      "url": "https://www.theolympian.com/news/local/article318492787.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/king-5-524536/5061374134537-thousands-left-without-power-in-thurston-county",
+      "published": "2026-12-11T03:39:06Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands left without power in Thurston County - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/king-5-524536/5061374134537-thousands-left-without-power-in-thurston-county",
+      "via": "rss"
     }
   ],
   "created": "2026-12-10T23:14:58Z",
@@ -20,10 +38,12 @@
     "duration_min": null,
     "evidence": [
       "over 4,000 customers in 76 locations across Washington are without power Thursday morning",
-      "187 customers have lost power, a majority of which live on Camano Island"
+      "187 customers have lost power, a majority of which live on Camano Island",
+      "Power outages affect thousands Thurston County residents"
     ],
     "evidence_en": {
       "187 customers have lost power, a majority of which live on Camano Island": null,
+      "Power outages affect thousands Thurston County residents": null,
       "over 4,000 customers in 76 locations across Washington are without power Thursday morning": null
     },
     "fire": false,
@@ -43,7 +63,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

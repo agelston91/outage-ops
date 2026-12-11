@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://vernonmorningstar.com/2026/12/10/update-nearly-7000-without-power-in-west-kelowna",
+      "published": "2026-12-11T00:29:32Z",
+      "publisher": "vernonmorningstar.com",
+      "title": "UPDATE: Nearly 7,000 without power in West Kelowna | Vernon Morning Star",
+      "title_en": null,
+      "url": "https://vernonmorningstar.com/2026/12/10/update-nearly-7000-without-power-in-west-kelowna/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-11T15:29:41Z",
+  "extraction": {
+    "agent": "tree",
+    "cause": "weather",
+    "confidence": 0.97,
+    "customers": 6964,
+    "date": "2026-12-10",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Nearly 7,000 customers are now without power in West Kelowna after a second power…",
+      "started at 4:14 p.m. due to a tree falling on a power line",
+      "In total, 6,964 BC Hydro customers on the Westside are without power."
+    ],
+    "evidence_en": {
+      "In total, 6,964 BC Hydro customers on the Westside are without power.": null,
+      "Nearly 7,000 customers are now without power in West Kelowna after a second power…": null,
+      "started at 4:14 p.m. due to a tree falling on a power line": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "West Kelowna",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 7281936,
+        "lat": 49.8625,
+        "lon": -119.58333,
+        "name": "West Kelowna",
+        "population": 28793,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 7281936,
+      "lat": 49.8625,
+      "lon": -119.58333,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fdc88ca215"
+}
