@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.acadienouvelle.com/actualites/2026/12/11/pres-de-1000-abonnes-prives-delectricite-a-la-suite-dun-accident-dans-la-peninsule",
+      "published": "2026-12-11T14:47:39Z",
+      "publisher": "acadienouvelle.com",
+      "title": "Près de 1000 abonnés privés d'électricité suite à un accident dans la Péninsule",
+      "title_en": "Nearly 1,000 subscribers without electricity following an accident in the Peninsula",
+      "url": "https://www.acadienouvelle.com/actualites/2026/12/11/pres-de-1000-abonnes-prives-delectricite-a-la-suite-dun-accident-dans-la-peninsule/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-12T09:49:00Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.7,
+    "customers": 1000,
+    "date": "2026-12-11",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Près de 1000 abonnés privés d'électricité suite à un accident dans la Péninsule",
+      "Un accident de la route a fait une victime sur la route 11, vendredi…"
+    ],
+    "evidence_en": {
+      "Près de 1000 abonnés privés d'électricité suite à un accident dans la Péninsule": "Nearly 1,000 subscribers without electricity following an accident in the Peninsula",
+      "Un accident de la route a fait une victime sur la route 11, vendredi…": "A road accident claimed one victim on Route 11, Friday morning"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bertrand",
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 8593688,
+        "lat": 47.75675,
+        "lon": -65.0655,
+        "name": "Bertrand",
+        "population": 1153,
+        "region": "New Brunswick"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 8593688,
+      "lat": 47.75675,
+      "lon": -65.0655,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a9e23adb5e"
+}

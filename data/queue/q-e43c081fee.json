@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.castanet.net/news/West-Kelowna/640763/Some-power-restored-in-West-Kelowna-as-one-of-two-major-outages-remains",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.castanet.net/news/West-Kelowna/640763/Power-now-fully-restored-in-West-Kelowna-as-two-major-outages-repaired",
+      "published": "2026-12-11T13:11:11Z",
+      "publisher": "castanet.net",
+      "title": "Power now fully restored in West Kelowna as two major outages repaired - Castanet.net",
+      "title_en": null,
+      "url": "https://www.castanet.net/news/West-Kelowna/640763/Power-now-fully-restored-in-West-Kelowna-as-two-major-outages-repaired",
+      "via": "rss"
     }
   ],
   "created": "2026-12-11T15:29:41Z",
@@ -19,9 +28,11 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Some power restored in West Kelowna, as one of two major outages remains"
+      "Some power restored in West Kelowna, as one of two major outages remains",
+      "Power now fully restored in West Kelowna as two major outages repaired"
     ],
     "evidence_en": {
+      "Power now fully restored in West Kelowna as two major outages repaired": null,
       "Some power restored in West Kelowna, as one of two major outages remains": null
     },
     "fire": false,

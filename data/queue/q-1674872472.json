@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/vancouver/vancouver-island/article/thousands-without-power-as-outages-hit-communities-across-vancouver-island",
+      "published": "2026-12-11T21:38:09Z",
+      "publisher": "ctvnews.ca",
+      "title": "Thousands without power as outages hit communities across Vancouver Island - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/vancouver/vancouver-island/article/thousands-without-power-as-outages-hit-communities-across-vancouver-island/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-12T09:49:00Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-11",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands without power as outages hit communities across Vancouver Island"
+    ],
+    "evidence_en": {
+      "Thousands without power as outages hit communities across Vancouver Island": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6173331,
+      "lat": 49.24966,
+      "lon": -123.11934,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1674872472"
+}

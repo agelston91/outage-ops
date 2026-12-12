@@ -8,22 +8,36 @@
       "title_en": null,
       "url": "https://www.castanetkamloops.net/news/Kelowna/640754/Large-tree-falls-in-wind-storm-as-power-outages-grip-Kelowna-area",
       "via": "rss"
+    },
+    {
+      "canonical": "https://vernonmatters.ca/2026/12/11/power-restored-across-central-okanagan-following-windstorm",
+      "published": "2026-12-11T17:16:11Z",
+      "publisher": "vernonmatters.ca",
+      "title": "Power restored across Central Okanagan following windstorm - Vernon Matters",
+      "title_en": null,
+      "url": "https://vernonmatters.ca/2026/12/11/power-restored-across-central-okanagan-following-windstorm/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-11T15:29:41Z",
   "extraction": {
     "agent": "wind",
     "cause": "weather",
-    "confidence": 0.85,
-    "customers": null,
+    "confidence": 0.9,
+    "customers": 6800,
     "date": "2026-12-10",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Large tree falls in wind storm, as power outages grip Kelowna area"
+      "Power has been restored to thousands of BC Hydro customers across the Central Okanagan…",
+      "West Kelowna also experienced significant outages, with more than 6,800 customers losing electricity",
+      "About 1,212 customers lost power in McKinley, while another 1,877 were affected in the…"
     ],
     "evidence_en": {
-      "Large tree falls in wind storm, as power outages grip Kelowna area": null
+      "About 1,212 customers lost power in McKinley, while another 1,877 were affected in the…": null,
+      "Power has been restored to thousands of BC Hydro customers across the Central Okanagan…": null,
+      "West Kelowna also experienced significant outages, with more than 6,800 customers losing electricity": null
     },
     "fire": false,
     "is_power_outage": true,

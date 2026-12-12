@@ -8,6 +8,24 @@
       "title_en": null,
       "url": "https://www.youtube.com/shorts/8xYNicug4QY",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/king-5-524536/5061374593488-storm-causes-power-outages-and-road-closures-in-olympia",
+      "published": "2026-12-11T02:00:56Z",
+      "publisher": "newsbreak.com",
+      "title": "Storm causes power outages and road closures in Olympia - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/king-5-524536/5061374593488-storm-causes-power-outages-and-road-closures-in-olympia",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/king-5-524536/5062026043354-storm-causes-power-outages-and-road-closures-in-olympia",
+      "published": "2026-12-11T12:13:22Z",
+      "publisher": "newsbreak.com",
+      "title": "Storm causes power outages and road closures in Olympia - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/king-5-524536/5062026043354-storm-causes-power-outages-and-road-closures-in-olympia",
+      "via": "rss"
     }
   ],
   "created": "2026-12-11T15:29:41Z",
@@ -18,6 +36,7 @@
     "customers": null,
     "date": "2026-12-10",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "Storm causes power outages and road closures in Olympia"

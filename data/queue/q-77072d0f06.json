@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ground.news/article/major-power-outage-in-overijssel-22-000-households-without-power",
+      "published": "2026-12-11T12:58:33Z",
+      "publisher": "ground.news",
+      "title": "Substation Fire Leaves 22,000 Overijssel Homes without Power - DutchNews.nl",
+      "title_en": null,
+      "url": "https://ground.news/article/major-power-outage-in-overijssel-22-000-households-without-power",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-12T09:49:00Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.96,
+    "customers": 22000,
+    "date": "2026-12-11",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A fire in an electrical cabinet at a high-voltage substation in Raalte, Overijssel",
+      "left roughly 22,000 households without power early Friday morning",
+      "rail operator ProRail halted trains between Zwolle and Nijverdal"
+    ],
+    "evidence_en": {
+      "A fire in an electrical cabinet at a high-voltage substation in Raalte, Overijssel": null,
+      "left roughly 22,000 households without power early Friday morning": null,
+      "rail operator ProRail halted trains between Zwolle and Nijverdal": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Raalte",
+      "country": "NL",
+      "region": "Overijssel"
+    },
+    "targets": [
+      "rail",
+      "care_home"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NL",
+        "geonames_id": 2748371,
+        "lat": 52.38583,
+        "lon": 6.275,
+        "name": "Raalte",
+        "population": 20015,
+        "region": "Overijssel"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2748371,
+      "lat": 52.38583,
+      "lon": 6.275,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-77072d0f06"
+}

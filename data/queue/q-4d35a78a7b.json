@@ -71,26 +71,53 @@
       "title_en": null,
       "url": "https://www.youtube.com/watch?v=jcIawFlI9Es",
       "via": "rss"
+    },
+    {
+      "canonical": "https://m.youtube.com/shorts/-bRaWJWRJmU",
+      "published": "2026-12-11T03:40:50Z",
+      "publisher": "m.youtube.com",
+      "title": "Storm causes wind damage and power outages in western Washington - YouTube",
+      "title_en": null,
+      "url": "https://m.youtube.com/shorts/-bRaWJWRJmU",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/king-5-524536/5062025064986-storm-causes-wind-damage-and-power-outages-in-western-washington",
+      "published": "2026-12-11T10:51:20Z",
+      "publisher": "newsbreak.com",
+      "title": "Storm causes wind damage and power outages in western Washington - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/king-5-524536/5062025064986-storm-causes-wind-damage-and-power-outages-in-western-washington",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://pnwdaily.com/2026/12/11/western-washington-windstorm-power-restored-cascades-snow",
+      "published": "2026-12-11T15:48:37Z",
+      "publisher": "pnwdaily.com",
+      "title": "Windstorm Power Outages Clear Ahead of Cascades Snow Storm - PNW Daily",
+      "title_en": null,
+      "url": "https://pnwdaily.com/2026/12/11/western-washington-windstorm-power-restored-cascades-snow/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-10T23:14:58Z",
   "extraction": {
     "agent": "wind",
     "cause": "weather",
-    "confidence": 0.9,
+    "confidence": 0.93,
     "customers": 100000,
     "date": "2026-12-10",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Power has mostly been restored across Washington after strong winds swept the region Thursday…",
-      "Earlier in the day, more than 90,000 were without power throughout the state.",
-      "100,000+ without power as winds hit Washington"
+      "more than 100,000 customers without power Thursday",
+      "a massive windstorm swept across Western Washington Thursday, knocking down trees and power lines",
+      "PSE reported 27 active outages affecting 728 customers"
     ],
     "evidence_en": {
-      "100,000+ without power as winds hit Washington": null,
-      "Earlier in the day, more than 90,000 were without power throughout the state.": null,
-      "Power has mostly been restored across Washington after strong winds swept the region Thursday…": null
+      "PSE reported 27 active outages affecting 728 customers": null,
+      "a massive windstorm swept across Western Washington Thursday, knocking down trees and power lines": null,
+      "more than 100,000 customers without power Thursday": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -98,7 +125,9 @@
       "country": "US",
       "region": "WA"
     },
-    "targets": []
+    "targets": [
+      "school"
+    ]
   },
   "extractors": [
     {
