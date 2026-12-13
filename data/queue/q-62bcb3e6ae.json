@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ca.news.yahoo.com/equipment-failure-substation-caused-yellowknife-185738411.html",
+      "published": "2026-12-13T19:07:32Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Equipment failure at substation caused Yellowknife power outage: utility company",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/equipment-failure-substation-caused-yellowknife-185738411.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T22:00:26Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": null,
+    "date": "2026-12-12",
+    "date_basis": "text",
+    "duration_min": 360,
+    "evidence": [
+      "The cause was equipment failure at the Butler Substation",
+      "The outages started from just after 3 p.m., affecting the Range Lake, Finlayson Drive…",
+      "crews discovering \"heavy smoke\" inside the substation's control building"
+    ],
+    "evidence_en": {
+      "The cause was equipment failure at the Butler Substation": null,
+      "The outages started from just after 3 p.m., affecting the Range Lake, Finlayson Drive…": null,
+      "crews discovering \"heavy smoke\" inside the substation's control building": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Yellowknife",
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6185377,
+        "lat": 62.45411,
+        "lon": -114.37248,
+        "name": "Yellowknife",
+        "population": 20340,
+        "region": "Northwest Territories"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6185377,
+      "lat": 62.45411,
+      "lon": -114.37248,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-62bcb3e6ae"
+}

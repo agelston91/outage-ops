@@ -1,0 +1,57 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.botasot.info/en/prizreni-kosova/2427480/shkycje-emergjente-e-transformatorit-ne-prizren-qytetaret-paralajmerohen-per-nderprerje-te-energjise",
+      "published": "2026-12-13T09:18:42Z",
+      "publisher": "botasot.info",
+      "title": "Emergency transformer disconnection in Prizren, citizens warned of power outage - Bota Sot",
+      "title_en": null,
+      "url": "https://www.botasot.info/en/prizreni-kosova/2427480/shkycje-emergjente-e-transformatorit-ne-prizren-qytetaret-paralajmerohen-per-nderprerje-te-energjise/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T22:00:26Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2025-12-23",
+    "date_basis": "text",
+    "duration_min": 240,
+    "evidence": [
+      "KOSTT has notified citizens who are supplied by the TR3 power transformer at the…",
+      "some of the citizens and institutions supplied by SS Prizren 1 will be left…",
+      "expected to last about 4 hours"
+    ],
+    "evidence_en": {
+      "KOSTT has notified citizens who are supplied by the TR3 power transformer at the…": null,
+      "expected to last about 4 hours": null,
+      "some of the citizens and institutions supplied by SS Prizren 1 will be left…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Prizren"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:XK",
+    "geocode_none"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-e5ba694a26"
+}

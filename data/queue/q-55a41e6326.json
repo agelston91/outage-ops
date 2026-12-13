@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/news/5066244621376-large-bird-causes-widespread-power-outages-in-northern-virginia",
+      "published": "2026-12-12T23:37:31Z",
+      "publisher": "newsbreak.com",
+      "title": "'Large bird' causes widespread power outages in Northern Virginia - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5066244621376-large-bird-causes-widespread-power-outages-in-northern-virginia",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://hoodline.com/2026/12/large-bird-knocks-out-power-for-27-000-northern-virginia-customers",
+      "published": "2026-12-13T01:25:34Z",
+      "publisher": "hoodline.com",
+      "title": "Bird Causes NOVEC Power Outage in Northern Virginia - Hoodline",
+      "title_en": null,
+      "url": "https://hoodline.com/2026/12/large-bird-knocks-out-power-for-27-000-northern-virginia-customers/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wtop.com/virginia/2026/12/large-bird-causes-widespread-power-outages-in-northern-virginia",
+      "published": "2026-12-13T04:37:10Z",
+      "publisher": "wtop.com",
+      "title": "'Large bird' causes widespread power outages in Northern Virginia – WTOP News",
+      "title_en": null,
+      "url": "https://wtop.com/virginia/2026/12/large-bird-causes-widespread-power-outages-in-northern-virginia/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T22:00:26Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.93,
+    "customers": 27000,
+    "date": "2026-12-12",
+    "date_basis": "published",
+    "duration_min": 133,
+    "evidence": [
+      "knocking out electricity for nearly 27,000 customers after it made contact with a 115…",
+      "power was back on for all affected customers by 12:26 p.m.",
+      "the bird contacted the line, causing a circuit breaker to fail"
+    ],
+    "evidence_en": {
+      "knocking out electricity for nearly 27,000 customers after it made contact with a 115…": null,
+      "power was back on for all affected customers by 12:26 p.m.": null,
+      "the bird contacted the line, causing a circuit breaker to fail": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "VA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4791259,
+      "lat": 36.85293,
+      "lon": -75.97799,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-55a41e6326"
+}

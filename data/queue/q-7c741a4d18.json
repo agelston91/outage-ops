@@ -26,6 +26,24 @@
       "title_en": null,
       "url": "https://unpublished.ca/news-feed-item/2026-12-12/parts-of-yellowknife-hit-with-power-outages",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/power-outage-yellowknife-9.7459454",
+      "published": "2026-12-13T05:35:47Z",
+      "publisher": "cbc.ca",
+      "title": "Power restored to all areas of Yellowknife | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/north/power-outage-yellowknife-9.7459454",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cabinradio.ca/326734/news/yellowknife/naka-power-still-seeking-root-cause-of-saturdays-five-hour-yk-outage",
+      "published": "2026-12-13T18:44:17Z",
+      "publisher": "cabinradio.ca",
+      "title": "Naka Power still seeking root cause of Saturday's five-hour YK outage - Cabin Radio",
+      "title_en": null,
+      "url": "https://cabinradio.ca/326734/news/yellowknife/naka-power-still-seeking-root-cause-of-saturdays-five-hour-yk-outage/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-13T04:45:57Z",
@@ -35,12 +53,16 @@
     "customers": null,
     "date": "2026-12-12",
     "date_basis": "text",
-    "duration_min": null,
+    "duration_min": 300,
     "evidence": [
-      "Power remains out in the uptown area of Yellowknife around Range Lake and Finlayson…"
+      "Power remains out in the uptown area of Yellowknife around Range Lake and Finlayson…",
+      "Power restored to all areas of Yellowknife",
+      "Naka Power still seeking root cause of Saturday's five-hour YK outage"
     ],
     "evidence_en": {
-      "Power remains out in the uptown area of Yellowknife around Range Lake and Finlayson…": null
+      "Naka Power still seeking root cause of Saturday's five-hour YK outage": null,
+      "Power remains out in the uptown area of Yellowknife around Range Lake and Finlayson…": null,
+      "Power restored to all areas of Yellowknife": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -59,7 +81,9 @@
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
     }
   ],
-  "flags": [],
+  "flags": [
+    "headline_only"
+  ],
   "geocode": {
     "candidates": [
       {

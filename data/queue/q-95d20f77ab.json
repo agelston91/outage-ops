@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://cknewstoday.ca/chatham/news/2026/12/12/over-1000-people-effected-by-entegrus-outage-in-chatham",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.cknewstoday.ca/chatham/news/2026/12/12/over-1000-people-effected-by-entegrus-outage-in-chatham",
+      "published": "2026-12-12T20:43:51Z",
+      "publisher": "cknewstoday.ca",
+      "title": "UPDATE: Power restored after outage in Chatham and Blenheim - Blackburn News",
+      "title_en": null,
+      "url": "https://www.cknewstoday.ca/chatham/news/2026/12/12/over-1000-people-effected-by-entegrus-outage-in-chatham",
+      "via": "rss"
     }
   ],
   "created": "2026-12-13T04:45:57Z",
@@ -19,10 +28,12 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Over 1000 people effected by Entegrus outage in Chatham"
+      "Over 1000 people effected by Entegrus outage in Chatham",
+      "Power restored after outage in Chatham and Blenheim"
     ],
     "evidence_en": {
-      "Over 1000 people effected by Entegrus outage in Chatham": null
+      "Over 1000 people effected by Entegrus outage in Chatham": null,
+      "Power restored after outage in Chatham and Blenheim": null
     },
     "fire": false,
     "is_power_outage": true,

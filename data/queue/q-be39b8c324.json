@@ -80,6 +80,24 @@
       "title_en": null,
       "url": "https://www.reutersconnect.com/item/aftermath-of-storms-that-caused-widespread-damage-and-power-outages-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMkk2UEFQRVZZRA",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.reutersconnect.com/item/aftermath-of-storms-that-caused-widespread-damage-and-power-outages-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMkg2UEFLR1JHMw",
+      "published": "2026-12-13T11:12:22Z",
+      "publisher": "reutersconnect.com",
+      "title": "Aftermath of storms that caused widespread damage and power outages in Paraguay",
+      "title_en": null,
+      "url": "https://www.reutersconnect.com/item/aftermath-of-storms-that-caused-widespread-damage-and-power-outages-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMkg2UEFLR1JHMw",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.reutersconnect.com/item/aftermath-of-storms-that-caused-widespread-damage-and-power-outages-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMlk2UEFaS1ZJTg",
+      "published": "2026-12-13T17:07:51Z",
+      "publisher": "reutersconnect.com",
+      "title": "Aftermath of storms that caused widespread damage and power outages in Paraguay",
+      "title_en": null,
+      "url": "https://www.reutersconnect.com/item/aftermath-of-storms-that-caused-widespread-damage-and-power-outages-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMlk2UEFaS1ZJTg",
+      "via": "rss"
     }
   ],
   "created": "2026-12-13T04:45:57Z",
@@ -92,10 +110,12 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Aftermath of storms that caused widespread damage and power outages in Paraguay"
+      "Aftermath of storms that caused widespread damage and power outages in Paraguay",
+      "storms that caused widespread damage and power outages in Paraguay"
     ],
     "evidence_en": {
-      "Aftermath of storms that caused widespread damage and power outages in Paraguay": null
+      "Aftermath of storms that caused widespread damage and power outages in Paraguay": null,
+      "storms that caused widespread damage and power outages in Paraguay": null
     },
     "fire": false,
     "is_power_outage": true,
