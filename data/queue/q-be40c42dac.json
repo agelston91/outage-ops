@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cheknews.ca/north-island-communities-still-in-the-dark-till-saturday-night-1368804",
+      "published": "2026-12-12T21:58:02Z",
+      "publisher": "cheknews.ca",
+      "title": "Update: 8,000+ North Islanders brace for 3-day power outage through Sunday",
+      "title_en": null,
+      "url": "https://cheknews.ca/north-island-communities-still-in-the-dark-till-saturday-night-1368804/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "agent": "flood",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 8200,
+    "date": "2026-12-11",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "An estimated 8,200 customers are affected in communities north of Woss",
+      "Recent severe weather has caused a power outage on northern Vancouver Island",
+      "Warming centres have been opened across the region, including at the Port McNeill Fire…"
+    ],
+    "evidence_en": {
+      "An estimated 8,200 customers are affected in communities north of Woss": null,
+      "Recent severe weather has caused a power outage on northern Vancouver Island": null,
+      "Warming centres have been opened across the region, including at the Port McNeill Fire…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Port McNeill",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6111953,
+        "lat": 50.59,
+        "lon": -127.08638,
+        "name": "Port McNeill",
+        "population": 2234,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6111953,
+      "lat": 50.59,
+      "lon": -127.08638,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-be40c42dac"
+}

@@ -1,0 +1,86 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/lite/story/9.7459454",
+      "published": "2026-12-13T00:45:47Z",
+      "publisher": "cbc.ca",
+      "title": "Parts of Yellowknife hit with power outages - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/lite/story/9.7459454",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/power-outage-yellowknife-9.7459454",
+      "published": "2026-12-13T00:49:49Z",
+      "publisher": "cbc.ca",
+      "title": "Parts of Yellowknife hit with power outages | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/power-outage-yellowknife-9.7459454",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://unpublished.ca/news-feed-item/2026-12-12/parts-of-yellowknife-hit-with-power-outages",
+      "published": "2026-12-13T01:05:16Z",
+      "publisher": "unpublished.ca",
+      "title": "Parts of Yellowknife hit with power outages - Unpublished.ca",
+      "title_en": null,
+      "url": "https://unpublished.ca/news-feed-item/2026-12-12/parts-of-yellowknife-hit-with-power-outages",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-12",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Power remains out in the uptown area of Yellowknife around Range Lake and Finlayson…"
+    ],
+    "evidence_en": {
+      "Power remains out in the uptown area of Yellowknife around Range Lake and Finlayson…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Yellowknife",
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6185377,
+        "lat": 62.45411,
+        "lon": -114.37248,
+        "name": "Yellowknife",
+        "population": 20340,
+        "region": "Northwest Territories"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6185377,
+      "lat": 62.45411,
+      "lon": -114.37248,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7c741a4d18"
+}

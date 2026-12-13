@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ntv.ca/news/power-outages-on-fogo-island-after-winter-storm-damages-electrical-infrastructure",
+      "published": "2026-12-12T18:39:08Z",
+      "publisher": "ntv.ca",
+      "title": "Power outages on Fogo Island after winter storm damages electrical infrastructure - NTV",
+      "title_en": null,
+      "url": "https://ntv.ca/news/power-outages-on-fogo-island-after-winter-storm-damages-electrical-infrastructure/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 1000,
+    "date": "2026-12-12",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "more than one thousand customers without power across the island",
+      "Fogo Island is dealing with significant power outages after a major winter storm",
+      "Crews have identified damaged utility poles in Fogo and Joe Batts Arm"
+    ],
+    "evidence_en": {
+      "Crews have identified damaged utility poles in Fogo and Joe Batts Arm": null,
+      "Fogo Island is dealing with significant power outages after a major winter storm": null,
+      "more than one thousand customers without power across the island": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fogo",
+      "country": "CA",
+      "region": "NL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6324733,
+      "lat": 47.56494,
+      "lon": -52.70931,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-259eff14d1"
+}

@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/paxinos-pa/crime/38050_1797024719_gzkvhoav-transformer-fire-near-building-in-shamokin-township",
+      "published": "2026-12-12T14:05:04Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer fire near building in Shamokin Township, Paxinos PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/paxinos-pa/crime/38050_1797024719_gzkvhoav-transformer-fire-near-building-in-shamokin-township",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.55,
+    "customers": null,
+    "date": "2026-12-12",
+    "date_basis": "published",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "We're going to have flames visible with a initial power loss",
+      "Shamokin Township, (number withheld) Old Reading Road, transformer fire."
+    ],
+    "evidence_en": {
+      "Shamokin Township, (number withheld) Old Reading Road, transformer fire.": null,
+      "We're going to have flames visible with a initial power loss": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Shamokin Township",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5211622,
+        "lat": 40.78897,
+        "lon": -76.55885,
+        "name": "Shamokin",
+        "population": 7162,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5211622,
+      "lat": 40.78897,
+      "lon": -76.55885,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d5dc0bf26e"
+}

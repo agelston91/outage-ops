@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cknewstoday.ca/chatham/news/2026/12/12/over-1000-people-effected-by-entegrus-outage-in-chatham",
+      "published": "2026-12-12T19:53:38Z",
+      "publisher": "cknewstoday.ca",
+      "title": "Over 1000 people effected by Entegrus outage in Chatham - Blackburn News",
+      "title_en": null,
+      "url": "https://cknewstoday.ca/chatham/news/2026/12/12/over-1000-people-effected-by-entegrus-outage-in-chatham",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": 1000,
+    "date": "2026-12-12",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Over 1000 people effected by Entegrus outage in Chatham"
+    ],
+    "evidence_en": {
+      "Over 1000 people effected by Entegrus outage in Chatham": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Chatham",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5920457,
+        "lat": 42.41224,
+        "lon": -82.18494,
+        "name": "Chatham",
+        "population": 43550,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5920457,
+      "lat": 42.41224,
+      "lon": -82.18494,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-95d20f77ab"
+}

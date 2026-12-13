@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nacionale.com/en/articles/highway-hotline-saskatchewan-winter-storm-saskatoon-power-outage-road-closures-weekend",
+      "published": "2026-12-12T06:44:32Z",
+      "publisher": "nacionale.com",
+      "title": "Sask. storm: 90 km/h gusts, closed highways, outages - Nacionale",
+      "title_en": null,
+      "url": "https://www.nacionale.com/en/articles/highway-hotline-saskatchewan-winter-storm-saskatoon-power-outage-road-closures-weekend",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-12",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Sask. storm: 90 km/h gusts, closed highways, outages"
+    ],
+    "evidence_en": {
+      "Sask. storm: 90 km/h gusts, closed highways, outages": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "SK"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6141256,
+      "lat": 52.13238,
+      "lon": -106.66892,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-520740c4b1"
+}

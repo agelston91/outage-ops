@@ -1,0 +1,56 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fijivillage.com/s/vehicle-crashes-into-power-pole-disrupting-electricity-supply-across-the-west-e81828",
+      "published": "2026-12-13T00:55:14Z",
+      "publisher": "fijivillage.com",
+      "title": "Vehicle crashes into power pole, disrupting electricity supply across the West - Fijivillage",
+      "title_en": null,
+      "url": "https://www.fijivillage.com/s/vehicle-crashes-into-power-pole-disrupting-electricity-supply-across-the-west-e81828/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-13",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "a vehicle crashed into a power pole in Legalega, causing power supply disruptions",
+      "teams have been deployed and are working to restore electricity supply"
+    ],
+    "evidence_en": {
+      "a vehicle crashed into a power pole in Legalega, causing power supply disruptions": null,
+      "teams have been deployed and are working to restore electricity supply": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Legalega",
+      "region": "Western Division"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:FJ",
+    "geocode_none"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-81ebaf3d1c"
+}

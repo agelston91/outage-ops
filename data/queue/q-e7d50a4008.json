@@ -1,0 +1,122 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cjme.com/2026/12/11/winter-storm-triggers-power-outages-across-saskatoon",
+      "published": "2026-12-12T00:10:05Z",
+      "publisher": "cjme.com",
+      "title": "Winter storm triggers power outages across Saskatoon - 980 CJME",
+      "title_en": null,
+      "url": "https://www.cjme.com/2026/12/11/winter-storm-triggers-power-outages-across-saskatoon/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/saskatchewan/power-outages-cancelled-flights-after-blizzard-hits-saskatoon-9.7459057",
+      "published": "2026-12-12T15:49:55Z",
+      "publisher": "cbc.ca",
+      "title": "Power outages, cancelled flights after blizzard hits Saskatoon | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/saskatchewan/power-outages-cancelled-flights-after-blizzard-hits-saskatoon-9.7459057",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/lite/story/9.7459057",
+      "published": "2026-12-12T15:49:55Z",
+      "publisher": "cbc.ca",
+      "title": "Power outages, cancelled flights after blizzard hits Saskatoon - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/lite/story/9.7459057",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.saskatoon.ca/news-releases/saskatoon-light-power-responds-weather-related-power-outages",
+      "published": "2026-12-12T18:20:21Z",
+      "publisher": "saskatoon.ca",
+      "title": "Saskatoon Light & Power responds to weather-related power outages",
+      "title_en": null,
+      "url": "https://www.saskatoon.ca/news-releases/saskatoon-light-power-responds-weather-related-power-outages",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.sasktoday.ca/saskatoon-today/saskatoon-news/wet-snow-and-wind-results-in-power-outages-in-saskatoon-13125058",
+      "published": "2026-12-12T18:47:33Z",
+      "publisher": "sasktoday.ca",
+      "title": "Wet snow and wind results in power outages in Saskatoon - SaskToday.ca",
+      "title_en": null,
+      "url": "https://www.sasktoday.ca/saskatoon-today/saskatoon-news/wet-snow-and-wind-results-in-power-outages-in-saskatoon-13125058",
+      "via": "rss"
+    },
+    {
+      "canonical": "http://www.cbc.ca/player/play/video/9.7459228",
+      "published": "2026-12-12T19:54:19Z",
+      "publisher": "cbc.ca",
+      "title": "Blizzard leads to widespread power outages in Saskatoon | CBC.ca",
+      "title_en": null,
+      "url": "http://www.cbc.ca/player/play/video/9.7459228",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.97,
+    "customers": 40000,
+    "date": "2026-12-11",
+    "date_basis": "text",
+    "duration_min": 300,
+    "evidence": [
+      "experienced significant power outages Friday evening, December 11, affecting about 40,000 customers",
+      "Freezing rain and wet snow on transmission lines, combined with strong gusting wind",
+      "up to five hours for others"
+    ],
+    "evidence_en": {
+      "Freezing rain and wet snow on transmission lines, combined with strong gusting wind": null,
+      "experienced significant power outages Friday evening, December 11, affecting about 40,000 customers": null,
+      "up to five hours for others": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Saskatoon",
+      "country": "CA",
+      "region": "SK"
+    },
+    "targets": [
+      "airport"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6141256,
+        "lat": 52.13238,
+        "lon": -106.66892,
+        "name": "Saskatoon",
+        "population": 266141,
+        "region": "Saskatchewan"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6141256,
+      "lat": 52.13238,
+      "lon": -106.66892,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e7d50a4008"
+}

@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.pembinavalleyonline.com/articles/planned-hydro-outages-saturday-for-south-half-of-altona",
+      "published": "2026-12-12T16:18:09Z",
+      "publisher": "pembinavalleyonline.com",
+      "title": "Planned hydro outages Saturday for south half of Altona - PembinaValleyOnline.com",
+      "title_en": null,
+      "url": "https://www.pembinavalleyonline.com/articles/planned-hydro-outages-saturday-for-south-half-of-altona",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "agent": "maintenance",
+    "cause": "planned",
+    "confidence": 0.8,
+    "customers": 750,
+    "date": "2026-12-12",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "power outages will be happening in the southern half of town throughout the morning…",
+      "Overall, this will affect about 750 customers in total at different times."
+    ],
+    "evidence_en": {
+      "Overall, this will affect about 750 customers in total at different times.": null,
+      "power outages will be happening in the southern half of town throughout the morning…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Altona",
+      "country": "CA",
+      "region": "MB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5884260,
+        "lat": 49.10469,
+        "lon": -97.55961,
+        "name": "Altona",
+        "population": 4212,
+        "region": "Manitoba"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5884260,
+      "lat": 49.10469,
+      "lon": -97.55961,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3571978173"
+}

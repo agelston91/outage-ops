@@ -1,0 +1,55 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.botasot.info/en/evrope-bota/2349798/rreth-30-000-njerez-mbeten-pa-energji-elektrike-pas-stuhive-te-forta-ne-jug-te-polonise",
+      "published": "2026-12-12T06:51:12Z",
+      "publisher": "botasot.info",
+      "title": "Around 30000 people left without power after heavy storms in southern Poland - Bota Sot",
+      "title_en": null,
+      "url": "https://www.botasot.info/en/evrope-bota/2349798/rreth-30-000-njerez-mbeten-pa-energji-elektrike-pas-stuhive-te-forta-ne-jug-te-polonise/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-13T04:45:57Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 30000,
+    "date": "2025-06-06",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "around 30,000 people were left without electricity on Friday after strong winds toppled trees",
+      "Around 30,000 people were left without electricity after severe storms in southern Poland."
+    ],
+    "evidence_en": {
+      "Around 30,000 people were left without electricity after severe storms in southern Poland.": null,
+      "around 30,000 people were left without electricity on Friday after strong winds toppled trees": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "region": "Swietokrzyskie"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:PL",
+    "geocode_none"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-35c3d472f0"
+}
