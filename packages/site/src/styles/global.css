@@ -607,6 +607,7 @@ th.count {
   align-items: center;
   gap: 0.45rem;
   min-height: 2rem;
+  margin-inline-end: 1.25rem;
   cursor: pointer;
 }
 

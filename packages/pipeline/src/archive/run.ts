@@ -164,26 +164,20 @@ type Link = [url: string, entries: Due[]];
 /** A new story, never tried: the rest (CS1's links, and the retries) are the backlog. */
 const isNew = ([, entries]: Link) => rank(entries[0] as Due) === 0;
 /**
- * The links in the order this run tries them: the new stories first, with one link of the backlog after every
- * NEW_PER_OLDER of them, then the rest of the backlog. One by one, the backlog gets its share even of a run the time
- * limit ends early.
- *
- * A turn shuffles the links within the new stories and within the backlog, the same way for the same turn. A link that
- * gets no answer stays due, and three silent ones in a row stop the run, so in a fixed order the same few could end
- * every run before the links behind them, even when the whole list fits in one run; starting the list elsewhere each
- * time would still leave them side by side.
+ * The new stories and the backlog, each in the order this run tries them. A turn shuffles each, the same way for the
+ * same turn. A link that gets no answer stays due, and three silent ones in a row stop the run, so in a fixed order the
+ * same few could end every run before the links behind them, even when the whole list fits in one run; starting the
+ * list elsewhere each time would still leave them side by side. archivePending takes one backlog link after every
+ * NEW_PER_OLDER new stories tried, the next one whose site isn't held off, so the backlog gets its share even of a
+ * run the time limit ends early.
  */
-function inTurn(links: Link[], turn: number | undefined): Link[] {
+function inTurn(links: Link[], turn: number | undefined): { fresh: Link[]; backlog: Link[] } {
   const shuffled = (list: Link[]) => {
     if (turn === undefined) return list;
     const key = new Map(list.map(([url]) => [url, createHash("sha256").update(`${turn} ${url}`).digest("hex")]));
     return [...list].sort((a, b) => order(key.get(a[0]) as string, key.get(b[0]) as string));
   };
-  const fresh = shuffled(links.filter(isNew));
-  const backlog = shuffled(links.filter((l) => !isNew(l)));
-  const all: Link[] = [];
-  while (fresh.length > 0) all.push(...fresh.splice(0, NEW_PER_OLDER), ...backlog.splice(0, 1));
-  return [...all, ...backlog];
+  return { fresh: shuffled(links.filter(isNew)), backlog: shuffled(links.filter((l) => !isNew(l))) };
 }
 
 /**
@@ -233,7 +227,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
   const groups = new Map<string, Due[]>();
   for (const d of due) groups.set(d.url, [...(groups.get(d.url) ?? []), d]);
   const report: ArchiveReport = { checked: 0, saved: 0, blocked: 0, excluded: 0, failed: 0, unanswered: 0, silent: 0, skipped: 0, stoppedEarly: false, due: due.length };
-  const links = inTurn([...groups], opts.turn);
+  const { fresh, backlog } = inTurn([...groups], opts.turn);
   print(`${due.length} source(s) due (${groups.size} link(s)); this run tries at most ${opts.maxPerRun}${opts.turn === undefined ? "" : `, in turn ${opts.turn}'s order`}.`);
   let lastCapture = Number.NEGATIVE_INFINITY;
 
@@ -241,7 +235,8 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
 
   const tryLink = async (url: string, timestamp: string, title: string, place: string[]): Promise<Outcome> => {
     try {
-      const found = await lookUp(url, http.availability, { timestamp }, lookups);
+      const enough = () => opts.deadline !== undefined && now() >= opts.deadline;
+      const found = await lookUp(url, http.availability, { timestamp, enough }, lookups);
       if ("down" in found) return { kind: "stop", reason: `archive.org's lookups aren't working: ${found.down}`, down: true };
       if ("refused" in found) return { kind: "answer", status: "E", reason: `archive.org refuses lookups of it: ${found.refused}` };
       if (found.archived && found.timestamp) return { kind: "answer", status: "Y", timestamp: found.timestamp };
@@ -305,14 +300,18 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
    * one site that keeps failing can't stop every run before the rest of the backlog.
    */
   const heldOff = new Map<string, string>();
-  const older = links.filter((l) => !isNew(l)).length;
+  const older = backlog.length;
   /** Three links in a row, a new story among them, got no answer: the other new stories wait for the next run. */
   let newOnesWait = false;
   let silent = 0;
   let newInRow = false;
-  for (const link of links) {
-    const [url, entries] = link;
+  /** New stories tried since the last backlog link. */
+  let sinceOlder = 0;
+  for (;;) {
     if (tried >= opts.maxPerRun) break;
+    const link = (sinceOlder >= NEW_PER_OLDER || fresh.length === 0 ? backlog.shift() : undefined) ?? fresh.shift() ?? backlog.shift();
+    if (!link) break;
+    const [url, entries] = link;
     const ids = entries.map((e) => e.id).join(", ");
     if (newOnesWait && isNew(link)) {
       report.skipped += entries.length;
@@ -332,6 +331,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
       break;
     }
     tried++;
+    sinceOlder = isNew(link) ? sinceOlder + 1 : 0;
     const first = entries[0] as Due;
     const outcome = await tryLink(url, (first.published ?? first.date).slice(0, 10).replaceAll("-", ""), first.title, first.place);
     report.checked += entries.length;

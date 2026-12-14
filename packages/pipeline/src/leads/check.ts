@@ -141,10 +141,10 @@ const codeOf = (error: unknown) => {
  * link's last segment has 3 or more words of 3 or more letters, whose title shares one of them. Otherwise the
  * availability API is asked for a copy near the lead's date: a status-200 capture is archived. With none, a 404, a 410,
  * an unknown host, a refused address or a page that isn't the story (a soft 404) is dead, and a 403, 429 or 5xx page
- * is retry. A link archive.org refuses to look up (lookUp: three times, with the control lookup working, since dead is
- * for good) has no copy anyone could open, so it goes the same way. Any other lookup that throws is unanswered (busy
- * for a 429), and so is every lead while lookups are broken for everyone (`down`): nothing is known, so nothing is
- * written. `lookups` is one object for a run's checks.
+ * is retry. A link archive.org refuses to look up (lookUp: three times, with the control lookup working) has no copy
+ * anyone could open, but a refusal is never final on one run: it is a retry, so only a third, on three runs, makes the
+ * lead dead. Any other lookup that throws is unanswered (busy for a 429), and so is every lead while lookups are broken
+ * for everyone (`down`): nothing is known, so nothing is written. `lookups` is one object for a run's checks.
  */
 export async function checkLead(lead: Lead, http: LeadDeps["http"], lookups: LookupState = {}): Promise<LeadCheck> {
   const R = LEAD_REASONS;
@@ -196,7 +196,10 @@ export async function checkLead(lead: Lead, http: LeadDeps["http"], lookups: Loo
   try {
     const copy = await lookUp(lead.url, http.wayback, { timestamp: stampOf(lead.date) }, lookups);
     if ("down" in copy) return { status: "unanswered", reason: "the availability API's lookups aren't working", down: true };
-    if ("refused" in copy) copies = R.excluded;
+    if ("refused" in copy) {
+      copies = R.excluded;
+      busy = true;
+    }
     else if (copy.archived && copy.snapshotUrl && copy.timestamp) return { status: "archived", snapshotUrl: copy.snapshotUrl, timestamp: copy.timestamp };
   } catch (error) {
     if (error instanceof WaybackBusy) return { status: "unanswered", reason: "the availability API answered 429", busy: true };

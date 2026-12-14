@@ -783,6 +783,24 @@ test("a link refused once isn't E: a copy found on another try is used, and one 
   }
 });
 
+test("a link refused, then met with silence, isn't silence: archive.org had just answered, so three such links don't stop the run", async () => {
+  const c = clock();
+  const dir = dataDir(rows(4));
+  const asked = new Map<string, number>();
+  const { http } = fakeWayback(c, { available: (url) => (asked.set(url, (asked.get(url) ?? 0) + 1).get(url) === 1 ? REFUSED : BAD_GATEWAY()) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual([report.checked, report.unanswered, report.silent, report.excluded, report.stoppedEarly], [4, 4, 0, 0, false]);
+});
+
+test("a refused link isn't looked up again once the run's time is up", async () => {
+  const c = clock();
+  const dir = dataDir(rows(1));
+  // Each lookup takes 31 s; no link may start after 60 s.
+  const { http, calls } = fakeWayback(c, { available: () => (void c.sleep(31_000), REFUSED) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 5, http, now: c.now, sleep: c.sleep, deadline: c.now() + 60_000 });
+  assert.deepEqual([count(calls, "available"), report.excluded, report.unanswered], [2, 0, 1]);
+});
+
 test("a general refusal that starts partway through a run writes no E", async () => {
   const c = clock();
   const dir = dataDir(rows(4));
@@ -886,6 +904,27 @@ test("three silent new stories can't keep a run from the backlog: the rest of th
   const report = await archivePending(dataDir([...stories(4), ...rows(5)]), KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
   assert.deepEqual(lookedUp(calls), ["new1", "new2", "new3", "host1", "host2", "host3"]);
   assert.deepEqual([report.checked, report.skipped, report.stoppedEarly], [6, 1, true]);
+});
+
+test("the three in a row that end the new stories are any three with a new story among them, the last of them an older link", async () => {
+  const c = clock();
+  const dir = dataDir([...stories(4), ...rows(3)]);
+  // new1 and new2 answer; new3, new4 and host1 get nothing; host2 and host3 answer.
+  const { http } = fakeWayback(c, { available: (url) => (/new[34]\.|host1\./.test(url) ? BAD_GATEWAY() : found("20200101000000")) });
+  const report = await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual([report.checked, report.saved, report.stoppedEarly], [7, 4, false]);
+});
+
+test("a held-off site's older links don't cost the backlog its share: the next older link takes the slot", async () => {
+  const c = clock();
+  // Four older links on one site that refuses Save Page Now, then two on sites of their own.
+  const refusing = [1, 2, 3, 4].map((k) => incident(`cs1-00${k}0`, `2020-0${9 - k}-01`, [{ url: `https://busy.example.com/story-${k}` }]));
+  const others = rows(2).map((i, k) => ({ ...i, id: `cs1-01${k}0`, cs1_row: 100 + k * 10, date: `2019-0${2 - k}-01` }));
+  const dir = dataDir([...stories(20), ...refusing, ...others]);
+  const busy = (url: string) => (url.includes("busy.example.com") ? json({ status: "error", status_ext: "error:too-many-requests", message: "The site refuses" }) : undefined);
+  const { http, calls } = fakeWayback(c, { submit: busy });
+  await archivePending(dir, KEYS, { maxPerRun: 10, http, now: c.now, sleep: c.sleep });
+  assert.deepEqual(lookedUp(calls).map((h) => h.slice(0, 1)).join(""), "nnnnbnnnnh", "the held-off site's other links skipped, host1 tried in their place");
 });
 
 test("three silent links at the head of a backlog that fits in one run don't stop every run before the rest", async () => {

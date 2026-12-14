@@ -179,21 +179,30 @@ export type LookupState = { works?: boolean };
  * `down`, when its lookups are broken for everyone. Each of the two says why. Anything else throws, as
  * checkAvailability does.
  *
- * The run's first error answer, and every refusal, asks the control first. Then a refused link is looked up twice
- * more: an index refusing only some lookups lets the control through, and its one refusal would otherwise cost an
- * ordinary link a month as E, or a lead for good. A copy found on a later try counts; an answer without one, from an
- * index that has just refused the same link, is no answer.
+ * The run's first error answer asks the control first, and so does the first refusal of each link. Then a refused
+ * link is looked up twice more: an index refusing only some lookups lets the control through, and its one refusal
+ * would otherwise cost an ordinary link a month as E. A copy found on a later try counts; any other answer after a
+ * refusal (no copy, archive.org's silence, our timeout) is no answer, and not silence either, since archive.org has
+ * just answered. When `enough` says the run's time is up, no further lookup is made: no answer.
  */
-export async function lookUp(url: string, http: HttpGet, opts: { timestamp?: string }, state: LookupState): Promise<Availability | { refused: string } | { down: string }> {
+export async function lookUp(
+  url: string,
+  http: HttpGet,
+  opts: { timestamp?: string; enough?: () => boolean },
+  state: LookupState,
+): Promise<Availability | { refused: string } | { down: string }> {
   let refusal: AvailabilityError | undefined;
   for (let i = 0; i < REFUSED_TRIES; i++) {
+    if (refusal && opts.enough?.()) throw new AnsweredError(`${refusal.message}; no time left to look it up again`);
     try {
-      const found = await checkAvailability(url, http, opts);
+      const found = await checkAvailability(url, http, { ...(opts.timestamp ? { timestamp: opts.timestamp } : {}) });
       if (refusal && !found.archived) throw new AnsweredError(`${refusal.message}, then no copy`);
       return found;
     } catch (error) {
+      if (refusal && !(error instanceof WaybackBusy) && !(error instanceof AnsweredError)) throw new AnsweredError(`${refusal.message}, then ${(error as Error).message}`);
       if (!(error instanceof AvailabilityError)) throw error;
       if (!refusal && (error.refused || !state.works)) {
+        if (opts.enough?.()) throw error;
         const broken = await controlLookup(http);
         if (broken) return { down: `${error.message}; ${broken}` };
         state.works = true;
