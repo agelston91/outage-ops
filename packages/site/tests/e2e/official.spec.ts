@@ -26,6 +26,15 @@ const badges = (page: Page) =>
       .sort();
   });
 
+test("the Layers box keeps its two toggles apart", { tag: "@fixture" }, async ({ page }) => {
+  await mapReady(page);
+  const doe = await page.locator("label.map-layer", { hasText: BOX }).boundingBox();
+  const grid = await page.locator("label.map-layer", { hasText: "Power grid" }).boundingBox();
+  if (!doe || !grid) throw new Error("both toggles should show");
+  const wrapped = grid.y >= doe.y + doe.height;
+  expect(wrapped || grid.x - (doe.x + doe.width) >= 12, `${JSON.stringify(doe)} ${JSON.stringify(grid)}`).toBe(true);
+});
+
 test("the layer is off on load and loads nothing until it's turned on; on, its badges draw, the address says so, and the count and list stay as they were", { tag: "@fixture" }, async ({ page }) => {
   const asked: string[] = [];
   page.on("request", (r) => asked.push(new URL(r.url()).pathname));

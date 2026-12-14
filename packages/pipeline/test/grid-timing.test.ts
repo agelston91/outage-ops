@@ -149,8 +149,8 @@ test(
 );
 
 test("defaultExec stops a program whose stdout passes 64 MB", { timeout: 60_000 }, async () => {
-  // It writes for ever, so only being killed ends it.
-  const script = "process.stderr.write(process.pid+'\\n');const s='x'.repeat(1<<20);const w=()=>{while(process.stdout.write(s));process.stdout.once('drain',w)};process.stdout.on('error',()=>setInterval(()=>{},1000));w()";
+  // It writes 200 MB, then waits for ever: only being killed ends it, and a lost cap costs 200 MB, not all memory.
+  const script = "process.stderr.write(process.pid+'\\n');const s='x'.repeat(1<<20);let n=0;setInterval(()=>{},1000);const w=()=>{while(n<200&&process.stdout.write(s))n++;if(n<200)process.stdout.once('drain',w)};process.stdout.on('error',()=>{});w()";
   let pid = 0;
   const alive = () => {
     try {
@@ -185,11 +185,11 @@ test("defaultExec hands over a stderr line with no break in pieces of at most 64
 
 test("defaultExec never cuts a character in two, in a 64 KB piece or in the tail", async () => {
   const lines: string[] = [];
-  const script = "process.stderr.write('x'+String.fromCodePoint(0x1f600).repeat(100000))";
+  const script = "process.stderr.write('x'+String.fromCodePoint(0x1f600).repeat(100000)+'y')";
   const { stderr } = await defaultExec(node, ["-e", script], { onStderrLine: (l) => lines.push(l) });
   const whole = (s: string) => Buffer.from(s, "utf8").toString("utf8") === s;
   assert.ok(lines.length > 1 && lines.every(whole), "every piece is well-formed text");
-  assert.equal(lines.join("").length, 200_001);
+  assert.equal(lines.join("").length, 200_002);
   assert.ok(whole(stderr) && stderr.length <= 64 * 1024 && stderr.length >= 64 * 1024 - 1);
 });
 

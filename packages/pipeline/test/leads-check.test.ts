@@ -107,11 +107,16 @@ test("a 403 page without a copy is retry; a lookup that answers an error, a 5xx 
 test("a refused lookup (upstream_error, 403) leaves the page to decide, once the control lookup works; with that failing too, nothing is known", async () => {
   const works = (u: string) => (isControl(u) ? copy("200", "20200101231047") : refused());
   const gone = fakes(() => page("gone", LEAD.url, { status: 404 }), works);
-  assert.deepEqual(await checkLead(LEAD, gone.http), { status: "dead", reason: "HTTP 404, and the Wayback Machine excludes it" });
+  // A refusal is never final on one run: it is a retry, and only a third makes the lead dead.
+  assert.deepEqual(await checkLead(LEAD, gone.http), { status: "retry", reason: "HTTP 404, and the Wayback Machine excludes it" });
   assert.equal(gone.asked.filter(isControl).length, 1);
   assert.equal(gone.asked.filter((u) => u.includes("archive.org") && !isControl(u)).length, 3, "refused three times, not once");
   assert.deepEqual(await checkLead(LEAD, fakes(() => page("no", LEAD.url, { status: 403 }), works).http), { status: "retry", reason: "HTTP 403, and the Wayback Machine excludes it" });
   assert.equal((await checkLead(LEAD, fakes(() => page(story("Bear blamed for Castle Rock outage"), LEAD.url), works).http)).status, "live", "a live page is never looked up");
+  // Refused, then met with silence: archive.org has answered, so it isn't silence.
+  let tries = 0;
+  const thenDown = (u: string) => (isControl(u) ? copy("200") : ++tries === 1 ? refused() : new Response("down", { status: 503 }));
+  assert.deepEqual(await checkLead(LEAD, fakes(() => page("gone", LEAD.url, { status: 404 }), thenDown).http), { status: "unanswered", reason: "the availability API answered with an error", answered: true });
   // Refused once, then found: the copy counts.
   let asked = 0;
   const once = (u: string) => (isControl(u) || ++asked > 1 ? copy("200") : refused());
@@ -404,7 +409,7 @@ test("error answers never end the checks, and the summary counts them; lookups b
   // Refused leads are settled on their pages, with the control up; with it down, the first ends the checks.
   const up = dataDir(0);
   const settled = await runIntakeDetailed({ ...window, dataDir: up }, deps(fakes(gone, (u) => (isControl(u) ? copy("200") : refused())).http, { leads: { maxChecksPerRun: 5 } }));
-  assert.deepEqual([settled.line.leads?.dead, settled.line.leads?.unanswered], [5, 0]);
+  assert.deepEqual([settled.line.leads?.retry, settled.line.leads?.dead, settled.line.leads?.unanswered], [5, 0, 0]);
   for (const answer of [refused, timedOut, () => new Response("Forbidden", { status: 403 })]) {
     const down = dataDir(0);
     const broken = await runIntakeDetailed({ ...window, dataDir: down }, deps(fakes(gone, answer).http));
