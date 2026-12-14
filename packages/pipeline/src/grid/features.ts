@@ -11,7 +11,7 @@ export const GRID_KINDS = ["line", "minor_line", "cable", "substation", "plant"]
 export type GridKind = (typeof GRID_KINDS)[number];
 
 /** The only hosts extracts may come from: OpenStreetMap data and nothing else (no utility, HIFLD, EIA or FERC file). */
-export const OSM_HOSTS = ["download.geofabrik.de", "download.openstreetmap.fr"] as const;
+export const OSM_HOSTS = ["download.geofabrik.de"] as const;
 
 /** Throws unless `url` is an https link to an .osm.pbf extract on one of OSM_HOSTS. */
 export function checkExtractUrl(url: string): void {
@@ -43,15 +43,9 @@ const extractUrl = z.string().superRefine((url, ctx) => {
 });
 
 export const GridConfigSchema = z.strictObject({
-  /** Tried in order: every region comes from the first source whose downloads all pass. */
-  sources: z
-    .array(
-      z.strictObject({
-        name: z.string().min(1),
-        regions: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9-]+$/), url: extractUrl })).min(1),
-      }),
-    )
-    .min(1),
+  /** Where every region comes from: Geofabrik, with no fallback (the owner's decision of 13 December 2026). */
+  source: z.string().min(1),
+  regions: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9-]+$/), url: extractUrl })).min(1),
   maxzoom: z.number().int().min(6).max(15),
   /** The minzoom of minor lines, and of lines and cables under 10 kV or with no voltage. */
   lowMinzoom: z.number().int().min(0).max(15),

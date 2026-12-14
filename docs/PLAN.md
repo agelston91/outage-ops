@@ -1130,7 +1130,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
     - substations: z6 at 200 kV and up, otherwise z9
     - plants: z6
 - `readFeatures(file: string): AsyncIterable<OsmFeature>`: streams osmium's GeoJSON lines and strips a leading RS (0x1E)
-- `checkExtractUrl(url: string): void`: throws "only OpenStreetMap extracts" unless the URL uses https, is on a host in `OSM_HOSTS` (`download.geofabrik.de`, `download.openstreetmap.fr`) and ends in `.osm.pbf`
+- `checkExtractUrl(url: string): void`: throws "only OpenStreetMap extracts" unless the URL uses https, is on a host in `OSM_HOSTS` (`download.geofabrik.de` only, since 13 December 2026) and ends in `.osm.pbf`
 - `buildGrid(opts: { config: GridConfig; workDir: string; outDir: string; now: Date; from?: string; exec?: Exec; freeBytes?: (dir: string) => Promise<number> }): Promise<GridManifest>`:
   - takes every region from one source: the first in `config.sources` whose downloads all pass
   - for each region, one at a time:
@@ -1145,7 +1145,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
   - tiles with `tippecanoe -o power-<YYYY-MM-DD>.pmtiles -z<maxzoom> -r1 -l power`, with the ODbL credit as `--attribution`. It passes none of `-as`, `-pd`, `-pf` or `-pk`, so nothing is dropped to fit tippecanoe's limits: a tile over 200,000 features fails the build, as does one still over 500 KB at detail 7, while a tile over 500 KB is written at the first lower detail that fits, without the lines too short to show at it, and counted in the log (docs/runbook.md, "Power grid"). A file over `maxBytes` also fails the build.
   - writes `manifest.json`
   - with `from`, reads `<id>.osm` or `<id>.osm.pbf` from that folder instead of the HEAD request, the downloads and the checksum, and never deletes it. A file with no timestamp gets the build's date.
-- `npm run grid:build [-- --from <dir>] [--out <dir>]`, working in `data/cache/grid/`
+- `npm run grid:build [-- --from <dir>] [--out <dir>]`, working in `data/cache/grid/`; grid.yml's jobs run its steps: `--make-plan <file>` (every region's dated extract, which must be from one day), `--region <id> --plan <file> --out <dir>` (the region's filtered file and its url, md5, timestamp, source and day), `--assemble <dir> --plan <file> --out <dir>` (every region there, from the plan, then the merge, tiles and manifest). A download that breaks off is resumed with `curl -C -` on the same dated address, at most 5 tries, with a stall limit; one whose md5 doesn't match is deleted and made again from the start, once.
 - `readGridInfo(publicDir: string): GridInfo | undefined` (build time): reads `grid/manifest.json` and looks for its file in two forms:
   - `<file>.gz`, as the deploy saves it for Pages
   - `<file>`, as in local builds and the e2e fixture, because astro's preview and dev servers send every `.gz` file as gzip-encoded
@@ -1163,20 +1163,22 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Rules:**
 
-- The layer uses OpenStreetMap data only, from the two `OSM_HOSTS`; any other host fails the build. No utility, HIFLD, EIA or FERC file ever joins it, so restricted (CEII) or other non-public grid data can't get in.
+- The layer uses OpenStreetMap data only, from Geofabrik (`OSM_HOSTS`); any other host fails the build. No utility, HIFLD, EIA or FERC file ever joins it, so restricted (CEII) or other non-public grid data can't get in.
 - Coverage (decided: the US and Canada):
-  - first source, Geofabrik: its five US regions (the 50 states and DC), Puerto Rico (a default: it's in Geofabrik's US folder, 71 MB) and Canada
-  - second source, OpenStreetMap France: its four US regions and Canada
-  - the manifest names the source used
+  - the one source, Geofabrik: its five US regions (the 50 states and DC), Puerto Rico (a default: it's in Geofabrik's US folder, 71 MB) and Canada
+  - no fallback (the owner's decision of 13 December 2026: OpenStreetMap France's `robots.txt` disallows everything): when Geofabrik fails, no release is made that quarter, and the previous one stays live
+  - the manifest names the source
   - wider coverage waits until the first file's size is known
 - Tiles carry only `kind` and `kv`: no names, operators, refs or ids, and no towers, poles or generators.
-- grid.yml runs on `47 1 3 1,4,7,10 *` (off the hour) and by hand, with `concurrency: grid`. It is split into two jobs, like intake.yml:
-  - `build` (`ubuntu-26.04`, `contents: read`, `persist-credentials: false`) installs the tools from apt, runs `npm ci` and then the build (`exec node …/grid/build.ts`, `npm run grid:build`'s command, so that GitHub's stop signal reaches it and it posts its last timing notice), and uploads the PMTiles, the filtered `.osm.pbf` and the manifest as an artifact at compression level 0.
+- grid.yml runs on `47 1 3 1,4,7,10 *` (off the hour) and by hand, with `concurrency: grid`. Like intake.yml, the jobs that run npm code have `contents: read` and `persist-credentials: false` (changed on 13 December 2026, after Grid #2 spent 14,337 of its 15,046 s downloading):
+  - `plan` resolves every region's dated extract once and uploads the plan;
+  - `region`, a matrix over the plan's regions with `fail-fast: false` and `max-parallel: 1` (one download at a time, as before, in no promised order), runs one region with 330 minutes of its own and uploads its filtered file and result; "Re-run failed jobs" runs a failed region again with the same plan;
+  - `build` (`ubuntu-26.04`) installs the tools from apt, checks that every region is there from the plan's day, merges and tiles them (`exec node …/grid/build.ts`, so that GitHub's stop signal reaches it and it posts its last timing notice), and uploads the PMTiles, the filtered `.osm.pbf` and the manifest as an artifact at compression level 0.
   - `release` (main only, `contents: write`, runs no npm code) checks, before it publishes, that:
     - the artifact holds exactly those three files, named for the manifest's date
     - no `grid-<date>` release exists yet
     - each file's size and SHA-256 match the manifest
-    - every extract URL is on an `OSM_HOSTS` host
+    - every extract URL is Geofabrik's, and the manifest's source is config/grid.json's
     - the PMTiles is at most `maxBytes` (read from `config/grid.json`) and starts with `PMTiles` and version 3
 
     It then runs `gh release create grid-<date>` with the three files and fixed notes: the ODbL notice, the date, and a link to the method at that commit. Together with the method in this repo, the release is the offer ODbL 4.6 asks for.
@@ -1233,7 +1235,8 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - `buildGrid` with a fake `Exec`:
   - regions run one at a time, and each extract is deleted before the next download
   - too little free disk stops the build before a download
-  - a `.md5` that fails twice moves every region to the second source, and the manifest names it
+  - the plan resolves every region first and stops on extracts from more than one day; a failed download, `.md5` or checksum stops the build (no second source); a broken download is resumed, at most 5 tries
+  - the plan, a job for each region and the assembly give the same grid as the whole build, and the assembly refuses a missing region or one from another day
   - tippecanoe gets `-r1` and none of `-as`, `-pd`, `-pf` or `-pk`
   - a result over `maxBytes` throws
   - the file names carry the date
@@ -1256,7 +1259,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 - **Built:** `npm run check` and `npm run test:e2e` pass with no network, and CI's `grid` job passes. `tests/fixtures/grid/` is that job's output.
 - **In service:**
-  - a by-hand run of grid.yml publishes `grid-<date>` within `maxBytes`, and the handoff gives its size, counts, run time and any fallback used
+  - a by-hand run of grid.yml publishes `grid-<date>` within `maxBytes`, and the handoff gives its size, counts and run time
   - the next deploy serves it, and the `@smoke` range test passes on the live site
   - in Chrome, in Firefox and on a phone, the layer turns on and off and matches its key
   - Lighthouse stays at its thresholds
