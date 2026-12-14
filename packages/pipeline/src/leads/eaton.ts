@@ -455,8 +455,9 @@ export async function leadSurvey(n: number, opts: { dataDir: string; xlsxPath: s
   const tally = { live: 0, archived: 0, dead: 0, retry: 0, unanswered: 0, mismatch: 0 };
   const copies: { lead: Lead; url: string }[] = [];
   const drawn = sampleLeads(leads, n);
+  const lookups = {};
   for (const [i, lead] of drawn.entries()) {
-    const c = await checkLead(lead, opts.http);
+    const c = await checkLead(lead, opts.http, lookups);
     tally[c.status]++;
     if (c.status === "archived") {
       const day = `${c.timestamp.slice(0, 4)}-${c.timestamp.slice(4, 6)}-${c.timestamp.slice(6, 8)}`;
@@ -464,8 +465,8 @@ export async function leadSurvey(n: number, opts: { dataDir: string; xlsxPath: s
       copies.push({ lead, url: c.snapshotUrl.replace(/^http:/, "https:") });
     }
     if ((i + 1) % 10 === 0) print(`  checked ${i + 1} of ${drawn.length}`);
-    if (c.status === "unanswered" && c.busy) {
-      print("  the availability API answered 429: stopping the checks.");
+    if (c.status === "unanswered" && (c.busy || c.down)) {
+      print(`  ${c.reason}: stopping the checks.`);
       break;
     }
   }

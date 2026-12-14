@@ -94,6 +94,8 @@ class DownloadFailed extends Error {}
 const STDOUT_MAX = 64 * 1024 * 1024;
 const STDERR_TAIL = 64 * 1024;
 const LINE_END = /\r\n|\r|\n/;
+/** Whether cutting `text` at `at` would split a character JavaScript stores as two halves (an emoji). */
+const splits = (text: string, at: number) => /^[\ud800-\udbff][\udc00-\udfff]$/.test(text.slice(at - 1, at + 1));
 export const defaultExec: Exec = (cmd, args, options = {}) =>
   new Promise((resolvePromise, reject) => {
     const child = spawn(cmd, args, { stdio: ["ignore", "pipe", "pipe"], windowsHide: true });
@@ -120,14 +122,17 @@ export const defaultExec: Exec = (cmd, args, options = {}) =>
     });
     child.stderr.setEncoding("utf8");
     child.stderr.on("data", (text: string) => {
-      tail = (tail + text).slice(-STDERR_TAIL);
+      tail += text;
+      const from = Math.max(0, tail.length - STDERR_TAIL);
+      tail = tail.slice(splits(tail, from) ? from + 1 : from);
       if (!options.onStderrLine) return;
       const lines = (partial + text).split(LINE_END);
       partial = lines.pop() ?? "";
       // A run with no line break is handed over in pieces, so it is never held whole.
       while (partial.length > STDERR_TAIL) {
-        lines.push(partial.slice(0, STDERR_TAIL));
-        partial = partial.slice(STDERR_TAIL);
+        const at = splits(partial, STDERR_TAIL) ? STDERR_TAIL - 1 : STDERR_TAIL;
+        lines.push(partial.slice(0, at));
+        partial = partial.slice(at);
       }
       hand(lines);
     });
@@ -264,18 +269,21 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
 
   const timestampOf = async (id: string, file: string) => {
     const read = () => exec("osmium", ["fileinfo", "-g", "header.option.osmosis_replication_timestamp", file]);
-    const { stdout } = (await timed(`reading ${id}'s timestamp`, read)).value;
+    const { value: { stdout }, ms } = await timed(`reading ${id}'s timestamp`, read);
     const value = stdout.trim();
-    return /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value) ? value : `${date}T00:00:00Z`;
+    return { timestamp: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value) ? value : `${date}T00:00:00Z`, ms };
   };
   const filter = async (id: string, input: string) => {
     const output = join(filteredDir, `${id}.osm.pbf`);
     await exec("osmium", ["tags-filter", "-t", "-O", "-o", output, input, POWER_FILTER]);
     return output;
   };
+  /** Reads the extract's date and filters it, with the time each took: its timestamp. */
   const filterTimed = async (id: string, input: string) => {
+    const read = await timestampOf(id, input);
     const { ms } = await timed(`filtering ${id}`, () => filter(id, input));
-    log(`${id}: filtered in ${seconds(ms)} s`, "stage");
+    log(`${id}: filtered in ${seconds(ms)} s, its date read in ${seconds(read.ms)} s`, "stage");
+    return read.timestamp;
   };
 
   /** Runs a download step; its failure is a DownloadFailed, which a second try or the next source may get past. */
@@ -337,20 +345,20 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     let verified: { url: string; md5: string } | undefined;
     for (let attempt = 1; attempt <= 2 && !verified; attempt++) {
       try {
-        const target = (await timed(`resolving ${region.id}`, () => resolveExtract(region.url))).value;
-        log(`${region.id}: ${count(target.size)} bytes at ${target.url}`, "stage");
+        const { value: target, ms: found } = await timed(`resolving ${region.id}`, () => resolveExtract(region.url));
+        log(`${region.id}: ${count(target.size)} bytes at ${target.url} (found in ${seconds(found)} s)`, "stage");
         const free = await freeBytes(workDir);
         if (free < target.size + SPARE_BYTES) {
           throw new Error(`Not enough disk for ${region.id}: ${free} bytes free, ${target.size + SPARE_BYTES} needed (the extract and 1 GB)`);
         }
         // A time limit of its own: the extract's download has none, but a checksum file takes seconds.
         const getSum = () => fetching("the .md5", () => exec("curl", [...curl, "--max-time", "120", `${target.url}.md5`]));
-        const sum = (await timed(`fetching ${region.id}'s md5`, getSum)).value;
+        const { value: sum, ms: sumMs } = await timed(`fetching ${region.id}'s md5`, getSum);
         const md5 = /^([0-9a-f]{32})\b/i.exec(sum.stdout.trim())?.[1]?.toLowerCase();
         if (!md5) throw new DownloadFailed("the .md5 file has no checksum");
         const sofar = async () => `${count((await stat(path)).size)} of ${count(target.size)} bytes`;
         const download = await timed(`downloading ${region.id}`, () => fetching("the extract", () => exec("curl", [...curl, "-o", path, target.url])), sofar);
-        log(`${region.id}: downloaded in ${seconds(download.ms)} s (${(target.size / Math.max(download.ms, 1) / 1000).toFixed(1)} MB/s)`, "stage");
+        log(`${region.id}: downloaded in ${seconds(download.ms)} s (${(target.size / Math.max(download.ms, 1) / 1000).toFixed(1)} MB/s), its .md5 in ${seconds(sumMs)} s`, "stage");
         const { value: got, ms } = await timed(`checking ${region.id}'s md5`, () => hashFile(path, "md5"));
         log(`${region.id}: md5 ${got === md5 ? "matched" : "didn't match"} in ${seconds(ms)} s`, "stage");
         if (got === md5) verified = { url: target.url, md5 };
@@ -364,8 +372,7 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     }
     if (!verified) throw new DownloadFailed(`${region.id}: ${problem}`);
     try {
-      const timestamp = await timestampOf(region.id, path);
-      await filterTimed(region.id, path);
+      const timestamp = await filterTimed(region.id, path);
       return { id: region.id, url: verified.url, md5: verified.md5, timestamp };
     } finally {
       // Gone before the next download, whether osmium read it or failed on it.
@@ -385,8 +392,7 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
       if (!input) throw new Error(`${opts.from} has no ${region.id}.osm.pbf or ${region.id}.osm`);
       const { value: md5, ms } = await timed(`checking ${region.id}'s md5`, () => hashFile(input, "md5"));
       log(`${region.id}: md5 read in ${seconds(ms)} s`, "stage");
-      const timestamp = await timestampOf(region.id, input);
-      await filterTimed(region.id, input);
+      const timestamp = await filterTimed(region.id, input);
       extracts.push({ id: region.id, url: region.url, md5, timestamp });
     }
     source = first.name;

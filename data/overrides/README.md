@@ -56,8 +56,8 @@ Duplicate groups (same link, date, animal and city) are found among the rows as 
 Columns: `cs1_row,url,status,timestamp,checked`, one line per source, sorted by row, then link.
 
 - `url` is the source's link exactly as the incident stores it; a line whose row has no source with that link stops the migration.
-- `status` is `Y` (saved), `B` (the site blocks archiving) or `N` (not saved). `E` is only ever CS1's own code.
+- `status` is `Y` (saved), `B` (the site blocks archiving), `E` (excluded: archive.org refuses to look the link up) or `N` (not saved).
 - `timestamp` is the Wayback capture's 14 digits, for `Y` only: the source's copy is `https://web.archive.org/web/<timestamp>/<url>`.
-- `checked` is when the Wayback Machine answered, in UTC to the second. `N` is tried again 7 days after it, `B` 30 days after it.
+- `checked` is when the Wayback Machine answered, in UTC to the second. `N` is tried again 7 days after it, `B` and `E` 30 days after it.
 
 The archive workflow writes this file. Deleting a line and running `npm run migrate:cs1` gives the source CS1's own code again, but only until the next run: the source is then due, and the run usually finds the same copy and writes the same line back. There is no way yet to keep a result a run won't overwrite.

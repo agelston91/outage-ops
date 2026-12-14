@@ -1142,7 +1142,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
     - deletes the extract
   - merges the regions with `osmium merge -o power-<YYYY-MM-DD>.osm.pbf`
   - exports with `osmium export -c <config> -f geojsonseq`, whose config makes substations and plants areas only and lines and cables linestrings only, keeps only the tags `toGridFeature` reads, and sets `print_record_separator: false`. Each feature then goes through `toGridFeature`.
-  - tiles with `tippecanoe -o power-<YYYY-MM-DD>.pmtiles -z<maxzoom> -r1 -l power`, with the ODbL credit as `--attribution`. It passes none of `-as`, `-pd`, `-pf` or `-pk`, so an oversized tile fails the build. A file over `maxBytes` also fails it.
+  - tiles with `tippecanoe -o power-<YYYY-MM-DD>.pmtiles -z<maxzoom> -r1 -l power`, with the ODbL credit as `--attribution`. It passes none of `-as`, `-pd`, `-pf` or `-pk`, so nothing is dropped to fit tippecanoe's limits: a tile over 200,000 features fails the build, as does one still over 500 KB at detail 7, while a tile over 500 KB is written at the first lower detail that fits, without the lines too short to show at it, and counted in the log (docs/runbook.md, "Power grid"). A file over `maxBytes` also fails the build.
   - writes `manifest.json`
   - with `from`, reads `<id>.osm` or `<id>.osm.pbf` from that folder instead of the HEAD request, the downloads and the checksum, and never deletes it. A file with no timestamp gets the build's date.
 - `npm run grid:build [-- --from <dir>] [--out <dir>]`, working in `data/cache/grid/`
@@ -1171,7 +1171,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
   - wider coverage waits until the first file's size is known
 - Tiles carry only `kind` and `kv`: no names, operators, refs or ids, and no towers, poles or generators.
 - grid.yml runs on `47 1 3 1,4,7,10 *` (off the hour) and by hand, with `concurrency: grid`. It is split into two jobs, like intake.yml:
-  - `build` (`ubuntu-26.04`, `contents: read`, `persist-credentials: false`) installs the tools from apt, runs `npm ci` and `npm run grid:build`, and uploads the PMTiles, the filtered `.osm.pbf` and the manifest as an artifact at compression level 0.
+  - `build` (`ubuntu-26.04`, `contents: read`, `persist-credentials: false`) installs the tools from apt, runs `npm ci` and then the build (`exec node …/grid/build.ts`, `npm run grid:build`'s command, so that GitHub's stop signal reaches it and it posts its last timing notice), and uploads the PMTiles, the filtered `.osm.pbf` and the manifest as an artifact at compression level 0.
   - `release` (main only, `contents: write`, runs no npm code) checks, before it publishes, that:
     - the artifact holds exactly those three files, named for the manifest's date
     - no `grid-<date>` release exists yet
@@ -1183,7 +1183,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
   - The workflow commits nothing and calls no model, so intake's commit allow-list and `monthlyTokenBudget` don't change.
 - Size:
   - `maxBytes` is T5.3's 80% line (800,000,000 bytes) minus the size of the site's `dist/` built without the grid, rounded down to 10 MB. Put the measured `dist/` size in the commit message, and reset `maxBytes` whenever T5.3's table shows `dist/` has grown.
-  - A build over `maxBytes`, or one where tippecanoe stops on an oversized tile, publishes nothing, and the previous release stays live. To fix it, change `config/grid.json` and run the workflow by hand: first raise `lowMinzoom` from 10 to 12, then, if needed, take `minor_line` out of `kinds`.
+  - A build over `maxBytes`, or one where tippecanoe stops on a tile it can't make small enough, publishes nothing, and the previous release stays live. To fix it, change `config/grid.json` and run the workflow by hand: first raise `lowMinzoom` from 10 to 12, then, if needed, take `minor_line` out of `kinds`.
 - Deploy: before the build, a step takes the manifest and PMTiles of the newest `grid-YYYY-MM-DD` release. It checks the file's name and SHA-256 against the manifest, then saves them as `public/grid/manifest.json` and `public/grid/<file>.gz`. The `.gz` name is needed because Pages gzips `.pmtiles` responses and applies the range to the gzipped bytes, but sends `.gz` files untouched (seen 2 December 2026). If there is no release, or anything fails, the step removes the folder and warns, and the site ships without the toggle. The date in the file name stops browsers mixing cached pieces of two builds.
 - The grid is ODbL 1.0 and the outages are CC BY-NC-SA 4.0, so they stay separate databases:
   - never in one file or archive

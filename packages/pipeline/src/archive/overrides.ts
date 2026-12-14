@@ -9,8 +9,8 @@ import type { IncidentDraft, Source } from "@oo/schema";
 import { parseCsv } from "../cs1/parse.ts";
 
 export const ARCHIVE_HEADER = ["cs1_row", "url", "status", "timestamp", "checked"] as const;
-/** The statuses a run writes: saved, the site blocks archiving, not saved. E (excluded) only ever came from CS1. */
-export const RUN_STATUSES = ["Y", "B", "N"] as const;
+/** The statuses a run writes: saved, the site blocks archiving, excluded (archive.org refuses to look the link up), not saved. */
+export const RUN_STATUSES = ["Y", "B", "E", "N"] as const;
 export type RunStatus = (typeof RUN_STATUSES)[number];
 
 /** One line: an archive row's source, by its link as stored, and what the Wayback Machine last said about it. */
@@ -49,7 +49,7 @@ export const isTime = (s: string) => {
 /**
  * How long a source that wasn't saved waits after its `checked` before it is tried again (the owner's decisions of 3
  * December 2026, PLAN.md T4.3): an N (gone, refused, too slow) a week, whatever its story's age; a B (the site blocks
- * archiving) or CS1's E (excluded) a month. A Y is final.
+ * archiving) or an E (excluded, CS1's or a run's) a month. A Y is final.
  */
 export const RETRY_AFTER_MS: Readonly<Record<"B" | "E" | "N", number>> = { B: 30 * 86_400_000, E: 30 * 86_400_000, N: 7 * 86_400_000 };
 
@@ -74,7 +74,7 @@ export function archiveOf(line: ArchiveLine): Archive {
 /** The line for an archive row's source after a run answered about it. */
 export function lineOf(row: number, url: string, archive: Archive): ArchiveLine {
   const { status, checked } = archive;
-  if (status === "E" || !checked || !isTime(checked)) throw new Error(`archive.csv: row ${row}: a run writes Y, B or N with the time it checked`);
+  if (!checked || !isTime(checked)) throw new Error(`archive.csv: row ${row}: a run writes Y, B, E or N with the time it checked`);
   if (status !== "Y") return { row, url, status, checked };
   const timestamp = archive.url === undefined ? undefined : snapshotTimestamp(archive.url, url);
   if (!timestamp) throw new Error(`archive.csv: row ${row}: a Y needs a snapshot link to ${url}`);
@@ -92,7 +92,7 @@ export function parseArchiveCsv(text: string): ArchiveLine[] {
     const [rowText, url, status, timestamp, checked] = cells as [string, string, string, string, string];
     if (!/^[1-9]\d{0,3}$/.test(rowText)) throw new Error(`${where}: cs1_row must be an archive row number, got "${rowText}"`);
     if (!isHttpUrl(url)) throw new Error(`${where}: url must be the source's http(s) link, got "${url}"`);
-    if (!(RUN_STATUSES as readonly string[]).includes(status)) throw new Error(`${where}: status must be Y, B or N, got "${status}"`);
+    if (!(RUN_STATUSES as readonly string[]).includes(status)) throw new Error(`${where}: status must be Y, B, E or N, got "${status}"`);
     if (status === "Y" ? !TIMESTAMP.test(timestamp) : timestamp !== "") {
       throw new Error(`${where}: timestamp must be the capture's 14 digits for Y, and empty otherwise, got "${timestamp}"`);
     }

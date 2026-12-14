@@ -148,14 +148,31 @@ test(
   },
 );
 
-test("defaultExec stops a program whose stdout passes 64 MB", async () => {
-  const script = "const s='x'.repeat(1<<20);let i=0;const w=()=>{while(i<65){i++;if(!process.stdout.write(s))return process.stdout.once('drain',w)}};w()";
-  await assert.rejects(defaultExec(node, ["-e", script]), (error: unknown) => {
-    assert.ok(error instanceof ExecError);
-    assert.equal(error.exitCode, undefined);
-    assert.match(error.message, /its output passed 67108864 bytes$/);
-    return true;
-  });
+test("defaultExec stops a program whose stdout passes 64 MB", { timeout: 60_000 }, async () => {
+  // It writes for ever, so only being killed ends it.
+  const script = "process.stderr.write(process.pid+'\\n');const s='x'.repeat(1<<20);const w=()=>{while(process.stdout.write(s));process.stdout.once('drain',w)};process.stdout.on('error',()=>setInterval(()=>{},1000));w()";
+  let pid = 0;
+  const alive = () => {
+    try {
+      process.kill(pid, 0);
+      return true;
+    } catch {
+      return false;
+    }
+  };
+  try {
+    await assert.rejects(defaultExec(node, ["-e", script], { onStderrLine: (l) => (pid ||= Number(l)) }), (error: unknown) => {
+      assert.ok(error instanceof ExecError);
+      assert.equal(error.exitCode, undefined);
+      assert.match(error.message, /its output passed 67108864 bytes$/);
+      return true;
+    });
+    assert.ok(pid > 0);
+    for (let i = 0; i < 100 && alive(); i++) await new Promise((done) => setTimeout(done, 50));
+    assert.equal(alive(), false, "the program is gone, not only its output refused");
+  } finally {
+    if (pid && alive()) process.kill(pid, "SIGKILL");
+  }
 });
 
 test("defaultExec hands over a stderr line with no break in pieces of at most 64 KB", async () => {
@@ -164,6 +181,16 @@ test("defaultExec hands over a stderr line with no break in pieces of at most 64
   await defaultExec(node, ["-e", script], { onStderrLine: (l) => lines.push(l) });
   assert.ok(lines.every((l) => l.length <= 64 * 1024), lines.map((l) => l.length).join(", "));
   assert.equal(lines.join("").length, 16 * 65536);
+});
+
+test("defaultExec never cuts a character in two, in a 64 KB piece or in the tail", async () => {
+  const lines: string[] = [];
+  const script = "process.stderr.write('x'+String.fromCodePoint(0x1f600).repeat(100000))";
+  const { stderr } = await defaultExec(node, ["-e", script], { onStderrLine: (l) => lines.push(l) });
+  const whole = (s: string) => Buffer.from(s, "utf8").toString("utf8") === s;
+  assert.ok(lines.length > 1 && lines.every(whole), "every piece is well-formed text");
+  assert.equal(lines.join("").length, 200_001);
+  assert.ok(whole(stderr) && stderr.length <= 64 * 1024 && stderr.length >= 64 * 1024 - 1);
 });
 
 // ---- the command itself: its notices, a stop signal and a failure ----
