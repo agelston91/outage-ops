@@ -154,9 +154,11 @@ export const CONTROL_TRIES = 3;
  * Without it an outage that answers in JSON, or an index refusing everyone, would read as each link's own refusal. A
  * 429 throws WaybackBusy.
  */
-export async function controlLookup(http: HttpGet = defaultHttp()): Promise<string | undefined> {
+export async function controlLookup(http: HttpGet = defaultHttp(), enough?: () => boolean): Promise<string | undefined> {
   let why = "";
   for (let i = 0; i < CONTROL_TRIES; i++) {
+    // Past the run's time, a failed try proves nothing about archive.org: no answer, not broken lookups.
+    if (i > 0 && enough?.()) throw new AnsweredError(`the control lookup of ${CONTROL.url} failed once (${why}) and the run's time is up`);
     try {
       if ((await checkAvailability(CONTROL.url, http, { timestamp: CONTROL.timestamp })).archived) return undefined;
       why = "availability API: no copy found";
@@ -203,7 +205,7 @@ export async function lookUp(
       if (!(error instanceof AvailabilityError)) throw error;
       if (!refusal && (error.refused || !state.works)) {
         if (opts.enough?.()) throw error;
-        const broken = await controlLookup(http);
+        const broken = await controlLookup(http, opts.enough);
         if (broken) return { down: `${error.message}; ${broken}` };
         state.works = true;
       }

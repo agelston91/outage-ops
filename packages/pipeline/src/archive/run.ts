@@ -300,7 +300,6 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
    * one site that keeps failing can't stop every run before the rest of the backlog.
    */
   const heldOff = new Map<string, string>();
-  const older = backlog.length;
   /** Three links in a row, a new story among them, got no answer: the other new stories wait for the next run. */
   let newOnesWait = false;
   let silent = 0;
@@ -365,7 +364,8 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     report.silent += entries.length;
     newInRow ||= isNew(link);
     if (++silent < SILENT_IN_A_ROW) continue;
-    if (newInRow && !newOnesWait && older > 0) {
+    // Only while older links are left to try: once they are, three silent in a row stop the run like any three.
+    if (newInRow && !newOnesWait && backlog.length > 0) {
       newOnesWait = true;
       silent = 0;
       newInRow = false;
