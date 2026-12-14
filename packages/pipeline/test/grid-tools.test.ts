@@ -14,9 +14,10 @@ import type { GridConfig } from "../src/grid/features.ts";
 const fixtures = fileURLToPath(new URL("./fixtures/grid/", import.meta.url));
 const enabled = process.env.OO_GRID_TOOLS === "1";
 
-/** The fixture as one region of one source; its URL is never fetched (from). */
+/** The fixture as the one region; its URL is never fetched (from). */
 const CONFIG: GridConfig = {
-  sources: [{ name: "Test fixture (region.osm)", regions: [{ id: "region", url: "https://download.geofabrik.de/test/region.osm.pbf" }] }],
+  source: "Test fixture (region.osm)",
+  regions: [{ id: "region", url: "https://download.geofabrik.de/test/region.osm.pbf" }],
   maxzoom: 13,
   lowMinzoom: 10,
   kinds: [...GRID_KINDS],

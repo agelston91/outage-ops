@@ -1,12 +1,13 @@
 // npm run grid:build [-- --from <dir>] [--out <dir>]
+// grid.yml's jobs: --make-plan <file>; --region <id> --plan <file> --out <dir>; --assemble <dir> --plan <file> --out <dir>
 // Builds the power-grid layer (docs/PLAN.md T5.5) in data/cache/grid/: the US and Canada's power lines, cables,
 // substations and plants from OpenStreetMap extracts, as one PMTiles file, the filtered .osm.pbf it was made from and
-// a manifest. .github/workflows/grid.yml runs it every quarter and publishes the three files as a `grid-<date>`
-// release, the ODbL offer that goes with the method in this repository. Needs osmium-tool and tippecanoe (from apt
+// a manifest. .github/workflows/grid.yml runs it every quarter, in jobs (the plan, one for each region, the assembly),
+// and publishes the three files as a `grid-<date>` release, the ODbL offer that goes with the method in this repository. Needs osmium-tool and tippecanoe (from apt
 // on Ubuntu; neither installs on Windows) and curl.
 import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
-import { createReadStream, createWriteStream, existsSync, readdirSync } from "node:fs";
+import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { mkdir, rm, stat, statfs, writeFile } from "node:fs/promises";
 import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { once } from "node:events";
@@ -55,7 +56,7 @@ export type BuildGridOptions = {
   /** Emptied, then given the PMTiles, the .osm.pbf and manifest.json. */
   outDir: string;
   now: Date;
-  /** A folder with `<id>.osm` or `<id>.osm.pbf` for each region of the first source, read instead of downloading. */
+  /** A folder with `<id>.osm` or `<id>.osm.pbf` for each region, read instead of downloading. */
   from?: string;
   exec?: Exec;
   freeBytes?: (dir: string) => Promise<number>;
@@ -65,6 +66,8 @@ export type BuildGridOptions = {
   log?: TimingLogger;
   /** How often a long stage says how far it has got (5 minutes by default). */
   heartbeatMs?: number;
+  /** The wait between a download's tries; the tests fake it. */
+  sleep?: (ms: number) => Promise<void>;
 };
 
 /** The ODbL credit the tiles carry (tippecanoe's --attribution). */
@@ -87,7 +90,7 @@ export const EXPORT_CONFIG = {
 /** tippecanoe 2.53.0's line for a tile over its size limit, which it then encodes again at a lower detail. */
 const TILE_OVER = /^tile (\d+\/\d+\/\d+) size is \d+ with detail \d+/;
 
-/** A download or checksum that failed twice: the build moves every region to the next source. */
+/** A download or checksum that failed: the build stops, and no release is made that quarter. */
 class DownloadFailed extends Error {}
 
 /** stdout's limit (execFile's maxBuffer, before); stderr keeps only its tail. */
@@ -220,18 +223,57 @@ export function checkOutDir(outDir: string, workDir: string, from?: string): voi
   if (from && isWithin(resolve(from), out)) refuse("the --from folder or a folder holding it");
 }
 
-export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
+/** Which part of the build to run: the whole of it (the default), or one job of grid.yml's. */
+export type BuildStep = { kind: "all" } | { kind: "plan" } | { kind: "region"; id: string; plan: GridPlan } | { kind: "assemble"; plan: GridPlan; regionsDir: string };
+
+/**
+ * Every region's dated extract, resolved once, so that every region job, re-runs included, downloads the same day's
+ * files. Geofabrik makes them all once a day, so one date for all of them.
+ */
+export type GridPlan = { source: string; date: string; regions: { id: string; url: string; size: number }[] };
+
+/** What a region job hands on beside its filtered file, `<id>.osm.pbf`: what the manifest says of the region. */
+export type RegionResult = { id: string; url: string; md5: string; timestamp: string; source: string; date: string };
+
+/** The day in a dated extract's name: us-west-261209.osm.pbf is 9 December 2026's. */
+const DATED = /-(\d{6})\.osm\.pbf$/;
+
+/** Tries of one download, a broken one resumed where it stopped, before the build gives up on it (Geofabrik asks for a limit). */
+export const DOWNLOAD_TRIES = 5;
+/**
+ * curl's exits for a transfer that broke off, which a later try resumes: no DNS answer, no connection, a timeout or a
+ * stall (--speed-limit), a TLS or HTTP/2 stream reset, a reply cut short, an empty reply, a failed send or receive.
+ */
+const RESUMABLE = new Set([6, 7, 16, 18, 28, 35, 52, 55, 56, 92]);
+/** HTTP answers (curl's exit 22) that pass: a timeout, too many requests, the server's own trouble. A 404 or a 416 doesn't. */
+const PASSING_STATUS = (status: number) => status === 408 || status === 429 || status >= 500;
+/** curl's exit when the server ignored the range: what is there can't be added to, so it is deleted and the next try starts at 0. */
+const RANGE_IGNORED = 33;
+/** The waits before the 2nd to 5th tries: they count against the region's 330 minutes, about 7.5 minutes in all. */
+const TRY_WAITS_MS = [30_000, 60_000, 120_000, 240_000];
+/** A transfer slower than this for SPEED_TIME seconds is a stall: curl ends it, and the next try resumes it. */
+const SPEED_LIMIT = "51200";
+const SPEED_TIME = "300";
+
+/**
+ * Runs a part of the build (BuildStep). The plan resolves every region's dated extract; a region downloads its
+ * extract, checks its md5, filters it and leaves the filtered file and its RegionResult in outDir; the assembly
+ * checks that every region is there, from the plan's day, then merges them, makes the tiles and the manifest. The
+ * whole build does the three in turn, or, with `from`, reads local files instead of the first two.
+ */
+async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridManifest | GridPlan | RegionResult> {
   const { config, now } = opts;
   const exec = opts.exec ?? defaultExec;
   const freeBytes = opts.freeBytes ?? diskFree;
   const agent = opts.userAgent ?? userAgent(loadIntakeConfig().siteUrl);
   const log: TimingLogger = opts.log ?? (() => undefined);
   const heartbeatMs = opts.heartbeatMs ?? 5 * 60 * 1000;
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
   /**
    * Runs one stage, timed. While it runs it says, every heartbeatMs, how long it has taken and, from `progress`, how
    * far it has got: a run cut off by its timeout still shows where it was.
    */
-  const timed = async <T>(what: string, step: () => Promise<T>, progress?: () => Promise<string | undefined>): Promise<{ value: T; ms: number }> => {
+  const timed = async <T>(what: string, run: () => Promise<T>, progress?: () => Promise<string | undefined>): Promise<{ value: T; ms: number }> => {
     const started = Date.now();
     let running = true;
     // A progress line: until a heartbeat or the stage's own line replaces it, a notice names the stage that began.
@@ -243,28 +285,29 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
       })();
     }, heartbeatMs);
     try {
-      return { value: await step(), ms: Date.now() - started };
+      return { value: await run(), ms: Date.now() - started };
     } finally {
       running = false;
       clearInterval(timer);
     }
   };
-  for (const source of config.sources) for (const region of source.regions) checkExtractUrl(region.url);
+  for (const region of config.regions) checkExtractUrl(region.url);
   const workDir = resolve(opts.workDir);
   const outDir = resolve(opts.outDir);
   const date = now.toISOString().slice(0, 10);
-  const filteredDir = join(workDir, "filtered");
-  checkOutDir(outDir, workDir, opts.from);
-  await mkdir(workDir, { recursive: true });
-  await rm(outDir, { recursive: true, force: true });
-  await mkdir(outDir, { recursive: true });
+  const filteredDir = step.kind === "region" ? outDir : step.kind === "assemble" ? resolve(step.regionsDir) : join(workDir, "filtered");
+  if (step.kind !== "plan") {
+    checkOutDir(outDir, workDir, opts.from);
+    if (step.kind === "assemble" && isWithin(filteredDir, outDir)) throw new Error(`--out ${outDir} is emptied before the build, so it can't hold the regions' files`);
+    await mkdir(workDir, { recursive: true });
+    await rm(outDir, { recursive: true, force: true });
+    await mkdir(outDir, { recursive: true });
+  }
 
-  const tools = { osmium: await toolVersion(exec, "osmium"), tippecanoe: await toolVersion(exec, "tippecanoe") };
-  log(`tools: osmium ${tools.osmium}, tippecanoe ${tools.tippecanoe}`, "stage");
   // https only, redirects included: curl never lets --proto-redir allow what --proto denies. Geofabrik's -latest links
   // redirect to their dated file with an http Location on the same host, so resolveExtract follows that one hop
   // itself, over https.
-  const curl = ["-fsSL", "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "3", "--retry", "2", "-A", agent];
+  const curl = ["-fsSL", "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "3", "-A", agent];
   const curlHead = ["-sS", "-I", "--proto", "=https", "--max-time", "60", "--retry", "2", "-A", agent, "-w", "\\n%{http_code} %{redirect_url}"];
 
   const timestampOf = async (id: string, file: string) => {
@@ -273,23 +316,19 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     const value = stdout.trim();
     return { timestamp: /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(value) ? value : `${date}T00:00:00Z`, ms };
   };
-  const filter = async (id: string, input: string) => {
-    const output = join(filteredDir, `${id}.osm.pbf`);
-    await exec("osmium", ["tags-filter", "-t", "-O", "-o", output, input, POWER_FILTER]);
-    return output;
-  };
-  /** Reads the extract's date and filters it, with the time each took: its timestamp. */
+  /** Reads the extract's date and filters it into filteredDir, with the time each took: its timestamp. */
   const filterTimed = async (id: string, input: string) => {
     const read = await timestampOf(id, input);
-    const { ms } = await timed(`filtering ${id}`, () => filter(id, input));
+    const output = join(filteredDir, `${id}.osm.pbf`);
+    const { ms } = await timed(`filtering ${id}`, () => exec("osmium", ["tags-filter", "-t", "-O", "-o", output, input, POWER_FILTER]));
     log(`${id}: filtered in ${seconds(ms)} s, its date read in ${seconds(read.ms)} s`, "stage");
     return read.timestamp;
   };
 
-  /** Runs a download step; its failure is a DownloadFailed, which a second try or the next source may get past. */
-  const fetching = async <T>(what: string, step: () => Promise<T>): Promise<T> => {
+  /** Runs a download step; its failure is a DownloadFailed, unless the disk filled. */
+  const fetching = async <T>(what: string, run: () => Promise<T>): Promise<T> => {
     try {
-      return await step();
+      return await run();
     } catch (error) {
       if (error instanceof DownloadFailed) throw error;
       if (error instanceof ExecError && error.exitCode === CURL_WRITE_ERROR) {
@@ -335,59 +374,126 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
   };
 
   /**
-   * One region: its address and size, the free disk, the checksum (the resolved file's own .md5) and the extract,
-   * each checked, then read, filtered and deleted. A failed or mismatched download is tried once more, resolving the
-   * address again; osmium's errors and a full disk stop the build.
+   * Every region's dated extract, all of one day. Geofabrik makes them one region at a time, about 23:00 to 02:00 UTC,
+   * so while it does, some regions' -latest are a day ahead: those take the newest day every region has, which
+   * Geofabrik still keeps (about a week of them), by the same address with that day in it.
    */
-  const fetchRegion = async (region: { id: string; url: string }) => {
-    const path = join(workDir, `${region.id}-extract.osm.pbf`);
-    let problem = "";
-    let verified: { url: string; md5: string } | undefined;
-    for (let attempt = 1; attempt <= 2 && !verified; attempt++) {
-      try {
-        const { value: target, ms: found } = await timed(`resolving ${region.id}`, () => resolveExtract(region.url));
-        log(`${region.id}: ${count(target.size)} bytes at ${target.url} (found in ${seconds(found)} s)`, "stage");
-        const free = await freeBytes(workDir);
-        if (free < target.size + SPARE_BYTES) {
-          throw new Error(`Not enough disk for ${region.id}: ${free} bytes free, ${target.size + SPARE_BYTES} needed (the extract and 1 GB)`);
-        }
-        // A time limit of its own: the extract's download has none, but a checksum file takes seconds.
-        const getSum = () => fetching("the .md5", () => exec("curl", [...curl, "--max-time", "120", `${target.url}.md5`]));
-        const { value: sum, ms: sumMs } = await timed(`fetching ${region.id}'s md5`, getSum);
-        const md5 = /^([0-9a-f]{32})\b/i.exec(sum.stdout.trim())?.[1]?.toLowerCase();
-        if (!md5) throw new DownloadFailed("the .md5 file has no checksum");
-        const sofar = async () => `${count((await stat(path)).size)} of ${count(target.size)} bytes`;
-        const download = await timed(`downloading ${region.id}`, () => fetching("the extract", () => exec("curl", [...curl, "-o", path, target.url])), sofar);
-        log(`${region.id}: downloaded in ${seconds(download.ms)} s (${(target.size / Math.max(download.ms, 1) / 1000).toFixed(1)} MB/s), its .md5 in ${seconds(sumMs)} s`, "stage");
-        const { value: got, ms } = await timed(`checking ${region.id}'s md5`, () => hashFile(path, "md5"));
-        log(`${region.id}: md5 ${got === md5 ? "matched" : "didn't match"} in ${seconds(ms)} s`, "stage");
-        if (got === md5) verified = { url: target.url, md5 };
-        else problem = `checksum ${got}, expected ${md5}`;
-      } catch (error) {
-        await rm(path, { force: true });
-        if (!(error instanceof DownloadFailed)) throw error;
-        problem = error.message;
-      }
-      if (!verified) await rm(path, { force: true });
+  const makePlan = async (): Promise<GridPlan> => {
+    const latest: (GridPlan["regions"][number] & { day: string })[] = [];
+    for (const region of config.regions) {
+      const { value: target, ms } = await timed(`resolving ${region.id}`, () => resolveExtract(region.url));
+      log(`${region.id}: ${count(target.size)} bytes at ${target.url} (found in ${seconds(ms)} s)`, "stage");
+      const day = DATED.exec(target.url)?.[1];
+      if (!day) throw new Error(`${region.id}'s link answered with a file, not a redirect to a dated one, so its day isn't known (${target.url})`);
+      latest.push({ id: region.id, ...target, day });
     }
-    if (!verified) throw new DownloadFailed(`${region.id}: ${problem}`);
-    try {
-      const timestamp = await filterTimed(region.id, path);
-      return { id: region.id, url: verified.url, md5: verified.md5, timestamp };
-    } finally {
-      // Gone before the next download, whether osmium read it or failed on it.
-      await rm(path, { force: true });
+    const common = latest.map((r) => r.day).sort()[0] as string;
+    const regions: GridPlan["regions"] = [];
+    for (const r of latest) {
+      if (r.day === common) {
+        regions.push({ id: r.id, url: r.url, size: r.size });
+        continue;
+      }
+      const older = r.url.replace(DATED, `-${common}.osm.pbf`);
+      log(`${r.id}: ${r.day}'s file is newer than another region's; using ${common}'s, the newest day every region has`, "stage");
+      try {
+        const target = await resolveExtract(older);
+        regions.push({ id: r.id, ...target });
+      } catch (error) {
+        throw new Error(`${config.source}'s extracts have no day every region has: ${r.id} has no file for ${common} (${(error as Error).message}); run Grid again in a few hours`, { cause: error });
+      }
+    }
+    return { source: config.source, date: common, regions };
+  };
+
+  /**
+   * Downloads the extract to `path`, a broken transfer resumed where it stopped (curl -C -) up to DOWNLOAD_TRIES
+   * tries in all. The address is the plan's dated file, which doesn't change under a resumed download.
+   */
+  const download = async (id: string, url: string, size: number, path: string) => {
+    for (let tries = 1; ; tries++) {
+      try {
+        await exec("curl", [...curl, "-S", "-C", "-", "--speed-limit", SPEED_LIMIT, "--speed-time", SPEED_TIME, "-o", path, url]);
+        return;
+      } catch (error) {
+        const exit = error instanceof ExecError ? error.exitCode : undefined;
+        const status = exit === 22 ? Number(/returned error: (\d{3})/.exec((error as Error).message)?.[1]) : undefined;
+        const passes = (exit !== undefined && RESUMABLE.has(exit)) || exit === RANGE_IGNORED || (status !== undefined && PASSING_STATUS(status));
+        if (!passes || tries >= DOWNLOAD_TRIES) throw error;
+        if (exit === RANGE_IGNORED) await rm(path, { force: true });
+        const got = await stat(path).then((s) => s.size, () => 0);
+        const wait = TRY_WAITS_MS[tries - 1] ?? TRY_WAITS_MS.at(-1)!;
+        const why = status ? `HTTP ${status}` : `curl exit ${exit}`;
+        log(`${id}: the download broke off at ${count(got)} of ${count(size)} bytes (${why}, try ${tries} of ${DOWNLOAD_TRIES}); resuming in ${seconds(wait)} s`, "stage");
+        await sleep(wait);
+      }
     }
   };
 
-  let source: string | undefined;
+  /**
+   * One region of the plan: the free disk, the checksum (the dated file's own .md5) and the extract, each checked,
+   * then read, filtered and deleted. A download whose md5 doesn't match is deleted and made once more from the start;
+   * a download that fails, osmium's errors and a full disk stop the build.
+   */
+  const fetchRegion = async (target: GridPlan["regions"][number], plan: GridPlan): Promise<RegionResult> => {
+    const id = target.id;
+    const path = join(workDir, `${id}-extract.osm.pbf`);
+    const free = await freeBytes(workDir);
+    if (free < target.size + SPARE_BYTES) {
+      throw new Error(`Not enough disk for ${id}: ${free} bytes free, ${target.size + SPARE_BYTES} needed (the extract and 1 GB)`);
+    }
+    // A time limit of its own: the extract's download has none, but a checksum file takes seconds.
+    const getSum = () => fetching("the .md5", () => exec("curl", [...curl, "--retry", "2", "--max-time", "120", `${target.url}.md5`]));
+    const { value: sum, ms: sumMs } = await timed(`fetching ${id}'s md5`, getSum);
+    const md5 = /^([0-9a-f]{32})\b/i.exec(sum.stdout.trim())?.[1]?.toLowerCase();
+    if (!md5) throw new DownloadFailed(`${id}: the .md5 file has no checksum`);
+    await rm(path, { force: true });
+    let problem = "";
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      const sofar = async () => `${count((await stat(path)).size)} of ${count(target.size)} bytes`;
+      // A partial file is kept only between download's own tries: a download that gives up, or a full disk, leaves none.
+      const got = await timed(`downloading ${id}`, () => fetching("the extract", () => download(id, target.url, target.size, path)), sofar).catch(async (error: unknown) => {
+        await rm(path, { force: true });
+        throw error;
+      });
+      log(`${id}: downloaded in ${seconds(got.ms)} s (${(target.size / Math.max(got.ms, 1) / 1000).toFixed(1)} MB/s), its .md5 in ${seconds(sumMs)} s`, "stage");
+      const { value: hash, ms } = await timed(`checking ${id}'s md5`, () => hashFile(path, "md5"));
+      log(`${id}: md5 ${hash === md5 ? "matched" : "didn't match"} in ${seconds(ms)} s`, "stage");
+      // A bad file is deleted: curl -C - on a file already complete would leave it as it is.
+      if (hash !== md5) {
+        await rm(path, { force: true });
+        problem = `checksum ${hash}, expected ${md5}`;
+        continue;
+      }
+      try {
+        const timestamp = await filterTimed(id, path);
+        return { id, url: target.url, md5, timestamp, source: plan.source, date: plan.date };
+      } finally {
+        // Gone before the next download, whether osmium read it or failed on it.
+        await rm(path, { force: true });
+      }
+    }
+    throw new DownloadFailed(`${id}: ${problem}`);
+  };
+
+  if (step.kind === "plan") return makePlan();
+  if (step.kind === "region") {
+    const target = step.plan.regions.find((r) => r.id === step.id);
+    if (!target) throw new Error(`the plan has no region ${step.id}`);
+    checkExtractUrl(target.url);
+    log(`tools: osmium ${await toolVersion(exec, "osmium")}`, "stage");
+    const result = await fetchRegion(target, step.plan);
+    await writeFile(join(outDir, `${step.id}.json`), stableJson(result));
+    return result;
+  }
+
+  const tools = { osmium: await toolVersion(exec, "osmium"), tippecanoe: await toolVersion(exec, "tippecanoe") };
+  log(`tools: osmium ${tools.osmium}, tippecanoe ${tools.tippecanoe}`, "stage");
   let extracts: GridManifest["extracts"] = [];
   if (opts.from) {
-    const first = config.sources[0]!;
     await rm(filteredDir, { recursive: true, force: true });
     await mkdir(filteredDir, { recursive: true });
-    const started = Date.now();
-    for (const region of first.regions) {
+    for (const region of config.regions) {
       const input = [".osm.pbf", ".osm"].map((ext) => join(opts.from!, `${region.id}${ext}`)).find((p) => existsSync(p));
       if (!input) throw new Error(`${opts.from} has no ${region.id}.osm.pbf or ${region.id}.osm`);
       const { value: md5, ms } = await timed(`checking ${region.id}'s md5`, () => hashFile(input, "md5"));
@@ -395,28 +501,19 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
       const timestamp = await filterTimed(region.id, input);
       extracts.push({ id: region.id, url: region.url, md5, timestamp });
     }
-    source = first.name;
-    log(`${source}: every region in ${seconds(Date.now() - started)} s`, "stage");
-  } else {
-    const failures: string[] = [];
-    for (const candidate of config.sources) {
-      await rm(filteredDir, { recursive: true, force: true });
-      await mkdir(filteredDir, { recursive: true });
-      const started = Date.now();
-      try {
-        const got: GridManifest["extracts"] = [];
-        for (const region of candidate.regions) got.push(await fetchRegion(region));
-        extracts = got;
-        source = candidate.name;
-        log(`${source}: every region in ${seconds(Date.now() - started)} s`, "stage");
-        break;
-      } catch (error) {
-        if (!(error instanceof DownloadFailed)) throw error;
-        failures.push(`${candidate.name}: ${error.message}`);
-        log(`${candidate.name} failed after ${seconds(Date.now() - started)} s (${error.message}); trying the next source`, "stage");
-      }
+  } else if (step.kind === "all") {
+    await rm(filteredDir, { recursive: true, force: true });
+    await mkdir(filteredDir, { recursive: true });
+    const plan = await makePlan();
+    const started = Date.now();
+    for (const target of plan.regions) {
+      const { id, url, md5, timestamp } = await fetchRegion(target, plan);
+      extracts.push({ id, url, md5, timestamp });
     }
-    if (source === undefined) throw new Error(`No source gave every region: ${failures.join("; ")}`);
+    log(`${config.source}: every region in ${seconds(Date.now() - started)} s`, "stage");
+  } else {
+    extracts = readRegions(config, step.plan, filteredDir);
+    log(`regions: all ${extracts.length}, from ${config.source}'s extracts of ${step.plan.date}`, "stage");
   }
 
   const pbfName = `power-${date}.osm.pbf`;
@@ -487,7 +584,7 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
     bytes,
     sha256: await hashFile(tiles, "sha256"),
     pbf: { file: pbfName, bytes: (await stat(pbf)).size, sha256: await hashFile(pbf, "sha256") },
-    source,
+    source: config.source,
     extracts,
     tools,
     counts,
@@ -496,11 +593,76 @@ export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
   return manifest;
 }
 
+
+/** The whole build: the plan, every region in turn, then the assembly; or, with `from`, local extracts. */
+export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
+  return (await runBuild(opts, { kind: "all" })) as GridManifest;
+}
+
+/** grid.yml's first job: every region's dated extract, from one day. Touches no folder. */
+export async function planGrid(opts: BuildGridOptions): Promise<GridPlan> {
+  return (await runBuild(opts, { kind: "plan" })) as GridPlan;
+}
+
+/** grid.yml's region job: outDir is emptied, then given `<id>.osm.pbf`, filtered, and `<id>.json`, its RegionResult. */
+export async function buildRegion(opts: BuildGridOptions & { id: string; plan: GridPlan }): Promise<RegionResult> {
+  return (await runBuild(opts, { kind: "region", id: opts.id, plan: opts.plan })) as RegionResult;
+}
+
+/** grid.yml's last job: the regions' files from regionsDir, checked against the plan, merged and tiled into outDir. */
+export async function assembleGrid(opts: BuildGridOptions & { plan: GridPlan; regionsDir: string }): Promise<GridManifest> {
+  return (await runBuild(opts, { kind: "assemble", plan: opts.plan, regionsDir: opts.regionsDir })) as GridManifest;
+}
+
+const TIMESTAMP_UTC = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/;
+
+/** A plan read back from its file: the config's source and regions, each a dated extract of the plan's day. */
+export function parsePlan(text: string, config: GridConfig): GridPlan {
+  const plan = JSON.parse(text) as GridPlan;
+  const bad = (why: string) => new Error(`the plan ${why}`);
+  if (plan?.source !== config.source) throw bad(`isn't ${config.source}'s`);
+  if (typeof plan.date !== "string" || !/^\d{6}$/.test(plan.date)) throw bad("has no day");
+  if (!Array.isArray(plan.regions) || plan.regions.map((r) => r?.id).join(",") !== config.regions.map((r) => r.id).join(",")) throw bad("doesn't list config/grid.json's regions");
+  for (const r of plan.regions) {
+    checkExtractUrl(r.url);
+    if (DATED.exec(r.url)?.[1] !== plan.date) throw bad(`has ${r.id} from another day`);
+    const own = config.regions.find((c) => c.id === r.id)?.url.replace("-latest.osm.pbf", `-${plan.date}.osm.pbf`);
+    if (r.url !== own) throw bad(`'s ${r.id}'s address isn't its region's`);
+    if (!Number.isSafeInteger(r.size) || r.size <= 0) throw bad(`has no size for ${r.id}`);
+  }
+  return plan;
+}
+
+/**
+ * The regions' results in regionsDir, each checked: every region of the config there with its filtered file, each
+ * from the plan's source, day and address. A region missing is one whose job failed or never ran.
+ */
+export function readRegions(config: GridConfig, plan: GridPlan, dir: string): GridManifest["extracts"] {
+  const missing: string[] = [];
+  const wrong: string[] = [];
+  const extracts: GridManifest["extracts"] = [];
+  for (const region of config.regions) {
+    const json = join(dir, `${region.id}.json`);
+    if (!existsSync(json) || !existsSync(join(dir, `${region.id}.osm.pbf`))) {
+      missing.push(region.id);
+      continue;
+    }
+    const r = JSON.parse(readFileSync(json, "utf8")) as RegionResult;
+    const planned = plan.regions.find((p) => p.id === region.id);
+    const ok = r.id === region.id && r.source === config.source && r.date === plan.date && r.url === planned?.url && /^[0-9a-f]{32}$/.test(r.md5) && TIMESTAMP_UTC.test(r.timestamp);
+    if (ok) extracts.push({ id: r.id, url: r.url, md5: r.md5, timestamp: r.timestamp });
+    else wrong.push(region.id);
+  }
+  if (missing.length > 0) throw new Error(`no result for ${missing.join(", ")}: their jobs failed or didn't run (Actions, the run, Re-run failed jobs)`);
+  if (wrong.length > 0) throw new Error(`${wrong.join(", ")}: not from the plan's ${config.source} extracts of ${plan.date}`);
+  return extracts;
+}
+
 function argValue(args: string[], name: string): string | undefined {
   const i = args.indexOf(name);
   if (i === -1) return undefined;
   const value = args[i + 1];
-  if (!value || value.startsWith("--")) throw new Error(`${name} needs a folder`);
+  if (!value || value.startsWith("--")) throw new Error(`${name} needs a value`);
   return value;
 }
 
@@ -515,8 +677,8 @@ export type MainDeps = {
   exit: (code: number) => void;
   /** Calls `fn` every `ms`, without keeping the process alive; returns what stops it. */
   every?: (fn: () => void, ms: number) => () => void;
-  /** buildGrid with config/grid.json and the time now, by default. */
-  build?: (opts: { workDir: string; outDir: string; from?: string; log: TimingLogger }) => Promise<GridManifest>;
+  /** The build's step with config/grid.json and the time now, by default. */
+  build?: (opts: { workDir: string; outDir: string; from?: string; log: TimingLogger; step: BuildStep }) => Promise<GridManifest | GridPlan | RegionResult>;
 };
 
 /** A "Grid timing" notice every 40 minutes: 8 at most, by 320 minutes, inside the build step's 330 (grid.yml). */
@@ -543,16 +705,36 @@ export async function runMain(deps: MainDeps): Promise<number> {
       deps.exit(code);
     });
   }
-  const build = deps.build ?? ((opts) => buildGrid({ config: loadGridConfig(), now: new Date(), ...opts }));
+  const build = deps.build ?? (({ step, ...opts }) => runBuild({ config: loadGridConfig(), now: new Date(), ...opts }, step));
   try {
     const workDir = join(REPO_ROOT, "data/cache/grid");
     const from = argValue(deps.args, "--from");
+    const planFile = argValue(deps.args, "--plan");
+    const makePlan = argValue(deps.args, "--make-plan");
+    const region = argValue(deps.args, "--region");
+    const regionsDir = argValue(deps.args, "--assemble");
+    const readPlan = () => {
+      if (!planFile) throw new Error("--region and --assemble need --plan <file>");
+      return parsePlan(readFileSync(planFile, "utf8"), loadGridConfig());
+    };
+    const step: BuildStep = makePlan ? { kind: "plan" } : region ? { kind: "region", id: region, plan: readPlan() } : regionsDir ? { kind: "assemble", plan: readPlan(), regionsDir: resolve(regionsDir) } : { kind: "all" };
     const outDir = argValue(deps.args, "--out") ?? join(workDir, "out");
-    const manifest = await build({ workDir, outDir, log: timing.log, ...(from ? { from: resolve(from) } : {}) });
-    const listed = readdirSync(outDir).sort().join(", ");
-    deps.write(`Grid ${manifest.file}: ${manifest.bytes} bytes, as of ${manifest.asOf}, from ${manifest.source}`);
-    deps.write(`Counts: ${GRID_KINDS.map((k) => `${k} ${manifest.counts[k]}`).join(", ")}`);
-    deps.write(`In ${outDir}: ${listed}`);
+    const done = await build({ workDir, outDir, log: timing.log, step, ...(from ? { from: resolve(from) } : {}) });
+    if (step.kind === "plan" && makePlan) {
+      const plan = done as GridPlan;
+      mkdirSync(dirname(resolve(makePlan)), { recursive: true });
+      writeFileSync(makePlan, stableJson(plan));
+      deps.write(`Plan: ${plan.regions.length} regions from ${plan.source}'s extracts of ${plan.date}, in ${makePlan}`);
+    } else if (step.kind === "region") {
+      const r = done as RegionResult;
+      deps.write(`Region ${r.id}: as of ${r.timestamp}, md5 ${r.md5}, in ${outDir}`);
+    } else {
+      const manifest = done as GridManifest;
+      const listed = readdirSync(outDir).sort().join(", ");
+      deps.write(`Grid ${manifest.file}: ${manifest.bytes} bytes, as of ${manifest.asOf}, from ${manifest.source}`);
+      deps.write(`Counts: ${GRID_KINDS.map((k) => `${k} ${manifest.counts[k]}`).join(", ")}`);
+      deps.write(`In ${outDir}: ${listed}`);
+    }
     timing.finish(`finished in ${seconds(Date.now() - started)} s`);
     return 0;
   } catch (error) {

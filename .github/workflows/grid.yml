@@ -2,13 +2,16 @@ name: Grid
 
 # The power-grid layer (docs/PLAN.md T5.5; docs/runbook.md, "Power grid"): every quarter, and by hand, builds the US
 # and Canada's power lines, cables, substations and plants from OpenStreetMap extracts, then publishes them as a
-# `grid-<YYYY-MM-DD>` release under the ODbL. The next deploy serves the newest release. Two jobs, like intake.yml:
-# `build` runs npm code with a read-only token; `release` runs no npm code, checks the three files and publishes them.
+# `grid-<YYYY-MM-DD>` release under the ODbL. The next deploy serves the newest release. Like intake.yml, the jobs that
+# run npm code (`plan`, one `region` job for each region, `build`) have a read-only token; `release` runs no npm code,
+# checks the three files and publishes them. Every region comes from Geofabrik: there is no fallback source.
 # It commits nothing and calls no model.
 on:
   schedule:
-    # 01:47 UTC on the 3rd of January, April, July and October: off the hour, when runners are less busy.
-    - cron: "47 1 3 1,4,7,10 *"
+    # 09:47 UTC on the 3rd of January, April, July and October: off the hour, and well after Geofabrik makes its files
+    # (one region at a time, about 23:00 to 02:00 UTC), which a late schedule can't reach. The plan copes with a
+    # region a day ahead all the same.
+    - cron: "47 9 3 1,4,7,10 *"
   workflow_dispatch:
 
 permissions:
@@ -19,14 +22,95 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
+  # Resolves every region's dated extract once, so every region job, a re-run included, downloads the same day's
+  # files; the build stops here when Geofabrik's are from more than one day (it makes them all once a day).
+  plan:
     runs-on: ubuntu-26.04
-    # 350 of the 360 minutes GitHub gives a job on its own runners, which keeps it clear of their hard stop. The build
-    # step has 330 of them, so a build that ends just in time still leaves the upload its minutes. Grid #1 (4 December
-    # 2026) ran out the 180 the job had then inside "Build the grid". The build prints a timed line for each stage and
-    # posts "Grid timing" notices, which can be read without signing in, so a run cut off again still says where its
-    # time went (docs/runbook.md, "Power grid").
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      regions: ${{ steps.regions.outputs.regions }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Resolve the extracts
+        run: exec node packages/pipeline/src/grid/build.ts --make-plan grid-plan/plan.json
+      - name: List the regions
+        id: regions
+        # The ids come from config/grid.json, where they are lowercase letters, digits and hyphens.
+        run: echo "regions=$(jq -c '[.regions[].id]' grid-plan/plan.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: grid-plan
+          path: grid-plan/
+          if-no-files-found: error
+          retention-days: 7
+
+  # One job for each region, one at a time, so Geofabrik sees one download at a time, as before, and each region has
+  # its own 330 minutes: a slow day can't run the whole grid out of time (Grid #2, 9 December 2026, spent 14,337 of
+  # its 15,046 s downloading). A region that fails doesn't cancel the others; "Re-run failed jobs" runs it again with
+  # the same plan.
+  region:
+    needs: plan
+    runs-on: ubuntu-26.04
+    # 350 of the 360 minutes GitHub gives a job on its own runners, which keeps it clear of their hard stop; the
+    # region's step has 330, so the upload keeps its minutes.
     timeout-minutes: 350
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - name: Install osmium-tool
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends osmium-tool
+          osmium --version | head -n 1
+          df -h .
+      - run: npm ci
+      - uses: actions/download-artifact@v7
+        with:
+          name: grid-plan
+          path: grid-plan
+      - name: Build the region
+        timeout-minutes: 330
+        env:
+          REGION: ${{ matrix.region }}
+        # exec: node takes the shell's place, so the runner's SIGINT and SIGTERM on a cancel or this step's timeout
+        # reach it and it posts its last "Grid timing" notice. bash would hold the one and die on the other.
+        run: exec node packages/pipeline/src/grid/build.ts --region "$REGION" --plan grid-plan/plan.json --out grid-region
+      - uses: actions/upload-artifact@v7
+        with:
+          name: grid-region-${{ matrix.region }}
+          path: grid-region/
+          # A re-run of a region replaces what an earlier attempt left.
+          overwrite: true
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+
+  # Every region's filtered file, checked against the plan (all there, one source, one day), merged and tiled.
+  build:
+    needs: [plan, region]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 60
     permissions:
       contents: read
     outputs:
@@ -47,11 +131,18 @@ jobs:
           tippecanoe --version 2>&1 | head -n 1
           df -h .
       - run: npm ci
+      - uses: actions/download-artifact@v7
+        with:
+          name: grid-plan
+          path: grid-plan
+      - uses: actions/download-artifact@v7
+        with:
+          pattern: grid-region-*
+          merge-multiple: true
+          path: grid-regions
       - name: Build the grid
-        timeout-minutes: 330
-        # exec: node takes the shell's place, so the runner's SIGINT and SIGTERM on a cancel or this step's timeout
-        # reach it and it posts its last notice. bash would hold the one and die on the other without passing it on.
-        run: exec node packages/pipeline/src/grid/build.ts --out grid-out
+        timeout-minutes: 45
+        run: exec node packages/pipeline/src/grid/build.ts --assemble grid-regions --plan grid-plan/plan.json --out grid-out
       - name: Name the artifact
         id: name
         # The attempt that built it, as intake.yml does: the release job reads the name from this job's outputs, so
@@ -124,17 +215,12 @@ jobs:
           check_file "$pbf" "$(jq -r .pbf.bytes "$manifest")" "$(jq -r .pbf.sha256 "$manifest")"
           if [ "$(jq '.extracts | length' "$manifest")" -lt 1 ]; then fail "The manifest lists no extract."; fi
           while IFS= read -r url; do
-            if [[ ! "$url" =~ ^https://(download\.geofabrik\.de|download\.openstreetmap\.fr)/[^?#]+\.osm\.pbf$ ]]; then
-              fail "An extract in the manifest isn't from an OpenStreetMap host."
+            if [[ ! "$url" =~ ^https://download\.geofabrik\.de/[^?#]+\.osm\.pbf$ ]]; then
+              fail "An extract in the manifest isn't Geofabrik's."
             fi
           done < <(jq -r '.extracts[].url' "$manifest")
-          # The source must be one of config/grid.json's; a fallback source is published, with a warning to look at why.
-          if ! jq -e --slurpfile m "$manifest" '[.sources[].name] | index($m[0].source) != null' "$config" > /dev/null; then
-            fail "The manifest's source isn't one of config/grid.json's."
-          fi
-          first="$(jq -r '.sources[0].name' "$config")"
-          if ! jq -e --arg first "$first" '.source == $first' "$manifest" > /dev/null; then
-            echo "::warning title=Grid::The grid came from a fallback source, not ${first}: the build job's log says which region failed (docs/runbook.md, \"Power grid\")."
+          if ! jq -e --slurpfile m "$manifest" '.source == $m[0].source' "$config" > /dev/null; then
+            fail "The manifest's source isn't config/grid.json's."
           fi
           max="$(jq -r .maxBytes "$config")"
           if [ "$(stat -c %s "$file")" -gt "$max" ]; then fail "${file} is over maxBytes (${max})."; fi

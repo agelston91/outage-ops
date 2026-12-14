@@ -2,13 +2,13 @@
 // grid-tools.test.ts runs the real tools (OO_GRID_TOOLS=1, CI's grid job).
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
-import { copyFileSync, existsSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { ExecError, buildGrid, checkOutDir } from "../src/grid/build.ts";
-import type { Exec } from "../src/grid/build.ts";
+import { DOWNLOAD_TRIES, ExecError, assembleGrid, buildGrid, buildRegion, checkOutDir, parsePlan, planGrid, runMain } from "../src/grid/build.ts";
+import type { Exec, GridManifest, GridPlan } from "../src/grid/build.ts";
 import { GRID_KINDS, checkExtractUrl, loadGridConfig, parseVoltage, readFeatures, toGridFeature } from "../src/grid/features.ts";
 import type { GridConfig, OsmFeature } from "../src/grid/features.ts";
 
@@ -94,18 +94,19 @@ test("readFeatures reads osmium's lines that start with RS; the fixture gives on
   assert.equal(JSON.stringify(kept).match(/Test|name|operator|ref/), null);
 });
 
-test("checkExtractUrl allows only https .osm.pbf links on the two OpenStreetMap hosts", () => {
+test("checkExtractUrl allows only https .osm.pbf links on Geofabrik's host: OpenStreetMap France is no longer a source", () => {
   checkExtractUrl("https://download.geofabrik.de/north-america/canada/canada-latest.osm.pbf");
-  checkExtractUrl("https://download.openstreetmap.fr/extracts/north-america/canada.osm.pbf");
+  assert.throws(() => checkExtractUrl("https://download.openstreetmap.fr/extracts/north-america/canada.osm.pbf"), /only OpenStreetMap extracts/);
   assert.throws(() => checkExtractUrl("https://example.com/us.osm.pbf"), /only OpenStreetMap extracts/);
   assert.throws(() => checkExtractUrl("http://download.geofabrik.de/north-america/canada/canada-latest.osm.pbf"), /only OpenStreetMap extracts/);
   assert.throws(() => checkExtractUrl("https://download.geofabrik.de.example.com/x.osm.pbf"), /only OpenStreetMap extracts/);
   assert.throws(() => checkExtractUrl("https://download.geofabrik.de/north-america/canada/canada-latest.osm.pbf.md5"), /only OpenStreetMap extracts/);
 });
 
-test("config/grid.json loads, with every extract on an OpenStreetMap host", () => {
+test("config/grid.json loads: one source, Geofabrik, and its seven regions", () => {
   const config = loadGridConfig();
-  assert.deepEqual(config.sources.map((s) => s.name), ["Geofabrik", "OpenStreetMap France"]);
+  assert.equal(config.source, "Geofabrik");
+  assert.deepEqual(config.regions.map((r) => r.id), ["us-midwest", "us-northeast", "us-pacific", "us-south", "us-west", "puerto-rico", "canada"]);
   assert.equal(config.maxzoom, 13);
   assert.equal(config.lowMinzoom, 10);
   assert.deepEqual(config.kinds, [...GRID_KINDS]);
@@ -115,21 +116,10 @@ test("config/grid.json loads, with every extract on an OpenStreetMap host", () =
 // ---- buildGrid, with a fake Exec ----
 
 const TEST_CONFIG: GridConfig = {
-  sources: [
-    {
-      name: "Geofabrik",
-      regions: [
-        { id: "us-west", url: "https://download.geofabrik.de/north-america/us-west/us-west-latest.osm.pbf" },
-        { id: "canada", url: "https://download.geofabrik.de/north-america/canada/canada-latest.osm.pbf" },
-      ],
-    },
-    {
-      name: "OpenStreetMap France",
-      regions: [
-        { id: "us-west", url: "https://download.openstreetmap.fr/extracts/north-america/us-west.osm.pbf" },
-        { id: "canada", url: "https://download.openstreetmap.fr/extracts/north-america/canada.osm.pbf" },
-      ],
-    },
+  source: "Geofabrik",
+  regions: [
+    { id: "us-west", url: "https://download.geofabrik.de/north-america/us-west/us-west-latest.osm.pbf" },
+    { id: "canada", url: "https://download.geofabrik.de/north-america/canada/canada-latest.osm.pbf" },
   ],
   maxzoom: 13,
   lowMinzoom: 10,
@@ -162,6 +152,10 @@ type FakeOptions = {
   timestamp?: string;
   /** Each extract download and tippecanoe last until this settles; a download writes part of its file first. */
   slow?: (step: "download" | "tippecanoe") => Promise<void>;
+  /** This try of this extract's download breaks off (curl exit 18), after a few more bytes. */
+  drops?: (url: string, n: number) => boolean;
+  /** This try of this extract's download fails with this curl exit and message, after a few more bytes. */
+  curlFails?: (url: string, n: number) => { exit: number; say: string } | undefined;
   /** What tippecanoe writes to stderr, line by line. */
   tippecanoeSays?: string[];
 };
@@ -172,6 +166,7 @@ const dated = (url: string) => url.replace("-latest.osm.pbf", "-261203.osm.pbf")
 function fakeTools(opts: FakeOptions): Fake {
   const calls: [string, string[]][] = [];
   const events: string[] = [];
+  const downloads = new Map<string, number>();
   const exec: Exec = async (cmd, args, options) => {
     calls.push([cmd, args]);
     const url = args.at(-1)!;
@@ -196,13 +191,23 @@ function fakeTools(opts: FakeOptions): Fake {
       return { stdout: `${md5(body)}  file.osm.pbf\n`, stderr: "" };
     }
     if (cmd === "curl") {
-      const others = readdirSync(opts.workDir).filter((f) => f.endsWith("-extract.osm.pbf"));
+      const others = existsSync(opts.workDir) ? readdirSync(opts.workDir).filter((f) => f.endsWith("-extract.osm.pbf")) : [];
       events.push(`download ${url} with ${others.length} other extracts on disk`);
       if (opts.slow) {
         writeFileSync(out(args), "half");
         await opts.slow("download");
       }
-      writeFileSync(out(args), `extract of ${url}`);
+      const n = (downloads.get(url) ?? 0) + 1;
+      downloads.set(url, n);
+      const body = `extract of ${url}`;
+      const fails = opts.curlFails?.(url, n) ?? (opts.drops?.(url, n) ? { exit: 18, say: "transfer closed with outstanding read data remaining" } : undefined);
+      if (fails) {
+        // curl -C - goes on from what is there; without it, a try starts again.
+        const have = args.includes("-C") && existsSync(out(args)) ? readFileSync(out(args), "utf8").length : 0;
+        writeFileSync(out(args), body.slice(0, have + 3));
+        throw new ExecError(`curl -fsSL failed: curl: (${fails.exit}) ${fails.say}`, fails.exit);
+      }
+      writeFileSync(out(args), body);
       if (opts.downloadExit !== undefined) throw new ExecError("curl -fsSL failed: curl: (23) Failure writing output to destination", opts.downloadExit);
       return { stdout: "", stderr: "" };
     }
@@ -239,19 +244,24 @@ function setup() {
   return { workDir: join(root, "work"), outDir: join(root, "out") };
 }
 const plenty = async () => 100 * 1024 ** 3;
+/** A sleep that only notes how long it was asked for. */
+const naps = () => {
+  const asked: number[] = [];
+  return { asked, sleep: async (ms: number) => void asked.push(ms) };
+};
 
 const GF = "https://download.geofabrik.de/north-america";
-test("buildGrid takes the regions one at a time over https, following Geofabrik's redirect to the dated file by hand", async () => {
+test("buildGrid resolves every region's dated file first, then takes the regions one at a time over https", async () => {
   const dirs = setup();
   const fake = fakeTools({ workDir: dirs.workDir });
   const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "OutageOps/test" });
   assert.deepEqual(fake.events, [
     `head ${GF}/us-west/us-west-latest.osm.pbf`,
     `head ${GF}/us-west/us-west-261203.osm.pbf`,
-    `download ${GF}/us-west/us-west-261203.osm.pbf with 0 other extracts on disk`,
-    `filter ${join(dirs.workDir, "filtered", "us-west.osm.pbf")}`,
     `head ${GF}/canada/canada-latest.osm.pbf`,
     `head ${GF}/canada/canada-261203.osm.pbf`,
+    `download ${GF}/us-west/us-west-261203.osm.pbf with 0 other extracts on disk`,
+    `filter ${join(dirs.workDir, "filtered", "us-west.osm.pbf")}`,
     `download ${GF}/canada/canada-261203.osm.pbf with 0 other extracts on disk`,
     `filter ${join(dirs.workDir, "filtered", "canada.osm.pbf")}`,
   ]);
@@ -272,15 +282,12 @@ test("buildGrid takes the regions one at a time over https, following Geofabrik'
   assert.equal(filter.at(-1), "nwr/power=line,minor_line,cable,substation,plant");
 });
 
-test("a redirect to another host, even the other OpenStreetMap host, moves every region to the second source", async () => {
+test("a redirect to another host stops the build before anything is downloaded", async () => {
   const dirs = setup();
-  // download.openstreetmap.fr passes checkExtractUrl, so only the same-host rule refuses this redirect.
   const elsewhere = (url: string) => dated(url).replace("download.geofabrik.de", "download.openstreetmap.fr");
   const fake = fakeTools({ workDir: dirs.workDir, redirect: elsewhere });
-  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
-  assert.equal(manifest.source, "OpenStreetMap France");
-  assert.equal(fake.events.some((e) => e.includes("openstreetmap.fr/north-america/")), false, "the redirect's target is never fetched");
-  assert.deepEqual(manifest.extracts.map((e) => e.url), TEST_CONFIG.sources[1]!.regions.map((r) => r.url));
+  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /redirects to another host \(download\.openstreetmap\.fr\)/);
+  assert.equal(fake.events.some((e) => e.startsWith("download")), false);
 });
 
 const head = (status: string, headers: string[]) => `HTTP/1.1 ${status}\r\n${headers.map((h) => `${h}\r\n`).join("")}\r\n`;
@@ -304,55 +311,129 @@ test("a relative Location is followed on the same host, over https", async () =>
   assert.equal(manifest.extracts[0]!.url, `${GF}/us-west/us-west-261203.osm.pbf`);
 });
 
-test("a redirect with no Location, a redirect loop and a 404 each move every region to the second source", async () => {
-  const cases: [string, (url: string) => string | undefined, number][] = [
-    ["no Location", (url) => (url.includes("geofabrik") ? `${head("307 Temporary Redirect", [])}\n307 ` : undefined), 1],
-    ["a loop", (url) => (url.includes("geofabrik") ? `${head("302 Found", [`Location: ${url}`])}\n302 ${url}` : undefined), 4],
-    ["a 404", (url) => (url.includes("geofabrik") ? `${head("404 Not Found", ["Content-Length: 9"])}\n404 ` : undefined), 1],
+test("a redirect with no Location, a redirect loop and a 404 each stop the build at the plan, with no second source to try", async () => {
+  const cases: [string, (url: string) => string | undefined, number, RegExp][] = [
+    ["no Location", () => `${head("307 Temporary Redirect", [])}\n307 `, 1, /answered 307/],
+    ["a loop", (url) => `${head("302 Found", [`Location: ${url}`])}\n302 ${url}`, 4, /too many redirects/],
+    ["a 404", () => `${head("404 Not Found", ["Content-Length: 9"])}\n404 `, 1, /answered 404/],
   ];
-  for (const [what, script, heads] of cases) {
+  for (const [what, script, heads, message] of cases) {
     const dirs = setup();
     const fake = fakeTools({ workDir: dirs.workDir, head: script });
-    const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
-    assert.equal(manifest.source, "OpenStreetMap France", what);
-    // Two tries of the first region, each of `heads` HEAD requests, then the next source.
-    assert.equal(fake.events.filter((e) => e.startsWith(`head ${GF}`)).length, 2 * heads, what);
-    assert.equal(fake.events.some((e) => e.startsWith(`download ${GF}`)), false, what);
+    await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), message);
+    assert.equal(fake.events.filter((e) => e.startsWith("head ")).length, heads, what);
+    assert.equal(fake.events.some((e) => e.startsWith("download")), false, what);
   }
 });
 
-test("a disk that fills during the download (curl exit 23) stops the build instead of trying the next source", async () => {
+test("regions whose -latest is a day ahead use the newest day every region has, Geofabrik keeping a week of them", async () => {
+  const dirs = setup();
+  // Geofabrik is part way through 4 December's: us-west has moved on, canada hasn't.
+  const fake = fakeTools({ workDir: dirs.workDir, redirect: (url) => dated(url).replace(url.includes("us-west") ? "261203" : "@", "261204") });
+  const { lines, log } = logger();
+  const plan = await planGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
+  assert.deepEqual([plan.date, plan.regions.map((r) => r.url)], ["261203", [`${GF}/us-west/us-west-261203.osm.pbf`, `${GF}/canada/canada-261203.osm.pbf`]]);
+  assert.ok(stages(lines).includes("us-west: 261204's file is newer than another region's; using 261203's, the newest day every region has"), stages(lines).join("\n"));
+});
+
+test("the plan fails when no day is common to every region, or a -latest link names no day", async () => {
+  const gone = setup();
+  const head404 = (url: string) => (url.endsWith("us-west-261203.osm.pbf") ? `${head("404 Not Found", ["Content-Length: 9"])}\n404 ` : undefined);
+  let fake = fakeTools({ workDir: gone.workDir, redirect: (url) => dated(url).replace(url.includes("us-west") ? "261203" : "@", "261204"), head: head404 });
+  await assert.rejects(planGrid({ config: TEST_CONFIG, ...gone, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /no day every region has: us-west has no file for 261203 \(the HEAD request answered 404\)/);
+  const undated = setup();
+  fake = fakeTools({ workDir: undated.workDir, head: (url) => (url.endsWith("canada-latest.osm.pbf") ? "HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n\n200 " : undefined) });
+  await assert.rejects(planGrid({ config: TEST_CONFIG, ...undated, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /canada's link answered with a file, not a redirect to a dated one, so its day isn't known/);
+});
+
+test("a disk that fills during the download (curl exit 23) stops the build", async () => {
   const dirs = setup();
   const fake = fakeTools({ workDir: dirs.workDir, downloadExit: 23 });
   await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /disk filled/);
-  assert.equal(fake.events.some((e) => e.includes("openstreetmap.fr")), false);
   assert.deepEqual(readdirSync(dirs.workDir).filter((f) => f.endsWith("-extract.osm.pbf")), [], "the partial file is deleted");
 });
 
-test("a checksum that doesn't match twice deletes the extract, filters nothing and moves to the second source", async () => {
+test("a checksum that doesn't match deletes the extract and downloads it again from the start; twice stops the build", async () => {
   const dirs = setup();
-  const fake = fakeTools({ workDir: dirs.workDir, wrongSum: (url) => url.includes("geofabrik") && url.includes("us-west") });
-  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
+  const fake = fakeTools({ workDir: dirs.workDir, wrongSum: (url) => url.includes("us-west") });
+  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /us-west: checksum/);
   assert.equal(fake.events.filter((e) => e.startsWith(`download ${GF}/us-west/`)).length, 2);
-  const fallback = fake.events.findIndex((e) => e.includes("openstreetmap.fr"));
-  assert.equal(fake.events.slice(0, fallback).some((e) => e.startsWith("filter")), false, "nothing filtered from the bad download");
+  assert.equal(fake.events.some((e) => e.startsWith("filter")), false, "nothing filtered from the bad download");
   assert.deepEqual(readdirSync(dirs.workDir).filter((f) => f.endsWith("-extract.osm.pbf")), []);
-  assert.equal(manifest.source, "OpenStreetMap France");
 });
 
-test("a .md5 with no checksum in it moves to the second source", async () => {
+test("a .md5 with no checksum in it stops the build before the download", async () => {
   const dirs = setup();
-  const fake = fakeTools({ workDir: dirs.workDir, emptySum: (url) => url.includes("geofabrik") });
-  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
-  assert.equal(manifest.source, "OpenStreetMap France");
-  assert.equal(fake.events.some((e) => e.startsWith(`download ${GF}`)), false);
+  const fake = fakeTools({ workDir: dirs.workDir, emptySum: () => true });
+  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /us-west: the \.md5 file has no checksum/);
+  assert.equal(fake.events.some((e) => e.startsWith("download")), false);
 });
 
-test("an osmium failure after a good download stops the build instead of trying the next source", async () => {
+test("a download that breaks off is resumed where it stopped, with curl -C -, the same dated address and a stall limit", async () => {
+  const dirs = setup();
+  const fake = fakeTools({ workDir: dirs.workDir, drops: (url, n) => url.includes("us-west") && n <= 2 });
+  const { lines, log } = logger();
+  const { asked, sleep } = naps();
+  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log, sleep });
+  assert.deepEqual(asked, [30_000, 60_000], "a wait before each new try");
+  const tries = fake.calls.filter(([c, a]) => c === "curl" && a.includes("-o") && a.at(-1)!.includes("us-west"));
+  assert.equal(tries.length, 3);
+  for (const [, a] of tries) {
+    assert.deepEqual(a.slice(a.indexOf("-C"), a.indexOf("-C") + 2), ["-C", "-"]);
+    assert.ok(a.includes("--speed-limit") && a.includes("--speed-time"));
+    assert.equal(a.includes("--retry"), false, "the loop retries, so a broken transfer is resumed, never started again");
+    assert.equal(a.at(-1), `${GF}/us-west/us-west-261203.osm.pbf`);
+  }
+  assert.equal(manifest.extracts[0]!.md5, md5(`extract of ${GF}/us-west/us-west-261203.osm.pbf`), "the resumed file is whole");
+  assert.ok(stages(lines).includes("us-west: the download broke off at 6 of 1,000 bytes (curl exit 18, try 2 of 5); resuming in N s"), stages(lines).join("\n"));
+});
+
+test("a download is tried at most DOWNLOAD_TRIES times, waiting longer each time; a 404 or 416 isn't tried again", { timeout: 20_000 }, async () => {
+  const always = setup();
+  let fake = fakeTools({ workDir: always.workDir, drops: (url) => url.includes("us-west") });
+  const { asked, sleep } = naps();
+  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...always, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep }), /the extract: curl -fsSL failed: curl: \(18\)/);
+  assert.equal(fake.events.filter((e) => e.startsWith(`download ${GF}/us-west/`)).length, DOWNLOAD_TRIES);
+  assert.equal(DOWNLOAD_TRIES, 5);
+  assert.deepEqual(asked, [30_000, 60_000, 120_000, 240_000]);
+  assert.deepEqual(readdirSync(always.workDir).filter((f) => f.endsWith("-extract.osm.pbf")), [], "no partial file left");
+  for (const status of ["404 Not Found", "416 Range Not Satisfiable"]) {
+    const dirs = setup();
+    fake = fakeTools({ workDir: dirs.workDir, curlFails: () => ({ exit: 22, say: `The requested URL returned error: ${status.slice(0, 3)}` }) });
+    await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep }), /the extract/);
+    assert.equal(fake.events.filter((e) => e.startsWith("download")).length, 1, status);
+  }
+});
+
+test("a connection reset (exit 56), a refused connection, a dropped DNS lookup and a 429, 503 or 408 are resumed; a server ignoring Range starts again", async () => {
+  const cases: [number, string][] = [
+    [56, "Recv failure: Connection reset by peer"],
+    [7, "Failed to connect to download.geofabrik.de port 443"],
+    [6, "Could not resolve host: download.geofabrik.de"],
+    [35, "TLS connect error"],
+    [92, "HTTP/2 stream 1 was not closed cleanly"],
+    [22, "The requested URL returned error: 429"],
+    [22, "The requested URL returned error: 503"],
+    [22, "The requested URL returned error: 408"],
+  ];
+  for (const [exit, say] of cases) {
+    const dirs = setup();
+    const fake = fakeTools({ workDir: dirs.workDir, curlFails: (url, n) => (url.includes("us-west") && n === 1 ? { exit, say } : undefined) });
+    const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+    assert.equal(manifest.extracts[0]!.md5, md5(`extract of ${GF}/us-west/us-west-261203.osm.pbf`), say);
+    assert.equal(fake.events.filter((e) => e.startsWith(`download ${GF}/us-west/`)).length, 2, say);
+  }
+  // Exit 33: the server ignored the range, so what is there can't be added to; it is deleted, and the next try starts at 0.
+  const dirs = setup();
+  const fake = fakeTools({ workDir: dirs.workDir, curlFails: (url, n) => (url.includes("us-west") && n === 1 ? { exit: 33, say: "HTTP server doesn't seem to support byte ranges. Cannot resume." } : undefined) });
+  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+  assert.equal(manifest.extracts[0]!.md5, md5(`extract of ${GF}/us-west/us-west-261203.osm.pbf`));
+});
+
+test("an osmium failure after a good download stops the build", async () => {
   const dirs = setup();
   const fake = fakeTools({ workDir: dirs.workDir, filterFails: true });
   await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /tags-filter failed/);
-  assert.equal(fake.events.some((e) => e.includes("openstreetmap.fr")), false);
   assert.equal(fake.events.filter((e) => e.startsWith("download")).length, 1, "not downloaded again");
   assert.deepEqual(readdirSync(dirs.workDir).filter((f) => f.endsWith("-extract.osm.pbf")), [], "the extract is deleted all the same");
 });
@@ -384,14 +465,106 @@ test("too little free disk stops the build before any download", async () => {
   assert.deepEqual(fake.events.filter((e) => !e.startsWith("head ")), [], "only the HEAD requests that give the size");
 });
 
-test("a .md5 that fails twice moves every region to the second source, and the manifest names it", async () => {
+test("a .md5 that fails stops the build, naming the region", async () => {
   const dirs = setup();
-  const fake = fakeTools({ workDir: dirs.workDir, badMd5: (url) => url.includes("geofabrik") && url.includes("canada") });
-  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
-  assert.equal(manifest.source, "OpenStreetMap France");
-  assert.deepEqual(manifest.extracts.map((e) => e.url), TEST_CONFIG.sources[1]!.regions.map((r) => r.url));
-  const md5Calls = fake.calls.filter(([c, a]) => c === "curl" && a.at(-1)!.endsWith("canada-261203.osm.pbf.md5"));
-  assert.equal(md5Calls.length, 2, "tried twice");
+  const fake = fakeTools({ workDir: dirs.workDir, badMd5: (url) => url.includes("canada") });
+  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /the \.md5: curl: \(22\)/);
+  assert.equal(fake.calls.filter(([c, a]) => c === "curl" && a.at(-1)!.endsWith("canada-261203.osm.pbf.md5")).length, 1, "curl's own --retry 2 is its retry");
+});
+
+// ---- grid.yml's jobs: the plan, one job for each region, then the assembly ----
+
+test("the plan, a job for each region and the assembly make the same grid as the whole build", async () => {
+  const fake = fakeTools({ workDir: setup().workDir });
+  const base = { config: TEST_CONFIG, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" };
+  const planDirs = setup();
+  const plan = await planGrid({ ...base, ...planDirs });
+  assert.deepEqual(plan, {
+    source: "Geofabrik",
+    date: "261203",
+    regions: [
+      { id: "us-west", url: `${GF}/us-west/us-west-261203.osm.pbf`, size: 1000 },
+      { id: "canada", url: `${GF}/canada/canada-261203.osm.pbf`, size: 1000 },
+    ],
+  });
+  assert.deepEqual(parsePlan(JSON.stringify(plan), TEST_CONFIG), plan);
+  const regionsDir = mkdtempSync(join(tmpdir(), "oo-grid-regions-"));
+  for (const id of ["canada", "us-west"]) {
+    const dirs = setup();
+    const result = await buildRegion({ ...base, ...dirs, id, plan });
+    assert.deepEqual(readdirSync(dirs.outDir).sort(), [`${id}.json`, `${id}.osm.pbf`]);
+    assert.deepEqual(JSON.parse(readFileSync(join(dirs.outDir, `${id}.json`), "utf8")), result);
+    assert.deepEqual([result.source, result.date], ["Geofabrik", "261203"]);
+    for (const f of readdirSync(dirs.outDir)) copyFileSync(join(dirs.outDir, f), join(regionsDir, f));
+  }
+  assert.equal(fake.events.filter((e) => e.startsWith("head ")).length, 4, "the region jobs resolve nothing: the plan's addresses");
+  const assembled = await assembleGrid({ ...base, ...setup(), plan, regionsDir });
+  const whole = await buildGrid({ ...base, ...setup() });
+  assert.deepEqual(assembled.extracts, whole.extracts, "in the config's order, whichever job ran first");
+  assert.deepEqual([assembled.source, assembled.counts], [whole.source, whole.counts]);
+});
+
+test("the assembly refuses a missing region, and a region from another day, source or address", async () => {
+  const fake = fakeTools({ workDir: setup().workDir });
+  const base = { config: TEST_CONFIG, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" };
+  const plan = await planGrid({ ...base, ...setup() });
+  const regionsDir = mkdtempSync(join(tmpdir(), "oo-grid-regions-"));
+  const dirs = setup();
+  await buildRegion({ ...base, ...dirs, id: "us-west", plan });
+  for (const f of readdirSync(dirs.outDir)) copyFileSync(join(dirs.outDir, f), join(regionsDir, f));
+  await assert.rejects(assembleGrid({ ...base, ...setup(), plan, regionsDir }), /no result for canada: their jobs failed or didn't run/);
+  const result = JSON.parse(readFileSync(join(regionsDir, "us-west.json"), "utf8"));
+  writeFileSync(join(regionsDir, "canada.osm.pbf"), "filtered");
+  for (const wrong of [{ date: "261202" }, { source: "OpenStreetMap France" }, { url: `${GF}/canada/canada-261202.osm.pbf` }, { md5: "not-a-checksum" }, { timestamp: "2026-12-03" }]) {
+    writeFileSync(join(regionsDir, "canada.json"), JSON.stringify({ ...result, id: "canada", url: plan.regions[1]!.url, ...wrong }));
+    await assert.rejects(assembleGrid({ ...base, ...setup(), plan, regionsDir }), /canada: not from the plan's Geofabrik extracts of 261203/, JSON.stringify(wrong));
+  }
+  await assert.rejects(buildRegion({ ...base, ...setup(), id: "mexico", plan }), /the plan has no region mexico/);
+  const work = setup();
+  await assert.rejects(assembleGrid({ ...base, ...work, outDir: regionsDir, plan, regionsDir }), /can't hold the regions' files/);
+  assert.ok(existsSync(join(regionsDir, "us-west.json")), "nothing emptied");
+});
+
+test("parsePlan refuses a plan that isn't the config's, or mixes days", () => {
+  const plan: GridPlan = { source: "Geofabrik", date: "261203", regions: TEST_CONFIG.regions.map((r) => ({ id: r.id, url: r.url.replace("-latest", "-261203"), size: 1000 })) };
+  assert.deepEqual(parsePlan(JSON.stringify(plan), TEST_CONFIG), plan);
+  assert.throws(() => parsePlan(JSON.stringify({ ...plan, source: "OpenStreetMap France" }), TEST_CONFIG), /isn't Geofabrik's/);
+  assert.throws(() => parsePlan(JSON.stringify({ ...plan, regions: plan.regions.slice(1) }), TEST_CONFIG), /doesn't list/);
+  assert.throws(() => parsePlan(JSON.stringify({ ...plan, date: "261204" }), TEST_CONFIG), /from another day/);
+  assert.throws(() => parsePlan(JSON.stringify({ ...plan, regions: plan.regions.map((r) => ({ ...r, url: "https://example.com/x-261203.osm.pbf" })) }), TEST_CONFIG), /only OpenStreetMap extracts/);
+  const swapped = plan.regions.map((r, k) => ({ ...r, url: plan.regions[1 - k]!.url }));
+  assert.throws(() => parsePlan(JSON.stringify({ ...plan, regions: swapped }), TEST_CONFIG), /us-west's address isn't its region's/);
+  assert.throws(() => parsePlan(JSON.stringify({ ...plan, regions: plan.regions.map((r) => ({ ...r, size: 0 })) }), TEST_CONFIG), /no size for us-west/);
+});
+
+test("the command's grid.yml steps: --make-plan writes the plan; --region and --assemble read it", async () => {
+  const dir = mkdtempSync(join(tmpdir(), "oo-grid-cli-"));
+  const planFile = join(dir, "plan", "plan.json");
+  const plan: GridPlan = { source: "Geofabrik", date: "261209", regions: loadGridConfig().regions.map((r) => ({ id: r.id, url: r.url.replace("-latest", "-261209"), size: 1 })) };
+  const steps: string[] = [];
+  const written: string[] = [];
+  const deps = (args: string[]) => ({
+    args,
+    github: false,
+    write: (l: string) => written.push(l),
+    onSignal: () => undefined,
+    exit: () => undefined,
+    every: () => () => undefined,
+    build: async ({ step, outDir }: { step: { kind: string; id?: string; plan?: GridPlan }; outDir: string }) => {
+      steps.push(`${step.kind}${step.id ? ` ${step.id}` : ""}${step.plan ? ` ${step.plan.date}` : ""}`);
+      mkdirSync(outDir, { recursive: true });
+      if (step.kind === "plan") return plan;
+      if (step.kind === "region") return { id: step.id as string, url: "u", md5: "m", timestamp: "t", source: "Geofabrik", date: "261209" };
+      return { file: "power.pmtiles", bytes: 1, asOf: "2026-12-09", source: "Geofabrik", counts: { line: 0, minor_line: 0, cable: 0, substation: 0, plant: 0 } } as unknown as GridManifest;
+    },
+  });
+  assert.equal(await runMain(deps(["--make-plan", planFile])), 0);
+  assert.deepEqual(JSON.parse(readFileSync(planFile, "utf8")), plan);
+  assert.equal(await runMain(deps(["--region", "canada", "--plan", planFile, "--out", join(dir, "canada")])), 0);
+  assert.equal(await runMain(deps(["--assemble", join(dir, "regions"), "--plan", planFile, "--out", join(dir, "out")])), 0);
+  assert.deepEqual(steps, ["plan", "region canada 261209", "assemble 261209"]);
+  assert.equal(await runMain(deps(["--region", "canada", "--out", join(dir, "x")])), 1, "a region needs the plan");
+  assert.match(written.join("\n"), /Plan: 7 regions from Geofabrik's extracts of 261209/);
 });
 
 test("tippecanoe gets -r1 and the ODbL credit, and none of the options that drop features quietly", async () => {
@@ -437,13 +610,13 @@ test("the files carry the date, and the manifest's sizes and SHA-256s match them
 test("with from, the build reads the local files: no request, nothing deleted, and the build's date when there's no timestamp", async () => {
   const dirs = setup();
   const fake = fakeTools({ workDir: dirs.workDir, timestamp: "" });
-  const config: GridConfig = { ...TEST_CONFIG, sources: [{ name: "Test fixture", regions: [{ id: "region", url: TEST_CONFIG.sources[0]!.regions[0]!.url }] }] };
+  const config: GridConfig = { ...TEST_CONFIG, source: "Test fixture", regions: [{ id: "region", url: TEST_CONFIG.regions[0]!.url }] };
   const manifest = await buildGrid({ config, ...dirs, now: NOW, from: fixtures, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
   assert.equal(fake.calls.some(([c]) => c === "curl"), false);
   assert.ok(existsSync(join(fixtures, "region.osm")));
   assert.equal(manifest.source, "Test fixture");
   assert.equal(manifest.asOf, "2026-12-04");
-  assert.deepEqual(manifest.extracts, [{ id: "region", url: config.sources[0]!.regions[0]!.url, md5: md5(readFileSync(join(fixtures, "region.osm"))), timestamp: "2026-12-04T00:00:00Z" }]);
+  assert.deepEqual(manifest.extracts, [{ id: "region", url: config.regions[0]!.url, md5: md5(readFileSync(join(fixtures, "region.osm"))), timestamp: "2026-12-04T00:00:00Z" }]);
 });
 
 // ---- where the time goes (Grid #1 ran out its 3 hours without saying) ----
@@ -464,10 +637,10 @@ test("buildGrid logs each stage: each region's address and size, then its downlo
   assert.deepEqual(stages(lines), [
     "tools: osmium 1.19.0, tippecanoe 2.53.0",
     `us-west: 1,000 bytes at ${GF}/us-west/us-west-261203.osm.pbf (found in N s)`,
+    `canada: 1,000 bytes at ${GF}/canada/canada-261203.osm.pbf (found in N s)`,
     "us-west: downloaded in N s (N MB/s), its .md5 in N s",
     "us-west: md5 matched in N s",
     "us-west: filtered in N s, its date read in N s",
-    `canada: 1,000 bytes at ${GF}/canada/canada-261203.osm.pbf (found in N s)`,
     "canada: downloaded in N s (N MB/s), its .md5 in N s",
     "canada: md5 matched in N s",
     "canada: filtered in N s, its date read in N s",
@@ -534,11 +707,3 @@ test("tippecanoe's tiles over the size limit are never quiet: the first three as
   assert.ok(lines.some((l) => l.kind === "detail" && l.line === "tippecanoe: tile 11/1/4 size is 620000 with detail 12, >500000"), "the fourth is still printed");
 });
 
-test("a source that fails is logged as a stage, with its time and the reason", async () => {
-  const dirs = setup();
-  const fake = fakeTools({ workDir: dirs.workDir, emptySum: (url) => url.includes("geofabrik") });
-  const { lines, log } = logger();
-  await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
-  assert.ok(stages(lines).includes("Geofabrik failed after N s (us-west: the .md5 file has no checksum); trying the next source"), stages(lines).join("\n"));
-  assert.ok(stages(lines).includes("OpenStreetMap France: every region in N s"));
-});
