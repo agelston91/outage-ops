@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://ca.news.yahoo.com/equipment-failure-substation-caused-yellowknife-185738411.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/equipment-failure-at-substation-caused-yellowknife-power-outage-utility-company-9.7459976",
+      "published": "2026-12-13T22:04:59Z",
+      "publisher": "cbc.ca",
+      "title": "Equipment failure at substation caused Yellowknife power outage: utility company - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/north/equipment-failure-at-substation-caused-yellowknife-power-outage-utility-company-9.7459976",
+      "via": "rss"
     }
   ],
   "created": "2026-12-13T22:00:26Z",
@@ -46,7 +55,9 @@
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
     }
   ],
-  "flags": [],
+  "flags": [
+    "headline_only"
+  ],
   "geocode": {
     "candidates": [
       {

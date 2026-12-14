@@ -98,6 +98,33 @@
       "title_en": null,
       "url": "https://www.reutersconnect.com/item/aftermath-of-storms-that-caused-widespread-damage-and-power-outages-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMlk2UEFaS1ZJTg",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.reutersconnect.com/item/aftermath-of-storms-that-caused-widespread-damage-and-power-outages-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMjk3UEFUWFJXMw",
+      "published": "2026-12-13T23:16:32Z",
+      "publisher": "reutersconnect.com",
+      "title": "Aftermath of storms that caused widespread damage and power outages in Paraguay",
+      "title_en": null,
+      "url": "https://www.reutersconnect.com/item/aftermath-of-storms-that-caused-widespread-damage-and-power-outages-in-paraguay/dGFnOnJldXRlcnMuY29tLDIwMjY6bmV3c21sX1JDMjk3UEFUWFJXMw",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=A5fCx0XMIPo",
+      "published": "2026-12-13T23:33:29Z",
+      "publisher": "youtube.com",
+      "title": "Rain arrives Monday, heaviest overnight as wind brings isolated outages (12-13-26) - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=A5fCx0XMIPo",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/videos/rain-arrives-monday-heaviest-overnight-232502345.html",
+      "published": "2026-12-14T00:30:49Z",
+      "publisher": "yahoo.com",
+      "title": "Rain arrives Monday, heaviest overnight as wind brings isolated outages (12-13-26)",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/videos/rain-arrives-monday-heaviest-overnight-232502345.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-13T04:45:57Z",
@@ -111,10 +138,12 @@
     "duration_min": null,
     "evidence": [
       "Aftermath of storms that caused widespread damage and power outages in Paraguay",
-      "storms that caused widespread damage and power outages in Paraguay"
+      "storms that caused widespread damage and power outages in Paraguay",
+      "Rain arrives Monday, heaviest overnight as wind brings isolated outages"
     ],
     "evidence_en": {
       "Aftermath of storms that caused widespread damage and power outages in Paraguay": null,
+      "Rain arrives Monday, heaviest overnight as wind brings isolated outages": null,
       "storms that caused widespread damage and power outages in Paraguay": null
     },
     "fire": false,
@@ -133,7 +162,8 @@
   "flags": [
     "country_unlisted:PY",
     "geocode_none",
-    "headline_only"
+    "headline_only",
+    "text_not_story"
   ],
   "geocode": {
     "candidates": [],

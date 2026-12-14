@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.edhat.com/news/santa-barbara-power-outage-downtown",
+      "published": "2026-12-14T12:04:48Z",
+      "publisher": "edhat.com",
+      "title": "Thousands of Customers Lose Power in Downtown Santa Barbara Outage - edhat",
+      "title_en": null,
+      "url": "https://www.edhat.com/news/santa-barbara-power-outage-downtown/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-14T14:37:49Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-14",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands of Customers Lose Power in Downtown Santa Barbara Outage"
+    ],
+    "evidence_en": {
+      "Thousands of Customers Lose Power in Downtown Santa Barbara Outage": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Santa Barbara",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5392952,
+        "lat": 34.42083,
+        "lon": -119.69819,
+        "name": "Santa Barbara",
+        "population": 91842,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5392952,
+      "lat": 34.42083,
+      "lon": -119.69819,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a4c73b3e0b"
+}

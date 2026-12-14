@@ -17,6 +17,24 @@
       "title_en": null,
       "url": "https://www.cbc.ca/news/canada/british-columbia/power-north-vancouver-island-9.7459212",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/vancouver/vancouver-island/article/thousands-without-power-since-friday-on-northern-vancouver-island",
+      "published": "2026-12-13T21:51:43Z",
+      "publisher": "ctvnews.ca",
+      "title": "Thousands without power since Friday on northern Vancouver Island",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/vancouver/vancouver-island/article/thousands-without-power-since-friday-on-northern-vancouver-island/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/british-columbia/power-restored-north-vancouver-island-9.7460294",
+      "published": "2026-12-14T04:27:00Z",
+      "publisher": "cbc.ca",
+      "title": "Power restored to some parts of northern Vancouver Island after nearly 3 days in the dark",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/british-columbia/power-restored-north-vancouver-island-9.7460294",
+      "via": "rss"
     }
   ],
   "created": "2026-12-12T09:49:00Z",
@@ -29,9 +47,11 @@
     "duration_min": null,
     "evidence": [
       "Thousands to remain without power on northern Vancouver Island until Sunday evening",
-      "Thousands without power as outages hit communities across Vancouver Island"
+      "Thousands without power as outages hit communities across Vancouver Island",
+      "Power restored to some parts of northern Vancouver Island after nearly 3 days in…"
     ],
     "evidence_en": {
+      "Power restored to some parts of northern Vancouver Island after nearly 3 days in…": null,
       "Thousands to remain without power on northern Vancouver Island until Sunday evening": null,
       "Thousands without power as outages hit communities across Vancouver Island": null
     },
