@@ -66,6 +66,8 @@ export type BuildGridOptions = {
   log?: TimingLogger;
   /** How often a long stage says how far it has got (5 minutes by default). */
   heartbeatMs?: number;
+  /** The wait between a download's tries; the tests fake it. */
+  sleep?: (ms: number) => Promise<void>;
 };
 
 /** The ODbL credit the tiles carry (tippecanoe's --attribution). */
@@ -239,10 +241,16 @@ const DATED = /-(\d{6})\.osm\.pbf$/;
 /** Tries of one download, a broken one resumed where it stopped, before the build gives up on it (Geofabrik asks for a limit). */
 export const DOWNLOAD_TRIES = 5;
 /**
- * curl's exits for a transfer that broke off, which a later try resumes: no connection, a timeout or a stall
- * (--speed-limit), a reply cut short, an empty reply, a failed send or receive.
+ * curl's exits for a transfer that broke off, which a later try resumes: no DNS answer, no connection, a timeout or a
+ * stall (--speed-limit), a TLS or HTTP/2 stream reset, a reply cut short, an empty reply, a failed send or receive.
  */
-const RESUMABLE = new Set([7, 18, 28, 52, 55, 56]);
+const RESUMABLE = new Set([6, 7, 16, 18, 28, 35, 52, 55, 56, 92]);
+/** HTTP answers (curl's exit 22) that pass: a timeout, too many requests, the server's own trouble. A 404 or a 416 doesn't. */
+const PASSING_STATUS = (status: number) => status === 408 || status === 429 || status >= 500;
+/** curl's exit when the server ignored the range: what is there can't be added to, so it is deleted and the next try starts at 0. */
+const RANGE_IGNORED = 33;
+/** The waits before the 2nd to 5th tries: they count against the region's 330 minutes, about 7.5 minutes in all. */
+const TRY_WAITS_MS = [30_000, 60_000, 120_000, 240_000];
 /** A transfer slower than this for SPEED_TIME seconds is a stall: curl ends it, and the next try resumes it. */
 const SPEED_LIMIT = "51200";
 const SPEED_TIME = "300";
@@ -260,6 +268,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   const agent = opts.userAgent ?? userAgent(loadIntakeConfig().siteUrl);
   const log: TimingLogger = opts.log ?? (() => undefined);
   const heartbeatMs = opts.heartbeatMs ?? 5 * 60 * 1000;
+  const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
   /**
    * Runs one stage, timed. While it runs it says, every heartbeatMs, how long it has taken and, from `progress`, how
    * far it has got: a run cut off by its timeout still shows where it was.
@@ -364,19 +373,37 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
     throw new DownloadFailed("too many redirects");
   };
 
-  /** Every region's dated extract, which must all be from one day. */
+  /**
+   * Every region's dated extract, all of one day. Geofabrik makes them one region at a time, about 23:00 to 02:00 UTC,
+   * so while it does, some regions' -latest are a day ahead: those take the newest day every region has, which
+   * Geofabrik still keeps (about a week of them), by the same address with that day in it.
+   */
   const makePlan = async (): Promise<GridPlan> => {
-    const regions: GridPlan["regions"] = [];
+    const latest: (GridPlan["regions"][number] & { day: string })[] = [];
     for (const region of config.regions) {
       const { value: target, ms } = await timed(`resolving ${region.id}`, () => resolveExtract(region.url));
       log(`${region.id}: ${count(target.size)} bytes at ${target.url} (found in ${seconds(ms)} s)`, "stage");
-      regions.push({ id: region.id, ...target });
+      const day = DATED.exec(target.url)?.[1];
+      if (!day) throw new Error(`${region.id}'s link answered with a file, not a redirect to a dated one, so its day isn't known (${target.url})`);
+      latest.push({ id: region.id, ...target, day });
     }
-    const days = [...new Set(regions.map((r) => DATED.exec(r.url)?.[1] ?? "undated"))];
-    if (days.length !== 1 || days[0] === "undated") {
-      throw new Error(`${config.source}'s extracts aren't all from one day (${regions.map((r) => `${r.id} ${DATED.exec(r.url)?.[1] ?? "undated"}`).join(", ")}): it may be making today's; run Grid again in a few hours`);
+    const common = latest.map((r) => r.day).sort()[0] as string;
+    const regions: GridPlan["regions"] = [];
+    for (const r of latest) {
+      if (r.day === common) {
+        regions.push({ id: r.id, url: r.url, size: r.size });
+        continue;
+      }
+      const older = r.url.replace(DATED, `-${common}.osm.pbf`);
+      log(`${r.id}: ${r.day}'s file is newer than another region's; using ${common}'s, the newest day every region has`, "stage");
+      try {
+        const target = await resolveExtract(older);
+        regions.push({ id: r.id, ...target });
+      } catch (error) {
+        throw new Error(`${config.source}'s extracts have no day every region has: ${r.id} has no file for ${common} (${(error as Error).message}); run Grid again in a few hours`, { cause: error });
+      }
     }
-    return { source: config.source, date: days[0] as string, regions };
+    return { source: config.source, date: common, regions };
   };
 
   /**
@@ -386,12 +413,19 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   const download = async (id: string, url: string, size: number, path: string) => {
     for (let tries = 1; ; tries++) {
       try {
-        await exec("curl", [...curl, "-C", "-", "--speed-limit", SPEED_LIMIT, "--speed-time", SPEED_TIME, "-o", path, url]);
+        await exec("curl", [...curl, "-S", "-C", "-", "--speed-limit", SPEED_LIMIT, "--speed-time", SPEED_TIME, "-o", path, url]);
         return;
       } catch (error) {
-        if (!(error instanceof ExecError) || !RESUMABLE.has(error.exitCode ?? -1) || tries >= DOWNLOAD_TRIES) throw error;
+        const exit = error instanceof ExecError ? error.exitCode : undefined;
+        const status = exit === 22 ? Number(/returned error: (\d{3})/.exec((error as Error).message)?.[1]) : undefined;
+        const passes = (exit !== undefined && RESUMABLE.has(exit)) || exit === RANGE_IGNORED || (status !== undefined && PASSING_STATUS(status));
+        if (!passes || tries >= DOWNLOAD_TRIES) throw error;
+        if (exit === RANGE_IGNORED) await rm(path, { force: true });
         const got = await stat(path).then((s) => s.size, () => 0);
-        log(`${id}: the download broke off at ${count(got)} of ${count(size)} bytes (curl exit ${error.exitCode}, try ${tries} of ${DOWNLOAD_TRIES}); resuming`, "stage");
+        const wait = TRY_WAITS_MS[tries - 1] ?? TRY_WAITS_MS.at(-1)!;
+        const why = status ? `HTTP ${status}` : `curl exit ${exit}`;
+        log(`${id}: the download broke off at ${count(got)} of ${count(size)} bytes (${why}, try ${tries} of ${DOWNLOAD_TRIES}); resuming in ${seconds(wait)} s`, "stage");
+        await sleep(wait);
       }
     }
   };
@@ -592,6 +626,8 @@ export function parsePlan(text: string, config: GridConfig): GridPlan {
   for (const r of plan.regions) {
     checkExtractUrl(r.url);
     if (DATED.exec(r.url)?.[1] !== plan.date) throw bad(`has ${r.id} from another day`);
+    const own = config.regions.find((c) => c.id === r.id)?.url.replace("-latest.osm.pbf", `-${plan.date}.osm.pbf`);
+    if (r.url !== own) throw bad(`'s ${r.id}'s address isn't its region's`);
     if (!Number.isSafeInteger(r.size) || r.size <= 0) throw bad(`has no size for ${r.id}`);
   }
   return plan;

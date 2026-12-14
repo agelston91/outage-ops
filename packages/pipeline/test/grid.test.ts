@@ -154,6 +154,8 @@ type FakeOptions = {
   slow?: (step: "download" | "tippecanoe") => Promise<void>;
   /** This try of this extract's download breaks off (curl exit 18), after a few more bytes. */
   drops?: (url: string, n: number) => boolean;
+  /** This try of this extract's download fails with this curl exit and message, after a few more bytes. */
+  curlFails?: (url: string, n: number) => { exit: number; say: string } | undefined;
   /** What tippecanoe writes to stderr, line by line. */
   tippecanoeSays?: string[];
 };
@@ -198,11 +200,12 @@ function fakeTools(opts: FakeOptions): Fake {
       const n = (downloads.get(url) ?? 0) + 1;
       downloads.set(url, n);
       const body = `extract of ${url}`;
-      if (opts.drops?.(url, n)) {
+      const fails = opts.curlFails?.(url, n) ?? (opts.drops?.(url, n) ? { exit: 18, say: "transfer closed with outstanding read data remaining" } : undefined);
+      if (fails) {
         // curl -C - goes on from what is there; without it, a try starts again.
         const have = args.includes("-C") && existsSync(out(args)) ? readFileSync(out(args), "utf8").length : 0;
         writeFileSync(out(args), body.slice(0, have + 3));
-        throw new ExecError("curl -fsSL failed: curl: (18) transfer closed with outstanding read data remaining", 18);
+        throw new ExecError(`curl -fsSL failed: curl: (${fails.exit}) ${fails.say}`, fails.exit);
       }
       writeFileSync(out(args), body);
       if (opts.downloadExit !== undefined) throw new ExecError("curl -fsSL failed: curl: (23) Failure writing output to destination", opts.downloadExit);
@@ -241,6 +244,11 @@ function setup() {
   return { workDir: join(root, "work"), outDir: join(root, "out") };
 }
 const plenty = async () => 100 * 1024 ** 3;
+/** A sleep that only notes how long it was asked for. */
+const naps = () => {
+  const asked: number[] = [];
+  return { asked, sleep: async (ms: number) => void asked.push(ms) };
+};
 
 const GF = "https://download.geofabrik.de/north-america";
 test("buildGrid resolves every region's dated file first, then takes the regions one at a time over https", async () => {
@@ -318,11 +326,24 @@ test("a redirect with no Location, a redirect loop and a 404 each stop the build
   }
 });
 
-test("the plan stops a build whose extracts aren't all from one day: Geofabrik may be making today's", async () => {
+test("regions whose -latest is a day ahead use the newest day every region has, Geofabrik keeping a week of them", async () => {
   const dirs = setup();
-  const fake = fakeTools({ workDir: dirs.workDir, redirect: (url) => dated(url).replace(url.includes("canada") ? "261203" : "@", "261204") });
-  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /aren't all from one day \(us-west 261203, canada 261204\)/);
-  assert.equal(fake.events.some((e) => e.startsWith("download")), false);
+  // Geofabrik is part way through 4 December's: us-west has moved on, canada hasn't.
+  const fake = fakeTools({ workDir: dirs.workDir, redirect: (url) => dated(url).replace(url.includes("us-west") ? "261203" : "@", "261204") });
+  const { lines, log } = logger();
+  const plan = await planGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
+  assert.deepEqual([plan.date, plan.regions.map((r) => r.url)], ["261203", [`${GF}/us-west/us-west-261203.osm.pbf`, `${GF}/canada/canada-261203.osm.pbf`]]);
+  assert.ok(stages(lines).includes("us-west: 261204's file is newer than another region's; using 261203's, the newest day every region has"), stages(lines).join("\n"));
+});
+
+test("the plan fails when no day is common to every region, or a -latest link names no day", async () => {
+  const gone = setup();
+  const head404 = (url: string) => (url.endsWith("us-west-261203.osm.pbf") ? `${head("404 Not Found", ["Content-Length: 9"])}\n404 ` : undefined);
+  let fake = fakeTools({ workDir: gone.workDir, redirect: (url) => dated(url).replace(url.includes("us-west") ? "261203" : "@", "261204"), head: head404 });
+  await assert.rejects(planGrid({ config: TEST_CONFIG, ...gone, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /no day every region has: us-west has no file for 261203 \(the HEAD request answered 404\)/);
+  const undated = setup();
+  fake = fakeTools({ workDir: undated.workDir, head: (url) => (url.endsWith("canada-latest.osm.pbf") ? "HTTP/1.1 200 OK\r\nContent-Length: 1000\r\n\r\n\n200 " : undefined) });
+  await assert.rejects(planGrid({ config: TEST_CONFIG, ...undated, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /canada's link answered with a file, not a redirect to a dated one, so its day isn't known/);
 });
 
 test("a disk that fills during the download (curl exit 23) stops the build", async () => {
@@ -352,7 +373,9 @@ test("a download that breaks off is resumed where it stopped, with curl -C -, th
   const dirs = setup();
   const fake = fakeTools({ workDir: dirs.workDir, drops: (url, n) => url.includes("us-west") && n <= 2 });
   const { lines, log } = logger();
-  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
+  const { asked, sleep } = naps();
+  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log, sleep });
+  assert.deepEqual(asked, [30_000, 60_000], "a wait before each new try");
   const tries = fake.calls.filter(([c, a]) => c === "curl" && a.includes("-o") && a.at(-1)!.includes("us-west"));
   assert.equal(tries.length, 3);
   for (const [, a] of tries) {
@@ -362,19 +385,49 @@ test("a download that breaks off is resumed where it stopped, with curl -C -, th
     assert.equal(a.at(-1), `${GF}/us-west/us-west-261203.osm.pbf`);
   }
   assert.equal(manifest.extracts[0]!.md5, md5(`extract of ${GF}/us-west/us-west-261203.osm.pbf`), "the resumed file is whole");
-  assert.ok(stages(lines).includes("us-west: the download broke off at 6 of 1,000 bytes (curl exit 18, try 2 of 5); resuming"), stages(lines).join("\n"));
+  assert.ok(stages(lines).includes("us-west: the download broke off at 6 of 1,000 bytes (curl exit 18, try 2 of 5); resuming in N s"), stages(lines).join("\n"));
 });
 
-test("a download is tried at most DOWNLOAD_TRIES times, and an HTTP error isn't tried again", async () => {
+test("a download is tried at most DOWNLOAD_TRIES times, waiting longer each time; a 404 or 416 isn't tried again", { timeout: 20_000 }, async () => {
   const always = setup();
   let fake = fakeTools({ workDir: always.workDir, drops: (url) => url.includes("us-west") });
-  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...always, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /the extract: curl -fsSL failed: curl: \(18\)/);
+  const { asked, sleep } = naps();
+  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...always, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep }), /the extract: curl -fsSL failed: curl: \(18\)/);
   assert.equal(fake.events.filter((e) => e.startsWith(`download ${GF}/us-west/`)).length, DOWNLOAD_TRIES);
   assert.equal(DOWNLOAD_TRIES, 5);
+  assert.deepEqual(asked, [30_000, 60_000, 120_000, 240_000]);
+  assert.deepEqual(readdirSync(always.workDir).filter((f) => f.endsWith("-extract.osm.pbf")), [], "no partial file left");
+  for (const status of ["404 Not Found", "416 Range Not Satisfiable"]) {
+    const dirs = setup();
+    fake = fakeTools({ workDir: dirs.workDir, curlFails: () => ({ exit: 22, say: `The requested URL returned error: ${status.slice(0, 3)}` }) });
+    await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep }), /the extract/);
+    assert.equal(fake.events.filter((e) => e.startsWith("download")).length, 1, status);
+  }
+});
+
+test("a connection reset (exit 56), a refused connection, a dropped DNS lookup and a 429, 503 or 408 are resumed; a server ignoring Range starts again", async () => {
+  const cases: [number, string][] = [
+    [56, "Recv failure: Connection reset by peer"],
+    [7, "Failed to connect to download.geofabrik.de port 443"],
+    [6, "Could not resolve host: download.geofabrik.de"],
+    [35, "TLS connect error"],
+    [92, "HTTP/2 stream 1 was not closed cleanly"],
+    [22, "The requested URL returned error: 429"],
+    [22, "The requested URL returned error: 503"],
+    [22, "The requested URL returned error: 408"],
+  ];
+  for (const [exit, say] of cases) {
+    const dirs = setup();
+    const fake = fakeTools({ workDir: dirs.workDir, curlFails: (url, n) => (url.includes("us-west") && n === 1 ? { exit, say } : undefined) });
+    const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+    assert.equal(manifest.extracts[0]!.md5, md5(`extract of ${GF}/us-west/us-west-261203.osm.pbf`), say);
+    assert.equal(fake.events.filter((e) => e.startsWith(`download ${GF}/us-west/`)).length, 2, say);
+  }
+  // Exit 33: the server ignored the range, so what is there can't be added to; it is deleted, and the next try starts at 0.
   const dirs = setup();
-  fake = fakeTools({ workDir: dirs.workDir, downloadExit: 22 });
-  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /the extract/);
-  assert.equal(fake.events.filter((e) => e.startsWith("download")).length, 1);
+  const fake = fakeTools({ workDir: dirs.workDir, curlFails: (url, n) => (url.includes("us-west") && n === 1 ? { exit: 33, say: "HTTP server doesn't seem to support byte ranges. Cannot resume." } : undefined) });
+  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+  assert.equal(manifest.extracts[0]!.md5, md5(`extract of ${GF}/us-west/us-west-261203.osm.pbf`));
 });
 
 test("an osmium failure after a good download stops the build", async () => {
@@ -462,11 +515,14 @@ test("the assembly refuses a missing region, and a region from another day, sour
   await assert.rejects(assembleGrid({ ...base, ...setup(), plan, regionsDir }), /no result for canada: their jobs failed or didn't run/);
   const result = JSON.parse(readFileSync(join(regionsDir, "us-west.json"), "utf8"));
   writeFileSync(join(regionsDir, "canada.osm.pbf"), "filtered");
-  for (const wrong of [{ date: "261202" }, { source: "OpenStreetMap France" }, { url: `${GF}/canada/canada-261202.osm.pbf` }]) {
+  for (const wrong of [{ date: "261202" }, { source: "OpenStreetMap France" }, { url: `${GF}/canada/canada-261202.osm.pbf` }, { md5: "not-a-checksum" }, { timestamp: "2026-12-03" }]) {
     writeFileSync(join(regionsDir, "canada.json"), JSON.stringify({ ...result, id: "canada", url: plan.regions[1]!.url, ...wrong }));
     await assert.rejects(assembleGrid({ ...base, ...setup(), plan, regionsDir }), /canada: not from the plan's Geofabrik extracts of 261203/, JSON.stringify(wrong));
   }
   await assert.rejects(buildRegion({ ...base, ...setup(), id: "mexico", plan }), /the plan has no region mexico/);
+  const work = setup();
+  await assert.rejects(assembleGrid({ ...base, ...work, outDir: regionsDir, plan, regionsDir }), /can't hold the regions' files/);
+  assert.ok(existsSync(join(regionsDir, "us-west.json")), "nothing emptied");
 });
 
 test("parsePlan refuses a plan that isn't the config's, or mixes days", () => {
@@ -476,6 +532,9 @@ test("parsePlan refuses a plan that isn't the config's, or mixes days", () => {
   assert.throws(() => parsePlan(JSON.stringify({ ...plan, regions: plan.regions.slice(1) }), TEST_CONFIG), /doesn't list/);
   assert.throws(() => parsePlan(JSON.stringify({ ...plan, date: "261204" }), TEST_CONFIG), /from another day/);
   assert.throws(() => parsePlan(JSON.stringify({ ...plan, regions: plan.regions.map((r) => ({ ...r, url: "https://example.com/x-261203.osm.pbf" })) }), TEST_CONFIG), /only OpenStreetMap extracts/);
+  const swapped = plan.regions.map((r, k) => ({ ...r, url: plan.regions[1 - k]!.url }));
+  assert.throws(() => parsePlan(JSON.stringify({ ...plan, regions: swapped }), TEST_CONFIG), /us-west's address isn't its region's/);
+  assert.throws(() => parsePlan(JSON.stringify({ ...plan, regions: plan.regions.map((r) => ({ ...r, size: 0 })) }), TEST_CONFIG), /no size for us-west/);
 });
 
 test("the command's grid.yml steps: --make-plan writes the plan; --region and --assemble read it", async () => {

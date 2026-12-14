@@ -8,8 +8,10 @@ name: Grid
 # It commits nothing and calls no model.
 on:
   schedule:
-    # 01:47 UTC on the 3rd of January, April, July and October: off the hour, when runners are less busy.
-    - cron: "47 1 3 1,4,7,10 *"
+    # 09:47 UTC on the 3rd of January, April, July and October: off the hour, and well after Geofabrik makes its files
+    # (one region at a time, about 23:00 to 02:00 UTC), which a late schedule can't reach. The plan copes with a
+    # region a day ahead all the same.
+    - cron: "47 9 3 1,4,7,10 *"
   workflow_dispatch:
 
 permissions:

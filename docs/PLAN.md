@@ -1132,7 +1132,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - `readFeatures(file: string): AsyncIterable<OsmFeature>`: streams osmium's GeoJSON lines and strips a leading RS (0x1E)
 - `checkExtractUrl(url: string): void`: throws "only OpenStreetMap extracts" unless the URL uses https, is on a host in `OSM_HOSTS` (`download.geofabrik.de` only, since 13 December 2026) and ends in `.osm.pbf`
 - `buildGrid(opts: { config: GridConfig; workDir: string; outDir: string; now: Date; from?: string; exec?: Exec; freeBytes?: (dir: string) => Promise<number> }): Promise<GridManifest>`:
-  - takes every region from one source: the first in `config.sources` whose downloads all pass
+  - takes every region from Geofabrik, `config.source`, with no fallback; the plan resolves every region's dated file first, all of one day (a region a day ahead takes the newest day every region has)
   - for each region, one at a time:
     - checks that the free disk is at least the extract's size (from a HEAD request made with `curl` through `exec`, so the tests fake it) plus 1 GB
     - downloads `<url>.md5` and then the extract with `curl`, sending the project's User-Agent
@@ -1170,7 +1170,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
   - the manifest names the source
   - wider coverage waits until the first file's size is known
 - Tiles carry only `kind` and `kv`: no names, operators, refs or ids, and no towers, poles or generators.
-- grid.yml runs on `47 1 3 1,4,7,10 *` (off the hour) and by hand, with `concurrency: grid`. Like intake.yml, the jobs that run npm code have `contents: read` and `persist-credentials: false` (changed on 13 December 2026, after Grid #2 spent 14,337 of its 15,046 s downloading):
+- grid.yml runs on `47 9 3 1,4,7,10 *` (off the hour, and after Geofabrik makes its files, about 23:00 to 02:00 UTC; it was `47 1` until 13 December 2026) and by hand, with `concurrency: grid`. Like intake.yml, the jobs that run npm code have `contents: read` and `persist-credentials: false` (changed on 13 December 2026, after Grid #2 spent 14,337 of its 15,046 s downloading):
   - `plan` resolves every region's dated extract once and uploads the plan;
   - `region`, a matrix over the plan's regions with `fail-fast: false` and `max-parallel: 1` (one download at a time, as before, in no promised order), runs one region with 330 minutes of its own and uploads its filtered file and result; "Re-run failed jobs" runs a failed region again with the same plan;
   - `build` (`ubuntu-26.04`) installs the tools from apt, checks that every region is there from the plan's day, merges and tiles them (`exec node …/grid/build.ts`, so that GitHub's stop signal reaches it and it posts its last timing notice), and uploads the PMTiles, the filtered `.osm.pbf` and the manifest as an artifact at compression level 0.
@@ -1213,7 +1213,7 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 **Types:**
 
-- `GridConfig = { sources: { name: string; regions: { id: string; url: string }[] }[]; maxzoom: number; lowMinzoom: number; kinds: GridKind[]; maxBytes: number }`. Defaults: maxzoom 13, lowMinzoom 10, all five kinds.
+- `GridConfig = { source: string; regions: { id: string; url: string }[]; maxzoom: number; lowMinzoom: number; kinds: GridKind[]; maxBytes: number }`. Defaults: maxzoom 13, lowMinzoom 10, all five kinds.
 - `GridKind = 'line' | 'minor_line' | 'cable' | 'substation' | 'plant'`
 - `OsmFeature`: a GeoJSON feature as osmium exports it, with its tags as properties
 - `GridFeature`: a GeoJSON feature with properties `{ kind: GridKind; kv?: number }` and `tippecanoe: { minzoom: number }`
