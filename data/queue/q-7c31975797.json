@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://eaglenews.org/36523/news/brief-fpl-power-outage-affects-fgcu-campus",
+      "published": "2026-12-14T22:06:48Z",
+      "publisher": "eaglenews.org",
+      "title": "BRIEF: FPL power outage affects FGCU campus - Eagle Media",
+      "title_en": null,
+      "url": "https://eaglenews.org/36523/news/brief-fpl-power-outage-affects-fgcu-campus/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-15T14:15:24Z",
+  "extraction": {
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": 3385,
+    "date": "2026-12-09",
+    "date_basis": "text",
+    "duration_min": 40,
+    "evidence": [
+      "an outage that affected 3,385 customers in the Lee county area",
+      "The outage lasted from about 10:20 p.m. to 11 p.m.",
+      "the outage was due to an equipment issue"
+    ],
+    "evidence_en": {
+      "The outage lasted from about 10:20 p.m. to 11 p.m.": null,
+      "an outage that affected 3,385 customers in the Lee county area": null,
+      "the outage was due to an equipment issue": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fort Myers",
+      "country": "US",
+      "region": "FL"
+    },
+    "targets": [
+      "university"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4155995,
+        "lat": 26.62168,
+        "lon": -81.84059,
+        "name": "Fort Myers",
+        "population": 74013,
+        "region": "Florida"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4155995,
+      "lat": 26.62168,
+      "lon": -81.84059,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7c31975797"
+}

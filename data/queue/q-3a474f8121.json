@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.tapinto.net/towns/berkeley-heights/sections/police-and-fire/articles/transformer-failure-on-locust-avenue-causes-widespread-power-outage-in-berkeley-heights",
+      "published": "2026-12-15T00:30:22Z",
+      "publisher": "tapinto.net",
+      "title": "Transformer Failure on Locust Avenue Causes Widespread Power Outage in Berkeley Heights",
+      "title_en": null,
+      "url": "https://www.tapinto.net/towns/berkeley-heights/sections/police-and-fire/articles/transformer-failure-on-locust-avenue-causes-widespread-power-outage-in-berkeley-heights",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-15T14:15:24Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-15",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Transformer Failure on Locust Avenue Causes Widespread Power Outage in Berkeley Heights"
+    ],
+    "evidence_en": {
+      "Transformer Failure on Locust Avenue Causes Widespread Power Outage in Berkeley Heights": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Berkeley Heights",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5095617,
+        "lat": 40.68343,
+        "lon": -74.44265,
+        "name": "Berkeley Heights",
+        "population": 14179,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5095617,
+      "lat": 40.68343,
+      "lon": -74.44265,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3a474f8121"
+}

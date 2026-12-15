@@ -1,0 +1,80 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ground.news/article/bird-knocks-out-power-to-thousands-of-bc-hydro-customers-in-esquimalt",
+      "published": "2026-12-14T06:18:10Z",
+      "publisher": "ground.news",
+      "title": "Bird knocks out power to thousands of BC Hydro customers in Esquimalt - Ground News",
+      "title_en": null,
+      "url": "https://ground.news/article/bird-knocks-out-power-to-thousands-of-bc-hydro-customers-in-esquimalt",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cheknews.ca/bird-knocks-out-power-to-thousands-of-bc-hydro-customers-in-esquimalt-1368908",
+      "published": "2026-12-14T16:07:09Z",
+      "publisher": "cheknews.ca",
+      "title": "Bird knocks out power to thousands of BC Hydro customers in Esquimalt - CHEK News",
+      "title_en": null,
+      "url": "https://cheknews.ca/bird-knocks-out-power-to-thousands-of-bc-hydro-customers-in-esquimalt-1368908/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-15T14:15:24Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": 2200,
+    "date": "2026-12-13",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "More than 2,200 BC Hydro customers are without power in Esquimalt Sunday morning",
+      "Bird knocks out power to thousands of BC Hydro customers in Esquimalt"
+    ],
+    "evidence_en": {
+      "Bird knocks out power to thousands of BC Hydro customers in Esquimalt": null,
+      "More than 2,200 BC Hydro customers are without power in Esquimalt Sunday morning": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Esquimalt",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5949512,
+        "lat": 48.43569,
+        "lon": -123.41174,
+        "name": "Esquimalt",
+        "population": 17655,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5949512,
+      "lat": 48.43569,
+      "lon": -123.41174,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-535a8b4603"
+}

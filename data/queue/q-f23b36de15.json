@@ -1,0 +1,63 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wect.com/2026/12/14/customers-experiencing-power-outages-across-southeastern-nc",
+      "published": "2026-12-14T19:01:05Z",
+      "publisher": "wect.com",
+      "title": "Storm leaves thousands without power in southeastern North Carolina - WECT",
+      "title_en": null,
+      "url": "https://www.wect.com/2026/12/14/customers-experiencing-power-outages-across-southeastern-nc/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-15T14:15:24Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 2000,
+    "date": "2026-12-14",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "around 2000 customers are without power across New Hanover County",
+      "Many customers across southeastern North Carolina are without power after a strong storm"
+    ],
+    "evidence_en": {
+      "Many customers across southeastern North Carolina are without power after a strong storm": null,
+      "around 2000 customers are without power across New Hanover County": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4460243,
+      "lat": 35.22709,
+      "lon": -80.84313,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f23b36de15"
+}

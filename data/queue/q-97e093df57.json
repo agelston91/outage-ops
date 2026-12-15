@@ -8,26 +8,71 @@
       "title_en": null,
       "url": "https://www.ocalagazette.com/marion-schools-close-as-storms-bring-tornado-watch-and-outages/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.tampabay28.com/news/region-citrus-hernando/downed-trees-power-lines-force-road-closures-across-citrus-county",
+      "published": "2026-12-14T19:27:36Z",
+      "publisher": "tampabay28.com",
+      "title": "Storms leave thousands without power, close roads across Citrus County - Tampa Bay 28",
+      "title_en": null,
+      "url": "https://www.tampabay28.com/news/region-citrus-hernando/downed-trees-power-lines-force-road-closures-across-citrus-county",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wfla.com/video/tornado-warnings-strong-winds-thousands-of-outages-flooding-in-hernando-co/12462398",
+      "published": "2026-12-14T23:24:23Z",
+      "publisher": "wfla.com",
+      "title": "Tornado warnings, strong winds, thousands of outages, flooding in Hernando Co. - WFLA",
+      "title_en": null,
+      "url": "https://www.wfla.com/video/tornado-warnings-strong-winds-thousands-of-outages-flooding-in-hernando-co/12462398/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/videos/tornado-warnings-strong-winds-thousands-225931222.html",
+      "published": "2026-12-14T23:42:38Z",
+      "publisher": "yahoo.com",
+      "title": "Tornado warnings, strong winds, thousands of outages, flooding in Hernando Co. - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/videos/tornado-warnings-strong-winds-thousands-225931222.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wfla.com/news/local-news/hernando-county/tornado-warnings-strong-winds-thousands-of-outages-flooding-in-hernando-co",
+      "published": "2026-12-15T00:15:58Z",
+      "publisher": "wfla.com",
+      "title": "Tornado warnings, strong winds, thousands of outages, flooding in Hernando County",
+      "title_en": null,
+      "url": "https://www.wfla.com/news/local-news/hernando-county/tornado-warnings-strong-winds-thousands-of-outages-flooding-in-hernando-co/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/tornado-warnings-strong-winds-thousands-000618164.html",
+      "published": "2026-12-15T00:56:34Z",
+      "publisher": "yahoo.com",
+      "title": "Tornado warnings, strong winds, thousands of outages, flooding in Hernando County",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/tornado-warnings-strong-winds-thousands-000618164.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-14T14:37:49Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.8,
+    "confidence": 0.9,
     "customers": 15200,
     "date": "2026-12-14",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "more than 15,000 homes and businesses were without power",
-      "roughly 15,200 customers in Marion County had no power",
-      "Marion County Public Schools canceled classes Monday as heavy rain and storms moved through…"
+      "Thousands of customers are without power in Citrus County after heavy rain and strong…",
+      "As of 1:30 p.m. ET, 4,710 customers are without electricity",
+      "storms that have caused flash flooding and power outages across the county"
     ],
     "evidence_en": {
-      "Marion County Public Schools canceled classes Monday as heavy rain and storms moved through…": null,
-      "more than 15,000 homes and businesses were without power": null,
-      "roughly 15,200 customers in Marion County had no power": null
+      "As of 1:30 p.m. ET, 4,710 customers are without electricity": null,
+      "Thousands of customers are without power in Citrus County after heavy rain and strong…": null,
+      "storms that have caused flash flooding and power outages across the county": null
     },
     "fire": false,
     "is_power_outage": true,

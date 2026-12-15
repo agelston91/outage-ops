@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.erienewsnow.com/news/transformer-fire-leaves-multiple-girard-businesses-without-power/article_4904ee9a-e9a7-4aa4-86f9-e8802bad02fa.html",
+      "published": "2026-12-14T21:23:48Z",
+      "publisher": "erienewsnow.com",
+      "title": "Transformer Fire Leaves Multiple Girard Businesses Without Power - Erie News Now",
+      "title_en": null,
+      "url": "https://www.erienewsnow.com/news/transformer-fire-leaves-multiple-girard-businesses-without-power/article_4904ee9a-e9a7-4aa4-86f9-e8802bad02fa.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-15T14:15:24Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.95,
+    "customers": null,
+    "date": "2026-12-14",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "A transformer fire near the Dairy Queen in Girard has left several businesses without…",
+      "The outage is affecting multiple businesses in the area, including Dairy Queen, Giant Eagle,…"
+    ],
+    "evidence_en": {
+      "A transformer fire near the Dairy Queen in Girard has left several businesses without…": null,
+      "The outage is affecting multiple businesses in the area, including Dairy Queen, Giant Eagle,…": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Girard",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": [
+      "business",
+      "retail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5191161,
+        "lat": 42.00033,
+        "lon": -80.31812,
+        "name": "Girard",
+        "population": 3023,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5191161,
+      "lat": 42.00033,
+      "lon": -80.31812,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fb17f4d87c"
+}

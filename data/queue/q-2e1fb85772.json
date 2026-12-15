@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://hoodline.com/2026/12/tomball-storms-knock-out-power-to-4-600-plus-as-crews-race-to-fix-downed-lines/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/tomball-isd-open-centerpoint-repairs-135954347.html",
+      "published": "2026-12-14T23:05:29Z",
+      "publisher": "yahoo.com",
+      "title": "Houston storm leaves thousands in Tomball without power, Christmas market vendors with losses",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/tomball-isd-open-centerpoint-repairs-135954347.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-14T14:37:49Z",
@@ -37,7 +46,9 @@
       "country": "US",
       "region": "TX"
     },
-    "targets": []
+    "targets": [
+      "school"
+    ]
   },
   "extractors": [
     {

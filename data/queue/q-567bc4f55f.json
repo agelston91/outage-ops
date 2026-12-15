@@ -1,0 +1,51 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kansas.com/news/nation-world/world/article318543936.html",
+      "published": "2026-12-14T12:02:12Z",
+      "publisher": "kansas.com",
+      "title": "Desperate for electricity, Venezuelans hope barges will ease power cuts | Wichita Eagle",
+      "title_en": null,
+      "url": "https://www.kansas.com/news/nation-world/world/article318543936.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-15T14:15:24Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-14",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Desperate for electricity, Venezuelans hope barges will ease power cuts"
+    ],
+    "evidence_en": {
+      "Desperate for electricity, Venezuelans hope barges will ease power cuts": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:VE",
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-567bc4f55f"
+}
