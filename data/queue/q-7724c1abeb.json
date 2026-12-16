@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://yoursaintjohn.ca/strong-winds-cause-widespread-outages-in-southwestern-n-b",
+      "published": "2026-12-15T15:33:42Z",
+      "publisher": "yoursaintjohn.ca",
+      "title": "Strong winds cause widespread outages in southwestern N.B. - Your Saint John",
+      "title_en": null,
+      "url": "https://yoursaintjohn.ca/strong-winds-cause-widespread-outages-in-southwestern-n-b/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T08:44:36Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 2000,
+    "date": "2026-12-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "more than 2,000 customers were without power after strong winds caused scattered outages",
+      "outages continue to affect 903 customers in Fredericton"
+    ],
+    "evidence_en": {
+      "more than 2,000 customers were without power after strong winds caused scattered outages": null,
+      "outages continue to affect 903 customers in Fredericton": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fredericton",
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5957776,
+        "lat": 45.94541,
+        "lon": -66.66558,
+        "name": "Fredericton",
+        "population": 63116,
+        "region": "New Brunswick"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5957776,
+      "lat": 45.94541,
+      "lon": -66.66558,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7724c1abeb"
+}

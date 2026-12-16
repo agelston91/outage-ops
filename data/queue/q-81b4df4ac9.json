@@ -26,6 +26,15 @@
       "title_en": null,
       "url": "https://www.youtube.com/watch?v=2OFRM0i2zzo",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/canada/newfoundland-and-labrador/article/ive-never-seen-anything-like-it-storm-devastates-nl-islands-power-grid",
+      "published": "2026-12-15T13:29:50Z",
+      "publisher": "ctvnews.ca",
+      "title": "'I've never seen anything like it': Storm devastates N.L. island's power grid - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/canada/newfoundland-and-labrador/article/ive-never-seen-anything-like-it-storm-devastates-nl-islands-power-grid/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-15T14:15:24Z",
@@ -39,11 +48,13 @@
     "duration_min": null,
     "evidence": [
       "Hundreds still without power after storm ravages N.L.'s Fogo Island",
-      "'Stay off the roads,' warns N.L. mayor, amid winter storm power outage"
+      "'Stay off the roads,' warns N.L. mayor, amid winter storm power outage",
+      "Storm devastates N.L. island's power grid"
     ],
     "evidence_en": {
       "'Stay off the roads,' warns N.L. mayor, amid winter storm power outage": null,
-      "Hundreds still without power after storm ravages N.L.'s Fogo Island": null
+      "Hundreds still without power after storm ravages N.L.'s Fogo Island": null,
+      "Storm devastates N.L. island's power grid": null
     },
     "fire": false,
     "is_power_outage": true,

@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://halifax.citynews.ca/2026/12/15/smattering-of-power-outages-across-nova-scotia-from-90-km-h-winds",
+      "published": "2026-12-15T15:49:04Z",
+      "publisher": "halifax.citynews.ca",
+      "title": "Smattering of power outages across Nova Scotia from 90 km/h winds - CityNews Halifax",
+      "title_en": null,
+      "url": "https://halifax.citynews.ca/2026/12/15/smattering-of-power-outages-across-nova-scotia-from-90-km-h-winds/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://arabcanadanews.ca/en/article/power-outage-in-nova-scotia-due-to-gale-force-winds-reaching-speeds-of-up-to-90-kmh",
+      "published": "2026-12-15T16:05:53Z",
+      "publisher": "arabcanadanews.ca",
+      "title": "Power outage in Nova Scotia due to gale-force winds reaching speeds of up to 90 km/h",
+      "title_en": null,
+      "url": "https://arabcanadanews.ca/en/article/power-outage-in-nova-scotia-due-to-gale-force-winds-reaching-speeds-of-up-to-90-kmh",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://yourhalifaxnow.ca/power-outages-begin-as-rain-wind-slams-province",
+      "published": "2026-12-15T16:48:35Z",
+      "publisher": "yourhalifaxnow.ca",
+      "title": "More than 10K without power as rain, wind slams province - Your Halifax Now",
+      "title_en": null,
+      "url": "https://yourhalifaxnow.ca/power-outages-begin-as-rain-wind-slams-province/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T08:44:36Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 13000,
+    "date": "2026-12-15",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "the number of affected subscribers peaked at about 10,405 on Tuesday morning",
+      "Nova Scotia Power teams continue to handle faults and restore electricity to affected areas",
+      "The strong winds and heavy rains caused power outages in various areas of Nova…"
+    ],
+    "evidence_en": {
+      "Nova Scotia Power teams continue to handle faults and restore electricity to affected areas": null,
+      "The strong winds and heavy rains caused power outages in various areas of Nova…": null,
+      "the number of affected subscribers peaked at about 10,405 on Tuesday morning": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6324729,
+      "lat": 44.64269,
+      "lon": -63.57688,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e302065e65"
+}

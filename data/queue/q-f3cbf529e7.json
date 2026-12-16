@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.facebook.com/Boston25News/posts/thousands-woke-up-without-power-across-massachusetts-after-powerful-overnight-wi/1672952421533084",
+      "published": "2026-12-15T13:14:57Z",
+      "publisher": "facebook.com",
+      "title": "Thousands woke up without power across Massachusetts after powerful overnight winds ...",
+      "title_en": null,
+      "url": "https://www.facebook.com/Boston25News/posts/thousands-woke-up-without-power-across-massachusetts-after-powerful-overnight-wi/1672952421533084/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T08:44:36Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-15",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands woke up without power across Massachusetts after powerful overnight winds"
+    ],
+    "evidence_en": {
+      "Thousands woke up without power across Massachusetts after powerful overnight winds": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4930956,
+      "lat": 42.35843,
+      "lon": -71.05977,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f3cbf529e7"
+}

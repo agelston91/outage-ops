@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.erienewsnow.com/news/transformer-fire-leaves-multiple-girard-businesses-without-power/article_4904ee9a-e9a7-4aa4-86f9-e8802bad02fa.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.erienewsnow.com/transformer-fire-leaves-multiple-girard-businesses-without-power/video_b2f4d423-2c5d-4683-ae75-f70be47e9ddb.html",
+      "published": "2026-12-15T16:15:55Z",
+      "publisher": "erienewsnow.com",
+      "title": "Transformer Fire Leaves Multiple Girard Businesses Without Power | | erienewsnow.com",
+      "title_en": null,
+      "url": "https://www.erienewsnow.com/transformer-fire-leaves-multiple-girard-businesses-without-power/video_b2f4d423-2c5d-4683-ae75-f70be47e9ddb.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-15T14:15:24Z",
@@ -21,11 +30,13 @@
     "duration_min": null,
     "evidence": [
       "A transformer fire near the Dairy Queen in Girard has left several businesses without…",
-      "The outage is affecting multiple businesses in the area, including Dairy Queen, Giant Eagle,…"
+      "The outage is affecting multiple businesses in the area, including Dairy Queen, Giant Eagle,…",
+      "Transformer Fire Leaves Multiple Girard Businesses Without Power"
     ],
     "evidence_en": {
       "A transformer fire near the Dairy Queen in Girard has left several businesses without…": null,
-      "The outage is affecting multiple businesses in the area, including Dairy Queen, Giant Eagle,…": null
+      "The outage is affecting multiple businesses in the area, including Dairy Queen, Giant Eagle,…": null,
+      "Transformer Fire Leaves Multiple Girard Businesses Without Power": null
     },
     "fire": true,
     "is_power_outage": true,
@@ -47,7 +58,9 @@
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
     }
   ],
-  "flags": [],
+  "flags": [
+    "text_not_story"
+  ],
   "geocode": {
     "candidates": [
       {

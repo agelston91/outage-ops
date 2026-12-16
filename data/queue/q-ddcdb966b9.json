@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://www.cbc.ca/lite/story/9.7461408",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.torontotoday.ca/local/environment-climate/toronto-islands-power-restored-20-hour-outage-13131918",
+      "published": "2026-12-15T13:16:39Z",
+      "publisher": "torontotoday.ca",
+      "title": "Power restored to Toronto Islands following nearly 20-hour outage - TorontoToday.ca",
+      "title_en": null,
+      "url": "https://www.torontotoday.ca/local/environment-climate/toronto-islands-power-restored-20-hour-outage-13131918",
+      "via": "rss"
     }
   ],
   "created": "2026-12-15T14:15:24Z",
@@ -28,10 +37,12 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Over 1000 customers without power on Toronto Islands, Bathurst Quay and Fort York area,…"
+      "Over 1000 customers without power on Toronto Islands, Bathurst Quay and Fort York area,…",
+      "Power restored to Toronto Islands following nearly 20-hour outage"
     ],
     "evidence_en": {
-      "Over 1000 customers without power on Toronto Islands, Bathurst Quay and Fort York area,…": null
+      "Over 1000 customers without power on Toronto Islands, Bathurst Quay and Fort York area,…": null,
+      "Power restored to Toronto Islands following nearly 20-hour outage": null
     },
     "fire": false,
     "is_power_outage": true,

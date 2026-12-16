@@ -1,0 +1,109 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newscentermaine.com/article/weather/severe-weather/thousands-without-power-across-maine-as-strong-winds-move-through/97-fa7d0765-13fa-4b8a-881c-590b504fc4dd",
+      "published": "2026-12-15T10:56:23Z",
+      "publisher": "newscentermaine.com",
+      "title": "Thousands without power across Maine as strong winds move through | newscentermaine.com",
+      "title_en": null,
+      "url": "https://www.newscentermaine.com/article/weather/severe-weather/thousands-without-power-across-maine-as-strong-winds-move-through/97-fa7d0765-13fa-4b8a-881c-590b504fc4dd",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wabi.tv/2026/12/15/strong-winds-cause-power-outages-parts-maine",
+      "published": "2026-12-15T11:25:07Z",
+      "publisher": "wabi.tv",
+      "title": "Strong winds cause power outages in parts of Maine - WABI",
+      "title_en": null,
+      "url": "https://www.wabi.tv/2026/12/15/strong-winds-cause-power-outages-parts-maine/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news-center-maine-524552/5071090238644-thousands-without-power-across-maine-as-strong-winds-move-through",
+      "published": "2026-12-15T11:56:47Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands without power across Maine as strong winds move through - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news-center-maine-524552/5071090238644-thousands-without-power-across-maine-as-strong-winds-move-through",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wmtw.com/article/cmp-crews-respond-to-14000-outages-as-strong-winds-and-rain-move-through-maine/74706134",
+      "published": "2026-12-15T13:17:29Z",
+      "publisher": "wmtw.com",
+      "title": "Tens of thousands lose power as strong winds and rain move through Maine - WMTW",
+      "title_en": null,
+      "url": "https://www.wmtw.com/article/cmp-crews-respond-to-14000-outages-as-strong-winds-and-rain-move-through-maine/74706134",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=1Tv6HmKRLbY",
+      "published": "2026-12-15T14:01:21Z",
+      "publisher": "youtube.com",
+      "title": "Tens of thousands lose power as strong winds and rain move through Maine - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=1Tv6HmKRLbY",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/thousands-without-power-across-maine-105429514.html",
+      "published": "2026-12-15T15:41:26Z",
+      "publisher": "yahoo.com",
+      "title": "Thousands without power across Maine as strong winds move through - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/thousands-without-power-across-maine-105429514.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T08:44:36Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 9800,
+    "date": "2026-12-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Central Maine Power reported about 6,800 customers without electricity as of Tuesday morning.",
+      "Versant Power reported approximately 3,000 outages",
+      "Thousands of Mainers are without power Tuesday morning after strong winds swept across the…"
+    ],
+    "evidence_en": {
+      "Central Maine Power reported about 6,800 customers without electricity as of Tuesday morning.": null,
+      "Thousands of Mainers are without power Tuesday morning after strong winds swept across the…": null,
+      "Versant Power reported approximately 3,000 outages": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4975802,
+      "lat": 43.65737,
+      "lon": -70.2589,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-01cec50285"
+}

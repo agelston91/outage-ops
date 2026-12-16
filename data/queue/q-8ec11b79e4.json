@@ -1,0 +1,54 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newagebd.net/post/country/305767/articlelist/31/todays-paper",
+      "published": "2026-12-15T02:56:24Z",
+      "publisher": "newagebd.net",
+      "title": "Substation fire cuts power to parts of Dhaka for hours - New Age",
+      "title_en": null,
+      "url": "https://www.newagebd.net/post/country/305767/articlelist/31/todays-paper",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T08:44:36Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-15",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Substation fire cuts power to parts of Dhaka for hours"
+    ],
+    "evidence_en": {
+      "Substation fire cuts power to parts of Dhaka for hours": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Dhaka"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:BD",
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-8ec11b79e4"
+}
