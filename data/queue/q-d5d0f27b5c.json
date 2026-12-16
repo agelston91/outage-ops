@@ -8,12 +8,21 @@
       "title_en": null,
       "url": "https://patch.com/california/san-diego/thousands-without-power-san-diegos-north-county",
       "via": "rss"
+    },
+    {
+      "canonical": "https://patch.com/california/escondido/thousands-without-power-escondido-surrounding-communities",
+      "published": "2026-12-15T20:54:03Z",
+      "publisher": "patch.com",
+      "title": "Thousands Without Power In Escondido, Surrounding Communities - Patch",
+      "title_en": null,
+      "url": "https://patch.com/california/escondido/thousands-without-power-escondido-surrounding-communities",
+      "via": "rss"
     }
   ],
   "created": "2026-12-16T08:44:36Z",
   "extraction": {
     "cause": "unknown",
-    "confidence": 0.93,
+    "confidence": 0.95,
     "customers": 2303,
     "date": "2026-12-15",
     "date_basis": "text",

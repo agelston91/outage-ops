@@ -53,6 +53,15 @@
       "title_en": null,
       "url": "https://www.yahoo.com/news/weather-news/articles/thousands-without-power-across-maine-105429514.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.wabi.tv/video/2026/12/15/rain-wind-leave-thousands-versant-customers-without-power",
+      "published": "2026-12-16T04:55:04Z",
+      "publisher": "wabi.tv",
+      "title": "Rain and wind leave thousands of Versant customers without power - WABI",
+      "title_en": null,
+      "url": "https://www.wabi.tv/video/2026/12/15/rain-wind-leave-thousands-versant-customers-without-power/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-16T08:44:36Z",
@@ -91,7 +100,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

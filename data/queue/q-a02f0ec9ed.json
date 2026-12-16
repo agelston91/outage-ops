@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://kval.com/news/local/gallery/midstate-electric-truck-hits-power-pole-crashes-into-property-in-la-pine-deschutes-county-oregon?photo=4",
+      "published": "2026-12-15T23:41:18Z",
+      "publisher": "kval.com",
+      "title": "Midstate Electric truck hits power pole, crashes into property in La Pine - KVAL",
+      "title_en": null,
+      "url": "https://kval.com/news/local/gallery/midstate-electric-truck-hits-power-pole-crashes-into-property-in-la-pine-deschutes-county-oregon?photo=4",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T21:17:38Z",
+  "extraction": {
+    "agent": "truck",
+    "cause": "vehicle",
+    "confidence": 0.55,
+    "customers": null,
+    "date": "2026-12-15",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Midstate Electric truck hits power pole, crashes into property in La Pine"
+    ],
+    "evidence_en": {
+      "Midstate Electric truck hits power pole, crashes into property in La Pine": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "La Pine",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only",
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5735549,
+        "lat": 43.6704,
+        "lon": -121.50364,
+        "name": "La Pine",
+        "population": 1777,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5735549,
+      "lat": 43.6704,
+      "lon": -121.50364,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a02f0ec9ed"
+}

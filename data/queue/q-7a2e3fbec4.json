@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/chester-pa/crime/36323_1797348223_jjbvvyvf-traffic-lights-out-after-transformer-fire",
+      "published": "2026-12-15T21:13:21Z",
+      "publisher": "newsbreak.com",
+      "title": "Traffic lights out after transformer fire, Chester PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/chester-pa/crime/36323_1797348223_jjbvvyvf-traffic-lights-out-after-transformer-fire",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T21:17:38Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Lights are out due to a transformer catching on fire.",
+      "a transformer fire caused the traffic lights to go out, creating a traffic hazard"
+    ],
+    "evidence_en": {
+      "Lights are out due to a transformer catching on fire.": null,
+      "a transformer fire caused the traffic lights to go out, creating a traffic hazard": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Chester",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4557137,
+        "lat": 39.84753,
+        "lon": -75.35785,
+        "name": "Chester",
+        "population": 34092,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4557137,
+      "lat": 39.84753,
+      "lon": -75.35785,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7a2e3fbec4"
+}

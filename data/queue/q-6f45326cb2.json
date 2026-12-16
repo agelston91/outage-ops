@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/edmonton/article/east-central-alberta-power-outage-affecting-more-than-2600-customers",
+      "published": "2026-12-15T21:17:47Z",
+      "publisher": "ctvnews.ca",
+      "title": "East-central Alberta power outage affecting more than 2600 customers - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/edmonton/article/east-central-alberta-power-outage-affecting-more-than-2600-customers/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T21:17:38Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": 2600,
+    "date": "2026-12-15",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "East-central Alberta power outage affecting more than 2600 customers"
+    ],
+    "evidence_en": {
+      "East-central Alberta power outage affecting more than 2600 customers": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "AB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5913490,
+      "lat": 51.05011,
+      "lon": -114.08529,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-6f45326cb2"
+}

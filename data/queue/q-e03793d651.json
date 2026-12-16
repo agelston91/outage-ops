@@ -8,19 +8,32 @@
       "title_en": null,
       "url": "https://www.cbc.ca/player/play/video/9.7462330",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ntv.ca/news/power-restored-to-change-islands-work-continues-on-fogo-island",
+      "published": "2026-12-15T23:35:59Z",
+      "publisher": "ntv.ca",
+      "title": "Power restored to Change Islands, work continues on Fogo Island - NTV",
+      "title_en": null,
+      "url": "https://ntv.ca/news/power-restored-to-change-islands-work-continues-on-fogo-island/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-16T08:44:36Z",
   "extraction": {
     "cause": "unknown",
     "confidence": 0.85,
+    "customers": null,
     "date": "2026-12-15",
     "date_basis": "published",
+    "duration_min": null,
     "evidence": [
-      "Fogo Island, N.L., power outage stretches into 4th day for some residents"
+      "Fogo Island, N.L., power outage stretches into 4th day for some residents",
+      "Power restored to Change Islands, work continues on Fogo Island"
     ],
     "evidence_en": {
-      "Fogo Island, N.L., power outage stretches into 4th day for some residents": null
+      "Fogo Island, N.L., power outage stretches into 4th day for some residents": null,
+      "Power restored to Change Islands, work continues on Fogo Island": null
     },
     "fire": false,
     "is_power_outage": true,

@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.spokesman.com/stories/2026/dec/15/hundreds-without-power-from-brisk-wind/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.facebook.com/Boston25News/posts/wild-weather-damaging-winds-thousands-of-power-outages-and-record-warmth-now-ano/1673368024824857",
+      "published": "2026-12-16T01:40:31Z",
+      "publisher": "facebook.com",
+      "title": "WILD WEATHER: Damaging winds, thousands of power outages, and record warmth. Now ...",
+      "title_en": null,
+      "url": "https://www.facebook.com/Boston25News/posts/wild-weather-damaging-winds-thousands-of-power-outages-and-record-warmth-now-ano/1673368024824857/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-16T08:44:36Z",
@@ -20,9 +29,11 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Hundreds without power from brisk wind"
+      "Hundreds without power from brisk wind",
+      "Damaging winds, thousands of power outages, and record warmth."
     ],
     "evidence_en": {
+      "Damaging winds, thousands of power outages, and record warmth.": null,
       "Hundreds without power from brisk wind": null
     },
     "fire": false,
@@ -40,7 +51,8 @@
   ],
   "flags": [
     "geocode_none",
-    "headline_only"
+    "headline_only",
+    "low_confidence"
   ],
   "geocode": {
     "candidates": [],

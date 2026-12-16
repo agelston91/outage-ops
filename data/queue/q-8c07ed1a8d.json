@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://beavercountyradio.com/news/center-at-the-mall-operating-in-temporary-space-at-beaver-valley-mall-after-malls-electrical-power-outage",
+      "published": "2026-12-16T02:11:37Z",
+      "publisher": "beavercountyradio.com",
+      "title": "Center at the Mall operating in temporary space at Beaver Valley Mall after mall's electrical ...",
+      "title_en": null,
+      "url": "https://beavercountyradio.com/news/center-at-the-mall-operating-in-temporary-space-at-beaver-valley-mall-after-malls-electrical-power-outage/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T21:17:38Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-11-30",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the Center is closed because of an electrical power outage that occurred at the…",
+      "Plans are in the works to install a generator to give power to the…"
+    ],
+    "evidence_en": {
+      "Plans are in the works to install a generator to give power to the…": null,
+      "the Center is closed because of an electrical power outage that occurred at the…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Monaca",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": [
+      "retail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5201658,
+        "lat": 40.68729,
+        "lon": -80.27145,
+        "name": "Monaca",
+        "population": 5649,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5201658,
+      "lat": 40.68729,
+      "lon": -80.27145,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8c07ed1a8d"
+}

@@ -1,0 +1,111 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wral.com/video/power-outage-zebulon-raccoon-december-2026",
+      "published": "2026-12-16T10:46:59Z",
+      "publisher": "wral.com",
+      "title": "Power restored after raccoon caused a massive power outage in Zebulon - WRAL",
+      "title_en": null,
+      "url": "https://www.wral.com/video/power-outage-zebulon-raccoon-december-2026/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=vYitZWQmEhk",
+      "published": "2026-12-16T10:49:45Z",
+      "publisher": "youtube.com",
+      "title": "Raccoon causes town-wide power outage in Zebulon - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=vYitZWQmEhk",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=Fgqhk6RNoQ8",
+      "published": "2026-12-16T10:52:56Z",
+      "publisher": "youtube.com",
+      "title": "Power restored after raccoon causes major outage in Zebulon - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=Fgqhk6RNoQ8",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbs17.com/video/raccoon-causes-town-wide-power-outage-in-zebulon/12467691",
+      "published": "2026-12-16T11:43:08Z",
+      "publisher": "cbs17.com",
+      "title": "Raccoon causes town-wide power outage in Zebulon – CBS17.com",
+      "title_en": null,
+      "url": "https://www.cbs17.com/video/raccoon-causes-town-wide-power-outage-in-zebulon/12467691/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wral.com/news/local/zebulon-massive-power-outage-december-2026",
+      "published": "2026-12-16T12:52:31Z",
+      "publisher": "wral.com",
+      "title": "Power restored after raccoon causes major outage in Zebulon - WRAL",
+      "title_en": null,
+      "url": "https://www.wral.com/news/local/zebulon-massive-power-outage-december-2026/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T21:17:38Z",
+  "extraction": {
+    "agent": "raccoon",
+    "cause": "animal",
+    "confidence": 0.97,
+    "customers": 8000,
+    "date": "2026-12-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A raccoon that ran into a substation caused a major power outage in Zebulon…",
+      "At least 8,000 customers were impacted by the outage",
+      "Power restored after raccoon caused a massive power outage in Zebulon"
+    ],
+    "evidence_en": {
+      "A raccoon that ran into a substation caused a major power outage in Zebulon…": null,
+      "At least 8,000 customers were impacted by the outage": null,
+      "Power restored after raccoon caused a massive power outage in Zebulon": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Zebulon",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4500324,
+        "lat": 35.82432,
+        "lon": -78.31472,
+        "name": "Zebulon",
+        "population": 4964,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4500324,
+      "lat": 35.82432,
+      "lon": -78.31472,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-399a1647ff"
+}

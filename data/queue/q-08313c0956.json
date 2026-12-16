@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.frequencynews.ca/news/record-wind-speeds-result-in-power-outages-sore-eyes-steady-repairs-and-renewed-appreciation-for-services",
+      "published": "2026-12-16T03:48:19Z",
+      "publisher": "frequencynews.ca",
+      "title": "Record wind speeds result in power outages, sore eyes, steady repairs and renewed ...",
+      "title_en": null,
+      "url": "https://www.frequencynews.ca/news/record-wind-speeds-result-in-power-outages-sore-eyes-steady-repairs-and-renewed-appreciation-for-services/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T21:17:38Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 23000,
+    "date": "2026-11-06",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "The wind knocked a number of trees down, causing power outages for approximately 23,000…",
+      "the University did lose power alongside numerous residents in the area"
+    ],
+    "evidence_en": {
+      "The wind knocked a number of trees down, causing power outages for approximately 23,000…": null,
+      "the University did lose power alongside numerous residents in the area": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Prince George",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": [
+      "university"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6113365,
+        "lat": 53.9166,
+        "lon": -122.75301,
+        "name": "Prince George",
+        "population": 78943,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6113365,
+      "lat": 53.9166,
+      "lon": -122.75301,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-08313c0956"
+}

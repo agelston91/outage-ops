@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.revolution-energetique.com/actus/un-village-entier-prive-delectricite-a-cause-dun-castor",
+      "published": "2026-12-15T21:13:36Z",
+      "publisher": "revolution-energetique.com",
+      "title": "Un village entier privé d'électricité à cause... d'un castor ! - Révolution Energétique",
+      "title_en": "An entire village without electricity because of... a beaver! - Révolution Energétique",
+      "url": "https://www.revolution-energetique.com/actus/un-village-entier-prive-delectricite-a-cause-dun-castor/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-16T21:17:38Z",
+  "extraction": {
+    "agent": "beaver",
+    "cause": "animal",
+    "confidence": 0.95,
+    "customers": null,
+    "date": "2026-12-04",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Les habitants de la petite commune de Padoux, dans les Vosges, ont eu la…",
+      "l’animal a abattu un arbre qui s’est écroulé sur la ligne électrique aérienne",
+      "Il aura finalement fallu une bonne partie de la journée aux équipes d’Enedis pour…"
+    ],
+    "evidence_en": {
+      "Il aura finalement fallu une bonne partie de la journée aux équipes d’Enedis pour…": "It ultimately took Enedis crews a good part of the day to restore power",
+      "Les habitants de la petite commune de Padoux, dans les Vosges, ont eu la…": "The residents of the small commune of Padoux, in the Vosges, had the odd…",
+      "l’animal a abattu un arbre qui s’est écroulé sur la ligne électrique aérienne": "the animal felled a tree that collapsed onto the overhead power line"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Padoux",
+      "country": "FR",
+      "region": "Grand Est"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 2973783,
+      "lat": 48.58392,
+      "lon": 7.74553,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-41c8387432"
+}
