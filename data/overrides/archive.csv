@@ -97,6 +97,7 @@ cs1_row,url,status,timestamp,checked
 838,http://www.stuff.co.nz/the-press/news/mid-canterbury-selwyn/86813004/Cat-causes-power-outage-in-Ashburton,Y,20201112021551,2026-12-14T15:02:19Z
 840,http://www.azcentral.com/story/news/local/phoenix/2016/11/22/thousands-north-valley-without-power/94320666/,Y,20200927164951,2026-12-16T21:30:56Z
 846,http://www.9news.com/news/local/power-out-for-7500-in-denver-including-9news/351708198,E,,2026-12-14T13:30:54Z
+879,http://www.yakimaherald.com/news/local/yakima-neighborhood-s-power-restored/article_7fc1a61e-99af-11e6-ae00-b7085f8b88d9.html,Y,20261217223540,2026-12-17T22:36:02Z
 885,https://www.denver7.com/news/front-range/aurora/power-out-for-thousands-in-aurora,Y,20261214132717,2026-12-14T13:28:41Z
 889,http://www.svherald.com/breaking/bird-causes-hourlong-outage/article_25f5132a-948a-11e6-a6d3-3fb4bfadcb73.html,N,,2026-12-14T15:03:05Z
 893,http://www.meadvilletribune.com/news/squirrel-causes-power-outage/article_df6ee4c2-93ca-11e6-a6ea-ff0d3bc19ec9.html,Y,20261215143111,2026-12-15T14:33:17Z
@@ -143,6 +144,7 @@ cs1_row,url,status,timestamp,checked
 1352,http://www.tennessean.com/story/news/local/wilson/2015/10/12/squirrel-causes-wilson-county-power-outage/73806902/,E,,2026-12-14T15:08:42Z
 1357,http://i.stuff.co.nz/the-press/news/72890822/Bird-to-blame-for-power-outage-affecting-15-000-homes,Y,20151026144954,2026-12-17T13:53:58Z
 1362,http://www.myleaderpaper.com/news/bird-causes-power-outage-in-arnold-leaving-fox-school-board/article_cdd0e52c-6d14-11e5-bf20-5f5342147878.html,Y,20261215142910,2026-12-15T14:29:49Z
+1363,http://www.petoskeynews.com/featured-pnr/city-power-back-on-in-petoskey-following-outage/article_d3cc1f10-6c2d-11e5-b92a-e3307ad5bd05.html,N,,2026-12-17T22:34:18Z
 1389,http://www.theolympian.com/news/local/article36311046.html,E,,2026-12-14T13:29:23Z
 1413,http://www.uticaod.com/article/20150901/NEWS/150909978,E,,2026-12-15T14:34:10Z
 1423,http://www.thespectrum.com/story/news/local/cedar-city/2015/08/19/bird-blamed-fire-west-cedar-city/32031745/,E,,2026-12-15T14:36:29Z
@@ -156,6 +158,7 @@ cs1_row,url,status,timestamp,checked
 1523,http://www.idahostatesman.com/2015/06/12/3848294/about-2000-boise-residents-hit.html,E,,2026-12-16T21:27:40Z
 1529,http://www.sunherald.com/2015/06/09/6268660/snake-shuts-down-power-for-thousands.html,Y,20150611021054,2026-12-14T15:01:33Z
 1535,http://www.santafenewmexican.com/news/local_news/bird-strike-causes-to-lose-power/article_9c208a38-f992-5c13-926e-775a357cd1bb.html,Y,20261217064341,2026-12-17T06:43:59Z
+1537,http://m.mohavedailynews.com/news/pigeon-to-blame-for-power-outage/article_4162de82-0f3c-11e5-a98a-e3831f3234a6.html?mode=jqm,N,,2026-12-17T22:34:34Z
 1538,http://www.ksdk.com/story/news/local/2015/06/08/snake-blamed-for-metro-east-power-outage/28674965/,Y,20150611001936,2026-12-16T08:53:22Z
 1540,http://www.muncyluminary.com/page/content.detail/id/539151/Power-outage-affected-over-4-000-customers.html?nav=5036,Y,20150827143402,2026-12-15T14:29:00Z
 1544,http://www.wbir.com/story/news/local/2015/05/29/kub-squirrel-knocks-out-power-to-6000-customers/28140911/,E,,2026-12-15T14:35:58Z
@@ -182,6 +185,7 @@ cs1_row,url,status,timestamp,checked
 1848,http://union-bulletin.com/news/2014/jul/18/power-failures-reported-walla-walla-college-place/,N,,2026-12-14T13:29:07Z
 1851,https://www.rockymounttelegram.com/node/2535767,Y,20150827160623,2026-12-15T14:35:52Z
 1853,http://www.nevadaappeal.com/news/local/12215028-113/power-hawk-outage-area,Y,20160420103437,2026-12-15T14:33:18Z
+1861,http://www.kgw.com/errors/404/,N,,2026-12-17T22:36:34Z
 1894,http://www.niagarafallsreview.ca/2014/06/18/peanut-butter-jar-lands-raccoon-in-a-jam,Y,20150827160653,2026-12-14T15:02:26Z
 1901,http://www.ktvu.com/news/news/local/power-restored-nearly-9000-mountain-view-after-out/ngKZ9/,N,,2026-12-14T13:30:46Z
 1905,http://www.wwaytv3.com/2014/06/12/power-traffic-lights-back-after-wilmington-outage/,Y,20140615074422,2026-12-17T13:56:28Z
@@ -194,12 +198,14 @@ cs1_row,url,status,timestamp,checked
 1941,http://www.roanoke.com/news/local/snake-transformer-to-blame-for-roanoke-co-power-outages/article_23ff21c6-dc9c-11e3-84a7-0017a43b2370.html,Y,20170529164001,2026-12-15T14:38:18Z
 1944,http://www.azcentral.com/story/news/local/tempe/2014/05/13/power-outage-affecting-traffic-north-tempe/2138560/,Y,20140520011235,2026-12-17T13:56:23Z
 1955,http://uppermichiganssource.com/news/local/uppco-works-to-restore-power-outage?id=1039694,N,,2026-12-14T13:31:54Z
+1957,http://www.rgj.com/story/news/2014/05/03/nv-energy-blames-snake-spanish-springs-outage/8669455/,E,,2026-12-17T22:34:47Z
 1961,http://www.clevelandbanner.com/view/full_story/25008319/article-Squirrel-takes-out-Sequoyah-substation?instance=latest_articles,Y,20140916065555,2026-12-14T13:29:32Z
 1962,http://m.quincy.wickedlocal.com/article/20140427/NEWS/140427010,N,,2026-12-15T14:33:30Z
 1968,http://www.thonline.com/news/tri-state/article_a413c88e-c703-11e3-b5f9-0017a43b2370.html,Y,20160420192235,2026-12-14T15:02:40Z
 1977,http://www.trivalleycentral.com/casa_grande_dispatch/area_news/bird-reportedly-cited-as-cause-for-power-outage/article_04c37b84-c00b-11e3-9b52-001a4bcf887a.html,Y,20150827160839,2026-12-14T15:08:36Z
 1988,http://www.doorcountydailynews.com/mobile/news/details.cfm?clientid=28&id=120228,Y,20150827160834,2026-12-16T21:30:55Z
 1990,http://www.heraldbulletin.com/archives/squirrel-knocks-out-power-in-edgewood-anderson/article_580fbc8e-7b87-5d68-a3cd-e5956d0f4528.html,Y,20150827160838,2026-12-14T13:23:57Z
+1993,http://globalnews.ca/news/1070566/alberta-reviews-duck-deaths-near-power-line/,Y,20140321104630,2026-12-17T22:36:40Z
 1995,http://www.kake.com/home/headlines/Squirrel-responsible-for-house-fire-in-northern-Kansas-250639071.html,Y,20150827160843,2026-12-15T14:37:10Z
 2003,http://www.yakimaherald.com/news/latestlocalnews/2011481-8/goose-causes-power-failure-in-union-gap-yakima,N,,2026-12-15T14:35:07Z
 2005,http://www.swr.de/landesschau-aktuell/bw/marder-sorgt-fuer-stromausfall/-/id=1622/did=13020326/nid=1622/10ihhvq/,N,,2026-12-15T14:34:51Z
@@ -207,6 +213,7 @@ cs1_row,url,status,timestamp,checked
 2016,http://www.cairnspost.com.au/news/cairns/cairns-people-without-power-after-flying-foxes-cause-blackout-in-westcourt/story-fnjpusyw-1226824350618,N,,2026-12-15T14:34:38Z
 2027,http://www.navasotaexaminer.com/news/article_6d6f084e-8a94-11e3-9f24-001a4bcf887a.html,Y,20160420200147,2026-12-17T13:53:54Z
 2038,http://www.hurriyetdailynews.com/turkish-elections-power-blackout-culprit-found-a-cat.aspx?pageID=238&nID=64393&NewsCatID=341,Y,20140403214602,2026-12-14T13:29:47Z
+2050,http://www.statesman.com/news/news/thousands-without-power-in-round-rock/nb7xc/,Y,20131207140000,2026-12-17T22:34:52Z
 2051,http://www.blackmountainnews.com/errors/404/,N,,2026-12-17T06:43:19Z
 2064,http://www.ksdk.com/story/news/2013/11/22/bethalto-schools-evacuation-squirrel/3675285/,Y,20150827160931,2026-12-17T13:55:08Z
 2065,http://www.rgj.com/article/20131117/NEWS/311170062/Update-Power-restored-Spanish-Springs-bird-caused-outage?nclick_check=1,E,,2026-12-15T14:36:06Z
@@ -217,6 +224,7 @@ cs1_row,url,status,timestamp,checked
 2089,http://www.menafn.com/4a9cf020-b522-4929-956a-17fb0cf90ad7/Squirrel-power-causes-outage?src=main,Y,20150827161015,2026-12-17T13:55:19Z
 2093,http://www.sentinelsource.com/news/local/psnh-squirrel-caused-sunday-power-outage-in-keene/article_12176b75-74e8-5466-8761-25138d735878.html,Y,20150827161018,2026-12-14T13:28:55Z
 2105,http://www.sullivanjournal.com/news/emergency_call/article_8d3c9d2e-30f5-11e3-936c-001a4bcf6878.html,Y,20150827174946,2026-12-15T14:35:48Z
+2108,http://www.blackmountainnews.com/article/20131007/NEWS01/310070072/Duke-Energy-spokesman-Squirrel-caused-power-outage,N,,2026-12-17T22:35:08Z
 2109,http://www.roanoke.com/news/nrv/2284768-12/squirrel-to-blame-in-power-outage-affecting-2200.html,N,,2026-12-14T13:30:15Z
 2112,http://bangordailynews.com/2013/10/01/news/hancock/1954-temporarily-without-power-in-bucksport-area-squirrel-blamed/,Y,20131001211406,2026-12-14T13:29:49Z
 2115,http://www.times-georgian.com/image_2ee861b4-2645-11e3-b48d-0019bb30f31a.html,Y,20150827174921,2026-12-15T14:33:34Z
@@ -234,6 +242,7 @@ cs1_row,url,status,timestamp,checked
 2170,http://www.myabc50.com/mostpopular/story/Squirrel-causes-power-outage-in-Jefferson-County/UN0Pl1LCv0eB19cn-yroeA.cspx,N,,2026-12-14T14:58:10Z
 2174,http://www.hannibal.net/article/20130722/NEWS/130729931/1001/NEWS,Y,20150827161220,2026-12-14T15:01:31Z
 2181,http://www.dailyinterlake.com/news/law_roundup/article_4321641a-ef49-11e2-8e4a-0019bb2963f4.html,Y,20150827175122,2026-12-14T15:03:34Z
+2189,http://bangordailynews.com/2013/07/13/news/bangor/power-outage-in-orono-old-town-blamed-on-squirrel/,Y,20130820221903,2026-12-17T22:34:49Z
 2193,http://dailyindependent.com/local/x1952113656/Local-in-brief-7-3-13,Y,20130705235211,2026-12-17T06:43:30Z
 2194,http://www.heraldchronicle.com/?p=9428,N,,2026-12-15T14:37:33Z
 2206,http://www.roanoke.com/news/1977943-10/power-restored-after-squirrel-causes-outage-at-airport.html,N,,2026-12-14T15:08:34Z
@@ -253,6 +262,7 @@ cs1_row,url,status,timestamp,checked
 2287,http://cumberlink.com/news/local/sneaky-squirrel-sabotages-summerdale-substation/article_12ce7e9c-0106-11e2-8b6c-0019bb2963f4.html,Y,20170510121908,2026-12-15T14:34:39Z
 2293,http://noc.nwave.noaa.gov/uploads/3f/df/3fdfbc8d093b143753d047358aa63d9d/20120808.htm,N,,2026-12-14T13:25:53Z
 2298,http://www.sentinelsource.com/news/local/squirrel-kills-power-to-city/article_75827c32-8b91-5f50-9910-5b629bb9e88b.html,Y,20160420210417,2026-12-17T13:53:21Z
+2302,http://www.columbiatribune.com/news/2012/jun/27/hopping-squirrel-leads-to-electrical-outage/,N,,2026-12-17T22:36:24Z
 2310,http://www.mohavedailynews.com/news/local/accidents-bird-cause-power-outages/article_1a420d74-a90d-5b27-8163-0cef1dc54cb2.html,N,,2026-12-17T06:44:13Z
 2319,http://www.stuff.co.nz/auckland/local-news/6834504/Second-power-cut-hits-Auckland,Y,20250120195932,2026-12-14T15:04:56Z
 2326,http://www.isustudentmedia.com/indiana_statesman/news/article_2411e4ce-3d0c-5f9a-98ea-e23d76f99dc4.html,Y,20250121043921,2026-12-17T13:51:47Z
@@ -261,5 +271,6 @@ cs1_row,url,status,timestamp,checked
 2392,https://www.washingtonpost.com/local/snake-causes-easter-sunday-power-outage-for-thousands-of-pepco-customers/2011/04/24/AFEuDPdE_story.html,Y,20190920144643,2026-12-17T06:44:22Z
 2395,http://www.stuff.co.nz/national/4787729/Seagull-cuts-power-north-of-Auckland,Y,20110321070425,2026-12-14T15:03:21Z
 2431,http://www.stuff.co.nz/national/3344614/Power-cut-affects-thousands-on-Aucklands-North-Shore,Y,20100220110628,2026-12-17T13:54:42Z
+2437,http://www.edmondsun.com/news/local_news/power-outage-affects/article_09420edc-72a0-534f-8b86-c7af643df24d.html,N,,2026-12-17T22:36:13Z
 2462,http://www.stuff.co.nz/taranaki-daily-news/news/777939/Power-cut-sparks-sewage-fear,Y,20250120195935,2026-12-14T15:02:51Z
 2526,http://www.snopes.com/photos/animals/poormoose.asp#photo,N,,2026-12-14T14:57:49Z
