@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://yourhalifaxnow.ca/metallic-balloon-equipment-storm-why-utility-says-thousands-in-halifax-lost-power",
+      "published": "2026-12-16T20:14:05Z",
+      "publisher": "yourhalifaxnow.ca",
+      "title": "Metallic balloon, equipment, storm: why utility says thousands in Halifax lost power",
+      "title_en": null,
+      "url": "https://yourhalifaxnow.ca/metallic-balloon-equipment-storm-why-utility-says-thousands-in-halifax-lost-power/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T06:15:51Z",
+  "extraction": {
+    "agent": "balloon",
+    "cause": "other",
+    "confidence": 0.8,
+    "customers": 20000,
+    "date": "2026-12-13",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a child celebrating their birthday, let go of their metallic balloon, which became tangled…",
+      "tens of thousands lost power in Halifax over the last week",
+      "4,761 people lost power until noon"
+    ],
+    "evidence_en": {
+      "4,761 people lost power until noon": null,
+      "a child celebrating their birthday, let go of their metallic balloon, which became tangled…": null,
+      "tens of thousands lost power in Halifax over the last week": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Halifax",
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6324729,
+        "lat": 44.64269,
+        "lon": -63.57688,
+        "name": "Halifax",
+        "population": 471559,
+        "region": "Nova Scotia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6324729,
+      "lat": 44.64269,
+      "lon": -63.57688,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b9f0a1d8d2"
+}

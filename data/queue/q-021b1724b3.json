@@ -1,0 +1,82 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.foxbangor.com/news/versant-deals-with-power-outages-after-storm/article_3efd3373-8858-459d-b6a5-e0e645507b4a.html",
+      "published": "2026-12-16T15:25:51Z",
+      "publisher": "foxbangor.com",
+      "title": "Versant deals with power outages after storm | News - foxbangor.com",
+      "title_en": null,
+      "url": "https://www.foxbangor.com/news/versant-deals-with-power-outages-after-storm/article_3efd3373-8858-459d-b6a5-e0e645507b4a.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.foxbangor.com/versant-deals-with-power-outages-after-storm/video_3db4db10-d3b8-532d-ad91-7db1709a649c.html",
+      "published": "2026-12-16T15:35:57Z",
+      "publisher": "foxbangor.com",
+      "title": "Versant deals with power outages after storm - foxbangor.com",
+      "title_en": null,
+      "url": "https://www.foxbangor.com/versant-deals-with-power-outages-after-storm/video_3db4db10-d3b8-532d-ad91-7db1709a649c.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T06:15:51Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 3500,
+    "date": "2026-12-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "We only had about 3,500 at the peak around 4-5 A.M. this morning",
+      "Versant Power is still working to get power up and running to affected customers",
+      "Monday night's storm brought heavy rainfall and wind across the state into Tuesday morning"
+    ],
+    "evidence_en": {
+      "Monday night's storm brought heavy rainfall and wind across the state into Tuesday morning": null,
+      "Versant Power is still working to get power up and running to affected customers": null,
+      "We only had about 3,500 at the peak around 4-5 A.M. this morning": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Eddington",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4963547,
+        "lat": 44.82618,
+        "lon": -68.69337,
+        "name": "Eddington",
+        "population": 2133,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4963547,
+      "lat": 44.82618,
+      "lon": -68.69337,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-021b1724b3"
+}

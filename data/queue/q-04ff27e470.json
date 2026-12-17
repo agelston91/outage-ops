@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://hoodline.com/2026/12/meridian-duck-zaps-power-line-knocks-out-traffic-lights-for-1-200-plus",
+      "published": "2026-12-16T17:37:41Z",
+      "publisher": "hoodline.com",
+      "title": "Duck Causes Meridian Power Outage, Knocks Out Traffic Signals - Hoodline",
+      "title_en": null,
+      "url": "https://hoodline.com/2026/12/meridian-duck-zaps-power-line-knocks-out-traffic-lights-for-1-200-plus/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T06:15:51Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.97,
+    "customers": 1238,
+    "date": "2026-12-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "cutting electricity to more than 1,200 Idaho Power customers at its peak",
+      "A duck caused a power outage in Meridian on Tuesday, Dec. 15, 2026",
+      "The outage knocked out traffic signals along Eagle Road south of Overland Road"
+    ],
+    "evidence_en": {
+      "A duck caused a power outage in Meridian on Tuesday, Dec. 15, 2026": null,
+      "The outage knocked out traffic signals along Eagle Road south of Overland Road": null,
+      "cutting electricity to more than 1,200 Idaho Power customers at its peak": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Meridian",
+      "country": "US",
+      "region": "ID"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5600685,
+        "lat": 43.61211,
+        "lon": -116.39151,
+        "name": "Meridian",
+        "population": 90739,
+        "region": "Idaho"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5600685,
+      "lat": 43.61211,
+      "lon": -116.39151,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-04ff27e470"
+}

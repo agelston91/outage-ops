@@ -17,26 +17,45 @@
       "title_en": null,
       "url": "https://abc7.com/post/metro-bus-crashes-utility-pole-silver-lake-los-angeles/20164985/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://onscene.tv/11-hospitalized-after-la-metro-bus-crashes-into-power-pole-in-silver-lake",
+      "published": "2026-12-16T18:03:16Z",
+      "publisher": "onscene.tv",
+      "title": "11 Hospitalized After LA Metro Bus Crashes Into Power Pole In Silver Lake - onscene.tv",
+      "title_en": null,
+      "url": "https://onscene.tv/11-hospitalized-after-la-metro-bus-crashes-into-power-pole-in-silver-lake/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://kfiam640.iheart.com/content/2026-12-16-police-continue-investigation-after-la-metro-bus-crashes-into-power-pole",
+      "published": "2026-12-16T20:04:51Z",
+      "publisher": "kfiam640.iheart.com",
+      "title": "Police Continue Investigation After LA Metro Bus Crashes Into Power Pole | KFI AM 640",
+      "title_en": null,
+      "url": "https://kfiam640.iheart.com/content/2026-12-16-police-continue-investigation-after-la-metro-bus-crashes-into-power-pole/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-16T21:17:38Z",
   "extraction": {
     "agent": "truck",
     "cause": "vehicle",
-    "confidence": 0.8,
-    "customers": 74,
+    "confidence": 0.9,
+    "customers": 80,
     "date": "2026-12-15",
     "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "LADWP said a residential building with 74 units and a business next door are…",
-      "A Los Angeles Metro bus crashed into an LADWP utility pole early Tuesday morning",
-      "The LAFD notified the Los Angeles Department of Water and Power to shut off…"
+      "knocking out electrical service to about 80 Los Angeles Department of Water and Power…",
+      "About 80 customers initially had their power disrupted, but all but two had been…",
+      "LA Metro bus to crash into a power pole in Silver Lake"
     ],
     "evidence_en": {
-      "A Los Angeles Metro bus crashed into an LADWP utility pole early Tuesday morning": null,
-      "LADWP said a residential building with 74 units and a business next door are…": null,
-      "The LAFD notified the Los Angeles Department of Water and Power to shut off…": null
+      "About 80 customers initially had their power disrupted, but all but two had been…": null,
+      "LA Metro bus to crash into a power pole in Silver Lake": null,
+      "knocking out electrical service to about 80 Los Angeles Department of Water and Power…": null
     },
     "fire": false,
     "is_power_outage": true,

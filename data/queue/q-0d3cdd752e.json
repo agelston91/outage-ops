@@ -1,0 +1,57 @@
+{
+  "articles": [
+    {
+      "canonical": "https://peopledaily.digital/news/power-line-vandalism-ketraco-restores-major-transmission-line-after-25-hour-outage",
+      "published": "2026-12-16T21:45:45Z",
+      "publisher": "peopledaily.digital",
+      "title": "Power line vandalism: KETRACO restores major transmission line after 25-hour outage",
+      "title_en": null,
+      "url": "https://peopledaily.digital/news/power-line-vandalism-ketraco-restores-major-transmission-line-after-25-hour-outage",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T06:15:51Z",
+  "extraction": {
+    "cause": "vandalism",
+    "confidence": 0.7,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "evidence": [
+      "KETRACO restores major transmission line after 25-hour outage"
+    ],
+    "evidence_en": {
+      "KETRACO restores major transmission line after 25-hour outage": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "KE"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 184745,
+      "lat": -1.28333,
+      "lon": 36.81667,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0d3cdd752e"
+}

@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newschannel10.com/2026/12/16/multiple-counties-experiencing-power-outages-due-high-winds",
+      "published": "2026-12-16T17:17:59Z",
+      "publisher": "newschannel10.com",
+      "title": "Multiple counties experiencing power outages due to high winds - KFDA",
+      "title_en": null,
+      "url": "https://www.newschannel10.com/2026/12/16/multiple-counties-experiencing-power-outages-due-high-winds/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T06:15:51Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 900,
+    "date": "2026-12-16",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Multiple counties throughout the Texas Panhandle are experiencing power outages due to high winds.",
+      "nearly 900 customers are without power in Randall County",
+      "The map shows this in the southside of Amarillo."
+    ],
+    "evidence_en": {
+      "Multiple counties throughout the Texas Panhandle are experiencing power outages due to high winds.": null,
+      "The map shows this in the southside of Amarillo.": null,
+      "nearly 900 customers are without power in Randall County": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Amarillo",
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5516233,
+        "lat": 35.222,
+        "lon": -101.8313,
+        "name": "Amarillo",
+        "population": 198645,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5516233,
+      "lat": 35.222,
+      "lon": -101.8313,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-399aab483e"
+}

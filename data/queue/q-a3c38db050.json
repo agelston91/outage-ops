@@ -1,0 +1,51 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=nksDrqEfhuE",
+      "published": "2026-12-16T14:15:56Z",
+      "publisher": "youtube.com",
+      "title": "Westminster police investigate crash that knocked out power to homes - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=nksDrqEfhuE",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T06:15:51Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-16",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Westminster police investigate crash that knocked out power to homes"
+    ],
+    "evidence_en": {
+      "Westminster police investigate crash that knocked out power to homes": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-a3c38db050"
+}

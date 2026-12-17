@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://lenord-cotier.com/2026/12/15/panne-de-courant-a-aguanish",
+      "published": "2026-12-16T05:29:12Z",
+      "publisher": "lenord-cotier.com",
+      "title": "Panne de courant à Aguanish - Le Nord-Côtier",
+      "title_en": "Power outage in Aguanish - Le Nord-Côtier",
+      "url": "https://lenord-cotier.com/2026/12/15/panne-de-courant-a-aguanish/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T06:15:51Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.95,
+    "date": "2026-12-16",
+    "date_basis": "published",
+    "evidence": [
+      "Le village d’Aguanish en Minganie est touché par une panne de courant depuis 2h06…",
+      "189 adresses sont touchées par cette situation.",
+      "Mise à jour 15h : La panne de courant est terminée."
+    ],
+    "evidence_en": {
+      "189 adresses sont touchées par cette situation.": "189 addresses are affected by this situation.",
+      "Le village d’Aguanish en Minganie est touché par une panne de courant depuis 2h06…": "The village of Aguanish in Minganie has been affected by a power outage since…",
+      "Mise à jour 15h : La panne de courant est terminée.": "Update 3 p.m.: The power outage is over."
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Aguanish",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6077243,
+      "lat": 45.50884,
+      "lon": -73.58781,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-88d6906a26"
+}

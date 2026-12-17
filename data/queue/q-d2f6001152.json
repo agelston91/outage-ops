@@ -1,0 +1,82 @@
+{
+  "articles": [
+    {
+      "canonical": "https://m105.ca/nouvelle/panne-de-courant-a-granby",
+      "published": "2026-12-16T15:56:20Z",
+      "publisher": "m105.ca",
+      "title": "Panne de courant à Granby - M105 - FM 104,9",
+      "title_en": "Power outage in Granby - M105 - FM 104.9",
+      "url": "https://m105.ca/nouvelle/panne-de-courant-a-granby/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.lavoixdelest.ca/actualites/2026/12/15/plus-de-4000-foyers-prives-delectricite-a-granby-BNT3EGSILJG2XGW4B4RMUB6FKU",
+      "published": "2026-12-16T19:15:56Z",
+      "publisher": "lavoixdelest.ca",
+      "title": "Une panne de courant importante a frappé Granby - La Voix de l'Est",
+      "title_en": "A major power outage hit Granby - La Voix de l'Est",
+      "url": "https://www.lavoixdelest.ca/actualites/2026/12/15/plus-de-4000-foyers-prives-delectricite-a-granby-BNT3EGSILJG2XGW4B4RMUB6FKU/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T06:15:51Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": 11500,
+    "date": "2026-12-15",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Une importante panne de courant est survenue vers 15 h 50 à Granby",
+      "privant plus 11 500 adresses d’électricité",
+      "Un bris d’équipement serait à l’origine de la panne."
+    ],
+    "evidence_en": {
+      "Un bris d’équipement serait à l’origine de la panne.": "An equipment failure is believed to be the cause of the outage.",
+      "Une importante panne de courant est survenue vers 15 h 50 à Granby": "A major power outage occurred around 3:50 p.m. in Granby",
+      "privant plus 11 500 adresses d’électricité": "depriving more than 11,500 addresses of electricity"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Granby",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5964215,
+        "lat": 45.40008,
+        "lon": -72.73243,
+        "name": "Granby",
+        "population": 66222,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5964215,
+      "lat": 45.40008,
+      "lon": -72.73243,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d2f6001152"
+}
