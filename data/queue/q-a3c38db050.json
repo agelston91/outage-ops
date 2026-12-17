@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.youtube.com/watch?v=nksDrqEfhuE",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.pressreader.com/ireland/irish-daily-mail/20261217/281625312426237",
+      "published": "2026-12-17T10:05:20Z",
+      "publisher": "pressreader.com",
+      "title": "Local area suffered power outage for hours after crash that TD denies being involved in",
+      "title_en": null,
+      "url": "https://www.pressreader.com/ireland/irish-daily-mail/20261217/281625312426237",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T06:15:51Z",
@@ -18,11 +27,14 @@
     "customers": null,
     "date": "2026-12-16",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Westminster police investigate crash that knocked out power to homes"
+      "Westminster police investigate crash that knocked out power to homes",
+      "Local area suffered power outage for hours after crash"
     ],
     "evidence_en": {
+      "Local area suffered power outage for hours after crash": null,
       "Westminster police investigate crash that knocked out power to homes": null
     },
     "fire": false,

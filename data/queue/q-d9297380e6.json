@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.lecharlevoisien.com/2026/12/17/importante-panne-de-courant",
+      "published": "2026-12-17T15:08:42Z",
+      "publisher": "lecharlevoisien.com",
+      "title": "Importante panne de courant | Le Charlevoisien",
+      "title_en": "Major power outage | Le Charlevoisien",
+      "url": "https://www.lecharlevoisien.com/2026/12/17/importante-panne-de-courant/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.93,
+    "customers": 2000,
+    "date": "2026-12-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Près de 2000 clients d’Hydro-Québec de Saint-Simon et La Malbaie sont sans courant depuis…",
+      "C’est un véhicule qui a heurté un poteau."
+    ],
+    "evidence_en": {
+      "C’est un véhicule qui a heurté un poteau.": "A vehicle hit a pole.",
+      "Près de 2000 clients d’Hydro-Québec de Saint-Simon et La Malbaie sont sans courant depuis…": "Nearly 2,000 Hydro-Québec customers in Saint-Simon and La Malbaie have been without power since…"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "La Malbaie",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6945986,
+        "lat": 47.654,
+        "lon": -70.15268,
+        "name": "La Malbaie",
+        "population": 8959,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6945986,
+      "lat": 47.654,
+      "lon": -70.15268,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d9297380e6"
+}

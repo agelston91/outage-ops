@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.modernghana.com/videonews/cgtn/2/762253",
+      "published": "2026-12-17T07:06:04Z",
+      "publisher": "modernghana.com",
+      "title": "Thanksgiving storm causes flooding, power outages across US East Coast - Modern Ghana",
+      "title_en": null,
+      "url": "https://www.modernghana.com/videonews/cgtn/2/762253",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thanksgiving storm causes flooding, power outages across US East Coast"
+    ],
+    "evidence_en": {
+      "Thanksgiving storm causes flooding, power outages across US East Coast": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4140963,
+      "lat": 38.89511,
+      "lon": -77.03637,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-61ca5ef56e"
+}

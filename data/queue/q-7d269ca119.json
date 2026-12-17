@@ -1,0 +1,87 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thestar.com/news/world/africa/nigeria-faces-widespread-electricity-outage-after-national-power-grid-failure/article_2f2e8e03-7258-5b09-ae86-6b4e3e65dc3b.html",
+      "published": "2026-12-17T15:54:14Z",
+      "publisher": "thestar.com",
+      "title": "Nigeria faces widespread electricity outage after national power grid failure - Toronto Star",
+      "title_en": null,
+      "url": "https://www.thestar.com/news/world/africa/nigeria-faces-widespread-electricity-outage-after-national-power-grid-failure/article_2f2e8e03-7258-5b09-ae86-6b4e3e65dc3b.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ca.news.yahoo.com/nigeria-faces-widespread-electricity-outage-154726938.html",
+      "published": "2026-12-17T16:11:46Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Nigeria faces widespread electricity outage after national power grid failure",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/nigeria-faces-widespread-electricity-outage-154726938.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://toronto.citynews.ca/2026/12/17/nigeria-faces-widespread-electricity-outage-after-national-power-grid-failure",
+      "published": "2026-12-17T16:53:19Z",
+      "publisher": "toronto.citynews.ca",
+      "title": "Nigeria faces widespread electricity outage after national power grid failure - CityNews Toronto",
+      "title_en": null,
+      "url": "https://toronto.citynews.ca/2026/12/17/nigeria-faces-widespread-electricity-outage-after-national-power-grid-failure/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.seattlepi.com/news/world/nigeria-faces-widespread-electricity-outage-after-a22585986",
+      "published": "2026-12-17T20:22:12Z",
+      "publisher": "seattlepi.com",
+      "title": "Nigeria faces widespread electricity outage after national power grid failure",
+      "title_en": null,
+      "url": "https://www.seattlepi.com/news/world/nigeria-faces-widespread-electricity-outage-after-a22585986",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.95,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Much of Nigeria remained without electricity Thursday following a failure of the national power…",
+      "resulted \"in widespread disruption of electricity supply across the country,\""
+    ],
+    "evidence_en": {
+      "Much of Nigeria remained without electricity Thursday following a failure of the national power…": null,
+      "resulted \"in widespread disruption of electricity supply across the country,\"": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "NG"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 2352778,
+      "lat": 9.05785,
+      "lon": 7.49508,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7d269ca119"
+}

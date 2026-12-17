@@ -1,0 +1,52 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wpsdlocal6.com/news/one-killed-in-substation-incident-causing-afternoon-outage-pps-says-fall-fire-hazard-season-ends/article_830eda09-4df7-4b45-a9e3-230b4861cb67.html",
+      "published": "2026-12-17T12:07:02Z",
+      "publisher": "wpsdlocal6.com",
+      "title": "One killed in substation incident, causing afternoon outage, PPS says; Fall fire hazard season ends",
+      "title_en": null,
+      "url": "https://www.wpsdlocal6.com/news/one-killed-in-substation-incident-causing-afternoon-outage-pps-says-fall-fire-hazard-season-ends/article_830eda09-4df7-4b45-a9e3-230b4861cb67.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "deaths": 1,
+    "duration_min": null,
+    "evidence": [
+      "One killed in substation incident, causing afternoon outage, PPS says"
+    ],
+    "evidence_en": {
+      "One killed in substation incident, causing afternoon outage, PPS says": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-05b52bd4aa"
+}

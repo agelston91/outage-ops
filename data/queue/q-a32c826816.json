@@ -26,24 +26,44 @@
       "title_en": null,
       "url": "https://www.thehour.com/news/article/connecticut-power-outages-wednesday-wind-rain-22584963.php",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/hundreds-connecticut-power-outages-reported-022611491.html",
+      "published": "2026-12-17T12:26:42Z",
+      "publisher": "yahoo.com",
+      "title": "Hundreds of Connecticut power outages remain Thursday after blustery winds - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/hundreds-connecticut-power-outages-reported-022611491.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctinsider.com/news/article/connecticut-power-outages-wednesday-wind-rain-22584963.php",
+      "published": "2026-12-17T13:31:45Z",
+      "publisher": "ctinsider.com",
+      "title": "Hundreds of Connecticut power outages remain Thursday after blustery winds - CT Insider",
+      "title_en": null,
+      "url": "https://www.ctinsider.com/news/article/connecticut-power-outages-wednesday-wind-rain-22584963.php",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T06:15:51Z",
   "extraction": {
     "agent": "wind",
     "cause": "weather",
-    "confidence": 0.85,
-    "customers": null,
+    "confidence": 0.93,
+    "customers": 1700,
     "date": "2026-12-16",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Hundreds of Connecticut power outages reported amid strong wind, rain",
-      "Connecticut power outages mostly restored after storm's strong winds"
+      "Outages numbered more than 1,700 as of around 9:30 p.m. Wednesday.",
+      "A few hundred Connecticut power outages remain Thursday after the state was battered by…",
+      "Hundreds of Connecticut power outages reported amid strong wind, rain"
     ],
     "evidence_en": {
-      "Connecticut power outages mostly restored after storm's strong winds": null,
-      "Hundreds of Connecticut power outages reported amid strong wind, rain": null
+      "A few hundred Connecticut power outages remain Thursday after the state was battered by…": null,
+      "Hundreds of Connecticut power outages reported amid strong wind, rain": null,
+      "Outages numbered more than 1,700 as of around 9:30 p.m. Wednesday.": null
     },
     "fire": false,
     "is_power_outage": true,

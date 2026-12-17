@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.keenesentinel.com/news/local/winter-storm-monadnock-region/article_95e3d70f-33a5-4586-829b-4d6347a98cc0.html",
+      "published": "2026-12-17T18:12:02Z",
+      "publisher": "keenesentinel.com",
+      "title": "Wednesday evening storm knocks trees, leaves people without power - The Keene Sentinel",
+      "title_en": null,
+      "url": "https://www.keenesentinel.com/news/local/winter-storm-monadnock-region/article_95e3d70f-33a5-4586-829b-4d6347a98cc0.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Wednesday evening storm knocks trees, leaves people without power"
+    ],
+    "evidence_en": {
+      "Wednesday evening storm knocks trees, leaves people without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Keene",
+      "country": "US",
+      "region": "NH"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5088262,
+        "lat": 42.93369,
+        "lon": -72.27814,
+        "name": "Keene",
+        "population": 23265,
+        "region": "New Hampshire"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5088262,
+      "lat": 42.93369,
+      "lon": -72.27814,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-902dd16643"
+}

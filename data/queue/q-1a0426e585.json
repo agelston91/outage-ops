@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/power-outages-in-northern-n-w-t-communities-thought-to-be-weather-related-9.7465687",
+      "published": "2026-12-17T17:22:52Z",
+      "publisher": "cbc.ca",
+      "title": "Power outages in northern N.W.T. communities thought to be weather-related | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/north/power-outages-in-northern-n-w-t-communities-thought-to-be-weather-related-9.7465687",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power outages in northern N.W.T. communities thought to be weather-related"
+    ],
+    "evidence_en": {
+      "Power outages in northern N.W.T. communities thought to be weather-related": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6185377,
+      "lat": 62.45411,
+      "lon": -114.37248,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1a0426e585"
+}

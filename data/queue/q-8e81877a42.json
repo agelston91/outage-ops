@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cihofm.com/news/1245-adresses-toujours-sans-courant-a-saint-simeon-baie-sainte-catherine-et-saint-fidele",
+      "published": "2026-12-17T15:28:10Z",
+      "publisher": "cihofm.com",
+      "title": "1245 adresses toujours sans courant à Saint-Siméon, Baie-Sainte-Catherine et Saint-Fidèle - CIHO",
+      "title_en": "1,245 addresses still without power in Saint-Siméon, Baie-Sainte-Catherine and Saint-Fidèle - CIHO",
+      "url": "https://cihofm.com/news/1245-adresses-toujours-sans-courant-a-saint-simeon-baie-sainte-catherine-et-saint-fidele/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.93,
+    "customers": 2000,
+    "date": "2026-12-16",
+    "date_basis": "text",
+    "duration_min": 720,
+    "evidence": [
+      "La panne de courant dans les secteurs de Saint-Siméon, Baie-Sainte-Catherine et Saint-Fidèle est terminée.",
+      "Plus de 2000 clients été privés d’électricité",
+      "un accident de la route impliquant une collision avec un poteau électrique a causé…"
+    ],
+    "evidence_en": {
+      "La panne de courant dans les secteurs de Saint-Siméon, Baie-Sainte-Catherine et Saint-Fidèle est terminée.": "The power outage in the Saint-Siméon, Baie-Sainte-Catherine and Saint-Fidèle areas is over.",
+      "Plus de 2000 clients été privés d’électricité": "More than 2000 customers were deprived of electricity",
+      "un accident de la route impliquant une collision avec un poteau électrique a causé…": "a road accident involving a collision with a power pole caused this disruption around…"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Saint-Siméon",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_ambiguous"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 8556258,
+        "lat": 47.84431,
+        "lon": -69.87837,
+        "name": "Saint-Siméon",
+        "population": 1300,
+        "region": "Quebec"
+      },
+      {
+        "country": "CA",
+        "geonames_id": 13732327,
+        "lat": 48.07108,
+        "lon": -65.56835,
+        "name": "Saint-Siméon",
+        "population": 1207,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "medium",
+    "geo": {
+      "geonames_id": 8556258,
+      "lat": 47.84431,
+      "lon": -69.87837,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8e81877a42"
+}

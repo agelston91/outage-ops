@@ -1,0 +1,120 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wcax.com/2026/12/17/storm-cleanup-continues-after-power-outages-hit-new-hampshire",
+      "published": "2026-12-17T20:32:19Z",
+      "publisher": "wcax.com",
+      "title": "Storm cleanup continues after power outages hit New Hampshire - WCAX",
+      "title_en": null,
+      "url": "https://www.wcax.com/2026/12/17/storm-cleanup-continues-after-power-outages-hit-new-hampshire/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5076594316696-storm-cleanup-continues-after-power-outages-hit-new-hampshire",
+      "published": "2026-12-17T21:28:43Z",
+      "publisher": "newsbreak.com",
+      "title": "Storm cleanup continues after power outages hit New Hampshire - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5076594316696-storm-cleanup-continues-after-power-outages-hit-new-hampshire",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 50000,
+    "date": "2026-12-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "close to 50,000 customers in the dark at the height of the midweek storm",
+      "an early-season storm knocked out power to thousands across the region",
+      "the fallen tree that brought power lines down with it"
+    ],
+    "evidence_en": {
+      "an early-season storm knocked out power to thousands across the region": null,
+      "close to 50,000 customers in the dark at the height of the midweek storm": null,
+      "the fallen tree that brought power lines down with it": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Plainfield",
+      "country": "US",
+      "region": "NH"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5102720,
+        "lat": 40.63371,
+        "lon": -74.40737,
+        "name": "Plainfield",
+        "population": 51217,
+        "region": "New Jersey"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4906125,
+        "lat": 41.62697,
+        "lon": -88.20395,
+        "name": "Plainfield",
+        "population": 42527,
+        "region": "Illinois"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4263108,
+        "lat": 39.70421,
+        "lon": -86.39944,
+        "name": "Plainfield",
+        "population": 30590,
+        "region": "Indiana"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4840755,
+        "lat": 41.67649,
+        "lon": -71.91507,
+        "name": "Plainfield",
+        "population": 15498,
+        "region": "Connecticut"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5267288,
+        "lat": 44.21386,
+        "lon": -89.49234,
+        "name": "Plainfield",
+        "population": 834,
+        "region": "Wisconsin"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5089178,
+      "lat": 42.99564,
+      "lon": -71.45479,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c87ddec365"
+}

@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.acadienouvelle.com/actualites/2026/12/17/pres-de-12-000-clients-prives-delectricite-au-nouveau-brunswick",
+      "published": "2026-12-17T15:50:32Z",
+      "publisher": "acadienouvelle.com",
+      "title": "Près de 12 400 clients privés d'électricité au Nouveau-Brunswick - Acadie Nouvelle",
+      "title_en": "Nearly 12,400 customers without electricity in New Brunswick - Acadie Nouvelle",
+      "url": "https://www.acadienouvelle.com/actualites/2026/12/17/pres-de-12-000-clients-prives-delectricite-au-nouveau-brunswick/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": 12400,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Près de 12 400 clients privés d'électricité au Nouveau-Brunswick"
+    ],
+    "evidence_en": {
+      "Près de 12 400 clients privés d'électricité au Nouveau-Brunswick": "Nearly 12,400 customers without electricity in New Brunswick"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6076211,
+      "lat": 46.09454,
+      "lon": -64.7965,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f6cade87c1"
+}

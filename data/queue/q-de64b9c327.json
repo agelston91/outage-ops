@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/osprey-drops-fish-power-pole-003859208.html",
+      "published": "2026-12-17T03:59:15Z",
+      "publisher": "yahoo.com",
+      "title": "Osprey Drops Fish on Power Pole, Causing 30-Minute Outage in North Carolina - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/osprey-drops-fish-power-pole-003859208.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "bird",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "duration_min": 30,
+    "evidence": [
+      "The outage lasted around 30 minutes and the official cause was listed as 'fish…",
+      "a large gar stuck atop a utility pole in Cedar Point, North Carolina"
+    ],
+    "evidence_en": {
+      "The outage lasted around 30 minutes and the official cause was listed as 'fish…": null,
+      "a large gar stuck atop a utility pole in Cedar Point, North Carolina": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Cedar Point",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4459889,
+        "lat": 34.68766,
+        "lon": -77.07245,
+        "name": "Cedar Point",
+        "population": 1304,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4459889,
+      "lat": 34.68766,
+      "lon": -77.07245,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-de64b9c327"
+}

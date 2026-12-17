@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newagebd.net/post/europe/321580/articlelist/136/supplementary",
+      "published": "2026-12-17T12:11:36Z",
+      "publisher": "newagebd.net",
+      "title": "Russian attacks leave thousands of Ukrainians without power - New Age",
+      "title_en": null,
+      "url": "https://www.newagebd.net/post/europe/321580/articlelist/136/supplementary",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "sabotage",
+    "cause": "vandalism",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Russian attacks leave thousands of Ukrainians without power"
+    ],
+    "evidence_en": {
+      "Russian attacks leave thousands of Ukrainians without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "UA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 703448,
+      "lat": 50.45466,
+      "lon": 30.5238,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-feafded804"
+}

@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.foxcarolina.com/video/2026/12/17/vehicle-crashes-into-utility-pole-piedmont",
+      "published": "2026-12-17T14:43:29Z",
+      "publisher": "foxcarolina.com",
+      "title": "Vehicle crashes into utility pole in Piedmont - Fox Carolina",
+      "title_en": null,
+      "url": "https://www.foxcarolina.com/video/2026/12/17/vehicle-crashes-into-utility-pole-piedmont/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T22:20:07Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.45,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Vehicle crashes into utility pole in Piedmont"
+    ],
+    "evidence_en": {
+      "Vehicle crashes into utility pole in Piedmont": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Piedmont",
+      "country": "US",
+      "region": "SC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "low_confidence",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4590980,
+        "lat": 34.70234,
+        "lon": -82.46457,
+        "name": "Piedmont",
+        "population": 5103,
+        "region": "South Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4590980,
+      "lat": 34.70234,
+      "lon": -82.46457,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-13e57699cb"
+}

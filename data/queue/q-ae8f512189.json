@@ -8,23 +8,35 @@
       "title_en": null,
       "url": "https://www.nbcphiladelphia.com/news/local/exclusive-philly-apartment-experiences-electrical-plumbing-issue-for-years/4513266/",
       "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/philadelphia-pa/crime/15747_1797468343_rivpxbex-power-outage-after-transformer-explosion-on-knorr",
+      "published": "2026-12-17T06:35:27Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage after transformer explosion on Knorr, Philadelphia PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/philadelphia-pa/crime/15747_1797468343_rivpxbex-power-outage-after-transformer-explosion-on-knorr",
+      "via": "rss"
     }
   ],
   "created": "2026-12-16T21:17:38Z",
   "extraction": {
+    "agent": "transformer",
     "cause": "equipment",
-    "confidence": 0.8,
+    "confidence": 0.9,
     "customers": null,
     "date": "2026-12-16",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "an entire building has been without electricity since 3:30 a.m. Tuesday",
-      "the outage was caused by issues with the customer's equipment"
+      "fire crews report a power outage and traffic lights out on the 2100 block…",
+      "It's an underground transformer that exploded.",
+      "an entire building has been without electricity since 3:30 a.m. Tuesday"
     ],
     "evidence_en": {
+      "It's an underground transformer that exploded.": null,
       "an entire building has been without electricity since 3:30 a.m. Tuesday": null,
-      "the outage was caused by issues with the customer's equipment": null
+      "fire crews report a power outage and traffic lights out on the 2100 block…": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -33,7 +45,9 @@
       "country": "US",
       "region": "PA"
     },
-    "targets": []
+    "targets": [
+      "traffic_signals"
+    ]
   },
   "extractors": [
     {
