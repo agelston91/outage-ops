@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wpsdlocal6.com/news/one-killed-in-substation-incident-causing-afternoon-outage-paducah-power-system-says/article_c59e7eb4-28ad-4192-81a0-5c25e7986ba4.html",
+      "published": "2026-12-17T05:27:33Z",
+      "publisher": "wpsdlocal6.com",
+      "title": "One killed in substation incident, causing afternoon outage, Paducah Power System says",
+      "title_en": null,
+      "url": "https://www.wpsdlocal6.com/news/one-killed-in-substation-incident-causing-afternoon-outage-paducah-power-system-says/article_c59e7eb4-28ad-4192-81a0-5c25e7986ba4.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T13:34:41Z",
+  "extraction": {
+    "cause": "other",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-16",
+    "date_basis": "text",
+    "deaths": 1,
+    "duration_min": null,
+    "evidence": [
+      "an electrical outage impacted parts of Paducah Wednesday afternoon",
+      "he came into contact with high voltage and severely injured himself"
+    ],
+    "evidence_en": {
+      "an electrical outage impacted parts of Paducah Wednesday afternoon": null,
+      "he came into contact with high voltage and severely injured himself": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Paducah",
+      "country": "US",
+      "region": "KY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "agent_dropped:human error"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4048662,
+        "lat": 37.08339,
+        "lon": -88.60005,
+        "name": "Paducah",
+        "population": 24864,
+        "region": "Kentucky"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4048662,
+      "lat": 37.08339,
+      "lon": -88.60005,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d6a85513ab"
+}

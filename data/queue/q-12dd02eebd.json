@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wmtw.com/article/downed-trees-and-power-outages-remain-after-heavy-wet-snow/74729426",
+      "published": "2026-12-17T10:44:15Z",
+      "publisher": "wmtw.com",
+      "title": "Downed trees and power outages remain after heavy, wet snow - WMTW",
+      "title_en": null,
+      "url": "https://www.wmtw.com/article/downed-trees-and-power-outages-remain-after-heavy-wet-snow/74729426",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=Fpy9LLIQO00",
+      "published": "2026-12-17T11:52:15Z",
+      "publisher": "youtube.com",
+      "title": "Downed trees and power outages remain after heavy, wet snow - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=Fpy9LLIQO00",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T13:34:41Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 41747,
+    "date": "2026-12-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "As 7:45 a.m., 41,747 CMP customers were without power.",
+      "classes were canceled Thursday morning due to power outages",
+      "crews are continuing to restore electricity to thousands of residents after Wednesday night’s storm"
+    ],
+    "evidence_en": {
+      "As 7:45 a.m., 41,747 CMP customers were without power.": null,
+      "classes were canceled Thursday morning due to power outages": null,
+      "crews are continuing to restore electricity to thousands of residents after Wednesday night’s storm": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rumford",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4977125,
+        "lat": 44.55367,
+        "lon": -70.5509,
+        "name": "Rumford",
+        "population": 4218,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4977125,
+      "lat": 44.55367,
+      "lon": -70.5509,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-12dd02eebd"
+}

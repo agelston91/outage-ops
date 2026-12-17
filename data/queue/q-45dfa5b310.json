@@ -1,0 +1,55 @@
+{
+  "articles": [
+    {
+      "canonical": "https://pozirk.online/en/news/216380",
+      "published": "2026-12-16T18:10:45Z",
+      "publisher": "pozirk.online",
+      "title": "Ice rain causes power outages in western Belarus | Pozirk",
+      "title_en": null,
+      "url": "https://pozirk.online/en/news/216380/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T13:34:41Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-16",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Heavy ice rain caused power outages in 18 towns in the Hrodna region",
+      "work to restore power continued on four overhead lines in the Iŭje and Smarhoń…"
+    ],
+    "evidence_en": {
+      "Heavy ice rain caused power outages in 18 towns in the Hrodna region": null,
+      "work to restore power continued on four overhead lines in the Iŭje and Smarhoń…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "region": "Hrodna"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "country_unlisted:BY",
+    "geocode_none"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-45dfa5b310"
+}

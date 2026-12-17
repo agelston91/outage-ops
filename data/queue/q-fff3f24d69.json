@@ -17,24 +17,53 @@
       "title_en": null,
       "url": "https://www.facebook.com/Boston25News/posts/wild-weather-damaging-winds-thousands-of-power-outages-and-record-warmth-now-ano/1673368024824857/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=9Qo3dnjfGfg",
+      "published": "2026-12-16T23:31:27Z",
+      "publisher": "youtube.com",
+      "title": "Heavy snow causing slippery travel and power outages (12-16-26) - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=9Qo3dnjfGfg",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/videos/heavy-snow-causing-slippery-travel-232602236.html",
+      "published": "2026-12-16T23:38:09Z",
+      "publisher": "yahoo.com",
+      "title": "Heavy snow causing slippery travel and power outages (12-16-26) - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/videos/heavy-snow-causing-slippery-travel-232602236.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wsbt.com/news/local/gallery/thousands-lose-power-after-severe-storms-move-through-the-area-aep-indina-michigan-power-nipsco-northwest-indiana?photo=4",
+      "published": "2026-12-17T01:39:06Z",
+      "publisher": "wsbt.com",
+      "title": "Tens of thousands lose power after severe storms move through area - WSBT",
+      "title_en": null,
+      "url": "https://wsbt.com/news/local/gallery/thousands-lose-power-after-severe-storms-move-through-the-area-aep-indina-michigan-power-nipsco-northwest-indiana?photo=4",
+      "via": "rss"
     }
   ],
   "created": "2026-12-16T08:44:36Z",
   "extraction": {
-    "agent": "wind",
+    "agent": "storm",
     "cause": "weather",
-    "confidence": 0.6,
+    "confidence": 0.7,
     "customers": null,
     "date": "2026-12-15",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Hundreds without power from brisk wind",
-      "Damaging winds, thousands of power outages, and record warmth."
+      "Tens of thousands lose power after severe storms move through area",
+      "Heavy snow causing slippery travel and power outages",
+      "Hundreds without power from brisk wind"
     ],
     "evidence_en": {
-      "Damaging winds, thousands of power outages, and record warmth.": null,
-      "Hundreds without power from brisk wind": null
+      "Heavy snow causing slippery travel and power outages": null,
+      "Hundreds without power from brisk wind": null,
+      "Tens of thousands lose power after severe storms move through area": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -52,7 +81,8 @@
   "flags": [
     "geocode_none",
     "headline_only",
-    "low_confidence"
+    "low_confidence",
+    "text_not_story"
   ],
   "geocode": {
     "candidates": [],

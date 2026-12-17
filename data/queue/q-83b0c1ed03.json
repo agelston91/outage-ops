@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://theshillongtimes.com/2026/12/17/fire-guts-lumshyiap-market-transformer-locality-plunges-into-darkness",
+      "published": "2026-12-17T07:17:29Z",
+      "publisher": "theshillongtimes.com",
+      "title": "Fire guts Lumshyiap market transformer, locality plunges into darkness | The Shillong Times",
+      "title_en": null,
+      "url": "https://theshillongtimes.com/2026/12/17/fire-guts-lumshyiap-market-transformer-locality-plunges-into-darkness/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-17T13:34:41Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-12-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A major fire gutted the main electricity transformer at Lumshyiap market on Wednesday evening",
+      "MeECL is working to restore power supply, but residents have been left without electricity",
+      "Although overloading is suspected to have triggered the fire, the exact cause is yet…"
+    ],
+    "evidence_en": {
+      "A major fire gutted the main electricity transformer at Lumshyiap market on Wednesday evening": null,
+      "Although overloading is suspected to have triggered the fire, the exact cause is yet…": null,
+      "MeECL is working to restore power supply, but residents have been left without electricity": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Shillong",
+      "country": "IN",
+      "region": "Meghalaya"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "IN",
+        "geonames_id": 1256523,
+        "lat": 25.56892,
+        "lon": 91.88313,
+        "name": "Shillong",
+        "population": 143229,
+        "region": "Meghalaya"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 1256523,
+      "lat": 25.56892,
+      "lon": 91.88313,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-83b0c1ed03"
+}

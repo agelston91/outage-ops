@@ -8,22 +8,42 @@
       "title_en": null,
       "url": "https://www.thehour.com/weather/article/connecticut-power-outages-tuesday-eversource-ui-22581725.php",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.stamfordadvocate.com/news/article/connecticut-power-outages-wednesday-wind-rain-22584963.php",
+      "published": "2026-12-17T01:33:04Z",
+      "publisher": "stamfordadvocate.com",
+      "title": "Hundreds of Connecticut power outages reported amid strong wind, rain - Stamford Advocate",
+      "title_en": null,
+      "url": "https://www.stamfordadvocate.com/news/article/connecticut-power-outages-wednesday-wind-rain-22584963.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thehour.com/news/article/connecticut-power-outages-wednesday-wind-rain-22584963.php",
+      "published": "2026-12-17T01:38:57Z",
+      "publisher": "thehour.com",
+      "title": "Hundreds of Connecticut power outages reported amid strong wind, rain - TheHour",
+      "title_en": null,
+      "url": "https://www.thehour.com/news/article/connecticut-power-outages-wednesday-wind-rain-22584963.php",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T06:15:51Z",
   "extraction": {
     "agent": "wind",
     "cause": "weather",
-    "confidence": 0.8,
+    "confidence": 0.85,
     "customers": null,
     "date": "2026-12-16",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
+      "Hundreds of Connecticut power outages reported amid strong wind, rain",
       "Connecticut power outages mostly restored after storm's strong winds"
     ],
     "evidence_en": {
-      "Connecticut power outages mostly restored after storm's strong winds": null
+      "Connecticut power outages mostly restored after storm's strong winds": null,
+      "Hundreds of Connecticut power outages reported amid strong wind, rain": null
     },
     "fire": false,
     "is_power_outage": true,
