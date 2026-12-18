@@ -500,11 +500,16 @@ test("DOE reports (T5.4): V opens the view; a held Y links once; Y waits 400 ms 
   await page.keyboard.press("v");
   await expect(page.locator("#card-title")).toHaveText(approving);
   await page.waitForTimeout(500);
+  // The header's count comes from its own request after the status line, so wait for it to count the approve: read
+  // straight after "Approved as", it could still be one too many (CI #132).
+  await expect(page.locator(".who")).toContainText(/\d+ open in all lists/);
+  const start = await work();
   await page.keyboard.press("a");
   await expect(status(page)).toContainText("Approved as");
   const approved = reviewLines().filter((l) => l.decision === "approve").at(-1);
   expect(approved?.seconds).toBeLessThan(2);
-  const before = await work();
+  await expect.poll(work).toBe(start - 1);
+  const before = start - 1;
   await page.keyboard.press("v");
   const card = page.getByTestId("doe-card");
   await expect(card).toContainText("Transmission Interruption");
