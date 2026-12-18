@@ -1,0 +1,64 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wfmj.com/news/local-news/niles/city-wide-power-outage-in-niles-caused-by-fire-at-substation/article_88d1edcf-20f3-4c3c-81df-df2ef6f4152d.html",
+      "published": "2026-12-18T16:07:18Z",
+      "publisher": "wfmj.com",
+      "title": "City-wide power outage in Niles caused by fire at substation - WFMJ",
+      "title_en": null,
+      "url": "https://www.wfmj.com/news/local-news/niles/city-wide-power-outage-in-niles-caused-by-fire-at-substation/article_88d1edcf-20f3-4c3c-81df-df2ef6f4152d.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=_YvHOWyVCbk",
+      "published": "2026-12-18T17:36:00Z",
+      "publisher": "youtube.com",
+      "title": "Niles citywide power outage caused by fire at substation: Mayor - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=_YvHOWyVCbk",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-18T22:14:55Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-18",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "City-wide power outage in Niles caused by fire at substation",
+      "Niles citywide power outage caused by fire at substation: Mayor"
+    ],
+    "evidence_en": {
+      "City-wide power outage in Niles caused by fire at substation": null,
+      "Niles citywide power outage caused by fire at substation: Mayor": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Niles"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-82f11f906c"
+}

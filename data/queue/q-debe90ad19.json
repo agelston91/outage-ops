@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/columbus-oh/crime/6643-57012_1797528697_mnuqlxhc-vehicle-breakdown-and-power-outage-near-airport",
+      "published": "2026-12-18T00:11:39Z",
+      "publisher": "newsbreak.com",
+      "title": "Vehicle breakdown and power outage near airport, Columbus OH - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/columbus-oh/crime/6643-57012_1797528697_mnuqlxhc-vehicle-breakdown-and-power-outage-near-airport",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-18T22:14:55Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a large power outage is affecting the area",
+      "There's a big power outage out there.",
+      "traffic lights were reported completely out and the intersection was being treated as a…"
+    ],
+    "evidence_en": {
+      "There's a big power outage out there.": null,
+      "a large power outage is affecting the area": null,
+      "traffic lights were reported completely out and the intersection was being treated as a…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Columbus",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": [
+      "traffic_signals",
+      "airport"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4509177,
+        "lat": 39.96118,
+        "lon": -82.99879,
+        "name": "Columbus",
+        "population": 913175,
+        "region": "Ohio"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4509177,
+      "lat": 39.96118,
+      "lon": -82.99879,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-debe90ad19"
+}

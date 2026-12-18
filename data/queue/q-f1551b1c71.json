@@ -44,25 +44,61 @@
       "title_en": null,
       "url": "https://www.cbc.ca/player/play/video/9.7466757",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.stcatharinesstandard.ca/news/canada/aklavik-phone-internet-restored-on-day-two-of-power-outage/article_4e7616f3-c006-5e9c-940e-b745c3ecd2c6.html",
+      "published": "2026-12-18T19:06:14Z",
+      "publisher": "stcatharinesstandard.ca",
+      "title": "Aklavik phone, internet restored on day two of power outage - St. Catharines Standard",
+      "title_en": null,
+      "url": "https://www.stcatharinesstandard.ca/news/canada/aklavik-phone-internet-restored-on-day-two-of-power-outage/article_4e7616f3-c006-5e9c-940e-b745c3ecd2c6.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cabinradio.ca/327957/news/beaufort-delta/aklavik/aklavik-phone-internet-restored-on-day-two-of-power-outage",
+      "published": "2026-12-18T19:06:16Z",
+      "publisher": "cabinradio.ca",
+      "title": "Aklavik phone, internet restored on day two of power outage - Cabin Radio",
+      "title_en": null,
+      "url": "https://cabinradio.ca/327957/news/beaufort-delta/aklavik/aklavik-phone-internet-restored-on-day-two-of-power-outage/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cabinradio.ca/327957/news/beaufort-delta/aklavik/aklavik-outage-set-to-reach-third-day-weather-prevents-help-arriving",
+      "published": "2026-12-18T21:26:52Z",
+      "publisher": "cabinradio.ca",
+      "title": "Aklavik outage set to reach third day, weather prevents help arriving - Cabin Radio",
+      "title_en": null,
+      "url": "https://cabinradio.ca/327957/news/beaufort-delta/aklavik/aklavik-outage-set-to-reach-third-day-weather-prevents-help-arriving/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/parts-of-aklavik-n-w-t-to-spend-a-second-night-without-power-as-state-of-emergency-continues-9.7467106",
+      "published": "2026-12-18T21:41:29Z",
+      "publisher": "cbc.ca",
+      "title": "Parts of Aklavik, N.W.T., to spend a second night without power as state of emergency continues",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/north/parts-of-aklavik-n-w-t-to-spend-a-second-night-without-power-as-state-of-emergency-continues-9.7467106",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T22:20:07Z",
   "extraction": {
     "cause": "unknown",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "customers": null,
     "date": "2026-12-17",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Aklavik opens school, wellness centre for warming in lengthy outage",
-      "Aklavik declares state of emergency during day-long power outage",
-      "Aklavik declares state of emergency over ongoing power outage"
+      "Parts of Aklavik, N.W.T., to spend a second night without power",
+      "Aklavik phone, internet restored on day two of power outage",
+      "Aklavik outage set to reach third day, weather prevents help arriving"
     ],
     "evidence_en": {
-      "Aklavik declares state of emergency during day-long power outage": null,
-      "Aklavik declares state of emergency over ongoing power outage": null,
-      "Aklavik opens school, wellness centre for warming in lengthy outage": null
+      "Aklavik outage set to reach third day, weather prevents help arriving": null,
+      "Aklavik phone, internet restored on day two of power outage": null,
+      "Parts of Aklavik, N.W.T., to spend a second night without power": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -72,7 +108,9 @@
       "region": "NT"
     },
     "targets": [
-      "school"
+      "school",
+      "phones",
+      "internet"
     ]
   },
   "extractors": [

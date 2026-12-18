@@ -26,28 +26,46 @@
       "title_en": null,
       "url": "https://www.yahoo.com/news/videos/heavy-wet-snow-gusty-winds-173501492.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.socialnews.xyz/2026/12/18/maine-storm-leaves-thousands-without-power",
+      "published": "2026-12-18T17:33:12Z",
+      "publisher": "socialnews.xyz",
+      "title": "Maine storm leaves thousands without power - Social News XYZ",
+      "title_en": null,
+      "url": "https://www.socialnews.xyz/2026/12/18/maine-storm-leaves-thousands-without-power/?utm_source=rss&utm_medium=rss&utm_campaign=maine-storm-leaves-thousands-without-power",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ap7am.com/en/141736/maine-storm-leaves-thousands-without-power",
+      "published": "2026-12-18T17:44:37Z",
+      "publisher": "ap7am.com",
+      "title": "Maine storm leaves thousands without power - AP7AM",
+      "title_en": null,
+      "url": "https://www.ap7am.com/en/141736/maine-storm-leaves-thousands-without-power",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T13:34:41Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.9,
-    "customers": 34000,
+    "confidence": 0.95,
+    "customers": 53000,
     "date": "2026-12-17",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Over 34,000 without power as winter storm lashes western and northern Maine",
-      "Heavy, wet snow and gusty winds cause power outages across Maine",
-      "The wintry weather downed trees and took down power lines, particularly in Oxford County."
+      "Nearly 12,000 homes and businesses remained without electricity in the US state of Maine…",
+      "more than 53,000 CMP customers were without electricity",
+      "Transformers caught fire in Rumford, Orland and Raymond"
     ],
     "evidence_en": {
-      "Heavy, wet snow and gusty winds cause power outages across Maine": null,
-      "Over 34,000 without power as winter storm lashes western and northern Maine": null,
-      "The wintry weather downed trees and took down power lines, particularly in Oxford County.": null
+      "Nearly 12,000 homes and businesses remained without electricity in the US state of Maine…": null,
+      "Transformers caught fire in Rumford, Orland and Raymond": null,
+      "more than 53,000 CMP customers were without electricity": null
     },
-    "fire": false,
+    "fire": true,
     "is_power_outage": true,
     "place": {
       "country": "US",

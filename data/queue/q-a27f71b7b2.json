@@ -8,28 +8,52 @@
       "title_en": null,
       "url": "https://www.thecanadianpressnews.ca/world/nigeria-faces-widespread-electricity-outage-after-national-power-grid-failure/article_155db422-bdaa-5fbb-bb81-85e4f402f761.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ca.news.yahoo.com/businesses-impacted-nigeria-faces-widespread-054354381.html",
+      "published": "2026-12-18T05:55:45Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Businesses impacted as Nigeria faces widespread electricity outage after national power grid failure",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/businesses-impacted-nigeria-faces-widespread-054354381.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://arabcanadanews.ca/en/article/power-outage-in-nigeria-for-the-second-time-in-two-days-after-the-collapse-of-the-national-grid",
+      "published": "2026-12-18T16:06:42Z",
+      "publisher": "arabcanadanews.ca",
+      "title": "Power outage in Nigeria for the second time in two days after the collapse of the national grid",
+      "title_en": null,
+      "url": "https://arabcanadanews.ca/en/article/power-outage-in-nigeria-for-the-second-time-in-two-days-after-the-collapse-of-the-national-grid",
+      "via": "rss"
     }
   ],
   "created": "2026-12-18T05:41:44Z",
   "extraction": {
     "cause": "equipment",
-    "confidence": 0.85,
+    "confidence": 0.93,
     "customers": null,
-    "date": "2026-12-18",
-    "date_basis": "published",
+    "date": "2026-12-17",
+    "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Nigeria faces widespread electricity outage after national power grid failure"
+      "Large areas of Nigeria experienced a power outage on Thursday, December 17, 2026",
+      "the national grid suffered a new failure that caused widespread disruption in energy supplies",
+      "electricity returned to parts of Abuja, Lagos, Benin, Onitsha, and Lokoja"
     ],
     "evidence_en": {
-      "Nigeria faces widespread electricity outage after national power grid failure": null
+      "Large areas of Nigeria experienced a power outage on Thursday, December 17, 2026": null,
+      "electricity returned to parts of Abuja, Lagos, Benin, Onitsha, and Lokoja": null,
+      "the national grid suffered a new failure that caused widespread disruption in energy supplies": null
     },
     "fire": false,
     "is_power_outage": true,
     "place": {
       "country": "NG"
     },
-    "targets": []
+    "targets": [
+      "business"
+    ]
   },
   "extractors": [
     {

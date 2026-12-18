@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/klamath-falls-or/crime/23474_1797565965_uvusxmzk-single-car-crash-into-power-pole-on-tingley-lane",
+      "published": "2026-12-18T07:07:17Z",
+      "publisher": "newsbreak.com",
+      "title": "Single-car crash into power pole on Tingley Lane, Klamath Falls OR - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/klamath-falls-or/crime/23474_1797565965_uvusxmzk-single-car-crash-into-power-pole-on-tingley-lane",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-18T22:14:55Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2025-12-17",
+    "date_basis": "published",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "single vehicle into a power pole",
+      "Power is currently out and debris in the roadway.",
+      "Power lines down."
+    ],
+    "evidence_en": {
+      "Power is currently out and debris in the roadway.": null,
+      "Power lines down.": null,
+      "single vehicle into a power pole": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Klamath Falls",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5735238,
+        "lat": 42.22487,
+        "lon": -121.78167,
+        "name": "Klamath Falls",
+        "population": 21399,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5735238,
+      "lat": 42.22487,
+      "lon": -121.78167,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-10581f4be3"
+}

@@ -1,0 +1,68 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thecooldown.com/green-tech/santa-barbara-power-outage-nearly-4000",
+      "published": "2026-12-18T22:08:43Z",
+      "publisher": "thecooldown.com",
+      "title": "Unexplained power outage leaves thousands of California customers without electricity for hours",
+      "title_en": null,
+      "url": "https://www.thecooldown.com/green-tech/santa-barbara-power-outage-nearly-4000/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-18T22:14:55Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.95,
+    "date": "2026-12-18",
+    "date_basis": "published",
+    "evidence": [
+      "nearly 4,000 customers remained without electricity",
+      "about 5,900 customers lost power when the outage began just after 3 p.m."
+    ],
+    "evidence_en": {
+      "about 5,900 customers lost power when the outage began just after 3 p.m.": null,
+      "nearly 4,000 customers remained without electricity": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Santa Barbara",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5392952,
+        "lat": 34.42083,
+        "lon": -119.69819,
+        "name": "Santa Barbara",
+        "population": 91842,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5392952,
+      "lat": 34.42083,
+      "lon": -119.69819,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3c0dd1fb21"
+}
