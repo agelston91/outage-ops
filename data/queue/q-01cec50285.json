@@ -62,6 +62,15 @@
       "title_en": null,
       "url": "https://www.wabi.tv/video/2026/12/15/rain-wind-leave-thousands-versant-customers-without-power/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5074996152785-parts-of-maine-still-dealing-with-power-outages-following-storm",
+      "published": "2026-12-17T23:19:41Z",
+      "publisher": "newsbreak.com",
+      "title": "Parts of Maine still dealing with power outages following storm - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5074996152785-parts-of-maine-still-dealing-with-power-outages-following-storm",
+      "via": "rss"
     }
   ],
   "created": "2026-12-16T08:44:36Z",
@@ -69,7 +78,7 @@
     "agent": "wind",
     "cause": "weather",
     "confidence": 0.93,
-    "customers": 9800,
+    "customers": 19713,
     "date": "2026-12-15",
     "date_basis": "text",
     "duration_min": null,

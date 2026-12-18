@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/syracuse-ny/crime/45172_1797496919_ulxeyprf-suv-hits-pole-knocking-out-power-on-lodi-street",
+      "published": "2026-12-17T09:14:52Z",
+      "publisher": "newsbreak.com",
+      "title": "SUV crashes into pole, knocks out power on Lodi St, Syracuse NY - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/syracuse-ny/crime/45172_1797496919_ulxeyprf-suv-hits-pole-knocking-out-power-on-lodi-street",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-18T05:41:44Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "a black SUV hit a pole near Lodi and Pond, and that the lights…",
+      "We've got wires down across the road."
+    ],
+    "evidence_en": {
+      "We've got wires down across the road.": null,
+      "a black SUV hit a pole near Lodi and Pond, and that the lights…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Syracuse",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5140405,
+        "lat": 43.04812,
+        "lon": -76.14742,
+        "name": "Syracuse",
+        "population": 144142,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5140405,
+      "lat": 43.04812,
+      "lon": -76.14742,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ceb9fc5e8a"
+}

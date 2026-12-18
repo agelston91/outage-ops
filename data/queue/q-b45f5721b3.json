@@ -1,0 +1,63 @@
+{
+  "articles": [
+    {
+      "canonical": "https://kalkine.ca/news/announcements/hemlo-mining-corp-confirms-power-restored-and-2026-equipment-fleet-completed-at-marathon-ontario-gold-mine",
+      "published": "2026-12-17T21:13:18Z",
+      "publisher": "kalkine.ca",
+      "title": "Hemlo Mining Corp. Confirms Power Restored and 2026 Equipment Fleet Completed ... - Kalkine CA",
+      "title_en": null,
+      "url": "https://kalkine.ca/news/announcements/hemlo-mining-corp-confirms-power-restored-and-2026-equipment-fleet-completed-at-marathon-ontario-gold-mine",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.unionleader.com/news/local-news/thousands-lose-power-as-officials-share-safety-steps-937f5224",
+      "published": "2026-12-17T23:51:49Z",
+      "publisher": "unionleader.com",
+      "title": "Thousands lose power as officials share safety steps - Union Leader",
+      "title_en": null,
+      "url": "https://www.unionleader.com/news/local-news/thousands-lose-power-as-officials-share-safety-steps-937f5224",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-18T05:41:44Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands lose power as officials share safety steps",
+      "Hemlo Mining Corp. Confirms Power Restored and 2026 Equipment Fleet Completed"
+    ],
+    "evidence_en": {
+      "Hemlo Mining Corp. Confirms Power Restored and 2026 Equipment Fleet Completed": null,
+      "Thousands lose power as officials share safety steps": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": [
+      "industry"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-b45f5721b3"
+}

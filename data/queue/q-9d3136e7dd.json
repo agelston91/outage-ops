@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ca.news.yahoo.com/power-outages-northern-n-w-171419750.html",
+      "published": "2026-12-17T23:23:26Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Aklavik declares state of emergency over ongoing power outage - Yahoo News Canada",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/power-outages-northern-n-w-171419750.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-18T05:41:44Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.95,
+    "customers": 190,
+    "date": "2026-12-17",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Earlier in the evening, it had said 190 customers were without power.",
+      "Power has been out in parts of the Beaufort Delta community since 2 a.m.…",
+      "expected to bring in three replacement transformers and other necessary equipment"
+    ],
+    "evidence_en": {
+      "Earlier in the evening, it had said 190 customers were without power.": null,
+      "Power has been out in parts of the Beaufort Delta community since 2 a.m.…": null,
+      "expected to bring in three replacement transformers and other necessary equipment": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Aklavik",
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5882953,
+        "lat": 68.21913,
+        "lon": -135.01071,
+        "name": "Aklavik",
+        "population": 590,
+        "region": "Northwest Territories"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5882953,
+      "lat": 68.21913,
+      "lon": -135.01071,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-9d3136e7dd"
+}

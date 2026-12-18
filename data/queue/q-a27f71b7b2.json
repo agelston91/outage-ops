@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thecanadianpressnews.ca/world/nigeria-faces-widespread-electricity-outage-after-national-power-grid-failure/article_155db422-bdaa-5fbb-bb81-85e4f402f761.html",
+      "published": "2026-12-18T02:11:12Z",
+      "publisher": "thecanadianpressnews.ca",
+      "title": "Nigeria faces widespread electricity outage after national power grid failure | World News",
+      "title_en": null,
+      "url": "https://www.thecanadianpressnews.ca/world/nigeria-faces-widespread-electricity-outage-after-national-power-grid-failure/article_155db422-bdaa-5fbb-bb81-85e4f402f761.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-18T05:41:44Z",
+  "extraction": {
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-18",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Nigeria faces widespread electricity outage after national power grid failure"
+    ],
+    "evidence_en": {
+      "Nigeria faces widespread electricity outage after national power grid failure": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "NG"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 2352778,
+      "lat": 9.05785,
+      "lon": 7.49508,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a27f71b7b2"
+}

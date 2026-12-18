@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.wpsdlocal6.com/news/one-killed-in-substation-incident-causing-afternoon-outage-paducah-power-system-says/article_c59e7eb4-28ad-4192-81a0-5c25e7986ba4.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.murrayledger.com/news/man-dies-after-climbing-fence-at-paducah-power-substation-causing-outage/article_4d7ea174-65dc-4440-8a29-e8902309f78d.html",
+      "published": "2026-12-18T02:42:47Z",
+      "publisher": "murrayledger.com",
+      "title": "Man dies after climbing fence at Paducah power substation, causing outage | News",
+      "title_en": null,
+      "url": "https://www.murrayledger.com/news/man-dies-after-climbing-fence-at-paducah-power-substation-causing-outage/article_4d7ea174-65dc-4440-8a29-e8902309f78d.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T13:34:41Z",
@@ -21,11 +30,13 @@
     "duration_min": null,
     "evidence": [
       "an electrical outage impacted parts of Paducah Wednesday afternoon",
-      "he came into contact with high voltage and severely injured himself"
+      "he came into contact with high voltage and severely injured himself",
+      "triggering a brief, widespread power outage, authorities said"
     ],
     "evidence_en": {
       "an electrical outage impacted parts of Paducah Wednesday afternoon": null,
-      "he came into contact with high voltage and severely injured himself": null
+      "he came into contact with high voltage and severely injured himself": null,
+      "triggering a brief, widespread power outage, authorities said": null
     },
     "fire": false,
     "is_power_outage": true,

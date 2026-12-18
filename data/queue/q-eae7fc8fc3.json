@@ -53,6 +53,24 @@
       "title_en": null,
       "url": "https://thepulseofnh.com/storm-power-outages/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://hoodline.com/2026/12/overnight-storm-knocks-out-power-to-80-000-across-nh-and-maine-snarls-roads",
+      "published": "2026-12-17T21:47:26Z",
+      "publisher": "hoodline.com",
+      "title": "NH, Maine Power Outages Hit 80,000 After Overnight Storm - Hoodline",
+      "title_en": null,
+      "url": "https://hoodline.com/2026/12/overnight-storm-knocks-out-power-to-80-000-across-nh-and-maine-snarls-roads/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wcax.com/video/2026/12/17/storm-cleanup-continues-after-power-outages-hit-new-hampshire",
+      "published": "2026-12-17T22:33:09Z",
+      "publisher": "wcax.com",
+      "title": "Storm cleanup continues after power outages hit New Hampshire - WCAX",
+      "title_en": null,
+      "url": "https://www.wcax.com/video/2026/12/17/storm-cleanup-continues-after-power-outages-hit-new-hampshire/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T13:34:41Z",
@@ -60,7 +78,7 @@
     "agent": "tree",
     "cause": "weather",
     "confidence": 0.95,
-    "customers": 75000,
+    "customers": 80000,
     "date": "2026-12-16",
     "date_basis": "text",
     "deaths": 0,

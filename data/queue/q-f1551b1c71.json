@@ -17,6 +17,33 @@
       "title_en": null,
       "url": "https://cabinradio.ca/327726/news/beaufort-delta/aklavik/aklavik-declares-state-of-emergency-during-day-long-power-outage/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/aklavik-declares-state-of-emergency-over-ongoing-power-outage-9.7465687",
+      "published": "2026-12-17T21:01:18Z",
+      "publisher": "cbc.ca",
+      "title": "Aklavik declares state of emergency over ongoing power outage | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/north/aklavik-declares-state-of-emergency-over-ongoing-power-outage-9.7465687",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/lite/story/9.7465687",
+      "published": "2026-12-18T03:13:48Z",
+      "publisher": "cbc.ca",
+      "title": "Aklavik declares state of emergency over ongoing power outage - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/lite/story/9.7465687",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/player/play/video/9.7466757",
+      "published": "2026-12-18T03:39:39Z",
+      "publisher": "cbc.ca",
+      "title": "Aklavik declares state of emergency over ongoing power outage | CBC.ca",
+      "title_en": null,
+      "url": "https://www.cbc.ca/player/play/video/9.7466757",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T22:20:07Z",
@@ -29,10 +56,12 @@
     "duration_min": null,
     "evidence": [
       "Aklavik opens school, wellness centre for warming in lengthy outage",
-      "Aklavik declares state of emergency during day-long power outage"
+      "Aklavik declares state of emergency during day-long power outage",
+      "Aklavik declares state of emergency over ongoing power outage"
     ],
     "evidence_en": {
       "Aklavik declares state of emergency during day-long power outage": null,
+      "Aklavik declares state of emergency over ongoing power outage": null,
       "Aklavik opens school, wellness centre for warming in lengthy outage": null
     },
     "fire": false,
