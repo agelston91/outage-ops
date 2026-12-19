@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://dailytimesng.com/maiduguri-transformer-vandalised-as-outage-persists-after-grid-collapse",
+      "published": "2026-12-19T02:54:59Z",
+      "publisher": "dailytimesng.com",
+      "title": "Maiduguri transformer vandalised as outage persists after grid collapse",
+      "title_en": null,
+      "url": "https://dailytimesng.com/maiduguri-transformer-vandalised-as-outage-persists-after-grid-collapse/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-19T12:36:47Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-16",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Residents of New City and other parts of Maiduguri, Borno State, have been without…",
+      "New City has been without electricity for almost three days",
+      "NISO confirmed two major grid disturbances on December 16 and December 17, 2026"
+    ],
+    "evidence_en": {
+      "NISO confirmed two major grid disturbances on December 16 and December 17, 2026": null,
+      "New City has been without electricity for almost three days": null,
+      "Residents of New City and other parts of Maiduguri, Borno State, have been without…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Maiduguri",
+      "country": "NG",
+      "region": "Borno"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "NG",
+        "geonames_id": 2331447,
+        "lat": 11.84692,
+        "lon": 13.15712,
+        "name": "Maiduguri",
+        "population": 1110000,
+        "region": "Borno State"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2331447,
+      "lat": 11.84692,
+      "lon": 13.15712,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-eda3c1f7cb"
+}

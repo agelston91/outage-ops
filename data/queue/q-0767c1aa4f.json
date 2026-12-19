@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/palmerton-pa/crime/c-88597_1797586913_ifxkpsxm-transformer-fire-at-avenue-a-and-fourth-street",
+      "published": "2026-12-19T01:43:15Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer fire at Avenue A and Fourth Street, Palmerton PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/palmerton-pa/crime/c-88597_1797586913_ifxkpsxm-transformer-fire-at-avenue-a-and-fourth-street",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-19T12:36:47Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-18",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a transformer was reportedly sparking and making loud noises and power was out in…",
+      "Transformer fire at Avenue A and Fourth Street, Palmerton PA"
+    ],
+    "evidence_en": {
+      "Transformer fire at Avenue A and Fourth Street, Palmerton PA": null,
+      "a transformer was reportedly sparking and making loud noises and power was out in…": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Palmerton",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5204957,
+        "lat": 40.8014,
+        "lon": -75.6119,
+        "name": "Palmerton",
+        "population": 5305,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5204957,
+      "lat": 40.8014,
+      "lon": -75.6119,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0767c1aa4f"
+}

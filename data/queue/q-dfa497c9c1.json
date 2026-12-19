@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/brooklyn-ny/crime/47800_1797598778_vqjhquxv-power-outage-after-transformer-failure-by-boardwalk",
+      "published": "2026-12-18T16:29:29Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage after transformer failure by boardwalk, Brooklyn NY - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/brooklyn-ny/crime/47800_1797598778_vqjhquxv-power-outage-after-transformer-failure-by-boardwalk",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-19T12:36:47Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-18",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Residents heard a transformer pop.",
+      "dispatchers report a possible transformer issue near the boardwalk",
+      "There's no power from large."
+    ],
+    "evidence_en": {
+      "Residents heard a transformer pop.": null,
+      "There's no power from large.": null,
+      "dispatchers report a possible transformer issue near the boardwalk": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Brooklyn",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5110302,
+        "lat": 40.6501,
+        "lon": -73.94958,
+        "name": "Brooklyn",
+        "population": 2736074,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5110302,
+      "lat": 40.6501,
+      "lon": -73.94958,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-dfa497c9c1"
+}
