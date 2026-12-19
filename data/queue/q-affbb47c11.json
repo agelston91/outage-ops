@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://k24.digital/news/kenya-power-announces-areas-affected-by-power-outage-after-vandalism-of-tower-in-coastal-region",
+      "published": "2026-12-18T05:46:17Z",
+      "publisher": "k24.digital",
+      "title": "Kenya Power announces areas affected by power outage after vandalism of tower in coastal region",
+      "title_en": null,
+      "url": "https://k24.digital/news/kenya-power-announces-areas-affected-by-power-outage-after-vandalism-of-tower-in-coastal-region",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-19T05:30:44Z",
+  "extraction": {
+    "agent": "sabotage",
+    "cause": "vandalism",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-17",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "another tower collapsed at 6.00 p.m. today, 17th December 2026, during ongoing reinforcement works",
+      "the interruption has affected several areas across Kwale County and parts of the Coast…"
+    ],
+    "evidence_en": {
+      "another tower collapsed at 6.00 p.m. today, 17th December 2026, during ongoing reinforcement works": null,
+      "the interruption has affected several areas across Kwale County and parts of the Coast…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kwale",
+      "country": "KE",
+      "region": "Kwale County"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "KE",
+        "geonames_id": 190108,
+        "lat": -4.17375,
+        "lon": 39.45206,
+        "name": "Kwale",
+        "population": 10063,
+        "region": "Kwale County"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 190108,
+      "lat": -4.17375,
+      "lon": 39.45206,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-affbb47c11"
+}

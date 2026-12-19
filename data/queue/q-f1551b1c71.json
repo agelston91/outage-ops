@@ -80,25 +80,52 @@
       "title_en": null,
       "url": "https://www.cbc.ca/news/canada/north/parts-of-aklavik-n-w-t-to-spend-a-second-night-without-power-as-state-of-emergency-continues-9.7467106",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.pentictonherald.ca/spare_news/article_6e50bcb8-05ed-535e-85c3-482ac4b621c4.html",
+      "published": "2026-12-18T19:07:12Z",
+      "publisher": "pentictonherald.ca",
+      "title": "Aklavik phone, internet restored on day two of power outage | Spare News | pentictonherald.ca",
+      "title_en": null,
+      "url": "https://www.pentictonherald.ca/spare_news/article_6e50bcb8-05ed-535e-85c3-482ac4b621c4.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/player/play/video/9.7468480",
+      "published": "2026-12-19T00:34:30Z",
+      "publisher": "cbc.ca",
+      "title": "Parts of Aklavik, N.W.T., to spend 2nd night without power as state of emergency continues",
+      "title_en": null,
+      "url": "https://www.cbc.ca/player/play/video/9.7468480",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/parts-of-aklavik-n-w-t-to-spend-2nd-night-without-power-as-state-of-emergency-continues-9.7467106",
+      "published": "2026-12-19T02:21:21Z",
+      "publisher": "cbc.ca",
+      "title": "Parts of Aklavik, N.W.T., to spend 2nd night without power as state of emergency continues",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/north/parts-of-aklavik-n-w-t-to-spend-2nd-night-without-power-as-state-of-emergency-continues-9.7467106",
+      "via": "rss"
     }
   ],
   "created": "2026-12-17T22:20:07Z",
   "extraction": {
     "cause": "unknown",
-    "confidence": 0.9,
+    "confidence": 0.95,
     "customers": null,
     "date": "2026-12-17",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Parts of Aklavik, N.W.T., to spend a second night without power",
-      "Aklavik phone, internet restored on day two of power outage",
-      "Aklavik outage set to reach third day, weather prevents help arriving"
+      "About 90 residents are still without power, McLeod said",
+      "the ongoing power outage, Cooper said, which began in the early hours of Thursday",
+      "Some residents camped out at warming shelters overnight"
     ],
     "evidence_en": {
-      "Aklavik outage set to reach third day, weather prevents help arriving": null,
-      "Aklavik phone, internet restored on day two of power outage": null,
-      "Parts of Aklavik, N.W.T., to spend a second night without power": null
+      "About 90 residents are still without power, McLeod said": null,
+      "Some residents camped out at warming shelters overnight": null,
+      "the ongoing power outage, Cooper said, which began in the early hours of Thursday": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -110,7 +137,8 @@
     "targets": [
       "school",
       "phones",
-      "internet"
+      "internet",
+      "broadcast"
     ]
   },
   "extractors": [
