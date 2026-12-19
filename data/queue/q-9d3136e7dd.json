@@ -8,26 +8,35 @@
       "title_en": null,
       "url": "https://ca.news.yahoo.com/power-outages-northern-n-w-171419750.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://arabcanadanews.ca/en/article/power-outage-in-aklavik-enters-its-third-day-with-equipment-and-maintenance-teams-sent-to-fix-the-faults",
+      "published": "2026-12-19T19:37:58Z",
+      "publisher": "arabcanadanews.ca",
+      "title": "Power outage in Aklavik enters its third day with equipment and maintenance teams sent to ...",
+      "title_en": null,
+      "url": "https://arabcanadanews.ca/en/article/power-outage-in-aklavik-enters-its-third-day-with-equipment-and-maintenance-teams-sent-to-fix-the-faults",
+      "via": "rss"
     }
   ],
   "created": "2026-12-18T05:41:44Z",
   "extraction": {
     "agent": "transformer",
     "cause": "equipment",
-    "confidence": 0.95,
+    "confidence": 0.97,
     "customers": 190,
-    "date": "2026-12-17",
+    "date": "2026-12-16",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Earlier in the evening, it had said 190 customers were without power.",
-      "Power has been out in parts of the Beaufort Delta community since 2 a.m.…",
-      "expected to bring in three replacement transformers and other necessary equipment"
+      "about 90 customers were still affected by the outage",
+      "both the main transformer and the backup transformer failed",
+      "declared a state of emergency on Thursday, December 17"
     ],
     "evidence_en": {
-      "Earlier in the evening, it had said 190 customers were without power.": null,
-      "Power has been out in parts of the Beaufort Delta community since 2 a.m.…": null,
-      "expected to bring in three replacement transformers and other necessary equipment": null
+      "about 90 customers were still affected by the outage": null,
+      "both the main transformer and the backup transformer failed": null,
+      "declared a state of emergency on Thursday, December 17": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -37,7 +46,9 @@
       "region": "NT"
     },
     "targets": [
-      "school"
+      "school",
+      "phones",
+      "internet"
     ]
   },
   "extractors": [

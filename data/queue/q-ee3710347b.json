@@ -1,0 +1,81 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cabinradio.ca/328062/news/beaufort-delta/aklavik/power-corp-flight-to-outage-hit-aklavik-expected-early-saturday-afternoon",
+      "published": "2026-12-19T17:02:05Z",
+      "publisher": "cabinradio.ca",
+      "title": "Power corp flight to outage-hit Aklavik expected early Saturday afternoon - Cabin Radio",
+      "title_en": null,
+      "url": "https://cabinradio.ca/328062/news/beaufort-delta/aklavik/power-corp-flight-to-outage-hit-aklavik-expected-early-saturday-afternoon/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/aklavik-nwt-power-outage-9.7468831",
+      "published": "2026-12-19T17:56:27Z",
+      "publisher": "cbc.ca",
+      "title": "Flight headed to Aklavik, N.W.T., to fix power after 2-day outage | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/aklavik-nwt-power-outage-9.7468831",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-19T21:32:25Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-19",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Flight headed to Aklavik, N.W.T., to fix power after 2-day outage",
+      "Power corp flight to outage-hit Aklavik expected early Saturday afternoon"
+    ],
+    "evidence_en": {
+      "Flight headed to Aklavik, N.W.T., to fix power after 2-day outage": null,
+      "Power corp flight to outage-hit Aklavik expected early Saturday afternoon": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Aklavik",
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5882953,
+        "lat": 68.21913,
+        "lon": -135.01071,
+        "name": "Aklavik",
+        "population": 590,
+        "region": "Northwest Territories"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5882953,
+      "lat": 68.21913,
+      "lon": -135.01071,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ee3710347b"
+}
