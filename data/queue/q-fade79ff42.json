@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/montreal/article/hydro-quebec-cancels-second-power-outage-in-cdn-ndg-and-cote-saint-luc",
+      "published": "2026-12-20T17:46:52Z",
+      "publisher": "ctvnews.ca",
+      "title": "Hydro-Québec power outage cancelled in CDN-NDG and Côte-Saint-Luc - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/montreal/article/hydro-quebec-cancels-second-power-outage-in-cdn-ndg-and-cote-saint-luc/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-20T21:49:37Z",
+  "extraction": {
+    "cause": "planned",
+    "confidence": 0.5,
+    "customers": null,
+    "date": "2026-12-20",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Hydro-Québec power outage cancelled in CDN-NDG and Côte-Saint-Luc"
+    ],
+    "evidence_en": {
+      "Hydro-Québec power outage cancelled in CDN-NDG and Côte-Saint-Luc": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Montreal",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "low_confidence",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6077243,
+        "lat": 45.50884,
+        "lon": -73.58781,
+        "name": "Montréal",
+        "population": 1762949,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6077243,
+      "lat": 45.50884,
+      "lon": -73.58781,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fade79ff42"
+}

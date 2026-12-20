@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/bogota-nj/crime/6641-1221_1797626152_qaexdztc-power-outage-after-squirrel-damages-wire-on-north-ave",
+      "published": "2026-12-19T09:41:24Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage after squirrel damages wire on North Ave, Bogota NJ - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/bogota-nj/crime/6641-1221_1797626152_qaexdztc-power-outage-after-squirrel-damages-wire-on-north-ave",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-20T21:49:37Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-18",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "responded to a reported loud explosion and power outage near North Ave between 8th…",
+      "A squirrel reportedly chewed a wire, causing the explosion, and no smoke was found."
+    ],
+    "evidence_en": {
+      "A squirrel reportedly chewed a wire, causing the explosion, and no smoke was found.": null,
+      "responded to a reported loud explosion and power outage near North Ave between 8th…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bogota",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5095808,
+        "lat": 40.87621,
+        "lon": -74.02986,
+        "name": "Bogota",
+        "population": 8400,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5095808,
+      "lat": 40.87621,
+      "lon": -74.02986,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-42ebb55627"
+}
