@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://sarnianewstoday.ca/chatham/news/2026/12/19/power-outage-affecting-more-than-23k-chatham-residents",
+      "published": "2026-12-19T22:23:04Z",
+      "publisher": "sarnianewstoday.ca",
+      "title": "Power Outage affecting more than 2.3K Chatham residents",
+      "title_en": null,
+      "url": "https://sarnianewstoday.ca/chatham/news/2026/12/19/power-outage-affecting-more-than-23k-chatham-residents",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-20T05:25:35Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.95,
+    "customers": 7000,
+    "date": "2026-12-19",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "affecting almost 7,000 customers throughout Chatham, Thamesville, and Blenheim",
+      "an equipment failure in Chatham extended the outage",
+      "Entegrus has restored power to Chatham-Kent."
+    ],
+    "evidence_en": {
+      "Entegrus has restored power to Chatham-Kent.": null,
+      "affecting almost 7,000 customers throughout Chatham, Thamesville, and Blenheim": null,
+      "an equipment failure in Chatham extended the outage": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Chatham",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5920457,
+        "lat": 42.41224,
+        "lon": -82.18494,
+        "name": "Chatham",
+        "population": 43550,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5920457,
+      "lat": 42.41224,
+      "lon": -82.18494,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4901d27527"
+}

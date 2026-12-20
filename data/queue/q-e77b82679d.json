@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://fox56.com/news/local/gallery/more-than-23000-still-without-power-in-nepa-after-holiday-weekend-storms?photo=4",
+      "published": "2026-12-19T16:28:29Z",
+      "publisher": "fox56.com",
+      "title": "More than 23,000 still without power in NEPA after holiday weekend storms - Fox 56",
+      "title_en": null,
+      "url": "https://fox56.com/news/local/gallery/more-than-23000-still-without-power-in-nepa-after-holiday-weekend-storms?photo=4",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-20T05:25:35Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": 23000,
+    "date": "2026-12-19",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "More than 23,000 still without power in NEPA after holiday weekend storms"
+    ],
+    "evidence_en": {
+      "More than 23,000 still without power in NEPA after holiday weekend storms": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4560349,
+      "lat": 39.95238,
+      "lon": -75.16362,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e77b82679d"
+}
