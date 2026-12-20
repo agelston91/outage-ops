@@ -26,25 +26,34 @@
       "title_en": null,
       "url": "https://cabinradio.ca/328062/news/beaufort-delta/aklavik/technicians-hope-to-have-aklavik-power-restored-by-end-of-saturday/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://cabinradio.ca/328062/news/beaufort-delta/aklavik/power-restored-to-some-aklavik-homes-others-face-day-four-of-blackout",
+      "published": "2026-12-20T05:47:46Z",
+      "publisher": "cabinradio.ca",
+      "title": "Power restored to some Aklavik homes, others face day four of blackout - Cabin Radio",
+      "title_en": null,
+      "url": "https://cabinradio.ca/328062/news/beaufort-delta/aklavik/power-restored-to-some-aklavik-homes-others-face-day-four-of-blackout/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-19T21:32:25Z",
   "extraction": {
     "cause": "unknown",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "customers": null,
     "date": "2026-12-19",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
+      "Power restored to some Aklavik homes, others face day four of blackout",
       "Flight headed to Aklavik, N.W.T., to fix power after 2-day outage",
-      "Power corp flight to outage-hit Aklavik expected early Saturday afternoon",
-      "Technicians hope to have Aklavik power restored by end of Saturday"
+      "Power corp flight to outage-hit Aklavik expected early Saturday afternoon"
     ],
     "evidence_en": {
       "Flight headed to Aklavik, N.W.T., to fix power after 2-day outage": null,
       "Power corp flight to outage-hit Aklavik expected early Saturday afternoon": null,
-      "Technicians hope to have Aklavik power restored by end of Saturday": null
+      "Power restored to some Aklavik homes, others face day four of blackout": null
     },
     "fire": false,
     "is_power_outage": true,
