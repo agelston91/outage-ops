@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { DOWNLOAD_TRIES, ExecError, MAX_LAG_DAYS, assembleGrid, buildGrid, buildRegion, checkOutDir, parsePlan, planGrid, runMain } from "../src/grid/build.ts";
+import { DOWNLOAD_TRIES, ExecError, MAX_LAGGING, MAX_LAG_DAYS, assembleGrid, buildGrid, buildRegion, checkOutDir, parsePlan, planGrid, runMain } from "../src/grid/build.ts";
 import type { Exec, GridManifest, GridPlan } from "../src/grid/build.ts";
 import { GRID_KINDS, checkExtractUrl, loadGridConfig, parseVoltage, readFeatures, toGridFeature } from "../src/grid/features.ts";
 import type { GridConfig, OsmFeature } from "../src/grid/features.ts";
@@ -814,7 +814,8 @@ test("the assembly takes a lagging region at its own day, the others' copies of 
 
 test("two lagging regions: the fresher one's copies win over the older one's", async () => {
   const config: GridConfig = { ...LAG_CONFIG, regions: [...LAG_CONFIG.regions, { id: "nunavut", url: `${GF}/canada/nunavut/nunavut-latest.osm.pbf` }] };
-  const fake = fakeTools({ workDir: setup().workDir, redirect: (url) => (url.includes("nunavut") ? dated(url).replace("261203", "261210") : lagging("261201")(url)) });
+  const stamps = (file: string) => (/nunavut/.test(file) ? "2026-12-10T21:20:00Z" : lagTimestamps(file));
+  const fake = fakeTools({ workDir: setup().workDir, redirect: (url) => (url.includes("nunavut") ? dated(url).replace("261203", "261210") : lagging("261201")(url)), timestamp: stamps });
   const base = { config, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" };
   fake.events.length = 0;
   const manifest = await buildGrid({ ...base, ...setup() });
@@ -829,7 +830,7 @@ test("two lagging regions: the fresher one's copies win over the older one's", a
 });
 
 test("the assembly accepts a region from another day only where the plan names it", async () => {
-  const fake = fakeTools({ workDir: setup().workDir, redirect: lagging("261201") });
+  const fake = fakeTools({ workDir: setup().workDir, redirect: lagging("261201"), timestamp: lagTimestamps });
   const base = { config: LAG_CONFIG, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" };
   const plan = await planGrid({ ...base, ...setup() });
   const regionsDir = mkdtempSync(join(tmpdir(), "oo-grid-regions-"));
@@ -851,4 +852,55 @@ test("the assembly accepts a region from another day only where the plan names i
   await assert.rejects(assembleGrid({ ...base, ...setup(), plan, regionsDir }), /alberta: not from the plan's Geofabrik extracts of 261220/);
   undo();
   await assembleGrid({ ...base, ...setup(), plan, regionsDir });
+});
+
+// From the review of card B (21 December 2026).
+
+/** Each -latest's dated file: `day(url)`'s, from the dated fake's 261203. */
+const days = (day: (url: string) => string) => (url: string) => dated(url).replace("261203", day(url));
+const planned = async (config: GridConfig, day: (url: string) => string) => {
+  const fake = fakeTools({ workDir: setup().workDir, redirect: days(day) });
+  return planGrid({ config, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" });
+};
+
+test("across the year's end: 261201 is 32 days behind 270102; 261117 is 46; a nightly window from 261231 to 270101", async () => {
+  const yukonAt = (y: string) => (url: string) => (url.includes("yukon") ? y : "270102");
+  const plan = await planned(LAG_CONFIG, yukonAt("261201"));
+  assert.deepEqual([plan.date, plan.regions.find((r) => r.id === "yukon")?.day], ["270102", "261201"]);
+  await assert.rejects(planned(LAG_CONFIG, yukonAt("261117")), /yukon's newest file is 261117's, 46 days behind the others' 270102/);
+  const night = await planned(LAG_CONFIG, (url) => (url.includes("alberta") ? "270101" : "261231"));
+  assert.equal(night.date, "261231");
+  assert.deepEqual(night.regions.map((r) => [r.id, r.url.match(/-(\d{6})\.osm\.pbf$/)?.[1], r.day]), [["us-west", "261231", undefined], ["alberta", "261231", undefined], ["yukon", "261231", undefined]]);
+});
+
+test("one region two days ahead of the rest takes the rest's day: the reference is the newest day half the regions have", async () => {
+  const plan = await planned(LAG_CONFIG, (url) => (url.includes("us-west") ? "261222" : "261220"));
+  assert.equal(plan.date, "261220");
+  assert.deepEqual(plan.regions.map((r) => r.day), [undefined, undefined, undefined], "nobody lags");
+  assert.equal(plan.regions[0]?.url, `${GF}/us-west/us-west-261220.osm.pbf`);
+});
+
+test("more than MAX_LAGGING regions behind fails the plan: Geofabrik's extracts out of step", async () => {
+  assert.equal(MAX_LAGGING, 3);
+  const ids = ["alberta", "manitoba", "ontario", "quebec", "nunavut", "yukon", "new-brunswick", "nova-scotia"];
+  const config: GridConfig = { ...TEST_CONFIG, regions: ids.map((id) => ({ id, url: `${GF}/canada/${id}/${id}-latest.osm.pbf` })) };
+  const behind = new Set(["nunavut", "yukon", "new-brunswick", "nova-scotia"]);
+  await assert.rejects(planned(config, (url) => ([...behind].some((b) => url.includes(`/${b}/`)) ? "261201" : "261220")), /^Error: 4 regions are behind the others' 261220 \(nunavut 261201, yukon 261201, new-brunswick 261201, nova-scotia 261201\): more than 3/);
+  behind.delete("nova-scotia");
+  const three = await planned(config, (url) => ([...behind].some((b) => url.includes(`/${b}/`)) ? "261201" : "261220"));
+  assert.equal(three.regions.filter((r) => r.day).length, 3);
+});
+
+test("parsePlan refuses a plan with no region at its own day, or more than MAX_LAGGING behind", () => {
+  const regions = LAG_CONFIG.regions.map((r) => ({ id: r.id, url: r.url.replace("-latest", "-261201"), size: 1000, day: "261201" }));
+  assert.throws(() => parsePlan(JSON.stringify({ source: "Geofabrik", date: "261220", regions }), LAG_CONFIG), /has no region from its own day/);
+  const ids = ["alberta", "manitoba", "ontario", "quebec", "yukon"];
+  const config: GridConfig = { ...TEST_CONFIG, regions: ids.map((id) => ({ id, url: `${GF}/canada/${id}/${id}-latest.osm.pbf` })) };
+  const four = config.regions.map((r, k) => ({ id: r.id, url: r.url.replace("-latest", k === 0 ? "-261220" : "-261201"), size: 1000, ...(k === 0 ? {} : { day: "261201" }) }));
+  assert.throws(() => parsePlan(JSON.stringify({ source: "Geofabrik", date: "261220", regions: four }), config), /names more than 3 regions as behind/);
+});
+
+test("a lagging region whose file isn't older than the others' (or has no date, so the build's day) stops the assembly", async () => {
+  const fake = fakeTools({ workDir: setup().workDir, redirect: lagging("261201"), timestamp: () => "2026-12-20T21:21:02Z" });
+  await assert.rejects(buildGrid({ config: LAG_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /yukon's extract is dated 2026-12-20, not older than the others' 2026-12-20/);
 });

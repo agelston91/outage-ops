@@ -1,11 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- A region of the others' day (grid-tools.test.ts): the border line w100 in its newer version, which runs on to n3. -->
+<!-- A region of the others' day (grid-tools.test.ts): the border line w100 in its newer version, which runs on to n3; the
+     substation node n40 in its newer version, moved; a plant multipolygon r500 whose member w501 is outside this region
+     (Geofabrik keeps the relation, without the member). -->
 <osm version="0.6" generator="hand">
   <node id="1" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.0" lon="-120.0"/>
   <node id="2" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.0" lon="-119.9"/>
   <node id="3" version="1" timestamp="2026-12-10T00:00:00Z" lat="60.0" lon="-119.8"/>
   <node id="20" version="1" timestamp="2026-11-01T00:00:00Z" lat="59.0" lon="-119.0"/>
   <node id="21" version="1" timestamp="2026-11-01T00:00:00Z" lat="59.0" lon="-118.9"/>
+  <node id="30" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.5" lon="-122.0"/>
+  <node id="32" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.6" lon="-121.9"/>
+  <node id="33" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.6" lon="-122.0"/>
+  <node id="40" version="2" timestamp="2026-12-10T00:00:00Z" lat="62.0" lon="-123.1">
+    <tag k="power" v="substation"/>
+  </node>
   <way id="100" version="2" timestamp="2026-12-10T00:00:00Z">
     <nd ref="1"/>
     <nd ref="2"/>
@@ -19,4 +27,15 @@
     <tag k="power" v="line"/>
     <tag k="voltage" v="69000"/>
   </way>
+  <way id="502" version="1" timestamp="2026-11-01T00:00:00Z">
+    <nd ref="32"/>
+    <nd ref="33"/>
+    <nd ref="30"/>
+  </way>
+  <relation id="500" version="1" timestamp="2026-11-01T00:00:00Z">
+    <member type="way" ref="501" role="outer"/>
+    <member type="way" ref="502" role="outer"/>
+    <tag k="type" v="multipolygon"/>
+    <tag k="power" v="plant"/>
+  </relation>
 </osm>

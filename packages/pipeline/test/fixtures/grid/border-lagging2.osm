@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A second lagging region, older than border-lagging.osm (grid-tools.test.ts): w600 in its old version, and w700, its own. -->
+<osm version="0.6" generator="hand">
+  <node id="60" version="1" timestamp="2026-10-01T00:00:00Z" lat="63.0" lon="-124.0"/>
+  <node id="61" version="1" timestamp="2026-10-01T00:00:00Z" lat="63.0" lon="-123.9"/>
+  <node id="70" version="1" timestamp="2026-10-01T00:00:00Z" lat="64.0" lon="-125.0"/>
+  <node id="71" version="1" timestamp="2026-10-01T00:00:00Z" lat="64.0" lon="-124.9"/>
+  <way id="600" version="1" timestamp="2026-10-01T00:00:00Z">
+    <nd ref="60"/>
+    <nd ref="61"/>
+    <tag k="power" v="line"/>
+    <tag k="voltage" v="115000"/>
+  </way>
+  <way id="700" version="1" timestamp="2026-10-01T00:00:00Z">
+    <nd ref="70"/>
+    <nd ref="71"/>
+    <tag k="power" v="line"/>
+    <tag k="voltage" v="69000"/>
+  </way>
+</osm>

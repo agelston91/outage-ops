@@ -1,10 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- A lagging region, weeks older (grid-tools.test.ts): the same border line w100 in its old version, ending at n2. -->
+<!-- A lagging region, weeks older (grid-tools.test.ts): the same border line w100 in its old version, ending at n2; n40 in
+     its old version; w201, its own, on the shared node n2; the plant r500 with its member w501, which only this region
+     has; and w600 in a newer version than the older lagging region's (border-lagging2.osm). -->
 <osm version="0.6" generator="hand">
   <node id="1" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.0" lon="-120.0"/>
   <node id="2" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.0" lon="-119.9"/>
   <node id="10" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.0" lon="-121.0"/>
   <node id="11" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.0" lon="-120.9"/>
+  <node id="12" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.1" lon="-119.9"/>
+  <node id="30" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.5" lon="-122.0"/>
+  <node id="31" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.5" lon="-121.9"/>
+  <node id="32" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.6" lon="-121.9"/>
+  <node id="40" version="1" timestamp="2026-11-01T00:00:00Z" lat="62.0" lon="-123.0">
+    <tag k="power" v="substation"/>
+  </node>
+  <node id="60" version="1" timestamp="2026-11-01T00:00:00Z" lat="63.0" lon="-124.0"/>
+  <node id="61" version="1" timestamp="2026-11-01T00:00:00Z" lat="63.0" lon="-123.9"/>
   <way id="100" version="1" timestamp="2026-11-01T00:00:00Z">
     <nd ref="1"/>
     <nd ref="2"/>
@@ -17,4 +28,26 @@
     <tag k="power" v="line"/>
     <tag k="voltage" v="25000"/>
   </way>
+  <way id="201" version="1" timestamp="2026-11-01T00:00:00Z">
+    <nd ref="2"/>
+    <nd ref="12"/>
+    <tag k="power" v="minor_line"/>
+  </way>
+  <way id="501" version="1" timestamp="2026-11-01T00:00:00Z">
+    <nd ref="30"/>
+    <nd ref="31"/>
+    <nd ref="32"/>
+  </way>
+  <way id="600" version="2" timestamp="2026-11-01T00:00:00Z">
+    <nd ref="60"/>
+    <nd ref="61"/>
+    <tag k="power" v="line"/>
+    <tag k="voltage" v="230000"/>
+  </way>
+  <relation id="500" version="1" timestamp="2026-11-01T00:00:00Z">
+    <member type="way" ref="501" role="outer"/>
+    <member type="way" ref="502" role="outer"/>
+    <tag k="type" v="multipolygon"/>
+    <tag k="power" v="plant"/>
+  </relation>
 </osm>

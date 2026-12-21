@@ -49,26 +49,39 @@ test("features.geojsonseq is osmium's own export of region.osm", { skip: !enable
   assert.deepEqual(await read(join(fixtures, "features.geojsonseq")), await read(actual));
 });
 
-test("a border line in two regions from two days: osmium merge keeps both versions, and mergeExtracts keeps the current one", { skip: !enabled && "needs OO_GRID_TOOLS=1 (osmium)" }, async () => {
+test("border objects in regions from two days: osmium merge keeps both versions, and mergeExtracts keeps the current ones and nothing less", { skip: !enabled && "needs OO_GRID_TOOLS=1 (osmium)" }, async () => {
   // Geofabrik cuts with whole ways, so w100 is in both regions' files: version 2 in the current one, version 1 in the
-  // one Geofabrik stopped updating (Yukon, December 2026).
+  // one Geofabrik stopped updating (Yukon, December 2026); the substation n40 too. r500, a plant across the border, is
+  // in both, its member w501 only in the lagging region. border-lagging2.osm is older still.
   const dir = mkdtempSync(join(tmpdir(), "oo-grid-border-"));
   const current = join(fixtures, "border-current.osm");
   const lagging = join(fixtures, "border-lagging.osm");
-  const opl = async (file: string) => (await defaultExec("osmium", ["cat", "-f", "opl", file])).stdout.split("\n").filter(Boolean);
-  // What a plain merge does (its manual: "all versions will appear in the output"): both versions of w100.
+  const older = join(fixtures, "border-lagging2.osm");
+  const opl = async (file: string) =>
+    (await defaultExec("osmium", ["cat", "-f", "opl", file])).stdout
+      .split("\n")
+      .filter(Boolean)
+      .map((l) => l.split(" ").slice(0, 2).join(" "));
+  // What a plain merge does (its manual: "all versions will appear in the output"): both versions of w100 and n40.
   const plain = join(dir, "plain.osm.pbf");
   await defaultExec("osmium", ["merge", "-O", "-o", plain, current, lagging]);
-  assert.deepEqual((await opl(plain)).filter((l) => l.startsWith("w100 ")).map((l) => l.split(" ")[1]), ["v1", "v2"]);
-  // mergeExtracts: the current region's copy only, and each region's own line.
+  const both = await opl(plain);
+  assert.deepEqual(both.filter((l) => /^(w100|n40) /.test(l)), ["n40 v1", "n40 v2", "w100 v1", "w100 v2"]);
+  // mergeExtracts, the two-lagging chain: each object once, the freshest copy, and nothing lost (w501, the plant's
+  // member only the lagging region has, stays: removeid -I takes each object's own id, not those it refers to).
   const out = join(dir, "merged.osm.pbf");
-  await mergeExtracts(defaultExec, [current], [{ id: "lagging", path: lagging }], dir, out);
-  const ways = (await opl(out)).filter((l) => l.startsWith("w")).map((l) => l.split(" ").slice(0, 2).join(" "));
-  assert.deepEqual(ways, ["w100 v2", "w200 v1", "w300 v1"]);
+  await mergeExtracts(defaultExec, [current], [{ id: "lagging", path: lagging }, { id: "lagging2", path: older }], dir, out);
+  assert.deepEqual(await opl(out), [
+    ...["n1 v1", "n2 v1", "n3 v1", "n10 v1", "n11 v1", "n12 v1", "n20 v1", "n21 v1", "n30 v1", "n31 v1", "n32 v1", "n33 v1", "n40 v2", "n60 v1", "n61 v1", "n70 v1", "n71 v1"],
+    ...["w100 v2", "w200 v1", "w201 v1", "w300 v1", "w501 v1", "w502 v1", "w600 v2", "w700 v1"],
+    "r500 v1",
+  ]);
   const exported = join(dir, "merged.geojsonseq");
   await defaultExec("osmium", ["export", "-O", "-f", "geojsonseq", "-o", exported, out]);
-  const lines: number[][][] = [];
-  for await (const f of readFeatures(exported)) if (f.geometry.type === "LineString") lines.push(f.geometry.coordinates);
-  assert.equal(lines.length, 3, "three lines, w100 drawn once");
+  const features: { type: string; coordinates: unknown }[] = [];
+  for await (const f of readFeatures(exported)) features.push(f.geometry);
+  assert.deepEqual(features.map((f) => f.type).sort(), ["LineString", "LineString", "LineString", "LineString", "LineString", "LineString", "MultiPolygon", "Point"], "six lines, w100 and w600 once each; the plant whole; the substation once");
+  const lines = features.filter((f) => f.type === "LineString").map((f) => f.coordinates as number[][]);
   assert.ok(lines.some((c) => c.length === 3 && c[2]?.[0] === -119.8), "w100 as the current region has it, on to n3");
+  assert.deepEqual(features.find((f) => f.type === "Point")?.coordinates, [-123.1, 62], "n40 where the current region has it");
 });
