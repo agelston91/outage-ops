@@ -1,0 +1,93 @@
+{
+  "articles": [
+    {
+      "canonical": "https://kcby.com/news/local/pacific-power-reports-widespread-outages-linked-to-storms-across-oregon",
+      "published": "2026-12-21T00:45:08Z",
+      "publisher": "kcby.com",
+      "title": "Pacific Power reports widespread outages linked to storms across Oregon - KCBY",
+      "title_en": null,
+      "url": "https://kcby.com/news/local/pacific-power-reports-widespread-outages-linked-to-storms-across-oregon",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.klcc.org/breaking/2026-12-20/high-winds-heavy-rain-leads-to-power-outages-road-closures-across-western-oregon",
+      "published": "2026-12-21T03:58:28Z",
+      "publisher": "klcc.org",
+      "title": "Wind and rain lead to power outages, road closures across western Oregon - KLCC",
+      "title_en": null,
+      "url": "https://www.klcc.org/breaking/2026-12-20/high-winds-heavy-rain-leads-to-power-outages-road-closures-across-western-oregon",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.kgw.com/article/weather/severe-weather/storm-related-outages-leave-thousands-without-power-across-oregon/283-4293ac18-9cec-4fe0-aada-3aaebe43da8a",
+      "published": "2026-12-21T03:59:24Z",
+      "publisher": "kgw.com",
+      "title": "Storm-related outages leave thousands without power across Oregon | kgw.com",
+      "title_en": null,
+      "url": "https://www.kgw.com/article/weather/severe-weather/storm-related-outages-leave-thousands-without-power-across-oregon/283-4293ac18-9cec-4fe0-aada-3aaebe43da8a",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/storm-related-outages-leave-thousands-035819178.html",
+      "published": "2026-12-21T04:36:16Z",
+      "publisher": "yahoo.com",
+      "title": "Storm-related outages leave thousands without power across Oregon - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/storm-related-outages-leave-thousands-035819178.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T05:58:20Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 120000,
+    "date": "2026-12-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "More than 41,000 customers across Oregon were without power Sunday evening",
+      "Pacific Power reported 497 outages affecting 41,149 customers statewide",
+      "Pacific Power customers across Oregon are experiencing power outages"
+    ],
+    "evidence_en": {
+      "More than 41,000 customers across Oregon were without power Sunday evening": null,
+      "Pacific Power customers across Oregon are experiencing power outages": null,
+      "Pacific Power reported 497 outages affecting 41,149 customers statewide": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": [
+      "rail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5746545,
+      "lat": 45.52345,
+      "lon": -122.67621,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-31872cf768"
+}

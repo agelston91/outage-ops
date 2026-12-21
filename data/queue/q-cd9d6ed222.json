@@ -1,0 +1,107 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nacionale.com/en/articles/seattle-power-outage-snow-sunday-december-20-pse-city-light-when-restored",
+      "published": "2026-12-21T02:34:12Z",
+      "publisher": "nacionale.com",
+      "title": "Why is the power out in Seattle? Heavy wet snow cut electricity to tens of thousands on Sunday",
+      "title_en": null,
+      "url": "https://www.nacionale.com/en/articles/seattle-power-outage-snow-sunday-december-20-pse-city-light-when-restored",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://westseattleblog.com/2026/12/west-seattle-westher-snow-and-sleet",
+      "published": "2026-12-21T02:50:53Z",
+      "publisher": "westseattleblog.com",
+      "title": "WEST SEATTLE WEATHER: Sunday snow – trees down, power outages, stuck buses, road ...",
+      "title_en": null,
+      "url": "https://westseattleblog.com/2026/12/west-seattle-westher-snow-and-sleet/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.nationalheraldindia.com/international/us-winter-storm-leaves-over-230000-without-power-disrupts-christmas-travel",
+      "published": "2026-12-21T04:30:29Z",
+      "publisher": "nationalheraldindia.com",
+      "title": "US winter storm leaves over 230,000 without power, disrupts Christmas travel",
+      "title_en": null,
+      "url": "https://www.nationalheraldindia.com/international/us-winter-storm-leaves-over-230000-without-power-disrupts-christmas-travel",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.nacionale.com/en/articles/why-does-snow-knock-out-power-seattle-puget-sound-trees-wet-snow-pse-city-light",
+      "published": "2026-12-21T04:46:42Z",
+      "publisher": "nacionale.com",
+      "title": "Snow-laden trees on power lines: why Seattle lost power - Nacionale",
+      "title_en": null,
+      "url": "https://www.nacionale.com/en/articles/why-does-snow-knock-out-power-seattle-puget-sound-trees-wet-snow-pse-city-light",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T05:58:20Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 232057,
+    "date": "2026-12-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "City Light now has more than 22,000 customers out throughout its territory",
+      "still 55,000+ out citywide",
+      "Big new power outage – more than 2,000 customers out in Riverview, Highland Park"
+    ],
+    "evidence_en": {
+      "Big new power outage – more than 2,000 customers out in Riverview, Highland Park": null,
+      "City Light now has more than 22,000 customers out throughout its territory": null,
+      "still 55,000+ out citywide": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Seattle",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": [
+      "traffic_signals",
+      "rail",
+      "internet",
+      "airport"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5809844,
+        "lat": 47.60621,
+        "lon": -122.33207,
+        "name": "Seattle",
+        "population": 780995,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5809844,
+      "lat": 47.60621,
+      "lon": -122.33207,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cd9d6ed222"
+}

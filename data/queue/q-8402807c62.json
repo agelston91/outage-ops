@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://lookouteugene-springfield.com/story/latest-news/2026/12/20/power-outages-reported-as-high-winds-hit-area",
+      "published": "2026-12-21T02:05:30Z",
+      "publisher": "lookouteugene-springfield.com",
+      "title": "Power outages reported as high winds hit area - Lookout Eugene-Springfield",
+      "title_en": null,
+      "url": "https://lookouteugene-springfield.com/story/latest-news/2026/12/20/power-outages-reported-as-high-winds-hit-area/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T05:58:20Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 11000,
+    "date": "2026-12-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Thousands of residents across Lane County were without power Sunday evening, Dec. 20",
+      "More than 1,000 customers were without power in central and east Springfield",
+      "More than 11,000 customers were without power around 7 p.m."
+    ],
+    "evidence_en": {
+      "More than 1,000 customers were without power in central and east Springfield": null,
+      "More than 11,000 customers were without power around 7 p.m.": null,
+      "Thousands of residents across Lane County were without power Sunday evening, Dec. 20": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Springfield",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5754005,
+        "lat": 44.04624,
+        "lon": -123.02203,
+        "name": "Springfield",
+        "population": 60870,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5754005,
+      "lat": 44.04624,
+      "lon": -123.02203,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8402807c62"
+}

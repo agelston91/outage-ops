@@ -8,22 +8,99 @@
       "title_en": null,
       "url": "https://www.king5.com/article/weather/severe-weather/live-map-thousands-without-power-winter-storm-gale-warning/281-2f24f57e-01fe-429c-a990-856b62d23502",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=zkiSoddDoMY",
+      "published": "2026-12-21T01:29:08Z",
+      "publisher": "youtube.com",
+      "title": "Blustery snow blankets South Sound, causing widespread power outages - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=zkiSoddDoMY",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.fox13seattle.com/news/nearly-140000-without-power-western-wa-snow-hits-region",
+      "published": "2026-12-21T01:47:58Z",
+      "publisher": "fox13seattle.com",
+      "title": "Nearly 140000 without power in western WA as snow hits region - FOX 13 Seattle",
+      "title_en": null,
+      "url": "https://www.fox13seattle.com/news/nearly-140000-without-power-western-wa-snow-hits-region",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/fox-13-seattle-287734250/5082167495080-more-than-170-000-without-power-in-western-wa-as-snow-hits-region",
+      "published": "2026-12-21T02:34:56Z",
+      "publisher": "newsbreak.com",
+      "title": "More than 170,000 without power in western WA as snow hits region - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fox-13-seattle-287734250/5082167495080-more-than-170-000-without-power-in-western-wa-as-snow-hits-region",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/fox-13-seattle-287734250/5082179461066-blustery-snow-blankets-south-sound-causing-widespread-power-outages",
+      "published": "2026-12-21T02:45:06Z",
+      "publisher": "newsbreak.com",
+      "title": "Blustery snow blankets South Sound, causing widespread power outages - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fox-13-seattle-287734250/5082179461066-blustery-snow-blankets-south-sound-causing-widespread-power-outages",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.socialnews.xyz/2026/12/20/us-winter-storm-leaves-230000-without-power",
+      "published": "2026-12-21T02:54:22Z",
+      "publisher": "socialnews.xyz",
+      "title": "US winter storm leaves 230,000 without power - Social News XYZ",
+      "title_en": null,
+      "url": "https://www.socialnews.xyz/2026/12/20/us-winter-storm-leaves-230000-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://gulfnews.com/world/americas/us-winter-storm-leaves-230000-without-power-1.500790912",
+      "published": "2026-12-21T04:17:49Z",
+      "publisher": "gulfnews.com",
+      "title": "US winter storm leaves 230000 without power - Gulf News",
+      "title_en": null,
+      "url": "https://gulfnews.com/world/americas/us-winter-storm-leaves-230000-without-power-1.500790912",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://myedmondsnews.com/2026/12/thousands-without-power-after-snow-blankets-south-snohomish-county",
+      "published": "2026-12-21T04:50:13Z",
+      "publisher": "myedmondsnews.com",
+      "title": "Thousands without power after snow blankets South Snohomish County - My Edmonds News",
+      "title_en": null,
+      "url": "https://myedmondsnews.com/2026/12/thousands-without-power-after-snow-blankets-south-snohomish-county/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/fox-13-seattle-287734250/5082167495080-tens-of-thousands-without-power-in-western-wa-as-snow-hits-region",
+      "published": "2026-12-21T04:57:00Z",
+      "publisher": "newsbreak.com",
+      "title": "Tens of thousands without power in western WA as snow hits region - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fox-13-seattle-287734250/5082167495080-tens-of-thousands-without-power-in-western-wa-as-snow-hits-region",
+      "via": "rss"
     }
   ],
   "created": "2026-12-20T21:49:37Z",
   "extraction": {
-    "agent": "storm",
+    "agent": "ice",
     "cause": "weather",
-    "confidence": 0.7,
-    "customers": null,
+    "confidence": 0.93,
+    "customers": 398432,
     "date": "2026-12-20",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Thousands without power amid winter storm, gale warning"
+      "According to PowerOutage.com, 398,432 customers were without power after 8:30 p.m. Sunday.",
+      "Nearly 400,000 customers were without power across western Washington on Sunday night as snow…",
+      "Blustery snow blankets South Sound, causing widespread power outages"
     ],
     "evidence_en": {
-      "Thousands without power amid winter storm, gale warning": null
+      "According to PowerOutage.com, 398,432 customers were without power after 8:30 p.m. Sunday.": null,
+      "Blustery snow blankets South Sound, causing widespread power outages": null,
+      "Nearly 400,000 customers were without power across western Washington on Sunday night as snow…": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -31,7 +108,9 @@
       "country": "US",
       "region": "WA"
     },
-    "targets": []
+    "targets": [
+      "airport"
+    ]
   },
   "extractors": [
     {

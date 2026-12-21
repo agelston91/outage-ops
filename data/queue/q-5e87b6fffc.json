@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nacionale.com/en/articles/power-out-seattle-snow-how-to-stay-warm-safe-warming-centers-food-generator-pse-city-light",
+      "published": "2026-12-21T02:37:39Z",
+      "publisher": "nacionale.com",
+      "title": "Power out in Seattle? How to stay warm and safe tonight, and where warming shelters are open",
+      "title_en": null,
+      "url": "https://www.nacionale.com/en/articles/power-out-seattle-snow-how-to-stay-warm-safe-warming-centers-food-generator-pse-city-light",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T05:58:20Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-20",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power out in Seattle? How to stay warm and safe tonight, and where warming…"
+    ],
+    "evidence_en": {
+      "Power out in Seattle? How to stay warm and safe tonight, and where warming…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Seattle",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5809844,
+        "lat": 47.60621,
+        "lon": -122.33207,
+        "name": "Seattle",
+        "population": 780995,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5809844,
+      "lat": 47.60621,
+      "lon": -122.33207,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5e87b6fffc"
+}

@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kptv.com/2026/12/20/latest-updates-heavy-rain-causes-power-outages-oregon-coast",
+      "published": "2026-12-21T05:33:24Z",
+      "publisher": "kptv.com",
+      "title": "Latest Updates: Snow falling, thousands lose power in Portland metro area - KPTV",
+      "title_en": null,
+      "url": "https://www.kptv.com/2026/12/20/latest-updates-heavy-rain-causes-power-outages-oregon-coast/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T05:58:20Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 10000,
+    "date": "2026-12-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "More than 10,000 Portland General Electric customers are without power, with 68 outages.",
+      "Clark County Public Utilities reports that electricity has been restored to most customers"
+    ],
+    "evidence_en": {
+      "Clark County Public Utilities reports that electricity has been restored to most customers": null,
+      "More than 10,000 Portland General Electric customers are without power, with 68 outages.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Portland",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5746545,
+        "lat": 45.52345,
+        "lon": -122.67621,
+        "name": "Portland",
+        "population": 652503,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5746545,
+      "lat": 45.52345,
+      "lon": -122.67621,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5326de9235"
+}
