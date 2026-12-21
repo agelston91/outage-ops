@@ -63,6 +63,8 @@ export const QUIET_FAILS_MS = 24 * 3_600_000;
 /** New stories tried before each older link while both wait, so a crowd of them leaves the older links a fifth of a run. */
 const NEW_PER_OLDER = 4;
 
+export type Tally = { tried: Set<string>; answered: Set<string>; captured: Set<string> };
+
 /** One client for the availability API (archive.org) and one for Save Page Now (web.archive.org). */
 export type WaybackHttp = { availability: HttpGet; save: HttpGet };
 
@@ -92,6 +94,8 @@ export type ArchiveReport = {
   down?: boolean;
   /** archive.org asked for fewer requests: a 429, or Save Page Now's limits on us. */
   busy?: boolean;
+  /** The try ran into its deadline: a link was cut by it, or one wasn't started. */
+  timeUp?: boolean;
   /** Sources due this run, before maxPerRun. */
   due: number;
 };
@@ -107,6 +111,8 @@ export type ArchiveOptions = {
   print?: (line: string) => void;
   /** The order's seed (inTurn): the workflow's run number. Without one, the list's own order. */
   turn?: number;
+  /** Filled with the sources tried, answered, and captured by Save Page Now (not found), as "<file>#<index>": archiveCli's counts, once each across tries. */
+  tally?: Tally;
 };
 
 // isDue (overrides.ts): not checked, or never tried here (CS1's B, E and N): now. Y: never again. N once `checked` is
@@ -121,7 +127,7 @@ export type ArchiveOptions = {
 type Due = { file: string; id: string; row?: number; index: number; url: string; title: string; place: string[]; archive?: Archive; date: string; published?: string };
 /** `none` is no answer about the page; `silent` when archive.org gave no answer at all. */
 type Outcome =
-  | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean }
+  | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean; captured?: boolean }
   | { kind: "none"; reason: string; silent: boolean }
   | { kind: "stop"; reason: string; fatal?: boolean; down?: boolean; busy?: boolean };
 /** No answer from a request that threw: silence, unless archive.org answered it. */
@@ -212,7 +218,7 @@ function outcomeOf(r: CaptureStatus, url: string, title: string, place: string[]
     if (!sameStory(url, r.finalUrl, title, place)) return { kind: "answer", status: "N", reason: `the link leads to another page (${r.finalUrl}): the story is gone or has moved` };
   }
   const status = toArchiveStatus(r);
-  if (status === "Y") return { kind: "answer", status, timestamp: r.timestamp as string };
+  if (status === "Y") return { kind: "answer", status, timestamp: r.timestamp as string, captured: true };
   if (r.status !== "error") return { kind: "none", reason: r.status === "success" ? "a capture without a timestamp" : "still pending", silent: false };
   return { kind: "answer", status, reason };
 }
@@ -343,6 +349,7 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     }
     if (opts.deadline !== undefined && now() >= opts.deadline) {
       report.stoppedEarly = true;
+      report.timeUp = true;
       report.stopped = `time limit: no link started after ${iso(opts.deadline)} (--max-minutes)`;
       break;
     }
@@ -351,6 +358,10 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     const first = entries[0] as Due;
     const outcome = await tryLink(url, (first.published ?? first.date).slice(0, 10).replaceAll("-", ""), first.title, first.place);
     report.checked += entries.length;
+    const keys = entries.map((e) => `${e.file}#${e.index}`);
+    for (const k of keys) opts.tally?.tried.add(k);
+    // Past the deadline the link's lookups stop (enough): its no answer may be the clock's, not archive.org's.
+    if (opts.deadline !== undefined && now() >= opts.deadline) report.timeUp = true;
     if (outcome.kind !== "none" || !outcome.silent) {
       silent = 0;
       newInRow = false;
@@ -359,6 +370,10 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
       if (outcome.hostRefused) heldOff.set(host, "refused Save Page Now");
       const archive: Archive = { status: outcome.status, checked: iso(now()), ...(outcome.status === "Y" ? { url: snapshotUrl(outcome.timestamp as string, url) } : {}) };
       await record(entries, archive);
+      for (const k of keys) {
+        opts.tally?.answered.add(k);
+        if (outcome.captured) opts.tally?.captured.add(k);
+      }
       if (outcome.status === "Y") report.saved += entries.length;
       else if (outcome.status === "B") report.blocked += entries.length;
       else if (outcome.status === "E") report.excluded += entries.length;
@@ -457,10 +472,10 @@ export function causeOf(report: ArchiveReport): Cause {
 
 /**
  * How long archiving has gone without an answer while sources were due, in milliseconds: from the later of its last
- * answer (the newest `checked` of any source) and the time the longest-waiting source due became due (a new story when
- * it was added, an N a week after its check, a B or E a month after; a source never tried here, without `added`, has
- * been due all along). So a first outage after days with nothing due counts from when something was. Undefined when
- * nothing is due.
+ * answer (the newest `checked` of any source) and the time the longest-waiting source due became due (a source never
+ * tried, when its incident was added or last updated, as a merge adds sources; an N a week after its check, a B or E a
+ * month after; a CS1 source never tried here, its incident having neither, has been due all along). So a first outage
+ * after days with nothing due counts from when something was. Undefined when nothing is due.
  */
 export function quietFor(dataDir: string, now: number): number | undefined {
   let last = Number.NEGATIVE_INFINITY;
@@ -472,7 +487,10 @@ export function quietFor(dataDir: string, now: number): number | undefined {
       const checked = s.archive?.checked ? Date.parse(s.archive.checked) : Number.NaN;
       if (Number.isFinite(checked)) last = Math.max(last, checked);
       if (s.url === undefined || s.url.includes("#!") || !isDue(s.archive, now)) continue;
-      const since = s.archive?.checked && s.archive.status !== "Y" ? checked + RETRY_AFTER_MS[s.archive.status] : i.added ? Date.parse(i.added) : 0;
+      // A source never tried became due when it reached the incident: when the incident was added, or later, when a
+      // reviewer merged a story into it (only `updated` says when).
+      const reached = Math.max(i.added ? Date.parse(i.added) : 0, i.updated ? Date.parse(i.updated) : 0);
+      const since = s.archive?.checked && s.archive.status !== "Y" ? checked + RETRY_AFTER_MS[s.archive.status] : reached;
       firstDue = Math.min(firstDue, Number.isFinite(since) ? since : 0);
     }
   }
@@ -496,16 +514,21 @@ const SAYS: Record<Exclude<Cause, "ok" | "keys-missing">, string> = {
  * outage (lookups-down, no-answer, busy) after the last try is a warning while archiving had an answer within
  * QUIET_FAILS_MS (quietFor), and fails the run after that; missing or refused keys always fail it. Exits 1 on a failure,
  * else 0. With --result, writes the cause in one line of fixed words and numbers, for the workflow's annotation: never
- * archive.org's text.
+ * archive.org's text. Its counts are sources, each once however many tries met it: tried, answered in any try,
+ * captured by Save Page Now in any try, and without an answer; and whether a try stopped on archive.org's 429.
  */
 export async function archiveCli(argv: string[], deps: ArchiveCliDeps): Promise<number> {
   const args = parseArchiveArgs(argv);
   const print = deps.print ?? ((line: string) => console.log(line));
   const now = deps.now ?? Date.now;
   const sleep = deps.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
-  const totals = { tries: 0, checked: 0, unanswered: 0 };
+  // Sources, each counted once however many tries met it: tried, answered (in any try), captured by Save Page Now.
+  const tally: Tally = { tried: new Set(), answered: new Set(), captured: new Set() };
+  const { tried, answered, captured } = tally;
+  let tries = 0;
+  let busy = false;
   const finish = (cause: Cause, level: "ok" | "warning" | "error", quiet?: number) => {
-    const line = `cause=${cause} level=${level} tries=${totals.tries} checked=${totals.checked} answered=${totals.checked - totals.unanswered} unanswered=${totals.unanswered} quiet_hours=${quiet === undefined ? "none" : Math.floor(quiet / 3_600_000)}\n`;
+    const line = `cause=${cause} level=${level} tries=${tries} checked=${tried.size} answered=${answered.size} captured=${captured.size} unanswered=${tried.size - answered.size} busy=${busy ? "yes" : "no"} quiet_hours=${quiet === undefined ? "none" : Math.floor(quiet / 3_600_000)}\n`;
     if (args.result) writeFileSync(args.result, line);
     print(`Result: ${line.trim()}`);
     return level === "error" ? 1 : 0;
@@ -518,7 +541,7 @@ export async function archiveCli(argv: string[], deps: ArchiveCliDeps): Promise<
   }
   const deadline = args.maxMinutes ? now() + args.maxMinutes * 60_000 : undefined;
   let cause: Cause;
-  /** The last try's outage, kept when a later try ends with nothing answered for another reason (the deadline). */
+  /** The latest try's outage: kept when a later try, cut by the deadline, answered nothing (that try proves nothing). */
   let outage: Cause | undefined;
   for (;;) {
     const report = await archivePending(deps.dataDir, { access, secret }, {
@@ -529,24 +552,24 @@ export async function archiveCli(argv: string[], deps: ArchiveCliDeps): Promise<
       print,
       ...(deadline !== undefined ? { deadline } : {}),
       ...(args.turn ? { turn: args.turn } : {}),
+      tally,
     });
-    totals.tries++;
-    totals.checked += report.checked;
-    totals.unanswered += report.unanswered;
+    tries++;
+    busy ||= report.busy === true;
     if (report.stoppedEarly) print(`Stopped early: ${report.stopped}`);
     print(
       `Checked ${report.checked}: ${report.saved} saved, ${report.blocked} blocked, ${report.excluded} excluded, ${report.failed} not saved (${report.unanswered} without an answer, tried again next run)${report.skipped ? `; ${report.skipped} skipped after a refusal or no answer earlier in this run, tried again next run` : ""}.`,
     );
     cause = causeOf(report);
+    if (report.timeUp && outage && report.unanswered === report.checked && cause !== "keys-refused") cause = outage;
     if (OUTAGES.has(cause)) outage = cause;
     if (!RETRIED.has(cause)) break;
-    const wait = RETRY_WAITS_MS[totals.tries - 1];
+    const wait = RETRY_WAITS_MS[tries - 1];
     if (wait === undefined || deadline === undefined || now() + wait + MIN_TRY_MS > deadline) break;
-    print(`${SAYS[cause as "lookups-down" | "no-answer"]}; trying again in ${wait / 60_000} minutes (try ${totals.tries + 1}).`);
+    print(`${SAYS[cause as "lookups-down" | "no-answer"]}; trying again in ${wait / 60_000} minutes (try ${tries + 1}).`);
     await sleep(wait);
   }
   if (cause === "keys-refused") return finish(cause, "error");
-  if (cause === "ok" && outage && totals.checked === totals.unanswered) cause = outage;
   if (!OUTAGES.has(cause)) return finish(cause, "ok");
   const quiet = quietFor(deps.dataDir, now());
   return finish(cause, quiet !== undefined && quiet >= QUIET_FAILS_MS ? "error" : "warning", quiet);
