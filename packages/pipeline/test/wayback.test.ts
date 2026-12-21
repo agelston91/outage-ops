@@ -1228,3 +1228,31 @@ test("the counts are sources, once each: one saved by a capture, one found; a 42
   const run = await cli(dataDir([...rows(2), answeredBefore(1)]), busyAfter.http, d);
   assert.equal(run.line, "cause=ok level=ok tries=1 checked=2 answered=1 captured=0 unanswered=1 busy=yes quiet_hours=none\n");
 });
+
+// From the delta check of card A's fixes (21 December 2026): what says a try ran out of time.
+
+test("a try whose only link the deadline cuts keeps the earlier try's outage, and fails past 24 hours", async () => {
+  // Each lookup and control try takes 7 minutes: try 1 is lookups-down at 28; try 2 starts at 33, and its one lookup
+  // ends at 40, when no control may follow (enough): no answer, and the try didn't stop early.
+  const c = clock();
+  const slow = () => (void c.sleep(7 * MINUTE), TIMED_OUT);
+  const run = await cli(dataDir([...rows(1), answeredBefore(30)]), fakeWayback(c, { available: slow, control: slow }).http, c);
+  assert.equal(run.code, 1, run.printed);
+  assert.match(run.line, /^cause=lookups-down level=error tries=2 checked=1 answered=0 /);
+});
+
+test("a later try whose lookups worked isn't the deadline's, though its capture ran to it: the earlier outage isn't kept", async () => {
+  // Try 1: each lookup and control try takes 8 minutes, so lookups-down at 32. Try 2 at 37: the lookup answers at once
+  // (no copy: lookups work), and the capture stays pending its 3 minutes, to 40.
+  const c = clock();
+  const early = () => c.now() < START + 33 * MINUTE;
+  const { http } = fakeWayback(c, {
+    available: () => (early() ? (void c.sleep(8 * MINUTE), TIMED_OUT) : { archived_snapshots: {} }),
+    control: () => (early() ? (void c.sleep(8 * MINUTE), TIMED_OUT) : found("20200101231047")),
+    status: () => ({ status: "pending" }),
+  });
+  const run = await cli(dataDir([...rows(1), answeredBefore(30)]), http, c);
+  assert.ok(c.now() >= START + 40 * MINUTE, "the capture ran to the deadline");
+  assert.equal(run.code, 0, run.printed);
+  assert.match(run.line, /^cause=ok level=ok tries=2 /);
+});

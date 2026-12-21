@@ -24,7 +24,7 @@ import { isMainModule } from "../main.ts";
 import { listJsonFiles } from "../validate.ts";
 import { RETRY_AFTER_MS, formatArchiveCsv, isDue, lineOf, loadArchiveLines, snapshotUrl, upsertLine } from "./overrides.ts";
 import type { Archive, RunStatus } from "./overrides.ts";
-import { AnsweredError, CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, WaybackBusy, lookUp, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
+import { AnsweredError, CaptureRefused, HOST_REFUSES, KeysRefused, NOT_ABOUT_THE_PAGE, STOPS_THE_RUN, TimeUp, WaybackBusy, lookUp, pollCapture, sameStory, submitCapture, toArchiveStatus } from "./wayback.ts";
 import type { CaptureStatus, IaKeys, LookupState } from "./wayback.ts";
 
 /** At most 7 captures a minute (60 / 7 = 8.57 seconds apart). */
@@ -94,7 +94,7 @@ export type ArchiveReport = {
   down?: boolean;
   /** archive.org asked for fewer requests: a 429, or Save Page Now's limits on us. */
   busy?: boolean;
-  /** The try ran into its deadline: a link was cut by it, or one wasn't started. */
+  /** The try ran into its deadline: a link's lookups were stopped by it (TimeUp), or a link wasn't started. */
   timeUp?: boolean;
   /** Sources due this run, before maxPerRun. */
   due: number;
@@ -128,10 +128,10 @@ type Due = { file: string; id: string; row?: number; index: number; url: string;
 /** `none` is no answer about the page; `silent` when archive.org gave no answer at all. */
 type Outcome =
   | { kind: "answer"; status: RunStatus; timestamp?: string; reason?: string; hostRefused?: boolean; captured?: boolean }
-  | { kind: "none"; reason: string; silent: boolean }
+  | { kind: "none"; reason: string; silent: boolean; timeUp?: boolean }
   | { kind: "stop"; reason: string; fatal?: boolean; down?: boolean; busy?: boolean };
 /** No answer from a request that threw: silence, unless archive.org answered it. */
-const noAnswer = (error: unknown, reason = (error as Error).message): Outcome => ({ kind: "none", reason, silent: !(error instanceof AnsweredError) });
+const noAnswer = (error: unknown, reason = (error as Error).message): Outcome => ({ kind: "none", reason, silent: !(error instanceof AnsweredError), ...(error instanceof TimeUp ? { timeUp: true } : {}) });
 
 const iso = (ms: number) => new Date(ms).toISOString().replace(/\.\d{3}Z$/, "Z");
 /** A link's site, as a refusal is counted: its host, without "www.". */
@@ -360,8 +360,9 @@ export async function archivePending(dataDir: string, keys: IaKeys, opts: Archiv
     report.checked += entries.length;
     const keys = entries.map((e) => `${e.file}#${e.index}`);
     for (const k of keys) opts.tally?.tried.add(k);
-    // Past the deadline the link's lookups stop (enough): its no answer may be the clock's, not archive.org's.
-    if (opts.deadline !== undefined && now() >= opts.deadline) report.timeUp = true;
+    // A lookup the deadline stopped (enough): its no answer is the clock's, not archive.org's. Not a capture that ran
+    // past the deadline: its lookup had worked.
+    if (outcome.kind === "none" && outcome.timeUp) report.timeUp = true;
     if (outcome.kind !== "none" || !outcome.silent) {
       silent = 0;
       newInRow = false;
@@ -488,7 +489,8 @@ export function quietFor(dataDir: string, now: number): number | undefined {
       if (Number.isFinite(checked)) last = Math.max(last, checked);
       if (s.url === undefined || s.url.includes("#!") || !isDue(s.archive, now)) continue;
       // A source never tried became due when it reached the incident: when the incident was added, or later, when a
-      // reviewer merged a story into it (only `updated` says when).
+      // reviewer merged a story into it (only `updated` says when). Any desk edit or correction sets `updated` too, so
+      // an edit restarts the clock of its never-tried sources: accepted, as a lasting outage still fails a day after.
       const reached = Math.max(i.added ? Date.parse(i.added) : 0, i.updated ? Date.parse(i.updated) : 0);
       const since = s.archive?.checked && s.archive.status !== "Y" ? checked + RETRY_AFTER_MS[s.archive.status] : reached;
       firstDue = Math.min(firstDue, Number.isFinite(since) ? since : 0);
