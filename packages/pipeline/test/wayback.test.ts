@@ -677,7 +677,7 @@ test("a failed availability lookup is no answer: no capture, the source left for
   const again = dataDir([incident("20261202-dd44dd", "2026-12-02", [{ url: A }]), incident("20261202-dd55dd", "2026-12-02", [{ url: `${A}-2` }])]);
   const failing = fakeWayback(d, { available: () => new Response("Internal Server Error", { status: 500 }) });
   await archiveCli([], { dataDir: again, env: { IA_ACCESS_KEY: "test-access", IA_SECRET_KEY: "test-secret" }, print: (l) => printed.push(l), http: failing.http, now: d.now, sleep: d.sleep });
-  assert.match(printed.at(-1) ?? "", /; 1 skipped after a refusal or no answer earlier in this run, tried again next run\.$/);
+  assert.match(printed.findLast((l) => l.startsWith("Checked")) ?? "", /; 1 skipped after a refusal or no answer earlier in this run, tried again next run\.$/);
 });
 
 // Archive #3 to #9 (5 to 8 December 2026): the same three links led every run, the availability API answered each with
@@ -838,7 +838,7 @@ test("another error from the availability API is no answer about the page: the s
   assert.equal(count(calls, "control"), 1, "asked at the run's first error only: nothing is written on these");
   assert.match(printed.join("\n"), /slow0\.example\.com\/outage: no answer \(the availability lookup failed \(availability API: timeout \(client timeout at 5\.0 seconds\)\)\); tried again next run/);
   assert.match(printed.join("\n"), /slow3\.example\.com\/other-outage: skipped, slow3\.example\.com got no answer earlier in this run/);
-  assert.match(printed.at(-1) ?? "", /^Checked 5: 1 saved, 0 blocked, 0 excluded, 4 not saved \(4 without an answer, tried again next run\); 1 skipped/);
+  assert.match(printed.findLast((l) => l.startsWith("Checked")) ?? "", /^Checked 5: 1 saved, 0 blocked, 0 excluded, 4 not saved \(4 without an answer, tried again next run\); 1 skipped/);
   assert.equal(read(dir, fine).sources[0]?.archive?.status, "Y");
   const left = files(dir);
   for (const i of [...slow, sameSite]) assert.equal(left[incidentPath(i).split("/").join(sep)], before[incidentPath(i).split("/").join(sep)]);
@@ -1024,4 +1024,165 @@ test("an N is tried again a week after its check, not before, a new story's too;
   const weekOn = await archivePending(dir, KEYS, { maxPerRun: 1, http: fakeWayback(c).http, now: c.now, sleep: c.sleep });
   assert.equal(weekOn.due, 1);
   assert.equal(read(dir, fresh).sources[0]?.archive?.status, "Y", "a week on, tried again and saved");
+});
+
+// From Archive #27 and #34 (18 and 21 December 2026): a run that met an archive.org outage, or a runner without a
+// network, failed with nothing saved, and its public annotation couldn't say why. A run now waits and tries again
+// within its time; an outage that outlasts that is a warning until archiving has had no answer for a day; and the
+// run writes its cause, in fixed words, for the workflow's annotation.
+
+const MINUTE = 60_000;
+const HOUR = 3_600_000;
+/** A Y checked `hoursAgo` before START: archiving's last answer. */
+const answeredBefore = (hoursAgo: number) =>
+  incident("cs1-0900", "2019-01-01", [{ url: "https://saved.example.com/story", archive: { status: "Y", url: "https://web.archive.org/web/20190101000000/https://saved.example.com/story", checked: new Date(START - hoursAgo * HOUR).toISOString().replace(/\.\d{3}Z$/, "Z") } }]);
+/** archiveCli with a result file: its exit code, the result's one line and what it printed. */
+async function cli(dir: string, http: WaybackHttp, c: ReturnType<typeof clock>, argv: string[] = ["--max-minutes", "40"], env: Record<string, string> = ENV) {
+  const result = join(mkdtempSync(join(tmpdir(), "oo-archive-result-")), "result.txt");
+  const printed: string[] = [];
+  const code = await archiveCli([...argv, "--result", result], { dataDir: dir, env, print: (l) => printed.push(l), http, now: c.now, sleep: c.sleep });
+  return { code, line: readFileSync(result, "utf8"), printed: printed.join("\n") };
+}
+const RESULT = /^cause=(ok|keys-missing|keys-refused|lookups-down|no-answer|busy) level=(ok|warning|error) tries=\d{1,3} checked=\d{1,6} answered=\d{1,6} unanswered=\d{1,6} quiet_hours=(\d{1,6}|none)\n$/;
+
+test("archive.org down, then up again within the run: the run waits, tries again and passes", async () => {
+  const c = clock();
+  const row = rows(1);
+  const dir = dataDir([...row, answeredBefore(2)]);
+  // Down for the first 4 minutes: every lookup and the control time out.
+  const up = () => c.now() >= START + 4 * MINUTE;
+  const { http, calls } = fakeWayback(c, { available: () => (up() ? found("20200101000000") : TIMED_OUT), control: () => (up() ? found("20200101231047") : TIMED_OUT) });
+  const run = await cli(dir, http, c);
+  assert.equal(run.code, 0, run.printed);
+  assert.match(run.line, RESULT);
+  assert.equal(run.line, "cause=ok level=ok tries=2 checked=2 answered=1 unanswered=1 quiet_hours=none\n");
+  assert.equal(read(dir, row[0] as Incident).sources[0]?.archive?.status, "Y");
+  assert.deepEqual(calls.filter((x) => x.kind === "available").map((x) => (x.at - START) / MINUTE), [0, 5], "the second try five minutes on");
+  assert.match(run.printed, /archive\.org's lookups weren't working; trying again in 5 minutes \(try 2\)/);
+});
+
+test("archive.org silent, then answering again within the run: the run passes", async () => {
+  const c = clock();
+  const dir = dataDir([...rows(3), answeredBefore(2)]);
+  const up = () => c.now() >= START + 4 * MINUTE;
+  const { http } = fakeWayback(c, { available: () => (up() ? found("20200101000000") : BAD_GATEWAY()) });
+  const run = await cli(dir, http, c);
+  assert.equal(run.code, 0, run.printed);
+  assert.equal(run.line, "cause=ok level=ok tries=2 checked=6 answered=3 unanswered=3 quiet_hours=none\n");
+  assert.match(run.printed, /no source got an answer; trying again in 5 minutes \(try 2\)/);
+});
+
+test("down through every try, with an answer two hours ago: a warning, and the run passes", async () => {
+  const c = clock();
+  const dir = dataDir([...rows(1), answeredBefore(2)]);
+  const before = files(dir);
+  const { http, calls } = fakeWayback(c, { available: () => TIMED_OUT, control: () => TIMED_OUT });
+  const run = await cli(dir, http, c);
+  assert.equal(run.code, 0, run.printed);
+  // Tries at 0, 5, 15 and 30 minutes; a fifth, 15 minutes on, wouldn't leave a minute before the 40.
+  assert.equal(run.line, "cause=lookups-down level=warning tries=4 checked=4 answered=0 unanswered=4 quiet_hours=2\n");
+  assert.deepEqual(calls.filter((x) => x.kind === "available").map((x) => (x.at - START) / MINUTE), [0, 5, 15, 30]);
+  assert.equal(count(calls, "control"), 4 * 3);
+  assert.deepEqual(files(dir), before, "nothing written");
+});
+
+test("down through every try, with archiving's last answer over 24 hours old: the run fails", async () => {
+  const c = clock();
+  const dir = dataDir([...rows(1), answeredBefore(25)]);
+  const run = await cli(dir, fakeWayback(c, { available: () => TIMED_OUT, control: () => TIMED_OUT }).http, c);
+  assert.equal(run.code, 1);
+  assert.equal(run.line, "cause=lookups-down level=error tries=4 checked=4 answered=0 unanswered=4 quiet_hours=25\n");
+  // 23 hours is still a warning.
+  const d = clock();
+  const early = await cli(dataDir([...rows(1), answeredBefore(23)]), fakeWayback(d, { available: () => TIMED_OUT, control: () => TIMED_OUT }).http, d);
+  assert.deepEqual([early.code, /level=warning/.test(early.line)], [0, true]);
+});
+
+test("after a quiet spell with nothing due, a first outage counts from when its source became due, not from the last answer", async () => {
+  // The last answer was five days ago; a story published an hour ago is the only source due.
+  const c = clock();
+  const fresh = incident("20261203-ff11ff", "2026-12-03", [{ url: A }], { added: new Date(START - HOUR).toISOString().replace(/\.\d{3}Z$/, "Z") });
+  const run = await cli(dataDir([fresh, answeredBefore(5 * 24)]), fakeWayback(c, { available: () => TIMED_OUT, control: () => TIMED_OUT }).http, c);
+  assert.equal(run.code, 0, run.printed);
+  assert.match(run.line, /^cause=lookups-down level=warning .* quiet_hours=1\n$/);
+  // An N that became due two hours ago (checked 7 days and 2 hours back) counts from then.
+  const d = clock();
+  const n = incident("cs1-0901", "2019-02-01", [{ url: "https://retry.example.com/story", archive: { status: "N", checked: new Date(START - 7 * 24 * HOUR - 2 * HOUR).toISOString().replace(/\.\d{3}Z$/, "Z") } }]);
+  const retry = await cli(dataDir([n]), fakeWayback(d, { available: () => TIMED_OUT, control: () => TIMED_OUT }).http, d);
+  assert.match(retry.line, /level=warning .* quiet_hours=2\n$/);
+  // A backlog never tried has been due all along: the last answer, 30 hours ago, decides.
+  const e = clock();
+  const backlog = await cli(dataDir([...rows(1), answeredBefore(30)]), fakeWayback(e, { available: () => TIMED_OUT, control: () => TIMED_OUT }).http, e);
+  assert.match(backlog.line, /level=error .* quiet_hours=30\n$/);
+});
+
+test("refused keys fail the run at once, with no second try; missing keys too", async () => {
+  const c = clock();
+  const dir = dataDir([...rows(1), answeredBefore(1)]);
+  const { http, calls } = fakeWayback(c, { submit: () => new Response("Unauthorized", { status: 401 }) });
+  const run = await cli(dir, http, c);
+  assert.equal(run.code, 1);
+  assert.equal(run.line, "cause=keys-refused level=error tries=1 checked=1 answered=0 unanswered=1 quiet_hours=none\n");
+  assert.equal(count(calls, "save"), 1);
+  assert.ok(c.now() - START < MINUTE, "no wait");
+  const missing = await cli(dir, http, c, ["--max-minutes", "40"], { IA_ACCESS_KEY: "a" });
+  assert.equal(missing.code, 1);
+  assert.equal(missing.line, "cause=keys-missing level=error tries=0 checked=0 answered=0 unanswered=0 quiet_hours=none\n");
+});
+
+test("archive.org's 429 isn't tried again in the run: a warning while archiving answered within a day, then a failure", async () => {
+  const c = clock();
+  const busy = () => new Response("Too Many Requests", { status: 429 });
+  const recent = fakeWayback(c, { available: busy });
+  const run = await cli(dataDir([...rows(2), answeredBefore(3)]), recent.http, c);
+  assert.equal(run.code, 0, run.printed);
+  assert.equal(run.line, "cause=busy level=warning tries=1 checked=1 answered=0 unanswered=1 quiet_hours=3\n");
+  assert.equal(count(recent.calls, "available"), 1, "asked once: archive.org wants fewer requests");
+  const d = clock();
+  const old = await cli(dataDir([...rows(2), answeredBefore(26)]), fakeWayback(d, { available: busy }).http, d);
+  assert.equal(old.code, 1);
+  assert.match(old.line, /^cause=busy level=error .* quiet_hours=26\n$/);
+});
+
+test("no wait or try runs past the deadline: each wait ends with a minute left, and no request starts after it", async () => {
+  // Each lookup takes 7 minutes, the control's tries too: a try of one link is 28 minutes.
+  const c = clock();
+  const slow = () => (void c.sleep(7 * MINUTE), TIMED_OUT);
+  const waits: [number, number][] = [];
+  const sleep = async (ms: number) => {
+    if (ms >= MINUTE) waits.push([c.now(), c.now() + ms]);
+    await c.sleep(ms);
+  };
+  const { http, calls } = fakeWayback(c, { available: slow, control: slow });
+  const dir = dataDir([...rows(1), answeredBefore(1)]);
+  const result = join(mkdtempSync(join(tmpdir(), "oo-archive-result-")), "result.txt");
+  await archiveCli(["--max-minutes", "40", "--result", result], { dataDir: dir, env: ENV, print: () => undefined, http, now: c.now, sleep });
+  const deadline = START + 40 * MINUTE;
+  for (const [, end] of waits) assert.ok(end + MINUTE <= deadline, `a wait ending ${(end - START) / MINUTE} minutes in`);
+  for (const call of calls) assert.ok(call.at < deadline, `a request at ${(call.at - START) / MINUTE} minutes`);
+  // The first try ends at 28 minutes; a 5-minute wait leaves 7, so a second try starts at 33.
+  assert.deepEqual(waits.map(([start]) => (start - START) / MINUTE), [28]);
+  assert.match(readFileSync(result, "utf8"), /^cause=lookups-down level=warning tries=2 /);
+  // With 15 minutes, tries at 0 and 5: a third, after 10 more, would start with no minute left.
+  const e = clock();
+  const short = await cli(dataDir([...rows(1), answeredBefore(1)]), fakeWayback(e, { available: () => TIMED_OUT, control: () => TIMED_OUT }).http, e, ["--max-minutes", "15"]);
+  assert.match(short.line, /^cause=lookups-down level=warning tries=2 /);
+  // Without --max-minutes, no second try: a run by hand ends when its one try does.
+  const d = clock();
+  const once = await cli(dataDir([...rows(1), answeredBefore(1)]), fakeWayback(d, { available: () => TIMED_OUT, control: () => TIMED_OUT }).http, d, []);
+  assert.match(once.line, /tries=1 /);
+});
+
+test("the result file holds only the fixed words and numbers, whatever archive.org says", async () => {
+  const c = clock();
+  const hostile = apiError("timeout", "::error::owned %0A ::add-mask:: \u001b[31m");
+  const run = await cli(dataDir([...rows(12), answeredBefore(1)]), fakeWayback(c, { available: () => hostile }).http, c);
+  assert.match(run.line, RESULT);
+  assert.match(run.line, /^cause=no-answer level=warning /);
+  assert.doesNotMatch(run.line, /owned|::|%0A/);
+  // A link or two that archive.org keeps answering with an error is still no failure, and no warning.
+  const d = clock();
+  const stuck = await cli(dataDir([...rows(2), answeredBefore(30)]), fakeWayback(d, { available: () => TIMED_OUT }).http, d);
+  assert.equal(stuck.code, 0);
+  assert.equal(stuck.line, "cause=ok level=ok tries=1 checked=2 answered=0 unanswered=2 quiet_hours=none\n");
 });
