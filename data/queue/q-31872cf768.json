@@ -35,6 +35,60 @@
       "title_en": null,
       "url": "https://www.yahoo.com/news/weather-news/articles/storm-related-outages-leave-thousands-035819178.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.oregonlive.com/weather/2026/12/light-portland-area-snow-follows-2-inches-of-rain-power-outages-hit-thousands-in-oregon.html",
+      "published": "2026-12-21T11:20:19Z",
+      "publisher": "oregonlive.com",
+      "title": "Light Portland-area snow follows heavy rain; power outages hit thousands in Oregon",
+      "title_en": null,
+      "url": "https://www.oregonlive.com/weather/2026/12/light-portland-area-snow-follows-2-inches-of-rain-power-outages-hit-thousands-in-oregon.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://kqennewsradio.com/2026/12/21/douglas-county-dealing-with-storm-damge-road-impacts-and-power-outages",
+      "published": "2026-12-21T12:01:00Z",
+      "publisher": "kqennewsradio.com",
+      "title": "DOUGLAS COUNTY DEALING WITH STORM DAMGE, ROAD IMPACTS AND POWER OUTAGES",
+      "title_en": null,
+      "url": "https://kqennewsradio.com/2026/12/21/douglas-county-dealing-with-storm-damge-road-impacts-and-power-outages/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.nrtoday.com/news/douglas-county-dealing-with-storm-damage-road-impacts-power-outages/article_0957899e-8e84-4e2d-b4f2-c65dc6d3dd5d.html",
+      "published": "2026-12-21T14:12:00Z",
+      "publisher": "nrtoday.com",
+      "title": "Douglas County dealing with storm damage, road impacts power outages - nrtoday.com",
+      "title_en": null,
+      "url": "https://www.nrtoday.com/news/douglas-county-dealing-with-storm-damage-road-impacts-power-outages/article_0957899e-8e84-4e2d-b4f2-c65dc6d3dd5d.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://katu.com/news/local/winter-storm-brings-snow-heavy-rain-and-power-outages-across-oregon-washington-coast-cascades-mt-hood-weather-forecast",
+      "published": "2026-12-21T14:41:07Z",
+      "publisher": "katu.com",
+      "title": "Winter storm brings snow, heavy rain and power outages across Oregon - KATU",
+      "title_en": null,
+      "url": "https://katu.com/news/local/winter-storm-brings-snow-heavy-rain-and-power-outages-across-oregon-washington-coast-cascades-mt-hood-weather-forecast",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://katu.com/news/local/gallery/winter-storm-brings-snow-heavy-rain-and-power-outages-across-oregon-washington-coast-cascades-mt-hood-weather-forecast",
+      "published": "2026-12-21T14:41:07Z",
+      "publisher": "katu.com",
+      "title": "Winter storm brings snow, heavy rain and power outages across Oregon - KATU",
+      "title_en": null,
+      "url": "https://katu.com/news/local/gallery/winter-storm-brings-snow-heavy-rain-and-power-outages-across-oregon-washington-coast-cascades-mt-hood-weather-forecast",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://hoodline.com/2026/12/oregon-storm-knocks-out-power-to-tens-of-thousands-crews-warn-of-overnight-outages",
+      "published": "2026-12-21T14:59:34Z",
+      "publisher": "hoodline.com",
+      "title": "Oregon Storm Outages: Thousands Without Power Statewide - Hoodline",
+      "title_en": null,
+      "url": "https://hoodline.com/2026/12/oregon-storm-knocks-out-power-to-tens-of-thousands-crews-warn-of-overnight-outages/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T05:58:20Z",
@@ -45,6 +99,7 @@
     "customers": 120000,
     "date": "2026-12-20",
     "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "More than 41,000 customers across Oregon were without power Sunday evening",
@@ -75,7 +130,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

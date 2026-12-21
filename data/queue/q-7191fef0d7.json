@@ -1,0 +1,90 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cabinradio.ca/328092/news/beaufort-delta/aklavik/aklavik-appeals-for-help-with-outage-heading-into-fifth-day",
+      "published": "2026-12-21T06:22:14Z",
+      "publisher": "cabinradio.ca",
+      "title": "Aklavik appeals for help with outage heading into fifth day - Cabin Radio",
+      "title_en": null,
+      "url": "https://cabinradio.ca/328092/news/beaufort-delta/aklavik/aklavik-appeals-for-help-with-outage-heading-into-fifth-day/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/aklavik-n-w-t-power-outage-will-continue-into-next-week-9.7469888",
+      "published": "2026-12-21T06:42:56Z",
+      "publisher": "cbc.ca",
+      "title": "Aklavik, N.W.T. power outage will continue into next week | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/aklavik-n-w-t-power-outage-will-continue-into-next-week-9.7469888",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/aklavik-n-w-t-power-outage-will-continue-into-next-week-9.7469888",
+      "published": "2026-12-21T15:30:32Z",
+      "publisher": "cbc.ca",
+      "title": "Aklavik, N.W.T., power outage will continue into next week | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/north/aklavik-n-w-t-power-outage-will-continue-into-next-week-9.7469888",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T15:54:16Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Aklavik appeals for help with outage heading into fifth day",
+      "Aklavik, N.W.T. power outage will continue into next week"
+    ],
+    "evidence_en": {
+      "Aklavik appeals for help with outage heading into fifth day": null,
+      "Aklavik, N.W.T. power outage will continue into next week": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Aklavik",
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5882953,
+        "lat": 68.21913,
+        "lon": -135.01071,
+        "name": "Aklavik",
+        "population": 590,
+        "region": "Northwest Territories"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5882953,
+      "lat": 68.21913,
+      "lon": -135.01071,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7191fef0d7"
+}

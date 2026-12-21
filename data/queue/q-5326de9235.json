@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.kptv.com/2026/12/20/latest-updates-heavy-rain-causes-power-outages-oregon-coast/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.hawaiinewsnow.com/video/2026/12/21/winter-storm-brings-snow-power-outages-portland-metro",
+      "published": "2026-12-21T13:21:58Z",
+      "publisher": "hawaiinewsnow.com",
+      "title": "Winter storm brings snow, power outages to Portland metro - Hawaii News Now",
+      "title_en": null,
+      "url": "https://www.hawaiinewsnow.com/video/2026/12/21/winter-storm-brings-snow-power-outages-portland-metro/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T05:58:20Z",
@@ -21,11 +30,13 @@
     "duration_min": null,
     "evidence": [
       "More than 10,000 Portland General Electric customers are without power, with 68 outages.",
-      "Clark County Public Utilities reports that electricity has been restored to most customers"
+      "Clark County Public Utilities reports that electricity has been restored to most customers",
+      "Winter storm brings snow, power outages to Portland metro"
     ],
     "evidence_en": {
       "Clark County Public Utilities reports that electricity has been restored to most customers": null,
-      "More than 10,000 Portland General Electric customers are without power, with 68 outages.": null
+      "More than 10,000 Portland General Electric customers are without power, with 68 outages.": null,
+      "Winter storm brings snow, power outages to Portland metro": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -44,7 +55,9 @@
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
     }
   ],
-  "flags": [],
+  "flags": [
+    "low_confidence"
+  ],
   "geocode": {
     "candidates": [
       {

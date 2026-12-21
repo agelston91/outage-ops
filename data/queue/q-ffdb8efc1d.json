@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ktvb.com/article/news/local/idaho/thousands-of-idaho-power-customers-without-power-in-southwestern-idaho/277-f2d0316e-4a4a-461b-97e8-9805d675721b",
+      "published": "2026-12-21T06:04:47Z",
+      "publisher": "ktvb.com",
+      "title": "Thousands of Idaho Power customers without power in southwestern Idaho | ktvb.com",
+      "title_en": null,
+      "url": "https://www.ktvb.com/article/news/local/idaho/thousands-of-idaho-power-customers-without-power-in-southwestern-idaho/277-f2d0316e-4a4a-461b-97e8-9805d675721b",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T15:54:16Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands of Idaho Power customers without power in southwestern Idaho"
+    ],
+    "evidence_en": {
+      "Thousands of Idaho Power customers without power in southwestern Idaho": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "ID"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5586437,
+      "lat": 43.6135,
+      "lon": -116.20345,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ffdb8efc1d"
+}

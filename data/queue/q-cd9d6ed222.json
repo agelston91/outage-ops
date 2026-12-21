@@ -35,6 +35,15 @@
       "title_en": null,
       "url": "https://www.nacionale.com/en/articles/why-does-snow-knock-out-power-seattle-puget-sound-trees-wet-snow-pse-city-light",
       "via": "rss"
+    },
+    {
+      "canonical": "https://nypost.com/2026/12/21/us-news/winter-storm-strikes-seattle-leaving-500k-without-power",
+      "published": "2026-12-21T13:22:45Z",
+      "publisher": "nypost.com",
+      "title": "Massive winter storm strikes Seattle, leaving 500K without power ahead of Christmas",
+      "title_en": null,
+      "url": "https://nypost.com/2026/12/21/us-news/winter-storm-strikes-seattle-leaving-500k-without-power/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T05:58:20Z",
@@ -42,7 +51,7 @@
     "agent": "ice",
     "cause": "weather",
     "confidence": 0.93,
-    "customers": 232057,
+    "customers": 500000,
     "date": "2026-12-20",
     "date_basis": "text",
     "duration_min": null,

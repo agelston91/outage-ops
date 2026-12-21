@@ -1,0 +1,63 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.989xfm.ca/canso-pharmachoice",
+      "published": "2026-12-21T13:52:57Z",
+      "publisher": "989xfm.ca",
+      "title": "Canso Pharmachoice closed due to power outage, will update at 10:00 | 989 XFM",
+      "title_en": null,
+      "url": "https://www.989xfm.ca/canso-pharmachoice/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T15:54:16Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Canso Pharmachoice closed due to power outage, will update at 10:00"
+    ],
+    "evidence_en": {
+      "Canso Pharmachoice closed due to power outage, will update at 10:00": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Canso",
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": [
+      "retail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6324729,
+      "lat": 44.64269,
+      "lon": -63.57688,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-277b236aa9"
+}

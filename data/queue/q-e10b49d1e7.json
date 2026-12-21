@@ -1,0 +1,86 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kgw.com/video/weather/severe-weather/thousands-without-power-oregon-portland-outages-reported/283-f5481f6f-7a95-48a1-b1ca-a956e0c723f8",
+      "published": "2026-12-21T05:57:38Z",
+      "publisher": "kgw.com",
+      "title": "Thousands without power in Oregon, Portland outages reported | kgw.com",
+      "title_en": null,
+      "url": "https://www.kgw.com/video/weather/severe-weather/thousands-without-power-oregon-portland-outages-reported/283-f5481f6f-7a95-48a1-b1ca-a956e0c723f8",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=fdCTDCEPqdU",
+      "published": "2026-12-21T05:57:58Z",
+      "publisher": "youtube.com",
+      "title": "Thousands without power in Oregon, Portland outages reported - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=fdCTDCEPqdU",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/kgw-524533/5082434454297-thousands-without-power-in-oregon-portland-outages-reported",
+      "published": "2026-12-21T07:57:14Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands without power in Oregon, Portland outages reported - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/kgw-524533/5082434454297-thousands-without-power-in-oregon-portland-outages-reported",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T15:54:16Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands without power in Oregon, Portland outages reported"
+    ],
+    "evidence_en": {
+      "Thousands without power in Oregon, Portland outages reported": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Portland",
+      "country": "US",
+      "region": "OR"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5746545,
+        "lat": 45.52345,
+        "lon": -122.67621,
+        "name": "Portland",
+        "population": 652503,
+        "region": "Oregon"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5746545,
+      "lat": 45.52345,
+      "lon": -122.67621,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e10b49d1e7"
+}

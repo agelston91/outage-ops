@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nbcconnecticut.com/news/local/black-ice-causes-crash-in-colchester-road-closed-and-power-outages-reported/3807607",
+      "published": "2026-12-21T12:42:13Z",
+      "publisher": "nbcconnecticut.com",
+      "title": "Black ice causes crash in Colchester, road closed and power outages reported - NBC Connecticut",
+      "title_en": null,
+      "url": "https://www.nbcconnecticut.com/news/local/black-ice-causes-crash-in-colchester-road-closed-and-power-outages-reported/3807607/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-21T15:54:16Z",
+  "extraction": {
+    "agent": "truck",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a crash involving a truck and a pole with occupants in another vehicle and…",
+      "Eversource was called to the area to shut down power. The power will be…"
+    ],
+    "evidence_en": {
+      "Eversource was called to the area to shut down power. The power will be…": null,
+      "a crash involving a truck and a pole with occupants in another vehicle and…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Colchester",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5284283,
+        "lat": 41.57565,
+        "lon": -72.33203,
+        "name": "Colchester",
+        "population": 4781,
+        "region": "Connecticut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5284283,
+      "lat": 41.57565,
+      "lon": -72.33203,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4c617e0027"
+}
