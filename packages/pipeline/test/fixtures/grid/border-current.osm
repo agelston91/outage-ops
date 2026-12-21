@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A region of the others' day (grid-tools.test.ts): the border line w100 in its newer version, which runs on to n3. -->
+<osm version="0.6" generator="hand">
+  <node id="1" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.0" lon="-120.0"/>
+  <node id="2" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.0" lon="-119.9"/>
+  <node id="3" version="1" timestamp="2026-12-10T00:00:00Z" lat="60.0" lon="-119.8"/>
+  <node id="20" version="1" timestamp="2026-11-01T00:00:00Z" lat="59.0" lon="-119.0"/>
+  <node id="21" version="1" timestamp="2026-11-01T00:00:00Z" lat="59.0" lon="-118.9"/>
+  <way id="100" version="2" timestamp="2026-12-10T00:00:00Z">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <nd ref="3"/>
+    <tag k="power" v="line"/>
+    <tag k="voltage" v="138000"/>
+  </way>
+  <way id="300" version="1" timestamp="2026-11-01T00:00:00Z">
+    <nd ref="20"/>
+    <nd ref="21"/>
+    <tag k="power" v="line"/>
+    <tag k="voltage" v="69000"/>
+  </way>
+</osm>

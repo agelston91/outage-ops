@@ -1172,7 +1172,8 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 
 - The layer uses OpenStreetMap data only, from Geofabrik (`OSM_HOSTS`); any other host fails the build. No utility, HIFLD, EIA or FERC file ever joins it, so restricted (CEII) or other non-public grid data can't get in.
 - Coverage (decided: the US and Canada):
-  - the one source, Geofabrik: its five US regions (the 50 states and DC), Puerto Rico (a default: it's in Geofabrik's US folder, 71 MB) and Canada
+  - the one source, Geofabrik: its five US regions (the 50 states and DC), Puerto Rico (a default: it's in Geofabrik's US folder, 71 MB) and Canada, as its 13 provinces and territories since 21 December 2026 (the owner's yes, after Grid #3 ran Canada's one 6.47 GB file out of its 330 minutes)
+  - a region whose newest file is more than a day behind the others' (Yukon's dailies stopped after 1 December 2026) is taken at its own newest day, at most 45 days behind, named in the plan and the manifest's `lagging`; asOf is the other regions'; a current region's copy of an object both files hold wins (`mergeExtracts`: osmium merge keeps both versions)
   - no fallback (the owner's decision of 13 December 2026: OpenStreetMap France's `robots.txt` disallows everything): when Geofabrik fails, no release is made that quarter, and the previous one stays live
   - the manifest names the source
   - wider coverage waits until the first file's size is known

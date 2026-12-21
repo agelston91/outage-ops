@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { DOWNLOAD_TRIES, ExecError, assembleGrid, buildGrid, buildRegion, checkOutDir, parsePlan, planGrid, runMain } from "../src/grid/build.ts";
+import { DOWNLOAD_TRIES, ExecError, MAX_LAG_DAYS, assembleGrid, buildGrid, buildRegion, checkOutDir, parsePlan, planGrid, runMain } from "../src/grid/build.ts";
 import type { Exec, GridManifest, GridPlan } from "../src/grid/build.ts";
 import { GRID_KINDS, checkExtractUrl, loadGridConfig, parseVoltage, readFeatures, toGridFeature } from "../src/grid/features.ts";
 import type { GridConfig, OsmFeature } from "../src/grid/features.ts";
@@ -103,10 +103,14 @@ test("checkExtractUrl allows only https .osm.pbf links on Geofabrik's host: Open
   assert.throws(() => checkExtractUrl("https://download.geofabrik.de/north-america/canada/canada-latest.osm.pbf.md5"), /only OpenStreetMap extracts/);
 });
 
-test("config/grid.json loads: one source, Geofabrik, and its seven regions", () => {
+/** Canada's 13 provinces and territories, as Geofabrik names them (21 December 2026). */
+const PROVINCES = ["alberta", "british-columbia", "manitoba", "new-brunswick", "newfoundland-and-labrador", "northwest-territories", "nova-scotia", "nunavut", "ontario", "prince-edward-island", "quebec", "saskatchewan", "yukon"];
+test("config/grid.json loads: one source, Geofabrik, and its 19 regions, Canada as its provinces and territories", () => {
   const config = loadGridConfig();
   assert.equal(config.source, "Geofabrik");
-  assert.deepEqual(config.regions.map((r) => r.id), ["us-midwest", "us-northeast", "us-pacific", "us-south", "us-west", "puerto-rico", "canada"]);
+  assert.deepEqual(config.regions.map((r) => r.id), ["us-midwest", "us-northeast", "us-pacific", "us-south", "us-west", "puerto-rico", ...PROVINCES]);
+  // Each in its own folder: the address without it answers 301 (21 December 2026).
+  for (const id of PROVINCES) assert.equal(config.regions.find((r) => r.id === id)?.url, `https://download.geofabrik.de/north-america/canada/${id}/${id}-latest.osm.pbf`);
   assert.equal(config.maxzoom, 13);
   assert.equal(config.lowMinzoom, 10);
   assert.deepEqual(config.kinds, [...GRID_KINDS]);
@@ -149,7 +153,8 @@ type FakeOptions = {
   /** osmium tags-filter fails. */
   filterFails?: boolean;
   tilesBytes?: number;
-  timestamp?: string;
+  /** The extracts' replication timestamp, or one for each file osmium fileinfo reads. */
+  timestamp?: string | ((file: string) => string);
   /** Each extract download and tippecanoe last until this settles; a download writes part of its file first. */
   slow?: (step: "download" | "tippecanoe") => Promise<void>;
   /** This try of this extract's download breaks off (curl exit 18), after a few more bytes. */
@@ -211,7 +216,7 @@ function fakeTools(opts: FakeOptions): Fake {
       if (opts.downloadExit !== undefined) throw new ExecError("curl -fsSL failed: curl: (23) Failure writing output to destination", opts.downloadExit);
       return { stdout: "", stderr: "" };
     }
-    if (cmd === "osmium" && args[0] === "fileinfo") return { stdout: `${opts.timestamp ?? "2026-12-03T21:21:02Z"}\n`, stderr: "" };
+    if (cmd === "osmium" && args[0] === "fileinfo") return { stdout: `${typeof opts.timestamp === "function" ? opts.timestamp(url) : (opts.timestamp ?? "2026-12-03T21:21:02Z")}\n`, stderr: "" };
     if (cmd === "osmium" && args[0] === "tags-filter") {
       if (opts.filterFails) throw new Error("osmium tags-filter failed: No space left on device");
       events.push(`filter ${out(args)}`);
@@ -219,7 +224,14 @@ function fakeTools(opts: FakeOptions): Fake {
       return { stdout: "", stderr: "" };
     }
     if (cmd === "osmium" && args[0] === "merge") {
+      events.push(`merge ${args.slice(args.indexOf("-o") + 2).map((p) => p.split(/[\\/]/).at(-1)).join(" ")}`);
       writeFileSync(out(args), "merged power data");
+      return { stdout: "", stderr: "" };
+    }
+    if (cmd === "osmium" && args[0] === "removeid") {
+      const name = (p: string) => p.split(/[\\/]/).at(-1);
+      events.push(`removeid ${name(args[args.indexOf("-I") + 1]!)}'s objects from ${name(url)}`);
+      writeFileSync(out(args), "trimmed");
       return { stdout: "", stderr: "" };
     }
     if (cmd === "osmium" && args[0] === "export") {
@@ -264,6 +276,7 @@ test("buildGrid resolves every region's dated file first, then takes the regions
     `filter ${join(dirs.workDir, "filtered", "us-west.osm.pbf")}`,
     `download ${GF}/canada/canada-261203.osm.pbf with 0 other extracts on disk`,
     `filter ${join(dirs.workDir, "filtered", "canada.osm.pbf")}`,
+    "merge us-west.osm.pbf canada.osm.pbf",
   ]);
   assert.deepEqual(readdirSync(dirs.workDir).filter((f) => f.endsWith("-extract.osm.pbf")), []);
   assert.equal(manifest.source, "Geofabrik");
@@ -564,7 +577,7 @@ test("the command's grid.yml steps: --make-plan writes the plan; --region and --
   assert.equal(await runMain(deps(["--assemble", join(dir, "regions"), "--plan", planFile, "--out", join(dir, "out")])), 0);
   assert.deepEqual(steps, ["plan", "region canada 261209", "assemble 261209"]);
   assert.equal(await runMain(deps(["--region", "canada", "--out", join(dir, "x")])), 1, "a region needs the plan");
-  assert.match(written.join("\n"), /Plan: 7 regions from Geofabrik's extracts of 261209/);
+  assert.match(written.join("\n"), /Plan: 19 regions from Geofabrik's extracts of 261209/);
 });
 
 test("tippecanoe gets -r1 and the ODbL credit, and none of the options that drop features quietly", async () => {
@@ -707,3 +720,135 @@ test("tippecanoe's tiles over the size limit are never quiet: the first three as
   assert.ok(lines.some((l) => l.kind === "detail" && l.line === "tippecanoe: tile 11/1/4 size is 620000 with detail 12, >500000"), "the fourth is still printed");
 });
 
+
+// ---- Canada as its provinces, and a region Geofabrik has stopped updating (21 December 2026) ----
+// Yukon's -latest led to yukon-261201 while every other region had 261220: its daily files stopped after 1 December.
+// Taking the oldest day for all would have built the whole grid from 1 December, quietly.
+
+const LAG_CONFIG: GridConfig = {
+  ...TEST_CONFIG,
+  regions: [
+    { id: "us-west", url: `${GF}/us-west/us-west-latest.osm.pbf` },
+    { id: "alberta", url: `${GF}/canada/alberta/alberta-latest.osm.pbf` },
+    { id: "yukon", url: `${GF}/canada/yukon/yukon-latest.osm.pbf` },
+  ],
+};
+/** Each -latest's dated file: yukon's from `yukon`, alberta's from 261221 (Geofabrik part way through its night), the rest 261220. */
+const lagging = (yukon: string) => (url: string) => dated(url).replace("261203", url.includes("yukon") ? yukon : url.includes("alberta") ? "261221" : "261220");
+const lagTimestamps = (file: string) => (/yukon/.test(file) ? "2026-12-01T21:20:00Z" : "2026-12-20T21:21:02Z");
+
+test("a region Geofabrik has stopped updating doesn't drag the others back: it keeps its own newest file, named in the plan", async () => {
+  const dirs = setup();
+  const fake = fakeTools({ workDir: dirs.workDir, redirect: lagging("261201") });
+  const { lines, log } = logger();
+  const plan = await planGrid({ config: LAG_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", log });
+  assert.deepEqual(plan, {
+    source: "Geofabrik",
+    date: "261220",
+    regions: [
+      { id: "us-west", url: `${GF}/us-west/us-west-261220.osm.pbf`, size: 1000 },
+      { id: "alberta", url: `${GF}/canada/alberta/alberta-261220.osm.pbf`, size: 1000 },
+      { id: "yukon", url: `${GF}/canada/yukon/yukon-261201.osm.pbf`, size: 1000, day: "261201" },
+    ],
+  });
+  assert.deepEqual(parsePlan(JSON.stringify(plan), LAG_CONFIG), plan);
+  const said = stages(lines);
+  assert.ok(said.includes("alberta: 261221's file is newer than another region's; using 261220's, the newest day every region has"), said.join("\n"));
+  assert.ok(said.includes("yukon: its newest file is 261201's, 19 days behind the others' 261220: it is used as it is, named in the plan and the manifest"), said.join("\n"));
+});
+
+test("a region more than MAX_LAG_DAYS behind fails the plan, naming it; at the limit it is used", async () => {
+  assert.equal(MAX_LAG_DAYS, 45);
+  const late = fakeTools({ workDir: setup().workDir, redirect: lagging("261104") });
+  await assert.rejects(
+    planGrid({ config: LAG_CONFIG, ...setup(), now: NOW, exec: late.exec, freeBytes: plenty, userAgent: "x" }),
+    /yukon's newest file is 261104's, 46 days behind the others' 261220: more than 45, so Geofabrik may have stopped making it \(docs\/runbook\.md, "Power grid"\)/,
+  );
+  const limit = fakeTools({ workDir: setup().workDir, redirect: lagging("261105") });
+  const plan = await planGrid({ config: LAG_CONFIG, ...setup(), now: NOW, exec: limit.exec, freeBytes: plenty, userAgent: "x" });
+  assert.equal(plan.regions.find((r) => r.id === "yukon")?.day, "261105");
+});
+
+test("parsePlan accepts exactly the planned lagging regions: an older day only where the plan says so, within the limit", () => {
+  const regions = LAG_CONFIG.regions.map((r) => ({ id: r.id, url: r.url.replace("-latest", r.id === "yukon" ? "-261201" : "-261220"), size: 1000, ...(r.id === "yukon" ? { day: "261201" } : {}) }));
+  const plan: GridPlan = { source: "Geofabrik", date: "261220", regions };
+  assert.deepEqual(parsePlan(JSON.stringify(plan), LAG_CONFIG), plan);
+  const yukon = (over: object) => ({ ...plan, regions: plan.regions.map((r) => (r.id === "yukon" ? { ...r, ...over } : r)) });
+  assert.throws(() => parsePlan(JSON.stringify(yukon({ day: undefined })), LAG_CONFIG), /has yukon from another day/);
+  assert.throws(() => parsePlan(JSON.stringify(yukon({ day: "261202" })), LAG_CONFIG), /has yukon from another day/, "the day must be its file's");
+  assert.throws(() => parsePlan(JSON.stringify(yukon({ day: "261220", url: `${GF}/canada/yukon/yukon-261220.osm.pbf` })), LAG_CONFIG), /yukon is named as behind, but isn't/);
+  assert.throws(() => parsePlan(JSON.stringify(yukon({ day: "261221", url: `${GF}/canada/yukon/yukon-261221.osm.pbf` })), LAG_CONFIG), /yukon is named as behind, but isn't/);
+  assert.throws(() => parsePlan(JSON.stringify(yukon({ day: "261104", url: `${GF}/canada/yukon/yukon-261104.osm.pbf` })), LAG_CONFIG), /yukon is more than 45 days behind/);
+  assert.throws(() => parsePlan(JSON.stringify(yukon({ day: "261301", url: `${GF}/canada/yukon/yukon-261301.osm.pbf` })), LAG_CONFIG), /yukon's day isn't a day/);
+  const alberta = { ...plan, regions: plan.regions.map((r) => (r.id === "alberta" ? { ...r, url: `${GF}/canada/alberta/alberta-261201.osm.pbf` } : r)) };
+  assert.throws(() => parsePlan(JSON.stringify(alberta), LAG_CONFIG), /has alberta from another day/, "only the planned exception");
+});
+
+test("the assembly takes a lagging region at its own day, the others' copies of shared objects winning; asOf is the others'", async () => {
+  const fake = fakeTools({ workDir: setup().workDir, redirect: lagging("261201"), timestamp: lagTimestamps });
+  const base = { config: LAG_CONFIG, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" };
+  const plan = await planGrid({ ...base, ...setup() });
+  const regionsDir = mkdtempSync(join(tmpdir(), "oo-grid-regions-"));
+  for (const id of ["us-west", "alberta", "yukon"]) {
+    const dirs = setup();
+    const result = await buildRegion({ ...base, ...dirs, id, plan });
+    assert.equal(result.date, id === "yukon" ? "261201" : "261220");
+    for (const f of readdirSync(dirs.outDir)) copyFileSync(join(dirs.outDir, f), join(regionsDir, f));
+  }
+  fake.events.length = 0;
+  const { lines, log } = logger();
+  const manifest = await assembleGrid({ ...base, ...setup(), plan, regionsDir, log });
+  // The current regions merged; then every object they have taken out of yukon's file (Geofabrik cuts with whole ways,
+  // so a border line is in both, and two days can give two versions of it: osmium merge would keep both); then the two.
+  assert.deepEqual(fake.events, ["merge us-west.osm.pbf alberta.osm.pbf", "removeid current.osm.pbf's objects from yukon.osm.pbf", "merge current.osm.pbf yukon-trimmed.osm.pbf"]);
+  assert.equal(manifest.asOf, "2026-12-20");
+  assert.deepEqual(manifest.lagging, [{ id: "yukon", asOf: "2026-12-01" }]);
+  assert.deepEqual(manifest.extracts.map((e) => e.id), ["us-west", "alberta", "yukon"]);
+  assert.ok(stages(lines).includes("regions: all 3, from Geofabrik's extracts of 261220, yukon's of 261201"), stages(lines).join("\n"));
+  // Without a lagging region, one merge as before, and no lagging list.
+  const plain = fakeTools({ workDir: setup().workDir });
+  const whole = await buildGrid({ ...base, config: TEST_CONFIG, ...setup(), exec: plain.exec });
+  assert.deepEqual(plain.events.filter((e) => /^(merge|removeid)/.test(e)), ["merge us-west.osm.pbf canada.osm.pbf"]);
+  assert.equal("lagging" in whole, false);
+});
+
+test("two lagging regions: the fresher one's copies win over the older one's", async () => {
+  const config: GridConfig = { ...LAG_CONFIG, regions: [...LAG_CONFIG.regions, { id: "nunavut", url: `${GF}/canada/nunavut/nunavut-latest.osm.pbf` }] };
+  const fake = fakeTools({ workDir: setup().workDir, redirect: (url) => (url.includes("nunavut") ? dated(url).replace("261203", "261210") : lagging("261201")(url)) });
+  const base = { config, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" };
+  fake.events.length = 0;
+  const manifest = await buildGrid({ ...base, ...setup() });
+  assert.deepEqual(fake.events.filter((e) => /^(merge|removeid)/.test(e)), [
+    "merge us-west.osm.pbf alberta.osm.pbf",
+    "removeid current.osm.pbf's objects from nunavut.osm.pbf",
+    "merge current.osm.pbf nunavut-trimmed.osm.pbf",
+    "removeid current-nunavut.osm.pbf's objects from yukon.osm.pbf",
+    "merge current-nunavut.osm.pbf yukon-trimmed.osm.pbf",
+  ]);
+  assert.deepEqual(manifest.lagging?.map((l) => l.id), ["yukon", "nunavut"], "in the config's order");
+});
+
+test("the assembly accepts a region from another day only where the plan names it", async () => {
+  const fake = fakeTools({ workDir: setup().workDir, redirect: lagging("261201") });
+  const base = { config: LAG_CONFIG, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" };
+  const plan = await planGrid({ ...base, ...setup() });
+  const regionsDir = mkdtempSync(join(tmpdir(), "oo-grid-regions-"));
+  for (const id of ["us-west", "alberta", "yukon"]) {
+    const dirs = setup();
+    await buildRegion({ ...base, ...dirs, id, plan });
+    for (const f of readdirSync(dirs.outDir)) copyFileSync(join(dirs.outDir, f), join(regionsDir, f));
+  }
+  const edit = (id: string, over: object) => {
+    const file = join(regionsDir, `${id}.json`);
+    const was = readFileSync(file, "utf8");
+    writeFileSync(file, JSON.stringify({ ...JSON.parse(was), ...over }));
+    return () => writeFileSync(file, was);
+  };
+  let undo = edit("yukon", { date: "261220" });
+  await assert.rejects(assembleGrid({ ...base, ...setup(), plan, regionsDir }), /yukon: not from the plan's Geofabrik extracts of 261220 \(yukon's of 261201\)/);
+  undo();
+  undo = edit("alberta", { date: "261201", url: `${GF}/canada/alberta/alberta-261201.osm.pbf` });
+  await assert.rejects(assembleGrid({ ...base, ...setup(), plan, regionsDir }), /alberta: not from the plan's Geofabrik extracts of 261220/);
+  undo();
+  await assembleGrid({ ...base, ...setup(), plan, regionsDir });
+});

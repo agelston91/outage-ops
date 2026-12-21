@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A lagging region, weeks older (grid-tools.test.ts): the same border line w100 in its old version, ending at n2. -->
+<osm version="0.6" generator="hand">
+  <node id="1" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.0" lon="-120.0"/>
+  <node id="2" version="1" timestamp="2026-11-01T00:00:00Z" lat="60.0" lon="-119.9"/>
+  <node id="10" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.0" lon="-121.0"/>
+  <node id="11" version="1" timestamp="2026-11-01T00:00:00Z" lat="61.0" lon="-120.9"/>
+  <way id="100" version="1" timestamp="2026-11-01T00:00:00Z">
+    <nd ref="1"/>
+    <nd ref="2"/>
+    <tag k="power" v="line"/>
+    <tag k="voltage" v="138000"/>
+  </way>
+  <way id="200" version="1" timestamp="2026-11-01T00:00:00Z">
+    <nd ref="10"/>
+    <nd ref="11"/>
+    <tag k="power" v="line"/>
+    <tag k="voltage" v="25000"/>
+  </way>
+</osm>

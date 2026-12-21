@@ -23,7 +23,8 @@ concurrency:
 
 jobs:
   # Resolves every region's dated extract once, so every region job, a re-run included, downloads the same day's
-  # files; the build stops here when Geofabrik's are from more than one day (it makes them all once a day).
+  # files; a region Geofabrik has stopped updating keeps its own newest day, named in the plan, at most 45 days behind
+  # (Yukon from December 2026), and the build stops here past that or when a region has no file for the others' day.
   plan:
     runs-on: ubuntu-26.04
     timeout-minutes: 15
@@ -55,7 +56,8 @@ jobs:
 
   # One job for each region, one at a time, so Geofabrik sees one download at a time, as before, and each region has
   # its own 330 minutes: a slow day can't run the whole grid out of time (Grid #2, 9 December 2026, spent 14,337 of
-  # its 15,046 s downloading). A region that fails doesn't cancel the others; "Re-run failed jobs" runs it again with
+  # its 15,046 s downloading). Canada is its 13 provinces and territories since Grid #3 (14 December) ran its one
+  # 6.47 GB file out of time: 19 jobs, each with 2 to 3 minutes of setup. A region that fails doesn't cancel the others; "Re-run failed jobs" runs it again with
   # the same plan.
   region:
     needs: plan
@@ -106,7 +108,8 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # Every region's filtered file, checked against the plan (all there, one source, one day), merged and tiled.
+  # Every region's filtered file, checked against the plan (all there, one source, the plan's day or a lagging
+  # region's own), merged (a lagging region's copies of the current regions' objects left out) and tiled.
   build:
     needs: [plan, region]
     runs-on: ubuntu-26.04

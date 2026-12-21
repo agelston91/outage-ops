@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { buildGrid, defaultExec } from "../src/grid/build.ts";
+import { buildGrid, defaultExec, mergeExtracts } from "../src/grid/build.ts";
 import { GRID_KINDS, readFeatures } from "../src/grid/features.ts";
 import type { GridConfig } from "../src/grid/features.ts";
 
@@ -47,4 +47,28 @@ test("features.geojsonseq is osmium's own export of region.osm", { skip: !enable
     return lines.sort();
   };
   assert.deepEqual(await read(join(fixtures, "features.geojsonseq")), await read(actual));
+});
+
+test("a border line in two regions from two days: osmium merge keeps both versions, and mergeExtracts keeps the current one", { skip: !enabled && "needs OO_GRID_TOOLS=1 (osmium)" }, async () => {
+  // Geofabrik cuts with whole ways, so w100 is in both regions' files: version 2 in the current one, version 1 in the
+  // one Geofabrik stopped updating (Yukon, December 2026).
+  const dir = mkdtempSync(join(tmpdir(), "oo-grid-border-"));
+  const current = join(fixtures, "border-current.osm");
+  const lagging = join(fixtures, "border-lagging.osm");
+  const opl = async (file: string) => (await defaultExec("osmium", ["cat", "-f", "opl", file])).stdout.split("\n").filter(Boolean);
+  // What a plain merge does (its manual: "all versions will appear in the output"): both versions of w100.
+  const plain = join(dir, "plain.osm.pbf");
+  await defaultExec("osmium", ["merge", "-O", "-o", plain, current, lagging]);
+  assert.deepEqual((await opl(plain)).filter((l) => l.startsWith("w100 ")).map((l) => l.split(" ")[1]), ["v1", "v2"]);
+  // mergeExtracts: the current region's copy only, and each region's own line.
+  const out = join(dir, "merged.osm.pbf");
+  await mergeExtracts(defaultExec, [current], [{ id: "lagging", path: lagging }], dir, out);
+  const ways = (await opl(out)).filter((l) => l.startsWith("w")).map((l) => l.split(" ").slice(0, 2).join(" "));
+  assert.deepEqual(ways, ["w100 v2", "w200 v1", "w300 v1"]);
+  const exported = join(dir, "merged.geojsonseq");
+  await defaultExec("osmium", ["export", "-O", "-f", "geojsonseq", "-o", exported, out]);
+  const lines: number[][][] = [];
+  for await (const f of readFeatures(exported)) if (f.geometry.type === "LineString") lines.push(f.geometry.coordinates);
+  assert.equal(lines.length, 3, "three lines, w100 drawn once");
+  assert.ok(lines.some((c) => c.length === 3 && c[2]?.[0] === -119.8), "w100 as the current region has it, on to n3");
 });
