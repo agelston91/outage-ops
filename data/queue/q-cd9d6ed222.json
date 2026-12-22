@@ -44,6 +44,24 @@
       "title_en": null,
       "url": "https://nypost.com/2026/12/21/us-news/winter-storm-strikes-seattle-leaving-500k-without-power/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.tmz.com/2026/12/21/seattle-hit-with-massive-winter-storm",
+      "published": "2026-12-21T15:34:54Z",
+      "publisher": "tmz.com",
+      "title": "Seattle Hit With Massive Winter Storm, Thousands Left Without Power - TMZ",
+      "title_en": null,
+      "url": "https://www.tmz.com/2026/12/21/seattle-hit-with-massive-winter-storm/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.oregonlive.com/pacific-northwest-news/2026/12/seattle-storm-closes-airport-runways-strands-travelers-and-cuts-power.html",
+      "published": "2026-12-21T18:12:15Z",
+      "publisher": "oregonlive.com",
+      "title": "Seattle storm closes airport runways, strands travelers and cuts power - Oregon Live",
+      "title_en": null,
+      "url": "https://www.oregonlive.com/pacific-northwest-news/2026/12/seattle-storm-closes-airport-runways-strands-travelers-and-cuts-power.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T05:58:20Z",
@@ -54,6 +72,7 @@
     "customers": 500000,
     "date": "2026-12-20",
     "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "City Light now has more than 22,000 customers out throughout its territory",

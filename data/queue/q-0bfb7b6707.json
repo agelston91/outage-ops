@@ -8,6 +8,24 @@
       "title_en": null,
       "url": "https://kymkemp.com/2026/12/20/powerful-storm-batters-north-coast-nearly-19000-without-power-in-humboldt-highway-101-closed-in-del-norte/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://krcrtv.com/news/local/severe-weather-leaves-thousands-without-power-across-the-northstate",
+      "published": "2026-12-21T16:55:18Z",
+      "publisher": "krcrtv.com",
+      "title": "Severe weather leaves thousands without power across the Northstate - KRCR",
+      "title_en": null,
+      "url": "https://krcrtv.com/news/local/severe-weather-leaves-thousands-without-power-across-the-northstate",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5083378659936-severe-weather-leaves-thousands-without-power-across-the-northstate",
+      "published": "2026-12-21T21:04:25Z",
+      "publisher": "newsbreak.com",
+      "title": "Severe weather leaves thousands without power across the Northstate - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5083378659936-severe-weather-leaves-thousands-without-power-across-the-northstate",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T05:58:20Z",
@@ -22,9 +40,11 @@
     "duration_min": null,
     "evidence": [
       "nearly 19,000 were reportedly without power in Humboldt County",
-      "bringing down trees and power lines, blocking roadways, disrupting communications and leaving thousands without…"
+      "bringing down trees and power lines, blocking roadways, disrupting communications and leaving thousands without…",
+      "Thousands of Pacific Gas and Electric Co. (PG&E) customers are without power Monday morning"
     ],
     "evidence_en": {
+      "Thousands of Pacific Gas and Electric Co. (PG&E) customers are without power Monday morning": null,
       "bringing down trees and power lines, blocking roadways, disrupting communications and leaving thousands without…": null,
       "nearly 19,000 were reportedly without power in Humboldt County": null
     },

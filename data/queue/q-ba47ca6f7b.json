@@ -1,0 +1,117 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/hundreds-connecticut-power-outages-reported-123300173.html",
+      "published": "2026-12-21T14:12:18Z",
+      "publisher": "yahoo.com",
+      "title": "Connecticut power outages reported Monday near tractor-trailer crash - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/hundreds-connecticut-power-outages-reported-123300173.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thehour.com/news/article/ct-power-outages-monday-eversource-columbia-crash-22591119.php",
+      "published": "2026-12-21T15:20:19Z",
+      "publisher": "thehour.com",
+      "title": "Connecticut power outages reported Monday near tractor-trailer crash - TheHour",
+      "title_en": null,
+      "url": "https://www.thehour.com/news/article/ct-power-outages-monday-eversource-columbia-crash-22591119.php",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T00:53:10Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": 1560,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Eversource, the state's largest electrical provider, reported 1,560 outages throughout Connecticut around 5:50 a.m.",
+      "it wasn't immediately clear if the crash caused the outages in the area"
+    ],
+    "evidence_en": {
+      "Eversource, the state's largest electrical provider, reported 1,560 outages throughout Connecticut around 5:50 a.m.": null,
+      "it wasn't immediately clear if the crash caused the outages in the area": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Columbia",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4575352,
+        "lat": 34.00071,
+        "lon": -81.03481,
+        "name": "Columbia",
+        "population": 142416,
+        "region": "South Carolina"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4381982,
+        "lat": 38.95171,
+        "lon": -92.33407,
+        "name": "Columbia",
+        "population": 129330,
+        "region": "Missouri"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4352053,
+        "lat": 39.24038,
+        "lon": -76.83942,
+        "name": "Columbia",
+        "population": 99615,
+        "region": "Maryland"
+      },
+      {
+        "country": "US",
+        "geonames_id": 4614867,
+        "lat": 35.61507,
+        "lon": -87.03528,
+        "name": "Columbia",
+        "population": 36800,
+        "region": "Tennessee"
+      },
+      {
+        "country": "US",
+        "geonames_id": 5185029,
+        "lat": 40.03371,
+        "lon": -76.50441,
+        "name": "Columbia",
+        "population": 10388,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5282804,
+      "lat": 41.17923,
+      "lon": -73.18945,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ba47ca6f7b"
+}

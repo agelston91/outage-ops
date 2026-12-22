@@ -1,0 +1,80 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/groton-ct/crime/46099_1797829087_nugqfxbr-power-outage-after-possible-transformer-explosion",
+      "published": "2026-12-21T05:56:21Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage after possible transformer explosion, Groton CT - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/groton-ct/crime/46099_1797829087_nugqfxbr-power-outage-after-possible-transformer-explosion",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/groton-ct/crime/7196-8851_1797829169_ebrqizct-power-outage-after-possible-transformer-explosion",
+      "published": "2026-12-21T06:08:30Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage after possible transformer explosion, Groton CT - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/groton-ct/crime/7196-8851_1797829169_ebrqizct-power-outage-after-possible-transformer-explosion",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T00:53:10Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Reporting boom, now have no power.",
+      "Possible transformer explosion, two calls for no power."
+    ],
+    "evidence_en": {
+      "Possible transformer explosion, two calls for no power.": null,
+      "Reporting boom, now have no power.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Groton",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4835461,
+        "lat": 41.3501,
+        "lon": -72.07841,
+        "name": "Groton",
+        "population": 9221,
+        "region": "Connecticut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4835461,
+      "lat": 41.3501,
+      "lon": -72.07841,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3264c6e1ff"
+}

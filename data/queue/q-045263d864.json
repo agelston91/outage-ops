@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.sequimgazette.com/2026/12/21/storm-leaves-parts-of-sequim-without-power",
+      "published": "2026-12-21T16:59:29Z",
+      "publisher": "sequimgazette.com",
+      "title": "Storm leaves parts of Sequim without power",
+      "title_en": null,
+      "url": "https://www.sequimgazette.com/2026/12/21/storm-leaves-parts-of-sequim-without-power/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T00:53:10Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.97,
+    "customers": 7438,
+    "date": "2026-12-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "7,438 Clallam County customers remained without power",
+      "widespread outages caused by Sunday’s storms",
+      "The outage began affecting Sequim around 7 p.m. Sunday."
+    ],
+    "evidence_en": {
+      "7,438 Clallam County customers remained without power": null,
+      "The outage began affecting Sequim around 7 p.m. Sunday.": null,
+      "widespread outages caused by Sunday’s storms": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sequim",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5809983,
+        "lat": 48.07963,
+        "lon": -123.10234,
+        "name": "Sequim",
+        "population": 6826,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5809983,
+      "lat": 48.07963,
+      "lon": -123.10234,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-045263d864"
+}

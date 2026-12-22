@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://fraservalleytoday.ca/2026/12/21/thousands-in-chilliwack-including-rosedale-and-popkum-without-power-monday-morning",
+      "published": "2026-12-21T16:11:23Z",
+      "publisher": "fraservalleytoday.ca",
+      "title": "Thousands in Chilliwack, including Rosedale and Popkum, without power Monday morning",
+      "title_en": null,
+      "url": "https://fraservalleytoday.ca/2026/12/21/thousands-in-chilliwack-including-rosedale-and-popkum-without-power-monday-morning/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T00:53:10Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.95,
+    "customers": 3184,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "3,184 customers altogether lost power at approximately 8:23 a.m. due to an MVI.",
+      "are without power Monday morning due to a motor vehicle incident"
+    ],
+    "evidence_en": {
+      "3,184 customers altogether lost power at approximately 8:23 a.m. due to an MVI.": null,
+      "are without power Monday morning due to a motor vehicle incident": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Chilliwack",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5921356,
+        "lat": 49.16638,
+        "lon": -121.95257,
+        "name": "Chilliwack",
+        "population": 101491,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5921356,
+      "lat": 49.16638,
+      "lon": -121.95257,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7575de189c"
+}
