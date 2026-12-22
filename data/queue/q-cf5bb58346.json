@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.aptnnews.ca/national-news/aklavik-n-w-t-pulls-together-through-5th-day-of-power-outage",
+      "published": "2026-12-21T23:32:34Z",
+      "publisher": "aptnnews.ca",
+      "title": "Aklavik N.W.T. pulls together through 5th day of power outage - APTN News",
+      "title_en": null,
+      "url": "https://www.aptnnews.ca/national-news/aklavik-n-w-t-pulls-together-through-5th-day-of-power-outage/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T14:26:39Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": 90,
+    "date": "2026-12-14",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The outage began as temperatures plunged Dec. 14. About 90 homes lost power",
+      "The indication is that it was a transformer issue on the distribution line",
+      "Moose Kerr School has also served as a second warming shelter."
+    ],
+    "evidence_en": {
+      "Moose Kerr School has also served as a second warming shelter.": null,
+      "The indication is that it was a transformer issue on the distribution line": null,
+      "The outage began as temperatures plunged Dec. 14. About 90 homes lost power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Aklavik",
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": [
+      "school"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5882953,
+        "lat": 68.21913,
+        "lon": -135.01071,
+        "name": "Aklavik",
+        "population": 590,
+        "region": "Northwest Territories"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5882953,
+      "lat": 68.21913,
+      "lon": -135.01071,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cf5bb58346"
+}

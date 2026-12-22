@@ -26,23 +26,52 @@
       "title_en": null,
       "url": "https://www.cbc.ca/news/canada/north/aklavik-n-w-t-power-outage-will-continue-into-next-week-9.7469888",
       "via": "rss"
+    },
+    {
+      "canonical": "https://unpublished.ca/news-feed-item/2026-12-21/aklavik-nwt-power-outage-will-continue-into-next-week",
+      "published": "2026-12-21T19:04:38Z",
+      "publisher": "unpublished.ca",
+      "title": "Aklavik, N.W.T. power outage will continue into next week - Unpublished.ca",
+      "title_en": null,
+      "url": "https://unpublished.ca/news-feed-item/2026-12-21/aklavik-nwt-power-outage-will-continue-into-next-week",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cabinradio.ca/328204/news/beaufort-delta/aklavik/aklavik-sao-says-90-homes-still-without-power-as-outage-nears-sixth-day",
+      "published": "2026-12-21T21:02:42Z",
+      "publisher": "cabinradio.ca",
+      "title": "Aklavik SAO says 90 homes still without power as outage nears sixth day - Cabin Radio",
+      "title_en": null,
+      "url": "https://cabinradio.ca/328204/news/beaufort-delta/aklavik/aklavik-sao-says-90-homes-still-without-power-as-outage-nears-sixth-day/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/player/play/video/9.7471188",
+      "published": "2026-12-22T01:03:45Z",
+      "publisher": "cbc.ca",
+      "title": "Aklavik, N.W.T., pulls together as power outage passes fifth day | CBC.ca",
+      "title_en": null,
+      "url": "https://www.cbc.ca/player/play/video/9.7471188",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T15:54:16Z",
   "extraction": {
     "cause": "unknown",
-    "confidence": 0.85,
-    "customers": null,
+    "confidence": 0.9,
+    "customers": 90,
     "date": "2026-12-21",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Aklavik appeals for help with outage heading into fifth day",
-      "Aklavik, N.W.T. power outage will continue into next week"
+      "Aklavik SAO says 90 homes still without power as outage nears sixth day",
+      "Aklavik, N.W.T. power outage will continue into next week",
+      "Aklavik, N.W.T., pulls together as power outage passes fifth day"
     ],
     "evidence_en": {
-      "Aklavik appeals for help with outage heading into fifth day": null,
-      "Aklavik, N.W.T. power outage will continue into next week": null
+      "Aklavik SAO says 90 homes still without power as outage nears sixth day": null,
+      "Aklavik, N.W.T. power outage will continue into next week": null,
+      "Aklavik, N.W.T., pulls together as power outage passes fifth day": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -62,7 +91,8 @@
     }
   ],
   "flags": [
-    "headline_only"
+    "headline_only",
+    "text_not_story"
   ],
   "geocode": {
     "candidates": [

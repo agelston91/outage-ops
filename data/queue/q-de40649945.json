@@ -1,0 +1,65 @@
+{
+  "articles": [
+    {
+      "canonical": "https://discovermoosejaw.com/articles/winter-storm-leaves-several-communities-south-of-moose-jaw-without-power",
+      "published": "2026-12-21T22:11:41Z",
+      "publisher": "discovermoosejaw.com",
+      "title": "Winter storm leaves several communities south of Moose Jaw without power",
+      "title_en": null,
+      "url": "https://discovermoosejaw.com/articles/winter-storm-leaves-several-communities-south-of-moose-jaw-without-power",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T14:26:39Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Several communities south of Moose Jaw are without power as a major winter storm…",
+      "crews were dispatched to a rural area west of Mossbank at approximately 2:43 p.m.…",
+      "The outage is impacting Dunkirk, Bishopric, Mossbank, Mitchellton, Vantage, Congress, Cardross and Crane Valley."
+    ],
+    "evidence_en": {
+      "Several communities south of Moose Jaw are without power as a major winter storm…": null,
+      "The outage is impacting Dunkirk, Bishopric, Mossbank, Mitchellton, Vantage, Congress, Cardross and Crane Valley.": null,
+      "crews were dispatched to a rural area west of Mossbank at approximately 2:43 p.m.…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Mossbank",
+      "country": "CA",
+      "region": "SK"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6141256,
+      "lat": 52.13238,
+      "lon": -106.66892,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-de40649945"
+}

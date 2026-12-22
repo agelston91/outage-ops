@@ -1,0 +1,82 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.local3news.com/local-news/power-outage-impacts-more-than-700-cleveland-utilities-customers-after-car-crash/article_6d179c37-f56a-4778-8ace-9d1081047dfd.html",
+      "published": "2026-12-21T23:04:31Z",
+      "publisher": "local3news.com",
+      "title": "Power outage impacts more than 700 Cleveland Utilities customers after car crash",
+      "title_en": null,
+      "url": "https://www.local3news.com/local-news/power-outage-impacts-more-than-700-cleveland-utilities-customers-after-car-crash/article_6d179c37-f56a-4778-8ace-9d1081047dfd.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.local3news.com/power-outage-impacts-more-than-700-cleveland-utilities-customers-after-car-crash/html_4becb77d-7309-4dae-9803-486fb788dc62.html",
+      "published": "2026-12-21T23:40:32Z",
+      "publisher": "local3news.com",
+      "title": "Power outage impacts more than 700 Cleveland Utilities customers after car crash",
+      "title_en": null,
+      "url": "https://www.local3news.com/power-outage-impacts-more-than-700-cleveland-utilities-customers-after-car-crash/html_4becb77d-7309-4dae-9803-486fb788dc62.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T14:26:39Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": 776,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "approximately 776 customers were affected by a power and fiber outage Monday afternoon",
+      "the outage was caused by a vehicle crash on Victory Street in Cleveland"
+    ],
+    "evidence_en": {
+      "approximately 776 customers were affected by a power and fiber outage Monday afternoon": null,
+      "the outage was caused by a vehicle crash on Victory Street in Cleveland": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Cleveland",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": [
+      "internet"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4614088,
+        "lat": 35.15952,
+        "lon": -84.87661,
+        "name": "Cleveland",
+        "population": 43898,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4614088,
+      "lat": 35.15952,
+      "lon": -84.87661,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-414d970449"
+}

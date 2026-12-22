@@ -269,6 +269,87 @@
       "title_en": null,
       "url": "https://www.kslm.news/news/hundreds-of-thousands-without-power-after-snowstorms-pound-washington-state-mxxm0z0q",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.aol.com/articles/us-braces-storm-could-bring-020938000.html",
+      "published": "2026-12-21T19:29:49Z",
+      "publisher": "aol.com",
+      "title": "Thousands without power in northwest US as winter storm threatens Christmas travel - AOL",
+      "title_en": null,
+      "url": "https://www.aol.com/articles/us-braces-storm-could-bring-020938000.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://radiojamaicanewsonline.com/local/thousands-without-power-in-northwest-us-as-winter-storm-threatens-christmas-travel",
+      "published": "2026-12-21T20:08:56Z",
+      "publisher": "radiojamaicanewsonline.com",
+      "title": "Thousands Without Power In Northwest US As Winter Storm Threatens Christmas Travel",
+      "title_en": null,
+      "url": "https://radiojamaicanewsonline.com/local/thousands-without-power-in-northwest-us-as-winter-storm-threatens-christmas-travel",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thenewstribune.com/news/local/article318672117.html",
+      "published": "2026-12-21T21:35:39Z",
+      "publisher": "thenewstribune.com",
+      "title": "Pierce County faces power outages after winter storm (Video) - Tacoma News Tribune",
+      "title_en": null,
+      "url": "https://www.thenewstribune.com/news/local/article318672117.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://news.vocofm.com/en/%E7%BE%8E%E5%9C%8B%E6%96%B0%E8%81%9E/224267",
+      "published": "2026-12-21T22:36:33Z",
+      "publisher": "news.vocofm.com",
+      "title": "Winter Storm Leaves Hundreds of Thousands Without Power in US Northwest - VOCO News",
+      "title_en": null,
+      "url": "https://news.vocofm.com/en/%E7%BE%8E%E5%9C%8B%E6%96%B0%E8%81%9E/224267/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ground.news/article/snow-wind-power-outages-strike-south-king-county",
+      "published": "2026-12-21T22:40:19Z",
+      "publisher": "ground.news",
+      "title": "Snow, wind, power outages strike South King County - Ground News",
+      "title_en": null,
+      "url": "https://ground.news/article/snow-wind-power-outages-strike-south-king-county",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://livingsnoqualmie.com/overnight-snow-brings-road-closures-and-power-outages-to-the-snoqualmie-valley",
+      "published": "2026-12-21T23:29:22Z",
+      "publisher": "livingsnoqualmie.com",
+      "title": "Overnight Snow Brings Road Closures and Power Outages to the Snoqualmie Valley",
+      "title_en": null,
+      "url": "https://livingsnoqualmie.com/overnight-snow-brings-road-closures-and-power-outages-to-the-snoqualmie-valley/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.federalwaymirror.com/2026/12/21/snow-wind-power-outages-strike-south-king-county",
+      "published": "2026-12-22T02:01:17Z",
+      "publisher": "federalwaymirror.com",
+      "title": "Snow, wind, power outages strike South King County | Federal Way Mirror",
+      "title_en": null,
+      "url": "https://www.federalwaymirror.com/2026/12/21/snow-wind-power-outages-strike-south-king-county/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/us-braces-storm-could-bring-020938388.html",
+      "published": "2026-12-22T02:09:52Z",
+      "publisher": "yahoo.com",
+      "title": "Thousands without power in northwest US as winter storm threatens Christmas travel",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/us-braces-storm-could-bring-020938388.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.bignewsnetwork.com/news/279517237/winter-storm-leaves-hundreds-of-thousands-without-power-in-us",
+      "published": "2026-12-22T08:52:56Z",
+      "publisher": "bignewsnetwork.com",
+      "title": "Winter storm leaves hundreds of thousands without power in US",
+      "title_en": null,
+      "url": "https://www.bignewsnetwork.com/news/279517237/winter-storm-leaves-hundreds-of-thousands-without-power-in-us",
+      "via": "rss"
     }
   ],
   "created": "2026-12-20T21:49:37Z",
@@ -277,8 +358,8 @@
     "cause": "weather",
     "confidence": 0.95,
     "customers": 500000,
-    "date": "2026-12-20",
-    "date_basis": "published",
+    "date": "2026-12-19",
+    "date_basis": "text",
     "deaths": 0,
     "duration_min": null,
     "evidence": [

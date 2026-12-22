@@ -17,22 +17,35 @@
       "title_en": null,
       "url": "https://www.cbc.ca/lite/story/9.7470133",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ca.news.yahoo.com/major-storm-leaves-cape-breton-161333370.html",
+      "published": "2026-12-21T22:20:35Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Major storm leaves Cape Breton with outages, messy roads - Yahoo News Canada",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/major-storm-leaves-cape-breton-161333370.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T00:53:10Z",
   "extraction": {
-    "agent": "storm",
+    "agent": "ice",
     "cause": "weather",
-    "confidence": 0.8,
-    "customers": null,
+    "confidence": 0.9,
+    "customers": 14000,
     "date": "2026-12-21",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Major storm leaves Cape Breton with outages, messy roads"
+      "More than 6,000 Nova Scotia Power customers were without electricity by Monday evening",
+      "That was down from more than 14,000 late in the morning.",
+      "A major snowstorm has led to messy roads and several power outages across Cape…"
     ],
     "evidence_en": {
-      "Major storm leaves Cape Breton with outages, messy roads": null
+      "A major snowstorm has led to messy roads and several power outages across Cape…": null,
+      "More than 6,000 Nova Scotia Power customers were without electricity by Monday evening": null,
+      "That was down from more than 14,000 late in the morning.": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -40,7 +53,9 @@
       "country": "CA",
       "region": "NS"
     },
-    "targets": []
+    "targets": [
+      "school"
+    ]
   },
   "extractors": [
     {

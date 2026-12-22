@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://komonews.com/news/local/sammamish-power-outages-leave-thousands-in-the-dark-some-could-be-out-multiple-days-puget-sound-energy",
+      "published": "2026-12-22T01:58:40Z",
+      "publisher": "komonews.com",
+      "title": "Sammamish power outages leave thousands in the dark, some could be out 'multiple days'",
+      "title_en": null,
+      "url": "https://komonews.com/news/local/sammamish-power-outages-leave-thousands-in-the-dark-some-could-be-out-multiple-days-puget-sound-energy",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5084071942252-sammamish-power-outages-leave-thousands-in-the-dark-some-could-be-out-multiple-days",
+      "published": "2026-12-22T01:59:22Z",
+      "publisher": "newsbreak.com",
+      "title": "Sammamish power outages leave thousands in the dark, some could be out 'multiple days'",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5084071942252-sammamish-power-outages-leave-thousands-in-the-dark-some-could-be-out-multiple-days",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T14:26:39Z",
+  "extraction": {
+    "agent": "tree",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": null,
+    "date": "2026-12-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Downed trees and power lines left thousands of Sammamish residents without power Sunday",
+      "Our power’s been out since about 7 last night.",
+      "city hall, which is open as a warming and charging station"
+    ],
+    "evidence_en": {
+      "Downed trees and power lines left thousands of Sammamish residents without power Sunday": null,
+      "Our power’s been out since about 7 last night.": null,
+      "city hall, which is open as a warming and charging station": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sammamish",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5809402,
+        "lat": 47.64177,
+        "lon": -122.0804,
+        "name": "Sammamish",
+        "population": 52253,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5809402,
+      "lat": 47.64177,
+      "lon": -122.0804,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-279297ac4e"
+}

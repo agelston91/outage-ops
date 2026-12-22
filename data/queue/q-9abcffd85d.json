@@ -8,25 +8,36 @@
       "title_en": null,
       "url": "https://ntv.ca/news/winter-storm-triggers-school-closures-and-power-outages-in-central-and-western-newfoundland/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ntv.ca/news/storm-causing-power-outages-across-island",
+      "published": "2026-12-21T20:15:42Z",
+      "publisher": "ntv.ca",
+      "title": "Storm causing power outages across island - NTV: Newfoundland and Labrador's Most ...",
+      "title_en": null,
+      "url": "https://ntv.ca/news/storm-causing-power-outages-across-island/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T15:54:16Z",
   "extraction": {
-    "agent": "storm",
+    "agent": "ice",
     "cause": "weather",
-    "confidence": 0.8,
+    "confidence": 0.85,
     "customers": null,
     "date": "2026-12-21",
     "date_basis": "text",
     "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Newfoundland Power is also reporting power outages in central Newfoundland",
-      "power has been knocked out on Change Islands again"
+      "A winter storm is causing power outages across the island.",
+      "Many traffic lights are not working in the metro area.",
+      "Newfoundland Power is also reporting power outages in central Newfoundland"
     ],
     "evidence_en": {
-      "Newfoundland Power is also reporting power outages in central Newfoundland": null,
-      "power has been knocked out on Change Islands again": null
+      "A winter storm is causing power outages across the island.": null,
+      "Many traffic lights are not working in the metro area.": null,
+      "Newfoundland Power is also reporting power outages in central Newfoundland": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -35,7 +46,9 @@
       "region": "NL"
     },
     "targets": [
-      "school"
+      "school",
+      "traffic_signals",
+      "university"
     ]
   },
   "extractors": [

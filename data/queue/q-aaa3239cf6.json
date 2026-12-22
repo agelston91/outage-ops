@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/north/aklavik-blackout-day-5-warming-shelter-9.7470026",
+      "published": "2026-12-21T23:33:34Z",
+      "publisher": "cbc.ca",
+      "title": "2 transformers sent to Aklavik, N.W.T., days into power outage emergency | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/north/aklavik-blackout-day-5-warming-shelter-9.7470026",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T14:26:39Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "2 transformers sent to Aklavik, N.W.T., days into power outage emergency"
+    ],
+    "evidence_en": {
+      "2 transformers sent to Aklavik, N.W.T., days into power outage emergency": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Aklavik",
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5882953,
+        "lat": 68.21913,
+        "lon": -135.01071,
+        "name": "Aklavik",
+        "population": 590,
+        "region": "Northwest Territories"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5882953,
+      "lat": 68.21913,
+      "lon": -135.01071,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-aaa3239cf6"
+}

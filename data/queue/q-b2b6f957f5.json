@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/pocatello-id/crime/48070_1797853303_yfubgfgb-snow-covered-tumbleweeds-blocking-road-at-gate-b",
+      "published": "2026-12-21T19:41:23Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer explosion knocks out power near Main and Gould, Pocatello ID - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/pocatello-id/crime/48070_1797853303_yfubgfgb-snow-covered-tumbleweeds-blocking-road-at-gate-b",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T14:26:39Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Green flashes were reported before a suspected transformer failure caused a power outage",
+      "officers and firefighters responded to a west-side power outage that also affected traffic lights",
+      "Officers found a downed power line at Main and King streets"
+    ],
+    "evidence_en": {
+      "Green flashes were reported before a suspected transformer failure caused a power outage": null,
+      "Officers found a downed power line at Main and King streets": null,
+      "officers and firefighters responded to a west-side power outage that also affected traffic lights": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Pocatello",
+      "country": "US",
+      "region": "ID"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5604045,
+        "lat": 42.8713,
+        "lon": -112.44553,
+        "name": "Pocatello",
+        "population": 54441,
+        "region": "Idaho"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5604045,
+      "lat": 42.8713,
+      "lon": -112.44553,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b2b6f957f5"
+}

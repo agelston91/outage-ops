@@ -62,27 +62,36 @@
       "title_en": null,
       "url": "https://www.oregonlive.com/pacific-northwest-news/2026/12/seattle-storm-closes-airport-runways-strands-travelers-and-cuts-power.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.westsideseattle.com/2026/12/21/update-snow-power-outages-down-15000-across-area",
+      "published": "2026-12-22T00:04:31Z",
+      "publisher": "westsideseattle.com",
+      "title": "UPDATE: Snow power outages down to 15,000 across the area | Westside Seattle",
+      "title_en": null,
+      "url": "https://www.westsideseattle.com/2026/12/21/update-snow-power-outages-down-15000-across-area",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T05:58:20Z",
   "extraction": {
     "agent": "ice",
     "cause": "weather",
-    "confidence": 0.93,
+    "confidence": 0.95,
     "customers": 500000,
     "date": "2026-12-20",
     "date_basis": "text",
     "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "City Light now has more than 22,000 customers out throughout its territory",
-      "still 55,000+ out citywide",
-      "Big new power outage – more than 2,000 customers out in Riverview, Highland Park"
+      "about 15,000 customers remain without power, down from a peak of about 60,000",
+      "Heavy wet snow is likely a contributing factor in power outages affecting City Light…",
+      "Multiple reports of downed trees affecting power lines along 39th SW in Endolyne"
     ],
     "evidence_en": {
-      "Big new power outage – more than 2,000 customers out in Riverview, Highland Park": null,
-      "City Light now has more than 22,000 customers out throughout its territory": null,
-      "still 55,000+ out citywide": null
+      "Heavy wet snow is likely a contributing factor in power outages affecting City Light…": null,
+      "Multiple reports of downed trees affecting power lines along 39th SW in Endolyne": null,
+      "about 15,000 customers remain without power, down from a peak of about 60,000": null
     },
     "fire": true,
     "is_power_outage": true,

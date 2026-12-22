@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.denver7.com/news/local-news/public-safety-power-shutoffs-during-high-winds-leave-arvada-residents-reminded-of-last-years-outages",
+      "published": "2026-12-22T01:26:30Z",
+      "publisher": "denver7.com",
+      "title": "Power shutoffs during high winds remind Arvada residents of last year's outages - Denver7",
+      "title_en": null,
+      "url": "https://www.denver7.com/news/local-news/public-safety-power-shutoffs-during-high-winds-leave-arvada-residents-reminded-of-last-years-outages",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T14:26:39Z",
+  "extraction": {
+    "agent": "wildfire_shutoff",
+    "cause": "planned",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Xcel Energy's public safety power shutoffs on Monday left Arvada residents reminded of last…",
+      "crews have restored power to customers impacted by Monday's public safety power shutoff"
+    ],
+    "evidence_en": {
+      "Xcel Energy's public safety power shutoffs on Monday left Arvada residents reminded of last…": null,
+      "crews have restored power to customers impacted by Monday's public safety power shutoff": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Arvada",
+      "country": "US",
+      "region": "CO"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5412199,
+        "lat": 39.80276,
+        "lon": -105.08748,
+        "name": "Arvada",
+        "population": 115368,
+        "region": "Colorado"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5412199,
+      "lat": 39.80276,
+      "lon": -105.08748,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3e9068ff38"
+}
