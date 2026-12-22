@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.newindiaabroad.com/english/usa/us-winter-storm-leaves-230000-without-power",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/nbc-news-510074/5084889086022-tens-of-thousands-without-power-as-winter-storms-threaten-year-s-busiest-travel-day",
+      "published": "2026-12-22T14:52:37Z",
+      "publisher": "newsbreak.com",
+      "title": "Tens of thousands without power as winter storms threaten year's busiest travel day - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/nbc-news-510074/5084889086022-tens-of-thousands-without-power-as-winter-storms-threaten-year-s-busiest-travel-day",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T14:26:39Z",
@@ -18,10 +27,15 @@
     "customers": 230000,
     "date": "2026-12-22",
     "date_basis": "published",
+    "duration_min": null,
     "evidence": [
-      "US winter storm leaves 230000 without power"
+      "US winter storm leaves 230000 without power",
+      "Around 160,00 customers were without power, mostly...",
+      "Arabella cut power to nearly 600,000 West Coast customers, almost 200,000 still out"
     ],
     "evidence_en": {
+      "Arabella cut power to nearly 600,000 West Coast customers, almost 200,000 still out": null,
+      "Around 160,00 customers were without power, mostly...": null,
       "US winter storm leaves 230000 without power": null
     },
     "fire": false,
@@ -29,7 +43,10 @@
     "place": {
       "country": "US"
     },
-    "targets": []
+    "targets": [
+      "rail",
+      "airport"
+    ]
   },
   "extractors": [
     {

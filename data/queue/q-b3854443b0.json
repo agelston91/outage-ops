@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/shorts/ko4UqEfXSOQ",
+      "published": "2026-12-22T13:39:42Z",
+      "publisher": "youtube.com",
+      "title": "Tractor trailer crashes into Bart Township residence, hundreds without power - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/shorts/ko4UqEfXSOQ",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T23:24:29Z",
+  "extraction": {
+    "agent": "truck",
+    "cause": "vehicle",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-22",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Tractor trailer crashes into Bart Township residence, hundreds without power"
+    ],
+    "evidence_en": {
+      "Tractor trailer crashes into Bart Township residence, hundreds without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bart Township",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4558172,
+        "lat": 39.9376,
+        "lon": -76.08329,
+        "name": "Georgetown",
+        "population": 1022,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4558172,
+      "lat": 39.9376,
+      "lon": -76.08329,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b3854443b0"
+}

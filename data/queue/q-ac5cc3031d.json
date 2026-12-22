@@ -17,22 +17,33 @@
       "title_en": null,
       "url": "https://www.timescall.com/2026/12/21/denver-weather-wind-power-outages-xcel/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.denverpost.com/2026/12/21/denver-weather-wind-power-outages-xcel",
+      "published": "2026-12-22T15:36:51Z",
+      "publisher": "denverpost.com",
+      "title": "Xcel restoring power after thousands lost power as strong winds hit Front Range - The Denver Post",
+      "title_en": null,
+      "url": "https://www.denverpost.com/2026/12/21/denver-weather-wind-power-outages-xcel/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T00:53:10Z",
   "extraction": {
     "agent": "wind",
     "cause": "weather",
-    "confidence": 0.8,
+    "confidence": 0.85,
     "customers": null,
     "date": "2026-12-21",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
+      "Xcel restoring power after thousands lost power as strong winds hit Front Range",
       "Thousands without power as strong winds hit Front Range on Monday"
     ],
     "evidence_en": {
-      "Thousands without power as strong winds hit Front Range on Monday": null
+      "Thousands without power as strong winds hit Front Range on Monday": null,
+      "Xcel restoring power after thousands lost power as strong winds hit Front Range": null
     },
     "fire": false,
     "is_power_outage": true,

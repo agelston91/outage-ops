@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.theolympian.com/news/local/article318651776.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5082628789689-thousands-lose-power-in-olympia-area-sunday-morning-as-weather-turns-stormy",
+      "published": "2026-12-22T13:20:17Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands lose power in Olympia area Sunday morning as weather turns stormy - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5082628789689-thousands-lose-power-in-olympia-area-sunday-morning-as-weather-turns-stormy",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T05:58:20Z",
@@ -43,7 +52,8 @@
     }
   ],
   "flags": [
-    "headline_only"
+    "headline_only",
+    "low_confidence"
   ],
   "geocode": {
     "candidates": [

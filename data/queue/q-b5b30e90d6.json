@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nbclosangeles.com/news/local/outage-in-west-la-koreatown-leaves-thousands-of-ladwp-customers-without-power/3985392",
+      "published": "2026-12-22T15:33:41Z",
+      "publisher": "nbclosangeles.com",
+      "title": "Outage in West LA, Koreatown leaves thousands of LADWP customers without power",
+      "title_en": null,
+      "url": "https://www.nbclosangeles.com/news/local/outage-in-west-la-koreatown-leaves-thousands-of-ladwp-customers-without-power/3985392/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://patch.com/california/los-angeles/traffic-lights-go-dark-busy-la-intersection-thousands-lose-power",
+      "published": "2026-12-22T15:55:38Z",
+      "publisher": "patch.com",
+      "title": "Traffic Lights Go Dark At Busy LA Intersection As Thousands Lose Power | Los Angeles, CA Patch",
+      "title_en": null,
+      "url": "https://patch.com/california/los-angeles/traffic-lights-go-dark-busy-la-intersection-thousands-lose-power",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T23:24:29Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.93,
+    "customers": 4355,
+    "date": "2026-12-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the one in the Sawtelle area of West Los Angeles was affecting 4,355 customers",
+      "The causes and estimated times of restoration were not immediately available.",
+      "also knocked out traffic signals at a major West Los Angeles intersection on Tuesday"
+    ],
+    "evidence_en": {
+      "The causes and estimated times of restoration were not immediately available.": null,
+      "also knocked out traffic signals at a major West Los Angeles intersection on Tuesday": null,
+      "the one in the Sawtelle area of West Los Angeles was affecting 4,355 customers": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Los Angeles",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5368361,
+        "lat": 34.05223,
+        "lon": -118.24368,
+        "name": "Los Angeles",
+        "population": 3820914,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5368361,
+      "lat": 34.05223,
+      "lon": -118.24368,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b5b30e90d6"
+}

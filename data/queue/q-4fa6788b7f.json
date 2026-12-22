@@ -1,0 +1,86 @@
+{
+  "articles": [
+    {
+      "canonical": "https://bigland.fm/2026/12/22/thousands-without-power-overnight-as-powerful-winds-wreak-havoc-on-infrastructure",
+      "published": "2026-12-22T13:29:57Z",
+      "publisher": "bigland.fm",
+      "title": "UPDATE: Metro Schools Closed, Thousands Without Power Overnight as Powerful Winds ...",
+      "title_en": null,
+      "url": "https://bigland.fm/2026/12/22/thousands-without-power-overnight-as-powerful-winds-wreak-havoc-on-infrastructure/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ntv.ca/news/powerful-winter-storm-leaves-thousands-without-power-numerous-schools-closed-as-crews-work-around-the-clock",
+      "published": "2026-12-22T13:55:51Z",
+      "publisher": "ntv.ca",
+      "title": "Powerful winter storm leaves thousands without power, numerous schools closed as crews ...",
+      "title_en": null,
+      "url": "https://ntv.ca/news/powerful-winter-storm-leaves-thousands-without-power-numerous-schools-closed-as-crews-work-around-the-clock/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-22T23:24:29Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 58342,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "over 20,000 Newfoundland Power customers remained without electricity, down significantly from a peak of…",
+      "The severe weather brought down trees and power lines",
+      "The majority of the remaining outages were concentrated in the St. John’s metro region"
+    ],
+    "evidence_en": {
+      "The majority of the remaining outages were concentrated in the St. John’s metro region": null,
+      "The severe weather brought down trees and power lines": null,
+      "over 20,000 Newfoundland Power customers remained without electricity, down significantly from a peak of…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "St. John's",
+      "country": "CA",
+      "region": "NL"
+    },
+    "targets": [
+      "school",
+      "traffic_signals",
+      "airport"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6324733,
+        "lat": 47.56494,
+        "lon": -52.70931,
+        "name": "St. John's",
+        "population": 110525,
+        "region": "Newfoundland and Labrador"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6324733,
+      "lat": 47.56494,
+      "lon": -52.70931,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4fa6788b7f"
+}

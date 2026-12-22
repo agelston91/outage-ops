@@ -1,0 +1,69 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.politico.eu/article/ukraine-war-survival-guide-kyiv-journalist",
+      "published": "2026-12-22T04:00:00Z",
+      "publisher": "politico.eu",
+      "title": "My not - so - fun, not entirely practical guide for surviving wartime Ukraine",
+      "title_en": null,
+      "url": "https://www.politico.eu/article/ukraine-war-survival-guide-kyiv-journalist/",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-22T23:24:29Z",
+  "extraction": {
+    "cause": "other",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-22",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "city-imposed rolling power outages put in place in response to Russia’s relentless campaign of…",
+      "I grab my phone to check the city’s power outage schedule."
+    ],
+    "evidence_en": {
+      "I grab my phone to check the city’s power outage schedule.": null,
+      "city-imposed rolling power outages put in place in response to Russia’s relentless campaign of…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Kyiv",
+      "country": "UA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "UA",
+        "geonames_id": 703448,
+        "lat": 50.45466,
+        "lon": 30.5238,
+        "name": "Kyiv",
+        "population": 2952301,
+        "region": "Kyiv City"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 703448,
+      "lat": 50.45466,
+      "lon": 30.5238,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-721b08738f"
+}
