@@ -17,27 +17,81 @@
       "title_en": null,
       "url": "https://ntv.ca/news/storm-causing-power-outages-across-island/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.theglobeandmail.com/canada/article-winter-storm-alberta-saskatchewan-manitoba-newfoundland-and-labrador",
+      "published": "2026-12-22T17:23:58Z",
+      "publisher": "theglobeandmail.com",
+      "title": "Winter storm continues icy march across Prairies, power outages drag on in N.L.",
+      "title_en": null,
+      "url": "https://www.theglobeandmail.com/canada/article-winter-storm-alberta-saskatchewan-manitoba-newfoundland-and-labrador/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/newfoundland-labrador/tens-of-thousands-remain-without-power-after-snowstorm-wallops-n-l-9.7471313",
+      "published": "2026-12-22T17:25:55Z",
+      "publisher": "cbc.ca",
+      "title": "Tens of thousands remain without power after snowstorm wallops N.L. | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/tens-of-thousands-remain-without-power-after-snowstorm-wallops-n-l-9.7471313",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/newfoundland-labrador/nl-storm-9.7471313",
+      "published": "2026-12-22T19:27:26Z",
+      "publisher": "cbc.ca",
+      "title": "Thousands remain without power after snowstorm wallops N.L. | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/nl-storm-9.7471313",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=rNLO4beKrVk",
+      "published": "2026-12-22T20:37:20Z",
+      "publisher": "youtube.com",
+      "title": "Snowstorm leaves thousands without power in Newfoundland and Labrador - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=rNLO4beKrVk",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=_aV7mAjZw0w",
+      "published": "2026-12-22T22:50:54Z",
+      "publisher": "youtube.com",
+      "title": "Thousands without power and roads cut off after snowstorm pummels Newfoundland - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=_aV7mAjZw0w",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/video/2026/12/22/thousands-without-power-and-roads-cut-off-after-snowstorm-pummels-newfoundland",
+      "published": "2026-12-22T23:08:01Z",
+      "publisher": "ctvnews.ca",
+      "title": "Thousands without power and roads cut off after snowstorm pummels Newfoundland - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/video/2026/12/22/thousands-without-power-and-roads-cut-off-after-snowstorm-pummels-newfoundland/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-21T15:54:16Z",
   "extraction": {
     "agent": "ice",
     "cause": "weather",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "customers": null,
     "date": "2026-12-21",
     "date_basis": "text",
     "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "A winter storm is causing power outages across the island.",
-      "Many traffic lights are not working in the metro area.",
-      "Newfoundland Power is also reporting power outages in central Newfoundland"
+      "Tens of thousands remain without power after snowstorm wallops N.L.",
+      "power outages drag on in N.L.",
+      "Snowstorm leaves thousands without power in Newfoundland and Labrador"
     ],
     "evidence_en": {
-      "A winter storm is causing power outages across the island.": null,
-      "Many traffic lights are not working in the metro area.": null,
-      "Newfoundland Power is also reporting power outages in central Newfoundland": null
+      "Snowstorm leaves thousands without power in Newfoundland and Labrador": null,
+      "Tens of thousands remain without power after snowstorm wallops N.L.": null,
+      "power outages drag on in N.L.": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -60,7 +114,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

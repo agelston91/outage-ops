@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ptbotoday.ca/2026/12/22/peterboroughs-west-end-currently-facing-hydro-issues",
+      "published": "2026-12-22T22:32:13Z",
+      "publisher": "ptbotoday.ca",
+      "title": "UPDATE: Power restored in most of Peterborough's west end, with pockets still experiencing ...",
+      "title_en": null,
+      "url": "https://www.ptbotoday.ca/2026/12/22/peterboroughs-west-end-currently-facing-hydro-issues/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T06:20:53Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-12-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Costco remains closed due to a power outage until approximately 4 p.m.",
+      "because of a motor vehicle collision in the area",
+      "Hydro One has reported hydro issues in Peterborough’s west and south ends."
+    ],
+    "evidence_en": {
+      "Costco remains closed due to a power outage until approximately 4 p.m.": null,
+      "Hydro One has reported hydro issues in Peterborough’s west and south ends.": null,
+      "because of a motor vehicle collision in the area": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Peterborough",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": [
+      "retail",
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6101645,
+        "lat": 44.30012,
+        "lon": -78.31623,
+        "name": "Peterborough",
+        "population": 85807,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6101645,
+      "lat": 44.30012,
+      "lon": -78.31623,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f110c89f10"
+}

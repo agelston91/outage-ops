@@ -26,6 +26,15 @@
       "title_en": null,
       "url": "https://ca.news.yahoo.com/major-storm-leaves-cape-breton-161333370.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/atlantic/nova-scotia/article/cape-bretoners-frustrated-with-prolonged-power-outages-following-winter-storm",
+      "published": "2026-12-22T20:18:05Z",
+      "publisher": "ctvnews.ca",
+      "title": "Cape Bretoners frustrated with prolonged power outages following winter storm - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/atlantic/nova-scotia/article/cape-bretoners-frustrated-with-prolonged-power-outages-following-winter-storm/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T00:53:10Z",
@@ -67,7 +76,8 @@
   ],
   "flags": [
     "geocode_low",
-    "headline_only"
+    "headline_only",
+    "text_not_story"
   ],
   "geocode": {
     "candidates": [],

@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/player/play/video/9.7472343",
+      "published": "2026-12-22T21:35:16Z",
+      "publisher": "cbc.ca",
+      "title": "Patience thin for Cape Bretoners two days without power | CBC.ca",
+      "title_en": null,
+      "url": "https://www.cbc.ca/player/play/video/9.7472343",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/atlantic/video/2026/12/22/many-cape-bretoners-still-without-power",
+      "published": "2026-12-22T22:48:29Z",
+      "publisher": "ctvnews.ca",
+      "title": "Many Cape Bretoners still without power – CTVNews",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/atlantic/video/2026/12/22/many-cape-bretoners-still-without-power/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T06:20:53Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-22",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Patience thin for Cape Bretoners two days without power",
+      "Many Cape Bretoners still without power"
+    ],
+    "evidence_en": {
+      "Many Cape Bretoners still without power": null,
+      "Patience thin for Cape Bretoners two days without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6324729,
+      "lat": 44.64269,
+      "lon": -63.57688,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-6c8177594b"
+}

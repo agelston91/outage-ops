@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thenewstribune.com/news/weather-news/article318689851.html",
+      "published": "2026-12-22T22:29:44Z",
+      "publisher": "thenewstribune.com",
+      "title": "Outages from Sunday's storm still plaguing Pierce County | Tacoma News Tribune",
+      "title_en": null,
+      "url": "https://www.thenewstribune.com/news/weather-news/article318689851.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T06:20:53Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Outages from Sunday's storm still plaguing Pierce County"
+    ],
+    "evidence_en": {
+      "Outages from Sunday's storm still plaguing Pierce County": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5809844,
+      "lat": 47.60621,
+      "lon": -122.33207,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-32bd0ec851"
+}

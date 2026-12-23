@@ -8,22 +8,36 @@
       "title_en": null,
       "url": "https://www.seattletimes.com/seattle-news/seattle-weather-updates-road-conditions-as-power-outages-drag-on/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.wusa9.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
+      "published": "2026-12-22T18:58:43Z",
+      "publisher": "wusa9.com",
+      "title": "Severe storms threaten to disrupt holiday travel; Seattle faces lingering power outages",
+      "title_en": null,
+      "url": "https://www.wusa9.com/article/weather/severe-weather/severe-storms-threaten-disrupt-holiday-travel-forecast-christmas/507-4d1ec2f2-5753-48b3-ae05-33a131838512",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T23:24:29Z",
   "extraction": {
     "agent": "ice",
     "cause": "weather",
-    "confidence": 0.6,
-    "customers": null,
-    "date": "2026-12-22",
-    "date_basis": "published",
+    "confidence": 0.8,
+    "customers": 500000,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Seattle road conditions, power outage updates days after snow shuts down Sea-Tac Airport"
+      "Nearly 150,000 customers in Washington state were without power Tuesday",
+      "Outages peaked Sunday with around 500,000 customers affected.",
+      "people around Seattle endured extended power outages that could make for a dark, cold…"
     ],
     "evidence_en": {
-      "Seattle road conditions, power outage updates days after snow shuts down Sea-Tac Airport": null
+      "Nearly 150,000 customers in Washington state were without power Tuesday": null,
+      "Outages peaked Sunday with around 500,000 customers affected.": null,
+      "people around Seattle endured extended power outages that could make for a dark, cold…": null
     },
     "fire": false,
     "is_power_outage": true,

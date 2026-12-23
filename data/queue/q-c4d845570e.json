@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ntv.ca/news/power-restored-after-storm-hits-fogo-island-again",
+      "published": "2026-12-22T23:20:58Z",
+      "publisher": "ntv.ca",
+      "title": "Power restored after storm hits Fogo Island again - NTV",
+      "title_en": null,
+      "url": "https://ntv.ca/news/power-restored-after-storm-hits-fogo-island-again/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T06:20:53Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Customers on Fogo Island spent the night without power after Monday’s storm",
+      "Newfoundland and Labrador Hydro says power has since been restored"
+    ],
+    "evidence_en": {
+      "Customers on Fogo Island spent the night without power after Monday’s storm": null,
+      "Newfoundland and Labrador Hydro says power has since been restored": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fogo Island",
+      "country": "CA",
+      "region": "NL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 11810378,
+        "lat": 49.71649,
+        "lon": -54.16981,
+        "name": "Fogo Island",
+        "population": 2117,
+        "region": "Newfoundland and Labrador"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 11810378,
+      "lat": 49.71649,
+      "lon": -54.16981,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c4d845570e"
+}

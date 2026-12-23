@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://www.yahoo.com/news/videos/tractor-trailer-crashes-lancaster-county-130303891.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/videos/tractor-trailer-crash-damages-business-182352101.html",
+      "published": "2026-12-22T19:25:36Z",
+      "publisher": "yahoo.com",
+      "title": "Tractor Trailer Crash Damages Business, Causes Power Outage in Bart Township - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/videos/tractor-trailer-crash-damages-business-182352101.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T23:24:29Z",
@@ -29,9 +38,11 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Tractor-trailer crashes into Lancaster County store, causing major power outage"
+      "Tractor-trailer crashes into Lancaster County store, causing major power outage",
+      "Tractor Trailer Crash Damages Business, Causes Power Outage in Bart Township"
     ],
     "evidence_en": {
+      "Tractor Trailer Crash Damages Business, Causes Power Outage in Bart Township": null,
       "Tractor-trailer crashes into Lancaster County store, causing major power outage": null
     },
     "fire": false,
@@ -41,7 +52,8 @@
       "region": "PA"
     },
     "targets": [
-      "retail"
+      "retail",
+      "business"
     ]
   },
   "extractors": [

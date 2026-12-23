@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://fraservalleytoday.ca/2026/12/22/over-4100-without-power-in-surrey-north-delta-tuesday-afternoon",
+      "published": "2026-12-22T21:22:18Z",
+      "publisher": "fraservalleytoday.ca",
+      "title": "Over 4100 without power in Surrey, North Delta Tuesday afternoon",
+      "title_en": null,
+      "url": "https://fraservalleytoday.ca/2026/12/22/over-4100-without-power-in-surrey-north-delta-tuesday-afternoon/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T06:20:53Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.95,
+    "customers": 4184,
+    "date": "2026-12-22",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "exactly 4,184 customers lost power at 1:41 p.m. Tuesday (Dec. 22)",
+      "Over 4,100 BC Hydro customers in Surrey and North Delta lost power Tuesday afternoon",
+      "The cause is under investigation."
+    ],
+    "evidence_en": {
+      "Over 4,100 BC Hydro customers in Surrey and North Delta lost power Tuesday afternoon": null,
+      "The cause is under investigation.": null,
+      "exactly 4,184 customers lost power at 1:41 p.m. Tuesday (Dec. 22)": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Surrey",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6159905,
+        "lat": 49.10635,
+        "lon": -122.82509,
+        "name": "Surrey",
+        "population": 568322,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6159905,
+      "lat": 49.10635,
+      "lon": -122.82509,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-be05033beb"
+}

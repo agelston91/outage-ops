@@ -17,26 +17,35 @@
       "title_en": null,
       "url": "https://www.newsbreak.com/nbc-news-510074/5084889086022-tens-of-thousands-without-power-as-winter-storms-threaten-year-s-busiest-travel-day",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.aol.com/articles/hundreds-us-flight-delays-cancellations-115549000.html",
+      "published": "2026-12-22T22:36:30Z",
+      "publisher": "aol.com",
+      "title": "Hundreds of thousands still without power in US as winter storm disrupts travel days before ...",
+      "title_en": null,
+      "url": "https://www.aol.com/articles/hundreds-us-flight-delays-cancellations-115549000.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T14:26:39Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.8,
+    "confidence": 0.9,
     "customers": 230000,
     "date": "2026-12-22",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "US winter storm leaves 230000 without power",
-      "Around 160,00 customers were without power, mostly...",
-      "Arabella cut power to nearly 600,000 West Coast customers, almost 200,000 still out"
+      "More than 150,000 Americans remain without power as a winter storm batters parts of…",
+      "Washington state is the worst affected, with almost 116,000 outages",
+      "US winter storm leaves 230000 without power"
     ],
     "evidence_en": {
-      "Arabella cut power to nearly 600,000 West Coast customers, almost 200,000 still out": null,
-      "Around 160,00 customers were without power, mostly...": null,
-      "US winter storm leaves 230000 without power": null
+      "More than 150,000 Americans remain without power as a winter storm batters parts of…": null,
+      "US winter storm leaves 230000 without power": null,
+      "Washington state is the worst affected, with almost 116,000 outages": null
     },
     "fire": false,
     "is_power_outage": true,

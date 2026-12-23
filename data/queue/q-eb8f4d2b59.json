@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.redding.com/story/news/local/california/2026/12/22/power-out-for-thousands-in-northern-california-how-to-report-outages/93348690007",
+      "published": "2026-12-22T21:20:47Z",
+      "publisher": "redding.com",
+      "title": "Power out for thousands in Northern California. How to report outages - Record Searchlight",
+      "title_en": null,
+      "url": "https://www.redding.com/story/news/local/california/2026/12/22/power-out-for-thousands-in-northern-california-how-to-report-outages/93348690007/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T06:20:53Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": 5434,
+    "date": "2026-12-20",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "5,434 Pacific Power customers in Del Norte County — a third of that rural…",
+      "including 2,296 Crescent City customers",
+      "298 Pacific Gas and Electric customers lost power early Tuesday morning due to weather…"
+    ],
+    "evidence_en": {
+      "298 Pacific Gas and Electric customers lost power early Tuesday morning due to weather…": null,
+      "5,434 Pacific Power customers in Del Norte County — a third of that rural…": null,
+      "including 2,296 Crescent City customers": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Crescent City",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5562087,
+        "lat": 41.75595,
+        "lon": -124.20175,
+        "name": "Crescent City",
+        "population": 6774,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5562087,
+      "lat": 41.75595,
+      "lon": -124.20175,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-eb8f4d2b59"
+}

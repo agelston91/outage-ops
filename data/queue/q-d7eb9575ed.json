@@ -17,6 +17,24 @@
       "title_en": null,
       "url": "https://www.thenewsguard.com/news/pacific-power-working-to-restore-electricity-in-oregon-california/article_d73df131-5d33-4d12-9c40-dea246730d01.html",
       "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.koin.com/news/oregon/thousands-in-dark-tuesday-pacific-power-pge-power-outages",
+      "published": "2026-12-22T18:36:41Z",
+      "publisher": "koin.com",
+      "title": "Thousands still in the dark Tuesday as Pacific Power, PGE tackle power outages - KOIN.com",
+      "title_en": null,
+      "url": "https://www.koin.com/news/oregon/thousands-in-dark-tuesday-pacific-power-pge-power-outages/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=8cUDpv4yykU",
+      "published": "2026-12-22T18:46:19Z",
+      "publisher": "youtube.com",
+      "title": "Thousands without power across Oregon as crews work to assess damage - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=8cUDpv4yykU",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T14:26:39Z",
@@ -29,10 +47,12 @@
     "duration_min": null,
     "evidence": [
       "Thousands without power across Oregon as crews work to assess damage",
-      "Pacific Power working to restore electricity in Oregon, California"
+      "Pacific Power working to restore electricity in Oregon, California",
+      "Thousands still in the dark Tuesday as Pacific Power, PGE tackle power outages"
     ],
     "evidence_en": {
       "Pacific Power working to restore electricity in Oregon, California": null,
+      "Thousands still in the dark Tuesday as Pacific Power, PGE tackle power outages": null,
       "Thousands without power across Oregon as crews work to assess damage": null
     },
     "fire": false,
