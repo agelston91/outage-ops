@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://thetelegram.com/news/thousands-remain-without-power-after-record-breaking-december-storm-hits-nl",
+      "published": "2026-12-23T14:40:20Z",
+      "publisher": "thetelegram.com",
+      "title": "Thousands remain without power after record-breaking December storm hits NL",
+      "title_en": null,
+      "url": "https://thetelegram.com/news/thousands-remain-without-power-after-record-breaking-december-storm-hits-nl/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/newfoundland-labrador/avalon-peninsula-blackout-storm-day-2-9.7472796",
+      "published": "2026-12-23T15:02:18Z",
+      "publisher": "cbc.ca",
+      "title": "A few thousand remain without power on the Avalon on Day 2 of storm aftermath - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/avalon-peninsula-blackout-storm-day-2-9.7472796",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T23:20:44Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-23",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands remain without power after record-breaking December storm hits NL",
+      "A few thousand remain without power on the Avalon on Day 2 of storm…"
+    ],
+    "evidence_en": {
+      "A few thousand remain without power on the Avalon on Day 2 of storm…": null,
+      "Thousands remain without power after record-breaking December storm hits NL": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6324733,
+      "lat": 47.56494,
+      "lon": -52.70931,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fe3e1e92c5"
+}

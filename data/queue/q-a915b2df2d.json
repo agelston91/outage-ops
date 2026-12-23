@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://sunny99.iheart.com/content/2026-12-23-thousands-without-power-across-houston-after-deadly-southeast-texas-storms",
+      "published": "2026-12-23T14:21:31Z",
+      "publisher": "sunny99.iheart.com",
+      "title": "Thousands Without Power Across Houston After Deadly Southeast Texas Storms",
+      "title_en": null,
+      "url": "https://sunny99.iheart.com/content/2026-12-23-thousands-without-power-across-houston-after-deadly-southeast-texas-storms/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T23:20:44Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": null,
+    "date": "2026-12-22",
+    "date_basis": "text",
+    "deaths": 1,
+    "duration_min": null,
+    "evidence": [
+      "Thousands of Houston-area residents are without electricity after two rounds of powerful thunderstorms",
+      "power had been restored to roughly 192,500 customers",
+      "Downed trees and damaged power lines have complicated restoration efforts"
+    ],
+    "evidence_en": {
+      "Downed trees and damaged power lines have complicated restoration efforts": null,
+      "Thousands of Houston-area residents are without electricity after two rounds of powerful thunderstorms": null,
+      "power had been restored to roughly 192,500 customers": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Houston",
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4699066,
+        "lat": 29.76328,
+        "lon": -95.36327,
+        "name": "Houston",
+        "population": 2314157,
+        "region": "Texas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4699066,
+      "lat": 29.76328,
+      "lon": -95.36327,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a915b2df2d"
+}

@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wdef.com/power-pole-damaged-in-east-ridge-vehicle-crash",
+      "published": "2026-12-23T15:27:38Z",
+      "publisher": "wdef.com",
+      "title": "Power pole damaged in East Ridge vehicle crash - WDEF",
+      "title_en": null,
+      "url": "https://www.wdef.com/power-pole-damaged-in-east-ridge-vehicle-crash/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T23:20:44Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.55,
+    "customers": null,
+    "date": "2026-12-23",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power pole damaged in East Ridge vehicle crash"
+    ],
+    "evidence_en": {
+      "Power pole damaged in East Ridge vehicle crash": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "East Ridge",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only",
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4620131,
+        "lat": 35.01424,
+        "lon": -85.2519,
+        "name": "East Ridge",
+        "population": 20979,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4620131,
+      "lat": 35.01424,
+      "lon": -85.2519,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bfd74e5821"
+}

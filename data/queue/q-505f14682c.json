@@ -1,0 +1,92 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/philadelphia-pa/crime/7141-237_1798012966_tpnbrbzh-vehicle-crash-beside-building-causes-power-outage",
+      "published": "2026-12-23T08:27:16Z",
+      "publisher": "newsbreak.com",
+      "title": "Vehicle crash beside building causes power outage, Philadelphia PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/philadelphia-pa/crime/7141-237_1798012966_tpnbrbzh-vehicle-crash-beside-building-causes-power-outage",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.aol.com/articles/dozens-without-power-driver-crashes-104430000.html",
+      "published": "2026-12-23T13:02:21Z",
+      "publisher": "aol.com",
+      "title": "Dozens without power after driver crashes into pole in Philadelphia's Somerton section",
+      "title_en": null,
+      "url": "https://www.aol.com/articles/dozens-without-power-driver-crashes-104430000.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://6abc.com/post/dozens-power-driver-loses-control-crashes-pole-philadelphias-somerton-section/20190257",
+      "published": "2026-12-23T15:40:06Z",
+      "publisher": "6abc.com",
+      "title": "Dozens without power after driver crashes into pole in Philadelphia's Somerton section",
+      "title_en": null,
+      "url": "https://6abc.com/post/dozens-power-driver-loses-control-crashes-pole-philadelphias-somerton-section/20190257/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T23:20:44Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.97,
+    "customers": 74,
+    "date": "2026-12-23",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "PECO says 74 customers are without power due to the accident.",
+      "Police say the driver of an SUV lost control, struck a pole",
+      "Dozens of people are without power Wednesday morning after a crash"
+    ],
+    "evidence_en": {
+      "Dozens of people are without power Wednesday morning after a crash": null,
+      "PECO says 74 customers are without power due to the accident.": null,
+      "Police say the driver of an SUV lost control, struck a pole": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Philadelphia",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4560349,
+        "lat": 39.95238,
+        "lon": -75.16362,
+        "name": "Philadelphia",
+        "population": 1573916,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4560349,
+      "lat": 39.95238,
+      "lon": -75.16362,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-505f14682c"
+}

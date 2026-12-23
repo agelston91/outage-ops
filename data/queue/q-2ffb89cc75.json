@@ -1,0 +1,51 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/fox19-1982331/5086908044791-power-restored-after-car-crashes-into-utility-pole",
+      "published": "2026-12-23T13:22:23Z",
+      "publisher": "newsbreak.com",
+      "title": "Power restored after car crashes into utility pole - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fox19-1982331/5086908044791-power-restored-after-car-crashes-into-utility-pole",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T23:20:44Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-23",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power restored after car crashes into utility pole"
+    ],
+    "evidence_en": {
+      "Power restored after car crashes into utility pole": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-2ffb89cc75"
+}

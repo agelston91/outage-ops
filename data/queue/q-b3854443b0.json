@@ -8,21 +8,32 @@
       "title_en": null,
       "url": "https://www.youtube.com/shorts/ko4UqEfXSOQ",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.abc27.com/video/tractor-trailer-crash-damages-business-causes-power-outage-in-bart-township/12486591",
+      "published": "2026-12-23T06:14:58Z",
+      "publisher": "abc27.com",
+      "title": "Tractor Trailer Crash Damages Business, Causes Power Outage in Bart Township - ABC27",
+      "title_en": null,
+      "url": "https://www.abc27.com/video/tractor-trailer-crash-damages-business-causes-power-outage-in-bart-township/12486591/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T23:24:29Z",
   "extraction": {
     "agent": "truck",
     "cause": "vehicle",
-    "confidence": 0.7,
+    "confidence": 0.8,
     "customers": null,
     "date": "2026-12-22",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
+      "Tractor Trailer Crash Damages Business, Causes Power Outage in Bart Township",
       "Tractor trailer crashes into Bart Township residence, hundreds without power"
     ],
     "evidence_en": {
+      "Tractor Trailer Crash Damages Business, Causes Power Outage in Bart Township": null,
       "Tractor trailer crashes into Bart Township residence, hundreds without power": null
     },
     "fire": false,
@@ -32,7 +43,9 @@
       "country": "US",
       "region": "PA"
     },
-    "targets": []
+    "targets": [
+      "business"
+    ]
   },
   "extractors": [
     {
