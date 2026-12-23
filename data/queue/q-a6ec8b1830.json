@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/news/5083924290554-helium-balloon-causes-power-outage-for-more-than-2-000-middle-tennesseans",
+      "published": "2026-12-22T01:49:40Z",
+      "publisher": "newsbreak.com",
+      "title": "Helium balloon causes power outage for more than 2000 Middle Tennesseans",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5083924290554-helium-balloon-causes-power-outage-for-more-than-2-000-middle-tennesseans",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T14:11:03Z",
+  "extraction": {
+    "agent": "balloon",
+    "cause": "other",
+    "confidence": 0.8,
+    "customers": 2000,
+    "date": "2026-12-22",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Helium balloon causes power outage for more than 2000 Middle Tennesseans"
+    ],
+    "evidence_en": {
+      "Helium balloon causes power outage for more than 2000 Middle Tennesseans": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4644585,
+      "lat": 36.16589,
+      "lon": -86.78444,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a6ec8b1830"
+}

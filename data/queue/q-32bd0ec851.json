@@ -8,30 +8,63 @@
       "title_en": null,
       "url": "https://www.thenewstribune.com/news/weather-news/article318689851.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.kitsapdailynews.com/2026/12/22/storm-leaves-more-than-50000-kitsap-residents-without-power",
+      "published": "2026-12-23T00:29:01Z",
+      "publisher": "kitsapdailynews.com",
+      "title": "Nearly 20000 Kitsap residents still without power after storm",
+      "title_en": null,
+      "url": "https://www.kitsapdailynews.com/2026/12/22/storm-leaves-more-than-50000-kitsap-residents-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/102-7-kord-520859/5086186922694-hundreds-of-thousands-still-without-power-in-washington-oregon-after-major-storm",
+      "published": "2026-12-23T00:46:40Z",
+      "publisher": "newsbreak.com",
+      "title": "Hundreds of Thousands Still Without Power in Washington & Oregon After Major Storm",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/102-7-kord-520859/5086186922694-hundreds-of-thousands-still-without-power-in-washington-oregon-after-major-storm",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.kiro7.com/news/power-outages-persist-after-winter-storm/6FGWOENCII5Z7IFOBJGAZIF74M",
+      "published": "2026-12-23T01:54:41Z",
+      "publisher": "kiro7.com",
+      "title": "Power Outages Persist After Winter Storm - KIRO 7 News Seattle",
+      "title_en": null,
+      "url": "https://www.kiro7.com/news/power-outages-persist-after-winter-storm/6FGWOENCII5Z7IFOBJGAZIF74M/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-23T06:20:53Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.8,
-    "customers": null,
-    "date": "2026-12-21",
+    "confidence": 0.93,
+    "customers": 600000,
+    "date": "2026-12-20",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Outages from Sunday's storm still plaguing Pierce County"
+      "left more than 50,000 Puget Sound Energy customers in Kitsap County without power initially",
+      "including 56,000 in Kitsap County at the storm’s peak",
+      "Bainbridge Island still has over 6,000 customers without power as of Dec. 22."
     ],
     "evidence_en": {
-      "Outages from Sunday's storm still plaguing Pierce County": null
+      "Bainbridge Island still has over 6,000 customers without power as of Dec. 22.": null,
+      "including 56,000 in Kitsap County at the storm’s peak": null,
+      "left more than 50,000 Puget Sound Energy customers in Kitsap County without power initially": null
     },
-    "fire": false,
+    "fire": true,
     "is_power_outage": true,
     "place": {
       "country": "US",
       "region": "WA"
     },
-    "targets": []
+    "targets": [
+      "airport"
+    ]
   },
   "extractors": [
     {

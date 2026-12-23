@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thecanadianpressnews.ca/business/power-restored-to-homes-and-businesses-in-n-w-t-hamlet-after-persistent-outages/article_8e10bf46-d905-5461-a0ec-a86bcf0c3c9b.html",
+      "published": "2026-12-23T05:19:50Z",
+      "publisher": "thecanadianpressnews.ca",
+      "title": "Power restored to homes and businesses in N.W.T. hamlet after persistent outages",
+      "title_en": null,
+      "url": "https://www.thecanadianpressnews.ca/business/power-restored-to-homes-and-businesses-in-n-w-t-hamlet-after-persistent-outages/article_8e10bf46-d905-5461-a0ec-a86bcf0c3c9b.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T14:11:03Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.7,
+    "date": "2026-12-22",
+    "date_basis": "published",
+    "evidence": [
+      "Power restored to homes and businesses in N.W.T. hamlet after persistent outages"
+    ],
+    "evidence_en": {
+      "Power restored to homes and businesses in N.W.T. hamlet after persistent outages": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NT"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6185377,
+      "lat": 62.45411,
+      "lon": -114.37248,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8fea0f2587"
+}

@@ -1,0 +1,79 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fox5vegas.com/video/2026/12/22/mylar-balloon-hits-power-lines-ignites-pole-causes-outage-spring-mountain-road",
+      "published": "2026-12-22T06:50:29Z",
+      "publisher": "fox5vegas.com",
+      "title": "Mylar balloon hits power lines, ignites pole and causes outage on Spring Mountain Road",
+      "title_en": null,
+      "url": "https://www.fox5vegas.com/video/2026/12/22/mylar-balloon-hits-power-lines-ignites-pole-causes-outage-spring-mountain-road/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.fox5vegas.com/2026/12/21/mylar-balloon-hits-power-lines-ignites-pole-causes-outage-spring-mountain-road",
+      "published": "2026-12-22T19:31:07Z",
+      "publisher": "fox5vegas.com",
+      "title": "Mylar balloon hits power lines, ignites pole and causes outage on Spring Mountain Road",
+      "title_en": null,
+      "url": "https://www.fox5vegas.com/2026/12/21/mylar-balloon-hits-power-lines-ignites-pole-causes-outage-spring-mountain-road/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=jVRVaSjcvfg",
+      "published": "2026-12-22T19:36:49Z",
+      "publisher": "youtube.com",
+      "title": "Mylar balloon hits power lines, ignites pole and causes outage on Spring Mountain Road",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=jVRVaSjcvfg",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T14:11:03Z",
+  "extraction": {
+    "agent": "balloon",
+    "cause": "other",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-21",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Mylar balloon hits power lines, ignites pole and causes outage on Spring Mountain Road"
+    ],
+    "evidence_en": {
+      "Mylar balloon hits power lines, ignites pole and causes outage on Spring Mountain Road": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "NV"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5506956,
+      "lat": 36.17497,
+      "lon": -115.13722,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-210e174cd6"
+}

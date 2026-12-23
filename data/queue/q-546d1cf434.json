@@ -1,0 +1,115 @@
+{
+  "articles": [
+    {
+      "canonical": "https://hoodline.com/2026/12/stray-balloon-knocks-out-power-to-1-520-near-fashion-show-mall-on-the-strip",
+      "published": "2026-12-22T15:17:25Z",
+      "publisher": "hoodline.com",
+      "title": "Balloon Causes Power Outage at Fashion Show Mall Las Vegas - Hoodline",
+      "title_en": null,
+      "url": "https://hoodline.com/2026/12/stray-balloon-knocks-out-power-to-1-520-near-fashion-show-mall-on-the-strip/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.8newsnow.com/video/balloon-causes-outage-near-las-vegas-strip-more-than-1500-affected/12484678",
+      "published": "2026-12-22T19:46:43Z",
+      "publisher": "8newsnow.com",
+      "title": "Balloon causes outage near Las Vegas Strip, more than 1500 affected - 8 News Now",
+      "title_en": null,
+      "url": "https://www.8newsnow.com/video/balloon-causes-outage-near-las-vegas-strip-more-than-1500-affected/12484678/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.8newsnow.com/news/local-news/balloon-hits-power-line-causes-outage-near-las-vegas-strip-more-than-1500-affected",
+      "published": "2026-12-22T20:00:41Z",
+      "publisher": "8newsnow.com",
+      "title": "Balloon causes outage near Las Vegas Strip, more than 1500 affected - 8 News Now",
+      "title_en": null,
+      "url": "https://www.8newsnow.com/news/local-news/balloon-hits-power-line-causes-outage-near-las-vegas-strip-more-than-1500-affected/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ktnv.com/news/mylar-balloon-blamed-for-outage-that-left-1-500-customers-fashion-show-mall-without-power",
+      "published": "2026-12-23T06:13:46Z",
+      "publisher": "ktnv.com",
+      "title": "Mylar balloon causes outage for 1,500 customers, Fashion Show Mall - KTNV",
+      "title_en": null,
+      "url": "https://www.ktnv.com/news/mylar-balloon-blamed-for-outage-that-left-1-500-customers-fashion-show-mall-without-power",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.fox5vegas.com/2026/12/23/reminder-tie-down-balloons-protect-your-power-nv-energy-says",
+      "published": "2026-12-23T06:15:50Z",
+      "publisher": "fox5vegas.com",
+      "title": "Reminder: Tie down balloons to protect your power, NV Energy says - FOX5 Vegas",
+      "title_en": null,
+      "url": "https://www.fox5vegas.com/2026/12/23/reminder-tie-down-balloons-protect-your-power-nv-energy-says/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T14:11:03Z",
+  "extraction": {
+    "agent": "balloon",
+    "cause": "other",
+    "confidence": 0.96,
+    "customers": 1520,
+    "date": "2026-12-21",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "A Mylar balloon caused an outage that knocked out power to 1,500 NV Energy…",
+      "in the Spring Valley area on Monday, including the Fashion Show Mall",
+      "A stray balloon drifted into a power line near Fashion Show Mall"
+    ],
+    "evidence_en": {
+      "A Mylar balloon caused an outage that knocked out power to 1,500 NV Energy…": null,
+      "A stray balloon drifted into a power line near Fashion Show Mall": null,
+      "in the Spring Valley area on Monday, including the Fashion Show Mall": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Las Vegas",
+      "country": "US",
+      "region": "NV"
+    },
+    "targets": [
+      "traffic_signals",
+      "retail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5506956,
+        "lat": 36.17497,
+        "lon": -115.13722,
+        "name": "Las Vegas",
+        "population": 641903,
+        "region": "Nevada"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5506956,
+      "lat": 36.17497,
+      "lon": -115.13722,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-546d1cf434"
+}

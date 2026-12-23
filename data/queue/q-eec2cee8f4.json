@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kiro7.com/news/local/thousands-still-without-power-days-after-washington-winter-storm/AM6JUGUMD5AAJOP2BDPUD5NXQQ",
+      "published": "2026-12-23T02:49:55Z",
+      "publisher": "kiro7.com",
+      "title": "Thousands still without power days after Washington winter storm - KIRO 7",
+      "title_en": null,
+      "url": "https://www.kiro7.com/news/local/thousands-still-without-power-days-after-washington-winter-storm/AM6JUGUMD5AAJOP2BDPUD5NXQQ/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-23T14:11:03Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 70000,
+    "date": "2026-12-22",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "More than 70,000 Puget Sound Energy customers were still without power Tuesday night",
+      "KIRO 7 spotted downed lines, fallen trees, and intersections without functioning traffic lights.",
+      "the remaining snow and ice has slowed the work"
+    ],
+    "evidence_en": {
+      "KIRO 7 spotted downed lines, fallen trees, and intersections without functioning traffic lights.": null,
+      "More than 70,000 Puget Sound Energy customers were still without power Tuesday night": null,
+      "the remaining snow and ice has slowed the work": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Woodinville",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5816449,
+        "lat": 47.75427,
+        "lon": -122.16346,
+        "name": "Woodinville",
+        "population": 11782,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5816449,
+      "lat": 47.75427,
+      "lon": -122.16346,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-eec2cee8f4"
+}
