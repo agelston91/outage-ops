@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://patch.com/illinois/geneva/car-crash-causes-power-outage-near-route-31-fabyan-parkway-geneva",
+      "published": "2026-12-23T17:28:49Z",
+      "publisher": "patch.com",
+      "title": "Car Crash Causes Power Outage Near Route 31, Fabyan Parkway In Geneva - Patch",
+      "title_en": null,
+      "url": "https://patch.com/illinois/geneva/car-crash-causes-power-outage-near-route-31-fabyan-parkway-geneva",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T06:30:02Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.96,
+    "customers": 378,
+    "date": "2026-12-23",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A car crash caused a brief power outage Wednesday morning",
+      "found 378 customers were impacted by the service disruption",
+      "Crews restored service between 10:05 a.m. and 10:30 a.m."
+    ],
+    "evidence_en": {
+      "A car crash caused a brief power outage Wednesday morning": null,
+      "Crews restored service between 10:05 a.m. and 10:30 a.m.": null,
+      "found 378 customers were impacted by the service disruption": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Geneva",
+      "country": "US",
+      "region": "IL"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4893591,
+        "lat": 41.88753,
+        "lon": -88.30535,
+        "name": "Geneva",
+        "population": 21806,
+        "region": "Illinois"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4893591,
+      "lat": 41.88753,
+      "lon": -88.30535,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1eafa9349d"
+}

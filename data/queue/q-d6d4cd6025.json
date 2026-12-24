@@ -8,6 +8,33 @@
       "title_en": null,
       "url": "https://www.wibw.com/2026/12/23/thousands-lose-power-snowstorm-sweeps-kansas-wednesday/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.ksnt.com/news/local-news/thousands-without-power-after-winter-storm-hits-kansas-missouri-evergy",
+      "published": "2026-12-23T16:58:09Z",
+      "publisher": "ksnt.com",
+      "title": "Thousands without power after winter storm hits Kansas, Missouri: Evergy - KSNT",
+      "title_en": null,
+      "url": "https://www.ksnt.com/news/local-news/thousands-without-power-after-winter-storm-hits-kansas-missouri-evergy/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=UybZ5W3ID8s",
+      "published": "2026-12-23T23:35:37Z",
+      "publisher": "youtube.com",
+      "title": "Thousands wake up without power after winter storm in Kansas - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=UybZ5W3ID8s",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ksn.com/video/thousands-wake-up-without-power-after-winter-storm-in-kansas/12491035",
+      "published": "2026-12-23T23:47:39Z",
+      "publisher": "ksn.com",
+      "title": "Thousands wake up without power after winter storm in Kansas - KSN-TV",
+      "title_en": null,
+      "url": "https://www.ksn.com/video/thousands-wake-up-without-power-after-winter-storm-in-kansas/12491035/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-23T23:20:44Z",
@@ -21,10 +48,12 @@
     "duration_min": null,
     "evidence": [
       "more than 16,000 customers were out of electricity Wednesday morning as a snowstorm swept…",
-      "16,548 customers were reported to be without electricity as of 7 a.m. Wednesday"
+      "16,548 customers were reported to be without electricity as of 7 a.m. Wednesday",
+      "Thousands without power after winter storm hits Kansas, Missouri: Evergy"
     ],
     "evidence_en": {
       "16,548 customers were reported to be without electricity as of 7 a.m. Wednesday": null,
+      "Thousands without power after winter storm hits Kansas, Missouri: Evergy": null,
       "more than 16,000 customers were out of electricity Wednesday morning as a snowstorm swept…": null
     },
     "fire": false,
@@ -44,7 +73,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

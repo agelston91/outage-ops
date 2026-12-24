@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wmtw.com/article/hundreds-without-power-crash-power-lines-closes-road-peru-maine/74783596",
+      "published": "2026-12-23T18:02:07Z",
+      "publisher": "wmtw.com",
+      "title": "Hundreds without power as crash closes road in Peru, Maine - WMTW",
+      "title_en": null,
+      "url": "https://www.wmtw.com/article/hundreds-without-power-crash-power-lines-closes-road-peru-maine/74783596",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T06:30:02Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.93,
+    "customers": 1000,
+    "date": "2026-12-23",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Central Maine Power was reporting about 1,000 customers in that area were without power.",
+      "closed early Wednesday afternoon due to a crash involving power lines"
+    ],
+    "evidence_en": {
+      "Central Maine Power was reporting about 1,000 customers in that area were without power.": null,
+      "closed early Wednesday afternoon due to a crash involving power lines": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Peru",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4975080,
+        "lat": 44.50673,
+        "lon": -70.40534,
+        "name": "Peru",
+        "population": 1575,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4975080,
+      "lat": 44.50673,
+      "lon": -70.40534,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-38895d46f0"
+}

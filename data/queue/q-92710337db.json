@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wwltv.com/video/weather/weather-impact/pumps-at-6-new-orleans-drainage-stations-lost-power-during-tuesday-storms-swbno-says/289-ae73be75-f309-470f-8fd8-625b9aaa7500",
+      "published": "2026-12-24T00:02:05Z",
+      "publisher": "wwltv.com",
+      "title": "Pumps at 6 New Orleans drainage stations lost power during Tuesday storms, SWBNO says",
+      "title_en": null,
+      "url": "https://www.wwltv.com/video/weather/weather-impact/pumps-at-6-new-orleans-drainage-stations-lost-power-during-tuesday-storms-swbno-says/289-ae73be75-f309-470f-8fd8-625b9aaa7500",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T06:30:02Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-23",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Pumps at 6 New Orleans drainage stations lost power during Tuesday storms"
+    ],
+    "evidence_en": {
+      "Pumps at 6 New Orleans drainage stations lost power during Tuesday storms": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "New Orleans",
+      "country": "US",
+      "region": "LA"
+    },
+    "targets": [
+      "water_plant"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4335045,
+        "lat": 29.95465,
+        "lon": -90.07507,
+        "name": "New Orleans",
+        "population": 362701,
+        "region": "Louisiana"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4335045,
+      "lat": 29.95465,
+      "lon": -90.07507,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-92710337db"
+}

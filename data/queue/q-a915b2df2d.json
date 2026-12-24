@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://sunny99.iheart.com/content/2026-12-23-thousands-without-power-across-houston-after-deadly-southeast-texas-storms/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.houstonchronicle.com/news/houston-texas/trending/article/houston-storms-grand-parkway-outages-22594870.php",
+      "published": "2026-12-23T16:47:21Z",
+      "publisher": "houstonchronicle.com",
+      "title": "Houston storms flood parts of Grand Parkway, leave 55000 without power",
+      "title_en": null,
+      "url": "https://www.houstonchronicle.com/news/houston-texas/trending/article/houston-storms-grand-parkway-outages-22594870.php",
+      "via": "rss"
     }
   ],
   "created": "2026-12-23T23:20:44Z",
@@ -15,7 +24,7 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.93,
-    "customers": null,
+    "customers": 55000,
     "date": "2026-12-22",
     "date_basis": "text",
     "deaths": 1,
@@ -47,7 +56,9 @@
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
     }
   ],
-  "flags": [],
+  "flags": [
+    "headline_only"
+  ],
   "geocode": {
     "candidates": [
       {

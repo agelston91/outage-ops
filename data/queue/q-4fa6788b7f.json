@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://ntv.ca/news/powerful-winter-storm-leaves-thousands-without-power-numerous-schools-closed-as-crews-work-around-the-clock/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ici.radio-canada.ca/article/info/2309190/pannes-electricite-tn-tempete-nettoyage-jour-2",
+      "published": "2026-12-23T17:19:15Z",
+      "publisher": "ici.radio-canada.ca",
+      "title": "Des milliers de ménages toujours privés d'électricité à Terre-Neuve - Radio-Canada",
+      "title_en": "Thousands of households still without power in Newfoundland - Radio-Canada",
+      "url": "https://ici.radio-canada.ca/article/info/2309190/pannes-electricite-tn-tempete-nettoyage-jour-2",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T23:24:29Z",
@@ -24,7 +33,7 @@
     "agent": "wind",
     "cause": "weather",
     "confidence": 0.93,
-    "customers": 58342,
+    "customers": 60000,
     "date": "2026-12-21",
     "date_basis": "text",
     "duration_min": null,

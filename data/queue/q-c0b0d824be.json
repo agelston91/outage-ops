@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.abc12.com/news/local/substation-repairs-near-ithaca-forcing-outage-for-2-400-customers/article_d7eddc69-2b27-4b58-a084-309c798b8978.html",
+      "published": "2026-12-23T21:14:12Z",
+      "publisher": "abc12.com",
+      "title": "Substation repairs near Ithaca forcing outage for 2,400 customers | Local | abc12.com",
+      "title_en": null,
+      "url": "https://www.abc12.com/news/local/substation-repairs-near-ithaca-forcing-outage-for-2-400-customers/article_d7eddc69-2b27-4b58-a084-309c798b8978.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T06:30:02Z",
+  "extraction": {
+    "agent": "maintenance",
+    "cause": "planned",
+    "confidence": 0.85,
+    "customers": 2400,
+    "date": "2026-12-23",
+    "date_basis": "text",
+    "duration_min": 180,
+    "evidence": [
+      "Consumers Energy will be cutting off the power to about 2,400 customers Wednesday afternoon.",
+      "The outage is scheduled to last from 3 - 6 p.m.",
+      "crews needed to make immediate repairs to equipment at a local substation"
+    ],
+    "evidence_en": {
+      "Consumers Energy will be cutting off the power to about 2,400 customers Wednesday afternoon.": null,
+      "The outage is scheduled to last from 3 - 6 p.m.": null,
+      "crews needed to make immediate repairs to equipment at a local substation": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Ithaca",
+      "country": "US",
+      "region": "MI"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4997346,
+        "lat": 43.2917,
+        "lon": -84.6075,
+        "name": "Ithaca",
+        "population": 2834,
+        "region": "Michigan"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4997346,
+      "lat": 43.2917,
+      "lon": -84.6075,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c0b0d824be"
+}

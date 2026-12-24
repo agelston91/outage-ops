@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://m.youtube.com/watch?v=p8MbGBwSkcQ",
+      "published": "2026-12-23T17:09:11Z",
+      "publisher": "m.youtube.com",
+      "title": "Deadly Southeast Texas Tornado Leaves Thousands Without Power in Jasper County",
+      "title_en": null,
+      "url": "https://m.youtube.com/watch?v=p8MbGBwSkcQ",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://kfdm.com/news/local/gallery/jasper-county-tornado-victim-identified-approximately-5000-power-outages-reported",
+      "published": "2026-12-23T23:06:25Z",
+      "publisher": "kfdm.com",
+      "title": "Jasper County tornado victim identified, approximately 5,000 power outages reported",
+      "title_en": null,
+      "url": "https://kfdm.com/news/local/gallery/jasper-county-tornado-victim-identified-approximately-5000-power-outages-reported",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T06:30:02Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": 5000,
+    "date": "2026-12-23",
+    "date_basis": "published",
+    "deaths": 1,
+    "duration_min": null,
+    "evidence": [
+      "Leaves Thousands Without Power in Jasper County",
+      "approximately 5,000 power outages reported",
+      "Jasper County tornado victim identified"
+    ],
+    "evidence_en": {
+      "Jasper County tornado victim identified": null,
+      "Leaves Thousands Without Power in Jasper County": null,
+      "approximately 5,000 power outages reported": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "TX"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4699066,
+      "lat": 29.76328,
+      "lon": -95.36327,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-01921ef81b"
+}

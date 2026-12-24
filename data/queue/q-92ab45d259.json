@@ -1,0 +1,51 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wndu.com/video/2026/12/23/fire-department-squirrel-causes-downed-power-line-garage-fire-leading-power-outages",
+      "published": "2026-12-23T21:32:58Z",
+      "publisher": "wndu.com",
+      "title": "Fire department: Squirrel causes downed power line, garage fire leading to power outages",
+      "title_en": null,
+      "url": "https://www.wndu.com/video/2026/12/23/fire-department-squirrel-causes-downed-power-line-garage-fire-leading-power-outages/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T06:30:02Z",
+  "extraction": {
+    "agent": "squirrel",
+    "cause": "animal",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-23",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Squirrel causes downed power line, garage fire leading to power outages"
+    ],
+    "evidence_en": {
+      "Squirrel causes downed power line, garage fire leading to power outages": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-92ab45d259"
+}

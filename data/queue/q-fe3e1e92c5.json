@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/avalon-peninsula-blackout-storm-day-2-9.7472796",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ntv.ca/news/isolated-power-outages-continue-after-winter-storm",
+      "published": "2026-12-23T23:26:04Z",
+      "publisher": "ntv.ca",
+      "title": "Isolated power outages continue after winter storm - NTV",
+      "title_en": null,
+      "url": "https://ntv.ca/news/isolated-power-outages-continue-after-winter-storm/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-23T23:20:44Z",
@@ -30,10 +39,12 @@
     "duration_min": null,
     "evidence": [
       "Thousands remain without power after record-breaking December storm hits NL",
-      "A few thousand remain without power on the Avalon on Day 2 of storm…"
+      "A few thousand remain without power on the Avalon on Day 2 of storm…",
+      "Isolated power outages continue after winter storm"
     ],
     "evidence_en": {
       "A few thousand remain without power on the Avalon on Day 2 of storm…": null,
+      "Isolated power outages continue after winter storm": null,
       "Thousands remain without power after record-breaking December storm hits NL": null
     },
     "fire": false,

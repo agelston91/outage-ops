@@ -1,0 +1,104 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.chch.com/chch-news/oakville-town-hall-closed-on-dec-23-due-to-power-outage",
+      "published": "2026-12-23T17:43:12Z",
+      "publisher": "chch.com",
+      "title": "Oakville Town Hall closed on Dec. 23 due to power outage - CHCH",
+      "title_en": null,
+      "url": "https://www.chch.com/chch-news/oakville-town-hall-closed-on-dec-23-due-to-power-outage/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.oakvillenews.org/local-news/power-outage-closes-oakville-town-hall-today-dec-23-13166299",
+      "published": "2026-12-23T18:54:08Z",
+      "publisher": "oakvillenews.org",
+      "title": "Power outage closes Oakville Town Hall today, Dec. 23",
+      "title_en": null,
+      "url": "https://www.oakvillenews.org/local-news/power-outage-closes-oakville-town-hall-today-dec-23-13166299",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.oakvillenews.org/local-news/power-outage-closes-oakville-town-hall-for-rest-of-wednesday-13165329",
+      "published": "2026-12-23T19:05:55Z",
+      "publisher": "oakvillenews.org",
+      "title": "Power outage closes Oakville Town Hall for rest of Wednesday",
+      "title_en": null,
+      "url": "https://www.oakvillenews.org/local-news/power-outage-closes-oakville-town-hall-for-rest-of-wednesday-13165329",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.insidehalton.com/news/oakville-town-hall-power-outage/article_2fdcb817-1537-5561-abd7-55e4381a07f1.html",
+      "published": "2026-12-23T21:33:13Z",
+      "publisher": "insidehalton.com",
+      "title": "Power outage closes Oakville Town Hall - Inside Halton",
+      "title_en": null,
+      "url": "https://www.insidehalton.com/news/oakville-town-hall-power-outage/article_2fdcb817-1537-5561-abd7-55e4381a07f1.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T06:30:02Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-23",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The Town of Oakville has closed its town hall for Wednesday due to a…",
+      "staff are working with Oakville Hydro to correct the issue",
+      "Power outage closes Oakville Town Hall today, Dec. 23"
+    ],
+    "evidence_en": {
+      "Power outage closes Oakville Town Hall today, Dec. 23": null,
+      "The Town of Oakville has closed its town hall for Wednesday due to a…": null,
+      "staff are working with Oakville Hydro to correct the issue": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Oakville",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": [
+      "government",
+      "phones"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6092122,
+        "lat": 43.45011,
+        "lon": -79.68292,
+        "name": "Oakville",
+        "population": 213759,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6092122,
+      "lat": 43.45011,
+      "lon": -79.68292,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e2ef5e5445"
+}

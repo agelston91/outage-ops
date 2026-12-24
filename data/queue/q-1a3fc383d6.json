@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kansas.com/news/weather-news/article318702381.html",
+      "published": "2026-12-23T17:16:10Z",
+      "publisher": "kansas.com",
+      "title": "Snow makes mess of Wichita roads, leads to power outages",
+      "title_en": null,
+      "url": "https://www.kansas.com/news/weather-news/article318702381.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.kwch.com/2026/12/23/winter-storm-leaves-thousands-evergy-customers-without-power-kansas",
+      "published": "2026-12-23T17:41:29Z",
+      "publisher": "kwch.com",
+      "title": "Winter storm leaves thousands of Evergy customers without power in Kansas - KWCH",
+      "title_en": null,
+      "url": "https://www.kwch.com/2026/12/23/winter-storm-leaves-thousands-evergy-customers-without-power-kansas/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T06:30:02Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 35000,
+    "date": "2026-12-23",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "A winter storm moving across Kansas caused outages affecting about 35,000 Evergy customers",
+      "Crews had reduced that number to about 6,200 by 11 a.m. Wednesday.",
+      "help restore power in the Wichita area Wednesday, which experienced the largest outage"
+    ],
+    "evidence_en": {
+      "A winter storm moving across Kansas caused outages affecting about 35,000 Evergy customers": null,
+      "Crews had reduced that number to about 6,200 by 11 a.m. Wednesday.": null,
+      "help restore power in the Wichita area Wednesday, which experienced the largest outage": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Wichita",
+      "country": "US",
+      "region": "KS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4281730,
+        "lat": 37.69224,
+        "lon": -97.33754,
+        "name": "Wichita",
+        "population": 396119,
+        "region": "Kansas"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4281730,
+      "lat": 37.69224,
+      "lon": -97.33754,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1a3fc383d6"
+}

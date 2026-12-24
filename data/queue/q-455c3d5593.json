@@ -8,6 +8,24 @@
       "title_en": null,
       "url": "https://ottumwaradio.com/2026/12/winter-storm-leaves-thousands-without-power-across-iowa/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.weareiowa.com/video/news/community/multiple-residents-without-power-due-to-the-winter-storm-in-iowa/524-48946665-dd72-413d-82fc-d19fdce205d3",
+      "published": "2026-12-23T23:16:29Z",
+      "publisher": "weareiowa.com",
+      "title": "Multiple residents without power due to the winter storm in Iowa | weareiowa.com",
+      "title_en": null,
+      "url": "https://www.weareiowa.com/video/news/community/multiple-residents-without-power-due-to-the-winter-storm-in-iowa/524-48946665-dd72-413d-82fc-d19fdce205d3",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=EP-1U3D0CGI",
+      "published": "2026-12-23T23:17:41Z",
+      "publisher": "youtube.com",
+      "title": "Multiple residents without power due to the winter storm in Iowa - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=EP-1U3D0CGI",
+      "via": "rss"
     }
   ],
   "created": "2026-12-23T23:20:44Z",
@@ -46,7 +64,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],
