@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.theweathernetwork.com/en/news/weather/severe/about-1-000-remain-without-power-on-day-3-of-winter-storm-aftermath-newfoundland",
+      "published": "2026-12-24T14:18:10Z",
+      "publisher": "theweathernetwork.com",
+      "title": "About 1,000 remain without power on Day 3 of winter storm aftermath - The Weather Network",
+      "title_en": null,
+      "url": "https://www.theweathernetwork.com/en/news/weather/severe/about-1-000-remain-without-power-on-day-3-of-winter-storm-aftermath-newfoundland",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/news/canada/newfoundland-labrador/newfoundland-power-outages-storm-cleanup-aftermath-9.7474118",
+      "published": "2026-12-24T16:18:37Z",
+      "publisher": "cbc.ca",
+      "title": "About 1,000 remain without power on Day 3 of winter storm aftermath | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/newfoundland-power-outages-storm-cleanup-aftermath-9.7474118",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": 1000,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "About 1,000 remain without power on Day 3 of winter storm aftermath"
+    ],
+    "evidence_en": {
+      "About 1,000 remain without power on Day 3 of winter storm aftermath": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-3731a1416b"
+}

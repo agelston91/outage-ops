@@ -26,26 +26,35 @@
       "title_en": "Thousands of households still without power in Newfoundland - Radio-Canada",
       "url": "https://ici.radio-canada.ca/article/info/2309190/pannes-electricite-tn-tempete-nettoyage-jour-2",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ntv.ca/news/hundreds-of-customers-still-without-power-in-st-johns-region-following-devastating-storm",
+      "published": "2026-12-24T13:01:11Z",
+      "publisher": "ntv.ca",
+      "title": "Hundreds of customers still without power in St. John's region following devastating storm",
+      "title_en": null,
+      "url": "https://ntv.ca/news/hundreds-of-customers-still-without-power-in-st-johns-region-following-devastating-storm/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-22T23:24:29Z",
   "extraction": {
-    "agent": "wind",
+    "agent": "storm",
     "cause": "weather",
-    "confidence": 0.93,
+    "confidence": 0.95,
     "customers": 60000,
     "date": "2026-12-21",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "over 20,000 Newfoundland Power customers remained without electricity, down significantly from a peak of…",
-      "The severe weather brought down trees and power lines",
-      "The majority of the remaining outages were concentrated in the St. John’s metro region"
+      "467 customers are still without power. All are in the St. John’s area",
+      "At the height of the storm, more than 60,000 customers across the island were…",
+      "Hundreds of Newfoundland Power customers remain without electricity in the Metro region"
     ],
     "evidence_en": {
-      "The majority of the remaining outages were concentrated in the St. John’s metro region": null,
-      "The severe weather brought down trees and power lines": null,
-      "over 20,000 Newfoundland Power customers remained without electricity, down significantly from a peak of…": null
+      "467 customers are still without power. All are in the St. John’s area": null,
+      "At the height of the storm, more than 60,000 customers across the island were…": null,
+      "Hundreds of Newfoundland Power customers remain without electricity in the Metro region": null
     },
     "fire": false,
     "is_power_outage": true,

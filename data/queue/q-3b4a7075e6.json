@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://discovermoosejaw.com/articles/parts-of-south-hill-without-power",
+      "published": "2026-12-24T14:53:09Z",
+      "publisher": "discovermoosejaw.com",
+      "title": "Numerous South Hill, east end neighbourhoods without power - DiscoverMooseJaw.com",
+      "title_en": null,
+      "url": "https://discovermoosejaw.com/articles/parts-of-south-hill-without-power",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "cause": "vehicle",
+    "confidence": 0.93,
+    "customers": 3352,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "SaskPower has confirmed that 3,352 customers are currently without power.",
+      "The cause is due to a train derailment reported near 1st Avenue Southeast and…",
+      "A widespread power outage has left Moose Javians on both South Hill and the…"
+    ],
+    "evidence_en": {
+      "A widespread power outage has left Moose Javians on both South Hill and the…": null,
+      "SaskPower has confirmed that 3,352 customers are currently without power.": null,
+      "The cause is due to a train derailment reported near 1st Avenue Southeast and…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Moose Jaw",
+      "country": "CA",
+      "region": "SK"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "agent_dropped:unknown"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6078112,
+        "lat": 50.40005,
+        "lon": -105.53445,
+        "name": "Moose Jaw",
+        "population": 33890,
+        "region": "Saskatchewan"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6078112,
+      "lat": 50.40005,
+      "lon": -105.53445,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3b4a7075e6"
+}

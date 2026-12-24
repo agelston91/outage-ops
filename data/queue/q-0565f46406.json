@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=D7l0AjhIGyg",
+      "published": "2026-12-24T08:57:09Z",
+      "publisher": "youtube.com",
+      "title": "Sydney smashed by violent storm leaving thousands without power | 9 News Australia",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=D7l0AjhIGyg",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Sydney smashed by violent storm leaving thousands without power"
+    ],
+    "evidence_en": {
+      "Sydney smashed by violent storm leaving thousands without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sydney",
+      "country": "AU",
+      "region": "NSW"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "AU",
+        "geonames_id": 2147714,
+        "lat": -33.86785,
+        "lon": 151.20732,
+        "name": "Sydney",
+        "population": 5638830,
+        "region": "New South Wales"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2147714,
+      "lat": -33.86785,
+      "lon": 151.20732,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0565f46406"
+}

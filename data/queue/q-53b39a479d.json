@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.mlive.com/news/grand-rapids/2026/12/4k-in-kent-county-without-power-with-snow-high-winds-forecast-on-christmas-eve.html",
+      "published": "2026-12-24T13:06:31Z",
+      "publisher": "mlive.com",
+      "title": "4K in Kent County without power with snow, high winds forecast on Christmas Eve",
+      "title_en": null,
+      "url": "https://www.mlive.com/news/grand-rapids/2026/12/4k-in-kent-county-without-power-with-snow-high-winds-forecast-on-christmas-eve.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": 4000,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "4K in Kent County without power with snow, high winds forecast on Christmas Eve"
+    ],
+    "evidence_en": {
+      "4K in Kent County without power with snow, high winds forecast on Christmas Eve": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "MI"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4990729,
+      "lat": 42.33143,
+      "lon": -83.04575,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-53b39a479d"
+}

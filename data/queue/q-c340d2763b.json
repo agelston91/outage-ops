@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.timesunion.com/weather/article/heavy-rain-gusty-winds-bring-flooding-dangerous-22595577.php",
+      "published": "2026-12-24T12:14:18Z",
+      "publisher": "timesunion.com",
+      "title": "LIVE: Storm leaves 10000 without power in Dutchess, Ulster counties - Times Union",
+      "title_en": null,
+      "url": "https://www.timesunion.com/weather/article/heavy-rain-gusty-winds-bring-flooding-dangerous-22595577.php",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 10000,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Storm leaves 10000 without power in Dutchess, Ulster counties"
+    ],
+    "evidence_en": {
+      "Storm leaves 10000 without power in Dutchess, Ulster counties": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5128581,
+      "lat": 40.71427,
+      "lon": -74.00597,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c340d2763b"
+}

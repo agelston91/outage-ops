@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=ceFwe7MV8lQ",
+      "published": "2026-12-24T12:07:19Z",
+      "publisher": "youtube.com",
+      "title": "Power Restored NE of Grand Rapids After Outages From Winter Storm | Lakeland News",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=ceFwe7MV8lQ",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power Restored NE of Grand Rapids After Outages From Winter Storm"
+    ],
+    "evidence_en": {
+      "Power Restored NE of Grand Rapids After Outages From Winter Storm": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Grand Rapids",
+      "country": "US",
+      "region": "MN"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5028537,
+        "lat": 47.23717,
+        "lon": -93.53021,
+        "name": "Grand Rapids",
+        "population": 11127,
+        "region": "Minnesota"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5028537,
+      "lat": 47.23717,
+      "lon": -93.53021,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-dc328f9235"
+}

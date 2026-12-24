@@ -17,21 +17,32 @@
       "title_en": null,
       "url": "https://cabinradio.ca/328587/news/beaufort-delta/aklavik/gnwt-rolls-out-aklavik-assistance-as-outage-recovery-continues/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://cabinradio.ca/328772/news/beaufort-delta/aklavik/ntpc-wants-to-do-better-after-aklaviks-six-day-outage",
+      "published": "2026-12-24T12:08:20Z",
+      "publisher": "cabinradio.ca",
+      "title": "NTPC 'wants to do better' after Aklavik's six-day outage - Cabin Radio",
+      "title_en": null,
+      "url": "https://cabinradio.ca/328772/news/beaufort-delta/aklavik/ntpc-wants-to-do-better-after-aklaviks-six-day-outage/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-23T23:20:44Z",
   "extraction": {
     "cause": "unknown",
-    "confidence": 0.7,
+    "confidence": 0.8,
     "customers": null,
     "date": "2026-12-23",
     "date_basis": "published",
-    "duration_min": null,
+    "duration_min": 8640,
     "evidence": [
+      "NTPC 'wants to do better' after Aklavik's six-day outage",
       "GNWT rolls out Aklavik assistance as outage recovery continues"
     ],
     "evidence_en": {
-      "GNWT rolls out Aklavik assistance as outage recovery continues": null
+      "GNWT rolls out Aklavik assistance as outage recovery continues": null,
+      "NTPC 'wants to do better' after Aklavik's six-day outage": null
     },
     "fire": false,
     "is_power_outage": true,

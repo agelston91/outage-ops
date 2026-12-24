@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/thousands-without-power-christmas-eve-123230546.html",
+      "published": "2026-12-24T14:02:47Z",
+      "publisher": "yahoo.com",
+      "title": "Thousands without power as Christmas Eve storm hits North Jersey - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/thousands-without-power-christmas-eve-123230546.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.7,
+    "customers": 5000,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Bergen County had over 5,000 PSE&G customers without power as of 12:45 p.m.",
+      "we had two poles on fire so far, some trees down and traffic lights…",
+      "Fair Lawn had over 700 PSE&G customers without power as of 7:30 a.m."
+    ],
+    "evidence_en": {
+      "Bergen County had over 5,000 PSE&G customers without power as of 12:45 p.m.": null,
+      "Fair Lawn had over 700 PSE&G customers without power as of 7:30 a.m.": null,
+      "we had two poles on fire so far, some trees down and traffic lights…": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fair Lawn",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5097773,
+        "lat": 40.94038,
+        "lon": -74.13181,
+        "name": "Fair Lawn",
+        "population": 33597,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5097773,
+      "lat": 40.94038,
+      "lon": -74.13181,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-930cf92155"
+}

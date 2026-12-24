@@ -1,0 +1,103 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thehour.com/connecticut/article/ct-power-outages-eversource-ui-christmas-eve-storm-22596356.php",
+      "published": "2026-12-24T10:59:20Z",
+      "publisher": "thehour.com",
+      "title": "Thousands of Connecticut power outages reported as Christmas Eve storm arrives",
+      "title_en": null,
+      "url": "https://www.thehour.com/connecticut/article/ct-power-outages-eversource-ui-christmas-eve-storm-22596356.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.stamfordadvocate.com/connecticut/article/ct-power-outages-eversource-ui-christmas-eve-storm-22596356.php",
+      "published": "2026-12-24T11:04:26Z",
+      "publisher": "stamfordadvocate.com",
+      "title": "Thousands of Connecticut power outages reported as Christmas Eve storm arrives",
+      "title_en": null,
+      "url": "https://www.stamfordadvocate.com/connecticut/article/ct-power-outages-eversource-ui-christmas-eve-storm-22596356.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.fox61.com/article/news/local/thousands-of-eversource-customers-lose-power-as-christmas-eve-storm-sweeps-through-ct/520-7a49c476-e0ed-4dab-9e5c-02392d6d11d9",
+      "published": "2026-12-24T13:14:24Z",
+      "publisher": "fox61.com",
+      "title": "Thousands of Eversource customers lose power as Christmas Eve storm sweeps through ... - FOX 61",
+      "title_en": null,
+      "url": "https://www.fox61.com/article/news/local/thousands-of-eversource-customers-lose-power-as-christmas-eve-storm-sweeps-through-ct/520-7a49c476-e0ed-4dab-9e5c-02392d6d11d9",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://patch.com/connecticut/across-ct/several-crashes-tree-down-major-highway-thousands-lose-power-ct-due-powerful",
+      "published": "2026-12-24T13:21:38Z",
+      "publisher": "patch.com",
+      "title": "Several Crashes, Tree Down On Major Highway As Thousands Lose Power In CT Due To ... - Patch",
+      "title_en": null,
+      "url": "https://patch.com/connecticut/across-ct/several-crashes-tree-down-major-highway-thousands-lose-power-ct-due-powerful",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/thousands-eversource-customers-lose-power-130827018.html",
+      "published": "2026-12-24T13:38:22Z",
+      "publisher": "yahoo.com",
+      "title": "Thousands of Eversource customers lose power as Christmas Eve storm sweeps through ...",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/thousands-eversource-customers-lose-power-130827018.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.93,
+    "customers": 45000,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "more than 45,000 residents are without power Thursday afternoon",
+      "Eversource is reporting 39,864 outages, and United Illuminating Co. is reporting 4,230 outages.",
+      "Thousands of Connecticut power outages reported as Christmas Eve storm arrives"
+    ],
+    "evidence_en": {
+      "Eversource is reporting 39,864 outages, and United Illuminating Co. is reporting 4,230 outages.": null,
+      "Thousands of Connecticut power outages reported as Christmas Eve storm arrives": null,
+      "more than 45,000 residents are without power Thursday afternoon": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5282804,
+      "lat": 41.17923,
+      "lon": -73.18945,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-15d4c5acd0"
+}

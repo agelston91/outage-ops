@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wfmynews2.com/article/weather/weather-impact/more-than-500-without-power-in-winston-salem-due-to-car-crash-downed-power-lines-nc/83-890cfc84-95fb-45c8-be4b-e96143830cf9",
+      "published": "2026-12-24T12:41:31Z",
+      "publisher": "wfmynews2.com",
+      "title": "More than 500 without power in Winston-Salem due to car crash, downed power lines",
+      "title_en": null,
+      "url": "https://www.wfmynews2.com/article/weather/weather-impact/more-than-500-without-power-in-winston-salem-due-to-car-crash-downed-power-lines-nc/83-890cfc84-95fb-45c8-be4b-e96143830cf9",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-24T19:01:58Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": 500,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "More than 500 without power in Winston-Salem due to car crash, downed power lines"
+    ],
+    "evidence_en": {
+      "More than 500 without power in Winston-Salem due to car crash, downed power lines": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Winston-Salem",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4499612,
+        "lat": 36.09986,
+        "lon": -80.24422,
+        "name": "Winston-Salem",
+        "population": 241218,
+        "region": "North Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4499612,
+      "lat": 36.09986,
+      "lon": -80.24422,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5f8350953c"
+}
