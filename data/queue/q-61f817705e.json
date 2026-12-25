@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/sandown-nh/crime/26080_1798166085_qzoirwdu-transformer-fire-reported-on-north-road",
+      "published": "2026-12-25T11:15:59Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer fire reported on North Road, Sandown NH - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/sandown-nh/crime/26080_1798166085_qzoirwdu-transformer-fire-reported-on-north-road",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T18:54:00Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "fire crews were dispatched to a reported transformer fire near North Road, with no…",
+      "Appears to possibly be out of town, no power in the area."
+    ],
+    "evidence_en": {
+      "Appears to possibly be out of town, no power in the area.": null,
+      "fire crews were dispatched to a reported transformer fire near North Road, with no…": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sandown",
+      "country": "US",
+      "region": "NH"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5092364,
+        "lat": 42.9287,
+        "lon": -71.18701,
+        "name": "Sandown",
+        "population": 5827,
+        "region": "New Hampshire"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5092364,
+      "lat": 42.9287,
+      "lon": -71.18701,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-61f817705e"
+}

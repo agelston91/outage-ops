@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/bristol-ct/crime/14003_1798140162_scenywdf-vehicle-hits-old-utility-pole-power-line-pulled-down",
+      "published": "2026-12-24T21:46:36Z",
+      "publisher": "newsbreak.com",
+      "title": "Vehicle hits old utility pole, power line pulled down, Bristol CT - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/bristol-ct/crime/14003_1798140162_scenywdf-vehicle-hits-old-utility-pole-power-line-pulled-down",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T18:54:00Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "struck an old utility pole and guy wire, with power reportedly down",
+      "Power's down here."
+    ],
+    "evidence_en": {
+      "Power's down here.": null,
+      "struck an old utility pole and guy wire, with power reportedly down": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bristol",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5282835,
+        "lat": 41.67176,
+        "lon": -72.94927,
+        "name": "Bristol",
+        "population": 60452,
+        "region": "Connecticut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5282835,
+      "lat": 41.67176,
+      "lon": -72.94927,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-82fce1a7c1"
+}

@@ -8,16 +8,26 @@
       "title_en": null,
       "url": "https://discovermoosejaw.com/articles/parts-of-south-hill-without-power",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.cp24.com/news/canada/2026/12/25/one-injured-power-outage-reported-after-train-derails-in-moose-jaw",
+      "published": "2026-12-25T00:49:15Z",
+      "publisher": "cp24.com",
+      "title": "One injured, power outage reported after train derails in Moose Jaw - CP24",
+      "title_en": null,
+      "url": "https://www.cp24.com/news/canada/2026/12/25/one-injured-power-outage-reported-after-train-derails-in-moose-jaw/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-24T19:01:58Z",
   "extraction": {
+    "agent": "truck",
     "cause": "vehicle",
     "confidence": 0.93,
     "customers": 3352,
     "date": "2026-12-24",
     "date_basis": "published",
-    "duration_min": null,
+    "duration_min": 85,
     "evidence": [
       "SaskPower has confirmed that 3,352 customers are currently without power.",
       "The cause is due to a train derailment reported near 1st Avenue Southeast and…",

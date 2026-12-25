@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=UC9lMbSkIMQ",
+      "published": "2026-12-25T04:39:37Z",
+      "publisher": "youtube.com",
+      "title": "Hot air balloon hits power lines, causing chaos on Line 7-Ruby in São Paulo on Christmas Eve",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=UC9lMbSkIMQ",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T18:54:00Z",
+  "extraction": {
+    "agent": "balloon",
+    "cause": "other",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Hot air balloon hits power lines, causing chaos on Line 7-Ruby in São Paulo"
+    ],
+    "evidence_en": {
+      "Hot air balloon hits power lines, causing chaos on Line 7-Ruby in São Paulo": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sao Paulo",
+      "country": "BR",
+      "region": "SP"
+    },
+    "targets": [
+      "rail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "BR",
+        "geonames_id": 3448439,
+        "lat": -23.5475,
+        "lon": -46.63611,
+        "name": "São Paulo",
+        "population": 12400232,
+        "region": "São Paulo"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 3448439,
+      "lat": -23.5475,
+      "lon": -46.63611,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4a6ab48d9e"
+}

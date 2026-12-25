@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/groton-ct/crime/7196-15901_1798143020_rubxeqdw-possible-transformer-explosion-on-brook-street",
+      "published": "2026-12-25T08:28:08Z",
+      "publisher": "newsbreak.com",
+      "title": "Possible transformer explosion on Brook Street, Groton CT - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/groton-ct/crime/7196-15901_1798143020_rubxeqdw-possible-transformer-explosion-on-brook-street",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T18:54:00Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Power outage after possible transformer explosion",
+      "possible transformer explosion near Brook Street, with power out in the surrounding area"
+    ],
+    "evidence_en": {
+      "Power outage after possible transformer explosion": null,
+      "possible transformer explosion near Brook Street, with power out in the surrounding area": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Groton",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4835461,
+        "lat": 41.3501,
+        "lon": -72.07841,
+        "name": "Groton",
+        "population": 9221,
+        "region": "Connecticut"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4835461,
+      "lat": 41.3501,
+      "lon": -72.07841,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-16c8de6a9c"
+}

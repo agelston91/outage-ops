@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.journaldequebec.com/2026/12/24/forts-vents-plus-de-40-000-foyers-sans-electricite",
+      "published": "2026-12-24T16:28:30Z",
+      "publisher": "journaldequebec.com",
+      "title": "Forts vents: plus de 55 000 foyers sans électricité | JDQ - Journal de Québec",
+      "title_en": "Strong winds: more than 55,000 homes without electricity | JDQ - Journal de Québec",
+      "url": "https://www.journaldequebec.com/2026/12/24/forts-vents-plus-de-40-000-foyers-sans-electricite",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://globalnews.ca/news/12206396/quebec-christmas-eve-power-outage",
+      "published": "2026-12-24T23:06:04Z",
+      "publisher": "globalnews.ca",
+      "title": "More than 38,000 without power as high winds, heavy rain rip across Quebec - Global News",
+      "title_en": null,
+      "url": "https://globalnews.ca/news/12206396/quebec-christmas-eve-power-outage/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/montreal/video/2026/12/24/heavy-rain-and-strong-winds-cause-power-outages-across-quebec-on-christmas-eve",
+      "published": "2026-12-24T23:08:57Z",
+      "publisher": "ctvnews.ca",
+      "title": "Heavy rain and strong winds cause power outages across Quebec on Christmas Eve",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/montreal/video/2026/12/24/heavy-rain-and-strong-winds-cause-power-outages-across-quebec-on-christmas-eve/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T18:54:00Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 55000,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "More than 38,000 customers are without power as high winds rip through the region",
+      "high winds have caused trees and branches to fall on power lines",
+      "Forts vents: plus de 55 000 foyers sans électricité"
+    ],
+    "evidence_en": {
+      "Forts vents: plus de 55 000 foyers sans électricité": "Strong winds: more than 55,000 homes without electricity",
+      "More than 38,000 customers are without power as high winds rip through the region": null,
+      "high winds have caused trees and branches to fall on power lines": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6077243,
+      "lat": 45.50884,
+      "lon": -73.58781,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-51c039e5ee"
+}

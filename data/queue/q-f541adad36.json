@@ -1,0 +1,100 @@
+{
+  "articles": [
+    {
+      "canonical": "https://mynewsla.com/business/2026/12/24/crash-near-thermal-leaves-one-seriously-injured-hundreds-without-power",
+      "published": "2026-12-24T21:44:58Z",
+      "publisher": "mynewsla.com",
+      "title": "Crash Near Thermal Leaves One Seriously Injured, Hundreds Without Power",
+      "title_en": null,
+      "url": "https://mynewsla.com/business/2026/12/24/crash-near-thermal-leaves-one-seriously-injured-hundreds-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://patch.com/california/palmdesert/car-crashes-pole-triggers-power-outage-rivco-chp",
+      "published": "2026-12-24T22:20:12Z",
+      "publisher": "patch.com",
+      "title": "Car Crashes Into Pole, Triggers Power Outage In RivCo: CHP | Palm Desert, CA Patch",
+      "title_en": null,
+      "url": "https://patch.com/california/palmdesert/car-crashes-pole-triggers-power-outage-rivco-chp",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://kesq.com/news/2026/12/24/power-restored-to-512-customers-following-thermal-outage-caused-by-vehicle-striking-pole-264-still-without-electricity",
+      "published": "2026-12-24T23:18:57Z",
+      "publisher": "kesq.com",
+      "title": "Power restored to 512 customers following Thermal outage caused by vehicle striking pole",
+      "title_en": null,
+      "url": "https://kesq.com/news/2026/12/24/power-restored-to-512-customers-following-thermal-outage-caused-by-vehicle-striking-pole-264-still-without-electricity/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://kesq.com/news/2026/12/24/crash-near-thermal-leaves-one-seriously-injured-hundreds-without-power",
+      "published": "2026-12-25T05:34:28Z",
+      "publisher": "kesq.com",
+      "title": "Crash near Thermal leaves one seriously injured, hundreds without power - KESQ",
+      "title_en": null,
+      "url": "https://kesq.com/news/2026/12/24/crash-near-thermal-leaves-one-seriously-injured-hundreds-without-power/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T18:54:00Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.97,
+    "customers": 776,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The collision knocked out power to 776 IID customers in the area.",
+      "a vehicle struck a power pole and overturned near Thermal",
+      "a vehicle struck a power pole and overturned near the community of Thermal"
+    ],
+    "evidence_en": {
+      "The collision knocked out power to 776 IID customers in the area.": null,
+      "a vehicle struck a power pole and overturned near Thermal": null,
+      "a vehicle struck a power pole and overturned near the community of Thermal": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Thermal",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5402152,
+        "lat": 33.6403,
+        "lon": -116.13945,
+        "name": "Thermal",
+        "population": 2865,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5402152,
+      "lat": 33.6403,
+      "lon": -116.13945,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f541adad36"
+}
