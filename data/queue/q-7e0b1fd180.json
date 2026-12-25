@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kingstondaily.ca/news/the-kingston-top-3/power-outage-affecting-gananoque-and-kingston",
+      "published": "2026-12-24T15:44:09Z",
+      "publisher": "kingstondaily.ca",
+      "title": "Power outage affecting Gananoque and Kingston",
+      "title_en": null,
+      "url": "https://www.kingstondaily.ca/news/the-kingston-top-3/power-outage-affecting-gananoque-and-kingston/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T06:37:38Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Eastern Ontario Power is reporting an unplanned power outage affecting customers in the Gananoque…",
+      "the outage was caused by damage involving a vehicle or external contact with electrical…"
+    ],
+    "evidence_en": {
+      "Eastern Ontario Power is reporting an unplanned power outage affecting customers in the Gananoque…": null,
+      "the outage was caused by damage involving a vehicle or external contact with electrical…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Gananoque",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5959326,
+        "lat": 44.33342,
+        "lon": -76.16607,
+        "name": "Gananoque",
+        "population": 5458,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5959326,
+      "lat": 44.33342,
+      "lon": -76.16607,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7e0b1fd180"
+}

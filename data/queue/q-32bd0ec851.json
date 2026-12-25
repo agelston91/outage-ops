@@ -53,26 +53,53 @@
       "title_en": null,
       "url": "https://www.newsbreak.com/fox-13-seattle-287734250/5087365927714-wa-outages-thousands-remain-in-the-dark-ahead-of-christmas",
       "via": "rss"
+    },
+    {
+      "canonical": "https://mynorthwest.com/pacific-northwest-weather/power-pse-puget-sound-storm/4315810",
+      "published": "2026-12-24T17:55:54Z",
+      "publisher": "mynorthwest.com",
+      "title": "Thousands still without power across Puget Sound as PSE works to restore storm-damaged system",
+      "title_en": null,
+      "url": "https://mynorthwest.com/pacific-northwest-weather/power-pse-puget-sound-storm/4315810",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/thousands-remain-without-power-christmas-175356087.html",
+      "published": "2026-12-24T18:04:07Z",
+      "publisher": "yahoo.com",
+      "title": "Thousands remain without power on Christmas Eve as PSE warns some outages could last ...",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/thousands-remain-without-power-christmas-175356087.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=Sv6q9B9N4UY",
+      "published": "2026-12-24T23:58:47Z",
+      "publisher": "youtube.com",
+      "title": "Thousands remain without power on Christmas Eve as PSE warns some outages could last ...",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=Sv6q9B9N4UY",
+      "via": "rss"
     }
   ],
   "created": "2026-12-23T06:20:53Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.93,
+    "confidence": 0.95,
     "customers": 600000,
     "date": "2026-12-20",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "left more than 50,000 Puget Sound Energy customers in Kitsap County without power initially",
-      "including 56,000 in Kitsap County at the storm’s peak",
-      "Bainbridge Island still has over 6,000 customers without power as of Dec. 22."
+      "the storm knocked out electricity to nearly 300,000 PSE customers",
+      "roughly 18,000 customers remain without power on Christmas Eve",
+      "a major storm knocked out electricity to nearly half a million homes and businesses"
     ],
     "evidence_en": {
-      "Bainbridge Island still has over 6,000 customers without power as of Dec. 22.": null,
-      "including 56,000 in Kitsap County at the storm’s peak": null,
-      "left more than 50,000 Puget Sound Energy customers in Kitsap County without power initially": null
+      "a major storm knocked out electricity to nearly half a million homes and businesses": null,
+      "roughly 18,000 customers remain without power on Christmas Eve": null,
+      "the storm knocked out electricity to nearly 300,000 PSE customers": null
     },
     "fire": true,
     "is_power_outage": true,
@@ -81,7 +108,9 @@
       "region": "WA"
     },
     "targets": [
-      "airport"
+      "airport",
+      "business",
+      "hospital"
     ]
   },
   "extractors": [

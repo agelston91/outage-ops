@@ -8,22 +8,62 @@
       "title_en": null,
       "url": "https://www.woodtv.com/news/michigan/thousands-without-power-amid-christmas-eve-wind-advisory/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://wwmt.com/news/local/crashes-power-outages-strong-winter-storm-hits-west-michigan-christmas-eve-wind-road-conditions-highway-travel-consumers-energy-indiana-michigan-midwest-kalamazoo-battle-creek-grand-rapids-holland-allegan-south-haven",
+      "published": "2026-12-24T17:39:55Z",
+      "publisher": "wwmt.com",
+      "title": "Crashes, power outages climb as strong winter storm hits West Michigan on Christmas Eve",
+      "title_en": null,
+      "url": "https://wwmt.com/news/local/crashes-power-outages-strong-winter-storm-hits-west-michigan-christmas-eve-wind-road-conditions-highway-travel-consumers-energy-indiana-michigan-midwest-kalamazoo-battle-creek-grand-rapids-holland-allegan-south-haven",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wwmt.com/news/local/gallery/crashes-power-outages-strong-winter-storm-hits-west-michigan-christmas-eve-wind-road-conditions-highway-travel-consumers-energy-indiana-michigan-midwest-kalamazoo-battle-creek-grand-rapids-holland-allegan-south-haven",
+      "published": "2026-12-24T17:45:03Z",
+      "publisher": "wwmt.com",
+      "title": "Crashes, power outages climb as strong winter storm hits West Michigan on Christmas Eve - WWMT",
+      "title_en": null,
+      "url": "https://wwmt.com/news/local/gallery/crashes-power-outages-strong-winter-storm-hits-west-michigan-christmas-eve-wind-road-conditions-highway-travel-consumers-energy-indiana-michigan-midwest-kalamazoo-battle-creek-grand-rapids-holland-allegan-south-haven",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wwmt.com/news/local/gallery/crashes-power-outages-strong-winter-storm-hits-west-michigan-christmas-eve-wind-road-conditions-highway-travel-consumers-energy-indiana-michigan-midwest-kalamazoo-battle-creek-grand-rapids-holland-allegan-south-haven?photo=2",
+      "published": "2026-12-24T21:15:30Z",
+      "publisher": "wwmt.com",
+      "title": "Crashes, power outages climb as strong winter storm hits West Michigan on Christmas Eve - WWMT",
+      "title_en": null,
+      "url": "https://wwmt.com/news/local/gallery/crashes-power-outages-strong-winter-storm-hits-west-michigan-christmas-eve-wind-road-conditions-highway-travel-consumers-energy-indiana-michigan-midwest-kalamazoo-battle-creek-grand-rapids-holland-allegan-south-haven?photo=2",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://wwmt.com/news/local/gallery/crashes-power-outages-strong-winter-storm-hits-west-michigan-christmas-eve-wind-road-conditions-highway-travel-consumers-energy-indiana-michigan-midwest-kalamazoo-battle-creek-grand-rapids-holland-allegan-south-haven?photo=3",
+      "published": "2026-12-24T21:15:31Z",
+      "publisher": "wwmt.com",
+      "title": "Crashes, power outages climb as strong winter storm hits West Michigan on Christmas Eve - WWMT",
+      "title_en": null,
+      "url": "https://wwmt.com/news/local/gallery/crashes-power-outages-strong-winter-storm-hits-west-michigan-christmas-eve-wind-road-conditions-highway-travel-consumers-energy-indiana-michigan-midwest-kalamazoo-battle-creek-grand-rapids-holland-allegan-south-haven?photo=3",
+      "via": "rss"
     }
   ],
   "created": "2026-12-24T19:01:58Z",
   "extraction": {
     "agent": "wind",
     "cause": "weather",
-    "confidence": 0.7,
-    "customers": null,
+    "confidence": 0.85,
+    "customers": 9000,
     "date": "2026-12-24",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
+      "Nearly 9,000 Consumers Energy customers in West Michigan had lost power by 9:30 a.m.",
+      "Wind and tree damage were cited as the cause for all outages in West…",
       "Thousands without power amid Christmas Eve wind advisory"
     ],
     "evidence_en": {
-      "Thousands without power amid Christmas Eve wind advisory": null
+      "Nearly 9,000 Consumers Energy customers in West Michigan had lost power by 9:30 a.m.": null,
+      "Thousands without power amid Christmas Eve wind advisory": null,
+      "Wind and tree damage were cited as the cause for all outages in West…": null
     },
     "fire": false,
     "is_power_outage": true,

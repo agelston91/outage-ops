@@ -1,0 +1,64 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wric.com/news/local-news/henrico-county/power-outage-henrico-dec-24-2026-crash",
+      "published": "2026-12-24T17:15:01Z",
+      "publisher": "wric.com",
+      "title": "Over 1K homes, businesses without power in Henrico after crash | WRIC ABC 8News",
+      "title_en": null,
+      "url": "https://www.wric.com/news/local-news/henrico-county/power-outage-henrico-dec-24-2026-crash/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T06:37:38Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.8,
+    "customers": 1000,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Over 1K homes, businesses without power in Henrico after crash"
+    ],
+    "evidence_en": {
+      "Over 1K homes, businesses without power in Henrico after crash": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Henrico",
+      "country": "US",
+      "region": "VA"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4791259,
+      "lat": 36.85293,
+      "lon": -75.97799,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b5aa89f53a"
+}

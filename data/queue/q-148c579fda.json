@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.sootoday.com/local-news/742-without-power-this-morning-in-the-east-end-puc-13168828",
+      "published": "2026-12-24T15:34:31Z",
+      "publisher": "sootoday.com",
+      "title": "More than 700 customers without power in the east end - Sault Ste. Marie News",
+      "title_en": null,
+      "url": "https://www.sootoday.com/local-news/742-without-power-this-morning-in-the-east-end-puc-13168828",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T06:37:38Z",
+  "extraction": {
+    "agent": "tree",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 742,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": 191,
+    "evidence": [
+      "742 customers lost power in the city’s east end.",
+      "outage has impacted over 700 PUC customers this morning due to a tree on…",
+      "Power has been restored as of 10:11 a.m."
+    ],
+    "evidence_en": {
+      "742 customers lost power in the city’s east end.": null,
+      "Power has been restored as of 10:11 a.m.": null,
+      "outage has impacted over 700 PUC customers this morning due to a tree on…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sault Ste. Marie",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6141439,
+        "lat": 46.51677,
+        "lon": -84.33325,
+        "name": "Sault Ste. Marie",
+        "population": 72051,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6141439,
+      "lat": 46.51677,
+      "lon": -84.33325,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-148c579fda"
+}

@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.tbnewswatch.com/local-news/power-outage-affects-county-fair-area-13168624",
+      "published": "2026-12-24T15:25:45Z",
+      "publisher": "tbnewswatch.com",
+      "title": "UPDATE: Power restored after outage affects County Fair area - TBNewsWatch.com",
+      "title_en": null,
+      "url": "https://www.tbnewswatch.com/local-news/power-outage-affects-county-fair-area-13168624",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-25T06:37:38Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power restored after outage affects County Fair area"
+    ],
+    "evidence_en": {
+      "Power restored after outage affects County Fair area": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6167865,
+      "lat": 43.65333,
+      "lon": -79.38389,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8dc7b7a3ee"
+}
