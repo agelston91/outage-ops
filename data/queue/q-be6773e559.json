@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cimtchau.ca/nouvelles/des-milliers-de-foyers-prives-delectricite-en-ce-jour-de-noel",
+      "published": "2026-12-25T15:11:59Z",
+      "publisher": "cimtchau.ca",
+      "title": "Des milliers de foyers privés d'électricité en ce jour de Noël - TVA - CIMT-CHAU",
+      "title_en": "Thousands of homes without power on Christmas Day - TVA - CIMT-CHAU",
+      "url": "https://cimtchau.ca/nouvelles/des-milliers-de-foyers-prives-delectricite-en-ce-jour-de-noel/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/montreal/article/more-than-25000-quebec-households-are-still-without-power-on-christmas-morning",
+      "published": "2026-12-25T15:34:11Z",
+      "publisher": "ctvnews.ca",
+      "title": "More than 25,000 Quebec households are still without power on Christmas morning",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/montreal/article/more-than-25000-quebec-households-are-still-without-power-on-christmas-morning/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T06:20:49Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.93,
+    "customers": 25000,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Des milliers de foyers sont privés d’électricité en ce jour de Noël",
+      "Au Bas-Saint-Laurent, 8 143 clients d’Hydro-Québec sont touchés.",
+      "Hydro-Québec indique que la cause des pannes demeure indéterminée."
+    ],
+    "evidence_en": {
+      "Au Bas-Saint-Laurent, 8 143 clients d’Hydro-Québec sont touchés.": "In Bas-Saint-Laurent, 8,143 Hydro-Québec customers are affected.",
+      "Des milliers de foyers sont privés d’électricité en ce jour de Noël": "Thousands of homes are without power on Christmas Day",
+      "Hydro-Québec indique que la cause des pannes demeure indéterminée.": "Hydro-Québec says the cause of the outages remains undetermined."
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6077243,
+      "lat": 45.50884,
+      "lon": -73.58781,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-be6773e559"
+}

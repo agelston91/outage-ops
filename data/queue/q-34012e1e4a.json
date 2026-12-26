@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ici.radio-canada.ca/videos/1-10843688/artisans-rue-tresor-sans-electricite-apres-un-incident",
+      "published": "2026-12-25T12:15:28Z",
+      "publisher": "ici.radio-canada.ca",
+      "title": "Des artisans de la rue du Trésor sans électricité après un incident - Radio-Canada",
+      "title_en": "Artisans on Rue du Trésor without electricity after an incident - Radio-Canada",
+      "url": "https://ici.radio-canada.ca/videos/1-10843688/artisans-rue-tresor-sans-electricite-apres-un-incident",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T06:20:49Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-25",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Des artisans de la rue du Trésor sans électricité après un incident"
+    ],
+    "evidence_en": {
+      "Des artisans de la rue du Trésor sans électricité après un incident": "Artisans on Rue du Trésor without electricity after an incident"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Quebec City",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6325494,
+        "lat": 46.81228,
+        "lon": -71.21454,
+        "name": "Québec",
+        "population": 531902,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6325494,
+      "lat": 46.81228,
+      "lon": -71.21454,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-34012e1e4a"
+}

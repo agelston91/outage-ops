@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.timesunion.com/weather/article/heavy-rain-gusty-winds-bring-flooding-dangerous-22595577.php",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5090925958186-christmas-eve-storm-leaves-thousands-without-power-across-nyc-region",
+      "published": "2026-12-25T16:26:18Z",
+      "publisher": "newsbreak.com",
+      "title": "Christmas Eve Storm Leaves Thousands Without Power Across NYC Region - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5090925958186-christmas-eve-storm-leaves-thousands-without-power-across-nyc-region",
+      "via": "rss"
     }
   ],
   "created": "2026-12-24T19:01:58Z",
@@ -20,9 +29,11 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Storm leaves 10000 without power in Dutchess, Ulster counties"
+      "Storm leaves 10000 without power in Dutchess, Ulster counties",
+      "Christmas Eve Storm Leaves Thousands Without Power Across NYC Region"
     ],
     "evidence_en": {
+      "Christmas Eve Storm Leaves Thousands Without Power Across NYC Region": null,
       "Storm leaves 10000 without power in Dutchess, Ulster counties": null
     },
     "fire": false,
@@ -43,7 +54,8 @@
   ],
   "flags": [
     "geocode_low",
-    "headline_only"
+    "headline_only",
+    "text_not_story"
   ],
   "geocode": {
     "candidates": [],

@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.nbcnewyork.com/news/local/con-ed-substation-fire-reported-in-queens/6588605",
+      "published": "2026-12-25T15:05:03Z",
+      "publisher": "nbcnewyork.com",
+      "title": "Con Ed substation fire reported in Queens - NBC New York",
+      "title_en": null,
+      "url": "https://www.nbcnewyork.com/news/local/con-ed-substation-fire-reported-in-queens/6588605/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://abc7ny.com/post/massive-overnight-fire-con-edison-substation-queens/20195076",
+      "published": "2026-12-25T15:36:53Z",
+      "publisher": "abc7ny.com",
+      "title": "Massive overnight fire at Con Edison substation in Queens - ABC7 New York",
+      "title_en": null,
+      "url": "https://abc7ny.com/post/massive-overnight-fire-con-edison-substation-queens/20195076/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T06:20:49Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.8,
+    "customers": 60,
+    "date": "2026-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "About 60 customers in Astoria were without power Friday morning",
+      "fire at a Con Edison substation in Astoria lit up the night sky",
+      "a loss of power in Midtown"
+    ],
+    "evidence_en": {
+      "About 60 customers in Astoria were without power Friday morning": null,
+      "a loss of power in Midtown": null,
+      "fire at a Con Edison substation in Astoria lit up the night sky": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "New York",
+      "country": "US",
+      "region": "NY"
+    },
+    "targets": [
+      "rail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5128581,
+        "lat": 40.71427,
+        "lon": -74.00597,
+        "name": "New York City",
+        "population": 8804190,
+        "region": "New York"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5128581,
+      "lat": 40.71427,
+      "lon": -74.00597,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-a6fb96c38d"
+}

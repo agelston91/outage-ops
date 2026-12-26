@@ -26,6 +26,33 @@
       "title_en": null,
       "url": "https://www.ctvnews.ca/montreal/video/2026/12/24/heavy-rain-and-strong-winds-cause-power-outages-across-quebec-on-christmas-eve/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.tvanouvelles.ca/2026/12/24/forts-vents-plus-de-40-000-foyers-sans-electricite",
+      "published": "2026-12-25T13:08:43Z",
+      "publisher": "tvanouvelles.ca",
+      "title": "Forts vents: plus de 28 000 foyers sans électricité pour Noël au Québec - TVA Nouvelles",
+      "title_en": "Strong winds: more than 28,000 homes without power for Christmas in Quebec - TVA Nouvelles",
+      "url": "https://www.tvanouvelles.ca/2026/12/24/forts-vents-plus-de-40-000-foyers-sans-electricite",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ici.radio-canada.ca/article/info/2309464/hydro-quebec-electricite-panne-estrie",
+      "published": "2026-12-25T16:47:52Z",
+      "publisher": "ici.radio-canada.ca",
+      "title": "16 000 foyers privés d'électricité en Estrie - Radio-Canada",
+      "title_en": "16,000 homes without power in Estrie",
+      "url": "https://ici.radio-canada.ca/article/info/2309464/hydro-quebec-electricite-panne-estrie",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.lequotidien.com/affaires/2026/12/24/pannes-de-courant-dans-plusieurs-regions-du-quebec-a-la-veille-de-noel-OR5YTJL5QNB6ZBG6RXJVDJGKMU",
+      "published": "2026-12-25T17:17:52Z",
+      "publisher": "lequotidien.com",
+      "title": "Plus de 25 000 foyers toujours sans électricité au matin de Noël - Le Quotidien",
+      "title_en": "More than 25,000 homes still without electricity on Christmas morning - Le Quotidien",
+      "url": "https://www.lequotidien.com/affaires/2026/12/24/pannes-de-courant-dans-plusieurs-regions-du-quebec-a-la-veille-de-noel-OR5YTJL5QNB6ZBG6RXJVDJGKMU/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-25T18:54:00Z",
@@ -33,7 +60,7 @@
     "agent": "wind",
     "cause": "weather",
     "confidence": 0.95,
-    "customers": 55000,
+    "customers": 59600,
     "date": "2026-12-24",
     "date_basis": "published",
     "duration_min": null,

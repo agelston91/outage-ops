@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ca.news.yahoo.com/more-40-000-brunswickers-experiencing-160615351.html",
+      "published": "2026-12-25T16:11:55Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "More than 40,000 New Brunswickers experiencing power outages on Christmas Day",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/more-40-000-brunswickers-experiencing-160615351.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T06:20:49Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 40000,
+    "date": "2025-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "More than 40,000 New Brunswickers are without power due to rain and extreme winds",
+      "outages began around 9 p.m. on Thursday resulting from \"extreme winds\""
+    ],
+    "evidence_en": {
+      "More than 40,000 New Brunswickers are without power due to rain and extreme winds": null,
+      "outages began around 9 p.m. on Thursday resulting from \"extreme winds\"": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6076211,
+      "lat": 46.09454,
+      "lon": -64.7965,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-583c45565a"
+}

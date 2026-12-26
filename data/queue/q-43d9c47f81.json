@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://citizen.com/-P9foyTmhgzDRiFAHnZl",
+      "published": "2026-12-25T13:19:29Z",
+      "publisher": "citizen.com",
+      "title": "Power and Wi-Fi Outage at Apartment Building in 6315 Forbes Ave | Citizen",
+      "title_en": null,
+      "url": "https://citizen.com/-P9foyTmhgzDRiFAHnZl",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T06:20:49Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2025-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Residents at an apartment building have reported a power and Wi-Fi outage.",
+      "Duquesne Light is expected to restore service by approximately 3:30 PM."
+    ],
+    "evidence_en": {
+      "Duquesne Light is expected to restore service by approximately 3:30 PM.": null,
+      "Residents at an apartment building have reported a power and Wi-Fi outage.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Pittsburgh",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": [
+      "internet"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5206379,
+        "lat": 40.44062,
+        "lon": -79.99589,
+        "name": "Pittsburgh",
+        "population": 304391,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5206379,
+      "lat": 40.44062,
+      "lon": -79.99589,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-43d9c47f81"
+}

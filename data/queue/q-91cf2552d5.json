@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/nova-scotia/christmas-power-outage-rain-winds-9.7474844",
+      "published": "2026-12-25T15:17:14Z",
+      "publisher": "cbc.ca",
+      "title": "More than 20000 N.S. customers without power on Christmas Day amid heavy rain, strong winds",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/nova-scotia/christmas-power-outage-rain-winds-9.7474844",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://arabcanadanews.ca/en/article/power-outage-in-canada-due-to-christmas-storm-affects-more-than-70000-subscribers",
+      "published": "2026-12-25T15:38:19Z",
+      "publisher": "arabcanadanews.ca",
+      "title": "Power outage in Canada due to Christmas storm affe... | ACN",
+      "title_en": null,
+      "url": "https://arabcanadanews.ca/en/article/power-outage-in-canada-due-to-christmas-storm-affects-more-than-70000-subscribers",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T06:20:49Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 70000,
+    "date": "2026-12-25",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "More than 20000 N.S. customers without power on Christmas Day amid heavy rain, strong…",
+      "The Canadian Maritime provinces witnessed a widespread power outage on Christmas morning",
+      "more than 70,000 subscribers were affected during the morning hours"
+    ],
+    "evidence_en": {
+      "More than 20000 N.S. customers without power on Christmas Day amid heavy rain, strong…": null,
+      "The Canadian Maritime provinces witnessed a widespread power outage on Christmas morning": null,
+      "more than 70,000 subscribers were affected during the morning hours": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6324729,
+      "lat": 44.64269,
+      "lon": -63.57688,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-91cf2552d5"
+}

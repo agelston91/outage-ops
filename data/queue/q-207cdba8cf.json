@@ -1,0 +1,96 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/climate-and-environment/article/stormy-christmas-morning-for-parts-of-canada-thousands-without-power-in-maritimes",
+      "published": "2026-12-25T15:35:12Z",
+      "publisher": "ctvnews.ca",
+      "title": "Stormy Christmas morning for parts of Canada, thousands without power in Maritimes",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/climate-and-environment/article/stormy-christmas-morning-for-parts-of-canada-thousands-without-power-in-maritimes/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thespec.com/news/canada/stormy-christmas-morning-for-parts-of-canada/article_ae2c94de-ddbc-553d-be72-a9155fb9971f.html",
+      "published": "2026-12-25T17:22:26Z",
+      "publisher": "thespec.com",
+      "title": "Stormy Christmas morning for parts of Canada, thousands without power in Maritimes",
+      "title_en": null,
+      "url": "https://www.thespec.com/news/canada/stormy-christmas-morning-for-parts-of-canada/article_ae2c94de-ddbc-553d-be72-a9155fb9971f.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ca.news.yahoo.com/stormy-christmas-morning-parts-canada-094209534.html",
+      "published": "2026-12-25T17:59:51Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Stormy Christmas morning for parts of Canada, thousands without power in Maritimes",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/stormy-christmas-morning-parts-canada-094209534.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thestar.com/news/canada/stormy-christmas-morning-for-parts-of-canada/article_8867ccdd-019d-5d4d-9a24-cf884ca21692.html",
+      "published": "2026-12-25T20:25:23Z",
+      "publisher": "thestar.com",
+      "title": "Stormy Christmas morning for parts of Canada, thousands without power in Maritimes",
+      "title_en": null,
+      "url": "https://www.thestar.com/news/canada/stormy-christmas-morning-for-parts-of-canada/article_8867ccdd-019d-5d4d-9a24-cf884ca21692.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thecanadianpressnews.ca/national/stormy-christmas-morning-for-parts-of-canada-thousands-without-power-in-maritimes/article_9d8f827a-c7a7-5b4a-b4c8-5ec0e59f521b.html",
+      "published": "2026-12-25T21:06:30Z",
+      "publisher": "thecanadianpressnews.ca",
+      "title": "Stormy Christmas morning for parts of Canada, thousands without power in Maritimes",
+      "title_en": null,
+      "url": "https://www.thecanadianpressnews.ca/national/stormy-christmas-morning-for-parts-of-canada-thousands-without-power-in-maritimes/article_9d8f827a-c7a7-5b4a-b4c8-5ec0e59f521b.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T06:20:49Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-25",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Stormy Christmas morning for parts of Canada, thousands without power in Maritimes"
+    ],
+    "evidence_en": {
+      "Stormy Christmas morning for parts of Canada, thousands without power in Maritimes": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6094817,
+      "lat": 45.41117,
+      "lon": -75.69812,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-207cdba8cf"
+}
