@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wect.com/2026/12/26/vehicle-crash-causes-power-outage-town-creek-area-according-brunswick-electric",
+      "published": "2026-12-26T02:28:32Z",
+      "publisher": "wect.com",
+      "title": "Vehicle crash causes power outage in Town Creek area, according to Brunswick Electric",
+      "title_en": null,
+      "url": "https://www.wect.com/2026/12/26/vehicle-crash-causes-power-outage-town-creek-area-according-brunswick-electric/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5091567669413-vehicle-crash-causes-power-outage-in-town-creek-area-according-to-brunswick-electric",
+      "published": "2026-12-26T03:53:38Z",
+      "publisher": "newsbreak.com",
+      "title": "Vehicle crash causes power outage in Town Creek area, according to Brunswick Electric",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5091567669413-vehicle-crash-causes-power-outage-in-town-creek-area-according-to-brunswick-electric",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T22:11:32Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.95,
+    "customers": 1100,
+    "date": "2025-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Over a thousand were without power this Christmas evening after a vehicle accident",
+      "approximately 1,100 Brunswick Electric Membership Corporation members in the Town Creek area",
+      "the outage was caused by a single-vehicle crash"
+    ],
+    "evidence_en": {
+      "Over a thousand were without power this Christmas evening after a vehicle accident": null,
+      "approximately 1,100 Brunswick Electric Membership Corporation members in the Town Creek area": null,
+      "the outage was caused by a single-vehicle crash": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Town Creek",
+      "country": "US",
+      "region": "NC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4093897,
+        "lat": 34.6812,
+        "lon": -87.40613,
+        "name": "Town Creek",
+        "population": 1065,
+        "region": "Alabama"
+      }
+    ],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4460243,
+      "lat": 35.22709,
+      "lon": -80.84313,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0e31ddf72c"
+}

@@ -44,31 +44,51 @@
       "title_en": null,
       "url": "https://www.nbcpalmsprings.com/ca-us-and-world/2026/12/25/severe-christmas-weather-leaves-hundreds-of-thousands-without-power-disrupts-holiday-travel",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.oann.com/newsroom/christmas-day-storms-leave-200k-without-power-delay-nearly-1900-flights",
+      "published": "2026-12-26T09:14:41Z",
+      "publisher": "oann.com",
+      "title": "Christmas Day storms leave 200K without power, delay nearly 1900 flights",
+      "title_en": null,
+      "url": "https://www.oann.com/newsroom/christmas-day-storms-leave-200k-without-power-delay-nearly-1900-flights/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=O7GfqGewwHk",
+      "published": "2026-12-26T11:36:04Z",
+      "publisher": "youtube.com",
+      "title": "Christmas storm causes flooding and power outages - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=O7GfqGewwHk",
+      "via": "rss"
     }
   ],
   "created": "2026-12-24T19:01:58Z",
   "extraction": {
-    "agent": "wind",
+    "agent": "storm",
     "cause": "weather",
-    "confidence": 0.7,
-    "customers": 1000,
+    "confidence": 0.8,
+    "customers": 200000,
     "date": "2026-12-24",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Severe Christmas Weather Leaves Hundreds of Thousands Without Power",
-      "Wind causing outages across the state",
-      "About 1,000 remain without power on Day 3 of winter storm aftermath"
+      "Christmas Day storms leave 200K without power, delay nearly 1900 flights",
+      "Christmas storm causes flooding and power outages",
+      "Severe Christmas Weather Leaves Hundreds of Thousands Without Power"
     ],
     "evidence_en": {
-      "About 1,000 remain without power on Day 3 of winter storm aftermath": null,
-      "Severe Christmas Weather Leaves Hundreds of Thousands Without Power": null,
-      "Wind causing outages across the state": null
+      "Christmas Day storms leave 200K without power, delay nearly 1900 flights": null,
+      "Christmas storm causes flooding and power outages": null,
+      "Severe Christmas Weather Leaves Hundreds of Thousands Without Power": null
     },
     "fire": false,
     "is_power_outage": true,
     "place": {},
-    "targets": []
+    "targets": [
+      "airport"
+    ]
   },
   "extractors": [
     {

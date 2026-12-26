@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/wellsburg-wv/crime/15426_1798217260_ydenbjtm-transformer-explosion-causes-outage-in-wellsburg",
+      "published": "2026-12-26T00:27:35Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer explosion causes outage in Wellsburg, Wellsburg WV - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/wellsburg-wv/crime/15426_1798217260_ydenbjtm-transformer-explosion-causes-outage-in-wellsburg",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T22:11:32Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "the transformer blew up and was smoking.",
+      "Power is out.",
+      "Pierce Run Rd, Wellsburg, WV 26070"
+    ],
+    "evidence_en": {
+      "Pierce Run Rd, Wellsburg, WV 26070": null,
+      "Power is out.": null,
+      "the transformer blew up and was smoking.": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Wellsburg",
+      "country": "US",
+      "region": "WV"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5280835,
+        "lat": 40.27201,
+        "lon": -80.60952,
+        "name": "Wellsburg",
+        "population": 2704,
+        "region": "West Virginia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5280835,
+      "lat": 40.27201,
+      "lon": -80.60952,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cb77350d5b"
+}

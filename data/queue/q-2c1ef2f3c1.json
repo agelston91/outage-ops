@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://www.boston25news.com/news/local/more-than-16000-without-power-mass-christmas-morning-after-powerful-storm/OU6RJM2TQVCKDDYLHZTTXCR52E/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.capecodtimes.com/story/news/local/cape-cod/2026/12/25/electric-power-cape-cod-storm-eversource/93375696007",
+      "published": "2026-12-26T11:01:21Z",
+      "publisher": "capecodtimes.com",
+      "title": "Christmas storm leaves more than 4000 without power on Cape Cod",
+      "title_en": null,
+      "url": "https://www.capecodtimes.com/story/news/local/cape-cod/2026/12/25/electric-power-cape-cod-storm-eversource/93375696007/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-26T13:34:48Z",
@@ -24,7 +33,7 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.95,
-    "customers": null,
+    "customers": 4500,
     "date": "2026-12-24",
     "date_basis": "text",
     "duration_min": null,

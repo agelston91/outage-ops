@@ -1,0 +1,102 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/wilkes-barre-pa/crime/34276_1798259253_rdaqhpfo-power-outage-reported-after-transformer-explosion",
+      "published": "2026-12-26T06:24:32Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage reported after transformer explosion, Wilkes Barre PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/wilkes-barre-pa/crime/34276_1798259253_rdaqhpfo-power-outage-reported-after-transformer-explosion",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/wilkes-barre-pa/crime/11878-1004_1798259623_etksgjpm-power-outage-after-transformer-explosion-reported",
+      "published": "2026-12-26T06:36:35Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage after transformer explosion reported, Wilkes Barre PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/wilkes-barre-pa/crime/11878-1004_1798259623_etksgjpm-power-outage-after-transformer-explosion-reported",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/wilkes-barre-pa/crime/9366_1798259561_wqfpevtx-transformer-explosion-causes-power-outage-in-city",
+      "published": "2026-12-26T06:41:33Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer explosion causes power outage in city, Wilkes Barre PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/wilkes-barre-pa/crime/9366_1798259561_wqfpevtx-transformer-explosion-causes-power-outage-in-city",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/wilkes-barre-pa/crime/11389_1798259251_bgmgeiwa-transformer-explosion-causes-power-outage-in-city",
+      "published": "2026-12-26T06:43:10Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer explosion report in Wilkes-Barre clears, Wilkes Barre PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/wilkes-barre-pa/crime/11389_1798259251_bgmgeiwa-transformer-explosion-causes-power-outage-in-city",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T22:11:32Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "fire crews responded to a possible transformer explosion and power outage behind a utility…",
+      "Two of your department members called and said they're out of power.",
+      "reported that power was present in the area and cleared the scene"
+    ],
+    "evidence_en": {
+      "Two of your department members called and said they're out of power.": null,
+      "fire crews responded to a possible transformer explosion and power outage behind a utility…": null,
+      "reported that power was present in the area and cleared the scene": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Wilkes-Barre",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5219488,
+        "lat": 41.24591,
+        "lon": -75.88131,
+        "name": "Wilkes-Barre",
+        "population": 40780,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5219488,
+      "lat": 41.24591,
+      "lon": -75.88131,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bdefdac53c"
+}

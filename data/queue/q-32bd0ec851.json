@@ -80,6 +80,33 @@
       "title_en": null,
       "url": "https://www.youtube.com/watch?v=Sv6q9B9N4UY",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ground.news/article/severe-weather-in-usa-many-households-at-christmas-without-electricity",
+      "published": "2026-12-26T07:35:01Z",
+      "publisher": "ground.news",
+      "title": "Tens of Thousands of Americans without Power on Christmas - Ground News",
+      "title_en": null,
+      "url": "https://ground.news/article/severe-weather-in-usa-many-households-at-christmas-without-electricity",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ground.news/article/us-storms-leave-over-200-000-without-power-disrupting-thousands-of-flights_2f2e16",
+      "published": "2026-12-26T08:06:32Z",
+      "publisher": "ground.news",
+      "title": "US Storms Leave over 200,000 without Power, Disrupting Thousands of Flights",
+      "title_en": null,
+      "url": "https://ground.news/article/us-storms-leave-over-200-000-without-power-disrupting-thousands-of-flights_2f2e16",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ground.news/article/us-storms-leave-over-200-000-without-power-disrupting-thousands-of-flights_0b844c",
+      "published": "2026-12-26T12:55:37Z",
+      "publisher": "ground.news",
+      "title": "US Storms Leave over 200,000 without Power, Disrupting Thousands of Flights",
+      "title_en": null,
+      "url": "https://ground.news/article/us-storms-leave-over-200-000-without-power-disrupting-thousands-of-flights_0b844c",
+      "via": "rss"
     }
   ],
   "created": "2026-12-23T06:20:53Z",
@@ -90,6 +117,7 @@
     "customers": 600000,
     "date": "2026-12-20",
     "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "the storm knocked out electricity to nearly 300,000 PSE customers",

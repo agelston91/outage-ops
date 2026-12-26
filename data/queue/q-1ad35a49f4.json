@@ -71,6 +71,42 @@
       "title_en": null,
       "url": "https://mlq.ai/news/christmas-storm-leaves-tens-of-thousands-in-maine-without-power-as-rivers-flood/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/thousands-remain-without-power-us-010324990.html",
+      "published": "2026-12-26T01:21:19Z",
+      "publisher": "yahoo.com",
+      "title": "Thousands remain without power in US after Christmas Eve storms - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/thousands-remain-without-power-us-010324990.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://dailypioneer.com/world/us-winter-storm-disrupts-christmas-travel-leaves-thousands-without-power",
+      "published": "2026-12-26T05:45:10Z",
+      "publisher": "dailypioneer.com",
+      "title": "US winter storm disrupts Christmas travel, leaves thousands without power - The Pioneer",
+      "title_en": null,
+      "url": "https://dailypioneer.com/world/us-winter-storm-disrupts-christmas-travel-leaves-thousands-without-power",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.kcci.com/article/storms-disrupting-travel-christmas-day/74795080",
+      "published": "2026-12-26T06:30:00Z",
+      "publisher": "kcci.com",
+      "title": "Storms still disrupting travel as holidays provide no break from winter grasp",
+      "title_en": null,
+      "url": "https://www.kcci.com/article/storms-disrupting-travel-christmas-day/74795080",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "http://www.thegazette.com/news/national/ap-news-in-brief-at-11-04-p-m-est/article_29aca3cb-0cf5-52b7-a9ad-7c1ded080c85.html",
+      "published": "2026-12-26T06:30:00Z",
+      "publisher": "thegazette.com",
+      "title": "AP News in Brief at 11: 04 p. m. EST",
+      "title_en": null,
+      "url": "http://www.thegazette.com/news/national/ap-news-in-brief-at-11-04-p-m-est/article_29aca3cb-0cf5-52b7-a9ad-7c1ded080c85.html",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-26T06:20:49Z",
@@ -78,7 +114,7 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.93,
-    "customers": 150000,
+    "customers": 190000,
     "date": "2026-12-24",
     "date_basis": "text",
     "deaths": 0,

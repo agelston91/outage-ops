@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://ground.news/article/versant-power-outages-nearly-38-000-maine-customers-wake-in-the-dark-on-christmas-after-wind-and-rain-storm",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.wmtw.com/article/thousands-without-power-christmas-night-how-to-stay-warm/74795141",
+      "published": "2026-12-26T02:24:13Z",
+      "publisher": "wmtw.com",
+      "title": "Thousands without power Christmas night: How to stay warm - WMTW",
+      "title_en": null,
+      "url": "https://www.wmtw.com/article/thousands-without-power-christmas-night-how-to-stay-warm/74795141",
+      "via": "rss"
     }
   ],
   "created": "2026-12-26T13:34:48Z",
@@ -21,9 +30,11 @@
     "duration_min": null,
     "evidence": [
       "more than 150,000 homes without power on Christmas morning",
-      "causing widespread flooding and power outages across Maine and New Hampshire"
+      "causing widespread flooding and power outages across Maine and New Hampshire",
+      "More than 25,000 Mainers are without power Christmas night"
     ],
     "evidence_en": {
+      "More than 25,000 Mainers are without power Christmas night": null,
       "causing widespread flooding and power outages across Maine and New Hampshire": null,
       "more than 150,000 homes without power on Christmas morning": null
     },
