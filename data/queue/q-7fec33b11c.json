@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/lite/story/9.7474847",
+      "published": "2026-12-25T19:54:03Z",
+      "publisher": "cbc.ca",
+      "title": "More than 40,000 New Brunswickers hit by power outages on Christmas Day - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/lite/story/9.7474847",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T13:34:48Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.9,
+    "customers": 40000,
+    "date": "2026-12-25",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "More than 40,000 New Brunswickers hit by power outages on Christmas Day"
+    ],
+    "evidence_en": {
+      "More than 40,000 New Brunswickers hit by power outages on Christmas Day": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6076211,
+      "lat": 46.09454,
+      "lon": -64.7965,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7fec33b11c"
+}

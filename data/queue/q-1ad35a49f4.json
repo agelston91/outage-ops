@@ -17,26 +17,81 @@
       "title_en": null,
       "url": "https://www.nbcnews.com/news/us-news/flights-canceled-thousands-power-storms-christmas-day-rcna616400",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.midcoastvillager.com/news/updated-tens-of-thousands-lose-power-in-christmas-storm/article_a154513f-4049-4e19-a9b0-72ca69e4c213.html",
+      "published": "2026-12-25T21:09:08Z",
+      "publisher": "midcoastvillager.com",
+      "title": "UPDATED: Tens of Thousands Lose Power in Christmas Storm | News - Midcoast Villager",
+      "title_en": null,
+      "url": "https://www.midcoastvillager.com/news/updated-tens-of-thousands-lose-power-in-christmas-storm/article_a154513f-4049-4e19-a9b0-72ca69e4c213.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://nypost.com/2026/12/25/us-news/powerful-christmas-storm-causes-travel-chaos-power-outages-across-us",
+      "published": "2026-12-25T22:01:49Z",
+      "publisher": "nypost.com",
+      "title": "Powerful Christmas storm causes travel chaos, plunges homes into darkness across US",
+      "title_en": null,
+      "url": "https://nypost.com/2026/12/25/us-news/powerful-christmas-storm-causes-travel-chaos-power-outages-across-us/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.peeblesshirenews.com/news/national/26847480.us-storms-interrupt-travel-leave-thousands-without-power",
+      "published": "2026-12-25T22:04:19Z",
+      "publisher": "peeblesshirenews.com",
+      "title": "US storms interrupt travel and leave thousands without power - Peeblesshire News",
+      "title_en": null,
+      "url": "https://www.peeblesshirenews.com/news/national/26847480.us-storms-interrupt-travel-leave-thousands-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.royston-crow.co.uk/news/national/26847480.us-storms-interrupt-travel-leave-thousands-without-power",
+      "published": "2026-12-25T22:09:56Z",
+      "publisher": "royston-crow.co.uk",
+      "title": "US storms interrupt travel and leave thousands without power | Royston Crow",
+      "title_en": null,
+      "url": "https://www.royston-crow.co.uk/news/national/26847480.us-storms-interrupt-travel-leave-thousands-without-power/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://news.ssbcrack.com/thousands-of-maine-customers-remain-without-power-as-restoration-efforts-extend-into-the-weekend",
+      "published": "2026-12-25T22:50:12Z",
+      "publisher": "news.ssbcrack.com",
+      "title": "Thousands of Maine Customers Remain Without Power as Restoration Efforts Extend Into ...",
+      "title_en": null,
+      "url": "https://news.ssbcrack.com/thousands-of-maine-customers-remain-without-power-as-restoration-efforts-extend-into-the-weekend/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://mlq.ai/news/christmas-storm-leaves-tens-of-thousands-in-maine-without-power-as-rivers-flood",
+      "published": "2026-12-25T22:54:31Z",
+      "publisher": "mlq.ai",
+      "title": "Christmas storm still leaves 80,000 in Maine without power by evening | MLQ.ai",
+      "title_en": null,
+      "url": "https://mlq.ai/news/christmas-storm-leaves-tens-of-thousands-in-maine-without-power-as-rivers-flood/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-26T06:20:49Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.8,
-    "customers": 118000,
+    "confidence": 0.93,
+    "customers": 150000,
     "date": "2026-12-24",
     "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "In Maine, the storm left more than 118,000 customers in the dark Friday morning.",
-      "more than 200,000 customers were without power Friday morning",
-      "More than 7,800 customers in Connecticut were without electricity by Friday night."
+      "CMP reported more than 36,000 customers without power.",
+      "Thousands of customers across Maine remained without electricity Christmas morning",
+      "a powerful storm bringing heavy rain and strong winds moved out of the state"
     ],
     "evidence_en": {
-      "In Maine, the storm left more than 118,000 customers in the dark Friday morning.": null,
-      "More than 7,800 customers in Connecticut were without electricity by Friday night.": null,
-      "more than 200,000 customers were without power Friday morning": null
+      "CMP reported more than 36,000 customers without power.": null,
+      "Thousands of customers across Maine remained without electricity Christmas morning": null,
+      "a powerful storm bringing heavy rain and strong winds moved out of the state": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -57,7 +112,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

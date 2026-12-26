@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/hammond-in/crime/33387_1798214214_kjdytavq-driver-hits-pole-and-leaves-crash-near-speedway",
+      "published": "2026-12-25T21:05:00Z",
+      "publisher": "newsbreak.com",
+      "title": "Hit-and-run crash knocks out power at Speedway in Lake County, Hammond IN",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/hammond-in/crime/33387_1798214214_kjdytavq-driver-hits-pole-and-leaves-crash-near-speedway",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T13:34:48Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Caller is advising a male hit the pole, knocked out the power, and kept…",
+      "A driver reportedly hit a pole at the Speedway on Calumet Ave, knocking out…"
+    ],
+    "evidence_en": {
+      "A driver reportedly hit a pole at the Speedway on Calumet Ave, knocking out…": null,
+      "Caller is advising a male hit the pole, knocked out the power, and kept…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Hammond",
+      "country": "US",
+      "region": "IN"
+    },
+    "targets": [
+      "retail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4921100,
+        "lat": 41.58337,
+        "lon": -87.50004,
+        "name": "Hammond",
+        "population": 77614,
+        "region": "Indiana"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4921100,
+      "lat": 41.58337,
+      "lon": -87.50004,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-ed6605e56b"
+}

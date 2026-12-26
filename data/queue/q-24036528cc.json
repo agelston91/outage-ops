@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ground.news/article/versant-power-outages-nearly-38-000-maine-customers-wake-in-the-dark-on-christmas-after-wind-and-rain-storm",
+      "published": "2026-12-25T22:08:47Z",
+      "publisher": "ground.news",
+      "title": "Versant Power Outages: Thousands without Electricity Amid Storm Safety Warnings - Ground News",
+      "title_en": null,
+      "url": "https://ground.news/article/versant-power-outages-nearly-38-000-maine-customers-wake-in-the-dark-on-christmas-after-wind-and-rain-storm",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-26T13:34:48Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 150000,
+    "date": "2025-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "more than 150,000 homes without power on Christmas morning",
+      "causing widespread flooding and power outages across Maine and New Hampshire"
+    ],
+    "evidence_en": {
+      "causing widespread flooding and power outages across Maine and New Hampshire": null,
+      "more than 150,000 homes without power on Christmas morning": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4975802,
+      "lat": 43.65737,
+      "lon": -70.2589,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-24036528cc"
+}

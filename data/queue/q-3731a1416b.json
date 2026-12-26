@@ -17,22 +17,53 @@
       "title_en": null,
       "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/newfoundland-power-outages-storm-cleanup-aftermath-9.7474118",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=CrJgeuqHp9M",
+      "published": "2026-12-25T21:06:08Z",
+      "publisher": "youtube.com",
+      "title": "WNEM Morning Extra: Wind causing outages across the state - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=CrJgeuqHp9M",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://nbcpalmsprings.com/ca-us-and-world/2026/12/25/severe-christmas-weather-leaves-hundreds-of-thousands-without-power-disrupts-holiday-travel",
+      "published": "2026-12-25T22:20:03Z",
+      "publisher": "nbcpalmsprings.com",
+      "title": "Severe Christmas Weather Leaves Hundreds of Thousands Without Power, Disrupts Holiday Travel",
+      "title_en": null,
+      "url": "https://nbcpalmsprings.com/ca-us-and-world/2026/12/25/severe-christmas-weather-leaves-hundreds-of-thousands-without-power-disrupts-holiday-travel",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.nbcpalmsprings.com/ca-us-and-world/2026/12/25/severe-christmas-weather-leaves-hundreds-of-thousands-without-power-disrupts-holiday-travel",
+      "published": "2026-12-26T00:27:31Z",
+      "publisher": "nbcpalmsprings.com",
+      "title": "Severe Christmas Weather Leaves Hundreds of Thousands Without Power, Disrupts Holiday Travel",
+      "title_en": null,
+      "url": "https://www.nbcpalmsprings.com/ca-us-and-world/2026/12/25/severe-christmas-weather-leaves-hundreds-of-thousands-without-power-disrupts-holiday-travel",
+      "via": "rss"
     }
   ],
   "created": "2026-12-24T19:01:58Z",
   "extraction": {
-    "agent": "storm",
+    "agent": "wind",
     "cause": "weather",
-    "confidence": 0.6,
+    "confidence": 0.7,
     "customers": 1000,
     "date": "2026-12-24",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
+      "Severe Christmas Weather Leaves Hundreds of Thousands Without Power",
+      "Wind causing outages across the state",
       "About 1,000 remain without power on Day 3 of winter storm aftermath"
     ],
     "evidence_en": {
-      "About 1,000 remain without power on Day 3 of winter storm aftermath": null
+      "About 1,000 remain without power on Day 3 of winter storm aftermath": null,
+      "Severe Christmas Weather Leaves Hundreds of Thousands Without Power": null,
+      "Wind causing outages across the state": null
     },
     "fire": false,
     "is_power_outage": true,
