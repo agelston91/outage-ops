@@ -1,0 +1,66 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.tribuneindia.com/news/j-k/heavy-snow-leaves-parts-of-kashmir-without-power-restoration-under-way",
+      "published": "2026-12-27T10:16:58Z",
+      "publisher": "tribuneindia.com",
+      "title": "Heavy snow leaves parts of Kashmir without power; restoration under way - The Tribune",
+      "title_en": null,
+      "url": "https://www.tribuneindia.com/news/j-k/heavy-snow-leaves-parts-of-kashmir-without-power-restoration-under-way/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T13:44:47Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-27",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Heavy snow in Kashmir left many parts of the region without electricity",
+      "extensive damage caused by heavy snow and falling trees, resulting in disruption in power…",
+      "power supply has gradually increased from 324 MW on Sunday morning to 741 MW"
+    ],
+    "evidence_en": {
+      "Heavy snow in Kashmir left many parts of the region without electricity": null,
+      "extensive damage caused by heavy snow and falling trees, resulting in disruption in power…": null,
+      "power supply has gradually increased from 324 MW on Sunday morning to 741 MW": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "IN",
+      "region": "Jammu and Kashmir"
+    },
+    "targets": [
+      "hospital"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 1255634,
+      "lat": 34.08565,
+      "lon": 74.80555,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cc37dca692"
+}

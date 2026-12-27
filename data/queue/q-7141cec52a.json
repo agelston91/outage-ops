@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://yoursaintjohn.ca/christmas-brings-power-outages-record-temps-and-rainfall-to-n-b/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ca.news.yahoo.com/power-restored-most-atlantic-canadians-090010569.html",
+      "published": "2026-12-27T09:44:27Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Power restored for most Atlantic Canadians after holiday storm - Yahoo News Canada",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/power-restored-most-atlantic-canadians-090010569.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-27T06:09:47Z",
@@ -24,7 +33,7 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.95,
-    "customers": 35000,
+    "customers": 70000,
     "date": "2026-12-24",
     "date_basis": "text",
     "duration_min": null,

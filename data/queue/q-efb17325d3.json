@@ -89,6 +89,24 @@
       "title_en": null,
       "url": "https://infonews.ca/news/8018708/thousands-without-power-ferries-cancelled-as-wind-whips-bc-coast/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://fraservalleytoday.ca/2026/12/27/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations",
+      "published": "2026-12-27T11:27:14Z",
+      "publisher": "fraservalleytoday.ca",
+      "title": "Cleanup continues across B.C. after holiday storm triggers outages and cancellations",
+      "title_en": null,
+      "url": "https://fraservalleytoday.ca/2026/12/27/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thepeterboroughexaminer.com/life/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations/article_0e3a62bf-124e-5150-a562-ed6c36378418.html",
+      "published": "2026-12-27T13:15:00Z",
+      "publisher": "thepeterboroughexaminer.com",
+      "title": "Cleanup continues across B. C. after holiday storm triggers outages and cancellations",
+      "title_en": null,
+      "url": "https://www.thepeterboroughexaminer.com/life/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations/article_0e3a62bf-124e-5150-a562-ed6c36378418.html",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-27T06:09:47Z",
@@ -97,8 +115,9 @@
     "cause": "weather",
     "confidence": 0.93,
     "customers": 12000,
-    "date": "2026-12-26",
+    "date": "2026-12-25",
     "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "More than 10,000 Islanders spent Boxing Day without power",
