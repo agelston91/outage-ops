@@ -35,6 +35,7 @@
     "leads:eaton": "node packages/pipeline/src/leads/eaton.ts",
     "eval:extract": "node packages/pipeline/src/eval/extract-eval.ts",
     "gate:auto": "node packages/pipeline/src/gate/report.ts",
+    "post": "node packages/pipeline/src/post/plan.ts",
     "official:download": "node packages/pipeline/src/official/download.ts",
     "official:import": "node packages/pipeline/src/official/import.ts",
     "official:anchors": "node packages/pipeline/src/official/anchors.ts",

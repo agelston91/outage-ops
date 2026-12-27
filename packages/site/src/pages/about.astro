@@ -1,8 +1,12 @@
 ---
 import { Content as AboutText } from "../content/pages/about.md";
 import Base from "../layouts/Base.astro";
+import { postingAccount } from "../lib/data.ts";
 import { REPO_URL } from "../lib/site.ts";
 import { href } from "../lib/url.ts";
+
+// The Bluesky account, linked once config/posting.json has its handle (T5.1b); no rel="me", which only Mastodon reads.
+const account = postingAccount();
 ---
 
 <Base title="About" current="about" description="Where this map comes from: the CyberSquirrel1 archive by Space Rogue, and why confirmed cyberattacks sit next to squirrels.">
@@ -27,6 +31,18 @@ import { href } from "../lib/url.ts";
         )
       }
     </p>
+
+    {
+      account && (
+        <>
+          <h2 id="bluesky">On Bluesky</h2>
+          <p>
+            New outages, and each month's line, are posted to <a href={account.url}>@{account.handle}</a>: an automated account. Outages are
+            found with an AI model's help, and a person checks each one before it is posted.
+          </p>
+        </>
+      )
+    }
 
     <h2 id="contact">Contact</h2>
     <p>

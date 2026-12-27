@@ -17,6 +17,7 @@ const fixtureEnv = {
   OO_DATA_DIR: here("./tests/fixtures/data"),
   OO_PUBLIC_DIR: here("./.e2e/public"),
   OO_OUT_DIR: here("./.e2e/dist"),
+  OO_POSTING_CONFIG: here("./tests/fixtures/posting.json"),
   SITE_URL: `http://127.0.0.1:${FIXTURE_PORT}/oo-test/`,
   PUBLIC_OO_TEST: "true",
   // A background-only style with no tiles or glyphs (tests/fixtures/map-style.json), so the map tests run offline;

@@ -6,9 +6,11 @@ import type { OfficialData } from "@oo/pipeline/build/official";
 import type { IncidentProps, PointCollection, SiteIndex, SiteStats } from "@oo/pipeline/build/types";
 import type { Incident } from "@oo/schema";
 import type { Cause } from "./causes.ts";
+import { blueskyAccount } from "./posting.ts";
+import type { BlueskyAccount } from "./posting.ts";
 
 /** Absolute folders from site.config.mjs, put in by astro.config.mjs (vite.define). */
-declare const __OO_PATHS__: { dataDir: string; referenceDir: string; publicDir: string; outDir: string };
+declare const __OO_PATHS__: { dataDir: string; referenceDir: string; publicDir: string; outDir: string; postingConfig: string };
 export const paths = __OO_PATHS__;
 const cache = new Map<string, unknown>();
 
@@ -76,4 +78,9 @@ export function allIncidentProps(): IncidentProps[] {
     );
   }
   return [...props];
+}
+
+/** The site's Bluesky account from config/posting.json, once it has a handle (T5.1b). */
+export function postingAccount(): BlueskyAccount | undefined {
+  return existsSync(paths.postingConfig) ? blueskyAccount(JSON.parse(readFileSync(paths.postingConfig, "utf8"))) : undefined;
 }

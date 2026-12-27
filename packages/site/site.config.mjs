@@ -4,6 +4,7 @@
 //   OO_REFERENCE_DIR  agents, targets and countries (default: <repo>/data/reference)
 //   OO_PUBLIC_DIR     static files, including data/ from npm run build:data (default: public)
 //   OO_OUT_DIR        the build (default: dist)
+//   OO_POSTING_CONFIG config/posting.json, for the Bluesky account's handle (default: <repo>/config/posting.json)
 //   SITE_URL          the public URL, e.g. https://example.github.io/outage-ops/ (sets Astro's site and base)
 import { readdirSync, readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -19,6 +20,7 @@ export function sitePaths(env = process.env) {
     referenceDir: env.OO_REFERENCE_DIR ? resolve(env.OO_REFERENCE_DIR) : resolve(repoRoot, "data/reference"),
     publicDir: env.OO_PUBLIC_DIR ? resolve(env.OO_PUBLIC_DIR) : resolve(siteRoot, "public"),
     outDir: env.OO_OUT_DIR ? resolve(env.OO_OUT_DIR) : resolve(siteRoot, "dist"),
+    postingConfig: env.OO_POSTING_CONFIG ? resolve(env.OO_POSTING_CONFIG) : resolve(repoRoot, "config/posting.json"),
   };
 }
 

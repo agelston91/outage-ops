@@ -836,6 +836,15 @@ Throwaway: it lives in `spikes/extraction/`, has no tests, and is archived after
 - **Built:** the tests pass, and `npm run post -- --plan --now <YYYY-MM>-07T06:00:00Z` on the real data prints the previous month's line and the outages it would post.
 - **In service:** a real approved outage is posted once after its deploy, the next deploy posts nothing new, and the month's line goes out on the 7th; noted in the handoff.
 
+**Where this departs from the card (as built, 27 December 2026):**
+
+- `config/posting.json` also has `"handle": ""`: the About and Data pages link the account (`https://bsky.app/profile/<handle>`, no `rel="me"`) only once it is set, through `blueskyAccount` in `packages/site/src/lib/posting.ts`; the site finds the file through `sitePaths().postingConfig` (`OO_POSTING_CONFIG`, so the test build has a handle and the real one has none). Its `siteUrl` is intake's, which a test checks, since `send.ts` can't import the intake config's loader.
+- A post's text is the header, the headline and the link, one to a line. An outage's card has the headline as its title and the header as its description; the month's card has the month in full ("December 2026") and its line.
+- `planPosts` takes links out of a retraction's reason, which would otherwise have `send` refuse the whole plan. `npm run post` without `--plan` says that posting is the send job's and exits 1.
+- `send` also refuses a key planned twice, a control character in a text, and a card with more than its link, a title and a description. A test pins that `send.ts` and `bluesky.ts` import only `node:` modules.
+- AGENTS.md's command table entry for `npm run post` waits for the owner's yes (the patch is in the session notes, `agents-md-post.patch`).
+- Built: on the real data, `npm run post -- --plan --now 2027-01-07T06:00:00Z` plans 0 posts: no published outage is dated December 2026 (nothing was reviewed after 3 December), so there is no December line, and nothing was approved in the 3 days before. `--now 2026-12-07T06:00:00Z` plans November's line, "Nov '26: 1 outage; animals 1; 1 country", and `--now 2026-12-04T06:00:00Z` none of the 24 leads approved on 3 December (all backfill).
+
 ### Task T5.2 · Auto-publish gate
 
 **Needs:** Phase 4 (T4.1–T4.4): the review log from the first real review, with its merge, correct and retract lines. **Ships:** `npm run gate:auto`, a read-only report from the review log and the eval. It says whether machine-read items could skip a person, which conditions still stop them, and how much review time is at stake. It publishes nothing; what happens once it is met is T5.2b.

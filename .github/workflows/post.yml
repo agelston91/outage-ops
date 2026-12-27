@@ -1,0 +1,101 @@
+name: Post
+
+# New outages and each month's line, posted to the site's Bluesky account after each deploy (docs/PLAN.md T5.1b;
+# docs/runbook.md, "Posting"). Split like intake.yml: "plan" runs the dependencies' code (npm ci) with no secrets and
+# hands over plan.json; "send" installs nothing, runs only packages/pipeline/src/post/send.ts (node: modules alone),
+# checks the plan whole and posts it with the account's secrets. What has been posted is read back from the account;
+# nothing is committed. Posting is off until the owner sets "enabled": true in config/posting.json, and while it is
+# off, or a secret is missing, send says so and passes.
+on:
+  workflow_run:
+    workflows: [Deploy]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      label:
+        description: "Add the bot self-label to the account's profile instead of posting"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: post
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    # Only after a whole green deploy: a red smoke test or Lighthouse check holds posts until the next green one.
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The commit that was deployed, not main's head: the posts link pages the site has.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - name: Plan the posts
+        run: |
+          # The plan prints headlines from the data: none of it may run as a workflow command.
+          token="$(openssl rand -hex 16)"
+          echo "::stop-commands::${token}"
+          set +e
+          npm run --silent post -- --plan --out plan/plan.json
+          status=$?
+          echo "::${token}::"
+          exit "${status}"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: post-plan
+          path: plan/
+          retention-days: 3
+          if-no-files-found: error
+
+  send:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+          persist-credentials: false
+      # Node alone: nothing is installed, so no dependency's code runs beside the secrets.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - uses: actions/download-artifact@v8
+        with:
+          name: post-plan
+          path: plan
+      - name: Post
+        env:
+          BLUESKY_HANDLE: ${{ secrets.BLUESKY_HANDLE }}
+          BLUESKY_APP_PASSWORD: ${{ secrets.BLUESKY_APP_PASSWORD }}
+          LABEL: ${{ inputs.label && 'yes' || 'no' }}
+        run: |
+          # The plan came from a job that ran third-party code: none of it may run as a workflow command.
+          token="$(openssl rand -hex 16)"
+          echo "::stop-commands::${token}"
+          set +e
+          if [ "${LABEL}" = "yes" ]; then
+            node packages/pipeline/src/post/send.ts --label
+          else
+            node packages/pipeline/src/post/send.ts plan/plan.json
+          fi
+          status=$?
+          echo "::${token}::"
+          exit "${status}"

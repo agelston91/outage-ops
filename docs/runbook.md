@@ -11,6 +11,7 @@ How the public site is built, published, checked and rolled back, and how news r
 | `.github/workflows/intake.yml` | every six hours at 23 past (00, 06, 12, 18 UTC), on `main`; by hand | news intake over the last 7 hours (GDELT catching up to three days), and up to 20 Eaton leads checked ("Eaton leads" below), committing `data/queue`, `data/rejected`, `data/runs` and `data/leads/*.jsonl` to `main` ("News intake" below) |
 | `.github/workflows/archive.yml` | every six hours at 47 past, on `main`; by hand | Wayback Machine copies of published incidents' sources, committing their `sources[].archive` and `data/overrides/archive.csv` to `main` ("Archiving sources" below) |
 | `.github/workflows/grid.yml` | 09:47 UTC on 3 January, April, July and October; by hand | builds the power-grid layer from OpenStreetMap extracts and publishes it as a `grid-<YYYY-MM-DD>` release; commits nothing ("Power grid" below) |
+| `.github/workflows/post.yml` | after each green deploy of `main`; by hand | posts new outages and each month's line to the site's Bluesky account, at most 5 a day; off until `config/posting.json` turns it on ("Posting" below) |
 | `.github/workflows/official-check.yml` | 06:23 UTC on the 9th of each month; by hand | asks DOE whether it has posted a year we lack or changed a file we keep (`npm run official:download -- --check`); writes nothing. A failed run's log says why: "Couldn't ask DOE" means its site didn't answer (run it again later); a named new or changed file, or a year DOE no longer posts, means "DOE reports, once a year" below |
 
 The daily run keeps "Updated" in the footer current. GitHub switches off scheduled workflows in a public repository after 60 days without activity: if the daily deploy stops, re-enable it in the Actions tab (Deploy, then Enable workflow).
@@ -186,6 +187,36 @@ $env:IA_ACCESS_KEY = [Environment]::GetEnvironmentVariable("IA_ACCESS_KEY", "Use
 ```powershell
 npm.cmd run publish
 ```
+
+## Posting
+
+`.github/workflows/post.yml` posts to the site's Bluesky account after each deploy of `main` that passed (T5.1b). It is off until you switch it on, and until the account and its secrets exist each run only says so and passes.
+
+**What it posts**, at most 5 posts in a UTC day (`dailyCap` in `config/posting.json`), each only once:
+
+- each outage a person approved, within 3 days of its approval, when the outage itself was at most a week before (so backfill is never posted). An outage read by the model waits for a person; one confirmed more than 3 days after it was added is never posted;
+- the previous month's line with a link to its monthly page, from the 7th of the month;
+- a reply, "Retracted: <reason>", under the post of an outage retracted in the last 30 days.
+
+Each post links only to the site's own pages, with a card for the page: no jokes, no hashtags, nothing of CyberSquirrel1's name. Nothing is committed: what has been posted is read back from the account's last 30 days of posts. A deploy that failed (a red smoke test or Lighthouse) holds its posts until the next green one, the daily deploy at the latest. To see what a run would post, run `npm run post -- --plan` (add `--now 2027-01-07T06:00:00Z` for another day).
+
+**Switching it on**, once:
+
+1. Create the account at <https://bsky.app>, named after the site, **Glonzo Tracker**, with a handle of your choice (a `.bsky.social` one, or a domain of yours later).
+2. Its bio: that it is automated, that outages are found with an AI model's help and checked by a person, that it isn't CyberSquirrel1, and the site's link. For example: "Automated: new power outages from the Glonzo Tracker map. Outages are found with an AI model's help and checked by a person. Not affiliated with CyberSquirrel1. https://agelston91.github.io/outage-ops/"
+3. Create an app password (Settings, Privacy and security, App passwords). It isn't your account's password, and it can be revoked on its own.
+4. Add two repository secrets (Settings, Secrets and variables, Actions): `BLUESKY_HANDLE`, the handle without the @, and `BLUESKY_APP_PASSWORD`, the app password.
+5. Run Post once by hand with **label** ticked (Actions, Post, Run workflow): it adds the `bot` self-label to the account's profile, keeping its other fields, and says "The account's profile has the bot self-label."
+6. In a pull request, set `"enabled": true` and `"handle": "<the handle>"` in `config/posting.json`. After it merges, the next green deploy posts, and the About and Data pages link the account (they show no link while the handle is empty).
+
+**Switching it off:** set `"enabled": false` in `config/posting.json`; each run then says posting is off. At once, without a commit: disable the workflow (Actions, Post, the "…" menu, Disable workflow), or delete the `BLUESKY_APP_PASSWORD` secret.
+
+**When a run fails or stops:**
+
+- **401**, "Bluesky refused the account": the handle or the app password is wrong, or the app password was revoked. The run posts nothing more and fails. Make a new app password and replace the secret.
+- **429**, "Bluesky asked for fewer requests": the run stops and passes; the next deploy's run goes on from there.
+- "The plan was refused, and nothing was posted": the plan job's plan broke a rule (a link off the site, a text over 300 graphemes, a link without its facet, a field a post can't have). Nothing was posted; tell the session that maintains the code.
+- Any other error skips that post; the next run tries it again, while it is within its 3 days.
 
 ## Roll back
 
