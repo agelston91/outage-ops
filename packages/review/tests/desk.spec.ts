@@ -419,12 +419,35 @@ test("Done when: P finds a published incident by its headline, corrects its cust
   const panel = page.getByRole("region", { name: "Correct or retract a published incident" });
   const search = panel.getByLabel("Id or headline words");
   await expect(search).toBeFocused();
+  // A first search answered late doesn't replace the next one's results (CI on 99e3832, 27 December 2026: slow answers).
+  let slowSearch = true;
+  await page.route("**/api/incidents/search?*", async (route) => {
+    if (slowSearch) {
+      slowSearch = false;
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+    }
+    await route.continue();
+  });
+  await search.fill("outage to retract");
+  await search.press("Enter");
   await search.fill("outage to correct");
   await search.press("Enter");
+  const hits = panel.locator("ol.hits");
+  await expect(hits).toContainText("published outage to correct");
+  await page.waitForTimeout(1800);
+  await expect(hits).toContainText("published outage to correct");
+  await expect(hits).not.toContainText("published outage to retract");
+  await page.unroute("**/api/incidents/search?*");
   await panel.getByRole("button", { name: /published outage to correct/ }).click();
   await panel.getByRole("button", { name: "Correct", exact: true }).click();
   const form = page.getByRole("form", { name: "Correct, then save" });
   await form.getByLabel("Customers: the number").fill("1500");
+  // The correction's reload of the incident, answered late, lands after Esc and the next search: it mustn't take the
+  // page back to the corrected incident (CI's failure on 99e3832: the hit to retract never appeared).
+  await page.route("**/api/incidents/20261120-d00004", async (route) => {
+    if (route.request().method() === "GET") await new Promise((resolve) => setTimeout(resolve, 2000));
+    await route.continue();
+  });
   await page.keyboard.press("Control+Enter");
   await expect(status(page)).toContainText("Corrected 20261120-d00004: customers.");
   const corrected = incidentFiles("11").find((i) => i.id === "20261120-d00004") as { customers: number; added: string; updated: string };
@@ -437,6 +460,10 @@ test("Done when: P finds a published incident by its headline, corrects its cust
   await page.keyboard.press("Escape");
   await search.fill("outage to retract");
   await search.press("Enter");
+  await expect(hits).toContainText("published outage to retract");
+  await page.waitForTimeout(2200);
+  await expect(hits).toContainText("published outage to retract");
+  await page.unroute("**/api/incidents/20261120-d00004");
   await panel.getByRole("button", { name: /published outage to retract/ }).click();
   await panel.getByRole("button", { name: "Retract", exact: true }).click();
   const retract = page.getByRole("form", { name: "Retract" });
