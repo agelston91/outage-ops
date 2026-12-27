@@ -27,6 +27,8 @@ jobs:
   # (Yukon from December 2026), and the build stops here past that or when a region has no file for the others' day.
   plan:
     runs-on: ubuntu-26.04
+    # The plan tries again for at most its first 10 minutes (PLAN_RETRY_MINUTES in build.ts), so a long refusal at
+    # Geofabrik fails it by name, inside these 15.
     timeout-minutes: 15
     permissions:
       contents: read

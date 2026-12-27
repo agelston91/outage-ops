@@ -72,6 +72,8 @@ export type BuildGridOptions = {
   heartbeatMs?: number;
   /** The wait between a download's tries; the tests fake it. */
   sleep?: (ms: number) => Promise<void>;
+  /** Milliseconds now, for the plan's limit on trying again (PLAN_RETRY_MINUTES); the tests move it with their sleep. */
+  clock?: () => number;
 };
 
 /** The ODbL credit the tiles carry (tippecanoe's --attribution). */
@@ -279,18 +281,36 @@ const RESUMABLE = new Set([6, 7, 16, 18, 28, 35, 52, 55, 56, 92]);
 const PASSING_STATUS = (status: number) => status === 408 || status === 429 || status >= 500;
 /** curl's exit when the server ignored the range: what is there can't be added to, so it is deleted and the next try starts at 0. */
 const RANGE_IGNORED = 33;
-/** The waits before the 2nd to 5th tries: they count against the region's 330 minutes, about 7.5 minutes in all. */
+/** The waits before the 2nd to 5th tries of a download or a small request: about 7.5 minutes in all, of a region's 330. */
 const TRY_WAITS_MS = [30_000, 60_000, 120_000, 240_000];
 /**
- * Tries of a small request (the plan's HEAD requests, a region's .md5) after a passing failure, and the waits between
- * them: Grid #4's us-northeast (27 December 2026) failed in a second on one refused connection (curl exit 7), which curl's
- * own --retry doesn't try again. A 404 or another lasting answer fails at once, so a missing file is named.
+ * Tries of a small request (the plan's HEAD requests, a region's .md5) after a passing failure, with the download's
+ * waits (TRY_WAITS_MS, 7.5 minutes in all). Grid #4 (run 52052039811, 27 December 2026) lost us-northeast (04:45:09Z),
+ * northwest-territories (07:35:17Z) and nova-scotia (07:36:15Z), each in about a second, to a refused connection on
+ * the .md5 (curl exit 7). The regions run one at a time, and nunavut's download connected about 07:36:40Z, so Geofabrik
+ * refused connections for a minute or more: waits of seconds wouldn't have saved northwest-territories. A 404 or
+ * another lasting answer fails at once, so a missing file is named.
  */
-export const SMALL_TRIES = 3;
-const SMALL_WAITS_MS = [5_000, 15_000];
+export const SMALL_TRIES = 5;
+/**
+ * The plan makes its HEAD requests one after another, two or more for each of its 19 regions, in a job of 15 minutes.
+ * It tries again only while the next try would start within this many minutes of the plan's start, so a long refusal
+ * ends as a named failure about 11 minutes in (the last try's 60 s on top), not as the job killed at its timeout.
+ */
+export const PLAN_RETRY_MINUTES = 10;
+
+/** A HEAD request's passing answer (408, 429 or 5xx): curl, without -f, exits 0 on it, so the request is made again by hand. */
+class PassingAnswer extends DownloadFailed {
+  readonly status: number;
+  constructor(status: number) {
+    super(`the HEAD request answered ${status}`);
+    this.status = status;
+  }
+}
 
 /** Why a curl failure passes (a broken or refused connection, a timeout, a 408, 429 or 5xx), or undefined when it doesn't. */
 function passingFailure(error: unknown): string | undefined {
+  if (error instanceof PassingAnswer) return `HTTP ${error.status}`;
   const exit = error instanceof ExecError ? error.exitCode : undefined;
   const status = exit === 22 ? Number(/returned error: (\d{3})/.exec((error as Error).message)?.[1]) : undefined;
   if (status !== undefined && PASSING_STATUS(status)) return `HTTP ${status}`;
@@ -316,6 +336,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   const log: TimingLogger = opts.log ?? (() => undefined);
   const heartbeatMs = opts.heartbeatMs ?? 5 * 60 * 1000;
   const sleep = opts.sleep ?? ((ms: number) => new Promise<void>((done) => setTimeout(done, ms)));
+  const clock = opts.clock ?? Date.now;
   /**
    * Runs one stage, timed. While it runs it says, every heartbeatMs, how long it has taken and, from `progress`, how
    * far it has got: a run cut off by its timeout still shows where it was.
@@ -355,7 +376,8 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   // redirect to their dated file with an http Location on the same host, so resolveExtract follows that one hop
   // itself, over https.
   const curl = ["-fsSL", "--proto", "=https", "--proto-redir", "=https", "--max-redirs", "3", "-A", agent];
-  const curlHead = ["-sS", "-I", "--proto", "=https", "--max-time", "60", "--retry", "2", "-A", agent, "-w", "\\n%{http_code} %{redirect_url}"];
+  // No curl --retry: tryAgain is the one retry, with its own waits and lines (curl's would multiply them).
+  const curlHead = ["-sS", "-I", "--proto", "=https", "--max-time", "60", "-A", agent, "-w", "\\n%{http_code} %{redirect_url}"];
 
   const timestampOf = async (id: string, file: string) => {
     const read = () => exec("osmium", ["fileinfo", "-g", "header.option.osmosis_replication_timestamp", file]);
@@ -372,15 +394,21 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
     return read.timestamp;
   };
 
-  /** Runs a small request, made again up to SMALL_TRIES times after a passing failure (passingFailure). */
-  const tryAgain = async <T>(what: string, run: () => Promise<T>): Promise<T> => {
+  /**
+   * Runs a small request, made again up to SMALL_TRIES times after a passing failure (passingFailure); with `until`, a
+   * time from clock(), only while the next try would start by then.
+   */
+  const tryAgain = async <T>(what: string, run: () => Promise<T>, until?: number): Promise<T> => {
     for (let tries = 1; ; tries++) {
       try {
         return await run();
       } catch (error) {
         const why = passingFailure(error);
         if (why === undefined || tries >= SMALL_TRIES) throw error;
-        const wait = SMALL_WAITS_MS[tries - 1] ?? SMALL_WAITS_MS.at(-1)!;
+        const wait = TRY_WAITS_MS[tries - 1] ?? TRY_WAITS_MS.at(-1)!;
+        if (until !== undefined && clock() + wait > until) {
+          throw new DownloadFailed(`${what} failed (${why}, try ${tries} of ${SMALL_TRIES}); the plan's ${PLAN_RETRY_MINUTES} minutes of trying again are used up: ${(error as Error).message}`);
+        }
         log(`${what} failed (${why}, try ${tries} of ${SMALL_TRIES}); trying again in ${seconds(wait)} s`, "stage");
         await sleep(wait);
       }
@@ -403,20 +431,26 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   /**
    * The extract's address and size, from HEAD requests made over https only and without -L. A redirect (Geofabrik's
    * -latest links answer 307 with an http Location for the dated file) is followed by hand: on the same host only,
-   * moved to https, and checked like any extract link. Any other host, status or a missing size is a DownloadFailed.
+   * moved to https, and checked like any extract link. A 408, 429 or 5xx is asked again (tryAgain); any other host,
+   * status or a missing size is a DownloadFailed.
    */
-  const resolveExtract = async (url: string): Promise<{ url: string; size: number }> => {
+  const resolveExtract = async (url: string, until: number): Promise<{ url: string; size: number }> => {
     const host = new URL(url).hostname;
     let current = url;
     for (let hop = 0; hop <= 3; hop++) {
       const at = current;
-      const { stdout } = await fetching("the HEAD request", () => tryAgain(`the HEAD request of ${at}`, () => exec("curl", [...curlHead, at])));
-      // The headers, then -w's line: the final response's status and redirect address.
-      const text = stdout.trimEnd();
-      const cut = text.lastIndexOf("\n");
-      const status = /^(\d{3}) ?(\S*)$/.exec(text.slice(cut + 1).trim());
-      if (!status) throw new DownloadFailed("the HEAD request gave no status");
-      const code = Number(status[1]);
+      const ask = async () => {
+        const { stdout } = await exec("curl", [...curlHead, at]);
+        // The headers, then -w's line: the final response's status and redirect address.
+        const text = stdout.trimEnd();
+        const cut = text.lastIndexOf("\n");
+        const status = /^(\d{3}) ?(\S*)$/.exec(text.slice(cut + 1).trim());
+        if (!status) throw new DownloadFailed("the HEAD request gave no status");
+        const code = Number(status[1]);
+        if (PASSING_STATUS(code)) throw new PassingAnswer(code);
+        return { text, cut, status, code };
+      };
+      const { text, cut, status, code } = await fetching("the HEAD request", () => tryAgain(`the HEAD request of ${at}`, ask, until));
       if (code === 200) {
         const size = contentLength(cut === -1 ? "" : text.slice(0, cut));
         if (size === undefined) throw new DownloadFailed("the HEAD request gave no size");
@@ -445,9 +479,10 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
    * regions have, so one region ahead of the rest can't make the rest lag.
    */
   const makePlan = async (): Promise<GridPlan> => {
+    const until = clock() + PLAN_RETRY_MINUTES * 60_000;
     const latest: (GridPlan["regions"][number] & { day: string })[] = [];
     for (const region of config.regions) {
-      const { value: target, ms } = await timed(`resolving ${region.id}`, () => resolveExtract(region.url));
+      const { value: target, ms } = await timed(`resolving ${region.id}`, () => resolveExtract(region.url, until));
       log(`${region.id}: ${count(target.size)} bytes at ${target.url} (found in ${seconds(ms)} s)`, "stage");
       const day = DATED.exec(target.url)?.[1];
       if (!day) throw new Error(`${region.id}'s link answered with a file, not a redirect to a dated one, so its day isn't known (${target.url})`);
@@ -478,7 +513,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
       const older = r.url.replace(DATED, `-${common}.osm.pbf`);
       log(`${r.id}: ${r.day}'s file is newer than another region's; using ${common}'s, the newest day every region has`, "stage");
       try {
-        const target = await resolveExtract(older);
+        const target = await resolveExtract(older, until);
         regions.push({ id: r.id, ...target });
       } catch (error) {
         throw new Error(`${config.source}'s extracts have no day every region has: ${r.id} has no file for ${common} (${(error as Error).message}); run Grid again in a few hours`, { cause: error });
