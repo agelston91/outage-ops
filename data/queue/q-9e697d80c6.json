@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/news/5092328921531-service-restored-after-small-animal-caused-outage-impacting-nearly-1k-duke-energy-customers",
+      "published": "2026-12-26T18:43:47Z",
+      "publisher": "newsbreak.com",
+      "title": "Service restored after small animal caused outage impacting nearly 1K Duke Energy customers",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5092328921531-service-restored-after-small-animal-caused-outage-impacting-nearly-1k-duke-energy-customers",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.foxcarolina.com/2026/12/26/duke-energy-small-animal-causes-outage-impacting-nearly-1k-greenville-co-customers",
+      "published": "2026-12-26T21:15:42Z",
+      "publisher": "foxcarolina.com",
+      "title": "Service restored after small animal caused outage impacting nearly 1K Duke Energy customers",
+      "title_en": null,
+      "url": "https://www.foxcarolina.com/2026/12/26/duke-energy-small-animal-causes-outage-impacting-nearly-1k-greenville-co-customers/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T06:09:47Z",
+  "extraction": {
+    "agent": "unidentified",
+    "cause": "animal",
+    "confidence": 0.85,
+    "customers": 1000,
+    "date": "2026-12-26",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "service has been restored to nearly 1,000 customers left without power after a small…",
+      "GREENVILLE COUNTY, S.C. (FOX Carolina)",
+      "outage was first reported around 9:11 a.m."
+    ],
+    "evidence_en": {
+      "GREENVILLE COUNTY, S.C. (FOX Carolina)": null,
+      "outage was first reported around 9:11 a.m.": null,
+      "service has been restored to nearly 1,000 customers left without power after a small…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "SC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4575352,
+      "lat": 34.00071,
+      "lon": -81.03481,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-9e697d80c6"
+}

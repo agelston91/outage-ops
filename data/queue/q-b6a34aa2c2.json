@@ -8,25 +8,63 @@
       "title_en": null,
       "url": "https://emeraldcityweather.com/wind-storm-could-bring-gusts-to-65-mph-and-power-outages-to-cascade-foothills/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=KF2AKjZsttI",
+      "published": "2026-12-26T15:14:08Z",
+      "publisher": "youtube.com",
+      "title": "Puget Sound Energy outages pick back up amid high winds - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=KF2AKjZsttI",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.king5.com/video/weather/severe-weather/puget-sound-energy-outages-pick-back-up-amid-high-winds/281-7d36e919-c5e9-4c49-b9ad-63e1d738edbd",
+      "published": "2026-12-26T16:01:49Z",
+      "publisher": "king5.com",
+      "title": "Puget Sound Energy outages pick back up amid high winds | king5.com",
+      "title_en": null,
+      "url": "https://www.king5.com/video/weather/severe-weather/puget-sound-energy-outages-pick-back-up-amid-high-winds/281-7d36e919-c5e9-4c49-b9ad-63e1d738edbd",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.kiro7.com/news/local/powerful-east-winds-cause-new-power-outages-king-county-pse-crews-continue-storm-recovery/O6OC7Z46B5DUDEEFHMLSOLXR3E",
+      "published": "2026-12-26T17:37:20Z",
+      "publisher": "kiro7.com",
+      "title": "King County residents face new outages as winds hit - KIRO 7 News Seattle",
+      "title_en": null,
+      "url": "https://www.kiro7.com/news/local/powerful-east-winds-cause-new-power-outages-king-county-pse-crews-continue-storm-recovery/O6OC7Z46B5DUDEEFHMLSOLXR3E/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://mynorthwest.com/local/high-winds-and-fallen-trees-bring-new-round-of-power-outages-in-pacific-northwest-communities/4316111",
+      "published": "2026-12-26T21:19:44Z",
+      "publisher": "mynorthwest.com",
+      "title": "High winds and fallen trees bring new round of power outages in Pacific Northwest communities",
+      "title_en": null,
+      "url": "https://mynorthwest.com/local/high-winds-and-fallen-trees-bring-new-round-of-power-outages-in-pacific-northwest-communities/4316111",
+      "via": "rss"
     }
   ],
   "created": "2026-12-26T22:11:32Z",
   "extraction": {
-    "agent": "storm",
+    "agent": "wind",
     "cause": "weather",
-    "confidence": 0.85,
+    "confidence": 0.9,
     "customers": 75000,
-    "date": "2026-12-26",
+    "date": "2026-12-25",
     "date_basis": "text",
     "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Nearly 75,000 electrical customers were without power in King County",
-      "fallen trees had blocked eastbound lanes of SR-18"
+      "On Saturday morning, the utility reported nearly 53,000 customers were in the dark.",
+      "The hardest-hit areas were in Snohomish County and east King County.",
+      "a powerful windstorm on Christmas resulted in a new round of power outages"
     ],
     "evidence_en": {
-      "Nearly 75,000 electrical customers were without power in King County": null,
-      "fallen trees had blocked eastbound lanes of SR-18": null
+      "On Saturday morning, the utility reported nearly 53,000 customers were in the dark.": null,
+      "The hardest-hit areas were in Snohomish County and east King County.": null,
+      "a powerful windstorm on Christmas resulted in a new round of power outages": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -45,7 +83,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

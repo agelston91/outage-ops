@@ -1,0 +1,91 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fox13seattle.com/news/wa-power-outages-surge",
+      "published": "2026-12-26T18:33:11Z",
+      "publisher": "fox13seattle.com",
+      "title": "WA power outages back up after strong winds hit region overnight - FOX 13 Seattle",
+      "title_en": null,
+      "url": "https://www.fox13seattle.com/news/wa-power-outages-surge",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/fox-13-seattle-287734250/5092475978968-wa-power-outages-surge-to-52k-after-fierce-winds",
+      "published": "2026-12-26T19:38:32Z",
+      "publisher": "newsbreak.com",
+      "title": "WA power outages surge to 52K after fierce winds - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fox-13-seattle-287734250/5092475978968-wa-power-outages-surge-to-52k-after-fierce-winds",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/fox-13-seattle-287734250/5092475978968-powerful-winds-cause-new-outages-in-seattle-area-thousands-still-without-power",
+      "published": "2026-12-27T00:19:52Z",
+      "publisher": "newsbreak.com",
+      "title": "Powerful winds cause new outages in Seattle area; thousands still without power",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fox-13-seattle-287734250/5092475978968-powerful-winds-cause-new-outages-in-seattle-area-thousands-still-without-power",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T06:09:47Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 60000,
+    "date": "2026-12-26",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Tens of thousands of Puget Sound Energy customers woke up without power again Saturday…",
+      "By Saturday morning, outages surged back to more than 60,000.",
+      "Much of the impact is concentrated east of Lake Washington, including the communities of…"
+    ],
+    "evidence_en": {
+      "By Saturday morning, outages surged back to more than 60,000.": null,
+      "Much of the impact is concentrated east of Lake Washington, including the communities of…": null,
+      "Tens of thousands of Puget Sound Energy customers woke up without power again Saturday…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Sammamish",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5809402,
+        "lat": 47.64177,
+        "lon": -122.0804,
+        "name": "Sammamish",
+        "population": 52253,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5809402,
+      "lat": 47.64177,
+      "lon": -122.0804,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5074792f30"
+}

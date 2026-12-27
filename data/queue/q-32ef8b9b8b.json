@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://dailyvoice.com/article/fatal-prince-georges-county-crash-causes-power-outage",
+      "published": "2026-12-26T16:10:00Z",
+      "publisher": "dailyvoice.com",
+      "title": "Fatal Prince George's County Crash Causes Power Outage - Daily Voice",
+      "title_en": null,
+      "url": "https://dailyvoice.com/article/fatal-prince-georges-county-crash-causes-power-outage/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/daily-voice-525087/5092312701945-deadly-crash-knocks-out-power-forces-road-closure-in-prince-george-s-county-police",
+      "published": "2026-12-26T16:50:38Z",
+      "publisher": "newsbreak.com",
+      "title": "Deadly Crash Knocks Out Power, Forces Road Closure In Prince George's County: Police",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/daily-voice-525087/5092312701945-deadly-crash-knocks-out-power-forces-road-closure-in-prince-george-s-county-police",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T06:09:47Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-26",
+    "date_basis": "published",
+    "deaths": 1,
+    "duration_min": null,
+    "evidence": [
+      "Fatal Prince George's County Crash Causes Power Outage",
+      "Two utility poles were struck during the crash, knocking out electricity in the surrounding…",
+      "power lines were down, and one of the drivers was pronounced dead at the…"
+    ],
+    "evidence_en": {
+      "Fatal Prince George's County Crash Causes Power Outage": null,
+      "Two utility poles were struck during the crash, knocking out electricity in the surrounding…": null,
+      "power lines were down, and one of the drivers was pronounced dead at the…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "MD"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4347778,
+      "lat": 39.29038,
+      "lon": -76.61219,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-32ef8b9b8b"
+}

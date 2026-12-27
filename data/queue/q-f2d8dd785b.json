@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://haligonia.ca/christmas-dinner-power-out-halifax-storm-2026-325713",
+      "published": "2026-12-26T16:46:02Z",
+      "publisher": "haligonia.ca",
+      "title": "Gravy on the BBQ: Christmas dinner without power - haligonia.ca",
+      "title_en": null,
+      "url": "https://haligonia.ca/christmas-dinner-power-out-halifax-storm-2026-325713/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T06:09:47Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-25",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A storm on Friday brought wind gusts of 93 km/h and knocked out power…",
+      "In Beaver Bank, dinner had just finished cooking when the power went out"
+    ],
+    "evidence_en": {
+      "A storm on Friday brought wind gusts of 93 km/h and knocked out power…": null,
+      "In Beaver Bank, dinner had just finished cooking when the power went out": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Beaver Bank",
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5896590,
+        "lat": 44.82484,
+        "lon": -63.68079,
+        "name": "Beaver Bank",
+        "population": 6000,
+        "region": "Nova Scotia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5896590,
+      "lat": 44.82484,
+      "lon": -63.68079,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f2d8dd785b"
+}

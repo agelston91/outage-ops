@@ -1,0 +1,92 @@
+{
+  "articles": [
+    {
+      "canonical": "https://sarnianewstoday.ca/midwestern/news/2026/12/26/power-outages-in-hanover",
+      "published": "2026-12-26T13:54:21Z",
+      "publisher": "sarnianewstoday.ca",
+      "title": "Power outages in Hanover",
+      "title_en": null,
+      "url": "https://sarnianewstoday.ca/midwestern/news/2026/12/26/power-outages-in-hanover",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cknxnewstoday.ca/news/2026/12/26/power-outages-in-hanover",
+      "published": "2026-12-26T17:49:23Z",
+      "publisher": "cknxnewstoday.ca",
+      "title": "Update: Power restored in Hanover - Midwestern Ontario News",
+      "title_en": null,
+      "url": "https://cknxnewstoday.ca/news/2026/12/26/power-outages-in-hanover",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://windsornewstoday.ca/midwestern/news/2026/12/26/power-outages-in-hanover",
+      "published": "2026-12-26T19:55:16Z",
+      "publisher": "windsornewstoday.ca",
+      "title": "Update: Power restored in Hanover - Windsor News Today",
+      "title_en": null,
+      "url": "https://windsornewstoday.ca/midwestern/news/2026/12/26/power-outages-in-hanover",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T06:09:47Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.93,
+    "customers": 2000,
+    "date": "2026-12-26",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Over 2,000 Westario customers in Hanover once again have power.",
+      "The exact cause of the outages is not publicly known at this time.",
+      "Update: Power restored in Hanover"
+    ],
+    "evidence_en": {
+      "Over 2,000 Westario customers in Hanover once again have power.": null,
+      "The exact cause of the outages is not publicly known at this time.": null,
+      "Update: Power restored in Hanover": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Hanover",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5970301,
+        "lat": 44.15009,
+        "lon": -81.03303,
+        "name": "Hanover",
+        "population": 7688,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5970301,
+      "lat": 44.15009,
+      "lon": -81.03303,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-f41978aa6b"
+}

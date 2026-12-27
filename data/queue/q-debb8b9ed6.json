@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cheknews.ca/planned-outage-near-tofino-after-vehicle-crash-damages-pole-1371435",
+      "published": "2026-12-26T23:32:18Z",
+      "publisher": "cheknews.ca",
+      "title": "Planned outage near Tofino after vehicle crash damages pole - CHEK News",
+      "title_en": null,
+      "url": "https://cheknews.ca/planned-outage-near-tofino-after-vehicle-crash-damages-pole-1371435/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T06:09:47Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2025-12-25",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": 220,
+    "evidence": [
+      "the crash on the Pacific Rim Highway damaged a pole and knocked out power",
+      "Crews made a temporary repair and restored power by around 8 a.m.",
+      "an estimated 548 customers in Tofino, Ahousaht and Opitsaht First Nations"
+    ],
+    "evidence_en": {
+      "Crews made a temporary repair and restored power by around 8 a.m.": null,
+      "an estimated 548 customers in Tofino, Ahousaht and Opitsaht First Nations": null,
+      "the crash on the Pacific Rim Highway damaged a pole and knocked out power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Tofino",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6354950,
+        "lat": 49.15314,
+        "lon": -125.90744,
+        "name": "Tofino",
+        "population": 2516,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6354950,
+      "lat": 49.15314,
+      "lon": -125.90744,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-debb8b9ed6"
+}

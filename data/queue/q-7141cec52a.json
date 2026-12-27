@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://yourgreatermoncton.ca/christmas-brings-power-outages-record-temps-and-rainfall-to-n-b",
+      "published": "2026-12-26T15:13:06Z",
+      "publisher": "yourgreatermoncton.ca",
+      "title": "Christmas brings power outages, record temps and rainfall to N.B. - Your Greater Moncton",
+      "title_en": null,
+      "url": "https://yourgreatermoncton.ca/christmas-brings-power-outages-record-temps-and-rainfall-to-n-b/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://yoursaintjohn.ca/christmas-brings-power-outages-record-temps-and-rainfall-to-n-b",
+      "published": "2026-12-26T15:17:56Z",
+      "publisher": "yoursaintjohn.ca",
+      "title": "Christmas brings power outages, record temps and rainfall to N.B. - Your Saint John",
+      "title_en": null,
+      "url": "https://yoursaintjohn.ca/christmas-brings-power-outages-record-temps-and-rainfall-to-n-b/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T06:09:47Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 35000,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Upwards of 35,000 New Brunswickers were in the dark when the outage began on…",
+      "around 15,000 customers remain without power",
+      "a powerful Christmas storm brought damaging winds, heavy rain, and record-breaking temperatures"
+    ],
+    "evidence_en": {
+      "Upwards of 35,000 New Brunswickers were in the dark when the outage began on…": null,
+      "a powerful Christmas storm brought damaging winds, heavy rain, and record-breaking temperatures": null,
+      "around 15,000 customers remain without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6076211,
+      "lat": 46.09454,
+      "lon": -64.7965,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7141cec52a"
+}

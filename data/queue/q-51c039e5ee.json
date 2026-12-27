@@ -80,6 +80,15 @@
       "title_en": "More than 9,000 homes still without power on Christmas Day | EnBeauce.com",
       "url": "https://www.enbeauce.com/actualites-nationale/pres-de-29-000-foyers-se-trouvent-toujours-sans-electricite-au-matin-de-noel/42482",
       "via": "rss"
+    },
+    {
+      "canonical": "https://montreal.citynews.ca/2026/12/26/hydro-quebec-restores-power-to-most-customers-after-christmas-outages-across-quebec",
+      "published": "2026-12-26T18:27:53Z",
+      "publisher": "montreal.citynews.ca",
+      "title": "Hydro-Québec restores power to most customers after Christmas outages across Quebec",
+      "title_en": null,
+      "url": "https://montreal.citynews.ca/2026/12/26/hydro-quebec-restores-power-to-most-customers-after-christmas-outages-across-quebec/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-25T18:54:00Z",
@@ -87,7 +96,7 @@
     "agent": "wind",
     "cause": "weather",
     "confidence": 0.95,
-    "customers": 59600,
+    "customers": 60000,
     "date": "2026-12-24",
     "date_basis": "published",
     "duration_min": null,

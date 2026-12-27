@@ -107,27 +107,72 @@
       "title_en": null,
       "url": "http://www.thegazette.com/news/national/ap-news-in-brief-at-11-04-p-m-est/article_29aca3cb-0cf5-52b7-a9ad-7c1ded080c85.html",
       "via": "gdelt"
+    },
+    {
+      "canonical": "https://ground.news/article/nearly-50k-still-without-power-in-maine-after-christmas-storm",
+      "published": "2026-12-26T16:20:23Z",
+      "publisher": "ground.news",
+      "title": "Christmas Storm Batters Maine, Leaving Tens of Thousands Without Power, Flooded Roads ...",
+      "title_en": null,
+      "url": "https://ground.news/article/nearly-50k-still-without-power-in-maine-after-christmas-storm",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/bangor-daily-news-1696700/5092055867406-more-than-40k-still-without-power-in-maine-after-christmas-storm",
+      "published": "2026-12-26T16:36:22Z",
+      "publisher": "newsbreak.com",
+      "title": "More than 40K still without power in Maine after Christmas storm - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/bangor-daily-news-1696700/5092055867406-more-than-40k-still-without-power-in-maine-after-christmas-storm",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newscentermaine.com/video/news/power-outage-check-vo/97-c78ff35e-b34d-4734-84e0-e99b307b5b77",
+      "published": "2026-12-26T23:24:17Z",
+      "publisher": "newscentermaine.com",
+      "title": "About 21,000 Maine customers remain without power after Christmas storm | newscentermaine.com",
+      "title_en": null,
+      "url": "https://www.newscentermaine.com/video/news/power-outage-check-vo/97-c78ff35e-b34d-4734-84e0-e99b307b5b77",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news-center-maine-524552/5092784863577-about-21-000-maine-customers-remain-without-power-after-christmas-storm",
+      "published": "2026-12-26T23:53:54Z",
+      "publisher": "newsbreak.com",
+      "title": "About 21,000 Maine customers remain without power after Christmas storm - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news-center-maine-524552/5092784863577-about-21-000-maine-customers-remain-without-power-after-christmas-storm",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news-center-maine-524552/5092775661116-about-21-000-maine-customers-remain-without-power-after-christmas-storm",
+      "published": "2026-12-27T00:29:57Z",
+      "publisher": "newsbreak.com",
+      "title": "About 21,000 Maine customers remain without power after Christmas storm - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news-center-maine-524552/5092775661116-about-21-000-maine-customers-remain-without-power-after-christmas-storm",
+      "via": "rss"
     }
   ],
   "created": "2026-12-26T06:20:49Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.93,
+    "confidence": 0.95,
     "customers": 190000,
     "date": "2026-12-24",
     "date_basis": "text",
     "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "CMP reported more than 36,000 customers without power.",
-      "Thousands of customers across Maine remained without electricity Christmas morning",
-      "a powerful storm bringing heavy rain and strong winds moved out of the state"
+      "An estimated 50,000 customers woke up without power Saturday morning after a holiday storm",
+      "down from a peak of approximately 53,500 on Christmas Day",
+      "CMP restored power to more than 90,000 customers Friday"
     ],
     "evidence_en": {
-      "CMP reported more than 36,000 customers without power.": null,
-      "Thousands of customers across Maine remained without electricity Christmas morning": null,
-      "a powerful storm bringing heavy rain and strong winds moved out of the state": null
+      "An estimated 50,000 customers woke up without power Saturday morning after a holiday storm": null,
+      "CMP restored power to more than 90,000 customers Friday": null,
+      "down from a peak of approximately 53,500 on Christmas Day": null
     },
     "fire": false,
     "is_power_outage": true,
