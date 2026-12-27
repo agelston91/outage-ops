@@ -281,6 +281,23 @@ const PASSING_STATUS = (status: number) => status === 408 || status === 429 || s
 const RANGE_IGNORED = 33;
 /** The waits before the 2nd to 5th tries: they count against the region's 330 minutes, about 7.5 minutes in all. */
 const TRY_WAITS_MS = [30_000, 60_000, 120_000, 240_000];
+/**
+ * Tries of a small request (the plan's HEAD requests, a region's .md5) after a passing failure, and the waits between
+ * them: Grid #4's us-northeast (27 December 2026) failed in a second on one refused connection (curl exit 7), which curl's
+ * own --retry doesn't try again. A 404 or another lasting answer fails at once, so a missing file is named.
+ */
+export const SMALL_TRIES = 3;
+const SMALL_WAITS_MS = [5_000, 15_000];
+
+/** Why a curl failure passes (a broken or refused connection, a timeout, a 408, 429 or 5xx), or undefined when it doesn't. */
+function passingFailure(error: unknown): string | undefined {
+  const exit = error instanceof ExecError ? error.exitCode : undefined;
+  const status = exit === 22 ? Number(/returned error: (\d{3})/.exec((error as Error).message)?.[1]) : undefined;
+  if (status !== undefined && PASSING_STATUS(status)) return `HTTP ${status}`;
+  if (exit !== undefined && RESUMABLE.has(exit)) return `curl exit ${exit}`;
+  return undefined;
+}
+
 /** A transfer slower than this for SPEED_TIME seconds is a stall: curl ends it, and the next try resumes it. */
 const SPEED_LIMIT = "51200";
 const SPEED_TIME = "300";
@@ -355,6 +372,21 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
     return read.timestamp;
   };
 
+  /** Runs a small request, made again up to SMALL_TRIES times after a passing failure (passingFailure). */
+  const tryAgain = async <T>(what: string, run: () => Promise<T>): Promise<T> => {
+    for (let tries = 1; ; tries++) {
+      try {
+        return await run();
+      } catch (error) {
+        const why = passingFailure(error);
+        if (why === undefined || tries >= SMALL_TRIES) throw error;
+        const wait = SMALL_WAITS_MS[tries - 1] ?? SMALL_WAITS_MS.at(-1)!;
+        log(`${what} failed (${why}, try ${tries} of ${SMALL_TRIES}); trying again in ${seconds(wait)} s`, "stage");
+        await sleep(wait);
+      }
+    }
+  };
+
   /** Runs a download step; its failure is a DownloadFailed, unless the disk filled. */
   const fetching = async <T>(what: string, run: () => Promise<T>): Promise<T> => {
     try {
@@ -377,7 +409,8 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
     const host = new URL(url).hostname;
     let current = url;
     for (let hop = 0; hop <= 3; hop++) {
-      const { stdout } = await fetching("the HEAD request", () => exec("curl", [...curlHead, current]));
+      const at = current;
+      const { stdout } = await fetching("the HEAD request", () => tryAgain(`the HEAD request of ${at}`, () => exec("curl", [...curlHead, at])));
       // The headers, then -w's line: the final response's status and redirect address.
       const text = stdout.trimEnd();
       const cut = text.lastIndexOf("\n");
@@ -465,14 +498,12 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
         return;
       } catch (error) {
         const exit = error instanceof ExecError ? error.exitCode : undefined;
-        const status = exit === 22 ? Number(/returned error: (\d{3})/.exec((error as Error).message)?.[1]) : undefined;
-        const passes = (exit !== undefined && RESUMABLE.has(exit)) || exit === RANGE_IGNORED || (status !== undefined && PASSING_STATUS(status));
-        if (!passes || tries >= DOWNLOAD_TRIES) throw error;
+        const passing = passingFailure(error) ?? (exit === RANGE_IGNORED ? `curl exit ${exit}` : undefined);
+        if (passing === undefined || tries >= DOWNLOAD_TRIES) throw error;
         if (exit === RANGE_IGNORED) await rm(path, { force: true });
         const got = await stat(path).then((s) => s.size, () => 0);
         const wait = TRY_WAITS_MS[tries - 1] ?? TRY_WAITS_MS.at(-1)!;
-        const why = status ? `HTTP ${status}` : `curl exit ${exit}`;
-        log(`${id}: the download broke off at ${count(got)} of ${count(size)} bytes (${why}, try ${tries} of ${DOWNLOAD_TRIES}); resuming in ${seconds(wait)} s`, "stage");
+        log(`${id}: the download broke off at ${count(got)} of ${count(size)} bytes (${passing}, try ${tries} of ${DOWNLOAD_TRIES}); resuming in ${seconds(wait)} s`, "stage");
         await sleep(wait);
       }
     }
@@ -491,7 +522,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
       throw new Error(`Not enough disk for ${id}: ${free} bytes free, ${target.size + SPARE_BYTES} needed (the extract and 1 GB)`);
     }
     // A time limit of its own: the extract's download has none, but a checksum file takes seconds.
-    const getSum = () => fetching("the .md5", () => exec("curl", [...curl, "--retry", "2", "--max-time", "120", `${target.url}.md5`]));
+    const getSum = () => fetching("the .md5", () => tryAgain(`${id}: the .md5`, () => exec("curl", [...curl, "--max-time", "120", `${target.url}.md5`])));
     const { value: sum, ms: sumMs } = await timed(`fetching ${id}'s md5`, getSum);
     const md5 = /^([0-9a-f]{32})\b/i.exec(sum.stdout.trim())?.[1]?.toLowerCase();
     if (!md5) throw new DownloadFailed(`${id}: the .md5 file has no checksum`);
