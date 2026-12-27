@@ -62,6 +62,11 @@ export function EditPublished({
   /** When the incident was opened: its seconds go in the review line, as a card's do. */
   const opened = useRef(0);
   const search = useRef<HTMLInputElement | null>(null);
+  /**
+   * Moves the reviewer made (Esc, a search, an incident opened): a save's reload of its incident, answered after one,
+   * is dropped, so a slow answer never takes the panel back to where the reviewer was (CI on 99e3832, 27 December 2026).
+   */
+  const moves = useRef(0);
   const seconds = () =>
     Math.min(600, Math.round((performance.now() - opened.current) / 100) / 10);
 
@@ -75,6 +80,7 @@ export function EditPublished({
       const { mode: m, chosen: c, onClose: close } = latest.current;
       if (m === "edit") return;
       e.preventDefault();
+      moves.current++;
       if (m === "retract") setMode("view");
       else if (c) {
         setChosen(undefined);
@@ -85,16 +91,26 @@ export function EditPublished({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  /** Searches made: only the latest one's answer is shown, however late an earlier one comes back. */
+  const searches = useRef(0);
   const find = async () => {
+    const seq = ++searches.current;
+    moves.current++;
+    // The field's own value: what was typed, even before a render caught up with it.
+    const q = search.current?.value ?? query;
     try {
-      setHits(await searchIncidents(query));
+      const found = await searchIncidents(q);
+      if (seq === searches.current) setHits(found);
     } catch (error) {
-      onStatus(`Couldn't search: ${messageOf(error)}`);
+      if (seq === searches.current) onStatus(`Couldn't search: ${messageOf(error)}`);
     }
   };
   const open = async (id: string) => {
+    // Its answer is dropped if the reviewer moved on before it came (another incident opened, a search, Esc).
+    const at = ++moves.current;
     try {
       const found = await getIncident(id);
+      if (moves.current !== at) return;
       setChosen(found.incident);
       setVersion(found.version);
       setMode("view");
@@ -103,21 +119,25 @@ export function EditPublished({
       setNote("");
       opened.current = performance.now();
     } catch (error) {
-      onStatus(`Couldn't open ${id}: ${messageOf(error)}`);
+      if (moves.current === at) onStatus(`Couldn't open ${id}: ${messageOf(error)}`);
     }
   };
   /** Runs a correction or retraction, then shows the incident as its file has it now. */
   const save = async (what: () => Promise<string>) => {
     if (busy || !chosen) return;
     const id = chosen.id;
+    const at = moves.current;
     setBusy(true);
     try {
       onStatus(await what());
-      const found = await getIncident(id);
-      setChosen(found.incident);
-      setVersion(found.version);
+      // Saved: the panel is the incident's view at once, as the status says, so Esc goes back to the search even while
+      // the reload below is on its way (it was still the form, whose Esc only went back to the incident).
       setMode("view");
       setHits(undefined);
+      const found = await getIncident(id);
+      if (moves.current !== at) return;
+      setChosen(found.incident);
+      setVersion(found.version);
     } catch (error) {
       onStatus(messageOf(error));
     } finally {

@@ -106,6 +106,9 @@ test("the feed parses strictly, holds only what XML allows, and has Atom's requi
   const feed = parse(xml);
   assert.equal(feed.name, "feed");
   for (const name of ["id", "title", "updated", "author"]) one(feed, name);
+  // The site's name (the owner, 27 December 2026; docs/DESIGN.md, open decision 1).
+  assert.equal(one(feed, "title").text, "Glonzo Tracker: new and changed outages");
+  assert.equal(one(one(feed, "author"), "name").text, "Glonzo Tracker");
   assert.match(one(feed, "updated").text, RFC3339);
   assert.equal(one(feed, "updated").text, "2026-12-04T08:00:00Z");
   assert.equal(kids(feed, "link").filter((l) => l.attrs.rel === "self").length, 1);
