@@ -128,10 +128,15 @@ test("grid.yml plans on up to 3 runners, each only while there is no plan, and t
     assert.ok(job(id).includes("\n      regions: ${{ steps.regions.outputs.regions }}\n"), id);
   }
   const steps = job("plan");
-  assert.ok(steps.includes("        continue-on-error: ${{ env.LAST_PLAN != 'yes' }}\n"), "the job stays green, so a re-run of the failed jobs keeps the plan");
+  // Every step, the setup's too: the job stays green, so a re-run of the failed jobs keeps the plan.
+  const each = steps.slice(steps.indexOf("    steps: &plan-steps\n")).split(/^      - /m).slice(1);
+  assert.equal(each.length, 6);
+  for (const step of each) assert.ok(step.includes("        continue-on-error: ${{ env.LAST_PLAN != 'yes' }}\n"), step);
   // The regions are the plan's word that it is there: written last, once its file is uploaded.
   assert.ok(steps.indexOf("name: grid-plan") < steps.indexOf("id: regions"));
-  assert.equal(steps.split("if: ${{ steps.resolve.outcome == 'success' }}").length - 1, 2);
+  // Each only after the one before it passed: a failed step doesn't stop the job any more.
+  assert.ok(each[4]!.includes("        id: upload\n        if: ${{ steps.resolve.outcome == 'success' }}\n"));
+  assert.ok(each[5]!.includes("        id: regions\n        if: ${{ steps.upload.outcome == 'success' }}\n"));
   const planned = job("planned");
   assert.ok(planned.includes("    needs: [plan, plan-2, plan-3]\n    if: ${{ !cancelled() && (needs.plan.outputs.regions || needs.plan-2.outputs.regions || needs.plan-3.outputs.regions) != '' }}\n"));
   assert.ok(planned.includes("      regions: ${{ needs.plan.outputs.regions || needs.plan-2.outputs.regions || needs.plan-3.outputs.regions }}\n"));

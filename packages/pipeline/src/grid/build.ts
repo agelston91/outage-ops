@@ -327,6 +327,11 @@ class HeadAnswered extends DownloadFailed {
   }
 }
 
+/** Whether a HEAD request failed without any HTTP answer: curl's own failure, however it was wrapped on the way. */
+function gotNoAnswer(error: unknown): boolean {
+  return error instanceof ExecError || (error instanceof Error && error.cause !== undefined && gotNoAnswer(error.cause));
+}
+
 /** Why a curl failure passes (a broken or refused connection, a timeout, a 408, 429 or 5xx), or undefined when it doesn't. */
 function passingFailure(error: unknown): string | undefined {
   if (error instanceof HeadAnswered) return PASSING_STATUS(error.status) ? `HTTP ${error.status}` : undefined;
@@ -401,12 +406,17 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   /** The address findAddress found, which curl is held to (--resolve) until it isn't reached any more. */
   let held: { host: string; address: string } | undefined;
   const pin = () => (held ? ["--resolve", `${held.host}:443:${held.address}`] : []);
-  /** Runs a request of a region's, letting the held address go when it isn't reached, so the next try may use any. */
-  const letGo = async <T>(id: string, run: () => Promise<T>): Promise<T> => {
+  /**
+   * Runs a request of a region's, letting the held address go when it isn't reached, so the next try may use any.
+   * `sending`: whether it sent anything this time. curl ends a stalled transfer with a 28 too, and the address that was
+   * sending is the one to resume from.
+   */
+  const letGo = async <T>(id: string, run: () => Promise<T>, sending?: () => Promise<boolean>): Promise<T> => {
     try {
       return await run();
     } catch (error) {
-      if (held && error instanceof ExecError && error.exitCode !== undefined && NOT_REACHED.has(error.exitCode)) {
+      const exit = error instanceof ExecError ? error.exitCode : undefined;
+      if (held && exit !== undefined && NOT_REACHED.has(exit) && !(exit === 28 && (await sending?.()))) {
         log(`${id}: ${held.address} isn't reached any more; any address may be used again`, "stage");
         held = undefined;
       }
@@ -480,7 +490,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
         if (why === undefined || tries >= most) throw error;
         const wait = TRY_WAITS_MS[tries - 1] ?? TRY_WAITS_MS.at(-1)!;
         if (until !== undefined && clock() + wait > until) {
-          throw new DownloadFailed(`${what} failed (${why}, try ${tries} of ${most}); the plan's ${PLAN_RETRY_MINUTES} minutes of trying again are used up: ${(error as Error).message}`);
+          throw new DownloadFailed(`${what} failed (${why}, try ${tries} of ${most}); the plan's ${PLAN_RETRY_MINUTES} minutes of trying again are used up: ${(error as Error).message}`, { cause: error });
         }
         log(`${what} failed (${why}, try ${tries} of ${most}); trying again in ${seconds(wait)} s`, "stage");
         await sleep(wait);
@@ -497,7 +507,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
       if (error instanceof ExecError && error.exitCode === CURL_WRITE_ERROR) {
         throw new Error(`${what}: the disk filled during the download (curl exit 23): ${error.message}`, { cause: error });
       }
-      throw new DownloadFailed(`${what}: ${(error as Error).message}`);
+      throw new DownloadFailed(`${what}: ${(error as Error).message}`, { cause: error });
     }
   };
 
@@ -591,7 +601,9 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
       } catch (error) {
         // Only a 404 says the file isn't there: a refusal, or the plan's retries used up, says nothing about it.
         if (!(error instanceof HeadAnswered && error.status === 404)) {
-          throw new Error(`couldn't check ${r.id}'s file for ${common}, the newest day every region has (${(error as Error).message}); a new runner may reach it: the next plan job, or Re-run failed jobs`, { cause: error });
+          // Only a runner that got no answer is worth changing: a 429 or 5xx is Geofabrik being busy, for any runner.
+          const advice = gotNoAnswer(error) ? "a new runner may reach it: the next plan job, or Re-run failed jobs" : "run Grid again in a few hours";
+          throw new Error(`couldn't check ${r.id}'s file for ${common}, the newest day every region has (${(error as Error).message}); ${advice}`, { cause: error });
         }
         throw new Error(`${config.source}'s extracts have no day every region has: ${r.id} has no file for ${common} (${(error as Error).message}); run Grid again in a few hours`, { cause: error });
       }
@@ -604,16 +616,18 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
    * tries in all. The address is the plan's dated file, which doesn't change under a resumed download.
    */
   const download = async (id: string, url: string, size: number, path: string) => {
+    const bytes = () => stat(path).then((s) => s.size, () => 0);
     for (let tries = 1; ; tries++) {
+      const before = await bytes();
       try {
-        await letGo(id, () => exec("curl", [...curl, ...pin(), "-S", "-C", "-", "--speed-limit", SPEED_LIMIT, "--speed-time", SPEED_TIME, "-o", path, url]));
+        await letGo(id, () => exec("curl", [...curl, ...pin(), "-S", "-C", "-", "--speed-limit", SPEED_LIMIT, "--speed-time", SPEED_TIME, "-o", path, url]), async () => (await bytes()) > before);
         return;
       } catch (error) {
         const exit = error instanceof ExecError ? error.exitCode : undefined;
         const passing = passingFailure(error) ?? (exit === RANGE_IGNORED ? `curl exit ${exit}` : undefined);
         if (passing === undefined || tries >= DOWNLOAD_TRIES) throw error;
         if (exit === RANGE_IGNORED) await rm(path, { force: true });
-        const got = await stat(path).then((s) => s.size, () => 0);
+        const got = await bytes();
         const wait = TRY_WAITS_MS[tries - 1] ?? TRY_WAITS_MS.at(-1)!;
         log(`${id}: the download broke off at ${count(got)} of ${count(size)} bytes (${passing}, try ${tries} of ${DOWNLOAD_TRIES}); resuming in ${seconds(wait)} s`, "stage");
         await sleep(wait);

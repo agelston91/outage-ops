@@ -40,23 +40,28 @@ jobs:
       regions: ${{ steps.regions.outputs.regions }}
     env:
       LAST_PLAN: "no"
+    # Whatever step fails, the first two plan jobs stay green, so the run can still pass, and a later "Re-run failed
+    # jobs" keeps the plan. Only one cut off by its 15 minutes, or a lost runner, is red and plans again then.
     steps: &plan-steps
       - uses: actions/checkout@v7
+        continue-on-error: ${{ env.LAST_PLAN != 'yes' }}
         with:
           persist-credentials: false
       - uses: actions/setup-node@v7
+        continue-on-error: ${{ env.LAST_PLAN != 'yes' }}
         with:
           node-version: lts/*
           cache: npm
       - run: npm ci
+        continue-on-error: ${{ env.LAST_PLAN != 'yes' }}
       - name: Resolve the extracts
         id: resolve
-        # The first two leave the job green when they fail, so the run can still pass, and "Re-run failed jobs" later in
-        # it never plans again.
         continue-on-error: ${{ env.LAST_PLAN != 'yes' }}
         run: exec node packages/pipeline/src/grid/build.ts --make-plan grid-plan/plan.json
       - uses: actions/upload-artifact@v7
+        id: upload
         if: ${{ steps.resolve.outcome == 'success' }}
+        continue-on-error: ${{ env.LAST_PLAN != 'yes' }}
         with:
           name: grid-plan
           path: grid-plan/
@@ -64,10 +69,11 @@ jobs:
           overwrite: true
           if-no-files-found: error
           retention-days: 7
-      # Last: its output tells the other jobs there is a plan.
+      # Last, and only once the plan's file is there: its output tells the other jobs there is a plan.
       - name: List the regions
         id: regions
-        if: ${{ steps.resolve.outcome == 'success' }}
+        if: ${{ steps.upload.outcome == 'success' }}
+        continue-on-error: ${{ env.LAST_PLAN != 'yes' }}
         # The ids come from config/grid.json, where they are lowercase letters, digits and hyphens.
         run: echo "regions=$(jq -c '[.regions[].id]' grid-plan/plan.json)" >> "$GITHUB_OUTPUT"
 
