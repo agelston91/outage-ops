@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://www.fox13seattle.com/video/fmc-dgg6cddoim3vbvk4",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/fox-13-seattle-287734250/5092447381818-tens-of-thousands-of-pse-customers-still-without-power",
+      "published": "2026-12-26T20:37:31Z",
+      "publisher": "newsbreak.com",
+      "title": "Tens of thousands of PSE customers still without power - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fox-13-seattle-287734250/5092447381818-tens-of-thousands-of-pse-customers-still-without-power",
+      "via": "rss"
     }
   ],
   "created": "2026-12-27T06:09:47Z",
@@ -28,9 +37,11 @@
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Tens of thousands of Puget Sound Energy customers are waking up without power again…"
+      "Tens of thousands of Puget Sound Energy customers are waking up without power again…",
+      "Tens of thousands of PSE customers still without power"
     ],
     "evidence_en": {
+      "Tens of thousands of PSE customers still without power": null,
       "Tens of thousands of Puget Sound Energy customers are waking up without power again…": null
     },
     "fire": false,
@@ -50,7 +61,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

@@ -1,0 +1,89 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.pressreader.com/canada/the-hamilton-spectator/20261226/281672557093375",
+      "published": "2026-12-27T10:46:38Z",
+      "publisher": "pressreader.com",
+      "title": "Tens of thousands without power after storm strikes the Maritimes | The Hamilton Spectator",
+      "title_en": null,
+      "url": "https://www.pressreader.com/canada/the-hamilton-spectator/20261226/281672557093375",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/atlantic/article/power-restored-for-most-atlantic-canadians-after-holiday-storm",
+      "published": "2026-12-27T14:46:08Z",
+      "publisher": "ctvnews.ca",
+      "title": "Power restored for most Atlantic Canadians after holiday storm - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/atlantic/article/power-restored-for-most-atlantic-canadians-after-holiday-storm/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thestar.com/news/canada/power-restored-for-most-atlantic-canadians-after-holiday-storm/article_f3c5c022-539e-54c8-bf38-575f9a06559f.html",
+      "published": "2026-12-27T16:14:21Z",
+      "publisher": "thestar.com",
+      "title": "Power restored for most Atlantic Canadians after holiday storm - Toronto Star",
+      "title_en": null,
+      "url": "https://www.thestar.com/news/canada/power-restored-for-most-atlantic-canadians-after-holiday-storm/article_f3c5c022-539e-54c8-bf38-575f9a06559f.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.castanet.net/news/Canada/642293/Power-restored-for-most-Atlantic-Canadians-after-holiday-storm",
+      "published": "2026-12-27T16:25:24Z",
+      "publisher": "castanet.net",
+      "title": "Power restored for most Atlantic Canadians after holiday storm - Castanet.net",
+      "title_en": null,
+      "url": "https://www.castanet.net/news/Canada/642293/Power-restored-for-most-Atlantic-Canadians-after-holiday-storm",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T22:32:17Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-27",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Tens of thousands without power after storm strikes the Maritimes",
+      "Power restored for most Atlantic Canadians after holiday storm"
+    ],
+    "evidence_en": {
+      "Power restored for most Atlantic Canadians after holiday storm": null,
+      "Tens of thousands without power after storm strikes the Maritimes": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6094817,
+      "lat": 45.41117,
+      "lon": -75.69812,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e460209a30"
+}

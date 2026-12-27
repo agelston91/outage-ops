@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://cedirates.com/news/us-storms-leave-thousands-without-power-and-travel-disrupted-on-christmas-day",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=JSRyyH3IwaQ",
+      "published": "2026-12-27T19:58:23Z",
+      "publisher": "youtube.com",
+      "title": "Severe Winter Storm - Roads Closed, Power Outages - US In Panic - 12am News Headlines",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=JSRyyH3IwaQ",
+      "via": "rss"
     }
   ],
   "created": "2026-12-26T22:11:32Z",
@@ -30,9 +39,11 @@
     "duration_min": null,
     "evidence": [
       "US storms disrupt holiday travel, leave thousands without power",
-      "US storms leave thousands without power and travel disrupted on Christmas Day"
+      "US storms leave thousands without power and travel disrupted on Christmas Day",
+      "Severe Winter Storm - Roads Closed, Power Outages - US In Panic"
     ],
     "evidence_en": {
+      "Severe Winter Storm - Roads Closed, Power Outages - US In Panic": null,
       "US storms disrupt holiday travel, leave thousands without power": null,
       "US storms leave thousands without power and travel disrupted on Christmas Day": null
     },
@@ -53,7 +64,8 @@
   ],
   "flags": [
     "geocode_low",
-    "headline_only"
+    "headline_only",
+    "low_confidence"
   ],
   "geocode": {
     "candidates": [],

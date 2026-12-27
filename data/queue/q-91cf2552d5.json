@@ -44,6 +44,15 @@
       "title_en": null,
       "url": "https://www.cp24.com/news/canada/2026/12/25/stormy-christmas-morning-for-parts-of-canada-thousands-without-power-in-maritimes/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://ca.finance.yahoo.com/news/power-restored-most-atlantic-canadians-155436235.html",
+      "published": "2026-12-27T16:00:00Z",
+      "publisher": "ca.finance.yahoo.com",
+      "title": "Power restored for most Atlantic Canadians after holiday storm - Yahoo! Finance Canada",
+      "title_en": null,
+      "url": "https://ca.finance.yahoo.com/news/power-restored-most-atlantic-canadians-155436235.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-26T06:20:49Z",
@@ -51,7 +60,7 @@
     "agent": "wind",
     "cause": "weather",
     "confidence": 0.9,
-    "customers": 70000,
+    "customers": 100000,
     "date": "2026-12-25",
     "date_basis": "published",
     "duration_min": null,

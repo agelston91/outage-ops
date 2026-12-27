@@ -17,6 +17,51 @@
       "title_en": null,
       "url": "https://www.theglobeandmail.com/canada/article-thousands-without-power-ferries-cancelled-after-bc-windstorm/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://fraservalleytoday.ca/2026/12/26/thousands-without-power-ferries-cancelled-as-wind-whips-b-c-coast",
+      "published": "2026-12-27T06:18:26Z",
+      "publisher": "fraservalleytoday.ca",
+      "title": "Thousands without power, ferries cancelled as wind whips B.C. coast | Fraser Valley Today",
+      "title_en": null,
+      "url": "https://fraservalleytoday.ca/2026/12/26/thousands-without-power-ferries-cancelled-as-wind-whips-b-c-coast/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=rQEphKIi1qs",
+      "published": "2026-12-27T18:28:06Z",
+      "publisher": "youtube.com",
+      "title": "10K+ without power as wind, coastal flood warnings blanket Vancouver Island - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=rQEphKIi1qs",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thestar.com/news/canada/british-columbia/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations/article_7fba3ef6-57a6-51f4-9af1-5ccf3505bcec.html",
+      "published": "2026-12-27T18:38:35Z",
+      "publisher": "thestar.com",
+      "title": "Cleanup continues across B.C. after holiday storm triggers outages and cancellations",
+      "title_en": null,
+      "url": "https://www.thestar.com/news/canada/british-columbia/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations/article_7fba3ef6-57a6-51f4-9af1-5ccf3505bcec.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.timescolonist.com/local-news/coastal-flooding-warnings-issued-for-parts-of-vancouver-island-on-christmas-day-13168675",
+      "published": "2026-12-27T18:45:55Z",
+      "publisher": "timescolonist.com",
+      "title": "Cleanup continues after holiday storm triggers outages and cancellations - Times Colonist",
+      "title_en": null,
+      "url": "https://www.timescolonist.com/local-news/coastal-flooding-warnings-issued-for-parts-of-vancouver-island-on-christmas-day-13168675",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thespec.com/life/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations/article_04fe0c28-ec70-556a-82af-fd64787fa046.html",
+      "published": "2026-12-27T20:22:37Z",
+      "publisher": "thespec.com",
+      "title": "Cleanup continues across B.C. after holiday storm triggers outages and cancellations",
+      "title_en": null,
+      "url": "https://www.thespec.com/life/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations/article_04fe0c28-ec70-556a-82af-fd64787fa046.html",
+      "via": "rss"
     }
   ],
   "created": "2026-12-27T13:44:47Z",
@@ -24,15 +69,17 @@
     "agent": "wind",
     "cause": "weather",
     "confidence": 0.85,
-    "customers": null,
-    "date": "2026-12-27",
-    "date_basis": "published",
+    "customers": 10000,
+    "date": "2026-12-26",
+    "date_basis": "text",
     "duration_min": null,
     "evidence": [
       "Thousands without power, ferries cancelled after B.C. windstorm",
-      "Winter storm leaves thousands without power in B.C."
+      "Winter storm leaves thousands without power in B.C.",
+      "10K+ without power as wind, coastal flood warnings blanket Vancouver Island"
     ],
     "evidence_en": {
+      "10K+ without power as wind, coastal flood warnings blanket Vancouver Island": null,
       "Thousands without power, ferries cancelled after B.C. windstorm": null,
       "Winter storm leaves thousands without power in B.C.": null
     },
@@ -42,7 +89,9 @@
       "country": "CA",
       "region": "BC"
     },
-    "targets": []
+    "targets": [
+      "rail"
+    ]
   },
   "extractors": [
     {

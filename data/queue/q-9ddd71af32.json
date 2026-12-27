@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://yoursaintjohn.ca/rothesay-opens-comfort-centre-for-those-affected-by-outages",
+      "published": "2026-12-27T16:46:12Z",
+      "publisher": "yoursaintjohn.ca",
+      "title": "Rothesay opens comfort centre for those affected by outages - Your Saint John",
+      "title_en": null,
+      "url": "https://yoursaintjohn.ca/rothesay-opens-comfort-centre-for-those-affected-by-outages/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T22:32:17Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 40000,
+    "date": "2025-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "More than 40,000 New Brunswickers were in the dark when the outage began on…",
+      "The town of Rothesay is joining Grand Bay-Westfield in opening a comfort centre",
+      "following a significant wind and rain storm that lasted until Christmas Day"
+    ],
+    "evidence_en": {
+      "More than 40,000 New Brunswickers were in the dark when the outage began on…": null,
+      "The town of Rothesay is joining Grand Bay-Westfield in opening a comfort centre": null,
+      "following a significant wind and rain storm that lasted until Christmas Day": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rothesay",
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6128033,
+        "lat": 45.38046,
+        "lon": -65.96744,
+        "name": "Rothesay",
+        "population": 11977,
+        "region": "New Brunswick"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6128033,
+      "lat": 45.38046,
+      "lon": -65.96744,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-9ddd71af32"
+}

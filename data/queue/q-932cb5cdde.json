@@ -1,0 +1,84 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/fremont-oh/crime/6643-43032_1798337871_llvgrgkj-sparking-power-line-and-possible-transformer-fire",
+      "published": "2026-12-27T08:03:46Z",
+      "publisher": "newsbreak.com",
+      "title": "Sparking power line and possible transformer fire, Fremont OH - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fremont-oh/crime/6643-43032_1798337871_llvgrgkj-sparking-power-line-and-possible-transformer-fire",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/fremont-oh/crime/6643-43012_1798338623_burzudnc-officers-address-traffic-issues-on-route-53",
+      "published": "2026-12-27T12:46:40Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer fire knocks out traffic lights in Fremont, Fremont OH - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/fremont-oh/crime/6643-43012_1798338623_burzudnc-officers-address-traffic-issues-on-route-53",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T22:32:17Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-26",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A transformer fire near Cedar St and Old Oak Harbor Rd left traffic lights…",
+      "Street department stop signs requested for dark intersections",
+      "officers responded to a reported transformer fire near Cedar Street and Old Oak Harbor…"
+    ],
+    "evidence_en": {
+      "A transformer fire near Cedar St and Old Oak Harbor Rd left traffic lights…": null,
+      "Street department stop signs requested for dark intersections": null,
+      "officers responded to a reported transformer fire near Cedar Street and Old Oak Harbor…": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Fremont",
+      "country": "US",
+      "region": "OH"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5155207,
+        "lat": 41.35033,
+        "lon": -83.12186,
+        "name": "Fremont",
+        "population": 16297,
+        "region": "Ohio"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5155207,
+      "lat": 41.35033,
+      "lon": -83.12186,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-932cb5cdde"
+}

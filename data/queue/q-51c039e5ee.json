@@ -89,6 +89,15 @@
       "title_en": null,
       "url": "https://montreal.citynews.ca/2026/12/26/hydro-quebec-restores-power-to-most-customers-after-christmas-outages-across-quebec/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.985fm.ca/audio/824144/panne-de-courant-on-est-dans-la-derniere-phase-du-retablissement",
+      "published": "2026-12-27T01:43:08Z",
+      "publisher": "985fm.ca",
+      "title": "Pannes de courant: «On est dans la dernière phase du rétablissement - 98.5 Montréal",
+      "title_en": "Power outages: \"We are in the final phase of restoration\" - 98.5 Montréal",
+      "url": "https://www.985fm.ca/audio/824144/panne-de-courant-on-est-dans-la-derniere-phase-du-retablissement",
+      "via": "rss"
     }
   ],
   "created": "2026-12-25T18:54:00Z",
@@ -99,6 +108,7 @@
     "customers": 60000,
     "date": "2026-12-24",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "More than 38,000 customers are without power as high winds rip through the region",

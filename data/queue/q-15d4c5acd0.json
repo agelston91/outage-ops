@@ -44,6 +44,24 @@
       "title_en": null,
       "url": "https://www.yahoo.com/news/weather-news/articles/thousands-eversource-customers-lose-power-130827018.html",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/weather-news/articles/connecticut-preps-bomb-cyclone-while-152249779.html",
+      "published": "2026-12-27T15:39:25Z",
+      "publisher": "yahoo.com",
+      "title": "Connecticut preps for bomb cyclone while recovering from Christmas Eve storm's outages ...",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/weather-news/articles/connecticut-preps-bomb-cyclone-while-152249779.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5093672275765-connecticut-preps-for-bomb-cyclone-while-recovering-from-christmas-eve-storm-s-outages-and-flooding",
+      "published": "2026-12-27T17:44:39Z",
+      "publisher": "newsbreak.com",
+      "title": "Connecticut preps for bomb cyclone while recovering from Christmas Eve storm's outages ...",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5093672275765-connecticut-preps-for-bomb-cyclone-while-recovering-from-christmas-eve-storm-s-outages-and-flooding",
+      "via": "rss"
     }
   ],
   "created": "2026-12-24T19:01:58Z",
@@ -51,9 +69,10 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.93,
-    "customers": 45000,
+    "customers": 175000,
     "date": "2026-12-24",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "more than 45,000 residents are without power Thursday afternoon",

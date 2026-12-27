@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.kiro7.com/news/storm-outages-disrupt-seattle-homes-businesses/OEXVXIRGVY5LHCU6LHFTOMIRU4",
+      "published": "2026-12-27T20:55:49Z",
+      "publisher": "kiro7.com",
+      "title": "Storm Outages Disrupt Seattle Homes and Businesses - KIRO 7",
+      "title_en": null,
+      "url": "https://www.kiro7.com/news/storm-outages-disrupt-seattle-homes-businesses/OEXVXIRGVY5LHCU6LHFTOMIRU4/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T22:32:17Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-27",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Storm Outages Disrupt Seattle Homes and Businesses",
+      "Power Restoration Continues Across Puget Sound"
+    ],
+    "evidence_en": {
+      "Power Restoration Continues Across Puget Sound": null,
+      "Storm Outages Disrupt Seattle Homes and Businesses": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Seattle",
+      "country": "US",
+      "region": "WA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5809844,
+        "lat": 47.60621,
+        "lon": -122.33207,
+        "name": "Seattle",
+        "population": 780995,
+        "region": "Washington"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5809844,
+      "lat": 47.60621,
+      "lon": -122.33207,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5c4d23dac4"
+}

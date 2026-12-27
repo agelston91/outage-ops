@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.orilliamatters.com/local-news/large-power-outage-leaves-parts-of-orillia-dark-sunday-13173419",
+      "published": "2026-12-27T17:07:44Z",
+      "publisher": "orilliamatters.com",
+      "title": "Large power outage leaves parts of Orillia dark Sunday",
+      "title_en": null,
+      "url": "https://www.orilliamatters.com/local-news/large-power-outage-leaves-parts-of-orillia-dark-sunday-13173419",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T22:32:17Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": 3200,
+    "date": "2026-12-27",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The Hydro One website says the outage is impacting almost 3,200 customers in Orillia.",
+      "an \"equipment failure\" sparked the outrage that began at about 11 a.m. Sunday",
+      "The outage has knocked some stop lights out of action."
+    ],
+    "evidence_en": {
+      "The Hydro One website says the outage is impacting almost 3,200 customers in Orillia.": null,
+      "The outage has knocked some stop lights out of action.": null,
+      "an \"equipment failure\" sparked the outrage that began at about 11 a.m. Sunday": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Orillia",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6094325,
+        "lat": 44.60868,
+        "lon": -79.42068,
+        "name": "Orillia",
+        "population": 31166,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6094325,
+      "lat": 44.60868,
+      "lon": -79.42068,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7163329676"
+}

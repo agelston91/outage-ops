@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=TSxZT7r_yNQ",
+      "published": "2026-12-27T15:15:52Z",
+      "publisher": "youtube.com",
+      "title": "Thousands remain without power after storms - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=TSxZT7r_yNQ",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.king5.com/video/news/local/thousands-remain-without-power-after-storms/281-2980d0a1-ddc1-45ad-8875-2d5c09215b31",
+      "published": "2026-12-27T15:59:27Z",
+      "publisher": "king5.com",
+      "title": "Thousands remain without power after storms | king5.com",
+      "title_en": null,
+      "url": "https://www.king5.com/video/news/local/thousands-remain-without-power-after-storms/281-2980d0a1-ddc1-45ad-8875-2d5c09215b31",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T22:32:17Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-27",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands remain without power after storms"
+    ],
+    "evidence_en": {
+      "Thousands remain without power after storms": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-d474e298f8"
+}

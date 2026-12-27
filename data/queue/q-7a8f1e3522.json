@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.yahoo.com/news/articles/florida-fatal-multi-vehicle-crash-201833821.html",
+      "published": "2026-12-27T20:38:54Z",
+      "publisher": "yahoo.com",
+      "title": "Florida fatal multi-vehicle crash results in power outages - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/articles/florida-fatal-multi-vehicle-crash-201833821.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cbs12.com/news/local/port-st-lucie-fatal-multivehicle-crash-southwest-rosser-boulevard-power-outages-road-closures-fpl-st-lucie-county-florida-news-december-27-2026",
+      "published": "2026-12-27T20:55:53Z",
+      "publisher": "cbs12.com",
+      "title": "Fatal multivehicle crash causes road closures, power outages in Port St. Lucie",
+      "title_en": null,
+      "url": "https://cbs12.com/news/local/port-st-lucie-fatal-multivehicle-crash-southwest-rosser-boulevard-power-outages-road-closures-fpl-st-lucie-county-florida-news-december-27-2026",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-27T22:32:17Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-27",
+    "date_basis": "text",
+    "deaths": 1,
+    "duration_min": null,
+    "evidence": [
+      "A power pole was struck during the crash, which resulted in power outages in…",
+      "Florida Power & Light is on scene working to restore power.",
+      "caused power outages in portions of the city"
+    ],
+    "evidence_en": {
+      "A power pole was struck during the crash, which resulted in power outages in…": null,
+      "Florida Power & Light is on scene working to restore power.": null,
+      "caused power outages in portions of the city": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Port St. Lucie",
+      "country": "US",
+      "region": "FL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4169171,
+        "lat": 27.29393,
+        "lon": -80.35033,
+        "name": "Port Saint Lucie",
+        "population": 164603,
+        "region": "Florida"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4169171,
+      "lat": 27.29393,
+      "lon": -80.35033,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7a8f1e3522"
+}
