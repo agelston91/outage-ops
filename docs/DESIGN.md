@@ -1,4 +1,4 @@
-# Outage Ops: design
+# Glonzo Tracker: design
 
 Condensed from the Plan tab of the planning doc "CyberSquirrel1-style outage map — build plan" (2026-12-01). The task cards are in `docs/PLAN.md`; every card's requirements include its Global constraints.
 
@@ -8,7 +8,7 @@ A public map and scoreboard of power outages of every cause reported in the news
 
 - **Approach:** a static site whose data lives as files in git, plus a review desk run on your own computer.
 - **Stack:** TypeScript, Astro, MapLibre with OpenFreeMap tiles, GeoNames for coordinates, GDELT and Google Alerts for news, Claude for reading articles, GitHub Actions and Pages.
-- **Licence:** the dataset stays CC BY-NC-SA 4.0, as CS1's is. The site has its own name ("Outage Ops" is a placeholder) and credits CS1.
+- **Licence:** the dataset stays CC BY-NC-SA 4.0, as CS1's is. The site has its own name, Glonzo Tracker (the owner, 27 December 2026), and credits CS1.
 - **Tone:** a factual map. CS1's joke lives on in the scoreboard, where confirmed cyberattacks sit next to squirrels.
 
 ## The CS1 archive
@@ -122,7 +122,7 @@ Each agent belongs to exactly one cause in `data/reference/agents.json`, so a sq
 
 ## Open decisions
 
-1. Name and domain ("Outage Ops" is a placeholder).
+1. Name and domain: the name is Glonzo Tracker (the owner, 27 December 2026). The domain stays the GitHub Pages address (https://agelston91.github.io/outage-ops/) until the owner chooses one; the repository and the package names keep "outage-ops".
 2. Live coverage at launch: start with the US and Canada.
 3. Who reviews, and when: two named reviewers and a daily 20-minute slot.
 4. Telecom and internet outages: out of scope unless a power outage caused them.

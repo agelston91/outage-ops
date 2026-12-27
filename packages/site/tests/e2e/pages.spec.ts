@@ -75,7 +75,7 @@ test("a headline that is markup shows as text and runs nothing", { tag: "@fixtur
   // Its English (T4.1b), labelled as a machine translation, and text too.
   await expect(page.locator("p.lede[lang=en]")).toHaveText("In English (machine translation): <i onclick=alert(4)>A balloon</i> & the lines");
   await expect(page.locator('main img[src="x"], main b[onmouseover], main i[onclick], main script')).toHaveCount(0);
-  await expect(page).toHaveTitle("<script>alert(1)</script> | Outage Ops");
+  await expect(page).toHaveTitle("<script>alert(1)</script> | Glonzo Tracker");
   await page.goto(`./?q=${encodeURIComponent("<script>")}`);
   await expect(page.locator(".incident-table tbody")).toContainText("<script>alert(1)</script>");
   await page.waitForTimeout(500);

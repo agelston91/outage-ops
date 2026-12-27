@@ -1,5 +1,8 @@
-/** "Outage Ops" is a placeholder until the name and domain are decided (docs/DESIGN.md, open decision 1). */
-export const SITE_NAME = "Outage Ops";
+/**
+ * The site's name, chosen by the owner on 27 December 2026 (docs/DESIGN.md, open decision 1). The domain is still the
+ * GitHub Pages address; the repository and the package names keep "outage-ops".
+ */
+export const SITE_NAME = "Glonzo Tracker";
 
 export const DEFAULT_DESCRIPTION =
   "A map of power outages and what caused them, from squirrels and storms to cars and cyberattacks.";
