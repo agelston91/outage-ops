@@ -11,6 +11,7 @@ import { BlueskyAuthError, BlueskyClient, FakeClient, linksOf } from "../src/pos
 import type { PostRecord, RecentPost } from "../src/post/bluesky.ts";
 import { planPosts } from "../src/post/plan.ts";
 import { PlanRefused, loadPostingConfig, sendCli, sendPlan } from "../src/post/send.ts";
+import { planCli } from "../src/post/plan.ts";
 import { graphemes, linkFacet, postText } from "../src/post/text.ts";
 
 const here = (p: string) => fileURLToPath(new URL(p, import.meta.url));
@@ -265,9 +266,10 @@ test("the send command: posting off, or a secret missing, says so and exits 0; t
   assert.equal(await run(true, { BLUESKY_HANDLE: "h" }), 0);
   assert.match(lines.join("\n"), /BLUESKY_HANDLE and BLUESKY_APP_PASSWORD aren't both set: nothing was sent/);
   assert.doesNotMatch(lines.join("\n"), /\bp\b.*password/i);
-  // The real config: off, five a day, the handle not set yet, and intake's site.
+  // The real config loads, in its shape, with intake's site. Its values are the owner's to change (on, the handle, the
+  // cap) without a test failing: CI and every deploy run these tests.
   const real = loadPostingConfig();
-  assert.deepEqual(real, { enabled: false, dailyCap: 5, siteUrl: SITE, handle: "" });
+  assert.deepEqual(Object.keys(real).sort(), ["dailyCap", "enabled", "handle", "siteUrl"]);
   assert.equal(real.siteUrl, JSON.parse(readFileSync(here("../../../config/intake.json"), "utf8")).siteUrl);
 });
 
@@ -278,4 +280,141 @@ test("the send job's files import only node: modules and each other, so it runs 
     assert.doesNotMatch(source, /\bimport\(|\brequire\(/, `${file}: no dynamic import`);
     for (const f of from) assert.match(f ?? "", /^(node:|\.\/bluesky\.ts$)/, `${file} imports ${f}`);
   }
+});
+
+// From the review of T5.1b (27 December 2026).
+
+const NOW = new Date("2027-01-10T06:00:00Z");
+const postedAt = (n: number, links: string[], createdAt = "2027-01-09T13:00:00Z", replyTo?: string): RecentPost => ({ uri: `at://did:plc:test/app.bsky.feed.post/${n}`, cid: `cid-${n}`, createdAt, links, ...(replyTo ? { replyTo } : {}) });
+
+test("links and control characters are taken out of a retraction's reason, a headline and its card; an entry that would still break a rule is dropped alone", async () => {
+  const page1 = `${SITE}incident/${id(1)}/`;
+  const retracted = incident(id(1), { status: "retracted", retraction_reason: "A duplicate of https://example.com/story, see http://x.example/y", updated: "2027-01-09T18:00:00Z" } as Partial<Incident>);
+  const fresh = incident(id(2), { title: "Squirrel\u0008 outage https://news.example/a in Topeka\u0001" });
+  const p = plan([retracted, fresh], NOW);
+  assert.deepEqual(p.map((e) => e.key), [`reply:incident/${id(1)}/`, `incident/${id(2)}/`]);
+  assert.equal(p[0]?.text, "Retracted: A duplicate of see");
+  const own = `${SITE}incident/${id(2)}/`;
+  assert.equal(p[1]?.text.split("\n")[1], "Squirrel outage in Topeka");
+  assert.doesNotMatch(p[1]?.text.replace(own, "") ?? "", /http|[\u0000-\u0009\u000b-\u001f]/i);
+  assert.equal(p[1]?.embed?.external.title, "Squirrel outage in Topeka");
+  const report = await send(p, new FakeClient({ posts: [postedAt(1, [page1])] }), NOW);
+  assert.deepEqual(report.posted, [`reply:incident/${id(1)}/`, `incident/${id(2)}/`]);
+  // A place too long to leave room for any headline: that entry is dropped, with why, and the rest go on.
+  const drops: [string, string][] = [];
+  const kept = planPosts([incident(id(3), { place: { city: "X".repeat(400), country: "US" } }), incident(id(4))], ref, { now: NOW, siteUrl: SITE, onDrop: (key, why) => drops.push([key, why]) });
+  assert.deepEqual(kept.map((e) => e.key), [`incident/${id(4)}/`]);
+  assert.deepEqual(drops.map(([k]) => k), [`incident/${id(3)}/`]);
+  assert.match(drops[0]?.[1] ?? "", /no room for the headline/);
+});
+
+test("labelBot makes a profile only when the account has none (RecordNotFound), with swapRecord null; another 400 stops it", async () => {
+  const run = async (getRecord: Response) => {
+    let put: Record<string, unknown> | undefined;
+    const fetcher = async (url: string | URL, init?: RequestInit) => {
+      const u = String(url);
+      if (u.endsWith("createSession")) return Response.json({ accessJwt: "jwt", did: "did:plc:test" });
+      if (u.includes("com.atproto.repo.getRecord")) return getRecord;
+      if (u.endsWith("com.atproto.repo.putRecord")) {
+        put = JSON.parse(String(init?.body));
+        return Response.json({ uri: "u", cid: "p2" });
+      }
+      return new Response("no", { status: 404 });
+    };
+    await new BlueskyClient({ handle: "h", appPassword: "p", fetch: fetcher }).labelBot();
+    return put;
+  };
+  assert.deepEqual(await run(Response.json({ error: "RecordNotFound", message: "Could not locate record" }, { status: 400 })), {
+    repo: "did:plc:test",
+    collection: "app.bsky.actor.profile",
+    rkey: "self",
+    swapRecord: null,
+    record: { $type: "app.bsky.actor.profile", labels: { $type: "com.atproto.label.defs#selfLabels", values: [{ val: "bot" }] } },
+  });
+  await assert.rejects(run(Response.json({ error: "InvalidRequest" }, { status: 400 })), /getRecord: HTTP 400/);
+});
+
+test("a post whose result is unknown (a 5xx, a network error) counts toward the day's cap; a 4xx doesn't", async () => {
+  const p = plan([1, 2, 3].map((n) => incident(id(n), { added: `2027-01-09T1${n}:00:00Z` })), NOW);
+  const unknown = await send(p, new FakeClient({ status: (n) => (n === 1 ? 503 : undefined) }), NOW, 2);
+  assert.deepEqual(unknown.posted, [`incident/${id(2)}/`]);
+  assert.deepEqual(unknown.skipped.map((s) => s.why), ["not posted (HTTP 503); tried again next run", "2 posts today already"]);
+  const refused = await send(p, new FakeClient({ status: (n) => (n === 1 ? 400 : undefined) }), NOW, 2);
+  assert.deepEqual(refused.posted, [`incident/${id(2)}/`, `incident/${id(3)}/`]);
+});
+
+test("a 429 while reading the account's posts stops the run and passes; a 401 there, or from a post after the first, fails it", async () => {
+  const p = plan([1, 2].map((n) => incident(id(n), { added: `2027-01-09T1${n}:00:00Z` })), NOW);
+  const busy = new FakeClient({ status: (n) => (n === 0 ? 429 : undefined) });
+  const report = await send(p, busy, NOW);
+  assert.deepEqual([report.posted, report.stoppedEarly, busy.records.length], [[], true, 0]);
+  assert.deepEqual(report.skipped.map((s) => s.why), [0, 1].map(() => "not tried: Bluesky asked for fewer requests (HTTP 429)"));
+  const second = new FakeClient({ status: (n) => (n === 2 ? 401 : undefined) });
+  await assert.rejects(send(p, second, NOW), BlueskyAuthError);
+  assert.deepEqual(second.records.map((r) => r.embed?.external.uri), [`${SITE}incident/${id(1)}/`]);
+});
+
+test("a retraction is answered once, under the oldest post that links its incident, whichever post an earlier reply is under", async () => {
+  const page1 = `${SITE}incident/${id(1)}/`;
+  const retracted = incident(id(1), { status: "retracted", retraction_reason: "Not an outage.", updated: "2027-01-09T18:00:00Z" } as Partial<Incident>);
+  const older = postedAt(1, [page1], "2027-01-09T13:00:00Z");
+  const handMade = postedAt(2, [`https://bsky.app/elsewhere`, page1], "2027-01-09T16:00:00Z");
+  const fresh = new FakeClient({ posts: [handMade, older] });
+  await send(plan([retracted], NOW), fresh, NOW);
+  assert.deepEqual(fresh.records[0]?.reply?.parent, { uri: older.uri, cid: older.cid });
+  const answered = new FakeClient({ posts: [older, handMade, postedAt(3, [], "2027-01-09T19:00:00Z", handMade.uri)] });
+  const report = await send(plan([retracted], NOW), answered, NOW);
+  assert.deepEqual([report.posted, answered.records.length], [[], 0]);
+});
+
+test("the plan's order: replies, the month's line, then outages oldest added first, whatever their ids and dates", () => {
+  const now = new Date("2027-01-07T06:00:00Z");
+  const december = incident("20261215-cccccc", { date: "2026-12-15", added: "2026-12-20T12:00:00Z" });
+  const late = incident("20270101-aaaaaa", { date: "2027-01-05", added: "2027-01-06T12:00:00Z" });
+  const early = incident("20270106-bbbbbb", { date: "2027-01-06", added: "2027-01-05T09:00:00Z" });
+  const retracted = incident("20270102-dddddd", { status: "retracted", retraction_reason: "No.", updated: "2027-01-06T00:00:00Z" } as Partial<Incident>);
+  assert.deepEqual(plan([late, retracted, december, early], now).map((e) => e.key), ["reply:incident/20270102-dddddd/", "monthly/2026-12/", "incident/20270106-bbbbbb/", "incident/20270101-aaaaaa/"]);
+  // A previous month with no outages has no line, though an older one has some.
+  assert.deepEqual(plan([incident("20261115-eeeeee", { date: "2026-11-15", added: "2026-11-20T12:00:00Z" })], now).map((e) => e.key), []);
+});
+
+test("the edges: 7 days from outage to added, merged incidents, a cause-only header, the card's English title", () => {
+  const at = (added: string) => plan([incident(id(1), { date: "2027-01-02", added })], new Date("2027-01-09T12:00:00Z")).length;
+  assert.equal(at("2027-01-09T00:00:00Z"), 1, "7 days to the second");
+  assert.equal(at("2027-01-09T00:00:01Z"), 0);
+  assert.equal(plan([incident(id(2), { status: "merged", merged_into: id(3) } as Partial<Incident>)], NOW).length, 0);
+  const weather = postText(incident(id(4), { agent: undefined, cause: "weather", place: { region: "ON", country: "CA" } } as Partial<Incident>), `${SITE}incident/${id(4)}/`, ref);
+  assert.equal(weather.text.split("\n")[0], "Weather · ON, CA · 8 Jan 2027 · 3,000 customers");
+  const en = plan([incident(id(5), { title: "Ardilla deja sin luz", title_en: "Squirrel cuts power" })], NOW)[0];
+  assert.equal(en?.embed?.external.title, "Squirrel cuts power");
+});
+
+test("a post linking our page on another host still counts as posted", async () => {
+  const p = plan([incident(id(1))], NOW);
+  const client = new FakeClient({ posts: [postedAt(1, [`https://glonzo.example/incident/${id(1)}/`])] });
+  assert.deepEqual((await send(p, client, NOW)).skipped, [{ key: `incident/${id(1)}/`, why: "already posted" }]);
+});
+
+test("a reply's facets get the same address checks: userinfo, another host, a case change, http, a port, an encoded ..", async () => {
+  for (const uri of [`https://agelston91.github.io@evil.example/outage-ops/`, "https://agelston91.github.io/outage-ops.evil/", "https://AGELSTON91.github.io/outage-ops/", "http://agelston91.github.io/outage-ops/", "https://agelston91.github.io:444/outage-ops/", "https://agelston91.github.io/outage-ops/%2e%2e/x"]) {
+    const text = `Retracted: see ${uri}`;
+    const reply = { key: `reply:incident/${id(1)}/`, text, facets: [linkFacet(text, uri)], replyTo: `incident/${id(1)}/` };
+    await assert.rejects(send([reply], new FakeClient(), NOW), PlanRefused, uri);
+  }
+});
+
+test("listRecords stops at a page whose records are all older than the 30 days, though it has a cursor", async () => {
+  let pages = 0;
+  const fetcher = async (url: string | URL) => {
+    const u = String(url);
+    if (u.endsWith("createSession")) return Response.json({ accessJwt: "jwt", did: "did:plc:test" });
+    pages++;
+    return Response.json({ records: [{ uri: "at://d/app.bsky.feed.post/1", cid: "c1", value: { text: "old", createdAt: "2026-10-01T00:00:00Z" } }], cursor: "more" });
+  };
+  assert.deepEqual(await new BlueskyClient({ handle: "h", appPassword: "p", fetch: fetcher }).recent(new Date("2026-12-11T00:00:00Z")), []);
+  assert.equal(pages, 1);
+});
+
+test("--now needs a time zone: a bare time would be the machine's local time", () => {
+  assert.throws(() => planCli(["--plan", "--now", "2027-01-07T06:00:00"], { dataDir: here("../../../data/"), print: () => undefined }), /--now needs its time zone/);
 });

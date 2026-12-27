@@ -438,7 +438,21 @@ test("Done when: P finds a published incident by its headline, corrects its cust
   await expect(hits).toContainText("published outage to correct");
   await expect(hits).not.toContainText("published outage to retract");
   await page.unroute("**/api/incidents/search?*");
+  // An incident opened, then another before the first's answer came: the first's late answer doesn't replace it.
+  await search.fill("published outage");
+  await search.press("Enter");
+  await expect(hits).toContainText("published outage to retract");
+  await page.route("**/api/incidents/20261120-e00005", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    await route.continue();
+  });
+  await panel.getByRole("button", { name: /published outage to retract/ }).click();
   await panel.getByRole("button", { name: /published outage to correct/ }).click();
+  await expect(panel).toContainText("20261120-d00004");
+  await page.waitForTimeout(1700);
+  await expect(panel).toContainText("20261120-d00004");
+  await expect(panel).not.toContainText("20261120-e00005");
+  await page.unroute("**/api/incidents/20261120-e00005");
   await panel.getByRole("button", { name: "Correct", exact: true }).click();
   const form = page.getByRole("form", { name: "Correct, then save" });
   await form.getByLabel("Customers: the number").fill("1500");

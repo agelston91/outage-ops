@@ -204,19 +204,22 @@ Each post links only to the site's own pages, with a card for the page: no jokes
 
 1. Create the account at <https://bsky.app>, named after the site, **Glonzo Tracker**, with a handle of your choice (a `.bsky.social` one, or a domain of yours later).
 2. Its bio: that it is automated, that outages are found with an AI model's help and checked by a person, that it isn't CyberSquirrel1, and the site's link. For example: "Automated: new power outages from the Glonzo Tracker map. Outages are found with an AI model's help and checked by a person. Not affiliated with CyberSquirrel1. https://agelston91.github.io/outage-ops/"
-3. Create an app password (Settings, Privacy and security, App passwords). It isn't your account's password, and it can be revoked on its own.
+3. Create an app password (Settings, Privacy and security, App passwords), with its access to direct messages left off. It isn't your account's password, and it can be revoked on its own.
 4. Add two repository secrets (Settings, Secrets and variables, Actions): `BLUESKY_HANDLE`, the handle without the @, and `BLUESKY_APP_PASSWORD`, the app password.
 5. Run Post once by hand with **label** ticked (Actions, Post, Run workflow): it adds the `bot` self-label to the account's profile, keeping its other fields, and says "The account's profile has the bot self-label."
-6. In a pull request, set `"enabled": true` and `"handle": "<the handle>"` in `config/posting.json`. After it merges, the next green deploy posts, and the About and Data pages link the account (they show no link while the handle is empty).
+6. In a pull request, set `"enabled": true` and `"handle": "<the handle>"` in `config/posting.json`. CI stays green: the tests check the file's shape and that its site is intake's, not its values. A merge that changes only `config/` starts no deploy (deploy.yml's paths), so after it merges, run Deploy by hand (Actions, Deploy, Run workflow): its green run starts Post, which posts, and the About and Data pages link the account (they show no link while the handle is empty).
 
-**Switching it off:** set `"enabled": false` in `config/posting.json`; each run then says posting is off. At once, without a commit: disable the workflow (Actions, Post, the "…" menu, Disable workflow), or delete the `BLUESKY_APP_PASSWORD` secret.
+**Switching it off:** set `"enabled": false` in `config/posting.json`; it takes effect with the next deploy's run, and a config-only merge starts no deploy, so run Deploy by hand after it. For an urgent stop, without a commit: disable the workflow (Actions, Post, the "…" menu, Disable workflow), or delete the `BLUESKY_APP_PASSWORD` secret.
+
+**By hand:** Actions, Post, Run workflow, on `main` only. Without label it plans and posts as after a deploy, but from `main`'s head, which may not be deployed yet: its posts could link a page the site doesn't have yet. Prefer running Deploy, whose green run starts Post.
 
 **When a run fails or stops:**
 
-- **401**, "Bluesky refused the account": the handle or the app password is wrong, or the app password was revoked. The run posts nothing more and fails. Make a new app password and replace the secret.
-- **429**, "Bluesky asked for fewer requests": the run stops and passes; the next deploy's run goes on from there.
+- **401**, "Bluesky refused the account": the handle or the app password is wrong, or the app password was revoked. The run posts nothing more and fails. Make a new app password and replace the secret. If you changed the account's handle, update `BLUESKY_HANDLE` and the handle in `config/posting.json` too.
+- **429**, "Bluesky asked for fewer requests", while reading the account's posts or posting: the run stops and passes; the next deploy's run goes on from there. Any other failure to read the account's posts fails the run, as nothing can be posted without knowing what was.
 - "The plan was refused, and nothing was posted": the plan job's plan broke a rule (a link off the site, a text over 300 graphemes, a link without its facet, a field a post can't have). Nothing was posted; tell the session that maintains the code.
-- Any other error skips that post; the next run tries it again, while it is within its 3 days.
+- Any other error skips that post; the next run tries it again, while it is within its 3 days. One whose answer never came (a 5xx, a timeout) counts toward the day's 5, as it may have been posted.
+- A planned post that would break a rule (a headline that still holds a link after cleaning, a place too long for any headline) is dropped from the plan alone, with a line saying why, and the rest are posted.
 
 ## Roll back
 

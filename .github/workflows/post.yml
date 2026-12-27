@@ -28,8 +28,9 @@ concurrency:
 
 jobs:
   plan:
-    # Only after a whole green deploy: a red smoke test or Lighthouse check holds posts until the next green one.
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    # Only after a whole green deploy (a red smoke test or Lighthouse check holds posts until the next green one), or by
+    # hand on main: another branch's config or pages must never post.
+    if: ${{ (github.event_name == 'workflow_dispatch' && github.ref_name == 'main') || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -37,7 +38,8 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # The commit that was deployed, not main's head: the posts link pages the site has.
+          # After a deploy, the commit it deployed, so the posts link pages the site has; by hand, main's head, which may
+          # not be deployed yet (docs/runbook.md, "Posting").
           ref: ${{ github.event.workflow_run.head_sha || github.sha }}
           persist-credentials: false
       - uses: actions/setup-node@v7

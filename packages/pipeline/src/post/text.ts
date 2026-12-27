@@ -17,6 +17,17 @@ const firstGraphemes = (s: string, n: number) =>
     .map((g) => g.segment)
     .join("");
 
+/**
+ * Text from the data, as a post may carry it: links taken out (a post links only our pages, and a link without its facet
+ * has send.ts refuse the whole plan), control characters out, spaces collapsed.
+ */
+export const cleanText = (s: string): string =>
+  s
+    .replace(/https?:\/\/\S+/gi, " ")
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+
 /** `s` cut to at most `max` graphemes, ending in "…" when it was cut. */
 export const clip = (s: string, max: number): string => (graphemes(s) <= max ? s : `${firstGraphemes(s, max - 1).trimEnd()}…`);
 
@@ -67,7 +78,7 @@ export function linkFacet(text: string, uri: string): Facet {
  */
 export function postText(i: Incident, pageUrl: string, ref: Reference): { text: string; facets: Facet[] } {
   const header = postHeader(i, ref);
-  const headline = (i.title_en ?? i.title).replace(/\s+/g, " ").trim();
+  const headline = cleanText(i.title_en ?? i.title);
   const room = MAX_GRAPHEMES - graphemes(`${header}\n\n${pageUrl}`);
   if (room < 2) throw new Error(`no room for the headline of ${i.id}`);
   const cut = clip(headline, room);

@@ -112,15 +112,19 @@ const utcDay = (ms: number) => new Date(ms).toISOString().slice(0, 10);
 export async function sendPlan(plan: unknown, client: PostClient, opts: { now: Date; dailyCap: number; siteUrl: string }): Promise<SendReport> {
   const checked = checkPlan(plan, opts.siteUrl);
   const now = opts.now.getTime();
-  const recent = await client.recent(new Date(now - LOOK_BACK_MS));
-  /** Each page a post (not a reply) links, with that post. */
-  const posts = new Map<string, RecentPost>();
-  for (const p of recent) {
+  let recent: RecentPost[];
+  try {
+    recent = await client.recent(new Date(now - LOOK_BACK_MS));
+  } catch (error) {
+    // Bluesky's 429 while the posts are read: nothing is tried, and the run passes, as a 429 later in it does.
+    if (!(error instanceof BlueskyRateLimited)) throw error;
+    return { posted: [], skipped: checked.map((e) => ({ key: e.key, why: "not tried: Bluesky asked for fewer requests (HTTP 429)" })), stoppedEarly: true };
+  }
+  /** Each page the posts (not replies) link, with those posts, oldest first. */
+  const posts = new Map<string, RecentPost[]>();
+  for (const p of [...recent].sort((a, b) => Date.parse(a.createdAt) - Date.parse(b.createdAt))) {
     if (p.replyTo !== undefined) continue;
-    for (const link of p.links) {
-      const path = pathOf(link);
-      if (path && !posts.has(path)) posts.set(path, p);
-    }
+    for (const link of new Set(p.links.map(pathOf))) if (link) posts.set(link, [...(posts.get(link) ?? []), p]);
   }
   const answered = new Set(recent.map((p) => p.replyTo).filter((u): u is string => u !== undefined));
   let today = recent.filter((p) => utcDay(Date.parse(p.createdAt)) === utcDay(now)).length;
@@ -128,12 +132,14 @@ export async function sendPlan(plan: unknown, client: PostClient, opts: { now: D
   for (const entry of checked) {
     let reply: PostRecord["reply"];
     if (entry.replyTo !== undefined) {
-      const target = posts.get(entry.replyTo);
+      // Under the oldest post that links the incident; once, whichever of those posts a reply is already under.
+      const linking = posts.get(entry.replyTo) ?? [];
+      const target = linking[0];
       if (!target) {
         report.skipped.push({ key: entry.key, why: "its incident was never posted" });
         continue;
       }
-      if (answered.has(target.uri)) {
+      if (linking.some((p) => answered.has(p.uri))) {
         report.skipped.push({ key: entry.key, why: "already posted" });
         continue;
       }
@@ -153,7 +159,7 @@ export async function sendPlan(plan: unknown, client: PostClient, opts: { now: D
       report.posted.push(entry.key);
       today++;
       if (reply) answered.add(reply.parent.uri);
-      else posts.set(entry.key, { ...made, createdAt: record.createdAt, links: [] });
+      else posts.set(entry.key, [{ ...made, createdAt: record.createdAt, links: [] }]);
     } catch (error) {
       if (error instanceof BlueskyAuthError) throw error;
       if (error instanceof BlueskyRateLimited) {
@@ -163,6 +169,9 @@ export async function sendPlan(plan: unknown, client: PostClient, opts: { now: D
       }
       const why = error instanceof BlueskyHttpError ? `HTTP ${error.status}` : (error as Error).message.slice(0, 200);
       report.skipped.push({ key: entry.key, why: `not posted (${why}); tried again next run` });
+      // A 5xx, a timeout or a dropped connection may come after Bluesky saved the post: it counts toward the day's cap,
+      // so the day can't go over it. A 4xx was refused, and doesn't.
+      if (!(error instanceof BlueskyHttpError && error.status >= 400 && error.status < 500)) today++;
     }
   }
   return report;

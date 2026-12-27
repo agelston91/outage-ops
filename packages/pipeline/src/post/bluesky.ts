@@ -21,14 +21,27 @@ export class BlueskyRateLimited extends Error {}
 /** Any other failure: that post waits for the next run. */
 export class BlueskyHttpError extends Error {
   readonly status: number;
-  constructor(what: string, status: number) {
-    super(`${what}: HTTP ${status}`);
+  /** The XRPC error's name ("RecordNotFound"), when the answer gave one in that form. */
+  readonly error: string | undefined;
+  constructor(what: string, status: number, error?: string) {
+    super(`${what}: HTTP ${status}${error ? ` (${error})` : ""}`);
     this.status = status;
+    this.error = error;
   }
 }
 
-const failure = (what: string, status: number): Error =>
-  status === 401 ? new BlueskyAuthError(`${what}: HTTP 401 (the handle or the app password was refused)`) : status === 429 ? new BlueskyRateLimited(`${what}: HTTP 429 (too many requests)`) : new BlueskyHttpError(what, status);
+const failure = (what: string, status: number, error?: string): Error =>
+  status === 401 ? new BlueskyAuthError(`${what}: HTTP 401 (the handle or the app password was refused)`) : status === 429 ? new BlueskyRateLimited(`${what}: HTTP 429 (too many requests)`) : new BlueskyHttpError(what, status, error);
+
+/** The failed answer's XRPC error name, when it is a plain word: never its message, which could say anything. */
+async function errorName(res: Response): Promise<string | undefined> {
+  try {
+    const body = JSON.parse((await res.text()).slice(0, 10_000)) as { error?: unknown };
+    return typeof body.error === "string" && /^[A-Za-z]{1,60}$/.test(body.error) ? body.error : undefined;
+  } catch {
+    return undefined;
+  }
+}
 
 /** The links a post record carries: its card's and its link facets'. */
 export function linksOf(value: { facets?: unknown; embed?: unknown }): string[] {
@@ -93,10 +106,7 @@ export class BlueskyClient implements PostClient {
       headers: { Authorization: `Bearer ${jwt}`, ...(init.body === undefined ? {} : { "Content-Type": "application/json" }) },
       ...(init.body === undefined ? {} : { body: JSON.stringify(init.body) }),
     });
-    if (!res.ok) {
-      await res.body?.cancel();
-      throw failure(method, res.status);
-    }
+    if (!res.ok) throw failure(method, res.status, await errorName(res));
     return (await res.json()) as Record<string, unknown>;
   }
 
@@ -143,13 +153,14 @@ export class BlueskyClient implements PostClient {
       if (got.value && typeof got.value === "object") value = got.value as Record<string, unknown>;
       if (typeof got.cid === "string") swap = got.cid;
     } catch (error) {
-      // A new account may have no profile record yet: one is made with the label alone.
-      if (!(error instanceof BlueskyHttpError && (error.status === 400 || error.status === 404))) throw error;
+      // A new account may have no profile record yet (RecordNotFound): one is made with the label alone, and only if
+      // there is still none (swapRecord null). Any other failure stops here, so a bio is never written over.
+      if (!(error instanceof BlueskyHttpError && error.error === "RecordNotFound")) throw error;
     }
     const labels = (value.labels as { values?: { val?: unknown }[] } | undefined)?.values ?? [];
     const values = labels.some((l) => l?.val === "bot") ? labels : [...labels, { val: "bot" }];
     const record = { ...value, labels: { $type: "com.atproto.label.defs#selfLabels", values } };
-    await this.#call("com.atproto.repo.putRecord", { body: { repo: did, collection: "app.bsky.actor.profile", rkey: "self", ...(swap ? { swapRecord: swap } : {}), record } });
+    await this.#call("com.atproto.repo.putRecord", { body: { repo: did, collection: "app.bsky.actor.profile", rkey: "self", swapRecord: swap ?? null, record } });
   }
 }
 
@@ -169,7 +180,7 @@ export class FakeClient implements PostClient {
 
   async recent(since: Date): Promise<RecentPost[]> {
     const status = this.#status(0);
-    if (status === 401) throw failure("listRecords", status);
+    if (status !== undefined) throw failure("listRecords", status);
     return this.#posts.filter((p) => Date.parse(p.createdAt) >= since.getTime()).map((p) => structuredClone(p));
   }
 

@@ -12,8 +12,8 @@ import { buildStats } from "../build/stats.ts";
 import type { Published } from "../build/types.ts";
 import { isMainModule } from "../main.ts";
 import type { External, Facet } from "./bluesky.ts";
-import { MAX_GRAPHEMES, clip, linkFacet, postHeader, postText } from "./text.ts";
-import { loadPostingConfig } from "./send.ts";
+import { MAX_GRAPHEMES, cleanText, clip, linkFacet, postHeader, postText } from "./text.ts";
+import { checkPlan, loadPostingConfig } from "./send.ts";
 
 /**
  * One post to make. `key` names what is posted: `incident/<id>/`, `monthly/<YYYY-MM>/` or `reply:incident/<id>/`, a
@@ -40,18 +40,30 @@ const card = (uri: string, title: string, description: string): External => ({ $
  * (reviewed_by set and not "auto"), added in the last 3 days, whose outage was at most 7 days before it was added,
  * oldest added first. Whether each was posted already is send.ts's to find out.
  */
-export function planPosts(incidents: Incident[], ref: Reference, opts: { now: Date; siteUrl: string }): PlannedPost[] {
+export function planPosts(incidents: Incident[], ref: Reference, opts: { now: Date; siteUrl: string; onDrop?: (key: string, why: string) => void }): PlannedPost[] {
   const now = opts.now.getTime();
   const page = (path: string) => new URL(path, opts.siteUrl).href;
   const out: PlannedPost[] = [];
+  /**
+   * An entry is kept only if it passes send.ts's own checks: one that wouldn't (a headline the cleaning can't save, a
+   * place too long for any headline) is dropped alone, with why, so it can't have the whole plan refused for its days.
+   */
+  const add = (key: string, make: () => PlannedPost) => {
+    try {
+      const entry = make();
+      checkPlan([entry], opts.siteUrl);
+      out.push(entry);
+    } catch (error) {
+      opts.onDrop?.(key, (error as Error).message);
+    }
+  };
 
   const retracted = incidents
     .filter((i) => i.status === "retracted" && now - time(i.updated) <= RETRACTED_WITHIN_MS && time(i.updated) <= now)
     .sort((a, b) => time(a.updated) - time(b.updated) || (a.id < b.id ? -1 : 1));
   for (const i of retracted) {
-    // No links: a post links only to our own pages, and a bare link would have send.ts refuse the whole plan.
-    const reason = (i.retraction_reason ?? "").replace(/https?:\/\/\S+/gi, "").replace(/\s+/g, " ").trim();
-    out.push({ key: `reply:incident/${i.id}/`, text: clip(`Retracted: ${reason}`, MAX_GRAPHEMES), facets: [], replyTo: `incident/${i.id}/` });
+    const key = `reply:incident/${i.id}/`;
+    add(key, () => ({ key, text: clip(`Retracted: ${cleanText(i.retraction_reason ?? "")}`, MAX_GRAPHEMES), facets: [], replyTo: `incident/${i.id}/` }));
   }
 
   const published = publishedIncidents(incidents.map((incident) => ({ file: "", incident }))) as Published[];
@@ -63,7 +75,7 @@ export function planPosts(incidents: Incident[], ref: Reference, opts: { now: Da
       const line = monthLine(month);
       const url = page(`monthly/${previous}/`);
       const text = `${line}\n${url}`;
-      out.push({ key: `monthly/${previous}/`, text, facets: [linkFacet(text, url)], embed: card(url, longMonth(previous), line) });
+      add(`monthly/${previous}/`, () => ({ key: `monthly/${previous}/`, text, facets: [linkFacet(text, url)], embed: card(url, longMonth(previous), line) }));
     }
   }
 
@@ -75,8 +87,10 @@ export function planPosts(incidents: Incident[], ref: Reference, opts: { now: Da
     .sort((a, b) => time(a.added) - time(b.added) || (a.id < b.id ? -1 : 1));
   for (const i of fresh) {
     const url = page(`incident/${i.id}/`);
-    const { text, facets } = postText(i, url, ref);
-    out.push({ key: `incident/${i.id}/`, text, facets, embed: card(url, (i.title_en ?? i.title).replace(/\s+/g, " ").trim(), postHeader(i, ref)) });
+    add(`incident/${i.id}/`, () => {
+      const { text, facets } = postText(i, url, ref);
+      return { key: `incident/${i.id}/`, text, facets, embed: card(url, clip(cleanText(i.title_en ?? i.title), 300), postHeader(i, ref)) };
+    });
   }
   return out;
 }
@@ -97,15 +111,19 @@ export function planCli(args: string[], deps: { dataDir: string; print?: (line: 
     return 1;
   }
   const nowArg = argValue(args, "--now");
+  // A time without its zone would be read as this machine's local time.
+  if (nowArg !== undefined && !/(?:Z|[+-]\d{2}:\d{2})$/i.test(nowArg)) throw new Error(`--now needs its time zone, e.g. ${nowArg}Z`);
   const now = nowArg ? new Date(nowArg) : new Date();
   if (Number.isNaN(now.getTime())) throw new Error(`--now isn't a time: ${nowArg}`);
   const dataDir = argValue(args, "--data-dir") ?? deps.dataDir;
   const config = loadPostingConfig();
   const ref = loadReference(join(dataDir, "reference"));
   const incidents = readIncidents(dataDir).map((f) => f.incident);
-  const plan = planPosts(incidents, ref, { now, siteUrl: config.siteUrl });
+  const dropped: string[] = [];
+  const plan = planPosts(incidents, ref, { now, siteUrl: config.siteUrl, onDrop: (key, why) => dropped.push(`- ${key}: dropped, ${why}`) });
   print(`Plan at ${now.toISOString()}: ${plan.length} post(s)${config.enabled ? "" : " (posting is off: config/posting.json)"}.`);
   for (const p of plan) print(`- ${p.key}: ${p.text.split("\n").join(" / ")}`);
+  for (const d of dropped) print(d);
   const out = argValue(args, "--out");
   if (out) {
     mkdirSync(dirname(out), { recursive: true });

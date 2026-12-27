@@ -106,9 +106,11 @@ export function EditPublished({
     }
   };
   const open = async (id: string) => {
-    moves.current++;
+    // Its answer is dropped if the reviewer moved on before it came (another incident opened, a search, Esc).
+    const at = ++moves.current;
     try {
       const found = await getIncident(id);
+      if (moves.current !== at) return;
       setChosen(found.incident);
       setVersion(found.version);
       setMode("view");
@@ -117,7 +119,7 @@ export function EditPublished({
       setNote("");
       opened.current = performance.now();
     } catch (error) {
-      onStatus(`Couldn't open ${id}: ${messageOf(error)}`);
+      if (moves.current === at) onStatus(`Couldn't open ${id}: ${messageOf(error)}`);
     }
   };
   /** Runs a correction or retraction, then shows the incident as its file has it now. */
