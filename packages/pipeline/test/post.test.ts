@@ -290,10 +290,10 @@ const postedAt = (n: number, links: string[], createdAt = "2027-01-09T13:00:00Z"
 test("links and control characters are taken out of a retraction's reason, a headline and its card; an entry that would still break a rule is dropped alone", async () => {
   const page1 = `${SITE}incident/${id(1)}/`;
   const retracted = incident(id(1), { status: "retracted", retraction_reason: "A duplicate of https://example.com/story, see http://x.example/y", updated: "2027-01-09T18:00:00Z" } as Partial<Incident>);
-  const fresh = incident(id(2), { title: "Squirrel\u0008 outage https://news.example/a in Topeka\u0001" });
+  const fresh = incident(id(2), { title: "Squirrel\u0008 outage (https://news.example/a) in Topeka\u0001" });
   const p = plan([retracted, fresh], NOW);
   assert.deepEqual(p.map((e) => e.key), [`reply:incident/${id(1)}/`, `incident/${id(2)}/`]);
-  assert.equal(p[0]?.text, "Retracted: A duplicate of see");
+  assert.equal(p[0]?.text, "Retracted: A duplicate of (link removed), see (link removed)");
   const own = `${SITE}incident/${id(2)}/`;
   assert.equal(p[1]?.text.split("\n")[1], "Squirrel outage in Topeka");
   assert.doesNotMatch(p[1]?.text.replace(own, "") ?? "", /http|[\u0000-\u0009\u000b-\u001f]/i);
@@ -362,7 +362,7 @@ test("a retraction is answered once, under the oldest post that links its incide
   const fresh = new FakeClient({ posts: [handMade, older] });
   await send(plan([retracted], NOW), fresh, NOW);
   assert.deepEqual(fresh.records[0]?.reply?.parent, { uri: older.uri, cid: older.cid });
-  const answered = new FakeClient({ posts: [older, handMade, postedAt(3, [], "2027-01-09T19:00:00Z", handMade.uri)] });
+  const answered = new FakeClient({ posts: [older, handMade, { ...postedAt(3, [], "2027-01-09T19:00:00Z", handMade.uri), retraction: true }] });
   const report = await send(plan([retracted], NOW), answered, NOW);
   assert.deepEqual([report.posted, answered.records.length], [[], 0]);
 });
@@ -417,4 +417,38 @@ test("listRecords stops at a page whose records are all older than the 30 days, 
 
 test("--now needs a time zone: a bare time would be the machine's local time", () => {
   assert.throws(() => planCli(["--plan", "--now", "2027-01-07T06:00:00"], { dataDir: here("../../../data/"), print: () => undefined }), /--now needs its time zone/);
+});
+
+// From the delta check of T5.1b's fixes (27 December 2026).
+
+test("a reason's links to our own pages stay links, with facets; a place's tab or link is cleaned; only rule breaks and no room are dropped", async () => {
+  const page1 = `${SITE}incident/${id(1)}/`;
+  const dup = `${SITE}incident/${id(9)}/`;
+  const retracted = incident(id(1), { status: "retracted", retraction_reason: `Duplicate of ${dup}.`, updated: "2027-01-09T18:00:00Z" } as Partial<Incident>);
+  const p = plan([retracted], NOW);
+  assert.equal(p[0]?.text, `Retracted: Duplicate of ${dup}.`);
+  assert.deepEqual(p[0]?.facets, [linkFacet(p[0]?.text ?? "", dup)]);
+  assert.deepEqual((await send(p, new FakeClient({ posts: [postedAt(1, [page1])] }), NOW)).posted, [`reply:incident/${id(1)}/`]);
+  // A tab and a link in a place's name come out of the header; the post goes.
+  const placed = plan([incident(id(2), { place: { city: "Topeka\tKS https://evil.example/", region: "KS", country: "US" } })], NOW);
+  assert.equal(placed[0]?.text.split("\n")[0], "Squirrel · Topeka KS, KS, US · 8 Jan 2027 · 3,000 customers");
+  // An entry that builds but fails send's checks (here a key send won't take) is dropped alone, with checkPlan's reason.
+  const drops: [string, string][] = [];
+  const kept = planPosts([incident("20270108-AAAAAA"), incident(id(4))], ref, { now: NOW, siteUrl: SITE, onDrop: (key, why) => drops.push([key, why]) });
+  assert.deepEqual(kept.map((e) => e.key), [`incident/${id(4)}/`]);
+  assert.deepEqual(drops, [["incident/20270108-AAAAAA/", "entry 1: its key names none of our pages"]]);
+  // A programming error isn't a drop: the plan fails, so the job does.
+  assert.throws(() => plan([{ ...incident(id(5)), place: undefined } as unknown as Incident], NOW), TypeError);
+});
+
+test("a hand-written reply under our post isn't the retraction: the retraction still goes, once", async () => {
+  const page1 = `${SITE}incident/${id(1)}/`;
+  const ours = postedAt(1, [page1]);
+  const powerBack = { ...postedAt(2, [], "2027-01-09T15:00:00Z", ours.uri), retraction: false };
+  const retracted = incident(id(1), { status: "retracted", retraction_reason: "Not an outage.", updated: "2027-01-09T18:00:00Z" } as Partial<Incident>);
+  const client = new FakeClient({ posts: [ours, powerBack] });
+  assert.deepEqual((await send(plan([retracted], NOW), client, NOW)).posted, [`reply:incident/${id(1)}/`]);
+  assert.deepEqual((await send(plan([retracted], NOW), client, NOW)).posted, [], "and once: the reply posted counts");
+  // Read back from a record, a reply is the retraction when its text says so.
+  assert.equal(linksOf({}).length, 0);
 });

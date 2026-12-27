@@ -12,8 +12,8 @@ import { buildStats } from "../build/stats.ts";
 import type { Published } from "../build/types.ts";
 import { isMainModule } from "../main.ts";
 import type { External, Facet } from "./bluesky.ts";
-import { MAX_GRAPHEMES, cleanText, clip, linkFacet, postHeader, postText } from "./text.ts";
-import { checkPlan, loadPostingConfig } from "./send.ts";
+import { NoRoomForHeadline, cleanText, clip, linkFacet, postHeader, postText, replyText } from "./text.ts";
+import { PlanRefused, checkPlan, loadPostingConfig } from "./send.ts";
 
 /**
  * One post to make. `key` names what is posted: `incident/<id>/`, `monthly/<YYYY-MM>/` or `reply:incident/<id>/`, a
@@ -54,7 +54,9 @@ export function planPosts(incidents: Incident[], ref: Reference, opts: { now: Da
       checkPlan([entry], opts.siteUrl);
       out.push(entry);
     } catch (error) {
-      opts.onDrop?.(key, (error as Error).message);
+      // Only the known failures: anything else is a fault in this code, and fails the plan job.
+      if (!(error instanceof PlanRefused || error instanceof NoRoomForHeadline)) throw error;
+      opts.onDrop?.(key, error.message);
     }
   };
 
@@ -63,7 +65,7 @@ export function planPosts(incidents: Incident[], ref: Reference, opts: { now: Da
     .sort((a, b) => time(a.updated) - time(b.updated) || (a.id < b.id ? -1 : 1));
   for (const i of retracted) {
     const key = `reply:incident/${i.id}/`;
-    add(key, () => ({ key, text: clip(`Retracted: ${cleanText(i.retraction_reason ?? "")}`, MAX_GRAPHEMES), facets: [], replyTo: `incident/${i.id}/` }));
+    add(key, () => ({ key, ...replyText(i.retraction_reason ?? "", opts.siteUrl), replyTo: `incident/${i.id}/` }));
   }
 
   const published = publishedIncidents(incidents.map((incident) => ({ file: "", incident }))) as Published[];

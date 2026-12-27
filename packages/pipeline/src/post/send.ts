@@ -78,9 +78,11 @@ export function checkPlan(plan: unknown, siteUrl: string): Planned[] {
       covered.push([byteStart as number, byteEnd as number]);
     }
     // Every link in the text is a facet: a bare one could lead anywhere.
+    // A link runs to the next space, less the punctuation that ends a sentence (text.ts's linkSpans, written again here).
     for (const m of text.matchAll(/https?:\/\/[^\s]+/gi)) {
+      const url = m[0].replace(/[.,;:!?)\]}'"]+$/, "");
       const start = Buffer.byteLength(text.slice(0, m.index), "utf8");
-      const end = start + Buffer.byteLength(m[0], "utf8");
+      const end = start + Buffer.byteLength(url, "utf8");
       if (!covered.some(([s, t]) => s === start && t === end)) refuse("a link in its text isn't one of its facets");
     }
     const page = key.startsWith("reply:") ? undefined : new URL(key, site).href;
@@ -126,7 +128,8 @@ export async function sendPlan(plan: unknown, client: PostClient, opts: { now: D
     if (p.replyTo !== undefined) continue;
     for (const link of new Set(p.links.map(pathOf))) if (link) posts.set(link, [...(posts.get(link) ?? []), p]);
   }
-  const answered = new Set(recent.map((p) => p.replyTo).filter((u): u is string => u !== undefined));
+  // Only a reply that says "Retracted:" is one: the owner's own replies under a post ("power is back") aren't.
+  const answered = new Set(recent.filter((p) => p.retraction === true).map((p) => p.replyTo).filter((u): u is string => u !== undefined));
   let today = recent.filter((p) => utcDay(Date.parse(p.createdAt)) === utcDay(now)).length;
   const report: SendReport = { posted: [], skipped: [], stoppedEarly: false };
   for (const entry of checked) {

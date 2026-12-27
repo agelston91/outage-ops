@@ -11,7 +11,7 @@ type StrongRef = { uri: string; cid: string };
 /** What a post record holds: nothing but these. */
 export type PostRecord = { text: string; facets: Facet[]; embed?: External; reply?: { root: StrongRef; parent: StrongRef }; createdAt: string };
 /** A post of the account's, as a run reads it back: what it links, and the post it answers. */
-export type RecentPost = { uri: string; cid: string; createdAt: string; links: string[]; replyTo?: string };
+export type RecentPost = { uri: string; cid: string; createdAt: string; links: string[]; replyTo?: string; retraction?: boolean };
 export type PostClient = { recent(since: Date): Promise<RecentPost[]>; post(record: PostRecord): Promise<StrongRef> };
 
 /** Bluesky refused the handle or the app password (HTTP 401): every post would fail the same way. */
@@ -127,7 +127,8 @@ export class BlueskyClient implements PostClient {
           continue;
         }
         const parent = (r.value.reply as { parent?: { uri?: unknown } } | undefined)?.parent?.uri;
-        out.push({ uri: r.uri, cid: r.cid, createdAt, links: linksOf(r.value), ...(typeof parent === "string" ? { replyTo: parent } : {}) });
+        const retraction = typeof r.value.text === "string" && r.value.text.startsWith("Retracted:");
+        out.push({ uri: r.uri, cid: r.cid, createdAt, links: linksOf(r.value), ...(typeof parent === "string" ? { replyTo: parent, retraction } : {}) });
       }
       cursor = typeof body.cursor === "string" && body.cursor !== "" ? body.cursor : undefined;
       // Newest first: a page all older than `since` ends it.
@@ -193,7 +194,7 @@ export class FakeClient implements PostClient {
     this.records.push(structuredClone(record));
     const n = this.#posts.length + 1;
     const ref = { uri: `at://did:plc:fake/app.bsky.feed.post/${n}`, cid: `fake-cid-${n}` };
-    this.#posts.push({ ...ref, createdAt: record.createdAt, links: linksOf(record), ...(record.reply ? { replyTo: record.reply.parent.uri } : {}) });
+    this.#posts.push({ ...ref, createdAt: record.createdAt, links: linksOf(record), ...(record.reply ? { replyTo: record.reply.parent.uri, retraction: record.text.startsWith("Retracted:") } : {}) });
     return ref;
   }
 

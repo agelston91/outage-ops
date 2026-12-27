@@ -196,7 +196,7 @@ npm.cmd run publish
 
 - each outage a person approved, within 3 days of its approval, when the outage itself was at most a week before (so backfill is never posted). An outage read by the model waits for a person; one confirmed more than 3 days after it was added is never posted;
 - the previous month's line with a link to its monthly page, from the 7th of the month;
-- a reply, "Retracted: <reason>", under the post of an outage retracted in the last 30 days.
+- a reply, "Retracted: <reason>", under the post of an outage retracted in the last 30 days. A link in the reason to one of the site's own pages stays a link; any other shows as "(link removed)". Only a reply that starts "Retracted:" counts as one: your own replies under a post don't stop it.
 
 Each post links only to the site's own pages, with a card for the page: no jokes, no hashtags, nothing of CyberSquirrel1's name. Nothing is committed: what has been posted is read back from the account's last 30 days of posts. A deploy that failed (a red smoke test or Lighthouse) holds its posts until the next green one, the daily deploy at the latest. To see what a run would post, run `npm run post -- --plan` (add `--now 2027-01-07T06:00:00Z` for another day).
 

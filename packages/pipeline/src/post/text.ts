@@ -17,16 +17,58 @@ const firstGraphemes = (s: string, n: number) =>
     .map((g) => g.segment)
     .join("");
 
-/**
- * Text from the data, as a post may carry it: links taken out (a post links only our pages, and a link without its facet
- * has send.ts refuse the whole plan), control characters out, spaces collapsed.
- */
-export const cleanText = (s: string): string =>
+/** The links in a text, as send.ts finds them: from http(s):// to the next space, less the punctuation that ends a sentence. */
+export function linkSpans(text: string): { index: number; url: string }[] {
+  return [...text.matchAll(/https?:\/\/[^\s]+/gi)].map((m) => ({ index: m.index, url: m[0].replace(/[.,;:!?)\]}'"]+$/, "") }));
+}
+const CONTROL = /[\u0000-\u001f\u007f-\u009f]/g;
+/** Spaces collapsed, and the brackets a removed link leaves empty. */
+const tidy = (s: string) =>
   s
-    .replace(/https?:\/\/\S+/gi, " ")
-    .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+    .replace(/\(\s*\)|\[\s*\]/g, " ")
     .replace(/\s+/g, " ")
     .trim();
+
+/**
+ * Text from the data (a headline, a place), as a post may carry it: links taken out (a post links only our pages, and a
+ * link without its facet has send.ts refuse the whole plan), with any brackets they leave empty, and control characters.
+ */
+export function cleanText(s: string): string {
+  let out = s.replace(CONTROL, " ");
+  for (const { url } of linkSpans(out).reverse()) out = out.replace(url, " ");
+  return tidy(out);
+}
+
+/** A planned post's text broke no rule, but there is no room for it: that entry is dropped (plan.ts). */
+export class NoRoomForHeadline extends Error {}
+
+/** Whether `uri` is a page of our site, as send.ts's checks have it. */
+const isOurs = (uri: string, siteUrl: string) => {
+  try {
+    return new URL(uri).href === uri && uri.startsWith(new URL(siteUrl).href);
+  } catch {
+    return false;
+  }
+};
+
+/**
+ * A retraction's reply: "Retracted: <reason>", its links to our own pages kept, each with its facet, and any other link
+ * shown as "(link removed)", so the reply still reads; control characters out; at most MAX_GRAPHEMES.
+ */
+export function replyText(reason: string, siteUrl: string): { text: string; facets: Facet[] } {
+  let body = reason.replace(CONTROL, " ");
+  for (const { index, url } of linkSpans(body).reverse()) {
+    if (!isOurs(url, siteUrl)) body = `${body.slice(0, index)}(link removed)${body.slice(index + url.length)}`;
+  }
+  const text = clip(`Retracted: ${tidy(body)}`, MAX_GRAPHEMES);
+  const facets: Facet[] = [];
+  for (const { index, url } of linkSpans(text)) {
+    if (!isOurs(url, siteUrl)) continue;
+    const byteStart = Buffer.byteLength(text.slice(0, index), "utf8");
+    facets.push({ index: { byteStart, byteEnd: byteStart + Buffer.byteLength(url, "utf8") }, features: [{ $type: "app.bsky.richtext.facet#link", uri: url }] });
+  }
+  return { text, facets };
+}
 
 /** `s` cut to at most `max` graphemes, ending in "…" when it was cut. */
 export const clip = (s: string, max: number): string => (graphemes(s) <= max ? s : `${firstGraphemes(s, max - 1).trimEnd()}…`);
@@ -57,7 +99,7 @@ const CAUSE_NAMES: Record<Cause, string> = {
 /** "Squirrel · Topeka, KS, US · 3 Dec 2026 · 3,000 customers": the customers only when they are a number. */
 export function postHeader(i: Incident, ref: Reference): string {
   const what = i.agent ? (ref.agents[i.agent]?.label ?? i.agent) : CAUSE_NAMES[i.cause];
-  const where = [i.place.city, i.place.region, i.place.country].filter((p): p is string => typeof p === "string" && p !== "").join(", ");
+  const where = [i.place.city, i.place.region, i.place.country].map((p) => (typeof p === "string" ? cleanText(p) : "")).filter((p) => p !== "").join(", ");
   const parts = [what, where, postDate(i)];
   if (typeof i.customers === "number") parts.push(`${i.customers.toLocaleString("en-US")} customers`);
   return parts.filter((p) => p !== "").join(" · ");
@@ -80,7 +122,7 @@ export function postText(i: Incident, pageUrl: string, ref: Reference): { text: 
   const header = postHeader(i, ref);
   const headline = cleanText(i.title_en ?? i.title);
   const room = MAX_GRAPHEMES - graphemes(`${header}\n\n${pageUrl}`);
-  if (room < 2) throw new Error(`no room for the headline of ${i.id}`);
+  if (room < 2) throw new NoRoomForHeadline(`no room for the headline of ${i.id}`);
   const cut = clip(headline, room);
   const text = `${header}\n${cut}\n${pageUrl}`;
   return { text, facets: [linkFacet(text, pageUrl)] };
