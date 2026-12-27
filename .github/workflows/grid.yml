@@ -4,9 +4,10 @@ name: Grid
 # and Canada's power lines, cables, substations and plants from OpenStreetMap extracts, then publishes them as a
 # `grid-<YYYY-MM-DD>` release under the ODbL. The next deploy serves the newest release. Like intake.yml, the jobs that
 # run npm code (`plan`, one `region` job for each region, `build`) have a read-only token; `release` runs no npm code,
-# checks the three files, publishes them and starts Deploy. Every region comes from Geofabrik: there is no fallback
-# source. A region that fails is tried again on a new runner in the same run (`region-2` to `region-4`): Geofabrik
-# refused about 1 runner in 5 on 27 December 2026, and a new one fixed it. It commits nothing and calls no model.
+# checks the three files and publishes them, and `deploy` starts Deploy. Every region comes from Geofabrik: there is no
+# fallback source. A plan or a region that fails is tried again on a new runner in the same run (`plan-2`, `plan-3`,
+# `region-2` to `region-4`): Geofabrik refused about 1 region job in 5 on 27 December 2026, and a new runner fixed it.
+# It commits nothing and calls no model.
 on:
   schedule:
     # 09:47 UTC on the 3rd of January, April, July and October: off the hour, and well after Geofabrik makes its files
@@ -26,6 +27,8 @@ jobs:
   # Resolves every region's dated extract once, so every region job, a re-run included, downloads the same day's
   # files; a region Geofabrik has stopped updating keeps its own newest day, named in the plan, at most 45 days behind
   # (Yukon from December 2026), and the build stops here past that or when a region has no file for the others' day.
+  # A plan that fails is made again on a new runner, twice (`plan-2`, `plan-3`): Geofabrik's refusals follow the runner,
+  # and one plan's would otherwise end the run before any region is tried.
   plan:
     runs-on: ubuntu-26.04
     # The plan tries again for at most its first 10 minutes (PLAN_RETRY_MINUTES in build.ts), so a long refusal at
@@ -35,7 +38,9 @@ jobs:
       contents: read
     outputs:
       regions: ${{ steps.regions.outputs.regions }}
-    steps:
+    env:
+      LAST_PLAN: "no"
+    steps: &plan-steps
       - uses: actions/checkout@v7
         with:
           persist-credentials: false
@@ -45,17 +50,70 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Resolve the extracts
+        id: resolve
+        # The first two leave the job green when they fail, so the run can still pass, and "Re-run failed jobs" later in
+        # it never plans again.
+        continue-on-error: ${{ env.LAST_PLAN != 'yes' }}
         run: exec node packages/pipeline/src/grid/build.ts --make-plan grid-plan/plan.json
-      - name: List the regions
-        id: regions
-        # The ids come from config/grid.json, where they are lowercase letters, digits and hyphens.
-        run: echo "regions=$(jq -c '[.regions[].id]' grid-plan/plan.json)" >> "$GITHUB_OUTPUT"
       - uses: actions/upload-artifact@v7
+        if: ${{ steps.resolve.outcome == 'success' }}
         with:
           name: grid-plan
           path: grid-plan/
+          # A re-run of every job replaces the earlier attempt's plan.
+          overwrite: true
           if-no-files-found: error
           retention-days: 7
+      # Last: its output tells the other jobs there is a plan.
+      - name: List the regions
+        id: regions
+        if: ${{ steps.resolve.outcome == 'success' }}
+        # The ids come from config/grid.json, where they are lowercase letters, digits and hyphens.
+        run: echo "regions=$(jq -c '[.regions[].id]' grid-plan/plan.json)" >> "$GITHUB_OUTPUT"
+
+  # The plan again, on a new runner, when there is none yet.
+  plan-2:
+    needs: plan
+    if: ${{ !cancelled() && needs.plan.outputs.regions == '' }}
+    runs-on: ubuntu-26.04
+    # The plan tries again for at most its first 10 minutes (PLAN_RETRY_MINUTES in build.ts), so a long refusal at
+    # Geofabrik fails it by name, inside these 15.
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      regions: ${{ steps.regions.outputs.regions }}
+    env:
+      LAST_PLAN: "no"
+    steps: *plan-steps
+
+  # The last try at a plan: failing here fails the run.
+  plan-3:
+    needs: [plan, plan-2]
+    if: ${{ !cancelled() && needs.plan.outputs.regions == '' && needs.plan-2.outputs.regions == '' }}
+    runs-on: ubuntu-26.04
+    # The plan tries again for at most its first 10 minutes (PLAN_RETRY_MINUTES in build.ts), so a long refusal at
+    # Geofabrik fails it by name, inside these 15.
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    outputs:
+      regions: ${{ steps.regions.outputs.regions }}
+    env:
+      LAST_PLAN: "yes"
+    steps: *plan-steps
+
+  # The plan's regions, whichever job made it: what the other jobs wait for.
+  planned:
+    needs: [plan, plan-2, plan-3]
+    if: ${{ !cancelled() && (needs.plan.outputs.regions || needs.plan-2.outputs.regions || needs.plan-3.outputs.regions) != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {}
+    outputs:
+      regions: ${{ needs.plan.outputs.regions || needs.plan-2.outputs.regions || needs.plan-3.outputs.regions }}
+    steps:
+      - run: echo "There is a plan."
 
   # One job for each region, one at a time, so Geofabrik sees one download at a time, as before, and each region has
   # its own 330 minutes: a slow day can't run the whole grid out of time (Grid #2, 9 December 2026, spent 14,337 of
@@ -63,7 +121,9 @@ jobs:
   # 6.47 GB file out of time: 19 jobs, each with 2 to 3 minutes of setup. A region that fails doesn't cancel the others,
   # nor fail the run (continue-on-error): `left` finds it, and `region-2` runs it again with the same plan.
   region:
-    needs: plan
+    needs: planned
+    # Its own condition: the default one would skip it whenever plan-2 was skipped.
+    if: ${{ !cancelled() && needs.planned.result == 'success' }}
     runs-on: ubuntu-26.04
     # 350 of the 360 minutes GitHub gives a job on its own runners, which keeps it clear of their hard stop; the
     # region's step has 330, so the upload keeps its minutes.
@@ -75,7 +135,7 @@ jobs:
       fail-fast: false
       max-parallel: 1
       matrix:
-        region: ${{ fromJSON(needs.plan.outputs.regions) }}
+        region: ${{ fromJSON(needs.planned.outputs.regions) }}
     # The same steps in every pass.
     steps: &region-steps
       - uses: actions/checkout@v7
@@ -113,11 +173,12 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  # The plan's regions with no grid-region-<id> artifact in this run, earlier attempts' included: whatever stopped a
-  # region, the next pass tries it. Its annotation names them. Only when the plan passed, and never after a cancel.
+  # The plan's regions with no grid-region-<id> artifact made since the plan, an earlier attempt's included when it is
+  # the same plan: whatever stopped a region, the next pass tries it. Its annotation names them. Only when there is a
+  # plan, and never after a cancel.
   left:
-    needs: [plan, region]
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    needs: [planned, region]
+    if: ${{ !cancelled() && needs.planned.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -139,18 +200,29 @@ jobs:
         id: left
         env:
           GH_TOKEN: ${{ github.token }}
-          REGIONS: ${{ needs.plan.outputs.regions }}
-        # The list goes through a file, so a failed request fails the step: no answer isn't "none are built".
+          REGIONS: ${{ needs.planned.outputs.regions }}
+        # Each try writes its list from the start, and three failures fail the step: no answer isn't "none are built".
         run: |
-          gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" \
-            --jq '.artifacts[] | select(.expired == false) | .name' > "${RUNNER_TEMP}/built.txt"
-          node packages/pipeline/src/grid/left.ts --pass "${PASS}" --built "${RUNNER_TEMP}/built.txt"
+          list() {
+            gh api --paginate "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}/artifacts?per_page=100" \
+              --jq '.artifacts[] | select(.expired == false) | [.name, .created_at] | @tsv' > "${RUNNER_TEMP}/built.tsv"
+          }
+          for try in 1 2 3; do
+            if list; then break; fi
+            if [ "${try}" = 3 ]; then
+              echo "::error title=Grid::The run's artifacts couldn't be listed in 3 tries (docs/runbook.md, A region failed)."
+              exit 1
+            fi
+            echo "The run's artifacts couldn't be listed (try ${try} of 3); trying again in 20 s."
+            sleep 20
+          done
+          node packages/pipeline/src/grid/left.ts --pass "${PASS}" --built "${RUNNER_TEMP}/built.tsv"
 
 
   # The second pass: each region the first left, on a new runner, one at a time. Skipped when none is left. Four passes,
   # because at 27 December's rate (9 of 42 refused) three would leave a region unbuilt in about 1 run in 6, four in 1 in 25.
   region-2:
-    needs: [plan, left]
+    needs: [planned, left]
     if: ${{ !cancelled() && needs.left.result == 'success' && needs.left.outputs.regions != '[]' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 350
@@ -166,8 +238,8 @@ jobs:
 
   # After the second pass, or without one.
   left-2:
-    needs: [plan, region-2]
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    needs: [planned, region-2]
+    if: ${{ !cancelled() && needs.planned.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -181,7 +253,7 @@ jobs:
 
   # The third pass.
   region-3:
-    needs: [plan, left-2]
+    needs: [planned, left-2]
     if: ${{ !cancelled() && needs.left-2.result == 'success' && needs.left-2.outputs.regions != '[]' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 350
@@ -197,8 +269,8 @@ jobs:
 
   # After the third pass, or without one.
   left-3:
-    needs: [plan, region-3]
-    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    needs: [planned, region-3]
+    if: ${{ !cancelled() && needs.planned.result == 'success' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -212,7 +284,7 @@ jobs:
 
   # The last pass: a region that fails here fails the run, and "Re-run failed jobs" tries it again with the same plan.
   region-4:
-    needs: [plan, left-3]
+    needs: [planned, left-3]
     if: ${{ !cancelled() && needs.left-3.result == 'success' && needs.left-3.outputs.regions != '[]' }}
     runs-on: ubuntu-26.04
     timeout-minutes: 350
@@ -229,7 +301,7 @@ jobs:
   # region's own), merged (a lagging region's copies of the current regions' objects left out) and tiled.
   # Runs only when no region is left: the last pass built them all, or had none to build.
   build:
-    needs: [plan, left-3, region-4]
+    needs: [planned, left-3, region-4]
     if: ${{ !cancelled() && needs.left-3.result == 'success' && (needs.region-4.result == 'success' || (needs.region-4.result == 'skipped' && needs.left-3.outputs.regions == '[]')) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 60
@@ -287,9 +359,6 @@ jobs:
     timeout-minutes: 30
     permissions:
       contents: write
-      # A release made with the workflow's token starts no other workflow, so the job asks for the deploy itself
-      # (workflow_dispatch, as archive.yml does): the site serves the new grid without waiting for the next one.
-      actions: write
     # Shell only: this job runs no npm code. No value read from the artifact is ever printed: one with a newline in it
     # could start a workflow command.
     steps:
@@ -380,10 +449,22 @@ jobs:
           # --target: the tag names the commit the build ran on, not main's head when the release is made.
           gh release create "$TAG" "grid-out/${FILE}" "grid-out/${PBF}" grid-out/manifest.json \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --title "Power grid ${DATE}" --notes "$notes"
+
+  # A release made with the workflow's token starts no other workflow, so this job asks for the deploy itself
+  # (workflow_dispatch, as archive.yml does), and the site serves the new grid without waiting for the next one. Always
+  # main's. A job of its own: the one that can start workflows does nothing else.
+  deploy:
+    needs: release
+    if: ${{ !cancelled() && needs.release.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
       - name: Deploy the site with the new grid
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if ! gh workflow run deploy.yml --repo "${GITHUB_REPOSITORY}" --ref "${GITHUB_REF_NAME}"; then
+          if ! gh workflow run deploy.yml --repo "${GITHUB_REPOSITORY}" --ref main; then
             echo "::warning title=Grid::The release is published, but the deploy couldn't be started; the daily deploy puts it on the site, or run Deploy by hand."
           fi

@@ -23,13 +23,31 @@ function plannedRegions(planned: string): string[] {
   return ids as string[];
 }
 
+/** The run's artifacts, from the left step: a "name<TAB>created_at" line for each one that hasn't expired. */
+function parseFiles(text: string): { name: string; made: number }[] {
+  return text.split(/\r?\n/).filter((line) => line !== "").map((line) => {
+    const tab = line.lastIndexOf("\t");
+    const at = line.slice(tab + 1);
+    const made = tab > 0 && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(at) ? Date.parse(at) : Number.NaN;
+    if (Number.isNaN(made)) throw new Error("a line of the run's artifacts can't be read");
+    return { name: line.slice(0, tab), made };
+  });
+}
+
 /**
- * The plan's regions with no `grid-region-<id>` among the run's artifact names (one a line), in the plan's order. The
- * names come from jobs that run npm code, so they are only compared: every id here is the plan's.
+ * The plan's regions with no `grid-region-<id>` artifact made since the plan, in the plan's order. A run's list keeps
+ * its earlier attempts' artifacts: after "Re-run failed jobs" the plan is the same, so the regions built from it count;
+ * after "Re-run all jobs" there is a new plan, perhaps of a newer day, and the older regions don't. The names come
+ * from jobs that run npm code, so they are only compared: every id here is the plan's.
  */
-export function leftRegions(planned: string, artifactNames: string): string[] {
-  const built = new Set(artifactNames.split(/\r?\n/));
-  return plannedRegions(planned).filter((id) => !built.has(`grid-region-${id}`));
+export function leftRegions(planned: string, artifacts: string): string[] {
+  const ids = plannedRegions(planned);
+  const files = parseFiles(artifacts);
+  const plans = files.filter((f) => f.name === "grid-plan").map((f) => f.made);
+  if (plans.length === 0) throw new Error("the run's artifacts have no grid-plan");
+  const plan = Math.max(...plans);
+  const built = new Set(files.filter((f) => f.made >= plan).map((f) => f.name));
+  return ids.filter((id) => !built.has(`grid-region-${id}`));
 }
 
 /** The annotation after pass `pass`, one that another pass follows: which regions the next one tries, or that all are there. */

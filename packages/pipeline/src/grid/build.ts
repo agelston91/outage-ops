@@ -297,7 +297,19 @@ export const PLAN_TRIES = 5;
  * tried one by one (findAddress), then the region fails and grid.yml's next pass runs it on a new runner.
  */
 export const MD5_TRIES = 3;
-/** curl's exits when it never got through: no connection, or no answer in time. An HTTP error is an answer. */
+/**
+ * curl's exits when no HTTP answer came, as the log says them: the addresses are then tried one by one. curl itself goes
+ * through a host's addresses only until one takes the connection, so after a 35, 52 or 56 the others are untried. A
+ * failed name lookup (6) leaves no address to try, and an HTTP error is an answer.
+ */
+const NO_ANSWER = new Map([
+  [7, "no connection"],
+  [28, "no answer in time"],
+  [35, "no TLS connection"],
+  [52, "an empty answer"],
+  [56, "a broken connection"],
+]);
+/** curl's exits when a held address isn't reached any more, so it is let go (letGo). */
 const NOT_REACHED = new Set([7, 28]);
 /**
  * The plan makes its HEAD requests one after another, two or more for each of its 19 regions, in a job of 15 minutes.
@@ -386,40 +398,57 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   // No curl --retry: tryAgain is the one retry, with its own waits and lines (curl's would multiply them).
   const curlHead = ["-sS", "-I", "--proto", "=https", "--max-time", "60", "-A", agent, "-w", "\\n%{http_code} %{redirect_url}"];
 
-  /** curl's --resolve for an address findAddress found, for the rest of this process: a region's job is one process. */
-  let pinned: string[] = [];
+  /** The address findAddress found, which curl is held to (--resolve) until it isn't reached any more. */
+  let held: { host: string; address: string } | undefined;
+  const pin = () => (held ? ["--resolve", `${held.host}:443:${held.address}`] : []);
+  /** Runs a request of a region's, letting the held address go when it isn't reached, so the next try may use any. */
+  const letGo = async <T>(id: string, run: () => Promise<T>): Promise<T> => {
+    try {
+      return await run();
+    } catch (error) {
+      if (held && error instanceof ExecError && error.exitCode !== undefined && NOT_REACHED.has(error.exitCode)) {
+        log(`${id}: ${held.address} isn't reached any more; any address may be used again`, "stage");
+        held = undefined;
+      }
+      throw error;
+    }
+  };
 
   /**
-   * After a region's request never got through: the host's addresses (getent ahosts), and a connect test of 5 s to each
-   * IPv4 one, both logged, which tells one bad server from a runner that can't reach any (a runner has no IPv6). The
-   * test is curl's own HEAD of the same file, so TLS and the server's answer count: any HTTP status is a connection.
-   * Gives the first address that answered, or why there is none.
+   * After a region's .md5 got no answer (`why`): the host's addresses (getent ahosts), and a connect test of 5 s to
+   * each IPv4 one, both logged, which tells one bad server from a runner that can't reach any (a runner has no IPv6).
+   * The test is curl's own HEAD of the same file, so TLS and the server's answer count. Gives the first address that
+   * answered with a 2xx or 3xx, else the first that answered at all, or why there is none.
    */
-  const findAddress = async (id: string, url: string): Promise<{ address: string } | { none: string }> => {
+  const findAddress = async (id: string, why: string, url: string): Promise<{ address: string } | { none: string }> => {
     const host = new URL(url).hostname;
     let found: string[] = [];
     try {
       const { stdout } = await exec("getent", ["ahosts", host]);
       found = [...new Set(stdout.split("\n").map((line) => line.trim().split(/\s+/)[0] as string))].filter((a) => isIP(a) !== 0);
-      log(`${id}: no connection for the .md5; ${host} is ${found.join(", ") || "no address"}`, "stage");
+      log(`${id}: ${why} for the .md5; ${host} is ${found.join(", ") || "no address"}`, "stage");
     } catch (error) {
-      log(`${id}: no connection for the .md5, and ${host}'s addresses couldn't be looked up (${(error as Error).message})`, "stage");
+      log(`${id}: ${why} for the .md5, and ${host}'s addresses couldn't be looked up (${(error as Error).message})`, "stage");
     }
     const ipv4 = found.filter((a) => isIP(a) === 4);
     if (ipv4.length === 0) return { none: "no IPv4 address was found for the host" };
-    let address: string | undefined;
+    let good: string | undefined;
+    let answered: string | undefined;
     const results: string[] = [];
     for (const ip of ipv4) {
       try {
         const args = ["-sS", "-I", "--proto", "=https", "--connect-timeout", "5", "--max-time", "10", "-A", agent, "-w", "\\n%{http_code}", "--resolve", `${host}:443:${ip}`, url];
         const { stdout } = await exec("curl", args);
-        results.push(`${ip} answered (HTTP ${/(\d{3})\s*$/.exec(stdout)?.[1] ?? "?"})`);
-        address ??= ip;
+        const status = /(\d{3})\s*$/.exec(stdout)?.[1] ?? "?";
+        results.push(`${ip} answered (HTTP ${status})`);
+        answered ??= ip;
+        if (/^[23]/.test(status)) good ??= ip;
       } catch (error) {
         results.push(`${ip} failed (curl exit ${error instanceof ExecError ? (error.exitCode ?? "none") : "none"})`);
       }
     }
     log(`${id}: connect test: ${results.join(", ")}`, "stage");
+    const address = good ?? answered;
     return address === undefined ? { none: `none of the host's ${ipv4.length} IPv4 addresses answered this machine, so another one has to try` } : { address };
   };
 
@@ -562,7 +591,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
       } catch (error) {
         // Only a 404 says the file isn't there: a refusal, or the plan's retries used up, says nothing about it.
         if (!(error instanceof HeadAnswered && error.status === 404)) {
-          throw new Error(`couldn't check ${r.id}'s file for ${common}, the newest day every region has (${(error as Error).message}); run Grid again in a few hours`, { cause: error });
+          throw new Error(`couldn't check ${r.id}'s file for ${common}, the newest day every region has (${(error as Error).message}); a new runner may reach it: the next plan job, or Re-run failed jobs`, { cause: error });
         }
         throw new Error(`${config.source}'s extracts have no day every region has: ${r.id} has no file for ${common} (${(error as Error).message}); run Grid again in a few hours`, { cause: error });
       }
@@ -577,7 +606,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   const download = async (id: string, url: string, size: number, path: string) => {
     for (let tries = 1; ; tries++) {
       try {
-        await exec("curl", [...curl, ...pinned, "-S", "-C", "-", "--speed-limit", SPEED_LIMIT, "--speed-time", SPEED_TIME, "-o", path, url]);
+        await letGo(id, () => exec("curl", [...curl, ...pin(), "-S", "-C", "-", "--speed-limit", SPEED_LIMIT, "--speed-time", SPEED_TIME, "-o", path, url]));
         return;
       } catch (error) {
         const exit = error instanceof ExecError ? error.exitCode : undefined;
@@ -605,18 +634,18 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
       throw new Error(`Not enough disk for ${id}: ${free} bytes free, ${target.size + SPARE_BYTES} needed (the extract and 1 GB)`);
     }
     // A time limit of its own: the extract's download has none, but a checksum file takes seconds.
-    const askSum = () => tryAgain(`${id}: the .md5`, MD5_TRIES, () => exec("curl", [...curl, ...pinned, "--max-time", "120", `${target.url}.md5`]));
+    const askSum = () => tryAgain(`${id}: the .md5`, MD5_TRIES, () => letGo(id, () => exec("curl", [...curl, ...pin(), "--max-time", "120", `${target.url}.md5`])));
     const getSum = () =>
       fetching("the .md5", async () => {
         try {
           return await askSum();
         } catch (error) {
-          const unreached = error instanceof ExecError && error.exitCode !== undefined && NOT_REACHED.has(error.exitCode);
-          if (!unreached || pinned.length > 0) throw error;
-          const found = await findAddress(id, `${target.url}.md5`);
-          if ("none" in found) throw new DownloadFailed(`the .md5: ${error.message}; ${found.none}`);
+          const why = error instanceof ExecError && error.exitCode !== undefined ? NO_ANSWER.get(error.exitCode) : undefined;
+          if (why === undefined) throw error;
+          const found = await findAddress(id, why, `${target.url}.md5`);
+          if ("none" in found) throw new DownloadFailed(`the .md5: ${(error as Error).message}; ${found.none}`);
           const host = new URL(target.url).hostname;
-          pinned = ["--resolve", `${host}:443:${found.address}`];
+          held = { host, address: found.address };
           log(`${id}: using ${found.address} for ${host} from here on`, "stage");
           return await askSum();
         }

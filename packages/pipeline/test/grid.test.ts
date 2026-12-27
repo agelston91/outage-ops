@@ -978,32 +978,77 @@ test("a .md5 refused every time: 3 tries, waiting 30 and 60 s, then each address
   assert.ok(stages(lines).includes("us-west: connect test: 192.0.2.1 failed (curl exit 7), 192.0.2.2 failed (curl exit 28)"), stages(lines).join("\n"));
   const test1 = fake.calls.find(([c, a]) => c === "curl" && a.includes("--resolve"))![1];
   assert.equal(test1[test1.indexOf("--connect-timeout") + 1], "5");
+  assert.equal(test1[test1.indexOf("--max-time") + 1], "10");
   assert.equal(test1[test1.indexOf("--proto") + 1], "=https");
 });
 
-test("when an address connects, curl is held to the first that did for the .md5 and the download", async () => {
+test("when addresses connect, curl is held to the first with a 2xx or 3xx, not an earlier 503, for the .md5 and the download", async () => {
   const dirs = setup();
   const { asked, sleep } = naps();
   const { lines, log } = logger();
-  const fake = fakeTools({ workDir: dirs.workDir, md5Fails: (_url, _n, pin) => (pin === "192.0.2.2" ? undefined : REFUSED), ahosts: `${HOSTS}192.0.2.3 STREAM\n`, connects: (ip) => (ip === "192.0.2.1" ? { exit: 7, say: "refused" } : ip === "192.0.2.2" ? 503 : 200) });
+  const fake = fakeTools({ workDir: dirs.workDir, md5Fails: (_url, _n, pin) => (pin === "192.0.2.3" ? undefined : REFUSED), ahosts: `${HOSTS}192.0.2.3 STREAM\n192.0.2.4 STREAM\n`, connects: (ip) => (ip === "192.0.2.1" ? { exit: 7, say: "refused" } : ip === "192.0.2.2" ? 503 : 200) });
   const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep, log });
   assert.equal(manifest.extracts.length, 2);
   assert.deepEqual([md5Calls(fake, "us-west"), asked], [4, [30_000, 60_000]]);
-  assert.ok(stages(lines).includes("us-west: connect test: 192.0.2.1 failed (curl exit 7), 192.0.2.2 answered (HTTP 503), 192.0.2.3 answered (HTTP 200)"), stages(lines).join("\n"));
-  assert.ok(stages(lines).includes("us-west: using 192.0.2.2 for download.geofabrik.de from here on"), stages(lines).join("\n"));
+  assert.ok(stages(lines).includes("us-west: connect test: 192.0.2.1 failed (curl exit 7), 192.0.2.2 answered (HTTP 503), 192.0.2.3 answered (HTTP 200), 192.0.2.4 answered (HTTP 200)"), stages(lines).join("\n"));
+  assert.ok(stages(lines).includes("us-west: using 192.0.2.3 for download.geofabrik.de from here on"), stages(lines).join("\n"));
   const gets = fake.calls.filter(([c, a]) => c === "curl" && !a.includes("-I")).slice(3);
-  assert.deepEqual(gets.map(([, a]) => pinOf(a)), ["192.0.2.2", "192.0.2.2", "192.0.2.2", "192.0.2.2"], "both regions' .md5 and download, in the whole build's one process");
+  assert.deepEqual(gets.map(([, a]) => pinOf(a)), ["192.0.2.3", "192.0.2.3", "192.0.2.3", "192.0.2.3"], "both regions' .md5 and download, in the whole build's one process");
   assert.equal(fake.events.filter((e) => e.startsWith("getent")).length, 1);
 });
 
-test("an address that connects but then fails too isn't probed again; a failed lookup keeps curl's reason", async () => {
+test("with only error answers, curl is held to the first of them", async () => {
+  const fake = fakeTools({ workDir: setup().workDir, md5Fails: (_url, _n, pin) => (pin === "192.0.2.1" ? undefined : REFUSED), connects: (ip) => (ip === "192.0.2.1" ? 503 : 404) });
+  await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+});
+
+/** The address each .md5 or download try of this file was held to. */
+const pins = (fake: Fake, end: string) => fake.calls.filter(([c, a]) => c === "curl" && !a.includes("-I") && a.at(-1)!.endsWith(end)).map(([, a]) => pinOf(a));
+
+test("a held address that isn't reached any more is let go: the next try is free to use any", async () => {
+  const { lines, log } = logger();
+  const once = fakeTools({
+    workDir: setup().workDir,
+    md5Fails: (url, _n, pin) => (url.includes("us-west") && !pin ? REFUSED : undefined),
+    connects: () => 200,
+    curlFails: (url, n) => (url.includes("us-west") && n === 1 ? REFUSED : undefined),
+  });
+  await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: once.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep, log });
+  assert.deepEqual(pins(once, "us-west-261203.osm.pbf"), ["192.0.2.1", undefined]);
+  assert.deepEqual(pins(once, "canada-261203.osm.pbf"), [undefined]);
+  assert.ok(stages(lines).includes("us-west: 192.0.2.1 isn't reached any more; any address may be used again"), stages(lines).join("\n"));
+  // A transfer that breaks off was reached: it is resumed at the same address.
+  const broken = fakeTools({ workDir: setup().workDir, md5Fails: (_url, _n, pin) => (pin ? undefined : REFUSED), connects: () => 200, drops: (url, n) => url.includes("us-west") && n === 1 });
+  await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: broken.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+  assert.deepEqual(pins(broken, "us-west-261203.osm.pbf"), ["192.0.2.1", "192.0.2.1"]);
+});
+
+test("one region probes once: an address that connects but then refuses the .md5 is let go, and the region fails", async () => {
   const fake = fakeTools({ workDir: setup().workDir, md5Fails: () => REFUSED, connects: () => 200 });
   await assert.rejects(buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep }), /the \.md5: curl -fsSL failed: curl: \(7\)/);
-  assert.deepEqual([md5Calls(fake, "us-west"), fake.events.filter((e) => e.startsWith("getent")).length], [6, 1]);
-  // Nor for a later region of a whole build, held to the address the first one found.
-  const later = fakeTools({ workDir: setup().workDir, md5Fails: (url, _n, pin) => (pin && url.includes("us-west") ? undefined : REFUSED), connects: () => 200 });
-  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: later.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep }), /the \.md5: curl -fsSL failed: curl: \(7\)/);
-  assert.deepEqual([md5Calls(later, "canada"), later.events.filter((e) => e.startsWith("getent")).length], [3, 1]);
+  assert.deepEqual(pins(fake, "us-west-261203.osm.pbf.md5"), [undefined, undefined, undefined, "192.0.2.1", undefined, undefined]);
+  assert.equal(fake.events.filter((e) => e.startsWith("getent")).length, 1);
+});
+
+test("the addresses are tried after each exit that got no answer, in its own words; not after a failed name lookup", async () => {
+  const cases: [number, string | undefined][] = [
+    [6, undefined],
+    [7, "no connection"],
+    [28, "no answer in time"],
+    [35, "no TLS connection"],
+    [52, "an empty answer"],
+    [56, "a broken connection"],
+  ];
+  for (const [exit, words] of cases) {
+    const { lines, log } = logger();
+    const fake = fakeTools({ workDir: setup().workDir, md5Fails: () => ({ exit, say: "x" }) });
+    await assert.rejects(buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep, log }), new RegExp(`curl: \\(${exit}\\) x`));
+    assert.equal(fake.events.filter((e) => e.startsWith("getent")).length, words ? 1 : 0, String(exit));
+    assert.equal(stages(lines).some((l) => l.startsWith(`us-west: ${words} for the .md5; download.geofabrik.de is `)), words !== undefined, String(exit));
+  }
+});
+
+test("a failed address lookup keeps curl's reason", async () => {
   for (const ahosts of [new Error("spawn getent ENOENT"), "", "not-an-address STREAM x\n192.0.2.1:443:evil RAW\n"]) {
     const none = fakeTools({ workDir: setup().workDir, md5Fails: () => REFUSED, connects: () => 200, ahosts });
     await assert.rejects(buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: none.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep }), /the \.md5: curl -fsSL failed: curl: \(7\) Failed to connect.*; no IPv4 address was found for the host/);
@@ -1072,7 +1117,7 @@ test("a day-ahead region's file for the others' day that can't be checked isn't 
   const busy = fakeTools({ workDir: setup().workDir, ...ahead, head: (url) => (older(url) ? `${head("503 Service Unavailable", [])}\n503 ` : undefined) });
   for (const [fake, why] of [[refused, "curl: \\(7\\)"], [busy, "answered 503"]] as const) {
     const message = await planGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", ...naps() }).then(() => "", (e: Error) => e.message);
-    assert.match(message, new RegExp(`^couldn't check us-west's file for 261203, the newest day every region has \\(.*${why}.*\\); run Grid again in a few hours$`));
+    assert.match(message, new RegExp(`^couldn't check us-west's file for 261203, the newest day every region has \\(.*${why}.*\\); a new runner may reach it: the next plan job, or Re-run failed jobs$`));
     assert.doesNotMatch(message, /no file|no day/);
   }
 });
