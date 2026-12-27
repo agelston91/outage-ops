@@ -149,8 +149,8 @@ test(
 );
 
 test("defaultExec stops a program whose stdout passes 64 MB", { timeout: 60_000 }, async () => {
-  // It writes 200 MB, then waits for ever: only being killed ends it, and a lost cap costs 200 MB, not all memory.
-  const script = "process.stderr.write(process.pid+'\\n');const s='x'.repeat(1<<20);let n=0;setInterval(()=>{},1000);const w=()=>{while(n<200&&process.stdout.write(s))n++;if(n<200)process.stdout.once('drain',w)};process.stdout.on('error',()=>{});w()";
+  // It writes 200 MB, then waits 20 s and ends by itself: a lost cap costs 200 MB and fails the test, never hangs it.
+  const script = "process.stderr.write(process.pid+'\\n');const s='x'.repeat(1<<20);let n=0;setTimeout(()=>process.exit(0),20000);const w=()=>{while(n<200&&process.stdout.write(s))n++;if(n<200)process.stdout.once('drain',w)};process.stdout.on('error',()=>{});w()";
   let pid = 0;
   const alive = () => {
     try {

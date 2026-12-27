@@ -6,7 +6,7 @@ import { Content as DataText } from "../content/pages/data.md";
 import Base from "../layouts/Base.astro";
 import { allIncidents, officialData, paths, siteIndex } from "../lib/data.ts";
 import { officialCredit } from "../lib/official.ts";
-import { readGridInfo } from "../lib/grid.ts";
+import { laggingNote, readGridInfo } from "../lib/grid.ts";
 import { formatCount, formatDate } from "../lib/format.ts";
 import { REPO_URL } from "../lib/site.ts";
 import { href } from "../lib/url.ts";
@@ -58,7 +58,7 @@ const retracted = allIncidents()
           <p>
             The map's optional Power grid layer shows the power lines, cables, substations and plants that
             OpenStreetMap volunteers have mapped in the US and Canada, from {grid.source}'s extracts as of
-            {formatDate(grid.asOf)}. It is a separate database from the outages, under a different licence.
+            {formatDate(grid.asOf)}{laggingNote(grid)}. It is a separate database from the outages, under a different licence.
           </p>
           <p class="notice">
             Contains information from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, which is

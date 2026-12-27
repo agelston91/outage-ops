@@ -9,11 +9,13 @@ export const DEFAULT_STYLE = "https://tiles.openfreemap.org/styles/positron";
 export type GridInfo = {
   /** The PMTiles file's path on the site (with the base path): grid/power-<YYYY-MM-DD>.pmtiles.gz as deployed. */
   url: string;
-  /** The oldest extract's date (YYYY-MM-DD). */
+  /** The oldest extract's date (YYYY-MM-DD), a lagging region's aside. */
   asOf: string;
+  /** Regions taken at an older day than the rest (Geofabrik made no newer file for them), with their dates. */
+  lagging?: { name: string; asOf: string }[];
   /** The release the file came from: grid-<YYYY-MM-DD>. */
   tag: string;
-  /** The extracts' source in config/grid.json (Geofabrik, or OpenStreetMap France). */
+  /** The extracts' source in config/grid.json (Geofabrik). */
   source: string;
 };
 

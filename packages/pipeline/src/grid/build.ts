@@ -9,7 +9,7 @@ import { spawn } from "node:child_process";
 import { createHash } from "node:crypto";
 import { createReadStream, createWriteStream, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { mkdir, rm, stat, statfs, writeFile } from "node:fs/promises";
-import { dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
+import { basename, dirname, isAbsolute, join, relative, resolve, sep } from "node:path";
 import { once } from "node:events";
 import { fileURLToPath } from "node:url";
 import { loadIntakeConfig } from "../intake/config.ts";
@@ -36,8 +36,12 @@ export type GridManifest = {
   file: string;
   /** When the build ran (UTC, to the second). */
   built: string;
-  /** The oldest extract's date (YYYY-MM-DD): the map shows the grid "as of" it. */
+  /**
+   * The oldest extract's date (YYYY-MM-DD), a lagging region's aside (`lagging`): the map shows the grid "as of" it.
+   */
   asOf: string;
+  /** Regions Geofabrik had made no file for on the others' day, each taken at its own newest one: their dates. */
+  lagging?: { id: string; asOf: string }[];
   bytes: number;
   sha256: string;
   /** The filtered OSM data the tiles were made from, released beside them (ODbL 4.6). */
@@ -228,15 +232,41 @@ export type BuildStep = { kind: "all" } | { kind: "plan" } | { kind: "region"; i
 
 /**
  * Every region's dated extract, resolved once, so that every region job, re-runs included, downloads the same day's
- * files. Geofabrik makes them all once a day, so one date for all of them.
+ * files. Geofabrik makes them all once a day, so one date for all of them, `date`; a region whose newest file is older
+ * (Yukon's daily files stopped after 1 December 2026) is taken at its own newest day, its `day`, at most MAX_LAG_DAYS
+ * behind.
  */
-export type GridPlan = { source: string; date: string; regions: { id: string; url: string; size: number }[] };
+export type GridPlan = { source: string; date: string; regions: { id: string; url: string; size: number; day?: string }[] };
 
 /** What a region job hands on beside its filtered file, `<id>.osm.pbf`: what the manifest says of the region. */
 export type RegionResult = { id: string; url: string; md5: string; timestamp: string; source: string; date: string };
 
 /** The day in a dated extract's name: us-west-261209.osm.pbf is 9 December 2026's. */
 const DATED = /-(\d{6})\.osm\.pbf$/;
+/**
+ * How far behind the others' day a region's newest file may be. Yukon's daily files stopped after 1 December 2026; its
+ * folder keeps 1st-of-month files, which may only be the kept dailies of a stopped build rather than new monthly ones.
+ * 45 days carries a stopped region through one quarterly run (yukon-261201 on 3 January is 32 days behind) and then
+ * fails the plan, naming it (from about 16 January for 261201), so a person looks: rather than leave the region out, or
+ * show months-old lines as current. A region that gets a new file each month would stay within it.
+ */
+export const MAX_LAG_DAYS = 45;
+/**
+ * Regions that may lag at once. One or two is a region Geofabrik stopped updating; more means its extracts are out of
+ * step, and each lagging region costs the assembly a removeid and a merge of the whole grid: the plan fails instead.
+ */
+export const MAX_LAGGING = 3;
+const DAY_MS = 86_400_000;
+/** A YYMMDD day as milliseconds, or NaN when it isn't a real day. */
+function dayMs(day: string): number {
+  const m = /^(\d{2})(\d{2})(\d{2})$/.exec(day);
+  if (!m) return Number.NaN;
+  const ms = Date.UTC(2000 + Number(m[1]), Number(m[2]) - 1, Number(m[3]));
+  const d = new Date(ms);
+  return d.getUTCMonth() === Number(m[2]) - 1 && d.getUTCDate() === Number(m[3]) ? ms : Number.NaN;
+}
+/** Days from `older` to `newer`. */
+const daysBehind = (older: string, newer: string) => Math.round((dayMs(newer) - dayMs(older)) / DAY_MS);
 
 /** Tries of one download, a broken one resumed where it stopped, before the build gives up on it (Geofabrik asks for a limit). */
 export const DOWNLOAD_TRIES = 5;
@@ -376,7 +406,10 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   /**
    * Every region's dated extract, all of one day. Geofabrik makes them one region at a time, about 23:00 to 02:00 UTC,
    * so while it does, some regions' -latest are a day ahead: those take the newest day every region has, which
-   * Geofabrik still keeps (about a week of them), by the same address with that day in it.
+   * Geofabrik still keeps (about a week of them), by the same address with that day in it. A region whose newest file
+   * is older still doesn't drag the others back: it is taken at its own day, named in the plan, at most MAX_LAG_DAYS
+   * behind and MAX_LAGGING of them. Older is more than a day behind the reference: the newest day at least half the
+   * regions have, so one region ahead of the rest can't make the rest lag.
    */
   const makePlan = async (): Promise<GridPlan> => {
     const latest: (GridPlan["regions"][number] & { day: string })[] = [];
@@ -387,11 +420,26 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
       if (!day) throw new Error(`${region.id}'s link answered with a file, not a redirect to a dated one, so its day isn't known (${target.url})`);
       latest.push({ id: region.id, ...target, day });
     }
-    const common = latest.map((r) => r.day).sort()[0] as string;
+    const newestFirst = latest.map((r) => r.day).sort().reverse();
+    const reference = newestFirst[Math.ceil(newestFirst.length / 2) - 1] as string;
+    const common = latest.map((r) => r.day).filter((d) => daysBehind(d, reference) <= 1).sort()[0] as string;
+    const behind = latest.filter((r) => r.day < common);
+    if (behind.length > MAX_LAGGING) {
+      throw new Error(`${behind.length} regions are behind the others' ${common} (${behind.map((r) => `${r.id} ${r.day}`).join(", ")}): more than ${MAX_LAGGING}, so Geofabrik's extracts are out of step; run Grid again later (docs/runbook.md, "Power grid")`);
+    }
     const regions: GridPlan["regions"] = [];
     for (const r of latest) {
       if (r.day === common) {
         regions.push({ id: r.id, url: r.url, size: r.size });
+        continue;
+      }
+      if (r.day < common) {
+        const behind = daysBehind(r.day, common);
+        if (behind > MAX_LAG_DAYS) {
+          throw new Error(`${r.id}'s newest file is ${r.day}'s, ${behind} days behind the others' ${common}: more than ${MAX_LAG_DAYS}, so Geofabrik may have stopped making it (docs/runbook.md, "Power grid")`);
+        }
+        log(`${r.id}: its newest file is ${r.day}'s, ${behind} days behind the others' ${common}: it is used as it is, named in the plan and the manifest`, "stage");
+        regions.push({ id: r.id, url: r.url, size: r.size, day: r.day });
         continue;
       }
       const older = r.url.replace(DATED, `-${common}.osm.pbf`);
@@ -467,7 +515,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
       }
       try {
         const timestamp = await filterTimed(id, path);
-        return { id, url: target.url, md5, timestamp, source: plan.source, date: plan.date };
+        return { id, url: target.url, md5, timestamp, source: plan.source, date: target.day ?? plan.date };
       } finally {
         // Gone before the next download, whether osmium read it or failed on it.
         await rm(path, { force: true });
@@ -490,6 +538,8 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   const tools = { osmium: await toolVersion(exec, "osmium"), tippecanoe: await toolVersion(exec, "tippecanoe") };
   log(`tools: osmium ${tools.osmium}, tippecanoe ${tools.tippecanoe}`, "stage");
   let extracts: GridManifest["extracts"] = [];
+  /** The plan's lagging regions and their days. */
+  let behind = new Map<string, string>();
   if (opts.from) {
     await rm(filteredDir, { recursive: true, force: true });
     await mkdir(filteredDir, { recursive: true });
@@ -505,6 +555,7 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
     await rm(filteredDir, { recursive: true, force: true });
     await mkdir(filteredDir, { recursive: true });
     const plan = await makePlan();
+    behind = laggingOf(plan);
     const started = Date.now();
     for (const target of plan.regions) {
       const { id, url, md5, timestamp } = await fetchRegion(target, plan);
@@ -513,13 +564,19 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
     log(`${config.source}: every region in ${seconds(Date.now() - started)} s`, "stage");
   } else {
     extracts = readRegions(config, step.plan, filteredDir);
-    log(`regions: all ${extracts.length}, from ${config.source}'s extracts of ${step.plan.date}`, "stage");
+    behind = laggingOf(step.plan);
+    log(`regions: all ${extracts.length}, from ${config.source}'s extracts of ${step.plan.date}${laggingNote(step.plan)}`, "stage");
   }
 
   const pbfName = `power-${date}.osm.pbf`;
   const pbf = join(outDir, pbfName);
-  const filtered = extracts.map((e) => join(filteredDir, `${e.id}.osm.pbf`));
-  const merged = await timed("merging", () => exec("osmium", ["merge", "-O", "-o", pbf, ...filtered]));
+  const filteredOf = (id: string) => join(filteredDir, `${id}.osm.pbf`);
+  const current = extracts.filter((e) => !behind.has(e.id)).map((e) => filteredOf(e.id));
+  const behindFiles = extracts
+    .filter((e) => behind.has(e.id))
+    .map((e) => ({ id: e.id, day: behind.get(e.id) as string, path: filteredOf(e.id) }))
+    .sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
+  const merged = await timed("merging", () => mergeExtracts(exec, current, behindFiles, workDir, pbf));
   log(`merged in ${seconds(merged.ms)} s`, "stage");
 
   const exportConfig = join(workDir, "export-config.json");
@@ -576,11 +633,17 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
     );
   }
 
-  const asOf = extracts.map((e) => e.timestamp.slice(0, 10)).sort()[0] ?? date;
+  const asOf = extracts.filter((e) => !behind.has(e.id)).map((e) => e.timestamp.slice(0, 10)).sort()[0] ?? date;
+  const lagging = extracts.filter((e) => behind.has(e.id)).map((e) => ({ id: e.id, asOf: e.timestamp.slice(0, 10) }));
+  for (const l of lagging) {
+    // Its file's own date (osmium fileinfo), which falls back to the build's day when the file has none.
+    if (l.asOf >= asOf) throw new Error(`${l.id}'s extract is dated ${l.asOf}, not older than the others' ${asOf}: it isn't the plan's file of an older day, or it has no date`);
+  }
   const manifest: GridManifest = {
     file,
     built: `${now.toISOString().slice(0, 19)}Z`,
     asOf,
+    ...(lagging.length > 0 ? { lagging } : {}),
     bytes,
     sha256: await hashFile(tiles, "sha256"),
     pbf: { file: pbfName, bytes: (await stat(pbf)).size, sha256: await hashFile(pbf, "sha256") },
@@ -593,6 +656,38 @@ async function runBuild(opts: BuildGridOptions, step: BuildStep): Promise<GridMa
   return manifest;
 }
 
+/** The plan's lagging regions, with their days. */
+const laggingOf = (plan: GridPlan) => new Map(plan.regions.filter((r) => r.day !== undefined).map((r) => [r.id, r.day as string]));
+/** ", yukon's of 261201" for each lagging region, or "". */
+const laggingNote = (plan: GridPlan) => [...laggingOf(plan)].map(([id, day]) => `, ${id}'s of ${day}`).join("");
+
+/**
+ * Merges the regions' filtered files into `out`. Geofabrik cuts its extracts with whole ways, so a line on a border is
+ * in both neighbours' files; from one day the copies are the same object, which osmium merge writes once. From two days
+ * they can be two versions, and osmium merge keeps every version it is given ("Do not use this command to merge
+ * non-history files with data from different points in time", its manual), so osmium export would draw such a line
+ * twice. So with lagging regions (`behind`, freshest first) the current regions are merged first, then each lagging
+ * region's file loses every object the merged file has (osmium removeid -I, which reads each object's own id only, not
+ * the nodes and members it refers to: osmium-tool's src/id_file.cpp), so the fresher copy wins, and is merged in. One
+ * case is accepted: an object deleted from a current region since the lagging day, or retagged so the filter drops it,
+ * isn't in the merged file, so the lagging region's old copy stays. For a border object over a month, that is rare.
+ */
+export async function mergeExtracts(exec: Exec, current: string[], behind: { id: string; path: string }[], workDir: string, out: string): Promise<void> {
+  if (current.length === 0) throw new Error("no region is from the plan's own day: there is nothing current to merge the lagging regions into");
+  if (behind.length === 0) {
+    await exec("osmium", ["merge", "-O", "-o", out, ...current]);
+    return;
+  }
+  let sofar = join(workDir, "current.osm.pbf");
+  await exec("osmium", ["merge", "-O", "-o", sofar, ...current]);
+  for (const [k, region] of behind.entries()) {
+    const trimmed = join(workDir, `${region.id}-trimmed.osm.pbf`);
+    await exec("osmium", ["removeid", "-O", "-I", sofar, "-o", trimmed, region.path]);
+    const next = k === behind.length - 1 ? out : join(workDir, `${basename(sofar, ".osm.pbf")}-${region.id}.osm.pbf`);
+    await exec("osmium", ["merge", "-O", "-o", next, sofar, trimmed]);
+    sofar = next;
+  }
+}
 
 /** The whole build: the plan, every region in turn, then the assembly; or, with `from`, local extracts. */
 export async function buildGrid(opts: BuildGridOptions): Promise<GridManifest> {
@@ -623,10 +718,19 @@ export function parsePlan(text: string, config: GridConfig): GridPlan {
   if (plan?.source !== config.source) throw bad(`isn't ${config.source}'s`);
   if (typeof plan.date !== "string" || !/^\d{6}$/.test(plan.date)) throw bad("has no day");
   if (!Array.isArray(plan.regions) || plan.regions.map((r) => r?.id).join(",") !== config.regions.map((r) => r.id).join(",")) throw bad("doesn't list config/grid.json's regions");
+  if (Number.isNaN(dayMs(plan.date))) throw bad("has no day");
+  if (!plan.regions.some((r) => r?.day === undefined)) throw bad("has no region from its own day");
+  if (plan.regions.filter((r) => r?.day !== undefined).length > MAX_LAGGING) throw bad(`names more than ${MAX_LAGGING} regions as behind`);
   for (const r of plan.regions) {
     checkExtractUrl(r.url);
-    if (DATED.exec(r.url)?.[1] !== plan.date) throw bad(`has ${r.id} from another day`);
-    const own = config.regions.find((c) => c.id === r.id)?.url.replace("-latest.osm.pbf", `-${plan.date}.osm.pbf`);
+    // A lagging region (makePlan) is the one exception to the plan's day: its own day, older, within MAX_LAG_DAYS.
+    if (r.day !== undefined) {
+      if (typeof r.day !== "string" || Number.isNaN(dayMs(r.day))) throw bad(`'s ${r.id}'s day isn't a day`);
+      if (DATED.exec(r.url)?.[1] !== r.day) throw bad(`has ${r.id} from another day`);
+      if (r.day >= plan.date) throw bad(`: ${r.id} is named as behind, but isn't`);
+      if (daysBehind(r.day, plan.date) > MAX_LAG_DAYS) throw bad(`: ${r.id} is more than ${MAX_LAG_DAYS} days behind`);
+    } else if (DATED.exec(r.url)?.[1] !== plan.date) throw bad(`has ${r.id} from another day`);
+    const own = config.regions.find((c) => c.id === r.id)?.url.replace("-latest.osm.pbf", `-${r.day ?? plan.date}.osm.pbf`);
     if (r.url !== own) throw bad(`'s ${r.id}'s address isn't its region's`);
     if (!Number.isSafeInteger(r.size) || r.size <= 0) throw bad(`has no size for ${r.id}`);
   }
@@ -649,12 +753,12 @@ export function readRegions(config: GridConfig, plan: GridPlan, dir: string): Gr
     }
     const r = JSON.parse(readFileSync(json, "utf8")) as RegionResult;
     const planned = plan.regions.find((p) => p.id === region.id);
-    const ok = r.id === region.id && r.source === config.source && r.date === plan.date && r.url === planned?.url && /^[0-9a-f]{32}$/.test(r.md5) && TIMESTAMP_UTC.test(r.timestamp);
+    const ok = r.id === region.id && r.source === config.source && r.date === (planned?.day ?? plan.date) && r.url === planned?.url && /^[0-9a-f]{32}$/.test(r.md5) && TIMESTAMP_UTC.test(r.timestamp);
     if (ok) extracts.push({ id: r.id, url: r.url, md5: r.md5, timestamp: r.timestamp });
     else wrong.push(region.id);
   }
   if (missing.length > 0) throw new Error(`no result for ${missing.join(", ")}: their jobs failed or didn't run (Actions, the run, Re-run failed jobs)`);
-  if (wrong.length > 0) throw new Error(`${wrong.join(", ")}: not from the plan's ${config.source} extracts of ${plan.date}`);
+  if (wrong.length > 0) throw new Error(`${wrong.join(", ")}: not from the plan's ${config.source} extracts of ${plan.date}${laggingNote(plan) ? ` (${laggingNote(plan).slice(2)})` : ""}`);
   return extracts;
 }
 

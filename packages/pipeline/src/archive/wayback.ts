@@ -25,6 +25,11 @@ export class KeysRefused extends Error {}
  * failure (a network error, our timeout, a 5xx, a body that isn't the API's JSON) is silence: archive.org may be down.
  */
 export class AnsweredError extends Error {}
+/**
+ * A lookup the run's time stopped (`enough`): what archive.org said before it, or the control's first try, proves nothing
+ * either way. The run counts it as a try cut by its deadline (archiveCli keeps an earlier try's outage then).
+ */
+export class TimeUp extends AnsweredError {}
 /** SPN2 refused a capture at once, with its reason (status_ext). */
 export class CaptureRefused extends AnsweredError {
   readonly statusExt: string;
@@ -154,9 +159,11 @@ export const CONTROL_TRIES = 3;
  * Without it an outage that answers in JSON, or an index refusing everyone, would read as each link's own refusal. A
  * 429 throws WaybackBusy.
  */
-export async function controlLookup(http: HttpGet = defaultHttp()): Promise<string | undefined> {
+export async function controlLookup(http: HttpGet = defaultHttp(), enough?: () => boolean): Promise<string | undefined> {
   let why = "";
   for (let i = 0; i < CONTROL_TRIES; i++) {
+    // Past the run's time, a failed try proves nothing about archive.org: no answer, not broken lookups.
+    if (i > 0 && enough?.()) throw new TimeUp(`the control lookup of ${CONTROL.url} failed once (${why}) and the run's time is up`);
     try {
       if ((await checkAvailability(CONTROL.url, http, { timestamp: CONTROL.timestamp })).archived) return undefined;
       why = "availability API: no copy found";
@@ -193,7 +200,7 @@ export async function lookUp(
 ): Promise<Availability | { refused: string } | { down: string }> {
   let refusal: AvailabilityError | undefined;
   for (let i = 0; i < REFUSED_TRIES; i++) {
-    if (refusal && opts.enough?.()) throw new AnsweredError(`${refusal.message}; no time left to look it up again`);
+    if (refusal && opts.enough?.()) throw new TimeUp(`${refusal.message}; no time left to look it up again`);
     try {
       const found = await checkAvailability(url, http, { ...(opts.timestamp ? { timestamp: opts.timestamp } : {}) });
       if (refusal && !found.archived) throw new AnsweredError(`${refusal.message}, then no copy`);
@@ -202,8 +209,8 @@ export async function lookUp(
       if (refusal && !(error instanceof WaybackBusy) && !(error instanceof AnsweredError)) throw new AnsweredError(`${refusal.message}, then ${(error as Error).message}`);
       if (!(error instanceof AvailabilityError)) throw error;
       if (!refusal && (error.refused || !state.works)) {
-        if (opts.enough?.()) throw error;
-        const broken = await controlLookup(http);
+        if (opts.enough?.()) throw new TimeUp(`${error.message}; no time left for the control lookup`);
+        const broken = await controlLookup(http, opts.enough);
         if (broken) return { down: `${error.message}; ${broken}` };
         state.works = true;
       }

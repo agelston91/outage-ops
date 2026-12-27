@@ -142,8 +142,8 @@ const codeOf = (error: unknown) => {
  * availability API is asked for a copy near the lead's date: a status-200 capture is archived. With none, a 404, a 410,
  * an unknown host, a refused address or a page that isn't the story (a soft 404) is dead, and a 403, 429 or 5xx page
  * is retry. A link archive.org refuses to look up (lookUp: three times, with the control lookup working) has no copy
- * anyone could open, but a refusal is never final on one run: it is a retry, so only a third, on three runs, makes the
- * lead dead. Any other lookup that throws is unanswered (busy for a 429), and so is every lead while lookups are broken
+ * anyone could open, but a refusal is never final on one run: it is a retry, so the lead is dead only on a third retry,
+ * refusals included. Any other lookup that throws is unanswered (busy for a 429), and so is every lead while lookups are broken
  * for everyone (`down`): nothing is known, so nothing is written. `lookups` is one object for a run's checks.
  */
 export async function checkLead(lead: Lead, http: LeadDeps["http"], lookups: LookupState = {}): Promise<LeadCheck> {

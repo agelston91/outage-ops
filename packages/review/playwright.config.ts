@@ -11,7 +11,13 @@ export default defineConfig({
   workers: 1,
   fullyParallel: false,
   retries: 0,
-  reporter: [["list"]],
+  // A decision's status ("Approved as", L's answer) waits for the desk to save and reload, which on a busy machine took
+  // over the default 5 s (2 of 10 runs with seven CPU-bound processes beside them, 21 December 2026): still a wait for
+  // the page's own state, with room for a slow first save.
+  expect: { timeout: 15_000 },
+  // On CI the github reporter too, as the site's config has it: a failure names its test and line in a public annotation
+  // (the log and the results need a sign-in).
+  reporter: process.env.CI ? [["github"], ["list"]] : [["list"]],
   use: { ...devices["Desktop Chrome"], baseURL: `http://127.0.0.1:${PORT}/`, viewport: { width: 1280, height: 900 } },
   webServer: {
     command: "npx vite build && node tests/serve.mjs",
