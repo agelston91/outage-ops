@@ -8,6 +8,33 @@
       "title_en": null,
       "url": "https://www.wdbj7.com/2026/12/28/over-10000-power-outages-southwest-virginia-due-winter-storm/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5094475669782-road-closures-crashes-power-outages-as-snowstorm-sweeps-swv",
+      "published": "2026-12-28T08:28:20Z",
+      "publisher": "newsbreak.com",
+      "title": "Road closures, crashes, power outages as snowstorm sweeps SWV - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5094475669782-road-closures-crashes-power-outages-as-snowstorm-sweeps-swv",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cp24.com/news/world/2026/12/28/powerful-storms-bringing-heavy-rain-snow-to-the-east-and-west-us-coasts",
+      "published": "2026-12-28T15:00:00Z",
+      "publisher": "cp24.com",
+      "title": "U. S. weather: Storms bringing rain and snow to coasts",
+      "title_en": null,
+      "url": "https://www.cp24.com/news/world/2026/12/28/powerful-storms-bringing-heavy-rain-snow-to-the-east-and-west-us-coasts/",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://abc7news.com/story/more-half-million-people-lose-power-powerful-storms-slam-east-coast/20202357",
+      "published": "2026-12-28T19:55:20Z",
+      "publisher": "abc7news.com",
+      "title": "More than half a million people lose power as powerful storms slam East Coast",
+      "title_en": null,
+      "url": "https://abc7news.com/story/more-half-million-people-lose-power-powerful-storms-slam-east-coast/20202357/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-28T07:05:48Z",
@@ -15,15 +42,18 @@
     "agent": "ice",
     "cause": "weather",
     "confidence": 0.9,
-    "customers": null,
+    "customers": 600000,
     "date": "2026-12-27",
     "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "Tens of thousands of utility customers were without power as of 11 p.m. Sunday…",
-      "Over 10,000 power outages in Southwest Virginia due to winter storm"
+      "Over 10,000 power outages in Southwest Virginia due to winter storm",
+      "More than 600,000 homes and businesses were without power in the U.S."
     ],
     "evidence_en": {
+      "More than 600,000 homes and businesses were without power in the U.S.": null,
       "Over 10,000 power outages in Southwest Virginia due to winter storm": null,
       "Tens of thousands of utility customers were without power as of 11 p.m. Sunday…": null
     },
@@ -33,7 +63,9 @@
       "country": "US",
       "region": "VA"
     },
-    "targets": []
+    "targets": [
+      "airport"
+    ]
   },
   "extractors": [
     {
@@ -44,7 +76,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "text_not_story"
   ],
   "geocode": {
     "candidates": [],

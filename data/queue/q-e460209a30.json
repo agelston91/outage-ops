@@ -35,6 +35,15 @@
       "title_en": null,
       "url": "https://www.castanet.net/news/Canada/642293/Power-restored-for-most-Atlantic-Canadians-after-holiday-storm",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.theglobeandmail.com/canada/article-power-slowly-returning-atlantic-canada-christmas-day-storms",
+      "published": "2026-12-28T08:30:00Z",
+      "publisher": "theglobeandmail.com",
+      "title": "Power slowly returning in Atlantic Canada after Christmas Day storms",
+      "title_en": null,
+      "url": "https://www.theglobeandmail.com/canada/article-power-slowly-returning-atlantic-canada-christmas-day-storms/",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-27T22:32:17Z",
@@ -48,10 +57,12 @@
     "duration_min": null,
     "evidence": [
       "Tens of thousands without power after storm strikes the Maritimes",
-      "Power restored for most Atlantic Canadians after holiday storm"
+      "Power restored for most Atlantic Canadians after holiday storm",
+      "Power slowly returning in Atlantic Canada after Christmas Day storms"
     ],
     "evidence_en": {
       "Power restored for most Atlantic Canadians after holiday storm": null,
+      "Power slowly returning in Atlantic Canada after Christmas Day storms": null,
       "Tens of thousands without power after storm strikes the Maritimes": null
     },
     "fire": false,

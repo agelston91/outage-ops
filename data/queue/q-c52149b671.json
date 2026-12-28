@@ -1,0 +1,81 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.winnipegfreepress.com/canada/2026/12/28/wind-coastal-flooding-warnings-in-effect-for-vancouver-island-south-b-c-forecast",
+      "published": "2026-12-28T18:00:00Z",
+      "publisher": "winnipegfreepress.com",
+      "title": "Wind, coastal flooding warnings in effect for Vancouver Island, South B. C.: forecast – Winnipeg Free Press",
+      "title_en": null,
+      "url": "https://www.winnipegfreepress.com/canada/2026/12/28/wind-coastal-flooding-warnings-in-effect-for-vancouver-island-south-b-c-forecast",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.kelownadailycourier.ca/news/national_news/article_9105376c-7f11-5bdd-a3eb-3333e42ddc3c.html",
+      "published": "2026-12-28T21:00:00Z",
+      "publisher": "kelownadailycourier.ca",
+      "title": "Wind, coastal flooding warnings in effect for Vancouver Island, South B. C.: forecast",
+      "title_en": null,
+      "url": "https://www.kelownadailycourier.ca/news/national_news/article_9105376c-7f11-5bdd-a3eb-3333e42ddc3c.html",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-28T22:49:11Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": 1900,
+    "date": "2026-12-28",
+    "date_basis": "published",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "a power outage is affecting almost 1,900 customers in Ucluelet",
+      "Power outages continue to hit Vancouver Island as British Columbia deals with strong winds"
+    ],
+    "evidence_en": {
+      "Power outages continue to hit Vancouver Island as British Columbia deals with strong winds": null,
+      "a power outage is affecting almost 1,900 customers in Ucluelet": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Ucluelet",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6171633,
+        "lat": 48.94153,
+        "lon": -125.54635,
+        "name": "Ucluelet",
+        "population": 2066,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6171633,
+      "lat": 48.94153,
+      "lon": -125.54635,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c52149b671"
+}

@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/camden-sc/crime/22177_1798473956_htguseje-vehicle-crash-causes-power-outage-at-business-lot",
+      "published": "2026-12-28T16:38:12Z",
+      "publisher": "newsbreak.com",
+      "title": "Vehicle crash causes power outage at business lot, Camden SC - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/camden-sc/crime/22177_1798473956_htguseje-vehicle-crash-causes-power-outage-at-business-lot",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-28T22:49:11Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Vehicle has hit a box in the lot.",
+      "Power is out.",
+      "a vehicle apparently hit a box in a parking lot and caused a power…"
+    ],
+    "evidence_en": {
+      "Power is out.": null,
+      "Vehicle has hit a box in the lot.": null,
+      "a vehicle apparently hit a box in a parking lot and caused a power…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Camden",
+      "country": "US",
+      "region": "SC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4573209,
+        "lat": 34.24654,
+        "lon": -80.60702,
+        "name": "Camden",
+        "population": 7085,
+        "region": "South Carolina"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4573209,
+      "lat": 34.24654,
+      "lon": -80.60702,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-04c8ca39c6"
+}
