@@ -17,6 +17,24 @@
       "title_en": null,
       "url": "https://cbs12.com/news/local/port-st-lucie-fatal-multivehicle-crash-southwest-rosser-boulevard-power-outages-road-closures-fpl-st-lucie-county-florida-news-december-27-2026",
       "via": "rss"
+    },
+    {
+      "canonical": "https://cw34.com/news/gallery/port-st-lucie-fatal-multivehicle-crash-southwest-rosser-boulevard-power-outages-road-closures-fpl-st-lucie-county-florida-news-december-27-2026",
+      "published": "2026-12-28T00:22:20Z",
+      "publisher": "cw34.com",
+      "title": "Fatal multivehicle crash causes road closures, power outages in Port St. Lucie",
+      "title_en": null,
+      "url": "https://cw34.com/news/gallery/port-st-lucie-fatal-multivehicle-crash-southwest-rosser-boulevard-power-outages-road-closures-fpl-st-lucie-county-florida-news-december-27-2026",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5094013085494-fatal-multivehicle-crash-causes-road-closures-power-outages-in-port-st-lucie",
+      "published": "2026-12-28T02:55:02Z",
+      "publisher": "newsbreak.com",
+      "title": "Fatal multivehicle crash causes road closures, power outages in Port St. Lucie - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5094013085494-fatal-multivehicle-crash-causes-road-closures-power-outages-in-port-st-lucie",
+      "via": "rss"
     }
   ],
   "created": "2026-12-27T22:32:17Z",
@@ -56,7 +74,9 @@
       "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
     }
   ],
-  "flags": [],
+  "flags": [
+    "text_not_story"
+  ],
   "geocode": {
     "candidates": [
       {

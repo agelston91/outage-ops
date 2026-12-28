@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cfjctoday.com/2026/12/27/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations",
+      "published": "2026-12-27T23:17:37Z",
+      "publisher": "cfjctoday.com",
+      "title": "Cleanup continues across B.C. after holiday storm triggers outages and cancellations",
+      "title_en": null,
+      "url": "https://cfjctoday.com/2026/12/27/cleanup-continues-across-b-c-after-holiday-storm-triggers-outages-and-cancellations/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-28T07:05:48Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-26",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "a helicopter patrol is needed to assess damage in Port Alice on northern Vancouver…",
+      "some customers will remain in the dark overnight",
+      "severe weather in the area has made it difficult for crews to make repairs"
+    ],
+    "evidence_en": {
+      "a helicopter patrol is needed to assess damage in Port Alice on northern Vancouver…": null,
+      "severe weather in the area has made it difficult for crews to make repairs": null,
+      "some customers will remain in the dark overnight": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Port Alice",
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6111640,
+        "lat": 50.38447,
+        "lon": -127.45101,
+        "name": "Port Alice",
+        "population": 739,
+        "region": "British Columbia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6111640,
+      "lat": 50.38447,
+      "lon": -127.45101,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3b546955ba"
+}

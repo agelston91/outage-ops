@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctvnews.ca/barrie/article/power-restored-to-thousands-of-customers-in-orillia",
+      "published": "2026-12-27T23:53:19Z",
+      "publisher": "ctvnews.ca",
+      "title": "Power restored to thousands of customers in Orillia - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/barrie/article/power-restored-to-thousands-of-customers-in-orillia/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-28T07:05:48Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-27",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power restored to thousands of customers in Orillia"
+    ],
+    "evidence_en": {
+      "Power restored to thousands of customers in Orillia": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Orillia",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6094325,
+        "lat": 44.60868,
+        "lon": -79.42068,
+        "name": "Orillia",
+        "population": 31166,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6094325,
+      "lat": 44.60868,
+      "lon": -79.42068,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-94718e1304"
+}

@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://woay.com/road-closures-crashes-power-outages-as-snowstorm-sweeps-swv",
+      "published": "2026-12-28T05:14:39Z",
+      "publisher": "woay.com",
+      "title": "Road closures, crashes, power outages as snowstorm sweeps SWV - WOAY-TV",
+      "title_en": null,
+      "url": "https://woay.com/road-closures-crashes-power-outages-as-snowstorm-sweeps-swv/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-28T07:05:48Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": 3100,
+    "date": "2026-12-27",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "over 3,100 customers in Mercer County were without power",
+      "Appalachian Power has reported outages across the region.",
+      "A snowstorm sweeping across Southern West Virginia tonight has caused several crashes, power outages"
+    ],
+    "evidence_en": {
+      "A snowstorm sweeping across Southern West Virginia tonight has caused several crashes, power outages": null,
+      "Appalachian Power has reported outages across the region.": null,
+      "over 3,100 customers in Mercer County were without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Oak Hill",
+      "country": "US",
+      "region": "WV"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4816993,
+        "lat": 37.97233,
+        "lon": -81.14871,
+        "name": "Oak Hill",
+        "population": 8140,
+        "region": "West Virginia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4816993,
+      "lat": 37.97233,
+      "lon": -81.14871,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-6bf54c7021"
+}

@@ -1,0 +1,59 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/british-columbia/stormy-weather-causes-prolonged-power-outages-9.7475386",
+      "published": "2026-12-27T22:49:13Z",
+      "publisher": "cbc.ca",
+      "title": "Nearly 1,000 B.C. Hydro customers still without power since Boxing Day | CBC News",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/british-columbia/stormy-weather-causes-prolonged-power-outages-9.7475386",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-28T07:05:48Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": 1000,
+    "date": "2026-12-26",
+    "date_basis": "text",
+    "evidence": [
+      "Nearly 1,000 B.C. Hydro customers still without power since Boxing Day"
+    ],
+    "evidence_en": {
+      "Nearly 1,000 B.C. Hydro customers still without power since Boxing Day": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6173331,
+      "lat": 49.24966,
+      "lon": -123.11934,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0026830cfa"
+}
