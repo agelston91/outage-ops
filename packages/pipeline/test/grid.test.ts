@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { DOWNLOAD_TRIES, ExecError, MAX_LAGGING, MAX_LAG_DAYS, PLAN_RETRY_MINUTES, SMALL_TRIES, assembleGrid, buildGrid, buildRegion, checkOutDir, parsePlan, planGrid, runMain } from "../src/grid/build.ts";
+import { DOWNLOAD_TRIES, ExecError, MAX_LAGGING, MAX_LAG_DAYS, MD5_TRIES, PLAN_RETRY_MINUTES, PLAN_TRIES, assembleGrid, buildGrid, buildRegion, checkOutDir, parsePlan, planGrid, runMain } from "../src/grid/build.ts";
 import type { Exec, GridManifest, GridPlan } from "../src/grid/build.ts";
 import { GRID_KINDS, checkExtractUrl, loadGridConfig, parseVoltage, readFeatures, toGridFeature } from "../src/grid/features.ts";
 import type { GridConfig, OsmFeature } from "../src/grid/features.ts";
@@ -159,15 +159,23 @@ type FakeOptions = {
   slow?: (step: "download" | "tippecanoe") => Promise<void>;
   /** This try of this extract's download breaks off (curl exit 18), after a few more bytes. */
   drops?: (url: string, n: number) => boolean;
-  /** This try of this extract's download fails with this curl exit and message, after a few more bytes. */
-  curlFails?: (url: string, n: number) => { exit: number; say: string } | undefined;
-  /** This try of this extract's .md5 fails with this curl exit and message. */
-  md5Fails?: (url: string, n: number) => { exit: number; say: string } | undefined;
+  /** This try of this extract's download fails with this curl exit and message, after `bytes` more bytes (3 by default). */
+  curlFails?: (url: string, n: number) => { exit: number; say: string; bytes?: number } | undefined;
+  /** This try of this extract's .md5 fails with this curl exit and message; `pin` is the address curl was held to. */
+  md5Fails?: (url: string, n: number, pin?: string) => { exit: number; say: string } | undefined;
+  /** What getent ahosts prints for a host, or an error; HOSTS by default. */
+  ahosts?: string | Error;
+  /** The connect test to this address: the HTTP status it answers, or curl's failure (by default refused). */
+  connects?: (ip: string) => number | { exit: number; say: string };
   /** This try of a HEAD request of this URL fails with this curl exit and message. */
   headFails?: (url: string, n: number) => { exit: number; say: string } | undefined;
   /** What tippecanoe writes to stderr, line by line. */
   tippecanoeSays?: string[];
 };
+/** The address curl is held to by --resolve <host>:443:<ip>, if any. */
+const pinOf = (args: string[]) => (args.includes("--resolve") ? /^download\.geofabrik\.de:443:(.+)$/.exec(args[args.indexOf("--resolve") + 1]!)?.[1] : undefined);
+/** getent ahosts' form: a line for each address and socket type. */
+const HOSTS = ["2001:db8::1", "192.0.2.1", "192.0.2.2"].flatMap((ip) => ["STREAM download.geofabrik.de", "DGRAM", "RAW"].map((kind) => `${ip.padEnd(15)} ${kind}\n`)).join("");
 /** The -w value the build gives a HEAD request: the final status and redirect address on a line after the headers. */
 const HEAD_FORMAT = "\\n%{http_code} %{redirect_url}";
 /** Geofabrik's -latest links answer 307 with an http Location for the dated file; its dated files and OSM France's answer 200. */
@@ -182,6 +190,18 @@ function fakeTools(opts: FakeOptions): Fake {
     calls.push([cmd, args]);
     const url = args.at(-1)!;
     if (args[0] === "--version") return cmd === "osmium" ? { stdout: "osmium version 1.19.0\nlibosmium version 2.22.0\n", stderr: "" } : { stdout: "", stderr: "tippecanoe v2.53.0\n" };
+    if (cmd === "getent") {
+      events.push(`getent ${args.join(" ")}`);
+      if (opts.ahosts instanceof Error) throw opts.ahosts;
+      return { stdout: opts.ahosts ?? HOSTS, stderr: "" };
+    }
+    if (cmd === "curl" && args.includes("-I") && args.includes("--resolve")) {
+      const ip = pinOf(args)!;
+      events.push(`connect ${ip}`);
+      const answer = opts.connects?.(ip) ?? { exit: 7, say: `Failed to connect to download.geofabrik.de port 443` };
+      if (typeof answer !== "number") throw new ExecError(`curl -sS failed: curl: (${answer.exit}) ${answer.say}`, answer.exit);
+      return { stdout: `HTTP/1.1 ${answer} X\r\n\r\n\n${answer}`, stderr: "" };
+    }
     if (cmd === "curl" && args.includes("-I")) {
       // The status line exists only because of -w: a fake that printed it anyway would test nothing.
       if (args[args.indexOf("-w") + 1] !== HEAD_FORMAT) throw new Error(`a HEAD request without -w ${HEAD_FORMAT}`);
@@ -198,7 +218,7 @@ function fakeTools(opts: FakeOptions): Fake {
     }
     if (cmd === "curl" && url.endsWith(".md5")) {
       const file = url.slice(0, -4);
-      const md5Fails = opts.md5Fails?.(file, nth(`md5 ${file}`));
+      const md5Fails = opts.md5Fails?.(file, nth(`md5 ${file}`), pinOf(args));
       if (md5Fails) throw new ExecError(`curl -fsSL failed: curl: (${md5Fails.exit}) ${md5Fails.say}`, md5Fails.exit);
       if (opts.badMd5?.(file)) throw new ExecError("curl -fsSL failed: curl: (22) The requested URL returned error: 404", 22);
       if (opts.emptySum?.(file)) return { stdout: "<html>Not a checksum</html>\n", stderr: "" };
@@ -215,11 +235,11 @@ function fakeTools(opts: FakeOptions): Fake {
       const n = (downloads.get(url) ?? 0) + 1;
       downloads.set(url, n);
       const body = `extract of ${url}`;
-      const fails = opts.curlFails?.(url, n) ?? (opts.drops?.(url, n) ? { exit: 18, say: "transfer closed with outstanding read data remaining" } : undefined);
+      const fails: { exit: number; say: string; bytes?: number } | undefined = opts.curlFails?.(url, n) ?? (opts.drops?.(url, n) ? { exit: 18, say: "transfer closed with outstanding read data remaining" } : undefined);
       if (fails) {
         // curl -C - goes on from what is there; without it, a try starts again.
         const have = args.includes("-C") && existsSync(out(args)) ? readFileSync(out(args), "utf8").length : 0;
-        writeFileSync(out(args), body.slice(0, have + 3));
+        writeFileSync(out(args), body.slice(0, have + (fails.bytes ?? 3)));
         throw new ExecError(`curl -fsSL failed: curl: (${fails.exit}) ${fails.say}`, fails.exit);
       }
       writeFileSync(out(args), body);
@@ -921,12 +941,11 @@ test("a lagging region whose file isn't older than the others' (or has no date, 
   await assert.rejects(buildGrid({ config: LAG_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x" }), /yukon's extract is dated 2026-12-20, not older than the others' 2026-12-20/);
 });
 
-// Grid #4 (run 52052039811, 27 December 2026): us-northeast (04:45:09Z), northwest-territories (07:35:17Z) and
-// nova-scotia (07:36:15Z) each failed in about a second, their .md5's connection refused (curl exit 7). The regions run
-// one at a time, so Geofabrik refused connections for a minute or more: the small requests wait as the download does.
+// Grids #4 and #5 (27 December 2026) had 9 of 42 region jobs refused on their .md5 (curl exit 7), and a job on another
+// runner connected within 10 to 60 s each time: the refusal is the runner's, so a region hands over to a new one soon.
 
 const REFUSED = { exit: 7, say: "Failed to connect to download.geofabrik.de port 443 after 1216 ms: Could not connect to server" };
-const md5Calls = (fake: Fake, region: string) => fake.calls.filter(([c, a]) => c === "curl" && a.at(-1)!.endsWith(`${region}-261203.osm.pbf.md5`)).length;
+const md5Calls = (fake: Fake, region: string) => fake.calls.filter(([c, a]) => c === "curl" && !a.includes("-I") && a.at(-1)!.endsWith(`${region}-261203.osm.pbf.md5`)).length;
 
 test("a .md5 whose connection is refused once is asked again after 30 s", async () => {
   const dirs = setup();
@@ -936,23 +955,152 @@ test("a .md5 whose connection is refused once is asked again after 30 s", async 
   await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep, log });
   assert.equal(md5Calls(fake, "us-west"), 2);
   assert.deepEqual(asked, [30_000]);
-  assert.ok(stages(lines).includes("us-west: the .md5 failed (curl exit 7, try 1 of 5); trying again in N s"), stages(lines).join("\n"));
+  assert.ok(stages(lines).includes("us-west: the .md5 failed (curl exit 7, try 1 of 3); trying again in N s"), stages(lines).join("\n"));
   // No curl --retry of its own on the .md5: the loop is the retry.
   const args = fake.calls.find(([c, a]) => c === "curl" && a.at(-1)!.endsWith(".md5"))?.[1] ?? [];
   assert.equal(args.includes("--retry"), false);
 });
 
-test("a .md5 refused every time fails after 5 tries, waiting 30, 60, 120 and 240 s, with curl's reason; a 503 is asked again too", async () => {
-  assert.equal(SMALL_TRIES, 5);
+test("a .md5 refused every time: 3 tries, waiting 30 and 60 s, then each address is tried; none connects, so the region fails", async () => {
+  assert.equal(MD5_TRIES, 3);
   const dirs = setup();
   const { asked, sleep } = naps();
-  const always = fakeTools({ workDir: dirs.workDir, md5Fails: (url) => (url.includes("us-west") ? REFUSED : undefined) });
-  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: always.exec, freeBytes: plenty, userAgent: "x", sleep }), /the \.md5: curl -fsSL failed: curl: \(7\) Failed to connect to download\.geofabrik\.de port 443/);
-  assert.deepEqual([md5Calls(always, "us-west"), asked], [5, [30_000, 60_000, 120_000, 240_000]]);
-  const busy = fakeTools({ workDir: setup().workDir, md5Fails: (url, n) => (url.includes("us-west") && n === 1 ? { exit: 22, say: "The requested URL returned error: 503" } : undefined) });
+  const { lines, log } = logger();
+  const connects = (ip: string) => (ip === "192.0.2.2" ? { exit: 28, say: "Connection timed out after 5001 milliseconds" } : { exit: 7, say: "Failed to connect" });
+  const fake = fakeTools({ workDir: dirs.workDir, md5Fails: (url) => (url.includes("us-west") ? REFUSED : undefined), connects });
+  await assert.rejects(
+    buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep, log }),
+    /^Error: the \.md5: curl -fsSL failed: curl: \(7\) Failed to connect to download\.geofabrik\.de port 443.*; none of the host's 2 IPv4 addresses answered this machine, so another one has to try$/,
+  );
+  assert.deepEqual([md5Calls(fake, "us-west"), asked], [3, [30_000, 60_000]]);
+  assert.deepEqual(fake.events.filter((e) => /^(getent|connect|download)/.test(e)), ["getent ahosts download.geofabrik.de", "connect 192.0.2.1", "connect 192.0.2.2"]);
+  assert.ok(stages(lines).includes("us-west: no connection for the .md5; download.geofabrik.de is 2001:db8::1, 192.0.2.1, 192.0.2.2"), stages(lines).join("\n"));
+  assert.ok(stages(lines).includes("us-west: connect test: 192.0.2.1 failed (curl exit 7), 192.0.2.2 failed (curl exit 28)"), stages(lines).join("\n"));
+  const test1 = fake.calls.find(([c, a]) => c === "curl" && a.includes("--resolve"))![1];
+  assert.equal(test1[test1.indexOf("--connect-timeout") + 1], "5");
+  assert.equal(test1[test1.indexOf("--max-time") + 1], "10");
+  assert.equal(test1[test1.indexOf("--proto") + 1], "=https");
+});
+
+test("when addresses connect, curl is held to the first with a 2xx or 3xx, not an earlier 503, for the .md5 and the download", async () => {
+  const dirs = setup();
+  const { asked, sleep } = naps();
+  const { lines, log } = logger();
+  const fake = fakeTools({ workDir: dirs.workDir, md5Fails: (_url, _n, pin) => (pin === "192.0.2.3" ? undefined : REFUSED), ahosts: `${HOSTS}192.0.2.3 STREAM\n192.0.2.4 STREAM\n`, connects: (ip) => (ip === "192.0.2.1" ? { exit: 7, say: "refused" } : ip === "192.0.2.2" ? 503 : 200) });
+  const manifest = await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep, log });
+  assert.equal(manifest.extracts.length, 2);
+  assert.deepEqual([md5Calls(fake, "us-west"), asked], [4, [30_000, 60_000]]);
+  assert.ok(stages(lines).includes("us-west: connect test: 192.0.2.1 failed (curl exit 7), 192.0.2.2 answered (HTTP 503), 192.0.2.3 answered (HTTP 200), 192.0.2.4 answered (HTTP 200)"), stages(lines).join("\n"));
+  assert.ok(stages(lines).includes("us-west: using 192.0.2.3 for download.geofabrik.de from here on"), stages(lines).join("\n"));
+  const gets = fake.calls.filter(([c, a]) => c === "curl" && !a.includes("-I")).slice(3);
+  assert.deepEqual(gets.map(([, a]) => pinOf(a)), ["192.0.2.3", "192.0.2.3", "192.0.2.3", "192.0.2.3"], "both regions' .md5 and download, in the whole build's one process");
+  assert.equal(fake.events.filter((e) => e.startsWith("getent")).length, 1);
+});
+
+test("with only error answers, curl is held to the first of them", async () => {
+  const fake = fakeTools({ workDir: setup().workDir, md5Fails: (_url, _n, pin) => (pin === "192.0.2.1" ? undefined : REFUSED), connects: (ip) => (ip === "192.0.2.1" ? 503 : 404) });
+  await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+});
+
+/** The address each .md5 or download try of this file was held to. */
+const pins = (fake: Fake, end: string) => fake.calls.filter(([c, a]) => c === "curl" && !a.includes("-I") && a.at(-1)!.endsWith(end)).map(([, a]) => pinOf(a));
+
+test("a held address that isn't reached any more is let go: the next try is free to use any", async () => {
+  const { lines, log } = logger();
+  const once = fakeTools({
+    workDir: setup().workDir,
+    md5Fails: (url, _n, pin) => (url.includes("us-west") && !pin ? REFUSED : undefined),
+    connects: () => 200,
+    curlFails: (url, n) => (url.includes("us-west") && n === 1 ? REFUSED : undefined),
+  });
+  await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: once.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep, log });
+  assert.deepEqual(pins(once, "us-west-261203.osm.pbf"), ["192.0.2.1", undefined]);
+  assert.deepEqual(pins(once, "canada-261203.osm.pbf"), [undefined]);
+  assert.ok(stages(lines).includes("us-west: 192.0.2.1 isn't reached any more; any address may be used again"), stages(lines).join("\n"));
+  // A transfer that breaks off was reached: it is resumed at the same address.
+  const broken = fakeTools({ workDir: setup().workDir, md5Fails: (_url, _n, pin) => (pin ? undefined : REFUSED), connects: () => 200, drops: (url, n) => url.includes("us-west") && n === 1 });
+  await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: broken.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+  assert.deepEqual(pins(broken, "us-west-261203.osm.pbf"), ["192.0.2.1", "192.0.2.1"]);
+});
+
+test("a held download that stalls (exit 28) is resumed at its address if that try got bytes, and lets it go if it got none", async () => {
+  const stalled = async (bytes: (n: number) => number | undefined) => {
+    const fake = fakeTools({
+      workDir: setup().workDir,
+      md5Fails: (_url, _n, pin) => (pin ? undefined : REFUSED),
+      connects: () => 200,
+      curlFails: (url, n) => (url.includes("us-west") && bytes(n) !== undefined ? { exit: 28, say: "Operation too slow", bytes: bytes(n)! } : undefined),
+    });
+    // canada's .md5 is refused without an address, so it probes again after a let go.
+    await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep });
+    return pins(fake, "us-west-261203.osm.pbf");
+  };
+  assert.deepEqual(await stalled((n) => [5][n - 1]), ["192.0.2.1", "192.0.2.1"]);
+  assert.deepEqual(await stalled((n) => [0][n - 1]), ["192.0.2.1", undefined]);
+  // What counts is this try's bytes, not an earlier one's still in the file.
+  assert.deepEqual(await stalled((n) => [5, 0][n - 1]), ["192.0.2.1", "192.0.2.1", undefined]);
+});
+
+test("in a whole build, a later region that the held address refuses looks for one again, and its download is held to that", async () => {
+  const { lines, log } = logger();
+  let first = 0;
+  const fake = fakeTools({
+    workDir: setup().workDir,
+    md5Fails: (url, _n, pin) => (pin === (url.includes("us-west") ? "192.0.2.1" : "192.0.2.2") ? undefined : REFUSED),
+    connects: (ip) => (ip === "192.0.2.1" && ++first > 1 ? { exit: 7, say: "refused" } : 200),
+  });
+  await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep, log });
+  assert.equal(fake.events.filter((e) => e.startsWith("getent")).length, 2);
+  assert.deepEqual(pins(fake, "us-west-261203.osm.pbf"), ["192.0.2.1"]);
+  assert.deepEqual(pins(fake, "canada-261203.osm.pbf.md5"), ["192.0.2.1", undefined, undefined, "192.0.2.2"]);
+  assert.deepEqual(pins(fake, "canada-261203.osm.pbf"), ["192.0.2.2"]);
+  assert.ok(stages(lines).includes("canada: using 192.0.2.2 for download.geofabrik.de from here on"), stages(lines).join("\n"));
+});
+
+test("one region probes once: an address that connects but then refuses the .md5 is let go, and the region fails", async () => {
+  const fake = fakeTools({ workDir: setup().workDir, md5Fails: () => REFUSED, connects: () => 200 });
+  await assert.rejects(buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep }), /the \.md5: curl -fsSL failed: curl: \(7\)/);
+  assert.deepEqual(pins(fake, "us-west-261203.osm.pbf.md5"), [undefined, undefined, undefined, "192.0.2.1", undefined, undefined]);
+  assert.equal(fake.events.filter((e) => e.startsWith("getent")).length, 1);
+});
+
+test("the addresses are tried after each exit that got no answer, in its own words; not after a failed name lookup", async () => {
+  const cases: [number, string | undefined][] = [
+    [6, undefined],
+    [7, "no connection"],
+    [28, "no answer in time"],
+    [35, "no TLS connection"],
+    [52, "an empty answer"],
+    [56, "a broken connection"],
+  ];
+  for (const [exit, words] of cases) {
+    const { lines, log } = logger();
+    const fake = fakeTools({ workDir: setup().workDir, md5Fails: () => ({ exit, say: "x" }) });
+    await assert.rejects(buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep, log }), new RegExp(`curl: \\(${exit}\\) x`));
+    assert.equal(fake.events.filter((e) => e.startsWith("getent")).length, words ? 1 : 0, String(exit));
+    assert.equal(stages(lines).some((l) => l.startsWith(`us-west: ${words} for the .md5; download.geofabrik.de is `)), words !== undefined, String(exit));
+  }
+});
+
+test("a failed address lookup keeps curl's reason", async () => {
+  for (const ahosts of [new Error("spawn getent ENOENT"), "", "not-an-address STREAM x\n192.0.2.1:443:evil RAW\n"]) {
+    const none = fakeTools({ workDir: setup().workDir, md5Fails: () => REFUSED, connects: () => 200, ahosts });
+    await assert.rejects(buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: none.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep }), /the \.md5: curl -fsSL failed: curl: \(7\) Failed to connect.*; no IPv4 address was found for the host/);
+    assert.equal(none.events.some((e) => e.startsWith("connect")), false);
+  }
+});
+
+test("a .md5's 503 is asked again after 30 s; one that lasts, or a 404, is an answer, so no address is tried", async () => {
   const later = naps();
+  const say = (status: number) => ({ exit: 22, say: `The requested URL returned error: ${status}` });
+  const busy = fakeTools({ workDir: setup().workDir, md5Fails: (url, n) => (url.includes("us-west") && n === 1 ? say(503) : undefined) });
   await buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: busy.exec, freeBytes: plenty, userAgent: "x", sleep: later.sleep });
   assert.deepEqual([md5Calls(busy, "us-west"), later.asked], [2, [30_000]]);
+  for (const [status, calls] of [[503, 3], [404, 1]] as const) {
+    const lasting = fakeTools({ workDir: setup().workDir, md5Fails: () => say(status) });
+    await assert.rejects(buildGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: lasting.exec, freeBytes: plenty, userAgent: "x", sleep: naps().sleep }), new RegExp(`the \\.md5: .*returned error: ${status}$`));
+    assert.deepEqual([md5Calls(lasting, "us-west"), lasting.events.some((e) => e.startsWith("getent"))], [calls, false], String(status));
+  }
 });
 
 test("a HEAD request whose connection is refused once is made again after 30 s; the plan goes on", async () => {
@@ -965,6 +1113,7 @@ test("a HEAD request whose connection is refused once is made again after 30 s; 
 });
 
 test("a HEAD request refused every time fails the plan after 5 tries, with curl's reason", async () => {
+  assert.equal(PLAN_TRIES, 5);
   const { asked, sleep, clock } = naps();
   const fake = fakeTools({ workDir: setup().workDir, headFails: (url) => (url.endsWith("us-west-latest.osm.pbf") ? REFUSED : undefined) });
   await assert.rejects(planGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep, clock }), /the HEAD request: curl -sS failed: curl: \(7\) Failed to connect/);
@@ -989,7 +1138,30 @@ test("the plan tries again for at most PLAN_RETRY_MINUTES in all: a long refusal
   // A region's .md5 has no such limit: its job has 330 minutes.
   const dirs = setup();
   const region = naps();
-  const md5Late = fakeTools({ workDir: dirs.workDir, md5Fails: (url, n) => (url.includes("us-west") && n <= 4 ? REFUSED : undefined) });
+  const md5Late = fakeTools({ workDir: dirs.workDir, md5Fails: (url, n) => (url.includes("us-west") && n <= 2 ? REFUSED : undefined) });
   await buildGrid({ config: TEST_CONFIG, ...dirs, now: NOW, exec: md5Late.exec, freeBytes: plenty, userAgent: "x", sleep: region.sleep, clock: () => 3_600_000 + region.clock() });
-  assert.equal(md5Calls(md5Late, "us-west"), 5);
+  assert.equal(md5Calls(md5Late, "us-west"), 3);
+});
+
+test("a day-ahead region's file for the others' day that can't be checked isn't called missing; only a 404 is", async () => {
+  // us-west is a day ahead, so its 261203 file is looked for: refused, then answered 503, every time; then each again
+  // with the plan's minutes used up. A new runner can help when no answer came, not when Geofabrik is busy.
+  const ahead = { redirect: (url: string) => dated(url).replace(url.includes("us-west") ? "261203" : "@", "261204") };
+  const older = (url: string) => url.endsWith("us-west-261203.osm.pbf");
+  const refused = fakeTools({ workDir: setup().workDir, ...ahead, headFails: (url) => (older(url) ? REFUSED : undefined) });
+  const busy = fakeTools({ workDir: setup().workDir, ...ahead, head: (url) => (older(url) ? `${head("503 Service Unavailable", [])}\n503 ` : undefined) });
+  const runner = "a new runner may reach it: the next plan job, or Re-run failed jobs";
+  const later = "run Grid again in a few hours";
+  const cases = [
+    [refused, "curl: \\(7\\)", runner, 1],
+    [busy, "answered 503", later, 1],
+    [refused, "10 minutes of trying again are used up: .*curl: \\(7\\)", runner, 5],
+    [busy, "10 minutes of trying again are used up: .*answered 503", later, 5],
+  ] as const;
+  for (const [fake, why, advice, slower] of cases) {
+    const { sleep, clock } = naps();
+    const message = await planGrid({ config: TEST_CONFIG, ...setup(), now: NOW, exec: fake.exec, freeBytes: plenty, userAgent: "x", sleep, clock: () => clock() * slower }).then(() => "", (e: Error) => e.message);
+    assert.match(message, new RegExp(`^couldn't check us-west's file for 261203, the newest day every region has \\(.*${why}.*\\); ${advice}$`));
+    assert.doesNotMatch(message, /no file|no day/);
+  }
 });
