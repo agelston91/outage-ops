@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/melrose-ma/crime/46994_1798494702_wbvemefr-power-outage-after-transformer-flash-on-vinton-street",
+      "published": "2026-12-29T06:14:35Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage after transformer flash on Vinton Street, Melrose MA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/melrose-ma/crime/46994_1798494702_wbvemefr-power-outage-after-transformer-flash-on-vinton-street",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-29",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "There clearly is a loss of power in the area.",
+      "Reports of a transformer exploding.",
+      "Melrose Cedar Park area."
+    ],
+    "evidence_en": {
+      "Melrose Cedar Park area.": null,
+      "Reports of a transformer exploding.": null,
+      "There clearly is a loss of power in the area.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Melrose",
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4943677,
+        "lat": 42.45843,
+        "lon": -71.06616,
+        "name": "Melrose",
+        "population": 27997,
+        "region": "Massachusetts"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4943677,
+      "lat": 42.45843,
+      "lon": -71.06616,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3848f34bc7"
+}

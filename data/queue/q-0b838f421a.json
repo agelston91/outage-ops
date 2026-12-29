@@ -1,0 +1,92 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wmtw.com/article/noreaster-thousands-without-power-tuesday/74809511",
+      "published": "2026-12-29T11:56:09Z",
+      "publisher": "wmtw.com",
+      "title": "Nor'easter leaves tens of thousands without power Tuesday morning - WMTW",
+      "title_en": null,
+      "url": "https://www.wmtw.com/article/noreaster-thousands-without-power-tuesday/74809511",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newscentermaine.com/video/weather/severe-weather/thousands-without-power-across-maine-as-high-winds-bring-down-trees-utility-lines/97-3b9c7af5-edf9-4381-88af-04c51b0ae1f4",
+      "published": "2026-12-29T12:18:34Z",
+      "publisher": "newscentermaine.com",
+      "title": "Thousands without power across Maine as high winds bring down trees, utility lines",
+      "title_en": null,
+      "url": "https://www.newscentermaine.com/video/weather/severe-weather/thousands-without-power-across-maine-as-high-winds-bring-down-trees-utility-lines/97-3b9c7af5-edf9-4381-88af-04c51b0ae1f4",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=AGLBzmWbi9Q",
+      "published": "2026-12-29T12:28:18Z",
+      "publisher": "youtube.com",
+      "title": "Nor'easter leaves tens of thousands without power Tuesday morning - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=AGLBzmWbi9Q",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newscentermaine.com/article/weather/severe-weather/thousands-without-power-across-maine-as-high-winds-bring-down-trees-utility-lines/97-8882c594-cda7-443c-b0b7-f66386533e92",
+      "published": "2026-12-29T12:52:18Z",
+      "publisher": "newscentermaine.com",
+      "title": "Thousands without power across Maine as high winds bring down trees, utility lines",
+      "title_en": null,
+      "url": "https://www.newscentermaine.com/article/weather/severe-weather/thousands-without-power-across-maine-as-high-winds-bring-down-trees-utility-lines/97-8882c594-cda7-443c-b0b7-f66386533e92",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Tens of thousands of Mainers are still without power late Tuesday morning after a…",
+      "there were 36,937 CMP customers without power",
+      "approximately 21,471 of its customers were without power following the nor'easter"
+    ],
+    "evidence_en": {
+      "Tens of thousands of Mainers are still without power late Tuesday morning after a…": null,
+      "approximately 21,471 of its customers were without power following the nor'easter": null,
+      "there were 36,937 CMP customers without power": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4975802,
+      "lat": 43.65737,
+      "lon": -70.2589,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-0b838f421a"
+}

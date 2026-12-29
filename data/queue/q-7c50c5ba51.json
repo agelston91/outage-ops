@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/pine-hill-nj/crime/20795_1798481230_iotzxbtj-transformer-fire-in-street-at-madison-and-washington",
+      "published": "2026-12-29T07:39:07Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer fire in street at Madison and Washington, Pine Hill NJ - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/pine-hill-nj/crime/20795_1798481230_iotzxbtj-transformer-fire-in-street-at-madison-and-washington",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-29",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "a transformer that blew and is currently laying in the street on fire",
+      "the primary wire is down",
+      "AC Electric has it. No ETA was provided."
+    ],
+    "evidence_en": {
+      "AC Electric has it. No ETA was provided.": null,
+      "a transformer that blew and is currently laying in the street on fire": null,
+      "the primary wire is down": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Pine Hill",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4503606,
+        "lat": 39.78428,
+        "lon": -74.99211,
+        "name": "Pine Hill",
+        "population": 10510,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4503606,
+      "lat": 39.78428,
+      "lon": -74.99211,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7c50c5ba51"
+}

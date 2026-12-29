@@ -17,6 +17,15 @@
       "title_en": null,
       "url": "https://www.kelownadailycourier.ca/news/national_news/article_9105376c-7f11-5bdd-a3eb-3333e42ddc3c.html",
       "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.pentictonherald.ca/news/national_news/article_2fa4284d-f79a-5b36-9e2b-b57379ca5b1d.html",
+      "published": "2026-12-28T22:15:00Z",
+      "publisher": "pentictonherald.ca",
+      "title": "Thousands without power on Vancouver Island and in Metro Vancouver",
+      "title_en": null,
+      "url": "https://www.pentictonherald.ca/news/national_news/article_2fa4284d-f79a-5b36-9e2b-b57379ca5b1d.html",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-28T22:49:11Z",
@@ -31,10 +40,12 @@
     "duration_min": null,
     "evidence": [
       "a power outage is affecting almost 1,900 customers in Ucluelet",
-      "Power outages continue to hit Vancouver Island as British Columbia deals with strong winds"
+      "Power outages continue to hit Vancouver Island as British Columbia deals with strong winds",
+      "Power outages continue to hit Vancouver Island, including Ucluelet, where almost 1,900 customers are…"
     ],
     "evidence_en": {
       "Power outages continue to hit Vancouver Island as British Columbia deals with strong winds": null,
+      "Power outages continue to hit Vancouver Island, including Ucluelet, where almost 1,900 customers are…": null,
       "a power outage is affecting almost 1,900 customers in Ucluelet": null
     },
     "fire": false,

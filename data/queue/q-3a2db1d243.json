@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/miami-fl/crime/47217_1798468239_jmrgnbve-traffic-signal-outage-and-crash-at-brickell-intersection",
+      "published": "2026-12-29T02:05:45Z",
+      "publisher": "newsbreak.com",
+      "title": "Traffic signal outage and crash at Brickell intersection, Miami FL - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/miami-fl/crime/47217_1798468239_jmrgnbve-traffic-signal-outage-and-crash-at-brickell-intersection",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.5,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "There's apparently a traffic signal. Turn signal is out.",
+      "due to a possible traffic signal problem and a reported car accident"
+    ],
+    "evidence_en": {
+      "There's apparently a traffic signal. Turn signal is out.": null,
+      "due to a possible traffic signal problem and a reported car accident": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Miami",
+      "country": "US",
+      "region": "FL"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "low_confidence"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4164138,
+        "lat": 25.77427,
+        "lon": -80.19366,
+        "name": "Miami",
+        "population": 487014,
+        "region": "Florida"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4164138,
+      "lat": 25.77427,
+      "lon": -80.19366,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-3a2db1d243"
+}

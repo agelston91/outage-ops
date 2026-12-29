@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/south-plainfield-nj/crime/7232-5202_1798479786_hipcuzrn-transformer-fire-and-live-wire-on-woodland-avenue",
+      "published": "2026-12-29T03:26:08Z",
+      "publisher": "newsbreak.com",
+      "title": "Live wire and transformer fire shut down roads in Riverview, South Plainfield NJ",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/south-plainfield-nj/crime/7232-5202_1798479786_hipcuzrn-transformer-fire-and-live-wire-on-woodland-avenue",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "it looks like a transformer is on the ground, on fire.",
+      "I do have loss of power in the area.",
+      "I do have a live wire on the ground, actively arcing."
+    ],
+    "evidence_en": {
+      "I do have a live wire on the ground, actively arcing.": null,
+      "I do have loss of power in the area.": null,
+      "it looks like a transformer is on the ground, on fire.": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "South Plainfield",
+      "country": "US",
+      "region": "NJ"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5104844,
+        "lat": 40.57927,
+        "lon": -74.41154,
+        "name": "South Plainfield",
+        "population": 24290,
+        "region": "New Jersey"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5104844,
+      "lat": 40.57927,
+      "lon": -74.41154,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5a1ffc4d82"
+}

@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/grand-haven-mi/crime/38591_1798471829_ekdcnzmd-power-outage-during-transformer-work-on-monroe-street",
+      "published": "2026-12-29T02:16:52Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage during transformer work on Monroe Street, Grand Haven MI - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/grand-haven-mi/crime/38591_1798471829_ekdcnzmd-power-outage-during-transformer-work-on-monroe-street",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "maintenance",
+    "cause": "planned",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "A couple addresses will be off while we replace that.",
+      "a utility crew is reportedly switching off a transformer near Monroe Street in Grand…"
+    ],
+    "evidence_en": {
+      "A couple addresses will be off while we replace that.": null,
+      "a utility crew is reportedly switching off a transformer near Monroe Street in Grand…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Grand Haven",
+      "country": "US",
+      "region": "MI"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4994325,
+        "lat": 43.06307,
+        "lon": -86.22839,
+        "name": "Grand Haven",
+        "population": 11062,
+        "region": "Michigan"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4994325,
+      "lat": 43.06307,
+      "lon": -86.22839,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-1103ddc734"
+}

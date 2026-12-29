@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.pressdemocrat.com/2026/12/28/crash-outage-petaluma",
+      "published": "2026-12-29T01:45:57Z",
+      "publisher": "pressdemocrat.com",
+      "title": "Hundreds without power in west Petaluma after vehicle crashes into utility pole",
+      "title_en": null,
+      "url": "https://www.pressdemocrat.com/2026/12/28/crash-outage-petaluma/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Hundreds without power in west Petaluma after vehicle crashes into utility pole"
+    ],
+    "evidence_en": {
+      "Hundreds without power in west Petaluma after vehicle crashes into utility pole": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Petaluma",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5382232,
+        "lat": 38.23242,
+        "lon": -122.63665,
+        "name": "Petaluma",
+        "population": 60438,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5382232,
+      "lat": 38.23242,
+      "lon": -122.63665,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-8013402059"
+}

@@ -1,0 +1,69 @@
+{
+  "articles": [
+    {
+      "canonical": "https://waterfrontmediahfx.ca/news/power-outage-in-dartmouth1",
+      "published": "2026-12-29T11:45:26Z",
+      "publisher": "waterfrontmediahfx.ca",
+      "title": "Power outage in Dartmouth | Waterfront Media HFX",
+      "title_en": null,
+      "url": "https://waterfrontmediahfx.ca/news/power-outage-in-dartmouth1",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 4500,
+    "date": "2026-12-29",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Over 4500 customers without power in Dartmouth due to high winds according to NSP"
+    ],
+    "evidence_en": {
+      "Over 4500 customers without power in Dartmouth due to high winds according to NSP": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Dartmouth",
+      "country": "CA",
+      "region": "NS"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 5935277,
+        "lat": 44.67134,
+        "lon": -63.57719,
+        "name": "Dartmouth",
+        "population": 101343,
+        "region": "Nova Scotia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5935277,
+      "lat": 44.67134,
+      "lon": -63.57719,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-4ad853ac02"
+}

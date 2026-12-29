@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/monson-ma/crime/46495_1798482985_ogqtfffb-tree-on-power-lines-blocking-crow-hill-road",
+      "published": "2026-12-28T22:50:01Z",
+      "publisher": "newsbreak.com",
+      "title": "Tree on power lines blocking Crow Hill Road, Monson MA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/monson-ma/crime/46495_1798482985_ogqtfffb-tree-on-power-lines-blocking-crow-hill-road",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "tree",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "downed tree on power lines causing low-hanging wires across the road",
+      "Caller states it is low to the ground and the power's out to the…"
+    ],
+    "evidence_en": {
+      "Caller states it is low to the ground and the power's out to the…": null,
+      "downed tree on power lines causing low-hanging wires across the road": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Monson",
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4944350,
+        "lat": 42.10426,
+        "lon": -72.31897,
+        "name": "Monson",
+        "population": 8505,
+        "region": "Massachusetts"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4944350,
+      "lat": 42.10426,
+      "lon": -72.31897,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-608ece6a6d"
+}

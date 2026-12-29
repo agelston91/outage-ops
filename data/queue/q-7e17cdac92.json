@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.lapresse.ca/actualites/2026-12-29/plus-de-35-000-foyers-prives-d-electricite-a-travers-le-quebec.php",
+      "published": "2026-12-29T10:03:26Z",
+      "publisher": "lapresse.ca",
+      "title": "Plus de 35 000 foyers privés d'électricité à travers le Québec - LaPresse.ca",
+      "title_en": "More than 35,000 homes without electricity across Quebec - LaPresse.ca",
+      "url": "https://www.lapresse.ca/actualites/2026-12-29/plus-de-35-000-foyers-prives-d-electricite-a-travers-le-quebec.php",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.85,
+    "customers": 35000,
+    "date": "2026-12-29",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Plus de 35 000 foyers privés d'électricité à travers le Québec"
+    ],
+    "evidence_en": {
+      "Plus de 35 000 foyers privés d'électricité à travers le Québec": "More than 35,000 homes without electricity across Quebec"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6077243,
+      "lat": 45.50884,
+      "lon": -73.58781,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-7e17cdac92"
+}

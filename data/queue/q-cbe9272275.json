@@ -1,0 +1,64 @@
+{
+  "articles": [
+    {
+      "canonical": "https://citizen.com/-P9xmsTrG8st_ex4gxtD",
+      "published": "2026-12-29T02:16:36Z",
+      "publisher": "citizen.com",
+      "title": "Transformer Explosion Reported in 3780 Hecktown Rd | Citizen | Instant 911 Crime And Safety Alerts",
+      "title_en": null,
+      "url": "https://citizen.com/-P9xmsTrG8st_ex4gxtD",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Power outages have been reported in the Commerce Park area.",
+      "Firefighters are responding to a transformer explosion outside a residential area.",
+      "I do have lights out at Commerce Park and Hectown Road."
+    ],
+    "evidence_en": {
+      "Firefighters are responding to a transformer explosion outside a residential area.": null,
+      "I do have lights out at Commerce Park and Hectown Road.": null,
+      "Power outages have been reported in the Commerce Park area.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4560349,
+      "lat": 39.95238,
+      "lon": -75.16362,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cbe9272275"
+}

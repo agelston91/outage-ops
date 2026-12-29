@@ -17,31 +17,56 @@
       "title_en": null,
       "url": "https://www.youtube.com/watch?v=yd5osjWiIP4",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.usmuslims.com/winter-storm-leaves-over-660000-without-power-across-us-389913h.htm",
+      "published": "2026-12-29T11:50:45Z",
+      "publisher": "usmuslims.com",
+      "title": "Winter storm leaves over 660,000 without power across US - US Muslims",
+      "title_en": null,
+      "url": "https://www.usmuslims.com/winter-storm-leaves-over-660000-without-power-across-us-389913h.htm",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cityairnews.com/content/us-storm-leaves-750000-without-power",
+      "published": "2026-12-29T11:56:39Z",
+      "publisher": "cityairnews.com",
+      "title": "US storm leaves 7,50,000 without power - Cityairnews",
+      "title_en": null,
+      "url": "https://www.cityairnews.com/content/us-storm-leaves-750000-without-power",
+      "via": "rss"
     }
   ],
   "created": "2026-12-29T07:29:40Z",
   "extraction": {
-    "agent": "ice",
+    "agent": "storm",
     "cause": "weather",
-    "confidence": 0.8,
-    "customers": 500000,
+    "confidence": 0.95,
+    "customers": 752701,
     "date": "2026-12-28",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Winter Storm Dumps 22 Inches of Snow as Over 500,000 Lose Power Across 5…",
-      "More than half a million people lose power as powerful storms slam East Coast"
+      "electricity disrupted for 7,52,701 customers nationwide, according to PowerOutage.us",
+      "Virginia was the worst affected, with 224,558 customers without electricity",
+      "Power outages also affected police telephone services in Malden, Massachusetts"
     ],
     "evidence_en": {
-      "More than half a million people lose power as powerful storms slam East Coast": null,
-      "Winter Storm Dumps 22 Inches of Snow as Over 500,000 Lose Power Across 5…": null
+      "Power outages also affected police telephone services in Malden, Massachusetts": null,
+      "Virginia was the worst affected, with 224,558 customers without electricity": null,
+      "electricity disrupted for 7,52,701 customers nationwide, according to PowerOutage.us": null
     },
     "fire": false,
     "is_power_outage": true,
     "place": {
       "country": "US"
     },
-    "targets": []
+    "targets": [
+      "airport",
+      "phones",
+      "government"
+    ]
   },
   "extractors": [
     {

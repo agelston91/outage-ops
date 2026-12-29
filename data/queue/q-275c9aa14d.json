@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/brunswick-me-daily-brief-373345760/5095781535440-power-outage-at-brunswick-landing-after-crash-at-cooks-corner",
+      "published": "2026-12-29T09:51:48Z",
+      "publisher": "newsbreak.com",
+      "title": "Power outage at Brunswick Landing after crash at Cooks Corner - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/brunswick-me-daily-brief-373345760/5095781535440-power-outage-at-brunswick-landing-after-crash-at-cooks-corner",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Brunswick Landing is experiencing a power outage tied to a Central Maine Power (CMP)…",
+      "A car hit a pole at Cooks Corner, which is connected to this outage."
+    ],
+    "evidence_en": {
+      "A car hit a pole at Cooks Corner, which is connected to this outage.": null,
+      "Brunswick Landing is experiencing a power outage tied to a Central Maine Power (CMP)…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Brunswick",
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4959473,
+        "lat": 43.91452,
+        "lon": -69.96533,
+        "name": "Brunswick",
+        "population": 15175,
+        "region": "Maine"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4959473,
+      "lat": 43.91452,
+      "lon": -69.96533,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-275c9aa14d"
+}

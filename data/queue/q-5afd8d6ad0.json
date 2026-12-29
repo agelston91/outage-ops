@@ -1,0 +1,76 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.aol.com/articles/north-kansas-city-smoke-shop-003329000.html",
+      "published": "2026-12-29T05:16:53Z",
+      "publisher": "aol.com",
+      "title": "Businesses still without power after crash - AOL.com",
+      "title_en": null,
+      "url": "https://www.aol.com/articles/north-kansas-city-smoke-shop-003329000.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T20:14:52Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-24",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "A car crash left several north Kansas City businesses in the dark",
+      "The car hit the electrical panel, which means all seven tenants in the strip…",
+      "we've been without power for like a week now"
+    ],
+    "evidence_en": {
+      "A car crash left several north Kansas City businesses in the dark": null,
+      "The car hit the electrical panel, which means all seven tenants in the strip…": null,
+      "we've been without power for like a week now": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "North Kansas City",
+      "country": "US",
+      "region": "MO"
+    },
+    "targets": [
+      "retail",
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4400860,
+        "lat": 39.13,
+        "lon": -94.56218,
+        "name": "North Kansas City",
+        "population": 4354,
+        "region": "Missouri"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4400860,
+      "lat": 39.13,
+      "lon": -94.56218,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5afd8d6ad0"
+}
