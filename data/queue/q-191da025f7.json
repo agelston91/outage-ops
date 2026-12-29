@@ -1,0 +1,63 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.sfgate.com/weather/article/bay-area-storm-new-years-22600475.php",
+      "published": "2026-12-29T00:25:49Z",
+      "publisher": "sfgate.com",
+      "title": "Bay Area's first storm impacts: SFO ground stop, flooded highways, outages - SFGATE",
+      "title_en": null,
+      "url": "https://www.sfgate.com/weather/article/bay-area-storm-new-years-22600475.php",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T07:29:40Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Bay Area's first storm impacts: SFO ground stop, flooded highways, outages"
+    ],
+    "evidence_en": {
+      "Bay Area's first storm impacts: SFO ground stop, flooded highways, outages": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": [
+      "airport"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5368361,
+      "lat": 34.05223,
+      "lon": -118.24368,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-191da025f7"
+}

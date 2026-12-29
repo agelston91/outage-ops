@@ -35,6 +35,69 @@
       "title_en": null,
       "url": "https://abc7news.com/story/more-half-million-people-lose-power-powerful-storms-slam-east-coast/20202357/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=XzfX0ohhmJc",
+      "published": "2026-12-28T22:27:51Z",
+      "publisher": "youtube.com",
+      "title": "Montgomery County winter storm leaves thousands without power - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=XzfX0ohhmJc",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wsls.com/news/local/2026/12/28/nrv-weather",
+      "published": "2026-12-28T23:31:13Z",
+      "publisher": "wsls.com",
+      "title": "Montgomery County winter storm leaves thousands without power - WSLS 10",
+      "title_en": null,
+      "url": "https://www.wsls.com/news/local/2026/12/28/nrv-weather/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wric.com/news/local-news/chesterfield-county/storm-damage-thousands-without-power-central-virginia",
+      "published": "2026-12-28T23:41:52Z",
+      "publisher": "wric.com",
+      "title": "Storm damage leaves thousands without power across Central Virginia | WRIC ABC 8News",
+      "title_en": null,
+      "url": "https://www.wric.com/news/local-news/chesterfield-county/storm-damage-thousands-without-power-central-virginia/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wdbj7.com/2026/12/28/thousands-virginians-lose-power-strong-winds-hamper-restoration",
+      "published": "2026-12-28T23:53:29Z",
+      "publisher": "wdbj7.com",
+      "title": "Thousands of Virginians lose power as strong winds hamper restoration - WDBJ7",
+      "title_en": null,
+      "url": "https://www.wdbj7.com/2026/12/28/thousands-virginians-lose-power-strong-winds-hamper-restoration/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wric.com/video/storm-damage-leaves-thousands-without-power-across-central-virginia/12498837",
+      "published": "2026-12-28T23:59:56Z",
+      "publisher": "wric.com",
+      "title": "Storm damage leaves thousands without power across Central Virginia - WRIC",
+      "title_en": null,
+      "url": "https://www.wric.com/video/storm-damage-leaves-thousands-without-power-across-central-virginia/12498837/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/blueridgelife-510725/5095686204317-powerful-storm-clobbers-area-power-out-trees-down-feet-of-snow",
+      "published": "2026-12-29T00:23:01Z",
+      "publisher": "newsbreak.com",
+      "title": "Powerful Storm Clobbers Area : Power Out – Trees Down – Feet Of Snow - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/blueridgelife-510725/5095686204317-powerful-storm-clobbers-area-power-out-trees-down-feet-of-snow",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wsls.com/video/news/2026/12/28/montgomery-county-winter-storm-leaves-thousands-without-power-2",
+      "published": "2026-12-29T02:05:19Z",
+      "publisher": "wsls.com",
+      "title": "Montgomery County winter storm leaves thousands without power - WSLS 10",
+      "title_en": null,
+      "url": "https://www.wsls.com/video/news/2026/12/28/montgomery-county-winter-storm-leaves-thousands-without-power-2/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-28T07:05:48Z",
@@ -77,7 +140,8 @@
   ],
   "flags": [
     "geocode_low",
-    "text_not_story"
+    "text_not_story",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

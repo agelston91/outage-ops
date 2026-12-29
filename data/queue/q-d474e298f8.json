@@ -26,22 +26,72 @@
       "title_en": null,
       "url": "https://www.newsbreak.com/king-5-524536/5093625458772-thousands-remain-without-power-after-storms",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.ksdk.com/video/news/national/noreaster-intensifies-thousands-lose-power/63-d4eceb0b-d913-47dd-8355-8fb320730d7f",
+      "published": "2026-12-28T22:28:31Z",
+      "publisher": "ksdk.com",
+      "title": "Nor'easter intensifies, thousands lose power | ksdk.com",
+      "title_en": null,
+      "url": "https://www.ksdk.com/video/news/national/noreaster-intensifies-thousands-lose-power/63-d4eceb0b-d913-47dd-8355-8fb320730d7f",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.13abc.com/video/2026/12/29/thousands-without-power-after-snow-strong-winds-sweep-through-region?outputType=amp",
+      "published": "2026-12-28T22:35:13Z",
+      "publisher": "13abc.com",
+      "title": "Thousands without power after snow, strong winds sweep through region - 13ABC",
+      "title_en": null,
+      "url": "https://www.13abc.com/video/2026/12/29/thousands-without-power-after-snow-strong-winds-sweep-through-region/?outputType=amp",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.1011now.com/video/2026/12/29/thousands-without-power-after-snow-strong-winds-sweep-through-region",
+      "published": "2026-12-28T22:35:32Z",
+      "publisher": "1011now.com",
+      "title": "Thousands without power after snow, strong winds sweep through region - KOLN",
+      "title_en": null,
+      "url": "https://www.1011now.com/video/2026/12/29/thousands-without-power-after-snow-strong-winds-sweep-through-region/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.1011now.com/video/2026/12/29/thousands-without-power-after-snow-strong-winds-sweep-through-region?outputType=amp",
+      "published": "2026-12-28T22:35:34Z",
+      "publisher": "1011now.com",
+      "title": "Thousands without power after snow, strong winds sweep through region - KOLN",
+      "title_en": null,
+      "url": "https://www.1011now.com/video/2026/12/29/thousands-without-power-after-snow-strong-winds-sweep-through-region/?outputType=amp",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.kcrg.com/video/2026/12/29/thousands-without-power-after-snow-strong-winds-sweep-through-region",
+      "published": "2026-12-28T22:57:30Z",
+      "publisher": "kcrg.com",
+      "title": "Thousands without power after snow, strong winds sweep through region - KCRG",
+      "title_en": null,
+      "url": "https://www.kcrg.com/video/2026/12/29/thousands-without-power-after-snow-strong-winds-sweep-through-region/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-27T22:32:17Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.6,
+    "confidence": 0.7,
     "customers": null,
     "date": "2026-12-27",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
+      "Nor'easter intensifies, thousands lose power",
+      "Thousands without power after snow, strong winds sweep through region",
       "Thousands remain without power after storms"
     ],
     "evidence_en": {
-      "Thousands remain without power after storms": null
+      "Nor'easter intensifies, thousands lose power": null,
+      "Thousands remain without power after storms": null,
+      "Thousands without power after snow, strong winds sweep through region": null
     },
     "fire": false,
     "is_power_outage": true,

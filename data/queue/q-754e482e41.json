@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://alamedapost.com/news/pge-substation-outage-causes-thousands-to-lose-power-in-alameda-on-monday",
+      "published": "2026-12-28T22:25:43Z",
+      "publisher": "alamedapost.com",
+      "title": "PG&E Substation Outage Causes Thousands to Lose Power in Alameda on Monday",
+      "title_en": null,
+      "url": "https://alamedapost.com/news/pge-substation-outage-causes-thousands-to-lose-power-in-alameda-on-monday/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T07:29:40Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.95,
+    "customers": 22000,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": 83,
+    "evidence": [
+      "A PG&E substation in West Oakland that also serves one of AMP’s substations is…",
+      "an estimated 22,000 PG&E customers, mostly in West Oakland",
+      "restored power to all affected Alameda customers at 12:40 p.m."
+    ],
+    "evidence_en": {
+      "A PG&E substation in West Oakland that also serves one of AMP’s substations is…": null,
+      "an estimated 22,000 PG&E customers, mostly in West Oakland": null,
+      "restored power to all affected Alameda customers at 12:40 p.m.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Alameda",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": [
+      "traffic_signals"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5322737,
+        "lat": 37.77099,
+        "lon": -122.26087,
+        "name": "Alameda",
+        "population": 78630,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5322737,
+      "lat": 37.77099,
+      "lon": -122.26087,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-754e482e41"
+}

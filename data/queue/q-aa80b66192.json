@@ -8,26 +8,53 @@
       "title_en": null,
       "url": "https://www.westernmassnews.com/2026/12/28/thousands-without-power-noreaster-brings-wind-rain-western-mass/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://patch.com/massachusetts/across-ma/nearly-120k-without-power-massachusetts-storm-whips-state",
+      "published": "2026-12-28T22:56:55Z",
+      "publisher": "patch.com",
+      "title": "Nearly 120K Without Power In Massachusetts As Storm Whips State - Patch",
+      "title_en": null,
+      "url": "https://patch.com/massachusetts/across-ma/nearly-120k-without-power-massachusetts-storm-whips-state",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.westernmassnews.com/video/2026/12/28/thousands-without-power-noreaster-brings-wind-rain-western-mass",
+      "published": "2026-12-28T23:52:48Z",
+      "publisher": "westernmassnews.com",
+      "title": "Thousands without power as Nor'easter brings wind, rain to Western Mass.",
+      "title_en": null,
+      "url": "https://www.westernmassnews.com/video/2026/12/28/thousands-without-power-noreaster-brings-wind-rain-western-mass/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=uHeJRKC2vRs",
+      "published": "2026-12-29T01:08:15Z",
+      "publisher": "youtube.com",
+      "title": "Thousands without power as Nor'easter brings wind, rain to Western Mass. - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=uHeJRKC2vRs",
+      "via": "rss"
     }
   ],
   "created": "2026-12-28T22:49:11Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.9,
-    "customers": 27000,
+    "confidence": 0.95,
+    "customers": 117380,
     "date": "2026-12-28",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "nearly 27,000 customers statewide were without power",
-      "over 3,800 customers are without power in Wilbraham",
-      "a large tree fell atop some wires in Southwick"
+      "Nearly 120,000 were without power in Massachusetts as Monday's storm whipped the state.",
+      "put the number of residents without power at 117,380 shortly before 6 p.m. Monday",
+      "Thousands across Massachusetts are without power as a Nor’easter brings gusty wind and heavy…"
     ],
     "evidence_en": {
-      "a large tree fell atop some wires in Southwick": null,
-      "nearly 27,000 customers statewide were without power": null,
-      "over 3,800 customers are without power in Wilbraham": null
+      "Nearly 120,000 were without power in Massachusetts as Monday's storm whipped the state.": null,
+      "Thousands across Massachusetts are without power as a Nor’easter brings gusty wind and heavy…": null,
+      "put the number of residents without power at 117,380 shortly before 6 p.m. Monday": null
     },
     "fire": false,
     "is_power_outage": true,

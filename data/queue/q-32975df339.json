@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.ctinsider.com/weather/article/ct-power-outages-monday-nor-easter-eversource-ui-22599536.php",
+      "published": "2026-12-28T22:24:19Z",
+      "publisher": "ctinsider.com",
+      "title": "Thousands of CT power outages reported as nor'easter brings wind, rain - CT Insider",
+      "title_en": null,
+      "url": "https://www.ctinsider.com/weather/article/ct-power-outages-monday-nor-easter-eversource-ui-22599536.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.fox61.com/article/weather/severe-weather/thousands-in-connecticut-without-power-heavy-rain-and-wind-eversource-reports/520-a210191a-5253-4b49-8592-a96de7432df7",
+      "published": "2026-12-28T23:07:25Z",
+      "publisher": "fox61.com",
+      "title": "Thousands of Connecticut customers without power amid heavy rain and wind | fox61.com",
+      "title_en": null,
+      "url": "https://www.fox61.com/article/weather/severe-weather/thousands-in-connecticut-without-power-heavy-rain-and-wind-eversource-reports/520-a210191a-5253-4b49-8592-a96de7432df7",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T07:29:40Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands of CT power outages reported as nor'easter brings wind, rain",
+      "Thousands of Connecticut customers without power amid heavy rain and wind"
+    ],
+    "evidence_en": {
+      "Thousands of CT power outages reported as nor'easter brings wind, rain": null,
+      "Thousands of Connecticut customers without power amid heavy rain and wind": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5282804,
+      "lat": 41.17923,
+      "lon": -73.18945,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-32975df339"
+}

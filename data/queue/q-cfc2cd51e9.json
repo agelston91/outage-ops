@@ -1,0 +1,89 @@
+{
+  "articles": [
+    {
+      "canonical": "https://vancouverisland.ctvnews.ca/vancouver/article/thousands-without-power-on-vancouver-island-and-in-metro-vancouver",
+      "published": "2026-12-28T20:57:01Z",
+      "publisher": "vancouverisland.ctvnews.ca",
+      "title": "Power outages affect thousands on B.C.'s South Coast - Vancouver Island",
+      "title_en": null,
+      "url": "https://vancouverisland.ctvnews.ca/vancouver/article/thousands-without-power-on-vancouver-island-and-in-metro-vancouver/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/vancouver/article/thousands-without-power-on-vancouver-island-and-in-metro-vancouver",
+      "published": "2026-12-28T20:59:00Z",
+      "publisher": "ctvnews.ca",
+      "title": "Thousands without power on Vancouver Island and in Metro Vancouver - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/vancouver/article/thousands-without-power-on-vancouver-island-and-in-metro-vancouver/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://vernonmatters.ca/2026/12/28/wind-coastal-flooding-warnings-in-effect-for-vancouver-island-south-b-c-forecast-2",
+      "published": "2026-12-28T21:05:47Z",
+      "publisher": "vernonmatters.ca",
+      "title": "Thousands without power on Vancouver Island and in Metro Vancouver | Vernon Matters",
+      "title_en": null,
+      "url": "https://vernonmatters.ca/2026/12/28/wind-coastal-flooding-warnings-in-effect-for-vancouver-island-south-b-c-forecast-2/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thecanadianpressnews.ca/national/thousands-without-power-on-vancouver-island-and-in-metro-vancouver/article_70a9f2be-f38e-5d08-9ee3-2dbbc3c1adb6.html",
+      "published": "2026-12-28T22:10:18Z",
+      "publisher": "thecanadianpressnews.ca",
+      "title": "Thousands without power on Vancouver Island and in Metro Vancouver | National News",
+      "title_en": null,
+      "url": "https://www.thecanadianpressnews.ca/national/thousands-without-power-on-vancouver-island-and-in-metro-vancouver/article_70a9f2be-f38e-5d08-9ee3-2dbbc3c1adb6.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T07:29:40Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power outages affect thousands on B.C.'s South Coast",
+      "Thousands without power on Vancouver Island and in Metro Vancouver"
+    ],
+    "evidence_en": {
+      "Power outages affect thousands on B.C.'s South Coast": null,
+      "Thousands without power on Vancouver Island and in Metro Vancouver": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "BC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "text_not_story"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6173331,
+      "lat": 49.24966,
+      "lon": -123.11934,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cfc2cd51e9"
+}

@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/reading-pa/crime/7489-28203_1798444102_icfveeax-transformer-explosion-causes-area-power-outage",
+      "published": "2026-12-28T09:48:40Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer explosion causes area power outage, Reading PA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/reading-pa/crime/7489-28203_1798444102_icfveeax-transformer-explosion-causes-area-power-outage",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T07:29:40Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-27",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "a reported transformer explosion near Perry Street and Mulberry Street, with a power outage…",
+      "I have nothing evident and there's still a power outage in the area."
+    ],
+    "evidence_en": {
+      "I have nothing evident and there's still a power outage in the area.": null,
+      "a reported transformer explosion near Perry Street and Mulberry Street, with a power outage…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Reading",
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5207728,
+        "lat": 40.33565,
+        "lon": -75.92687,
+        "name": "Reading",
+        "population": 87879,
+        "region": "Pennsylvania"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5207728,
+      "lat": 40.33565,
+      "lon": -75.92687,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bfb5d91965"
+}

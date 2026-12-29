@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fox5dc.com/video/fmc-9mi92fe3zlz40a67",
+      "published": "2026-12-28T22:42:39Z",
+      "publisher": "fox5dc.com",
+      "title": "Heavy rain and wind from Nor'easter bring downed trees, power outages and messy roads ...",
+      "title_en": null,
+      "url": "https://www.fox5dc.com/video/fmc-9mi92fe3zlz40a67",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T07:29:40Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "faced messy road conditions, downed trees and power outages on Monday as a powerful…"
+    ],
+    "evidence_en": {
+      "faced messy road conditions, downed trees and power outages on Monday as a powerful…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "DC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4140963,
+      "lat": 38.89511,
+      "lon": -77.03637,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-61bf34ca65"
+}

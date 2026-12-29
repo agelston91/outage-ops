@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wgal.com/article/susquehanna-valley-power-outages-severe-weather/74806130",
+      "published": "2026-12-28T22:41:23Z",
+      "publisher": "wgal.com",
+      "title": "Thousands in the Susquehanna Valley are without power as severe weather hits the area - WGAL",
+      "title_en": null,
+      "url": "https://www.wgal.com/article/susquehanna-valley-power-outages-severe-weather/74806130",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.pennlive.com/news/2026/12/thousands-without-power-as-wind-and-rain-batter-pa.html",
+      "published": "2026-12-28T23:03:12Z",
+      "publisher": "pennlive.com",
+      "title": "Thousands without power as wind and rain batter Pa. - PennLive.com",
+      "title_en": null,
+      "url": "https://www.pennlive.com/news/2026/12/thousands-without-power-as-wind-and-rain-batter-pa.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T07:29:40Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 2987,
+    "date": "2026-12-28",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands are without power in the Susquehanna Valley as heavy rains and strong winds…",
+      "PPL said they have around 300 crews on duty dealing with downed powerlines",
+      "Thousands without power as wind and rain batter Pa."
+    ],
+    "evidence_en": {
+      "PPL said they have around 300 crews on duty dealing with downed powerlines": null,
+      "Thousands are without power in the Susquehanna Valley as heavy rains and strong winds…": null,
+      "Thousands without power as wind and rain batter Pa.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "PA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4560349,
+      "lat": 39.95238,
+      "lon": -75.16362,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-5d27f670e2"
+}

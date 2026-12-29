@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wboc.com/news/nor-easter-brings-flooding-wind-damage-and-power-outages-to-wicomico-county/article_a5a3ca5d-21f9-4254-a8e9-35844395a8ac.html",
+      "published": "2026-12-28T22:42:03Z",
+      "publisher": "wboc.com",
+      "title": "Nor'easter brings flooding, wind damage and power outages to Wicomico County - WBOC",
+      "title_en": null,
+      "url": "https://www.wboc.com/news/nor-easter-brings-flooding-wind-damage-and-power-outages-to-wicomico-county/article_a5a3ca5d-21f9-4254-a8e9-35844395a8ac.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-29T07:29:40Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": 783,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Hundreds of Delmarva Power customers in Wicomico County experienced power outages Monday morning.",
+      "The Outage Desk reported 783 customers without electricity at 8:15 a.m.",
+      "heavy rain and strong winds that knocked down trees and power lines"
+    ],
+    "evidence_en": {
+      "Hundreds of Delmarva Power customers in Wicomico County experienced power outages Monday morning.": null,
+      "The Outage Desk reported 783 customers without electricity at 8:15 a.m.": null,
+      "heavy rain and strong winds that knocked down trees and power lines": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Salisbury",
+      "country": "US",
+      "region": "MD"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4368711,
+        "lat": 38.36067,
+        "lon": -75.59937,
+        "name": "Salisbury",
+        "population": 32899,
+        "region": "Maryland"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4368711,
+      "lat": 38.36067,
+      "lon": -75.59937,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b61ad837cb"
+}
