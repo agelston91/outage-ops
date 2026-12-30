@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.lhebdomekinacdeschenaux.ca/actualites/conditions-meteo-des-milliers-dadresses-sans-electricite-en-mauricie-ce-matin",
+      "published": "2026-12-29T18:51:05Z",
+      "publisher": "lhebdomekinacdeschenaux.ca",
+      "title": "Conditions météo: des milliers d'adresses sans électricité en Mauricie ce matin",
+      "title_en": "Weather conditions: thousands of addresses without power in Mauricie this morning",
+      "url": "https://www.lhebdomekinacdeschenaux.ca/actualites/conditions-meteo-des-milliers-dadresses-sans-electricite-en-mauricie-ce-matin/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-30T06:56:13Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 43507,
+    "date": "2026-12-29",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "principalement à Trois-Rivières, où 43 507 adresses sont touchées",
+      "Les conditions météorologiques causent de nombreuses pannes de courant à travers la Mauricie"
+    ],
+    "evidence_en": {
+      "Les conditions météorologiques causent de nombreuses pannes de courant à travers la Mauricie": "Weather conditions are causing numerous power outages across Mauricie",
+      "principalement à Trois-Rivières, où 43 507 adresses sont touchées": "mainly in Trois-Rivières, where 43,507 addresses are affected"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Trois-Rivières",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6169141,
+        "lat": 46.34515,
+        "lon": -72.5477,
+        "name": "Trois-Rivières",
+        "population": 144472,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6169141,
+      "lat": 46.34515,
+      "lon": -72.5477,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bc6aa4a3b3"
+}

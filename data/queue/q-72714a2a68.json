@@ -1,0 +1,60 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.thestar.com/news/canada/nova-scotia/more-high-wind-and-heavy-rain-warnings-in-effect-for-much-of-the-maritimes/article_ed29d256-7c0e-5d2c-ab97-385fff36a5c0.html",
+      "published": "2026-12-29T16:00:50Z",
+      "publisher": "thestar.com",
+      "title": "More than 3,200 without power as weather warnings expand across the Maritimes",
+      "title_en": null,
+      "url": "https://www.thestar.com/news/canada/nova-scotia/more-high-wind-and-heavy-rain-warnings-in-effect-for-much-of-the-maritimes/article_ed29d256-7c0e-5d2c-ab97-385fff36a5c0.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-30T06:56:13Z",
+  "extraction": {
+    "cause": "weather",
+    "confidence": 0.7,
+    "customers": 3200,
+    "date": "2026-12-29",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "More than 3,200 without power as weather warnings expand across the Maritimes"
+    ],
+    "evidence_en": {
+      "More than 3,200 without power as weather warnings expand across the Maritimes": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "Maritimes"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6094817,
+      "lat": 45.41117,
+      "lon": -75.69812,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-72714a2a68"
+}

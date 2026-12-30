@@ -35,6 +35,24 @@
       "title_en": null,
       "url": "https://www.youtube.com/watch?v=uHeJRKC2vRs",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.aol.com/articles/thousands-waking-without-power-massachusetts-122318000.html",
+      "published": "2026-12-29T18:37:33Z",
+      "publisher": "aol.com",
+      "title": "Thousands waking up without power in Massachusetts. See maps - AOL.com",
+      "title_en": null,
+      "url": "https://www.aol.com/articles/thousands-waking-without-power-massachusetts-122318000.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wgbh.org/news/local/2026-12-29/thousands-still-without-power-after-noreaster-rips-through-massachusetts",
+      "published": "2026-12-29T18:44:01Z",
+      "publisher": "wgbh.org",
+      "title": "Thousands still without power after Nor'easter rips through Massachusetts | GBH - WGBH",
+      "title_en": null,
+      "url": "https://www.wgbh.org/news/local/2026-12-29/thousands-still-without-power-after-noreaster-rips-through-massachusetts",
+      "via": "rss"
     }
   ],
   "created": "2026-12-28T22:49:11Z",
@@ -42,7 +60,7 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.95,
-    "customers": 117380,
+    "customers": 160000,
     "date": "2026-12-28",
     "date_basis": "text",
     "duration_min": null,
@@ -62,7 +80,9 @@
       "country": "US",
       "region": "MA"
     },
-    "targets": []
+    "targets": [
+      "airport"
+    ]
   },
   "extractors": [
     {

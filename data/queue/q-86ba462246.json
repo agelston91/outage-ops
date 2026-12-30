@@ -1,0 +1,51 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.audacy.com/kywnewsradio/podcasts/d81566608e783ef09f28df4e28074880/episodes/thousands_without_power_trees_-9291634",
+      "published": "2026-12-29T19:24:45Z",
+      "publisher": "audacy.com",
+      "title": "Thousands without power, trees downed following winter nor'easter - Audacy",
+      "title_en": null,
+      "url": "https://www.audacy.com/kywnewsradio/podcasts/d81566608e783ef09f28df4e28074880/episodes/thousands_without_power_trees_-9291634",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-30T06:56:13Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-29",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands without power, trees downed following winter nor'easter"
+    ],
+    "evidence_en": {
+      "Thousands without power, trees downed following winter nor'easter": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {},
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_none",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "none"
+  },
+  "possible_duplicates": [],
+  "qid": "q-86ba462246"
+}

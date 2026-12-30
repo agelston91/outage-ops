@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.fm1033.ca/plus-de-8-000-foyers-prives-delectricite-dans-lagglomeration-de-longueuil",
+      "published": "2026-12-29T13:36:40Z",
+      "publisher": "fm1033.ca",
+      "title": "Plus de 8 000 foyers privés d'électricité dans l'agglomération de Longueuil - FM 103,3",
+      "title_en": "More than 8,000 homes without power in the Longueuil agglomeration - FM 103.3",
+      "url": "https://www.fm1033.ca/plus-de-8-000-foyers-prives-delectricite-dans-lagglomeration-de-longueuil/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://lecourrierdusud.ca/tempete-hivernale-pres-8000-foyers-sans-electricite-longueuil-brossard-actu",
+      "published": "2026-12-29T18:09:23Z",
+      "publisher": "lecourrierdusud.ca",
+      "title": "Tempête hivernale : près de 8000 foyers sans électricité à Longueuil - Le Courrier du Sud",
+      "title_en": "Winter storm: nearly 8,000 homes without power in Longueuil - Le Courrier du Sud",
+      "url": "https://lecourrierdusud.ca/tempete-hivernale-pres-8000-foyers-sans-electricite-longueuil-brossard-actu/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-30T06:56:13Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.96,
+    "customers": 9730,
+    "date": "2026-12-29",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "Près de 8000 adresses de l’agglomération de Longueuil étaient sans électricité le 29 décembre…",
+      "La première tempête de neige de l’hiver a causé plusieurs pannes d’électricité",
+      "Plus de 9 730 abonnés sont actuellement sans électricité dans les cinq ville de…"
+    ],
+    "evidence_en": {
+      "La première tempête de neige de l’hiver a causé plusieurs pannes d’électricité": "The first snowstorm of winter caused several power outages",
+      "Plus de 9 730 abonnés sont actuellement sans électricité dans les cinq ville de…": "More than 9,730 subscribers are currently without electricity in the five cities of the…",
+      "Près de 8000 adresses de l’agglomération de Longueuil étaient sans électricité le 29 décembre…": "Nearly 8,000 addresses in the Longueuil agglomeration were without power on December 29 at…"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Longueuil",
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6059891,
+        "lat": 45.5152,
+        "lon": -73.46818,
+        "name": "Longueuil",
+        "population": 229330,
+        "region": "Quebec"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6059891,
+      "lat": 45.5152,
+      "lon": -73.46818,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-44734e7136"
+}

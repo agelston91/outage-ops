@@ -35,6 +35,15 @@
       "title_en": null,
       "url": "https://www.cityairnews.com/content/us-storm-leaves-750000-without-power",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsweek.com/map-shows-bomb-cyclone-4-dead-thousands-without-power-12888804",
+      "published": "2026-12-29T19:30:06Z",
+      "publisher": "newsweek.com",
+      "title": "Map Shows Where Bomb Cyclone Has Left 4 Dead, Thousands Without Power - Newsweek",
+      "title_en": null,
+      "url": "https://www.newsweek.com/map-shows-bomb-cyclone-4-dead-thousands-without-power-12888804",
+      "via": "rss"
     }
   ],
   "created": "2026-12-29T07:29:40Z",
@@ -45,7 +54,7 @@
     "customers": 752701,
     "date": "2026-12-28",
     "date_basis": "published",
-    "deaths": 0,
+    "deaths": 4,
     "duration_min": null,
     "evidence": [
       "electricity disrupted for 7,52,701 customers nationwide, according to PowerOutage.us",

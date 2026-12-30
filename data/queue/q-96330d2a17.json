@@ -1,0 +1,139 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/montreal/quebec-snow-storm-power-outage-traffic-9.7476169",
+      "published": "2026-12-29T14:09:37Z",
+      "publisher": "cbc.ca",
+      "title": "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions - CBC",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/montreal/quebec-snow-storm-power-outage-traffic-9.7476169",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://montreal.citynews.ca/2026/12/29/storm-quebec-power-outages",
+      "published": "2026-12-29T14:13:05Z",
+      "publisher": "montreal.citynews.ca",
+      "title": "Storm sweeps across Quebec, causing numerous power outages - CityNews Montreal",
+      "title_en": null,
+      "url": "https://montreal.citynews.ca/2026/12/29/storm-quebec-power-outages/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cp24.com/news/canada/2026/12/29/more-than-100000-quebec-households-without-power-rem-service-disrupted-during-winter-storm",
+      "published": "2026-12-29T15:24:46Z",
+      "publisher": "cp24.com",
+      "title": "Winter storm: Thousands without power as REM service disrupted - CP24",
+      "title_en": null,
+      "url": "https://www.cp24.com/news/canada/2026/12/29/more-than-100000-quebec-households-without-power-rem-service-disrupted-during-winter-storm/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ca.news.yahoo.com/breaking-news-over-100-000-142337844.html",
+      "published": "2026-12-29T15:40:09Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Breaking News: Over 100000 Without Power in Quebec",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/breaking-news-over-100-000-142337844.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.winnipegfreepress.com/canada/2026/12/29/power-outages-and-road-closures-after-snowstorm-sweeps-through-quebec",
+      "published": "2026-12-29T17:54:09Z",
+      "publisher": "winnipegfreepress.com",
+      "title": "Power outages and road closures after snowstorm sweeps through Quebec",
+      "title_en": null,
+      "url": "https://www.winnipegfreepress.com/canada/2026/12/29/power-outages-and-road-closures-after-snowstorm-sweeps-through-quebec",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thestar.com/news/canada/quebec/power-outages-and-road-closures-after-snowstorm-sweeps-through-quebec/article_cd05d9c6-c860-5cd8-9ab2-4cc266745654.html",
+      "published": "2026-12-29T17:55:40Z",
+      "publisher": "thestar.com",
+      "title": "Power outages and road closures after snowstorm sweeps through Quebec - Toronto Star",
+      "title_en": null,
+      "url": "https://www.thestar.com/news/canada/quebec/power-outages-and-road-closures-after-snowstorm-sweeps-through-quebec/article_cd05d9c6-c860-5cd8-9ab2-4cc266745654.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ca.news.yahoo.com/power-outages-road-closures-snowstorm-174208621.html",
+      "published": "2026-12-29T18:35:43Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "Power outages and road closures after snowstorm sweeps through Quebec",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/power-outages-road-closures-snowstorm-174208621.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://ici.radio-canada.ca/article/info/2310018/tempete-hiver-neige-electrice-panne-courant",
+      "published": "2026-12-29T19:06:33Z",
+      "publisher": "ici.radio-canada.ca",
+      "title": "Tempête hivernale : des dizaines de milliers de foyers privés d'électricité au Québec",
+      "title_en": "Winter storm: tens of thousands of homes without electricity in Quebec",
+      "url": "https://ici.radio-canada.ca/article/info/2310018/tempete-hiver-neige-electrice-panne-courant",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://globalnews.ca/news/12209058/power-outages-que-snow-storm",
+      "published": "2026-12-29T19:12:56Z",
+      "publisher": "globalnews.ca",
+      "title": "Power outages and road closures after snowstorm sweeps through Quebec - Global News",
+      "title_en": null,
+      "url": "https://globalnews.ca/news/12209058/power-outages-que-snow-storm/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-30T06:56:13Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 120000,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Des dizaines de milliers de foyers ont été privés d'électricité au Québec dans la…",
+      "Hydro-Québec faisait état de 160 interruptions et de 33 248 foyers concernés",
+      "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions"
+    ],
+    "evidence_en": {
+      "Des dizaines de milliers de foyers ont été privés d'électricité au Québec dans la…": "Tens of thousands of homes were without electricity in Quebec overnight Monday to Tuesday",
+      "Hydro-Québec faisait état de 160 interruptions et de 33 248 foyers concernés": "Hydro-Québec reported 160 outages and 33,248 homes affected",
+      "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": [
+      "rail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6077243,
+      "lat": 45.50884,
+      "lon": -73.58781,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-96330d2a17"
+}

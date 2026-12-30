@@ -8,22 +8,35 @@
       "title_en": null,
       "url": "https://www.pressdemocrat.com/2026/12/28/crash-outage-petaluma/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.ksro.com/2026/12/29/car-crash-knocks-out-power-to-hundreds-in-rural-west-petaluma",
+      "published": "2026-12-29T18:51:33Z",
+      "publisher": "ksro.com",
+      "title": "Car Crash Knocks Out Power to Hundreds in Rural West Petaluma - KSRO",
+      "title_en": null,
+      "url": "https://www.ksro.com/2026/12/29/car-crash-knocks-out-power-to-hundreds-in-rural-west-petaluma/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-29T20:14:52Z",
   "extraction": {
     "agent": "car",
     "cause": "vehicle",
-    "confidence": 0.9,
-    "customers": null,
+    "confidence": 0.96,
+    "customers": 550,
     "date": "2026-12-28",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Hundreds without power in west Petaluma after vehicle crashes into utility pole"
+      "Hundreds of PG&E customers in rural west Petaluma lost power Monday afternoon",
+      "a car crashed into a utility pole and brought down a major power line",
+      "roughly 550 customers were still without electricity"
     ],
     "evidence_en": {
-      "Hundreds without power in west Petaluma after vehicle crashes into utility pole": null
+      "Hundreds of PG&E customers in rural west Petaluma lost power Monday afternoon": null,
+      "a car crashed into a utility pole and brought down a major power line": null,
+      "roughly 550 customers were still without electricity": null
     },
     "fire": false,
     "is_power_outage": true,
@@ -32,7 +45,9 @@
       "country": "US",
       "region": "CA"
     },
-    "targets": []
+    "targets": [
+      "traffic_signals"
+    ]
   },
   "extractors": [
     {
