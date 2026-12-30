@@ -53,6 +53,15 @@
       "title_en": null,
       "url": "https://www.wgbh.org/news/local/2026-12-29/thousands-still-without-power-after-noreaster-rips-through-massachusetts",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.bostonherald.com/2026/12/28/thousands-without-power-as-noreaster-storm-brings-flooding-high-winds-to-massachusetts",
+      "published": "2026-12-29T01:00:00Z",
+      "publisher": "bostonherald.com",
+      "title": "Thousands without power as noreaster storm brings flooding, high winds to Massachusetts",
+      "title_en": null,
+      "url": "https://www.bostonherald.com/2026/12/28/thousands-without-power-as-noreaster-storm-brings-flooding-high-winds-to-massachusetts/",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-28T22:49:11Z",
@@ -93,7 +102,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

@@ -35,26 +35,35 @@
       "title_en": null,
       "url": "https://www.newscentermaine.com/article/weather/severe-weather/thousands-without-power-across-maine-as-high-winds-bring-down-trees-utility-lines/97-8882c594-cda7-443c-b0b7-f66386533e92",
       "via": "rss"
+    },
+    {
+      "canonical": "https://i95rocks.com/ixp/494/p/maine-outages-warming-centers-december-2026",
+      "published": "2026-12-29T14:00:00Z",
+      "publisher": "i95rocks.com",
+      "title": "Maine Power Outages Top 101K After Monday Night Storm",
+      "title_en": null,
+      "url": "https://i95rocks.com/ixp/494/p/maine-outages-warming-centers-december-2026/",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-29T20:14:52Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.95,
-    "customers": null,
+    "confidence": 0.97,
+    "customers": 101135,
     "date": "2026-12-28",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Tens of thousands of Mainers are still without power late Tuesday morning after a…",
-      "there were 36,937 CMP customers without power",
-      "approximately 21,471 of its customers were without power following the nor'easter"
+      "Maine's utility companies report more than 101,000 customers without power Tuesday morning.",
+      "heavy rain or a wintry mix and high winds toppling trees and branches",
+      "That's 101,135 households either sitting in dark houses or running their generators"
     ],
     "evidence_en": {
-      "Tens of thousands of Mainers are still without power late Tuesday morning after a…": null,
-      "approximately 21,471 of its customers were without power following the nor'easter": null,
-      "there were 36,937 CMP customers without power": null
+      "Maine's utility companies report more than 101,000 customers without power Tuesday morning.": null,
+      "That's 101,135 households either sitting in dark houses or running their generators": null,
+      "heavy rain or a wintry mix and high winds toppling trees and branches": null
     },
     "fire": false,
     "is_power_outage": true,

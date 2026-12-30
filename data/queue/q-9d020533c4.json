@@ -107,6 +107,33 @@
       "title_en": null,
       "url": "https://www.newsbreak.com/blueridgelife-510725/5095686204317-powerful-storm-clobbers-area-power-out-trees-down-feet-of-snow-updated-12-29-26",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newson6.com/tulsa-oklahoma-news/pso-sends-crews-to-virginia-west-virginia-after-winter-storm",
+      "published": "2026-12-28T22:15:00Z",
+      "publisher": "newson6.com",
+      "title": "PSO sends crews to Virginia, West Virginia after winter storm",
+      "title_en": null,
+      "url": "https://www.newson6.com/tulsa-oklahoma-news/pso-sends-crews-to-virginia-west-virginia-after-winter-storm",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.fox5dc.com/news/downed-trees-power-outages-messy-roads-across-dmv-due-noreaster",
+      "published": "2026-12-29T02:00:00Z",
+      "publisher": "fox5dc.com",
+      "title": "Downed trees, power outages and messy roads across DMV due to Noreaster",
+      "title_en": null,
+      "url": "https://www.fox5dc.com/news/downed-trees-power-outages-messy-roads-across-dmv-due-noreaster",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://wset.com/news/local/virginia-gov-spanberger-declares-state-of-emergency-amid-winter-storm-december-2026",
+      "published": "2026-12-29T06:00:00Z",
+      "publisher": "wset.com",
+      "title": "Virginia Gov. Spanberger declares state of emergency amid winter storm",
+      "title_en": null,
+      "url": "https://wset.com/news/local/virginia-gov-spanberger-declares-state-of-emergency-amid-winter-storm-december-2026",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-28T07:05:48Z",
@@ -129,14 +156,15 @@
       "Over 10,000 power outages in Southwest Virginia due to winter storm": null,
       "Tens of thousands of utility customers were without power as of 11 p.m. Sunday…": null
     },
-    "fire": false,
+    "fire": true,
     "is_power_outage": true,
     "place": {
       "country": "US",
       "region": "VA"
     },
     "targets": [
-      "airport"
+      "airport",
+      "business"
     ]
   },
   "extractors": [

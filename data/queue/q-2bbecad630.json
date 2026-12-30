@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wmur.com/article/new-hampshire-power-outages-122826/74805611",
+      "published": "2026-12-29T01:15:00Z",
+      "publisher": "wmur.com",
+      "title": "New Hampshire power outages: Thousands lose power in noreaster",
+      "title_en": null,
+      "url": "https://www.wmur.com/article/new-hampshire-power-outages-122826/74805611",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-30T19:46:46Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": 118000,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "At the peak, more than 118,000 customers were without power Monday night",
+      "Crews are working to restore tens of thousands of power outages caused by Monday's…",
+      "Eversource says the winds were the primary cause of outages for its customers"
+    ],
+    "evidence_en": {
+      "At the peak, more than 118,000 customers were without power Monday night": null,
+      "Crews are working to restore tens of thousands of power outages caused by Monday's…": null,
+      "Eversource says the winds were the primary cause of outages for its customers": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Windham",
+      "country": "US",
+      "region": "NH"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5094817,
+        "lat": 42.80064,
+        "lon": -71.30423,
+        "name": "Windham",
+        "population": 13091,
+        "region": "New Hampshire"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5094817,
+      "lat": 42.80064,
+      "lon": -71.30423,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2bbecad630"
+}

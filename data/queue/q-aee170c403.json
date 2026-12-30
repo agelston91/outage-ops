@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wcvb.com/article/all-of-ipswich-without-power-storm/74806627",
+      "published": "2026-12-29T01:15:00Z",
+      "publisher": "wcvb.com",
+      "title": "All of Ipswich without power due to disruption in transmission supply, town says",
+      "title_en": null,
+      "url": "https://www.wcvb.com/article/all-of-ipswich-without-power-storm/74806627",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-30T19:46:46Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.95,
+    "customers": null,
+    "date": "2026-12-28",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The entire town of Ipswich, Massachusetts, remained without power Tuesday morning",
+      "The outage happened as a nor'easter moved over Massachusetts Monday",
+      "Ipswich Town Hall was open for residents to charge their devices."
+    ],
+    "evidence_en": {
+      "Ipswich Town Hall was open for residents to charge their devices.": null,
+      "The entire town of Ipswich, Massachusetts, remained without power Tuesday morning": null,
+      "The outage happened as a nor'easter moved over Massachusetts Monday": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Ipswich",
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": [
+      "government"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4940625,
+        "lat": 42.67926,
+        "lon": -70.84116,
+        "name": "Ipswich",
+        "population": 4222,
+        "region": "Massachusetts"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4940625,
+      "lat": 42.67926,
+      "lon": -70.84116,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-aee170c403"
+}

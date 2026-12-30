@@ -8,6 +8,15 @@
       "title_en": null,
       "url": "https://www.audacy.com/kywnewsradio/podcasts/d81566608e783ef09f28df4e28074880/episodes/thousands_without_power_trees_-9291634",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsweek.com/noreaster-leaves-400000-without-power-what-energy-companies-are-saying-12879163",
+      "published": "2026-12-28T17:00:00Z",
+      "publisher": "newsweek.com",
+      "title": "Noreaster Leaves 400, 000 Without Power What Energy Companies Are Saying",
+      "title_en": null,
+      "url": "https://www.newsweek.com/noreaster-leaves-400000-without-power-what-energy-companies-are-saying-12879163",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-30T06:56:13Z",
@@ -15,14 +24,16 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.7,
-    "customers": null,
-    "date": "2026-12-29",
+    "customers": 400000,
+    "date": "2026-12-28",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Thousands without power, trees downed following winter nor'easter"
+      "Thousands without power, trees downed following winter nor'easter",
+      "Noreaster Leaves 400, 000 Without Power"
     ],
     "evidence_en": {
+      "Noreaster Leaves 400, 000 Without Power": null,
       "Thousands without power, trees downed following winter nor'easter": null
     },
     "fire": false,
