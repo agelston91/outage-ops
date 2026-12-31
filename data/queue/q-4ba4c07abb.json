@@ -8,6 +8,24 @@
       "title_en": null,
       "url": "https://www.theglobeandmail.com/canada/article-weather-forecast-snow-storm-winds-quebec-atlantic-canada-bc/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.lapresse.ca/actualites/2026-12-29/bordee-de-neige/pres-de-90-000-foyers-toujours-prives-d-electricite.php",
+      "published": "2026-12-29T21:33:52Z",
+      "publisher": "lapresse.ca",
+      "title": "Bordée de neige | Près de 90 000 foyers toujours privés d'électricité - LaPresse.ca",
+      "title_en": "Snowstorm | Nearly 90,000 homes still without electricity - LaPresse.ca",
+      "url": "https://www.lapresse.ca/actualites/2026-12-29/bordee-de-neige/pres-de-90-000-foyers-toujours-prives-d-electricite.php",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.cbc.ca/player/play/video/9.7476912",
+      "published": "2026-12-30T15:02:40Z",
+      "publisher": "cbc.ca",
+      "title": "Winter storm batters Quebec, Atlantic provinces, leaving thousands without power | CBC.ca",
+      "title_en": null,
+      "url": "https://www.cbc.ca/player/play/video/9.7476912",
+      "via": "rss"
     }
   ],
   "created": "2026-12-30T06:56:13Z",
@@ -15,15 +33,19 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.8,
-    "customers": null,
+    "customers": 90000,
     "date": "2026-12-29",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
-      "Severe weather across Quebec, Atlantic Canada leave thousands without power"
+      "Severe weather across Quebec, Atlantic Canada leave thousands without power",
+      "Près de 90 000 foyers toujours privés d'électricité",
+      "Winter storm batters Quebec, Atlantic provinces, leaving thousands without power"
     ],
     "evidence_en": {
-      "Severe weather across Quebec, Atlantic Canada leave thousands without power": null
+      "Près de 90 000 foyers toujours privés d'électricité": "Nearly 90,000 homes still without electricity",
+      "Severe weather across Quebec, Atlantic Canada leave thousands without power": null,
+      "Winter storm batters Quebec, Atlantic provinces, leaving thousands without power": null
     },
     "fire": false,
     "is_power_outage": true,

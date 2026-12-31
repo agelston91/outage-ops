@@ -8,26 +8,35 @@
       "title_en": null,
       "url": "https://www.wdtv.com/2026/12/28/snow-winds-down-thousands-remain-without-power-west-virginia/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://wvdn.com/210611",
+      "published": "2026-12-30T14:23:04Z",
+      "publisher": "wvdn.com",
+      "title": "Winter storm leaves thousands without power across Greenbrier County; National Guard deployed",
+      "title_en": null,
+      "url": "https://wvdn.com/210611/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-29T07:29:40Z",
   "extraction": {
     "agent": "ice",
     "cause": "weather",
-    "confidence": 0.93,
+    "confidence": 0.95,
     "customers": 100000,
-    "date": "2026-12-28",
+    "date": "2026-12-27",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Nearly 100,000 customers are without power across West Virginia",
-      "Heavy, wet snow fell in the mountain counties",
-      "power restoration in some areas could take up to several days"
+      "approximately 16,499 electric customers across the county were without service",
+      "leaving thousands without electricity, downing trees and power lines",
+      "The storm moved into the area Sunday evening, Dec. 27"
     ],
     "evidence_en": {
-      "Heavy, wet snow fell in the mountain counties": null,
-      "Nearly 100,000 customers are without power across West Virginia": null,
-      "power restoration in some areas could take up to several days": null
+      "The storm moved into the area Sunday evening, Dec. 27": null,
+      "approximately 16,499 electric customers across the county were without service": null,
+      "leaving thousands without electricity, downing trees and power lines": null
     },
     "fire": false,
     "is_power_outage": true,

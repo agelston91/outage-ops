@@ -44,6 +44,15 @@
       "title_en": null,
       "url": "https://i95rocks.com/ixp/494/p/maine-outages-warming-centers-december-2026/",
       "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news-center-maine-524552/5098871211531-thousands-remain-without-power-in-maine-after-strong-winds-heavy-rain",
+      "published": "2026-12-30T14:15:38Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands remain without power in Maine after strong winds, heavy rain - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news-center-maine-524552/5098871211531-thousands-remain-without-power-in-maine-after-strong-winds-heavy-rain",
+      "via": "rss"
     }
   ],
   "created": "2026-12-29T20:14:52Z",
@@ -54,6 +63,7 @@
     "customers": 101135,
     "date": "2026-12-28",
     "date_basis": "text",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
       "Maine's utility companies report more than 101,000 customers without power Tuesday morning.",

@@ -8,23 +8,34 @@
       "title_en": "Weather conditions: thousands of addresses without power in Mauricie this morning",
       "url": "https://www.lhebdomekinacdeschenaux.ca/actualites/conditions-meteo-des-milliers-dadresses-sans-electricite-en-mauricie-ce-matin/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://infomauricie.ca/plus-de-48-000-adresses-sans-electricite-a-trois-rivieres",
+      "published": "2026-12-30T10:37:19Z",
+      "publisher": "infomauricie.ca",
+      "title": "Plus de 48 000 adresses sans électricité à Trois-Rivières - Info Mauricie",
+      "title_en": "More than 48,000 addresses without electricity in Trois-Rivières - Info Mauricie",
+      "url": "https://infomauricie.ca/plus-de-48-000-adresses-sans-electricite-a-trois-rivieres/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-30T06:56:13Z",
   "extraction": {
-    "agent": "storm",
+    "agent": "ice",
     "cause": "weather",
-    "confidence": 0.95,
-    "customers": 43507,
+    "confidence": 0.97,
+    "customers": 48000,
     "date": "2026-12-29",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "principalement à Trois-Rivières, où 43 507 adresses sont touchées",
-      "Les conditions météorologiques causent de nombreuses pannes de courant à travers la Mauricie"
+      "Plus de 48 000 adresses sont actuellement privées d’électricité à Trois-Rivières",
+      "branches et des arbres qui, sous le poids de la neige, entrent en contact…",
+      "principalement à Trois-Rivières, où 43 507 adresses sont touchées"
     ],
     "evidence_en": {
-      "Les conditions météorologiques causent de nombreuses pannes de courant à travers la Mauricie": "Weather conditions are causing numerous power outages across Mauricie",
+      "Plus de 48 000 adresses sont actuellement privées d’électricité à Trois-Rivières": "More than 48,000 addresses are currently without electricity in Trois-Rivières",
+      "branches et des arbres qui, sous le poids de la neige, entrent en contact…": "branches and trees that, under the weight of snow, come into contact with the…",
       "principalement à Trois-Rivières, où 43 507 adresses sont touchées": "mainly in Trois-Rivières, where 43,507 addresses are affected"
     },
     "fire": false,

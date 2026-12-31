@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/powhatan-va/crime/3415_1798597582_bcyautct-power-pole-transformer-fire-reported-at-residence",
+      "published": "2026-12-30T10:29:39Z",
+      "publisher": "newsbreak.com",
+      "title": "Power pole transformer fire reported at residence, Powhatan VA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/powhatan-va/crime/3415_1798597582_bcyautct-power-pole-transformer-fire-reported-at-residence",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-31T06:58:06Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-29",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "The pole was later reported no longer on fire, but the residence had lost…",
+      "transformer on a utility pole near Three Bridge Road and Deer Creek Court"
+    ],
+    "evidence_en": {
+      "The pole was later reported no longer on fire, but the residence had lost…": null,
+      "transformer on a utility pole near Three Bridge Road and Deer Creek Court": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "Powhatan",
+      "country": "US",
+      "region": "VA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4780220,
+        "lat": 37.54209,
+        "lon": -77.91889,
+        "name": "Powhatan",
+        "population": 0,
+        "region": "Virginia"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4780220,
+      "lat": 37.54209,
+      "lon": -77.91889,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-b99bb2892d"
+}

@@ -1,0 +1,72 @@
+{
+  "articles": [
+    {
+      "canonical": "https://arabcanadanews.ca/fr/article/la-panne-delectricite-arrete-les-trains-de-la-ligne-6-finch-west-entre-les-stations-finch-west-et-humber-college-a-toronto",
+      "published": "2026-12-30T12:57:28Z",
+      "publisher": "arabcanadanews.ca",
+      "title": "La panne d'électricité arrête les trains de la lig... | ACN",
+      "title_en": "Power outage stops trains on the Line 6 Finch West | ACN",
+      "url": "https://arabcanadanews.ca/fr/article/la-panne-delectricite-arrete-les-trains-de-la-ligne-6-finch-west-entre-les-stations-finch-west-et-humber-college-a-toronto",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-31T06:58:06Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-30",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "en raison d'un problème d'alimentation électrique affectant l'exploitation de la ligne",
+      "les trains ne circulent actuellement pas entre les stations Finch West et Humber College"
+    ],
+    "evidence_en": {
+      "en raison d'un problème d'alimentation électrique affectant l'exploitation de la ligne": "due to a power supply problem affecting the operation of the line",
+      "les trains ne circulent actuellement pas entre les stations Finch West et Humber College": "trains are currently not running between Finch West and Humber College stations"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Toronto",
+      "country": "CA",
+      "region": "ON"
+    },
+    "targets": [
+      "rail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6167865,
+        "lat": 43.65333,
+        "lon": -79.38389,
+        "name": "Toronto",
+        "population": 2794356,
+        "region": "Ontario"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6167865,
+      "lat": 43.65333,
+      "lon": -79.38389,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-9bcbdf14d9"
+}

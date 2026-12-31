@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.985fm.ca/audio/824454/tempete-hivernale-accalmie-a-montreal-chaos-routier-vers-l-est",
+      "published": "2026-12-30T11:24:11Z",
+      "publisher": "985fm.ca",
+      "title": "Tempête hivernale: accalmie à Montréal, chaos routier vers l'est",
+      "title_en": "Winter storm: calm in Montreal, road chaos to the east",
+      "url": "https://www.985fm.ca/audio/824454/tempete-hivernale-accalmie-a-montreal-chaos-routier-vers-l-est",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.theweathernetwork.com/en/news/weather/severe/quebecs-1st-big-snowstorm-of-winter-causes-power-outages-traffic-disruptions",
+      "published": "2026-12-30T14:30:12Z",
+      "publisher": "theweathernetwork.com",
+      "title": "Quebec's 1st big snowstorm of winter causes power outages, traffic disruptions",
+      "title_en": null,
+      "url": "https://www.theweathernetwork.com/en/news/weather/severe/quebecs-1st-big-snowstorm-of-winter-causes-power-outages-traffic-disruptions",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.thestar.com/news/canada/quebec/power-outages-persist-after-snowstorm-sweeps-across-quebec/article_15d2e41d-ac75-5910-bd54-e6de9ded080b.html",
+      "published": "2026-12-30T15:26:56Z",
+      "publisher": "thestar.com",
+      "title": "Power outages persist after snowstorm sweeps across Quebec - Toronto Star",
+      "title_en": null,
+      "url": "https://www.thestar.com/news/canada/quebec/power-outages-persist-after-snowstorm-sweeps-across-quebec/article_15d2e41d-ac75-5910-bd54-e6de9ded080b.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-31T06:58:06Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.8,
+    "customers": 90000,
+    "date": "2026-12-30",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "les vents violents et la neige lourde ont privé moins de 90 000 foyers…",
+      "principalement en Mauricie (48 000) et dans la Capitale-Nationale (21 000)",
+      "Quebec's 1st big snowstorm of winter causes power outages, traffic disruptions"
+    ],
+    "evidence_en": {
+      "Quebec's 1st big snowstorm of winter causes power outages, traffic disruptions": null,
+      "les vents violents et la neige lourde ont privé moins de 90 000 foyers…": "violent winds and heavy snow left fewer than 90,000 homes without electricity",
+      "principalement en Mauricie (48 000) et dans la Capitale-Nationale (21 000)": "mainly in Mauricie (48,000) and the Capitale-Nationale (21,000)"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "QC"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6077243,
+      "lat": 45.50884,
+      "lon": -73.58781,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-eec8ff4387"
+}

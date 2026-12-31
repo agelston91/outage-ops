@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://cimtchau.ca/nouvelles/une-soixantaine-de-clients-du-restigouche-sont-prives-delectricite",
+      "published": "2026-12-30T13:37:41Z",
+      "publisher": "cimtchau.ca",
+      "title": "Une soixantaine de clients du Restigouche sont privés d'électricité - TVA - CIMT-CHAU",
+      "title_en": "About sixty customers in Restigouche are without electricity - TVA - CIMT-CHAU",
+      "url": "https://cimtchau.ca/nouvelles/une-soixantaine-de-clients-du-restigouche-sont-prives-delectricite/",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-31T06:58:06Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.9,
+    "date": "2026-12-30",
+    "date_basis": "published",
+    "evidence": [
+      "59 clients sont privés d’électricité dans les secteurs d’Adams Gulch, Glenwood, Menneval",
+      "Une autre panne touche cinq clients à Saint-Quentin.",
+      "La cause des deux interruptions n’a pas été précisée."
+    ],
+    "evidence_en": {
+      "59 clients sont privés d’électricité dans les secteurs d’Adams Gulch, Glenwood, Menneval": "59 customers are without power in the areas of Adams Gulch, Glenwood, Menneval",
+      "La cause des deux interruptions n’a pas été précisée.": "The cause of the two interruptions was not specified.",
+      "Une autre panne touche cinq clients à Saint-Quentin.": "Another outage affects five customers in Saint-Quentin."
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "NB"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 6076211,
+      "lat": 46.09454,
+      "lon": -64.7965,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-73ce9a177d"
+}
