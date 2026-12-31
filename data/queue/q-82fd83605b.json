@@ -1,0 +1,74 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.wtnh.com/news/connecticut/litchfield/substation-issue-causes-townwide-power-outage-in-harwinton",
+      "published": "2026-12-30T20:56:50Z",
+      "publisher": "wtnh.com",
+      "title": "Substation issue causes 'townwide' power outage in Harwinton - WTNH.com",
+      "title_en": null,
+      "url": "https://www.wtnh.com/news/connecticut/litchfield/substation-issue-causes-townwide-power-outage-in-harwinton/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.yahoo.com/news/articles/substation-issue-causes-townwide-power-204810034.html",
+      "published": "2026-12-30T21:45:15Z",
+      "publisher": "yahoo.com",
+      "title": "Substation issue causes 'townwide' power outage in Harwinton - Yahoo",
+      "title_en": null,
+      "url": "https://www.yahoo.com/news/articles/substation-issue-causes-townwide-power-204810034.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-31T20:02:01Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.97,
+    "customers": 1000,
+    "date": "2026-12-30",
+    "date_basis": "text",
+    "duration_min": 106,
+    "evidence": [
+      "A substation issue caused nearly 1,000 customers in Harwinton to lose power Wednesday",
+      "power was restored to all customers around 3:58 p.m.",
+      "the \"townwide\" outage occurred around 2:12 p.m."
+    ],
+    "evidence_en": {
+      "A substation issue caused nearly 1,000 customers in Harwinton to lose power Wednesday": null,
+      "power was restored to all customers around 3:58 p.m.": null,
+      "the \"townwide\" outage occurred around 2:12 p.m.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Harwinton",
+      "country": "US",
+      "region": "CT"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5282804,
+      "lat": 41.17923,
+      "lon": -73.18945,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-82fd83605b"
+}

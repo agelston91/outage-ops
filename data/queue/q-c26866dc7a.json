@@ -1,0 +1,69 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/news-center-maine-524552/5099748643738-thousands-still-without-power-in-maine-after-nor-easter",
+      "published": "2026-12-30T23:18:58Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands still without power in Maine after Nor'easter - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news-center-maine-524552/5099748643738-thousands-still-without-power-in-maine-after-nor-easter",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news-center-maine-524552/5100069582970-thousands-still-without-power-in-maine-after-nor-easter",
+      "published": "2026-12-31T04:26:00Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands still without power in Maine after Nor'easter - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news-center-maine-524552/5100069582970-thousands-still-without-power-in-maine-after-nor-easter",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-31T20:02:01Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-30",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands still without power in Maine after Nor'easter"
+    ],
+    "evidence_en": {
+      "Thousands still without power in Maine after Nor'easter": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "ME"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4975802,
+      "lat": 43.65737,
+      "lon": -70.2589,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c26866dc7a"
+}

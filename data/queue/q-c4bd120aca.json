@@ -1,0 +1,61 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.journaldemontreal.com/2026/12/30/ukraine-panne-delectricite-totale-dans-le-centre-223-mineurs-bloques-sous-terre",
+      "published": "2026-12-30T20:23:04Z",
+      "publisher": "journaldemontreal.com",
+      "title": "Ukraine: panne d'électricité totale dans le centre, 223 mineurs bloqués sous terre | JDM",
+      "title_en": "Ukraine: total power outage in the center, 223 miners trapped underground | JDM",
+      "url": "https://www.journaldemontreal.com/2026/12/30/ukraine-panne-delectricite-totale-dans-le-centre-223-mineurs-bloques-sous-terre",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-31T20:02:01Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-30",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "panne d'électricité totale dans le centre, 223 mineurs bloqués sous terre"
+    ],
+    "evidence_en": {
+      "panne d'électricité totale dans le centre, 223 mineurs bloqués sous terre": "total power outage in the center, 223 miners trapped underground"
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "UA"
+    },
+    "targets": [
+      "industry"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 703448,
+      "lat": 50.45466,
+      "lon": 30.5238,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-c4bd120aca"
+}

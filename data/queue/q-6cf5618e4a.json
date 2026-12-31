@@ -8,20 +8,31 @@
       "title_en": null,
       "url": "https://unpublished.ca/news-feed-item/2026-12-28/more-than-3200-homes-without-power-in-maritimes",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.theglobeandmail.com/canada/article-more-than-3200-homes-without-power-in-maritimes",
+      "published": "2026-12-30T14:30:00Z",
+      "publisher": "theglobeandmail.com",
+      "title": "More than 3, 200 homes without power in Maritimes",
+      "title_en": null,
+      "url": "https://www.theglobeandmail.com/canada/article-more-than-3200-homes-without-power-in-maritimes/",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-30T06:56:13Z",
   "extraction": {
     "cause": "unknown",
-    "confidence": 0.6,
+    "confidence": 0.8,
     "customers": 3200,
     "date": "2026-12-29",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
+      "More than 3, 200 homes without power in Maritimes",
       "More than 3200 homes without power in Maritimes"
     ],
     "evidence_en": {
+      "More than 3, 200 homes without power in Maritimes": null,
       "More than 3200 homes without power in Maritimes": null
     },
     "fire": false,
@@ -40,7 +51,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

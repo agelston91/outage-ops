@@ -8,6 +8,24 @@
       "title_en": null,
       "url": "https://halifax.citynews.ca/2026/12/29/tens-of-thousands-without-power-as-storm-sweeps-across-nova-scotia/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://globalnews.ca/news/12208964/atlantic-canada-heavy-rain-strong-winds",
+      "published": "2026-12-29T18:15:00Z",
+      "publisher": "globalnews.ca",
+      "title": "Storm - battered Atlantic Canada faces more heavy rain, strong winds",
+      "title_en": null,
+      "url": "https://globalnews.ca/news/12208964/atlantic-canada-heavy-rain-strong-winds/",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://capebretonpost.com/news/cape-breton-residents-in-the-dark-wednesday-after-heavy-rain-and-thunderstorms",
+      "published": "2026-12-30T22:45:00Z",
+      "publisher": "capebretonpost.com",
+      "title": "Cape Breton residents in the dark Wednesday after heavy rain and thunderstorms",
+      "title_en": null,
+      "url": "https://capebretonpost.com/news/cape-breton-residents-in-the-dark-wednesday-after-heavy-rain-and-thunderstorms/",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-30T06:56:13Z",
@@ -15,15 +33,17 @@
     "agent": "storm",
     "cause": "weather",
     "confidence": 0.95,
-    "customers": 21000,
+    "customers": 35000,
     "date": "2026-12-29",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
       "more than 21,000 customers were without electricity as strong winds and heavy rain swept…",
-      "tens of thousands were once again left in the dark Tuesday morning"
+      "tens of thousands were once again left in the dark Tuesday morning",
+      "about 35,000 customers lost power in the province as a result of the windstorm"
     ],
     "evidence_en": {
+      "about 35,000 customers lost power in the province as a result of the windstorm": null,
       "more than 21,000 customers were without electricity as strong winds and heavy rain swept…": null,
       "tens of thousands were once again left in the dark Tuesday morning": null
     },
@@ -33,7 +53,9 @@
       "country": "CA",
       "region": "NS"
     },
-    "targets": []
+    "targets": [
+      "business"
+    ]
   },
   "extractors": [
     {
@@ -44,7 +66,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

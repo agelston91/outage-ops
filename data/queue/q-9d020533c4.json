@@ -134,6 +134,33 @@
       "title_en": null,
       "url": "https://wset.com/news/local/virginia-gov-spanberger-declares-state-of-emergency-amid-winter-storm-december-2026",
       "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.cp24.com/news/world/2026/12/29/monster-storms-take-aim-at-california-with-huge-amounts-of-rain-and-snow-possible",
+      "published": "2026-12-29T19:00:00Z",
+      "publisher": "cp24.com",
+      "title": "U. S. weather: Storm threatens California with snow and rain",
+      "title_en": null,
+      "url": "https://www.cp24.com/news/world/2026/12/29/monster-storms-take-aim-at-california-with-huge-amounts-of-rain-and-snow-possible/",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/deltias-gaming-378674616/5099202323183-six-dead-after-us-east-coast-storm-thousands-left-without-power-reports",
+      "published": "2026-12-30T18:52:22Z",
+      "publisher": "newsbreak.com",
+      "title": "Six Dead After US East Coast Storm, Thousands Left Without Power: Reports - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/deltias-gaming-378674616/5099202323183-six-dead-after-us-east-coast-storm-thousands-left-without-power-reports",
+      "via": "rss"
+    },
+    {
+      "canonical": "http://www.torontotelegraph.com/news/279532258/california-braces-for-up-to-12-feet-of-sierra-snow-flooding",
+      "published": "2026-12-30T22:00:00Z",
+      "publisher": "torontotelegraph.com",
+      "title": "California braces for up to 12 feet of Sierra snow, flooding",
+      "title_en": null,
+      "url": "http://www.torontotelegraph.com/news/279532258/california-braces-for-up-to-12-feet-of-sierra-snow-flooding",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-28T07:05:48Z",
@@ -144,7 +171,7 @@
     "customers": 600000,
     "date": "2026-12-27",
     "date_basis": "text",
-    "deaths": 0,
+    "deaths": 6,
     "duration_min": null,
     "evidence": [
       "Tens of thousands of utility customers were without power as of 11 p.m. Sunday…",

@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.cbc.ca/news/canada/newfoundland-labrador/mount-pearl-power-outage-9.7477003",
+      "published": "2026-12-30T19:30:00Z",
+      "publisher": "cbc.ca",
+      "title": "Power coming back in Mount Pearl after garbage truck got caught in power lines",
+      "title_en": null,
+      "url": "https://www.cbc.ca/news/canada/newfoundland-labrador/mount-pearl-power-outage-9.7477003",
+      "via": "gdelt"
+    }
+  ],
+  "created": "2026-12-31T20:02:01Z",
+  "extraction": {
+    "agent": "truck",
+    "cause": "vehicle",
+    "confidence": 0.9,
+    "customers": null,
+    "date": "2026-12-30",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power coming back in Mount Pearl after garbage truck got caught in power lines"
+    ],
+    "evidence_en": {
+      "Power coming back in Mount Pearl after garbage truck got caught in power lines": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Mount Pearl",
+      "country": "CA",
+      "region": "NL"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "CA",
+        "geonames_id": 6082231,
+        "lat": 47.51659,
+        "lon": -52.78135,
+        "name": "Mount Pearl",
+        "population": 22477,
+        "region": "Newfoundland and Labrador"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 6082231,
+      "lat": 47.51659,
+      "lon": -52.78135,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-125369a511"
+}

@@ -8,14 +8,25 @@
       "title_en": "About sixty customers in Restigouche are without electricity - TVA - CIMT-CHAU",
       "url": "https://cimtchau.ca/nouvelles/une-soixantaine-de-clients-du-restigouche-sont-prives-delectricite/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.ctvnews.ca/atlantic/video/2026/12/30/some-new-brunswickers-still-without-power",
+      "published": "2026-12-30T22:25:01Z",
+      "publisher": "ctvnews.ca",
+      "title": "Some New Brunswickers still without power - CTV News",
+      "title_en": null,
+      "url": "https://www.ctvnews.ca/atlantic/video/2026/12/30/some-new-brunswickers-still-without-power/",
+      "via": "rss"
     }
   ],
   "created": "2026-12-31T06:58:06Z",
   "extraction": {
     "cause": "unknown",
     "confidence": 0.9,
+    "customers": null,
     "date": "2026-12-30",
     "date_basis": "published",
+    "duration_min": null,
     "evidence": [
       "59 clients sont privés d’électricité dans les secteurs d’Adams Gulch, Glenwood, Menneval",
       "Une autre panne touche cinq clients à Saint-Quentin.",
@@ -43,7 +54,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

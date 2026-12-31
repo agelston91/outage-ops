@@ -80,26 +80,80 @@
       "title_en": null,
       "url": "https://globalnews.ca/news/12209058/power-outages-que-snow-storm/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.thesuburban.com/columnists/the_suburban_weather_page/winter-storm-sideswipes-montreal/article_bdddfd1e-9811-4f8f-90ef-3bef6da01964.html",
+      "published": "2026-12-29T18:15:00Z",
+      "publisher": "thesuburban.com",
+      "title": "Winter storm sideswipes Montreal",
+      "title_en": null,
+      "url": "https://www.thesuburban.com/columnists/the_suburban_weather_page/winter-storm-sideswipes-montreal/article_bdddfd1e-9811-4f8f-90ef-3bef6da01964.html",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.mtlblog.com/snow-and-strong-winds-sweep-through-quebec",
+      "published": "2026-12-29T19:00:00Z",
+      "publisher": "mtlblog.com",
+      "title": "Power outages and road closures after snowstorm sweeps through Quebec",
+      "title_en": null,
+      "url": "https://www.mtlblog.com/snow-and-strong-winds-sweep-through-quebec",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.thepeterboroughexaminer.com/news/canada/quebec/power-outages-and-road-closures-after-snowstorm-sweeps-through-quebec/article_cae75052-24dd-52e2-a1ef-e9809958db5d.html",
+      "published": "2026-12-29T19:30:00Z",
+      "publisher": "thepeterboroughexaminer.com",
+      "title": "Power outages and road closures after snowstorm sweeps through Quebec",
+      "title_en": null,
+      "url": "https://www.thepeterboroughexaminer.com/news/canada/quebec/power-outages-and-road-closures-after-snowstorm-sweeps-through-quebec/article_cae75052-24dd-52e2-a1ef-e9809958db5d.html",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.winnipegfreepress.com/uncategorized/2026/12/30/power-outages-persist-after-snowstorm-sweeps-across-quebec",
+      "published": "2026-12-30T09:45:00Z",
+      "publisher": "winnipegfreepress.com",
+      "title": "Power outages persist after snowstorm sweeps across Quebec – Winnipeg Free Press",
+      "title_en": null,
+      "url": "https://www.winnipegfreepress.com/uncategorized/2026/12/30/power-outages-persist-after-snowstorm-sweeps-across-quebec",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://www.theglobeandmail.com/canada/article-quebec-weather-snowstorm-power-outages",
+      "published": "2026-12-30T14:30:00Z",
+      "publisher": "theglobeandmail.com",
+      "title": "Power outages persist after snowstorm sweeps across Quebec",
+      "title_en": null,
+      "url": "https://www.theglobeandmail.com/canada/article-quebec-weather-snowstorm-power-outages/",
+      "via": "gdelt"
+    },
+    {
+      "canonical": "https://montrealgazette.com/news/weather/hydro-quebec-scrambles-to-restore-power-to-thousands-after-winters-first-major-storm",
+      "published": "2026-12-30T16:30:00Z",
+      "publisher": "montrealgazette.com",
+      "title": "Hydro - Québec scrambles to restore power to thousands after winter first major storm",
+      "title_en": null,
+      "url": "https://montrealgazette.com/news/weather/hydro-quebec-scrambles-to-restore-power-to-thousands-after-winters-first-major-storm/",
+      "via": "gdelt"
     }
   ],
   "created": "2026-12-30T06:56:13Z",
   "extraction": {
-    "agent": "storm",
+    "agent": "ice",
     "cause": "weather",
-    "confidence": 0.95,
-    "customers": 120000,
+    "confidence": 0.96,
+    "customers": 200000,
     "date": "2026-12-28",
     "date_basis": "text",
     "duration_min": null,
     "evidence": [
-      "Des dizaines de milliers de foyers ont été privés d'électricité au Québec dans la…",
-      "Hydro-Québec faisait état de 160 interruptions et de 33 248 foyers concernés",
-      "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions"
+      "cutting power for more than 100,000 households and disrupting holiday plans",
+      "More than 120,000 households were without power in Quebec by late morning.",
+      "Hydro-Québec is relying on approximately 500 workers to carry out restoration efforts."
     ],
     "evidence_en": {
-      "Des dizaines de milliers de foyers ont été privés d'électricité au Québec dans la…": "Tens of thousands of homes were without electricity in Quebec overnight Monday to Tuesday",
-      "Hydro-Québec faisait état de 160 interruptions et de 33 248 foyers concernés": "Hydro-Québec reported 160 outages and 33,248 homes affected",
-      "Quebec's 1st big snow storm of the season causes power outages, traffic disruptions": null
+      "Hydro-Québec is relying on approximately 500 workers to carry out restoration efforts.": null,
+      "More than 120,000 households were without power in Quebec by late morning.": null,
+      "cutting power for more than 100,000 households and disrupting holiday plans": null
     },
     "fire": false,
     "is_power_outage": true,

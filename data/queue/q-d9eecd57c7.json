@@ -1,0 +1,67 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.news8000.com/news/national-world/tens-of-thousands-left-without-power-as-russia-strikes-ukraine-ahead-of-new-year-ceasefire/article_959e114b-26ed-5f41-a9d1-fd26c7536048.html",
+      "published": "2026-12-30T13:54:08Z",
+      "publisher": "news8000.com",
+      "title": "Tens of thousands left without power as Russia strikes Ukraine ahead of New Year ceasefire",
+      "title_en": null,
+      "url": "https://www.news8000.com/news/national-world/tens-of-thousands-left-without-power-as-russia-strikes-ukraine-ahead-of-new-year-ceasefire/article_959e114b-26ed-5f41-a9d1-fd26c7536048.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2026-12-31T20:02:01Z",
+  "extraction": {
+    "agent": "sabotage",
+    "cause": "vandalism",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-30",
+    "date_basis": "text",
+    "deaths": 8,
+    "duration_min": null,
+    "evidence": [
+      "leaving tens of thousands of people without power and briefly trapping hundreds of miners…",
+      "the major industrial region of Dnipropetrovsk was cloaked in a total blackout",
+      "Residents in Ukraine’s capital Kyiv, and the cities of Odesa, Kryvyi Rih and Kharkiv…"
+    ],
+    "evidence_en": {
+      "Residents in Ukraine’s capital Kyiv, and the cities of Odesa, Kryvyi Rih and Kharkiv…": null,
+      "leaving tens of thousands of people without power and briefly trapping hundreds of miners…": null,
+      "the major industrial region of Dnipropetrovsk was cloaked in a total blackout": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "UA"
+    },
+    "targets": [
+      "industry",
+      "water_plant"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 703448,
+      "lat": 50.45466,
+      "lon": 30.5238,
+      "precision": "country",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-d9eecd57c7"
+}
