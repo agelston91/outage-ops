@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/knoxville-tn/crime/6355-10621_1798678377_hqsvsxpc-vehicle-hits-pole-causing-power-outage-near-store",
+      "published": "2026-12-31T09:56:11Z",
+      "publisher": "newsbreak.com",
+      "title": "Vehicle hits pole causing power outage near store, Knoxville TN - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/knoxville-tn/crime/6355-10621_1798678377_hqsvsxpc-vehicle-hits-pole-causing-power-outage-near-store",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "agent": "car",
+    "cause": "vehicle",
+    "confidence": 0.8,
+    "customers": null,
+    "date": "2026-12-30",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Looks like we got a power outage.",
+      "squad 20 is working a wreck that hit a pole nearby.",
+      "a vehicle reportedly hit a pole and caused a possible nearby power outage"
+    ],
+    "evidence_en": {
+      "Looks like we got a power outage.": null,
+      "a vehicle reportedly hit a pole and caused a possible nearby power outage": null,
+      "squad 20 is working a wreck that hit a pole nearby.": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Knoxville",
+      "country": "US",
+      "region": "TN"
+    },
+    "targets": [
+      "retail"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4634946,
+        "lat": 35.96064,
+        "lon": -83.92074,
+        "name": "Knoxville",
+        "population": 190740,
+        "region": "Tennessee"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4634946,
+      "lat": 35.96064,
+      "lon": -83.92074,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-cb156b5de5"
+}

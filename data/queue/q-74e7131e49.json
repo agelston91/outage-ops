@@ -1,0 +1,92 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.lootpress.com/morrisey-deploys-national-guard-state-resources-as-thousands-remain-without-power-following-winter-storm",
+      "published": "2026-12-31T08:18:23Z",
+      "publisher": "lootpress.com",
+      "title": "Morrisey deploys National Guard, state resources as thousands remain without power ... - Lootpress",
+      "title_en": null,
+      "url": "https://www.lootpress.com/morrisey-deploys-national-guard-state-resources-as-thousands-remain-without-power-following-winter-storm/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news/5099698913132-tucker-county-sheriff-s-office-helps-local-animal-shelter-amid-ongoing-power-outage",
+      "published": "2026-12-31T09:29:51Z",
+      "publisher": "newsbreak.com",
+      "title": "Tucker County Sheriff's Office helps local animal shelter amid ongoing power outage",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5099698913132-tucker-county-sheriff-s-office-helps-local-animal-shelter-amid-ongoing-power-outage",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://cedarnews.net/newstasks/1376533/power-outage-tucker-sheriffs-office-helps-local",
+      "published": "2026-12-31T10:25:20Z",
+      "publisher": "cedarnews.net",
+      "title": "Tucker County Sheriff's Office helps local animal shelter amid ongoing power outage",
+      "title_en": null,
+      "url": "https://cedarnews.net/newstasks/1376533/power-outage-tucker-sheriffs-office-helps-local/",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.wdtv.com/2026/12/30/tucker-county-sheriffs-office-helps-local-animal-shelter-amid-ongoing-power-outage",
+      "published": "2026-12-31T13:51:47Z",
+      "publisher": "wdtv.com",
+      "title": "Tucker County Sheriff's Office helps local animal shelter amid ongoing power outage",
+      "title_en": null,
+      "url": "https://www.wdtv.com/2026/12/30/tucker-county-sheriffs-office-helps-local-animal-shelter-amid-ongoing-power-outage/",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "agent": "ice",
+    "cause": "weather",
+    "confidence": 0.9,
+    "customers": 33962,
+    "date": "2026-12-29",
+    "date_basis": "text",
+    "deaths": 0,
+    "duration_min": null,
+    "evidence": [
+      "33,962 utility customers remained without power statewide",
+      "restore power, clear roads and assist stranded residents",
+      "The State of Emergency declared by Morrisey on Monday remains in effect for 15…"
+    ],
+    "evidence_en": {
+      "33,962 utility customers remained without power statewide": null,
+      "The State of Emergency declared by Morrisey on Monday remains in effect for 15…": null,
+      "restore power, clear roads and assist stranded residents": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "WV"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 4809537,
+      "lat": 38.41925,
+      "lon": -82.44515,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-74e7131e49"
+}

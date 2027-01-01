@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://bonnercountydailybee.com/news/2026/dec/31/power-outages-affect-thousands-across-boundary-cou",
+      "published": "2026-12-31T09:01:39Z",
+      "publisher": "bonnercountydailybee.com",
+      "title": "Power outages affect thousands across Boundary County",
+      "title_en": null,
+      "url": "https://bonnercountydailybee.com/news/2026/dec/31/power-outages-affect-thousands-across-boundary-cou/",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.95,
+    "customers": 2000,
+    "date": "2026-12-29",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Power was out in Bonners Ferry from about 2 p.m. to just after 3…",
+      "after an equipment failure at a substation in Paradise Valley",
+      "approximately 2,000 Northern Lights electric cooperative members across Boundary County"
+    ],
+    "evidence_en": {
+      "Power was out in Bonners Ferry from about 2 p.m. to just after 3…": null,
+      "after an equipment failure at a substation in Paradise Valley": null,
+      "approximately 2,000 Northern Lights electric cooperative members across Boundary County": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Bonners Ferry",
+      "country": "US",
+      "region": "ID"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5586496,
+        "lat": 48.69133,
+        "lon": -116.31631,
+        "name": "Bonners Ferry",
+        "population": 2549,
+        "region": "Idaho"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5586496,
+      "lat": 48.69133,
+      "lon": -116.31631,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-e1348d3475"
+}

@@ -1,0 +1,70 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=JLippBJfaPo",
+      "published": "2026-12-31T12:49:22Z",
+      "publisher": "youtube.com",
+      "title": "Brazil's New Year Plans Hit! Power Outages & Scorching Heat Grip Rio de Janeiro Ahead Of ...",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=JLippBJfaPo",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "cause": "unknown",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-31",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Power Outages & Scorching Heat Grip Rio de Janeiro"
+    ],
+    "evidence_en": {
+      "Power Outages & Scorching Heat Grip Rio de Janeiro": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Rio de Janeiro",
+      "country": "BR",
+      "region": "RJ"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "BR",
+        "geonames_id": 3451190,
+        "lat": -22.90642,
+        "lon": -43.18223,
+        "name": "Rio de Janeiro",
+        "population": 6747815,
+        "region": "Rio de Janeiro"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 3451190,
+      "lat": -22.90642,
+      "lon": -43.18223,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-bb5586c449"
+}

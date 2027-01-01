@@ -1,0 +1,73 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.reutersconnect.com/item/aftermath-of-fire-on-an-electrical-substation-at-heathrow-international-airport/dGFnOnJldXRlcnMuY29tLDIwMjU6bmV3c21sX1JDMjlJREE4TlZaMQ?lastViewed=dGFnOnJldXRlcnMuY29tLDIwMjU6bmV3c21sX1JDMjlJREFCMEZRSQ&position=1",
+      "published": "2026-12-31T12:12:59Z",
+      "publisher": "reutersconnect.com",
+      "title": "Aftermath of fire on an electrical substation at Heathrow International Airport",
+      "title_en": null,
+      "url": "https://www.reutersconnect.com/item/aftermath-of-fire-on-an-electrical-substation-at-heathrow-international-airport/dGFnOnJldXRlcnMuY29tLDIwMjU6bmV3c21sX1JDMjlJREE4TlZaMQ?lastViewed=dGFnOnJldXRlcnMuY29tLDIwMjU6bmV3c21sX1JDMjlJREFCMEZRSQ&position=1",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "agent": "substation",
+    "cause": "equipment",
+    "confidence": 0.6,
+    "customers": null,
+    "date": "2026-12-31",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Aftermath of fire on an electrical substation at Heathrow International Airport"
+    ],
+    "evidence_en": {
+      "Aftermath of fire on an electrical substation at Heathrow International Airport": null
+    },
+    "fire": true,
+    "is_power_outage": true,
+    "place": {
+      "city": "London",
+      "country": "GB",
+      "region": "ENG"
+    },
+    "targets": [
+      "airport"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "GB",
+        "geonames_id": 2643743,
+        "lat": 51.50853,
+        "lon": -0.12574,
+        "name": "London",
+        "population": 8961989,
+        "region": "England"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 2643743,
+      "lat": 51.50853,
+      "lon": -0.12574,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2863814eb5"
+}

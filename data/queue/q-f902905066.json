@@ -17,24 +17,42 @@
       "title_en": null,
       "url": "https://www.cbsnews.com/boston/video/thousands-still-without-power-as-massachusetts-communities-recover-from-noreaster/",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.masslive.com/weather/2026/12/thousands-of-mass-residents-still-without-power-days-after-noreaster.html",
+      "published": "2026-12-31T12:20:56Z",
+      "publisher": "masslive.com",
+      "title": "Thousands of Mass. residents still without power days after nor'easter - MassLive",
+      "title_en": null,
+      "url": "https://www.masslive.com/weather/2026/12/thousands-of-mass-residents-still-without-power-days-after-noreaster.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.pressreader.com/usa/the-boston-globe/20261231/281788521224429",
+      "published": "2026-12-31T22:09:28Z",
+      "publisher": "pressreader.com",
+      "title": "Thousands of residents still without power after nor'easter | The Boston Globe | PressReader",
+      "title_en": null,
+      "url": "https://www.pressreader.com/usa/the-boston-globe/20261231/281788521224429",
+      "via": "rss"
     }
   ],
   "created": "2026-12-31T06:58:06Z",
   "extraction": {
     "agent": "storm",
     "cause": "weather",
-    "confidence": 0.8,
+    "confidence": 0.85,
     "customers": null,
     "date": "2026-12-30",
     "date_basis": "published",
     "duration_min": null,
     "evidence": [
+      "Thousands of Mass. residents still without power days after nor'easter",
       "Thousands still without power as Massachusetts communities recover from nor'easter",
-      "Utility crews work to restore power to Boxford in the wake of nor'easter",
-      "Tens of thousands remain without power across Massachusetts after powerful nor'easter"
+      "Utility crews work to restore power to Boxford in the wake of nor'easter"
     ],
     "evidence_en": {
-      "Tens of thousands remain without power across Massachusetts after powerful nor'easter": null,
+      "Thousands of Mass. residents still without power days after nor'easter": null,
       "Thousands still without power as Massachusetts communities recover from nor'easter": null,
       "Utility crews work to restore power to Boxford in the wake of nor'easter": null
     },
@@ -55,7 +73,8 @@
     }
   ],
   "flags": [
-    "geocode_low"
+    "geocode_low",
+    "headline_only"
   ],
   "geocode": {
     "candidates": [],

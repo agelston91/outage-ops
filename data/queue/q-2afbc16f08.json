@@ -1,0 +1,62 @@
+{
+  "articles": [
+    {
+      "canonical": "https://ca.news.yahoo.com/high-winds-p-e-could-213937437.html",
+      "published": "2026-12-31T03:44:56Z",
+      "publisher": "ca.news.yahoo.com",
+      "title": "High winds on P.E.I. bring fresh round of power outages, warnings from Environment Canada",
+      "title_en": null,
+      "url": "https://ca.news.yahoo.com/high-winds-p-e-could-213937437.html",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "agent": "wind",
+    "cause": "weather",
+    "confidence": 0.92,
+    "customers": 6500,
+    "date": "2026-12-30",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Maritime Electric was reporting nearly 1,400 customers without power, down from 6,500 at 7:15…",
+      "Environment Canada issued a wind warning for Prince Edward Island for Wednesday evening"
+    ],
+    "evidence_en": {
+      "Environment Canada issued a wind warning for Prince Edward Island for Wednesday evening": null,
+      "Maritime Electric was reporting nearly 1,400 customers without power, down from 6,500 at 7:15…": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "CA",
+      "region": "PE"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5920288,
+      "lat": 46.23459,
+      "lon": -63.1256,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2afbc16f08"
+}

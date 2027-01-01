@@ -1,0 +1,83 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.youtube.com/watch?v=itAf-59pL10",
+      "published": "2026-12-31T10:00:54Z",
+      "publisher": "youtube.com",
+      "title": "Thousands of Bay Area residents lose power after heavy rains | ANC - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=itAf-59pL10",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.theunion.com/news/winter-storm-system-persists-in-nevada-county-power-outages-flooding-and-sierra-snow-remain-concerns/article_61836a9f-2e64-4f14-b5ad-54f615735d7c.html",
+      "published": "2026-12-31T11:37:20Z",
+      "publisher": "theunion.com",
+      "title": "Winter storm system persists in Nevada County: Power outages, flooding and Sierra snow ...",
+      "title_en": null,
+      "url": "https://www.theunion.com/news/winter-storm-system-persists-in-nevada-county-power-outages-flooding-and-sierra-snow-remain-concerns/article_61836a9f-2e64-4f14-b5ad-54f615735d7c.html",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=15VxbKuyX-k",
+      "published": "2026-12-31T15:00:50Z",
+      "publisher": "youtube.com",
+      "title": "Thousands without power in California due to heavy rains | ANC - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=15VxbKuyX-k",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-31",
+    "date_basis": "published",
+    "duration_min": null,
+    "evidence": [
+      "Thousands of Bay Area residents lose power after heavy rains",
+      "Winter storm system persists in Nevada County: Power outages, flooding and Sierra snow",
+      "Thousands without power in California due to heavy rains"
+    ],
+    "evidence_en": {
+      "Thousands of Bay Area residents lose power after heavy rains": null,
+      "Thousands without power in California due to heavy rains": null,
+      "Winter storm system persists in Nevada County: Power outages, flooding and Sierra snow": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [
+    "geocode_low",
+    "headline_only"
+  ],
+  "geocode": {
+    "candidates": [],
+    "confidence": "low",
+    "geo": {
+      "geonames_id": 5368361,
+      "lat": 34.05223,
+      "lon": -118.24368,
+      "precision": "region",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-2904b15536"
+}

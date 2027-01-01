@@ -1,0 +1,71 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/news/5097812821925-thousands-without-power-in-mass-after-nor-easter-brings-down-trees-utility-poles",
+      "published": "2026-12-31T14:06:22Z",
+      "publisher": "newsbreak.com",
+      "title": "Thousands without power in Mass. after nor'easter brings down trees, utility poles - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news/5097812821925-thousands-without-power-in-mass-after-nor-easter-brings-down-trees-utility-poles",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "agent": "storm",
+    "cause": "weather",
+    "confidence": 0.85,
+    "customers": null,
+    "date": "2026-12-29",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "Thousands of residents across several Massachusetts towns are waking up without power Tuesday morning",
+      "North Reading is among the hardest-hit communities, with widespread power outages, downed wires"
+    ],
+    "evidence_en": {
+      "North Reading is among the hardest-hit communities, with widespread power outages, downed wires": null,
+      "Thousands of residents across several Massachusetts towns are waking up without power Tuesday morning": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "North Reading",
+      "country": "US",
+      "region": "MA"
+    },
+    "targets": []
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 4945734,
+        "lat": 42.57509,
+        "lon": -71.07867,
+        "name": "North Reading",
+        "population": 14101,
+        "region": "Massachusetts"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 4945734,
+      "lat": 42.57509,
+      "lon": -71.07867,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-163802060a"
+}

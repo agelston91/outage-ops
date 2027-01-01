@@ -17,6 +17,24 @@
       "title_en": null,
       "url": "https://www.newsbreak.com/news-center-maine-524552/5100069582970-thousands-still-without-power-in-maine-after-nor-easter",
       "via": "rss"
+    },
+    {
+      "canonical": "https://www.youtube.com/watch?v=MDeMwrQjHzs",
+      "published": "2026-12-31T15:03:14Z",
+      "publisher": "youtube.com",
+      "title": "Maine power outages drop to hundreds as storm recovery continues - YouTube",
+      "title_en": null,
+      "url": "https://www.youtube.com/watch?v=MDeMwrQjHzs",
+      "via": "rss"
+    },
+    {
+      "canonical": "https://www.newsbreak.com/news-center-maine-524552/5100919948939-maine-power-outages-drop-to-hundreds-as-storm-recovery-continues",
+      "published": "2026-12-31T15:35:42Z",
+      "publisher": "newsbreak.com",
+      "title": "Maine power outages drop to hundreds as storm recovery continues - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/news-center-maine-524552/5100919948939-maine-power-outages-drop-to-hundreds-as-storm-recovery-continues",
+      "via": "rss"
     }
   ],
   "created": "2026-12-31T20:02:01Z",
@@ -27,11 +45,14 @@
     "customers": null,
     "date": "2026-12-30",
     "date_basis": "published",
+    "deaths": 0,
     "duration_min": null,
     "evidence": [
-      "Thousands still without power in Maine after Nor'easter"
+      "Thousands still without power in Maine after Nor'easter",
+      "Maine power outages drop to hundreds as storm recovery continues"
     ],
     "evidence_en": {
+      "Maine power outages drop to hundreds as storm recovery continues": null,
       "Thousands still without power in Maine after Nor'easter": null
     },
     "fire": false,

@@ -1,0 +1,75 @@
+{
+  "articles": [
+    {
+      "canonical": "https://www.newsbreak.com/susanville-ca/crime/c-62319_1798652256_zbouuxcw-transformer-issue-causes-sparks-and-power-outage",
+      "published": "2026-12-31T03:39:10Z",
+      "publisher": "newsbreak.com",
+      "title": "Transformer issue causes sparks and power outage, Susanville CA - NewsBreak",
+      "title_en": null,
+      "url": "https://www.newsbreak.com/susanville-ca/crime/c-62319_1798652256_zbouuxcw-transformer-issue-causes-sparks-and-power-outage",
+      "via": "rss"
+    }
+  ],
+  "created": "2027-01-01T07:23:02Z",
+  "extraction": {
+    "agent": "transformer",
+    "cause": "equipment",
+    "confidence": 0.7,
+    "customers": null,
+    "date": "2026-12-30",
+    "date_basis": "text",
+    "duration_min": null,
+    "evidence": [
+      "reports of blue sparks and a power outage",
+      "Possible transformer blown.",
+      "No fire hazard, no arcing hazard."
+    ],
+    "evidence_en": {
+      "No fire hazard, no arcing hazard.": null,
+      "Possible transformer blown.": null,
+      "reports of blue sparks and a power outage": null
+    },
+    "fire": false,
+    "is_power_outage": true,
+    "place": {
+      "city": "Susanville",
+      "country": "US",
+      "region": "CA"
+    },
+    "targets": [
+      "business"
+    ]
+  },
+  "extractors": [
+    {
+      "effort": "low",
+      "model": "claude-sonnet-5-5",
+      "prompt": "extract-v2",
+      "prompt_sha256": "fae7e0849436351f6d44d669604786f199fe8270e0da1793a737f8eabb38496f"
+    }
+  ],
+  "flags": [],
+  "geocode": {
+    "candidates": [
+      {
+        "country": "US",
+        "geonames_id": 5572400,
+        "lat": 40.41628,
+        "lon": -120.65301,
+        "name": "Susanville",
+        "population": 15247,
+        "region": "California"
+      }
+    ],
+    "confidence": "high",
+    "geo": {
+      "geonames_id": 5572400,
+      "lat": 40.41628,
+      "lon": -120.65301,
+      "precision": "city",
+      "source": "geonames"
+    }
+  },
+  "possible_duplicates": [],
+  "qid": "q-fb913fd56b"
+}
